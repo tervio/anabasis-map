@@ -58,6 +58,8 @@ same projection, same basemap, same route, same markers.
 | `data/anabasis_dakyns.json` | the text, structured | `scripts/fetch_text.py` from the raw file | never |
 | `data/provenance.json` | per-place sourcing | hand, seeded by `scripts/fetch_pleiades.py` | yes |
 | `data/name_index.json` | surface forms in the text mapped to place ids | hand, seeded by script | yes |
+| `data/paleo.json` | reconstructed ancient geography drawn in place of the modern basemap where it matters (Wave 4) | hand-digitised, each line with a source | yes |
+| `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued (Wave 5) | hand-digitised, each with a source | yes |
 
 **Mentions** gain one field, `refs`: a non-empty list of citation strings, each of
 which must resolve. Because anchors are paragraph-precise, cite the section printed at
@@ -200,9 +202,87 @@ mention that needed a chapter-level `ref_note` in `docs/STATUS.md`. Update `docs
 - `index.html` linking the four outputs with one sentence each.
 - Validation: every link in every output resolves. The build fails otherwise.
 
+Waves 1 to 3 were completed in one session on 2026-09-30 and merged as PR #2.
+`docs/STATUS.md` has the record. The waves below are the next work, in order.
+
+### Wave 4: the Gulf head as it was, not as it is
+
+The basemap is the modern shoreline. At the bottom-right corner of the map the head of
+the Persian Gulf and the lower Tigris and Euphrates have changed more since 400 BC than
+anywhere else on the map: the delta has prograded, the two rivers reached the sea
+separately, and the Shatt al-Arab is later. The map should show the best estimate of
+the geography of about 400 BC there.
+
+- **Data.** A new hand-digitised `data/paleo.json`: `[lon, lat]` polylines in named
+  layers (`coast`, `rivers`, optionally `marsh`), each line carrying `source`,
+  `confidence` and a one-sentence `note`, plus a `replace_box` per layer giving the
+  lon/lat rectangle within which the modern basemap geometry of that layer is dropped
+  and this drawn instead. Never edit `data/geo.json`; the substitution happens in
+  `scripts/common.py` so both maps get the same result.
+- **The reconstruction must cite its source, and say what it is not.** Accounts differ
+  widely. The classic view (de Morgan, early twentieth century) puts the ancient
+  shoreline far to the north-west, near the Amara-Nasiriyah line; later geological work
+  (Larsen and Evans 1978; Aqrawi 2001; Heyvaert and Baeteman 2007) argues subsidence
+  has offset much of the sedimentation and that the shift is smaller. Choose one
+  reconstruction, draw it, and record in `docs/DECISIONS.md` which was chosen, why, and
+  what the alternatives would look like; put the references in `docs/SOURCES.md`. If a
+  second reconstruction is worth seeing, it may be a fainter `alternative` line in the
+  same file, the way disputed places carry `alternatives`.
+- **Drawn as a reconstruction.** A distinct style (dashed, its own token) for the
+  replaced coast and river reaches, a legend entry saying "Gulf head c. 400 BC,
+  reconstruction after <source>", and the `SEAS` label for the Gulf moved to sit in the
+  reconstructed water. It must read as an argument, not a survey.
+- **Validation.** Every line has at least two vertices inside the map box, a non-empty
+  `source`, and lies within its layer's `replace_box`. The provenance page gets a short
+  section on the basemap substitutions.
+- Docs: `README.md` (basemap section), `docs/DECISIONS.md`, `docs/SOURCES.md`,
+  `docs/DATA.md`, `CLAUDE.md` (known weak points).
+
+### Wave 5: peoples and nations
+
+Xenophon's geography is as much peoples as places. The dataset already has 50 entries
+of `feature_type` `people/territory`, `region` or `district`, each with a representative
+centroid and `coord_confidence: region`, drawn today as a hollow ring like any uncertain
+point. They should be listed as what they are and drawn as territories.
+
+- **Which are prominent.** Derive it from the mentions, not a new flag: a people or
+  nation with a `route` or `route_nearby` mention was **encountered** on its own ground
+  (24 today: the Carduchi, Taochi, Chalybes, Macrones, Colchians, Drilae, Mossynoeci,
+  Tibareni, Cappadocia, Armenia and so on); the rest (26: Persia, Lydia, the Greek
+  regions, Egypt, Phoenicia, Hyrcania...) are **mentioned**. The existing "show places
+  he only mentions" toggle governs the mentioned ones.
+- **Data.** A new hand-digitised `data/areas.json`, keyed by place id, present only for
+  places whose extent can be argued from a citable source: `polygon` as `[lon, lat]`
+  rings, `source`, `confidence` (`conventional` for a province with agreed bounds like
+  Cilicia, `argued` for a people whose range is inferred from the narrative and the
+  commentaries, `vague` where only a general direction is known), and a `note`. The
+  boundaries of the Carduchi or the Chalybes are arguments, not surveys. Where no
+  extent can be argued, no polygon: the label alone is the honest rendering.
+- **Rendering, both maps.** For every people or nation the hollow ring is replaced by
+  a **label in spaced small capitals**, in the spirit of the sea labels, distinct from
+  settlement labels. Encountered: the label at full weight, and where a polygon exists
+  a soft hatched or dashed area with the label inside it. Mentioned: a smaller, muted
+  label, no fill. Labels must not collide with settlement labels or each other; the
+  HTML map places labels in the overlay in JS and can offset, the SVG is static and
+  must be placed by the build. The label is the hover and selection target, so
+  tooltips, the detail panel, `:target` highlighting and the hash all keep working.
+- **The list.** A "Peoples and nations" section in the sidebar list, encountered ones
+  first in route order, then mentioned ones alphabetically, with the same keyboard path
+  as the place list. The SVG tooltips, the text cross-links (Dakyns' forms for these
+  peoples are already in `alt_names` and the name index) and the provenance page use
+  the same ids; the provenance entry gains a line on the area's source.
+- **Validation.** Every `areas.json` key is a place of one of the three feature types;
+  rings are closed, have at least four vertices, lie within the map box, and the
+  place's centroid lies inside or within a stated distance of its polygon; `source` is
+  non-empty.
+- Docs: `docs/DATA.md` (areas file, the prominence rule), `docs/DECISIONS.md` (each
+  polygon's argument in a line), `docs/SOURCES.md`, `README.md`, `CLAUDE.md`.
+
 ### Done means
 
-All four outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
+All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
 "in progress" items. Every blocker is listed with what was tried. The PR description
-summarises each wave with numbers: paragraphs anchored, mentions with refs, places with
-a Pleiades match, occurrences linked, unmatched names reported.
+summarises each wave with numbers. For Waves 1 to 3 those were paragraphs anchored,
+mentions with refs, places with a Pleiades match, occurrences linked, unmatched names
+reported. For Wave 4: lines drawn, vertices, the source chosen. For Wave 5: peoples
+listed by prominence, polygons drawn with their confidence, sources cited.
