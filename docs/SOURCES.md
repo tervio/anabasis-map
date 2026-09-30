@@ -5,6 +5,28 @@
 Xenophon, *Anabasis*, books I–VII. The compilation follows the standard book and chapter
 divisions. Place names, stage counts and parasang figures are Xenophon's own.
 
+**The translation shown in `dist/anabasis.html`** is H. G. Dakyns', from *The Works of
+Xenophon* (Macmillan, 1890–97), as digitised by Project Gutenberg: eBook #1170,
+"Anabasis", produced by John Bickers and David Widger, most recently updated by
+Gutenberg on 29 October 2024. The plain-text file is committed unchanged as
+`data/raw/pg1170.txt` (downloaded 2026-09-30 from
+`https://www.gutenberg.org/cache/epub/1170/pg1170.txt`); `scripts/fetch_text.py` parses
+it into `data/anabasis_dakyns.json`, and its `meta.raw_sha256` ties the two together.
+
+Licence: the translation is in the public domain (Dakyns died in 1911). The Project
+Gutenberg header, footer and licence text are stripped from everything this project
+builds, and the Project Gutenberg trademark is not used, as the Gutenberg licence
+requires of copies that drop it. The eBook's own reference numbers, marginal section
+numbers and Dakyns' footnotes are kept.
+
+What the file gives, and what it doesn't: 7 books, 51 chapters, 424 paragraphs, 274
+marginal section numbers (printed where a section begins, so most sit mid-paragraph)
+and 157 footnotes. The section numbering is the standard one but not every section is
+marked, which is why a citation resolves to the nearest marked section not above it.
+The Greek that Dakyns quotes is the transcriber's transliteration, in braces. One
+footnote marker, "(3)" after Cleanor's name in II.5, has no note in the Gutenberg text;
+it is left as plain text.
+
 Names vary between manuscripts and editions. Where they do, the dataset takes the
 commonest form and records the variant in `alt_names`. The known trouble spots:
 

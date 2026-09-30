@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Build dist/anabasis_map.html: data/places.json and data/geo.json inlined into
+src/map.template.html.
+
+The page is deliberately a single self-contained file: no bundler, no runtime fetch,
+no network at view time (the only external request is the Google Fonts stylesheet).
+Importable (build(ctx) returns the page) and runnable on its own:
+
+    python3 scripts/build_map.py
+"""
+
+import json
+import sys
+
+import common
+
+
+def build(ctx):
+    raw = json.dumps(ctx.places, ensure_ascii=False, indent=2)
+    # the basemap is inlined compactly: it is bulk, not something anyone reads in the page
+    geo_raw = json.dumps(ctx.geo, ensure_ascii=False, separators=(",", ":"))
+
+    tpl = common.TEMPLATE.read_text(encoding="utf-8")
+    for slot in ("__DATA__", "__GEO__"):
+        if tpl.count(slot) != 1:
+            raise ValueError(f"template must contain exactly one {slot} placeholder")
+    for name, text in ((common.PLACES.name, raw), (common.GEO.name, geo_raw)):
+        if "</script" in text.lower():
+            raise ValueError(f"{name} contains a </script sequence and cannot be inlined safely")
+    return tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw)
+
+
+def main():
+    ctx = common.load_context()
+    out = common.DIST / common.OUTPUTS["map"]
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(build(ctx), encoding="utf-8")
+    print(f"built {out.relative_to(common.ROOT)}  {out.stat().st_size // 1024} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
