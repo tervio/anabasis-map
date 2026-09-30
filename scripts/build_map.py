@@ -23,6 +23,16 @@ def build(ctx):
     doc = copy.deepcopy(ctx.places)
     refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])})
     doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}
+    # peoples and nations: prominence, the map label and the argued extent are derived
+    # here, in the build, so the page derives nothing
+    for p in doc["places"]:
+        if common.is_people(p):
+            p["people"] = True
+            p["prominence"] = common.prominence(p)
+            p["label"] = common.people_label(p["name"])
+            a = ctx.areas["areas"].get(p["id"]) if ctx.areas else None
+            if a:
+                p["area"] = {"polygon": a["polygon"], "confidence": a["confidence"], "source": a["source"], "note": a["note"]}
     drawn = build_svg.drawn_ids(ctx)
     doc["meta"]["svg_outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
     raw = json.dumps(doc, ensure_ascii=False, indent=2)

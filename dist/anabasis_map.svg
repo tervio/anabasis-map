@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 863" width="1200" height="863" role="img" aria-labelledby="title desc">
 <title id="title">The march of the Ten Thousand</title>
-<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 97 on the march, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
+<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 97 on the march, 47 of them peoples and nations drawn as labels in capitals, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
@@ -32,6 +32,7 @@
 .river{stroke:var(--river);stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .lake{fill:var(--lake);stroke:var(--coast);stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .coast{stroke:var(--coast);stroke-width:1.3;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif}
 text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
@@ -48,6 +49,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 .mk:hover .lab,.mk:focus .lab,.mk:focus-within .lab,.mk:target .lab{opacity:1}
 .mk:target .ring,.mk:focus .ring{opacity:1}
 .mk:target .dot{stroke:var(--sel);stroke-width:1.6}
+.mk.people .plab{font-size:9.5px;font-weight:500;letter-spacing:1.8px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:2.4px;stroke-linejoin:round;cursor:pointer}
+.mk.people.men .plab{font-size:8px;font-weight:400;letter-spacing:1.3px;fill:var(--ink-dim);opacity:.85}
+.mk.people .ring{fill:none;stroke:var(--sel);stroke-width:1;opacity:0}
+.mk.people:target .ring,.mk.people:focus .ring{opacity:1}
+.area{fill:var(--ink);fill-opacity:.05;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
+.mk.people.men .area{fill-opacity:0;opacity:0}
+.mk.people:hover .area,.mk.people:focus .area,.mk.people:focus-within .area,.mk.people:target .area{fill-opacity:.12;opacity:1;stroke:var(--sel)}
 .ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
 .alt{display:none}
 .mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
@@ -99,6 +107,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path d="M0 0.0H1200"/>
 </g>
 <g>
+<path class="modern" d="M1166.8 833.5 L1163.2 825.2 L1162.1 825.2 L1159.8 820.9 L1157.4 806.7 L1158.8 812.0 L1164.8 809.9 L1176.5 815.3 L1180.8 815.8 L1182.4 814.9 L1181.2 814.4 L1181.5 813.7 L1184.4 814.4 L1186.0 813.4 L1185.7 809.4 L1188.1 810.5 L1195.9 810.7 L1197.2 809.1 L1197.7 803.8 L1194.5 794.6 L1197.4 790.9 L1200.0 791.1"/>
+<path class="modern" d="M1200.0 792.1 L1196.8 792.8 L1199.2 793.8 L1200.0 795.6"/>
+<path class="modern" d="M1174.1 826.9 L1173.8 822.8 L1167.6 813.0 L1165.4 812.7 L1164.7 813.5 L1165.9 815.5 L1167.8 816.4 L1166.4 818.3 L1163.8 817.5 L1164.5 820.3 L1161.8 822.3 L1166.5 831.0 L1169.2 832.5 L1174.1 826.9"/>
+<path class="modern" d="M1163.2 812.0 L1164.4 810.8 L1162.2 811.0 L1160.4 813.2 L1161.2 813.6 L1163.2 812.0"/>
+<path class="modern" d="M1107.5 774.1 L1110.8 774.1 L1110.5 775.4 L1107.5 774.1"/>
+<path class="modern" d="M1140.8 774.4 L1145.3 777.5 L1137.1 779.3 L1135.6 776.6 L1127.6 776.1 L1123.7 774.7 L1123.8 773.4 L1119.4 775.6 L1119.3 774.1 L1117.4 773.7 L1116.3 771.7 L1113.8 773.4 L1116.4 775.2 L1113.1 775.9 L1111.6 774.4 L1114.1 772.3 L1111.9 772.3 L1112.2 770.2 L1107.8 770.6 L1109.4 769.2 L1107.2 767.0 L1111.0 766.3 L1111.9 765.0 L1112.2 766.7 L1113.2 764.9 L1113.8 765.9 L1116.0 765.7 L1116.0 767.4 L1116.2 766.4 L1118.7 767.8 L1121.0 770.9 L1124.5 769.7 L1123.7 770.6 L1127.7 771.1 L1128.9 772.6 L1128.3 773.7 L1132.5 774.4 L1136.2 770.6 L1140.1 770.9 L1139.3 772.8 L1135.2 773.7 L1135.9 774.9 L1140.8 774.4"/>
 <path class="river" d="M708.9 373.7 L714.7 373.0 L716.1 375.0 L715.4 379.6 L713.6 382.0 L716.5 383.3 L718.3 388.9 L724.2 392.5 L723.7 395.5 L720.8 397.3 L719.3 400.8 L719.8 402.7 L723.8 403.0 L723.8 404.8 L719.3 407.5 L718.7 414.9 L716.5 419.3 L714.0 420.9 L711.2 427.3 L710.3 427.9 L710.6 426.9 L707.3 426.5 L706.1 429.9 L699.1 433.8 L698.8 437.7 L691.4 439.2 L688.8 448.6 L686.4 448.8 L679.6 445.6 L675.5 447.8 L673.9 447.5 L672.0 450.9 L673.6 452.6 L671.4 454.2 L672.2 455.7 L670.6 455.2 L664.4 459.3 L663.4 461.0 L664.8 461.7 L662.6 461.7 L663.0 464.6 L660.2 464.5 L659.0 465.9 L659.0 474.2 L661.8 473.7 L662.9 474.6 L663.7 476.3 L662.7 477.8"/>
 <path class="river" d="M1130.9 512.6 L1136.2 510.4 L1138.4 506.9 L1149.0 506.3 L1155.6 507.6 L1164.8 506.8 L1166.6 505.5 L1167.1 502.8 L1165.6 501.1 L1159.8 499.3 L1157.1 496.4 L1157.6 493.0 L1153.1 483.4 L1153.4 481.7 L1144.0 462.8 L1150.0 453.1 L1150.8 449.8 L1150.0 445.5 L1152.6 437.8 L1152.0 435.8 L1157.0 431.1 L1161.9 430.4 L1166.8 433.0 L1170.2 433.1 L1169.3 438.6 L1173.3 443.2 L1173.0 444.3 L1175.6 443.5 L1178.8 445.5 L1180.0 449.1 L1184.4 452.5 L1188.5 453.6 L1197.1 462.7 L1200.0 464.3"/>
 <path class="river" d="M1111.3 528.0 L1110.2 524.3 L1113.8 517.3 L1113.5 515.2 L1130.8 512.6"/>
@@ -111,7 +125,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="river" d="M806.9 384.6 L820.4 379.8 L824.8 382.6 L827.6 386.9 L839.4 386.9 L841.2 389.2 L841.0 391.3 L847.6 395.9 L845.6 400.3 L850.7 401.8 L849.6 406.5 L850.4 411.2 L849.3 412.5 L850.3 414.3 L856.6 415.8 L860.7 414.4 L867.1 414.0 L870.4 415.9 L873.7 414.7 L888.7 419.1 L901.9 419.2 L906.5 417.7 L910.6 418.5 L914.4 426.7 L913.4 434.3 L914.8 435.5 L921.1 434.9 L927.7 439.1 L928.9 442.2 L931.7 442.4 L934.1 445.3 L933.4 448.2 L935.1 453.6"/>
 <path class="river" d="M935.1 453.6 L938.1 458.6 L939.5 459.1 L940.3 458.2 L941.4 463.8 L940.4 463.9 L940.6 464.8 L942.6 465.1 L944.5 467.6 L947.6 467.0 L951.2 470.0 L950.2 471.5 L952.0 470.8 L953.7 472.4 L955.7 471.8 L955.1 473.5 L956.2 474.8 L953.2 475.0 L952.9 477.0 L950.2 479.6 L950.0 482.0 L957.4 482.7 L959.2 483.7 L958.8 485.6 L960.0 486.8 L965.0 487.4 L968.2 495.5 L972.1 500.5 L972.0 503.4 L973.8 508.6 L973.2 511.7 L974.4 513.6 L972.6 514.6 L972.4 518.0"/>
 <path class="river" d="M972.4 518.0 L971.6 518.3 L971.5 521.1 L972.8 523.1 L969.6 525.6 L970.7 527.6 L969.6 530.2 L970.8 537.5 L974.6 540.9 L974.0 544.2 L976.9 544.9 L975.4 547.1 L975.9 548.2 L983.4 556.8 L980.9 561.8 L983.1 569.1 L985.4 570.2 L987.0 572.9 L988.6 581.0 L990.8 582.2 L993.2 597.8 L995.8 602.4 L998.8 604.8 L1007.8 606.3 L1009.4 607.5 L1011.6 607.0 L1017.9 612.4 L1015.6 620.1 L1017.0 623.1 L1015.4 627.9 L1012.9 628.8 L1012.4 632.0 L1015.2 644.9 L1017.9 645.2 L1019.6 648.1 L1019.5 651.1 L1022.0 653.0 L1023.0 656.2 L1024.5 656.0 L1026.6 659.1 L1029.6 658.7 L1029.1 661.2 L1031.0 660.5 L1032.6 662.1 L1033.6 661.3 L1038.8 666.2 L1042.4 665.2 L1041.1 667.7 L1044.2 670.8 L1050.7 671.4 L1050.2 675.5 L1055.2 677.8 L1057.0 681.5 L1060.5 680.4 L1061.0 683.5 L1063.4 682.5 L1065.1 683.3 L1066.4 682.0 L1069.4 684.4 L1071.6 683.7 L1072.4 685.2"/>
-<path class="river" d="M1072.3 684.7 L1077.0 682.7 L1078.6 679.7 L1084.2 677.4 L1086.5 678.1 L1089.4 682.0 L1094.0 683.8 L1099.3 683.8 L1106.9 686.7 L1110.0 692.5 L1108.3 694.5 L1108.9 697.6 L1107.7 699.9 L1108.8 704.1 L1111.6 706.8 L1114.5 707.5 L1116.0 713.2 L1118.6 717.3 L1120.5 717.6 L1124.0 715.9 L1125.4 717.6 L1126.0 725.3 L1137.4 742.4 L1137.1 752.2 L1138.2 753.8 L1136.8 756.0 L1137.4 760.4"/>
+<path class="river" d="M1072.3 684.7 L1077.0 682.7 L1078.6 679.7 L1084.2 677.4 L1086.5 678.1 L1089.4 682.0 L1094.0 683.8 L1099.3 683.8 L1106.9 686.7 L1110.0 692.5 L1108.3 694.5 L1108.9 697.6 L1107.7 699.9 L1107.8 700.5"/>
 <path class="river" d="M489.5 805.9 L482.7 800.9 L479.6 801.3 L476.7 795.1 L473.3 795.2 L473.3 793.8 L475.2 793.2 L473.8 791.8 L474.0 784.5 L473.0 784.2 L473.5 782.4 L471.0 775.8 L471.7 773.4 L470.2 773.4 L472.6 770.2 L470.5 770.2 L471.8 768.1 L470.3 767.2 L471.3 765.3 L470.5 762.3 L468.0 756.7 L462.8 751.3 L461.0 751.5 L459.8 749.3 L460.7 744.8 L458.3 743.7 L456.0 738.9"/>
 <path class="river" d="M485.8 803.3 L484.4 800.6 L484.2 795.3 L482.2 793.1 L484.3 792.8 L484.0 791.1 L485.0 791.7 L485.4 789.5 L489.1 785.9 L489.1 783.7 L490.5 784.2 L490.8 778.6 L488.6 769.7 L490.2 768.8 L489.4 767.4 L490.2 763.2 L493.5 759.3 L495.8 758.6 L499.0 752.1 L504.5 751.5 L505.0 749.1 L507.0 748.3 L506.4 747.3 L507.7 746.6 L508.7 742.0 L512.4 740.0 L513.8 734.8"/>
 <path class="river" d="M664.0 665.0 L663.1 674.1"/>
@@ -139,7 +153,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="river" d="M359.5 35.9 L361.6 37.7 L364.9 38.1 L363.9 41.4 L367.1 43.9 L365.2 46.2 L365.6 52.8 L362.8 61.1 L360.6 63.0 L357.8 62.0 L355.4 63.0"/>
 <path class="river" d="M879.7 587.4 L884.2 590.4 L886.4 590.1 L888.8 589.0 L887.1 587.6 L889.0 586.3 L890.7 588.0 L891.9 585.9 L897.3 587.6 L896.2 585.8 L897.0 585.2 L898.0 587.4 L901.1 587.6 L903.6 586.5 L903.8 584.8 L908.5 586.0 L911.2 582.6 L913.7 585.0 L918.7 585.2 L921.2 589.4 L925.0 592.3 L925.8 595.0 L929.8 593.1 L930.1 595.2 L931.1 595.4 L931.9 591.5 L933.4 591.4 L935.4 592.8 L935.4 594.4 L932.6 597.7 L935.5 599.4 L934.8 604.7 L937.0 608.3 L939.8 606.7 L942.2 610.6 L941.1 615.8 L943.3 616.8 L945.8 614.1 L949.3 615.4 L950.4 616.6 L948.8 618.9 L949.9 622.0 L948.5 623.4 L954.0 627.6 L957.3 633.0 L960.4 632.8 L962.6 634.8 L964.8 632.6 L970.6 637.1 L974.3 635.9 L977.5 637.0 L977.8 638.2 L979.5 638.0 L979.8 639.4 L982.2 638.4 L985.2 641.0 L985.8 639.7 L989.1 642.9 L990.2 642.2 L990.4 644.7 L991.4 644.5 L992.4 647.1 L993.5 646.6 L994.4 650.6 L996.3 649.1 L998.2 652.0 L999.6 651.3 L1002.8 652.7 L1001.4 653.3 L1006.4 658.3 L1007.0 663.2 L1010.1 666.0 L1011.6 670.0 L1008.9 681.7 L1011.8 686.9 L1011.5 689.8 L1014.2 696.7 L1014.3 704.7 L1019.1 713.9 L1019.8 728.0 L1024.6 731.0 L1027.2 734.8 L1031.1 737.7 L1034.1 736.5 L1037.4 739.5 L1045.3 739.7 L1048.0 741.0 L1049.5 744.8"/>
 <path class="river" d="M1049.5 744.8 L1057.6 746.2 L1058.7 745.9"/>
-<path class="river" d="M1058.5 745.9 L1059.0 745.8 L1061.3 746.8 L1062.7 751.1 L1064.7 751.0 L1067.5 753.2 L1069.7 752.5 L1075.8 754.9 L1081.6 755.0 L1084.2 757.8 L1090.1 759.2 L1100.4 767.3 L1109.9 763.3 L1118.0 763.4 L1120.4 762.5 L1130.2 762.9 L1131.9 763.9 L1137.3 760.6 L1138.8 763.0"/>
+<path class="river" d="M1058.5 745.9 L1059.0 745.8 L1061.3 746.8 L1062.7 751.1 L1064.7 751.0 L1067.5 753.2 L1069.7 752.5 L1075.8 754.9 L1081.6 755.0 L1084.2 757.8 L1089.6 759.1"/>
 <path class="river" d="M470.2 773.4 L467.4 767.8 L456.4 756.4 L446.7 754.4 L438.3 748.8"/>
 <path class="river" d="M790.7 364.8 L792.5 361.7 L791.1 360.1 L791.5 356.3 L789.6 351.4"/>
 <path class="river" d="M778.8 368.5 L778.4 371.0 L775.5 372.6 L774.0 375.8 L776.1 380.3 L787.6 384.7 L792.4 383.8 L798.3 389.3 L802.9 388.4"/>
@@ -154,7 +168,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="river" d="M782.4 514.6 L788.8 515.2 L790.4 513.5 L789.7 512.2 L792.5 511.1 L801.4 511.2 L803.5 513.5 L809.8 514.7 L811.3 516.3 L815.8 515.2 L816.7 517.7 L823.6 518.1 L823.8 519.8 L824.9 518.0 L829.7 521.2 L830.6 520.1 L832.2 521.1 L833.3 526.6 L834.2 528.5 L835.6 528.5 L835.1 529.5 L836.7 531.6 L837.9 531.2 L842.4 535.0 L844.1 539.6 L846.8 541.8 L849.3 543.7 L850.7 542.7 L850.1 544.8 L851.8 544.2 L853.5 546.4 L856.7 547.6 L855.9 549.0 L857.2 554.2 L858.8 555.0 L857.8 556.6 L862.6 560.4 L863.2 564.3 L864.9 564.3 L865.5 568.7 L867.9 569.5 L870.7 572.7 L872.2 572.1 L873.2 573.7 L872.3 575.1 L873.6 576.1 L874.8 575.1 L875.7 577.3 L877.1 577.8 L877.2 585.4 L879.7 587.4"/>
 <path class="river" d="M273.4 0.0 L274.5 2.6 L270.7 11.9 L266.8 12.6 L266.8 10.9 L262.3 7.4 L262.5 0.0"/>
 <path class="river" d="M252.9 0.0 L249.7 1.8 L247.9 6.0 L246.0 7.2 L216.6 11.9 L210.4 19.2 L209.9 21.7 L212.3 26.3 L211.3 34.5 L215.3 43.7 L209.8 55.1 L210.2 57.8 L211.4 58.9 L212.0 68.3 L213.2 71.0 L212.0 76.6 L214.4 80.6 L215.5 86.6 L219.7 92.3 L219.1 94.0 L223.5 99.9 L223.2 101.7 L225.6 107.1 L231.0 114.7"/>
-<path class="river" d="M1199.3 611.8 L1195.5 605.1 L1193.8 597.2 L1187.2 591.6 L1176.3 591.6 L1169.6 592.8 L1167.2 594.8 L1163.3 593.9 L1157.9 590.4 L1148.4 589.8 L1146.1 588.3 L1146.0 586.0 L1144.5 585.7 L1137.4 590.0 L1133.5 599.1 L1136.4 602.8 L1139.9 611.6 L1140.1 617.0 L1134.4 622.4 L1122.3 623.8 L1120.1 627.4 L1120.5 629.7 L1117.4 628.3 L1113.8 628.7 L1113.1 631.8 L1120.4 637.9 L1120.0 639.7 L1121.2 641.3 L1136.4 650.2 L1144.3 657.9 L1151.9 660.8 L1161.1 668.5 L1163.4 673.7 L1158.6 677.5 L1159.0 679.3 L1157.6 679.6 L1156.4 682.2 L1158.7 684.3 L1160.4 683.3 L1162.2 685.4 L1164.8 685.0 L1165.9 686.4 L1166.2 694.1 L1168.9 701.2 L1168.6 708.0 L1170.8 710.8 L1170.2 716.2 L1173.5 717.0 L1183.7 728.8 L1178.4 732.7 L1178.2 735.4 L1175.8 737.2 L1167.6 732.9 L1165.4 734.0 L1164.2 736.6 L1155.4 734.4 L1152.7 735.5 L1146.8 740.8 L1145.0 744.5 L1145.4 748.6 L1141.2 754.9 L1140.9 760.0 L1138.6 762.6"/>
+<path class="river" d="M1199.3 611.8 L1195.5 605.1 L1193.8 597.2 L1187.2 591.6 L1176.3 591.6 L1169.6 592.8 L1167.2 594.8 L1163.3 593.9 L1157.9 590.4 L1148.4 589.8 L1146.1 588.3 L1146.0 586.0 L1144.5 585.7 L1137.4 590.0 L1133.5 599.1 L1136.4 602.8 L1139.9 611.6 L1140.1 617.0 L1134.4 622.4 L1122.3 623.8 L1120.1 627.4 L1120.5 629.7 L1117.4 628.3 L1113.8 628.7 L1113.1 631.8 L1120.4 637.9 L1120.0 639.7 L1121.2 641.3 L1136.4 650.2 L1144.3 657.9 L1151.9 660.8 L1161.1 668.5 L1163.4 673.7 L1158.6 677.5 L1159.0 679.3 L1157.6 679.6 L1156.4 682.2 L1158.7 684.3 L1160.4 683.3 L1162.2 685.4 L1164.8 685.0 L1165.9 686.4 L1166.2 694.1 L1168.7 700.5"/>
 <path class="river" d="M421.4 302.6 L417.9 297.2 L421.1 292.2 L431.1 290.8 L435.3 285.5 L439.6 284.6 L443.0 279.7 L449.0 278.7 L452.3 276.3 L459.0 262.0 L463.9 259.2 L462.8 255.4 L460.1 254.9 L460.3 253.7 L463.4 253.8 L464.7 250.2 L464.0 248.4 L465.7 248.9 L465.8 247.1"/>
 <path class="river" d="M1093.5 258.9 L1102.7 257.1 L1109.3 257.8 L1118.7 262.0 L1120.8 265.0"/>
 <path class="river" d="M971.5 255.1 L971.3 256.5 L975.3 263.2 L978.7 264.1"/>
@@ -167,11 +181,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="river" d="M177.2 0.0 L163.6 6.6 L154.8 2.8 L140.8 2.4 L137.4 0.0"/>
 <path class="river" d="M14.4 55.8 L15.0 57.7 L12.7 65.2 L6.9 74.5 L5.2 75.2 L5.6 79.6 L4.3 83.0 L6.3 86.6 L12.3 87.6 L14.5 91.8 L17.7 94.2 L18.6 93.8 L20.8 97.2 L24.7 99.7 L21.1 102.7 L14.6 102.8 L12.0 101.0 L10.1 101.1 L8.1 104.9 L11.0 113.3 L8.1 114.3 L5.8 117.5 L0.0 117.9"/>
 <path class="river" d="M0.0 139.2 L1.8 140.6 L7.6 141.7 L14.6 146.6 L15.5 149.9 L17.3 151.5 L22.5 154.0 L23.0 156.0 L20.7 160.7 L21.6 165.0"/>
-<path class="river" d="M1145.3 777.6 L1147.1 781.5 L1150.5 783.1"/>
 <path class="river" d="M978.7 264.1 L981.2 264.5 L982.4 266.9 L986.1 268.8 L988.3 273.5 L986.1 277.7 L985.2 277.3 L982.4 280.3 L985.0 283.2 L983.8 287.0 L987.0 291.1 L986.9 293.0 L988.8 295.9 L986.1 297.5 L986.6 299.0 L996.5 303.3 L1001.3 304.1 L1004.2 302.7 L1011.6 302.3 L1018.6 305.9 L1021.9 309.0 L1023.9 313.1 L1027.6 315.1 L1032.4 323.0 L1034.9 323.6 L1038.3 333.2 L1043.5 337.5 L1046.1 344.5 L1052.4 345.1 L1057.4 352.6 L1057.5 355.1 L1061.2 356.8 L1068.6 357.6 L1085.0 362.3 L1095.1 359.1 L1100.6 361.3 L1102.8 360.5 L1114.0 347.4 L1118.1 347.2 L1120.8 345.7 L1124.1 339.6 L1131.6 336.0 L1136.3 331.1 L1141.6 329.2 L1152.9 320.8 L1157.4 320.5 L1160.1 314.6 L1162.6 313.9 L1164.6 310.6 L1169.7 310.0 L1178.8 303.4"/>
-<path class="river" d="M1138.8 763.0 L1144.8 772.3 L1149.2 774.4 L1150.2 782.5 L1155.0 787.4 L1165.2 789.4 L1168.0 795.7 L1172.2 796.3 L1176.3 801.9 L1175.2 804.8 L1178.1 812.1 L1181.3 814.2"/>
 <path class="river" d="M834.4 371.3 L831.2 373.8 L827.6 372.4 L821.1 372.8 L820.0 372.1 L819.1 367.2 L815.9 366.6 L810.0 362.6 L800.2 360.6 L792.5 361.7"/>
 <path class="river" d="M983.4 334.4 L987.2 329.2 L985.4 326.1 L976.2 323.6 L972.5 321.2 L962.0 319.2 L956.4 326.5 L949.0 329.2 L943.0 336.1 L940.9 347.1 L926.6 346.9 L920.4 350.7 L918.6 350.0 L917.6 351.1 L916.2 350.7 L915.6 352.4 L909.3 353.4 L902.6 351.4 L901.1 355.7 L901.6 362.9 L899.2 361.9 L897.5 364.3 L897.0 363.2 L896.2 364.3 L893.1 362.5 L888.9 364.1 L885.9 367.8 L877.5 360.8 L867.6 363.6 L864.3 366.5 L856.7 369.9 L845.8 367.8 L834.4 371.3"/>
+<path class="river" d="M1089.6 759.1 L1089.6 759.2 L1091.9 760.0 L1092.5 762.2 L1099.0 766.0 L1100.3 768.0 L1106.0 770.0 L1113.8 769.6 L1126.6 775.1 L1130.4 779.9 L1133.5 779.4 L1136.6 780.9 L1140.6 787.2 L1146.0 787.4 L1152.3 795.6 L1159.4 812.0"/>
+<path class="river" d="M1107.8 700.5 L1107.9 700.5 L1111.9 707.4 L1114.9 706.8 L1117.7 716.5 L1120.3 718.0 L1123.7 716.2 L1124.5 718.0 L1125.9 718.0 L1125.3 722.1 L1125.8 725.2 L1128.5 728.3 L1127.6 729.9 L1130.2 731.9 L1131.4 735.2 L1135.1 737.0 L1134.6 738.5 L1138.1 743.5 L1136.4 745.8 L1137.3 746.8 L1137.7 761.0"/>
+<path class="river" d="M1137.7 761.1 L1139.2 762.0 L1139.9 765.7 L1143.2 771.2 L1145.6 773.4"/>
+<path class="river" d="M1195.4 705.5 L1191.3 711.5 L1194.9 716.6 L1193.6 726.1 L1195.4 729.1 L1194.8 736.2 L1187.9 743.1 L1174.4 747.9 L1172.8 750.4 L1170.3 751.4 L1169.4 750.6 L1167.1 752.8 L1165.6 751.1 L1164.8 753.7 L1163.0 752.1 L1161.0 754.5 L1159.2 753.5 L1155.0 754.4 L1154.0 758.2 L1149.0 760.8 L1147.5 759.6 L1147.1 761.4 L1144.7 761.9 L1145.5 766.4 L1144.6 767.7 L1143.2 767.3 L1144.9 770.4 L1143.2 771.2"/>
+<path class="river" d="M1168.7 700.5 L1168.5 701.2 L1169.1 707.6 L1171.0 710.8 L1170.3 716.2 L1174.6 719.2 L1183.7 729.4 L1177.8 733.4 L1176.9 738.0 L1178.1 739.9 L1176.7 746.8"/>
 <path class="lake" d="M470.9 393.3 L475.7 392.1 L474.2 398.5 L477.0 399.9 L478.7 406.6 L475.1 413.6 L471.2 409.1 L471.1 407.1 L474.1 402.2 L470.0 396.2Z"/>
 <path class="lake" d="M498.6 426.0 L498.4 420.4 L492.8 408.6 L496.8 407.3 L502.5 412.7 L504.1 417.2 L505.8 416.4 L508.2 422.5 L501.0 424.6 L501.0 426.1Z"/>
 <path class="lake" d="M664.6 665.2 L665.4 672.5 L663.1 674.1 L661.0 667.4Z"/>
@@ -188,15 +205,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="lake" d="M576.8 357.7 L577.0 362.9 L581.9 367.9 L583.1 360.8 L587.4 372.6 L589.7 373.7 L584.0 375.8 L581.6 381.5 L579.9 379.2 L574.2 376.5 L571.9 373.7 L566.1 370.2 L565.5 368.6 L568.1 360.1 L573.3 357.5 L572.7 350.7 L571.3 348.6 L573.0 347.7 L578.7 355.7Z"/>
 <path class="lake" d="M966.0 389.7 L957.4 388.6 L958.1 386.9 L955.9 385.5 L956.2 384.1 L957.6 384.1 L957.0 383.1 L954.8 383.1 L955.0 380.4 L954.3 382.0 L952.1 381.7 L951.0 383.8 L947.7 383.8 L943.0 380.3 L940.0 382.2 L938.3 379.8 L933.1 381.4 L932.0 380.3 L936.8 376.6 L936.4 374.7 L939.8 374.4 L937.4 370.4 L938.7 368.7 L949.3 365.3 L958.2 366.3 L963.7 365.3 L967.0 363.2 L968.3 360.8 L965.5 360.1 L964.4 361.5 L965.9 362.2 L963.9 362.5 L962.9 358.8 L972.6 357.7 L972.4 356.3 L974.0 357.0 L976.0 355.2 L985.6 357.4 L986.4 358.7 L981.4 359.7 L980.0 361.9 L977.2 362.5 L975.6 364.3 L972.4 363.6 L971.7 366.5 L968.8 367.8 L966.2 373.8 L963.3 375.0 L967.6 374.6 L972.6 378.6 L973.0 381.4 L972.2 383.8 L966.5 386.6Z"/>
 <path class="lake" d="M661.0 751.8 L660.7 755.8 L658.4 757.0 L656.0 756.3 L654.4 750.8 L656.8 748.6Z"/>
-<path class="lake" d="M1107.5 774.1 L1110.8 774.1 L1110.5 775.4Z"/>
-<path class="lake" d="M1140.8 774.4 L1145.3 777.5 L1137.1 779.3 L1135.6 776.6 L1127.6 776.1 L1123.7 774.7 L1123.8 773.4 L1119.4 775.6 L1119.3 774.1 L1117.4 773.7 L1116.3 771.7 L1113.8 773.4 L1116.4 775.2 L1113.1 775.9 L1111.6 774.4 L1114.1 772.3 L1111.9 772.3 L1112.2 770.2 L1107.8 770.6 L1109.4 769.2 L1107.2 767.0 L1111.0 766.3 L1111.9 765.0 L1112.2 766.7 L1113.2 764.9 L1113.8 765.9 L1116.0 765.7 L1116.0 767.4 L1116.2 766.4 L1118.7 767.8 L1121.0 770.9 L1124.5 769.7 L1123.7 770.6 L1127.7 771.1 L1128.9 772.6 L1128.3 773.7 L1132.5 774.4 L1136.2 770.6 L1140.1 770.9 L1139.3 772.8 L1135.2 773.7 L1135.9 774.9Z"/>
 <path class="lake" d="M542.4 803.0 L539.7 798.7 L538.3 799.9 L533.8 797.0 L531.9 794.6 L532.2 791.9 L535.4 790.8 L538.4 797.3 L542.6 799.5Z"/>
 <path class="coast" d="M11.7 797.6 L5.8 798.7 L0.0 798.3"/>
 <path class="coast" d="M545.1 862.9 L546.4 857.3 L543.6 845.2 L533.5 832.9 L535.7 825.7 L540.4 818.9 L538.9 818.2 L539.1 815.6 L540.5 814.1 L542.9 815.1 L542.3 813.4 L542.9 811.6 L543.4 814.6 L542.9 815.8 L545.0 818.6 L544.2 821.1 L547.6 825.7 L547.2 832.5 L549.0 835.5 L548.6 839.8 L549.4 838.4 L549.7 839.8 L552.7 841.9 L552.7 844.7 L555.4 850.6 L566.9 862.9"/>
 <path class="coast" d="M627.6 862.9 L627.0 857.5 L629.2 852.8 L629.5 847.1 L638.4 834.5 L639.9 836.6 L637.7 850.2 L636.4 851.2 L634.1 860.6 L634.5 862.9"/>
 <path class="coast" d="M1166.7 862.9 L1163.8 849.8 L1164.0 845.2 L1161.0 844.9 L1159.4 842.9 L1154.3 846.5 L1152.6 845.8 L1153.5 843.2 L1148.2 844.5 L1158.6 833.7"/>
-<path class="coast" d="M1158.6 833.7 L1163.4 833.7 L1166.2 835.6 L1167.2 834.4 L1163.2 825.2 L1162.1 825.2 L1159.8 820.9 L1157.4 806.7 L1158.8 812.0 L1164.8 809.9 L1176.5 815.3 L1180.8 815.8 L1182.4 814.9 L1181.2 814.4 L1181.5 813.7 L1184.4 814.4 L1186.0 813.4 L1185.7 809.4 L1188.1 810.5 L1195.9 810.7 L1197.2 809.1 L1197.7 803.8 L1194.5 794.6 L1197.4 790.9 L1200.0 791.1"/>
-<path class="coast" d="M1200.0 792.1 L1196.8 792.8 L1199.2 793.8 L1200.0 795.6"/>
+<path class="coast" d="M1158.6 833.7 L1163.4 833.7 L1166.2 835.6 L1167.2 834.4 L1166.8 833.5"/>
 <path class="coast" d="M634.9 688.8 L628.5 713.1 L619.2 732.1 L608.9 744.8 L601.9 749.8 L594.2 753.1 L583.7 755.6 L576.2 753.5 L575.4 755.6 L571.1 756.0 L572.7 756.3 L572.2 757.4 L570.5 756.3 L567.8 757.7 L568.8 758.4 L565.3 759.1 L564.8 756.0 L566.3 755.4 L564.4 751.5 L558.2 756.0 L561.2 756.3 L562.6 754.6 L562.3 756.3 L560.4 757.0 L560.4 758.6 L558.4 758.1 L558.8 757.0 L557.1 755.7 L557.6 756.7 L556.7 757.2 L555.7 756.3 L548.0 759.4 L548.6 758.8 L546.7 758.8 L553.6 756.3 L557.1 753.5 L550.5 757.3 L544.1 758.3 L540.4 756.0 L533.2 747.7 L528.3 746.4 L531.3 748.0 L531.6 752.8 L530.5 752.8 L531.3 754.5 L529.4 756.1 L527.4 755.1 L525.8 757.4 L523.9 756.7 L525.3 758.1 L524.2 758.7 L523.4 757.1 L521.8 757.0 L522.8 756.0 L522.0 754.2 L520.6 754.9 L521.5 750.4 L519.5 749.7 L517.0 751.9 L517.1 750.7 L515.7 750.4 L516.2 748.6 L515.4 750.0 L512.8 747.3 L510.7 746.9 L511.9 743.1 L514.3 743.4 L513.1 742.7 L513.2 740.6 L515.2 740.3 L513.0 738.9 L513.7 737.8 L515.2 739.6 L514.6 736.1 L513.8 736.1 L515.6 734.4 L519.7 739.2 L518.7 739.2 L519.8 741.4 L528.0 746.4 L521.0 741.1 L517.8 735.0 L515.0 734.2 L509.9 736.9 L502.3 738.9 L483.9 730.5 L479.1 731.8 L484.4 734.0 L484.8 736.4 L481.2 735.1 L479.2 739.2 L477.6 738.2 L475.7 740.1 L472.0 738.8 L469.4 741.7 L467.0 740.0 L465.1 741.7 L461.7 741.0 L479.0 731.6 L461.4 737.9 L458.2 737.9 L454.5 735.6 L456.0 738.9 L453.8 736.1 L453.9 740.0 L452.5 743.6 L447.2 747.3 L451.5 747.3 L451.6 749.3 L450.8 748.0 L448.8 750.2 L448.3 749.3 L446.6 750.4 L445.6 749.4 L446.9 747.7 L443.8 746.9 L442.8 744.5 L435.9 751.1 L435.1 750.5 L435.4 751.8 L433.5 753.6 L431.3 753.9 L420.1 763.6 L408.8 769.6 L401.1 770.2 L393.4 765.9 L392.5 763.6 L377.0 757.2 L372.7 758.4 L366.2 756.7 L357.1 756.4 L355.9 755.6 L354.1 749.2 L346.4 752.3 L337.8 750.1 L335.8 748.5 L333.1 742.2 L329.0 742.7 L318.6 738.6 L314.6 739.2 L310.1 737.2 L294.5 734.9 L278.7 730.1 L273.0 730.2 L256.1 735.9 L247.6 734.5 L246.2 727.8 L241.2 718.9 L241.3 714.9 L239.3 712.3 L229.4 709.0 L221.8 711.1 L203.6 710.3 L198.8 707.2 L200.0 705.9 L193.6 703.1 L186.8 701.4 L176.2 701.0 L172.0 699.3 L172.5 702.4 L167.8 695.8 L163.2 693.7 L163.8 688.5 L165.1 690.6 L166.0 686.4 L164.2 684.5 L164.2 678.2 L140.6 670.5 L133.6 665.9 L128.3 665.6 L126.0 662.5 L123.8 663.8 L115.1 664.8 L108.6 662.4 L104.4 663.4 L96.6 670.4 L82.0 671.5 L71.9 678.0 L62.5 682.3 L53.0 689.8 L42.9 701.7 L37.6 712.8 L36.7 722.9 L38.2 733.0 L40.9 741.3 L45.9 750.4 L45.9 759.1 L41.4 770.6 L30.0 786.2 L24.6 790.8 L11.7 797.6"/>
 <path class="coast" d="M634.1 0.0 L635.0 3.8 L641.8 16.8 L653.3 31.9 L659.2 35.6 L668.6 33.5 L673.3 26.9 L674.3 27.0 L674.2 29.7 L679.4 32.3 L680.9 32.1 L684.7 27.6 L691.4 26.5 L692.0 28.3 L699.6 28.3 L701.3 30.0 L703.3 29.1 L705.5 32.9 L703.4 33.8 L700.1 33.1 L699.6 35.9 L697.5 37.0 L696.4 43.2 L698.2 46.1 L697.6 47.4 L690.7 48.5 L689.0 50.4 L681.9 48.3 L679.7 50.9 L673.9 51.2 L668.2 45.9 L660.2 45.0 L656.3 47.6 L656.0 49.5 L657.4 50.5 L655.0 50.9 L654.7 53.7 L652.8 52.3 L650.2 52.8 L648.6 55.1 L646.2 55.8 L643.2 61.2 L638.1 58.8 L635.6 60.0 L630.3 59.8 L620.0 63.8 L616.6 67.3 L613.2 73.9 L610.8 73.9 L604.1 79.9 L597.5 82.2 L585.8 79.9 L583.1 76.3 L580.7 76.6 L574.9 72.3 L582.9 70.0 L580.6 69.3 L581.9 66.0 L580.6 61.7 L582.4 58.4 L584.4 57.3 L584.8 54.3 L581.5 44.8 L575.8 41.1 L570.4 42.8 L556.0 32.8 L549.2 32.4 L546.5 34.5 L543.6 34.5 L540.5 33.5 L539.3 30.0 L545.8 24.3 L550.3 22.1 L553.1 22.2 L554.7 18.8 L567.0 13.0 L566.8 11.0 L570.6 12.5 L579.3 7.4 L581.2 8.0 L584.8 6.0 L587.7 7.1 L587.8 4.4 L591.1 3.6 L587.3 2.1 L585.3 2.8 L585.3 0.0"/>
 <path class="coast" d="M455.0 0.0 L445.5 9.1 L445.1 5.5 L443.8 9.4 L439.6 7.8 L438.1 11.6 L437.0 9.4 L437.3 14.0 L435.5 11.9 L432.1 13.4 L432.1 15.0 L434.6 16.6 L429.4 19.6 L429.0 16.9 L427.3 15.4 L427.8 11.1 L425.4 9.1 L426.1 10.7 L425.0 12.6 L425.5 14.7 L424.1 15.7 L423.6 22.4 L425.9 23.1 L428.3 21.7 L424.2 26.5 L425.6 28.3 L426.2 26.7 L428.5 28.6 L429.3 26.6 L429.9 27.3 L430.2 29.0 L429.1 29.6 L430.2 34.5 L429.2 38.7 L425.0 39.8 L426.7 42.4 L428.0 42.5 L426.6 44.8 L424.4 58.4 L422.5 59.9 L406.2 61.7 L400.0 66.5 L399.0 63.7 L405.6 60.7 L405.6 58.9 L403.8 57.1 L404.2 58.9 L402.4 59.3 L401.8 57.6 L402.1 53.6 L404.4 52.3 L399.3 50.2 L394.8 53.7 L394.6 56.7 L398.1 59.5 L397.0 60.3 L397.8 62.7 L391.9 65.0 L391.4 68.6 L394.8 67.9 L396.5 66.2 L395.9 65.1 L398.7 65.9 L399.5 67.3 L397.6 69.3 L398.9 67.5 L398.1 66.2 L398.3 67.1 L396.7 66.9 L391.0 71.0 L391.8 69.3 L390.3 69.7 L390.6 71.3 L391.5 71.8 L389.3 72.7 L391.0 73.5 L390.3 77.9 L391.1 75.8 L397.0 70.0 L393.8 76.4 L385.4 85.5 L386.9 92.9 L385.2 93.7 L386.9 101.7 L383.4 111.6 L382.9 121.5 L384.2 125.0 L383.1 127.9 L378.9 133.7 L372.9 130.6 L366.3 131.6 L363.7 133.8 L360.7 140.5 L356.2 142.0 L357.8 143.7 L355.4 150.7 L355.7 167.0 L349.3 166.7 L348.7 168.8 L349.6 169.5 L345.1 171.1 L346.0 174.7 L341.6 174.4 L338.1 178.7 L338.6 181.3 L338.9 179.6 L340.6 181.0 L341.8 179.7 L345.7 179.9 L346.1 181.8 L348.8 182.0 L347.9 182.7 L349.0 185.8 L351.2 185.8 L350.2 189.9 L360.3 201.1 L361.9 208.3 L359.1 208.8 L358.9 212.1 L363.5 219.4 L363.9 222.0 L367.1 225.5 L375.4 231.1 L396.3 240.3 L404.4 241.9 L401.6 245.5 L402.8 247.2 L399.5 253.7 L397.8 253.3 L392.9 255.7 L390.8 254.9 L385.0 255.4 L383.8 254.9 L384.2 253.3 L382.1 249.7 L381.1 249.5 L382.5 251.9 L381.6 254.3 L377.4 251.6 L366.6 249.5 L360.5 251.7 L357.6 255.3 L349.5 253.1 L341.0 254.4 L338.9 256.7 L337.0 262.4 L331.5 268.8 L327.1 272.4 L321.9 273.5 L319.6 275.9 L307.3 281.5 L304.1 287.0 L293.8 294.4 L295.0 296.7 L286.7 302.0 L290.9 292.9 L288.8 287.8 L302.6 279.2 L306.8 278.6 L309.3 275.9 L311.5 276.0 L313.2 274.0 L311.6 271.0 L304.4 272.1 L300.2 274.2 L297.8 273.1 L283.6 273.9 L280.2 263.8 L282.2 262.4 L279.9 262.0 L279.9 263.1 L276.8 261.3 L261.5 260.4 L252.0 256.2 L250.6 257.5 L247.2 256.7 L245.4 255.7 L246.8 254.0 L245.5 253.3 L241.6 253.5 L239.6 256.7 L235.7 257.8 L232.1 261.3 L228.4 261.3 L226.5 259.9 L225.2 261.0 L222.7 256.2 L216.6 256.5 L212.5 259.9 L213.2 261.2 L212.2 261.8 L213.6 262.4 L208.4 265.3"/>
@@ -271,8 +285,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="coast" d="M231.4 267.3 L229.3 264.8 L225.7 263.8 L221.3 268.1 L220.7 272.1 L223.5 273.0 L225.7 275.6 L231.2 273.5 L231.4 268.6 L230.4 267.9 L231.4 267.3"/>
 <path class="coast" d="M436.8 15.7 L429.2 20.8 L436.3 17.0 L445.0 9.6 L436.8 15.7"/>
 <path class="coast" d="M1173.5 839.4 L1171.2 839.0 L1170.8 841.1 L1175.9 843.3 L1173.5 839.4"/>
-<path class="coast" d="M1174.1 826.9 L1173.8 822.8 L1167.6 813.0 L1165.4 812.7 L1164.7 813.5 L1165.9 815.5 L1167.8 816.4 L1166.4 818.3 L1163.8 817.5 L1164.5 820.3 L1161.8 822.3 L1166.5 831.0 L1169.2 832.5 L1174.1 826.9"/>
-<path class="coast" d="M1163.2 812.0 L1164.4 810.8 L1162.2 811.0 L1160.4 813.2 L1161.2 813.6 L1163.2 812.0"/>
 <path class="coast" d="M342.6 495.2 L341.1 495.4 L340.8 496.6 L344.6 496.4 L344.6 495.3 L342.6 495.2"/>
 <path class="coast" d="M327.4 476.3 L325.5 477.2 L325.2 478.7 L327.9 478.8 L327.4 476.3"/>
 <path class="coast" d="M314.9 450.0 L314.0 447.4 L312.3 446.7 L310.9 447.6 L312.7 450.8 L314.1 450.5 L314.0 451.9 L315.5 451.5 L314.9 450.0"/>
@@ -283,11 +295,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="coast" d="M345.8 281.2 L345.6 279.5 L344.3 278.9 L343.3 280.9 L345.8 281.2"/>
 <path class="coast" d="M1154.0 101.6 L1146.6 101.7 L1145.1 103.4 L1150.5 105.2 L1154.7 102.3 L1154.0 101.6"/>
 <path class="coast" d="M1159.9 27.0 L1159.9 24.4 L1158.3 17.8 L1156.7 18.6 L1156.7 21.8 L1158.4 26.6 L1159.9 28.0 L1159.9 27.0"/>
+<path class="coast" d="M1200.0 791.6 L1185.3 789.2 L1178.4 792.8 L1171.9 790.8 L1163.6 781.9 L1162.6 775.4 L1147.6 772.6 L1145.6 773.4 L1144.7 775.6 L1146.3 778.6 L1156.3 791.0 L1158.5 796.6 L1159.2 811.7 L1161.2 815.6 L1162.7 823.5 L1165.1 825.3 L1167.7 833.5 L1166.8 833.5"/>
+<path class="coast" d="M1200.0 786.9 L1198.0 787.5 L1198.3 788.8 L1200.0 788.9"/>
 </g>
 <path class="route" d="M361.6 381.3 L398.0 403.5 L410.5 417.1 L446.6 402.8 L429.6 390.9 L440.0 370.6 L464.0 375.6 L496.8 388.3 L516.5 391.9 L539.7 412.5 L572.0 421.3 L632.0 375.6 L624.6 415.1 L631.3 442.5 L652.0 456.8 L635.7 461.0 L652.8 457.4 L665.2 459.4 L688.0 463.6 L688.0 477.2 L686.4 476.1 L686.0 479.7 L726.0 497.5 L768.0 482.2 L782.0 513.7 L782.0 513.7 L760.0 533.0 L857.6 549.7 L880.0 599.0 L876.8 586.3 L876.8 586.3 L976.0 634.5 L1016.0 665.0 L1010.0 659.9 L1008.0 652.3 L1012.0 639.6 L1016.8 642.1 L1024.0 649.7 L1020.0 614.2 L1021.2 626.4 L1120.0 558.4 L1000.0 599.0 L996.0 583.7 L985.2 545.7 L973.1 502.6 L966.1 489.3 L976.0 441.6 L928.8 428.9 L900.0 345.2 L900.0 369.0 L892.0 345.2 L880.0 317.3 L892.0 309.6 L904.0 307.1 L908.0 299.5 L896.0 274.1 L860.0 289.3 L880.0 286.8 L848.0 294.4 L848.8 291.4 L844.0 274.1 L840.0 266.5 L836.0 258.9 L828.7 253.7 L836.0 261.4 L775.6 258.2 L744.0 253.8 L728.0 246.2 L755.1 254.6 L646.1 201.9 L643.2 202.0 L496.6 239.3 L496.8 239.1 L452.0 253.8 L449.3 247.0 L400.6 252.5 L399.0 253.1 L376.0 238.6 L358.3 255.3 L369.8 250.1 L352.0 228.4 L376.0 231.0 L360.0 223.3 L364.0 221.7 L307.4 287.0 L300.0 312.2 L316.0 319.8 L315.3 328.3 L318.0 327.4 L321.0 325.3 L328.0 337.6 L332.0 350.2 L327.4 348.6 L334.0 352.8 L328.0 357.9 L336.0 355.3 L344.0 345.2"/>
-<text class="sea" x="608.0" y="157.4" font-size="15">BLACK SEA</text>
-<text class="sea" x="248.0" y="385.8" font-size="12">AEGEAN</text>
-<text class="sea" x="536.0" y="609.1" font-size="13">MEDITERRANEAN SEA</text>
+<text class="sea" x="608.0" y="157.4" font-size="15" text-anchor="middle">BLACK SEA</text>
+<text class="sea" x="248.0" y="385.8" font-size="12" text-anchor="middle">AEGEAN</text>
+<text class="sea" x="536.0" y="609.1" font-size="13" text-anchor="middle">MEDITERRANEAN SEA</text>
+<text class="sea" x="1198.8" y="801.0" font-size="9" text-anchor="end">PERSIAN</text>
+<text class="sea" x="1198.8" y="809.1" font-size="9" text-anchor="end">GULF</text>
 <g class="context">
 <text class="ctx" x="322.0" y="352.8"><title>Gambrium and Palaegambrium — shown for context, not named by Xenophon. Gambrium and Palaegambrium are not named in the Anabasis; that Gorgion, son of Gongylus, held them is Hellenica III.1.6. Gorgion and his family are at 7.8.8.</title>Gambrium and Palaegambrium</text>
 <text class="ctx" x="136.8" y="322.9"><title>Larisa (Thessalian) — shown for context, not named by Xenophon. Xenophon calls Aristippus, Menon&#x27;s patron, &#x27;the Thessalian&#x27; only (1.1.10); that he was of Larisa is Dakyns&#x27; footnote (3) to I.1. The city is here for that context.</title>Larisa (Thessalian)</text>
@@ -476,40 +492,40 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="71">Last city of Phrygia; 3-day halt.</text>
 </g>
 </g>
-<g id="lycaonia" class="mk on recon" transform="translate(572.0,421.3)" tabindex="0">
+<g id="lycaonia" class="mk people enc on" transform="translate(572.0,421.3)" tabindex="0">
 <title>Lycaonia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Lycaonia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">LYCAONIA</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#lycaonia"><text x="10" y="15" class="name">Lycaonia</text></a>
 <text x="10" y="32" class="dim">region · Konya/Karaman plateau, Turkiye</text>
 <text x="10" y="45" class="dim">37.700, 33.300 · regional centre</text>
-<a href="anabasis.html#1.2.15"><text x="10" y="58" class="k">I · The army passed here · 1.2.15</text></a>
-<text x="10" y="71">5 stages / 30 parasangs; Cyrus gives it over</text>
-<text x="10" y="84">to plunder as hostile country.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="71" class="k">I · The army passed here · 1.2.15</text></a>
+<text x="10" y="84">5 stages / 30 parasangs; Cyrus gives it over</text>
+<text x="10" y="97">to plunder as hostile country.</text>
 </g>
 </g>
-<g id="cappadocia" class="mk on recon" transform="translate(632.0,375.6)" tabindex="0">
+<g id="cappadocia" class="mk people enc on" transform="translate(632.0,375.6)" tabindex="0">
 <title>Cappadocia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Cappadocia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-45.3" y="-9.1" width="90.6" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">CAPPADOCIA</text>
+<rect class="hit" x="-45.3" y="-9.1" width="90.6" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#cappadocia"><text x="10" y="15" class="name">Cappadocia</text></a>
 <text x="10" y="32" class="dim">region · Nevsehir/Nigde region, Turkiye</text>
 <text x="10" y="45" class="dim">38.600, 34.800 · regional centre</text>
-<a href="anabasis.html#1.2.15"><text x="10" y="58" class="k">I · The army passed here · 1.2.15</text></a>
-<text x="10" y="71">4 stages / 25 parasangs to Dana.</text>
-<a href="anabasis.html#1.2.15"><text x="10" y="84" class="k">I · Mentioned only · 1.2.15, 1.9.5</text></a>
-<text x="10" y="97">Part of the command Cyrus receives; Epyaxa is</text>
-<text x="10" y="110">escorted home through it.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="71" class="k">I · The army passed here · 1.2.15</text></a>
+<text x="10" y="84">4 stages / 25 parasangs to Dana.</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="97" class="k">I · Mentioned only · 1.2.15, 1.9.5</text></a>
+<text x="10" y="110">Part of the command Cyrus receives; Epyaxa is</text>
+<text x="10" y="123">escorted home through it.</text>
 </g>
 </g>
 <g id="dana" class="mk on" transform="translate(624.6,415.1)" tabindex="0">
@@ -548,28 +564,46 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">abandoned.</text>
 </g>
 </g>
-<g id="cilicia" class="mk on recon" transform="translate(652.0,456.8)" tabindex="0">
+<g id="cilicia" class="mk people enc on" transform="translate(652.0,443.8)" tabindex="0">
 <title>Cilicia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Cilicia</text>
-<circle class="hit" r="9"/>
+<path class="area" d="M-41.0 34.0 L-29.8 24.8 L-21.2 22.3 L1.8 36.3 L5.8 33.5 L9.2 34.2 L7.6 32.6 L13.0 33.2 L15.8 27.9 L12.4 30.9 L12.9 29.2 L16.4 27.2 L11.2 29.0 L12.3 26.2 L20.2 24.4 L27.4 17.3 L30.4 17.2 L36.0 23.9 L36.0 32.2 L36.0 33.3 L40.8 20.6 L40.0 7.9 L32.0 -7.3 L18.0 -12.4 L2.0 -5.3 L-10.0 0.3 L-20.7 -1.4 L-27.2 12.0 L-34.0 23.2 L-41.0 34.0Z"/>
+<rect class="ring" x="-32.3" y="-9.1" width="64.7" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">CILICIA</text>
+<rect class="hit" x="-32.3" y="-9.1" width="64.7" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="187" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="421" rx="2"/>
 <a href="provenance.html#cilicia"><text x="10" y="15" class="name">Cilicia</text></a>
 <text x="10" y="32" class="dim">region · Cukurova, Turkiye</text>
 <text x="10" y="45" class="dim">37.000, 35.300 · regional centre</text>
-<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · The army passed here · 1.2.21</text></a>
-<text x="10" y="71">Great fertile plain with sesame, millet, wheat</text>
-<text x="10" y="84">and barley, ringed by mountains.</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="97" class="k">I · Home of Syennesis · 1.2.10</text></a>
-<text x="10" y="110">King of Cilicia.</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="123" class="k">I · Home of Epyaxa · 1.2.10</text></a>
-<text x="10" y="136">Queen, wife of Syennesis.</text>
-<a href="anabasis.html#1.4"><text x="10" y="149" class="k">I · Troops from here · 1.4</text></a>
-<text x="10" y="162">Cilician warships under Syennesis join the</text>
-<text x="10" y="175">fleet at Issus.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<text x="10" y="71" class="k">Extent, argued</text>
+<text x="10" y="84">The Cilicia Xenophon crossed is the plain he</text>
+<text x="10" y="97">describes: the Cukurova, closed by the Taurus</text>
+<text x="10" y="110">to the north and west, the Amanus to the east</text>
+<text x="10" y="123">and the sea to the south, entered by the</text>
+<text x="10" y="136">Cilician Gates and left by the Gates of</text>
+<text x="10" y="149">Cilicia and Syria, both places in the dataset</text>
+<text x="10" y="162">and vertices of this ring. The mountain front</text>
+<text x="10" y="175">between the two Gates is traced by hand along</text>
+<text x="10" y="188">the foot of the ranges; Rough Cilicia west of</text>
+<text x="10" y="201">the Lamos is not included because the text</text>
+<text x="10" y="214">never goes there.</text>
+<text x="10" y="227" class="dim">Source: Xenophon, Anabasis 1.2.22 (the plain</text>
+<text x="10" y="240" class="dim">shut in on all sides by a lofty wall of</text>
+<text x="10" y="253" class="dim">mountains from sea to sea), 1.2.21 (the</text>
+<text x="10" y="266" class="dim">Cilician Gates), 1.4.4 (the Gates of Cilicia</text>
+<text x="10" y="279" class="dim">and Syria); the sea side is the basemap coast</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="292" class="k">I · The army passed here · 1.2.21</text></a>
+<text x="10" y="305">Great fertile plain with sesame, millet, wheat</text>
+<text x="10" y="318">and barley, ringed by mountains.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="331" class="k">I · Home of Syennesis · 1.2.10</text></a>
+<text x="10" y="344">King of Cilicia.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="357" class="k">I · Home of Epyaxa · 1.2.10</text></a>
+<text x="10" y="370">Queen, wife of Syennesis.</text>
+<a href="anabasis.html#1.4"><text x="10" y="383" class="k">I · Troops from here · 1.4</text></a>
+<text x="10" y="396">Cilician warships under Syennesis join the</text>
+<text x="10" y="409">fleet at Issus.</text>
 </g>
 </g>
 <g id="tarsus" class="mk on anchor" transform="translate(635.7,461.0)" tabindex="0">
@@ -766,23 +800,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="136">the return march.</text>
 </g>
 </g>
-<g id="syria" class="mk on recon" transform="translate(760.0,533.0)" tabindex="0">
+<g id="syria" class="mk people enc on" transform="translate(760.0,533.0)" tabindex="0">
 <title>Syria</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Syria</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">SYRIA</text>
+<rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#syria"><text x="10" y="15" class="name">Syria</text></a>
 <text x="10" y="32" class="dim">region · northern Syria</text>
 <text x="10" y="45" class="dim">35.500, 38.000 · regional centre</text>
-<a href="anabasis.html#1.4.16"><text x="10" y="58" class="k">I · The army passed here · 1.4.16</text></a>
-<text x="10" y="71">9 stages / 50 parasangs through it to the</text>
-<text x="10" y="84">Araxes.</text>
-<a href="anabasis.html#1.4.8"><text x="10" y="97" class="k">I · Home of Belesys · 1.4.8</text></a>
-<text x="10" y="110">Governor of Syria.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.4.16"><text x="10" y="71" class="k">I · The army passed here · 1.4.16</text></a>
+<text x="10" y="84">9 stages / 50 parasangs through it to the</text>
+<text x="10" y="97">Araxes.</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="110" class="k">I · Home of Belesys · 1.4.8</text></a>
+<text x="10" y="123">Governor of Syria.</text>
 </g>
 </g>
 <g id="araxes_river_syria" class="mk on recon" transform="translate(857.6,549.7)" tabindex="0">
@@ -803,22 +837,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">provision.</text>
 </g>
 </g>
-<g id="arabia" class="mk on recon" transform="translate(880.0,599.0)" tabindex="0">
+<g id="arabia" class="mk people enc on" transform="translate(880.0,599.0)" tabindex="0">
 <title>Arabia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Arabia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-28.0" y="-9.1" width="56.0" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">ARABIA</text>
+<rect class="hit" x="-28.0" y="-9.1" width="56.0" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#arabia"><text x="10" y="15" class="name">Arabia</text></a>
 <text x="10" y="32" class="dim">region · Syrian/Mesopotamian desert steppe</text>
 <text x="10" y="45" class="dim">34.200, 41.000 · regional centre</text>
-<a href="anabasis.html#1.5.1"><text x="10" y="58" class="k">I · The army passed here · 1.5.1</text></a>
-<text x="10" y="71">5 stages / 35 parasangs through level desert</text>
-<text x="10" y="84">of wormwood and aromatic shrubs; wild asses,</text>
-<text x="10" y="97">ostriches, bustards and gazelles.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.5.1"><text x="10" y="71" class="k">I · The army passed here · 1.5.1</text></a>
+<text x="10" y="84">5 stages / 35 parasangs through level desert</text>
+<text x="10" y="97">of wormwood and aromatic shrubs; wild asses,</text>
+<text x="10" y="110">ostriches, bustards and gazelles.</text>
 </g>
 </g>
 <g id="mascas_river" class="mk on recon" transform="translate(876.8,586.3)" tabindex="0">
@@ -875,21 +909,21 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="110">famine prices.</text>
 </g>
 </g>
-<g id="babylonia" class="mk on recon" transform="translate(1016.0,665.0)" tabindex="0">
+<g id="babylonia" class="mk people enc on" transform="translate(1016.0,639.0)" tabindex="0">
 <title>Babylonia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Babylonia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-41.0" y="-9.1" width="82.0" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">BABYLONIA</text>
+<rect class="hit" x="-41.0" y="-9.1" width="82.0" height="13.5"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#babylonia"><text x="10" y="15" class="name">Babylonia</text></a>
 <text x="10" y="32" class="dim">region · central Iraq</text>
 <text x="10" y="45" class="dim">32.900, 44.400 · regional centre</text>
-<a href="anabasis.html#1.7.1"><text x="10" y="58" class="k">I · The army passed here · 1.7.1</text></a>
-<text x="10" y="71">Entered after 3 stages / 12 parasangs; the</text>
-<text x="10" y="84">midnight review of the army.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.7.1"><text x="10" y="71" class="k">I · The army passed here · 1.7.1</text></a>
+<text x="10" y="84">Entered after 3 stages / 12 parasangs; the</text>
+<text x="10" y="97">midnight review of the army.</text>
 </g>
 </g>
 <g id="kings_ditch" class="mk on recon" transform="translate(1010.0,659.9)" tabindex="0">
@@ -1035,26 +1069,26 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="149">with a relief force from Susa and Ecbatana.</text>
 </g>
 </g>
-<g id="media" class="mk on recon" transform="translate(1120.0,558.4)" tabindex="0">
+<g id="media" class="mk people enc on" transform="translate(1120.0,558.4)" tabindex="0">
 <title>Media</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Media</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">MEDIA</text>
+<rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#media"><text x="10" y="15" class="name">Media</text></a>
 <text x="10" y="32" class="dim">region · northwestern Iran / eastern Iraq</text>
 <text x="10" y="45" class="dim">35.000, 47.000 · regional centre</text>
-<a href="anabasis.html#2.4.27"><text x="10" y="58" class="k">II · The army passed here · 2.4.27</text></a>
-<text x="10" y="71">6 stages / 30 parasangs through deserted</text>
-<text x="10" y="84">country to the villages of Parysatis,</text>
-<text x="10" y="97">plundered by the Greeks at Tissaphernes&#x27;</text>
-<text x="10" y="110">invitation.</text>
-<a href="anabasis.html#3.4.3"><text x="10" y="123" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
-<text x="10" y="136">The Medes as former rulers, dispossessed by</text>
-<text x="10" y="149">the Persians; Medea their queen at Mespila.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#2.4.27"><text x="10" y="71" class="k">II · The army passed here · 2.4.27</text></a>
+<text x="10" y="84">6 stages / 30 parasangs through deserted</text>
+<text x="10" y="97">country to the villages of Parysatis,</text>
+<text x="10" y="110">plundered by the Greeks at Tissaphernes&#x27;</text>
+<text x="10" y="123">invitation.</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="136" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
+<text x="10" y="149">The Medes as former rulers, dispossessed by</text>
+<text x="10" y="162">the Persians; Medea their queen at Mespila.</text>
 </g>
 </g>
 <g id="villages_of_parysatis" class="mk on recon" transform="translate(1000.0,599.0)" tabindex="0">
@@ -1152,27 +1186,53 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="110">Medea when the Medes lost their empire.</text>
 </g>
 </g>
-<g id="carduchia" class="mk on recon" transform="translate(976.0,441.6)" tabindex="0">
+<g id="carduchia" class="mk people enc on" transform="translate(976.0,441.6)" tabindex="0">
 <title>Country of the Carduchi</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Carduchi</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(-262,-14)">
-<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<path class="area" d="M-61.6 -14.9 L-54.9 -6.7 L-48.3 -2.5 L-47.1 0.6 L-41.9 3.7 L-40.9 12.0 L-28.0 7.6 L-12.0 5.1 L2.0 5.1 L8.8 1.0 L15.2 -12.7 L22.0 -25.4 L6.0 -35.5 L-14.0 -33.0 L-32.0 -24.4 L-47.2 -12.7 L-61.6 -14.9Z"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">CARDUCHI</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
+<g class="tip" transform="translate(-262,-98.61833884525777)">
+<rect class="bridge" x="248" y="86.61833884525777" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="512" rx="2"/>
 <a href="provenance.html#carduchia"><text x="10" y="15" class="name">Country of the Carduchi</text></a>
 <text x="10" y="32" class="dim">Carduchians, Kurds</text>
 <text x="10" y="45" class="dim">region · Hakkari / Sirnak mountains, Turkiye</text>
 <text x="10" y="58" class="dim">37.300, 43.400 · regional centre</text>
-<a href="anabasis.html#4.1.6"><text x="10" y="71" class="k">IV · The army passed here · 4.1.6, 4.3.1</text></a>
-<text x="10" y="84">Seven days of continuous fighting through the</text>
-<text x="10" y="97">mountains, worse than anything the King&#x27;s</text>
-<text x="10" y="110">forces inflicted.</text>
-<a href="anabasis.html#3.5.12"><text x="10" y="123" class="k">III · Mentioned only · 3.5.12, 3.5.17</text></a>
-<text x="10" y="136">Described to the Greeks as independent,</text>
-<text x="10" y="149">hostile to the King, and destroyers of a royal</text>
-<text x="10" y="162">army of 120,000.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<text x="10" y="84" class="k">Extent, argued</text>
+<text x="10" y="97">The mountain block between the Tigris, which</text>
+<text x="10" y="110">the army left below the mountains near Cizre,</text>
+<text x="10" y="123">and the Centrites (Botan), which it crossed</text>
+<text x="10" y="136">into Armenia after seven days: the west side</text>
+<text x="10" y="149">follows the basemap&#x27;s Tigris from the Botan</text>
+<text x="10" y="162">confluence past Cizre, the north side runs</text>
+<text x="10" y="175">from the confluence through the dataset&#x27;s</text>
+<text x="10" y="188">crossing point on the Centrites and on up the</text>
+<text x="10" y="201">Botan valley, both traced by hand, and the</text>
+<text x="10" y="214">south side is the mountain front above the</text>
+<text x="10" y="227">Tigris plain. The east side is not in the</text>
+<text x="10" y="240">text: the ring is closed at the upper Great</text>
+<text x="10" y="253">Zab, the conventional limit of the Carduchi</text>
+<text x="10" y="266">(Gordyene), and that side is a convention, not</text>
+<text x="10" y="279">an argument. The dataset&#x27;s centroid at Hakkari</text>
+<text x="10" y="292">lies inside.</text>
+<text x="10" y="305" class="dim">Source: Xenophon, Anabasis 3.5.15-17 (the road</text>
+<text x="10" y="318" class="dim">north through the mountains leads to the</text>
+<text x="10" y="331" class="dim">Carduchians, and beyond them Armenia), 4.1.2-3</text>
+<text x="10" y="344" class="dim">(the army leaves the Tigris for the Carduchian</text>
+<text x="10" y="357" class="dim">mountains), 4.3.1-2 (the Centrites the</text>
+<text x="10" y="370" class="dim">frontier river with Armenia; seven days</text>
+<text x="10" y="383" class="dim">through the country); the Tigris side is the</text>
+<text x="10" y="396" class="dim">basemap river</text>
+<a href="anabasis.html#4.1.6"><text x="10" y="409" class="k">IV · The army passed here · 4.1.6, 4.3.1</text></a>
+<text x="10" y="422">Seven days of continuous fighting through the</text>
+<text x="10" y="435">mountains, worse than anything the King&#x27;s</text>
+<text x="10" y="448">forces inflicted.</text>
+<a href="anabasis.html#3.5.12"><text x="10" y="461" class="k">III · Mentioned only · 3.5.12, 3.5.17</text></a>
+<text x="10" y="474">Described to the Greeks as independent,</text>
+<text x="10" y="487">hostile to the King, and destroyers of a royal</text>
+<text x="10" y="500">army of 120,000.</text>
 </g>
 </g>
 <g id="centrites_river" class="mk on" transform="translate(928.8,428.9)" tabindex="0">
@@ -1195,23 +1255,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="123">ahead.</text>
 </g>
 </g>
-<g id="armenia" class="mk on recon" transform="translate(900.0,345.2)" tabindex="0">
+<g id="armenia" class="mk people enc on" transform="translate(900.0,345.2)" tabindex="0">
 <title>Armenia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Armenia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-32.3" y="-9.1" width="64.7" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">ARMENIA</text>
+<rect class="hit" x="-32.3" y="-9.1" width="64.7" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#armenia"><text x="10" y="15" class="name">Armenia</text></a>
 <text x="10" y="32" class="dim">region · eastern Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">39.200, 41.500 · regional centre</text>
-<a href="anabasis.html#4.3.1"><text x="10" y="58" class="k">IV · The army passed here · 4.3.1, 4.4.1, 4.5.1</text></a>
-<text x="10" y="71">Crossed in deep snow and north wind; the</text>
-<text x="10" y="84">satrap Orontas and the truce with Tiribazus.</text>
-<a href="anabasis.html#4.5.5"><text x="10" y="97" class="k">IV · Home of the village chief (comarch) · 4.5.5</text></a>
-<text x="10" y="110">Armenian headman taken as guide.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.3.1"><text x="10" y="71" class="k">IV · The army passed here · 4.3.1, 4.4.1, 4.5.1</text></a>
+<text x="10" y="84">Crossed in deep snow and north wind; the</text>
+<text x="10" y="97">satrap Orontas and the truce with Tiribazus.</text>
+<a href="anabasis.html#4.5.5"><text x="10" y="110" class="k">IV · Home of the village chief (comarch) · 4.5.5</text></a>
+<text x="10" y="123">Armenian headman taken as guide.</text>
 </g>
 </g>
 <g id="teleboas_river" class="mk on recon" transform="translate(900.0,369.0)" tabindex="0">
@@ -1300,63 +1360,63 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">confused with the Colchian Phasis.</text>
 </g>
 </g>
-<g id="phasiani" class="mk on recon" transform="translate(908.0,299.5)" tabindex="0">
+<g id="phasiani" class="mk people enc on" transform="translate(908.0,299.5)" tabindex="0">
 <title>Country of the Phasiani</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Phasiani</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">PHASIANI</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#phasiani"><text x="10" y="15" class="name">Country of the Phasiani</text></a>
 <text x="10" y="32" class="dim">Phasianians</text>
 <text x="10" y="45" class="dim">people/territory · upper Aras valley, Turkiye</text>
 <text x="10" y="58" class="dim">40.100, 41.700 · regional centre</text>
-<a href="anabasis.html#4.6.2"><text x="10" y="71" class="k">IV · The army passed here · 4.6.2</text></a>
-<text x="10" y="84">With Chalybes and Taochi, holds the pass;</text>
-<text x="10" y="97">outflanked by the night march over the</text>
-<text x="10" y="110">heights.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.6.2"><text x="10" y="84" class="k">IV · The army passed here · 4.6.2</text></a>
+<text x="10" y="97">With Chalybes and Taochi, holds the pass;</text>
+<text x="10" y="110">outflanked by the night march over the</text>
+<text x="10" y="123">heights.</text>
 </g>
 </g>
-<g id="taochi" class="mk on recon" transform="translate(896.0,274.1)" tabindex="0">
+<g id="taochi" class="mk people enc on" transform="translate(896.0,274.1)" tabindex="0">
 <title>Country of the Taochi</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Taochi</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-28.0" y="-9.1" width="56.0" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">TAOCHI</text>
+<rect class="hit" x="-28.0" y="-9.1" width="56.0" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#taochi"><text x="10" y="15" class="name">Country of the Taochi</text></a>
 <text x="10" y="32" class="dim">Taochians</text>
 <text x="10" y="45" class="dim">people/territory · Tortum / Yusufeli area, Turkiye</text>
 <text x="10" y="58" class="dim">40.600, 41.400 · regional centre</text>
-<a href="anabasis.html#4.7.1"><text x="10" y="71" class="k">IV · The army passed here · 4.7.1</text></a>
-<text x="10" y="84">5 stages / 30 parasangs; the storming of the</text>
-<text x="10" y="97">hilltop stronghold where the defenders throw</text>
-<text x="10" y="110">their children and themselves from the cliff.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.7.1"><text x="10" y="84" class="k">IV · The army passed here · 4.7.1</text></a>
+<text x="10" y="97">5 stages / 30 parasangs; the storming of the</text>
+<text x="10" y="110">hilltop stronghold where the defenders throw</text>
+<text x="10" y="123">their children and themselves from the cliff.</text>
 </g>
 </g>
-<g id="chalybes" class="mk on recon" transform="translate(860.0,289.3)" tabindex="0">
+<g id="chalybes" class="mk people enc on" transform="translate(860.0,315.3)" tabindex="0">
 <title>Country of the Chalybes</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Chalybes</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">CHALYBES</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#chalybes"><text x="10" y="15" class="name">Country of the Chalybes</text></a>
 <text x="10" y="32" class="dim">people/territory · Bayburt / Gumushane uplands, Turkiye</text>
 <text x="10" y="45" class="dim">40.300, 40.500 · regional centre</text>
-<a href="anabasis.html#4.7.13"><text x="10" y="58" class="k">IV · The army passed here · 4.7.13</text></a>
-<text x="10" y="71">7 stages / 50 parasangs through the bravest</text>
-<text x="10" y="84">people met; linen corselets, long spears, they</text>
-<text x="10" y="97">cut off the heads of the fallen.</text>
-<a href="anabasis.html#5.5.1"><text x="10" y="110" class="k">V · The army passed here · 5.5.1</text></a>
-<text x="10" y="123">A second Chalybes, few and subject to the</text>
-<text x="10" y="136">Mossynoeci, living by ironworking.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.7.13"><text x="10" y="71" class="k">IV · The army passed here · 4.7.13</text></a>
+<text x="10" y="84">7 stages / 50 parasangs through the bravest</text>
+<text x="10" y="97">people met; linen corselets, long spears, they</text>
+<text x="10" y="110">cut off the heads of the fallen.</text>
+<a href="anabasis.html#5.5.1"><text x="10" y="123" class="k">V · The army passed here · 5.5.1</text></a>
+<text x="10" y="136">A second Chalybes, few and subject to the</text>
+<text x="10" y="149">Mossynoeci, living by ironworking.</text>
 </g>
 </g>
 <g id="harpasus_river" class="mk on recon" transform="translate(880.0,286.8)" tabindex="0">
@@ -1376,22 +1436,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">Scythini.</text>
 </g>
 </g>
-<g id="scythini" class="mk on recon" transform="translate(848.0,294.4)" tabindex="0">
+<g id="scythini" class="mk people enc on" transform="translate(887.7,287.4)" tabindex="0">
 <title>Country of the Scythini</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Scythini</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">SCYTHINI</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#scythini"><text x="10" y="15" class="name">Country of the Scythini</text></a>
 <text x="10" y="32" class="dim">Scythenians</text>
 <text x="10" y="45" class="dim">people/territory · Bayburt / Gumushane region, Turkiye</text>
 <text x="10" y="58" class="dim">40.200, 40.200 · regional centre</text>
-<a href="anabasis.html#4.7.13"><text x="10" y="71" class="k">IV · The army passed here · 4.7.13</text></a>
-<text x="10" y="84">4 stages / 20 parasangs over a plain to</text>
-<text x="10" y="97">villages; 3-day rest with plentiful supplies.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.7.13"><text x="10" y="84" class="k">IV · The army passed here · 4.7.13</text></a>
+<text x="10" y="97">4 stages / 20 parasangs over a plain to</text>
+<text x="10" y="110">villages; 3-day rest with plentiful supplies.</text>
 </g>
 </g>
 <g id="gymnias" class="mk on recon" transform="translate(848.8,291.4)" tabindex="0">
@@ -1441,41 +1501,41 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="162">raised there.</text>
 </g>
 </g>
-<g id="macrones" class="mk on recon" transform="translate(840.0,266.5)" tabindex="0">
+<g id="macrones" class="mk people enc on" transform="translate(840.0,240.5)" tabindex="0">
 <title>Country of the Macrones</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Macrones</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<a href="provenance.html#macrones"><text x="10" y="15" class="name">Country of the Macrones</text></a>
-<text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
-<text x="10" y="45" class="dim">40.750, 40.000 · regional centre</text>
-<a href="anabasis.html#4.8.1"><text x="10" y="58" class="k">IV · The army passed here · 4.8.1, 4.8.5</text></a>
-<text x="10" y="71">Passage negotiated by a soldier who had been a</text>
-<text x="10" y="84">slave at Athens and spoke their language;</text>
-<text x="10" y="97">spears exchanged as pledges.</text>
-</g>
-</g>
-<g id="colchis" class="mk on recon" transform="translate(836.0,258.9)" tabindex="0">
-<title>Country of the Colchians</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Colchians</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">MACRONES</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#macrones"><text x="10" y="15" class="name">Country of the Macrones</text></a>
+<text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
+<text x="10" y="45" class="dim">40.750, 40.000 · regional centre</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.8.1"><text x="10" y="71" class="k">IV · The army passed here · 4.8.1, 4.8.5</text></a>
+<text x="10" y="84">Passage negotiated by a soldier who had been a</text>
+<text x="10" y="97">slave at Athens and spoke their language;</text>
+<text x="10" y="110">spears exchanged as pledges.</text>
+</g>
+</g>
+<g id="colchis" class="mk people enc on" transform="translate(792.0,265.9)" tabindex="0">
+<title>Country of the Colchians</title>
+<rect class="ring" x="-41.0" y="-9.1" width="82.0" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">COLCHIANS</text>
+<rect class="hit" x="-41.0" y="-9.1" width="82.0" height="13.5"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#colchis"><text x="10" y="15" class="name">Country of the Colchians</text></a>
 <text x="10" y="32" class="dim">Colchians</text>
 <text x="10" y="45" class="dim">people/territory · eastern Pontic coast, Turkiye/Georgia</text>
 <text x="10" y="58" class="dim">40.900, 39.900 · regional centre</text>
-<a href="anabasis.html#4.8.5"><text x="10" y="71" class="k">IV · The army passed here · 4.8.5, 4.8.16, 4.8.22</text></a>
-<text x="10" y="84">Defeated on the mountain by the advance in</text>
-<text x="10" y="97">separate companies; then the villages whose</text>
-<text x="10" y="110">honey drives the soldiers mad for a day.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#4.8.5"><text x="10" y="84" class="k">IV · The army passed here · 4.8.5, 4.8.16, 4.8.22</text></a>
+<text x="10" y="97">Defeated on the mountain by the advance in</text>
+<text x="10" y="110">separate companies; then the villages whose</text>
+<text x="10" y="123">honey drives the soldiers mad for a day.</text>
 </g>
 </g>
 <g id="trapezus" class="mk on anchor" transform="translate(828.7,253.7)" tabindex="0">
@@ -1499,22 +1559,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="136">for the Mossynoeci.</text>
 </g>
 </g>
-<g id="drilae" class="mk on recon" transform="translate(836.0,261.4)" tabindex="0">
+<g id="drilae" class="mk people enc on" transform="translate(836.0,222.4)" tabindex="0">
 <title>Country of the Drilae</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Drilae</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-28.0" y="-9.1" width="56.0" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">DRILAE</text>
+<rect class="hit" x="-28.0" y="-9.1" width="56.0" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#drilae"><text x="10" y="15" class="name">Country of the Drilae</text></a>
 <text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.850, 39.900 · reconstructed</text>
-<a href="anabasis.html#5.2.1"><text x="10" y="58" class="k">V · The army passed here · 5.2.1</text></a>
-<text x="10" y="71">The most warlike people of the Pontus; their</text>
-<text x="10" y="84">stronghold stormed and burnt on a plundering</text>
-<text x="10" y="97">raid from Trapezus.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#5.2.1"><text x="10" y="71" class="k">V · The army passed here · 5.2.1</text></a>
+<text x="10" y="84">The most warlike people of the Pontus; their</text>
+<text x="10" y="97">stronghold stormed and burnt on a plundering</text>
+<text x="10" y="110">raid from Trapezus.</text>
 </g>
 </g>
 <g id="cerasus" class="mk on" transform="translate(775.6,258.2)" tabindex="0">
@@ -1535,43 +1595,43 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">and the killing of the Cerasuntine envoys.</text>
 </g>
 </g>
-<g id="mossynoeci" class="mk on recon" transform="translate(744.0,253.8)" tabindex="0">
+<g id="mossynoeci" class="mk people enc on" transform="translate(744.0,253.8)" tabindex="0">
 <title>Country of the Mossynoeci</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Mossynoeci</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-45.3" y="-9.1" width="90.6" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">MOSSYNOECI</text>
+<rect class="hit" x="-45.3" y="-9.1" width="90.6" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#mossynoeci"><text x="10" y="15" class="name">Country of the Mossynoeci</text></a>
 <text x="10" y="32" class="dim">Mossynoecians</text>
 <text x="10" y="45" class="dim">people/territory · coast west of Giresun, Turkiye</text>
 <text x="10" y="58" class="dim">41.000, 37.600 · regional centre</text>
-<a href="anabasis.html#5.4.1"><text x="10" y="71" class="k">V · The army passed here · 5.4.1, 5.4.23</text></a>
-<text x="10" y="84">Alliance with one faction against the other;</text>
-<text x="10" y="97">the wooden towers, the fattened children, the</text>
-<text x="10" y="110">public acts Xenophon calls the strangest</text>
-<text x="10" y="123">customs met on the march.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#5.4.1"><text x="10" y="84" class="k">V · The army passed here · 5.4.1, 5.4.23</text></a>
+<text x="10" y="97">Alliance with one faction against the other;</text>
+<text x="10" y="110">the wooden towers, the fattened children, the</text>
+<text x="10" y="123">public acts Xenophon calls the strangest</text>
+<text x="10" y="136">customs met on the march.</text>
 </g>
 </g>
-<g id="tibareni" class="mk on recon" transform="translate(728.0,246.2)" tabindex="0">
+<g id="tibareni" class="mk people enc on" transform="translate(728.0,233.2)" tabindex="0">
 <title>Country of the Tibareni</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Tibareni</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">TIBARENI</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#tibareni"><text x="10" y="15" class="name">Country of the Tibareni</text></a>
 <text x="10" y="32" class="dim">Tibarenians</text>
 <text x="10" y="45" class="dim">people/territory · coast near Unye, Turkiye</text>
 <text x="10" y="58" class="dim">41.150, 37.200 · regional centre</text>
-<a href="anabasis.html#5.5.1"><text x="10" y="71" class="k">V · The army passed here · 5.5.1, 5.5.2</text></a>
-<text x="10" y="84">Level, easy country; the Greeks accept gifts</text>
-<text x="10" y="97">and pass through peacefully after the omens</text>
-<text x="10" y="110">forbid attack.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#5.5.1"><text x="10" y="84" class="k">V · The army passed here · 5.5.1, 5.5.2</text></a>
+<text x="10" y="97">Level, easy country; the Greeks accept gifts</text>
+<text x="10" y="110">and pass through peacefully after the omens</text>
+<text x="10" y="123">forbid attack.</text>
 </g>
 </g>
 <g id="cotyora" class="mk on" transform="translate(755.1,254.6)" tabindex="0">
@@ -1666,23 +1726,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">Cerberus; the anchor-mark shown there.</text>
 </g>
 </g>
-<g id="bithynian_thrace" class="mk on recon" transform="translate(452.0,253.8)" tabindex="0">
+<g id="bithynian_thrace" class="mk people enc on" transform="translate(452.0,240.8)" tabindex="0">
 <title>Bithynian Thrace</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Bithynian Thrace</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-71.2" y="-9.1" width="142.4" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">BITHYNIAN THRACE</text>
+<rect class="hit" x="-71.2" y="-9.1" width="142.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
 <a href="provenance.html#bithynian_thrace"><text x="10" y="15" class="name">Bithynian Thrace</text></a>
 <text x="10" y="32" class="dim">Asiatic Thrace</text>
 <text x="10" y="45" class="dim">region · Bithynia, northwest Turkiye</text>
 <text x="10" y="58" class="dim">41.000, 30.300 · regional centre</text>
-<a href="anabasis.html#6.3.1"><text x="10" y="71" class="k">VI · The army passed here · 6.3.1, 6.3.10, 6.4.1</text></a>
-<text x="10" y="84">Plundered by the divided army; the Arcadians</text>
-<text x="10" y="97">besieged on a hill and rescued by Xenophon&#x27;s</text>
-<text x="10" y="110">force.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#6.3.1"><text x="10" y="84" class="k">VI · The army passed here · 6.3.1, 6.3.10, 6.4.1</text></a>
+<text x="10" y="97">Plundered by the divided army; the Arcadians</text>
+<text x="10" y="110">besieged on a hill and rescued by Xenophon&#x27;s</text>
+<text x="10" y="123">force.</text>
 </g>
 </g>
 <g id="calpe" class="mk on" transform="translate(449.3,247.0)" tabindex="0">
@@ -1793,57 +1853,57 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">Passed on the Thracian coast march.</text>
 </g>
 </g>
-<g id="thynians" class="mk on recon" transform="translate(352.0,228.4)" tabindex="0">
+<g id="thynians" class="mk people enc on" transform="translate(352.0,228.4)" tabindex="0">
 <title>Country of the Thynians</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Thynians</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-36.7" y="-9.1" width="73.3" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">THYNIANS</text>
+<rect class="hit" x="-36.7" y="-9.1" width="73.3" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#thynians"><text x="10" y="15" class="name">Country of the Thynians</text></a>
 <text x="10" y="32" class="dim">Thynians</text>
 <text x="10" y="45" class="dim">people/territory · inland Thrace, Turkiye</text>
 <text x="10" y="58" class="dim">41.500, 27.800 · regional centre</text>
-<a href="anabasis.html#7.2.21"><text x="10" y="71" class="k">VII · The army passed here · 7.2.21, 7.4.12</text></a>
-<text x="10" y="84">Raided in Seuthes&#x27; campaign; the night attack</text>
-<text x="10" y="97">on the Greek quarters in the plain.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#7.2.21"><text x="10" y="84" class="k">VII · The army passed here · 7.2.21, 7.4.12</text></a>
+<text x="10" y="97">Raided in Seuthes&#x27; campaign; the night attack</text>
+<text x="10" y="110">on the Greek quarters in the plain.</text>
 </g>
 </g>
-<g id="delta_of_thrace" class="mk on recon" transform="translate(376.0,231.0)" tabindex="0">
+<g id="delta_of_thrace" class="mk people enc on" transform="translate(376.0,205.0)" tabindex="0">
 <title>The Delta of Thrace</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">The Delta of Thrace</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#delta_of_thrace"><text x="10" y="15" class="name">The Delta of Thrace</text></a>
-<text x="10" y="32" class="dim">district · eastern Thrace, Turkiye</text>
-<text x="10" y="45" class="dim">41.450, 28.400 · reconstructed</text>
-<a href="anabasis.html#7.1.33"><text x="10" y="58" class="k">VII · The army passed here · 7.1.33, 7.5.1</text></a>
-<text x="10" y="71">Part of Seuthes&#x27; ancestral territory,</text>
-<text x="10" y="84">recovered with Greek help.</text>
-</g>
-</g>
-<g id="melinophagi" class="mk on recon" transform="translate(360.0,223.3)" tabindex="0">
-<title>Country of the Melinophagi</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Country of the Melinophagi</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-66.9" y="-9.1" width="133.8" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">DELTA OF THRACE</text>
+<rect class="hit" x="-66.9" y="-9.1" width="133.8" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#delta_of_thrace"><text x="10" y="15" class="name">The Delta of Thrace</text></a>
+<text x="10" y="32" class="dim">district · eastern Thrace, Turkiye</text>
+<text x="10" y="45" class="dim">41.450, 28.400 · reconstructed</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#7.1.33"><text x="10" y="71" class="k">VII · The army passed here · 7.1.33, 7.5.1</text></a>
+<text x="10" y="84">Part of Seuthes&#x27; ancestral territory,</text>
+<text x="10" y="97">recovered with Greek help.</text>
+</g>
+</g>
+<g id="melinophagi" class="mk people enc on" transform="translate(360.0,184.3)" tabindex="0">
+<title>Country of the Melinophagi</title>
+<rect class="ring" x="-49.6" y="-9.1" width="99.2" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">MELINOPHAGI</text>
+<rect class="hit" x="-49.6" y="-9.1" width="99.2" height="13.5"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#melinophagi"><text x="10" y="15" class="name">Country of the Melinophagi</text></a>
 <text x="10" y="32" class="dim">Millet-eaters, Millet-eating Thracians</text>
 <text x="10" y="45" class="dim">people/territory · Black Sea Thrace, Turkiye</text>
 <text x="10" y="58" class="dim">41.600, 28.000 · reconstructed</text>
-<a href="anabasis.html#7.5.8"><text x="10" y="71" class="k">VII · The army passed here · 7.5.8</text></a>
-<text x="10" y="84">Thracians above the Hellespont, campaigned</text>
-<text x="10" y="97">against with Seuthes.</text>
+<text x="10" y="71" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#7.5.8"><text x="10" y="84" class="k">VII · The army passed here · 7.5.8</text></a>
+<text x="10" y="97">Thracians above the Hellespont, campaigned</text>
+<text x="10" y="110">against with Seuthes.</text>
 </g>
 </g>
 <g id="salmydessus" class="mk on" transform="translate(364.0,221.7)" tabindex="0">
@@ -1881,20 +1941,20 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">and Xenophon&#x27;s horse is sold and redeemed.</text>
 </g>
 </g>
-<g id="troad" class="mk on recon" transform="translate(300.0,312.2)" tabindex="0">
+<g id="troad" class="mk people enc on" transform="translate(300.0,312.2)" tabindex="0">
 <title>The Troad</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">The Troad</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">TROAD</text>
+<rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
 <a href="provenance.html#troad"><text x="10" y="15" class="name">The Troad</text></a>
 <text x="10" y="32" class="dim">region · Biga peninsula, Turkiye</text>
 <text x="10" y="45" class="dim">39.850, 26.500 · regional centre</text>
-<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · The army passed here · 7.8.1</text></a>
-<text x="10" y="71">Crossed on the way south toward Pergamum.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="71" class="k">VII · The army passed here · 7.8.1</text></a>
+<text x="10" y="84">Crossed on the way south toward Pergamum.</text>
 </g>
 </g>
 <g id="mount_ida" class="mk on" transform="translate(316.0,319.8)" tabindex="0">
@@ -2093,64 +2153,64 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">against the Greek raiders.</text>
 </g>
 </g>
-<g id="acarnania" class="mk off recon" transform="translate(88.0,370.6)" tabindex="0">
+<g id="acarnania" class="mk people men off" transform="translate(88.0,370.6)" tabindex="0">
 <title>Acarnania</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Acarnania</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-34.1" y="-8.0" width="68.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">ACARNANIA</text>
+<rect class="hit" x="-34.1" y="-8.0" width="68.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#acarnania"><text x="10" y="15" class="name">Acarnania</text></a>
 <text x="10" y="32" class="dim">Arcarnanian</text>
 <text x="10" y="45" class="dim">region · Aetolia-Acarnania, Greece</text>
 <text x="10" y="58" class="dim">38.700, 21.200 · regional centre</text>
-<a href="anabasis.html#4.3.17"><text x="10" y="71" class="k">IV · Home of Aeschines · 4.3.17, 4.8.16</text></a>
-<text x="10" y="84">Acarnanian commander of peltasts.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#4.3.17"><text x="10" y="84" class="k">IV · Home of Aeschines · 4.3.17, 4.8.16</text></a>
+<text x="10" y="97">Acarnanian commander of peltasts.</text>
 </g>
 </g>
-<g id="achaea" class="mk off recon" transform="translate(116.0,401.0)" tabindex="0">
+<g id="achaea" class="mk people men off" transform="translate(116.0,401.0)" tabindex="0">
 <title>Achaea</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Achaea</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">ACHAEA</text>
+<rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="187" rx="2"/>
 <a href="provenance.html#achaea"><text x="10" y="15" class="name">Achaea</text></a>
 <text x="10" y="32" class="dim">region · Achaea, Greece</text>
 <text x="10" y="45" class="dim">38.100, 21.900 · regional centre</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Socrates · 1.1.9</text></a>
-<text x="10" y="71">Achaean general.</text>
-<a href="anabasis.html#6.2.1"><text x="10" y="84" class="k">VI · Home of Lycon · 6.2.1, 6.2.4</text></a>
-<text x="10" y="97">Achaean, urges demanding money from Heraclea.</text>
-<a href="anabasis.html#7.2.1"><text x="10" y="110" class="k">VII · Home of Phryniscus · 7.2.1</text></a>
-<text x="10" y="123">Achaean general under Seuthes.</text>
-<a href="anabasis.html#6.2.4"><text x="10" y="136" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
-<text x="10" y="149">Arcadians and Achaeans form the largest</text>
-<text x="10" y="162">faction and split off as a separate army.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Socrates · 1.1.9</text></a>
+<text x="10" y="84">Achaean general.</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="97" class="k">VI · Home of Lycon · 6.2.1, 6.2.4</text></a>
+<text x="10" y="110">Achaean, urges demanding money from Heraclea.</text>
+<a href="anabasis.html#7.2.1"><text x="10" y="123" class="k">VII · Home of Phryniscus · 7.2.1</text></a>
+<text x="10" y="136">Achaean general under Seuthes.</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="149" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
+<text x="10" y="162">Arcadians and Achaeans form the largest</text>
+<text x="10" y="175">faction and split off as a separate army.</text>
 </g>
 </g>
-<g id="aenis" class="mk off recon" transform="translate(128.0,360.4)" tabindex="0">
+<g id="aenis" class="mk people men off" transform="translate(128.0,360.4)" tabindex="0">
 <title>Aenis</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Aenis</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">AENIS</text>
+<rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#aenis"><text x="10" y="15" class="name">Aenis</text></a>
 <text x="10" y="32" class="dim">Aeniania, Aenianes, Aenianians</text>
 <text x="10" y="45" class="dim">region · Spercheios valley, Greece</text>
 <text x="10" y="58" class="dim">38.900, 22.200 · regional centre</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Troops from here · 1.2.6</text></a>
-<text x="10" y="84">Aenianians among Menon&#x27;s troops.</text>
-<a href="anabasis.html#6.1.6"><text x="10" y="97" class="k">VI · Troops from here · 6.1.6</text></a>
-<text x="10" y="110">Aenianians and Magnesians dance the carpaea at</text>
-<text x="10" y="123">the feast for the Paphlagonians.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Troops from here · 1.2.6</text></a>
+<text x="10" y="97">Aenianians among Menon&#x27;s troops.</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="110" class="k">VI · Troops from here · 6.1.6</text></a>
+<text x="10" y="123">Aenianians and Magnesians dance the carpaea at</text>
+<text x="10" y="136">the feast for the Paphlagonians.</text>
 </g>
 </g>
 <g id="ambracia" class="mk off" transform="translate(79.6,347.2)" tabindex="0">
@@ -2186,30 +2246,30 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="71">Amphipolitan commander of the peltasts.</text>
 </g>
 </g>
-<g id="arcadia" class="mk off recon" transform="translate(128.0,426.4)" tabindex="0">
+<g id="arcadia" class="mk people men off" transform="translate(128.0,426.4)" tabindex="0">
 <title>Arcadia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Arcadia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">ARCADIA</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="213" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
 <a href="provenance.html#arcadia"><text x="10" y="15" class="name">Arcadia</text></a>
 <text x="10" y="32" class="dim">region · Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.600, 22.200 · regional centre</text>
-<a href="anabasis.html#1.2.1"><text x="10" y="58" class="k">I · Home of Xenias · 1.2.1</text></a>
-<text x="10" y="71">Arcadian of Parrhasia, commander of the</text>
-<text x="10" y="84">garrison troops.</text>
-<a href="anabasis.html#2.5.24"><text x="10" y="97" class="k">II · Home of Nicarchus, Agias · 2.5.24, 2.5.32</text></a>
-<text x="10" y="110">Arcadian officers.</text>
-<a href="anabasis.html#4.1.13"><text x="10" y="123" class="k">IV · Home of Basias · 4.1.13</text></a>
-<text x="10" y="136">Arcadian killed in the Carduchian fighting.</text>
-<a href="anabasis.html#7.3.21"><text x="10" y="149" class="k">VII · Home of Arystas · 7.3.21</text></a>
-<text x="10" y="162">Arcadian known for his appetite.</text>
-<a href="anabasis.html#6.2.4"><text x="10" y="175" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
-<text x="10" y="188">More than half the army is Arcadian or</text>
-<text x="10" y="201">Achaean.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="71" class="k">I · Home of Xenias · 1.2.1</text></a>
+<text x="10" y="84">Arcadian of Parrhasia, commander of the</text>
+<text x="10" y="97">garrison troops.</text>
+<a href="anabasis.html#2.5.24"><text x="10" y="110" class="k">II · Home of Nicarchus, Agias · 2.5.24, 2.5.32</text></a>
+<text x="10" y="123">Arcadian officers.</text>
+<a href="anabasis.html#4.1.13"><text x="10" y="136" class="k">IV · Home of Basias · 4.1.13</text></a>
+<text x="10" y="149">Arcadian killed in the Carduchian fighting.</text>
+<a href="anabasis.html#7.3.21"><text x="10" y="162" class="k">VII · Home of Arystas · 7.3.21</text></a>
+<text x="10" y="175">Arcadian known for his appetite.</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="188" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
+<text x="10" y="201">More than half the army is Arcadian or</text>
+<text x="10" y="214">Achaean.</text>
 </g>
 </g>
 <g id="asine" class="mk off recon" transform="translate(114.0,466.2)" tabindex="0">
@@ -2229,24 +2289,24 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">successor.</text>
 </g>
 </g>
-<g id="assyria" class="mk off recon" transform="translate(968.0,492.4)" tabindex="0">
+<g id="assyria" class="mk people men off" transform="translate(968.0,479.4)" tabindex="0">
 <title>Assyria</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Assyria</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">ASSYRIA</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#assyria"><text x="10" y="15" class="name">Assyria</text></a>
 <text x="10" y="32" class="dim">region · northern Iraq</text>
 <text x="10" y="45" class="dim">36.300, 43.200 · regional centre</text>
-<a href="anabasis.html#3.4.3"><text x="10" y="58" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
-<text x="10" y="71">Larisa and Mespila described as cities of the</text>
-<text x="10" y="84">former Assyrian and Median empire.</text>
-<a href="anabasis.html#7.8.14"><text x="10" y="97" class="k">VII · Troops from here · 7.8.14</text></a>
-<text x="10" y="110">Assyrian hoplites among the forces defending</text>
-<text x="10" y="123">Asidates.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="71" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
+<text x="10" y="84">Larisa and Mespila described as cities of the</text>
+<text x="10" y="97">former Assyrian and Median empire.</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="110" class="k">VII · Troops from here · 7.8.14</text></a>
+<text x="10" y="123">Assyrian hoplites among the forces defending</text>
+<text x="10" y="136">Asidates.</text>
 </g>
 </g>
 <g id="athens" class="mk off" transform="translate(189.4,407.3)" tabindex="0">
@@ -2296,24 +2356,24 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">from home there.</text>
 </g>
 </g>
-<g id="boeotia" class="mk off recon" transform="translate(168.0,385.8)" tabindex="0">
+<g id="boeotia" class="mk people men off" transform="translate(168.0,385.8)" tabindex="0">
 <title>Boeotia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Boeotia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">BOEOTIA</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#boeotia"><text x="10" y="15" class="name">Boeotia</text></a>
 <text x="10" y="32" class="dim">region · Boeotia, Greece</text>
 <text x="10" y="45" class="dim">38.400, 23.200 · regional centre</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Proxenus · 1.1.9</text></a>
-<text x="10" y="71">Boeotian general, Xenophon&#x27;s guest-friend.</text>
-<a href="anabasis.html#5.6.15"><text x="10" y="84" class="k">V · Home of Thorax · 5.6.15</text></a>
-<text x="10" y="97">Boeotian general.</text>
-<a href="anabasis.html#3.1.21"><text x="10" y="110" class="k">III · Mentioned only · 3.1.21, 3.1.27</text></a>
-<text x="10" y="123">Apollonides speaks with a Boeotian accent.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Proxenus · 1.1.9</text></a>
+<text x="10" y="84">Boeotian general, Xenophon&#x27;s guest-friend.</text>
+<a href="anabasis.html#5.6.15"><text x="10" y="97" class="k">V · Home of Thorax · 5.6.15</text></a>
+<text x="10" y="110">Boeotian general.</text>
+<a href="anabasis.html#3.1.21"><text x="10" y="123" class="k">III · Mentioned only · 3.1.21, 3.1.27</text></a>
+<text x="10" y="136">Apollonides speaks with a Boeotian accent.</text>
 </g>
 </g>
 <g id="chalcedon" class="mk off" transform="translate(401.2,254.8)" tabindex="0">
@@ -2383,38 +2443,38 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">cavalry garrisoned in the region.</text>
 </g>
 </g>
-<g id="melanditae" class="mk off recon" transform="translate(340.0,223.3)" tabindex="0">
+<g id="melanditae" class="mk people men off" transform="translate(340.0,249.3)" tabindex="0">
 <title>Country of the Melanditae</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Country of the Melanditae</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-37.6" y="-8.0" width="75.3" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">MELANDITAE</text>
+<rect class="hit" x="-37.6" y="-8.0" width="75.3" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#melanditae"><text x="10" y="15" class="name">Country of the Melanditae</text></a>
 <text x="10" y="32" class="dim">people/territory · eastern Thrace</text>
 <text x="10" y="45" class="dim">41.600, 27.500 · reconstructed</text>
-<a href="anabasis.html#7.2.28"><text x="10" y="58" class="k">VII · Mentioned only · 7.2.28</text></a>
-<text x="10" y="71">With the Thynians and Tranipsae, the territory</text>
-<text x="10" y="84">Maesades ruled and Seuthes seeks to recover.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="71" class="k">VII · Mentioned only · 7.2.28</text></a>
+<text x="10" y="84">With the Thynians and Tranipsae, the territory</text>
+<text x="10" y="97">Maesades ruled and Seuthes seeks to recover.</text>
 </g>
 </g>
-<g id="tranipsae" class="mk off recon" transform="translate(344.0,225.9)" tabindex="0">
+<g id="tranipsae" class="mk people men off" transform="translate(344.0,238.9)" tabindex="0">
 <title>Country of the Tranipsae</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Country of the Tranipsae</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-34.1" y="-8.0" width="68.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">TRANIPSAE</text>
+<rect class="hit" x="-34.1" y="-8.0" width="68.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#tranipsae"><text x="10" y="15" class="name">Country of the Tranipsae</text></a>
 <text x="10" y="32" class="dim">people/territory · eastern Thrace</text>
 <text x="10" y="45" class="dim">41.550, 27.600 · reconstructed</text>
-<a href="anabasis.html#7.2.28"><text x="10" y="58" class="k">VII · Mentioned only · 7.2.28</text></a>
-<text x="10" y="71">Named with the Melanditae and Thynians as</text>
-<text x="10" y="84">Maesades&#x27; lost domain.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="71" class="k">VII · Mentioned only · 7.2.28</text></a>
+<text x="10" y="84">Named with the Melanditae and Thynians as</text>
+<text x="10" y="97">Maesades&#x27; lost domain.</text>
 </g>
 </g>
 <g id="crete" class="mk off recon" transform="translate(236.0,548.2)" tabindex="0">
@@ -2473,22 +2533,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="136">treasury.</text>
 </g>
 </g>
-<g id="dolopia" class="mk off recon" transform="translate(108.0,350.2)" tabindex="0">
+<g id="dolopia" class="mk people men off" transform="translate(108.0,350.2)" tabindex="0">
 <title>Dolopia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Dolopia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">DOLOPIA</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#dolopia"><text x="10" y="15" class="name">Dolopia</text></a>
 <text x="10" y="32" class="dim">Dolopes</text>
 <text x="10" y="45" class="dim">region · Dolopia, central Greece</text>
 <text x="10" y="58" class="dim">39.100, 21.700 · regional centre</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Troops from here · 1.2.6</text></a>
-<text x="10" y="84">Dolopians among the troops formerly led by</text>
-<text x="10" y="97">Menon and Aristippus.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Troops from here · 1.2.6</text></a>
+<text x="10" y="97">Dolopians among the troops formerly led by</text>
+<text x="10" y="110">Menon and Aristippus.</text>
 </g>
 </g>
 <g id="ecbatana" class="mk off" transform="translate(1180.6,568.7)" tabindex="0">
@@ -2560,42 +2620,42 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">Halisarna and Gambrium as a Persian grant.</text>
 </g>
 </g>
-<g id="greater_phrygia" class="mk off recon" transform="translate(460.0,365.5)" tabindex="0">
+<g id="greater_phrygia" class="mk people men off" transform="translate(460.0,365.5)" tabindex="0">
 <title>Greater Phrygia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Greater Phrygia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-55.3" y="-8.0" width="110.6" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">GREATER PHRYGIA</text>
+<rect class="hit" x="-55.3" y="-8.0" width="110.6" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#greater_phrygia"><text x="10" y="15" class="name">Greater Phrygia</text></a>
 <text x="10" y="32" class="dim">Great Phrygia</text>
 <text x="10" y="45" class="dim">region · west-central Anatolia, Turkiye</text>
 <text x="10" y="58" class="dim">38.800, 30.500 · regional centre</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Mentioned only · 1.2.6, 1.2.15, 1.9.5</text></a>
-<text x="10" y="84">Part of Cyrus&#x27;s command; Colossae, Celaenae</text>
-<text x="10" y="97">and Iconium lie within it.</text>
-<a href="anabasis.html#6.4.22"><text x="10" y="110" class="k">VI · Mentioned only · 6.4.22</text></a>
-<text x="10" y="123">The satrapy of Pharnabazus, whose cavalry</text>
-<text x="10" y="136">fights the Greeks near Calpe.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Mentioned only · 1.2.6, 1.2.15, 1.9.5</text></a>
+<text x="10" y="97">Part of Cyrus&#x27;s command; Colossae, Celaenae</text>
+<text x="10" y="110">and Iconium lie within it.</text>
+<a href="anabasis.html#6.4.22"><text x="10" y="123" class="k">VI · Mentioned only · 6.4.22</text></a>
+<text x="10" y="136">The satrapy of Pharnabazus, whose cavalry</text>
+<text x="10" y="149">fights the Greeks near Calpe.</text>
 </g>
 </g>
-<g id="ionia" class="mk off recon" transform="translate(328.0,395.9)" tabindex="0">
+<g id="ionia" class="mk people men off" transform="translate(328.0,395.9)" tabindex="0">
 <title>Ionia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Ionia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">IONIA</text>
+<rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#ionia"><text x="10" y="15" class="name">Ionia</text></a>
 <text x="10" y="32" class="dim">region · Aegean coast, Turkiye</text>
 <text x="10" y="45" class="dim">38.200, 27.200 · regional centre</text>
-<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Mentioned only · 1.1.5</text></a>
-<text x="10" y="71">Its cities revolt from Tissaphernes to Cyrus,</text>
-<text x="10" y="84">giving the pretext for raising the army.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="71" class="k">I · Mentioned only · 1.1.5</text></a>
+<text x="10" y="84">Its cities revolt from Tissaphernes to Cyrus,</text>
+<text x="10" y="97">giving the pretext for raising the army.</text>
 </g>
 </g>
 <g id="lacedaemon" class="mk off" transform="translate(137.0,453.0)" tabindex="0">
@@ -2649,41 +2709,41 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">the assault.</text>
 </g>
 </g>
-<g id="lydia" class="mk off recon" transform="translate(360.0,380.7)" tabindex="0">
+<g id="lydia" class="mk people men off" transform="translate(360.0,367.7)" tabindex="0">
 <title>Lydia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Lydia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">LYDIA</text>
+<rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#lydia"><text x="10" y="15" class="name">Lydia</text></a>
 <text x="10" y="32" class="dim">region · western Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">38.500, 28.000 · regional centre</text>
-<a href="anabasis.html#1.9.5"><text x="10" y="58" class="k">I · Mentioned only · 1.9.5</text></a>
-<text x="10" y="71">Part of Cyrus&#x27;s satrapy, with Greater Phrygia</text>
-<text x="10" y="84">and Cappadocia.</text>
-<a href="anabasis.html#3.1.27"><text x="10" y="97" class="k">III · Home of Apollonides · 3.1.27</text></a>
-<text x="10" y="110">Exposed as a Lydian with pierced ears despite</text>
-<text x="10" y="123">his Boeotian speech.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.9.5"><text x="10" y="71" class="k">I · Mentioned only · 1.9.5</text></a>
+<text x="10" y="84">Part of Cyrus&#x27;s satrapy, with Greater Phrygia</text>
+<text x="10" y="97">and Cappadocia.</text>
+<a href="anabasis.html#3.1.27"><text x="10" y="110" class="k">III · Home of Apollonides · 3.1.27</text></a>
+<text x="10" y="123">Exposed as a Lydian with pierced ears despite</text>
+<text x="10" y="136">his Boeotian speech.</text>
 </g>
 </g>
-<g id="magnesia" class="mk off recon" transform="translate(164.0,335.0)" tabindex="0">
+<g id="magnesia" class="mk people men off" transform="translate(164.0,335.0)" tabindex="0">
 <title>Magnesia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Magnesia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-30.6" y="-8.0" width="61.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">MAGNESIA</text>
+<rect class="hit" x="-30.6" y="-8.0" width="61.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#magnesia"><text x="10" y="15" class="name">Magnesia</text></a>
 <text x="10" y="32" class="dim">region · Magnesia, Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.400, 23.100 · regional centre</text>
-<a href="anabasis.html#6.1.6"><text x="10" y="58" class="k">VI · Troops from here · 6.1.6</text></a>
-<text x="10" y="71">Magnesians dance the carpaea with the</text>
-<text x="10" y="84">Aenianians at the feast.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="71" class="k">VI · Troops from here · 6.1.6</text></a>
+<text x="10" y="84">Magnesians dance the carpaea with the</text>
+<text x="10" y="97">Aenianians at the feast.</text>
 </g>
 </g>
 <g id="mantinea" class="mk off" transform="translate(135.7,425.5)" tabindex="0">
@@ -2776,24 +2836,24 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="123">A Milesian woman who escapes at the battle.</text>
 </g>
 </g>
-<g id="mysia" class="mk off recon" transform="translate(352.0,329.9)" tabindex="0">
+<g id="mysia" class="mk people enc off" transform="translate(352.0,329.9)" tabindex="0">
 <title>Mysia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Mysia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
+<text class="plab" x="0" y="0">MYSIA</text>
+<rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
 <a href="provenance.html#mysia"><text x="10" y="15" class="name">Mysia</text></a>
 <text x="10" y="32" class="dim">region · northwest Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">39.500, 27.800 · regional centre</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · Mentioned only · 1.2.10, 1.6.6</text></a>
-<text x="10" y="71">Ceramon Agora lies on its border; the Mysians</text>
-<text x="10" y="84">raid the King&#x27;s territory with impunity.</text>
-<a href="anabasis.html#7.8.1"><text x="10" y="97" class="k">VII · The army passed here · 7.8.1, 7.8.8</text></a>
-<text x="10" y="110">The final operations round Pergamum take place</text>
-<text x="10" y="123">in it.</text>
+<text x="10" y="58" class="k">Met on the march, on its own ground</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="71" class="k">I · Mentioned only · 1.2.10, 1.6.6</text></a>
+<text x="10" y="84">Ceramon Agora lies on its border; the Mysians</text>
+<text x="10" y="97">raid the King&#x27;s territory with impunity.</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="110" class="k">VII · The army passed here · 7.8.1, 7.8.8</text></a>
+<text x="10" y="123">The final operations round Pergamum take place</text>
+<text x="10" y="136">in it.</text>
 </g>
 </g>
 <g id="olympia" class="mk off" transform="translate(105.2,424.4)" tabindex="0">
@@ -2849,45 +2909,45 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">commanders.</text>
 </g>
 </g>
-<g id="paphlagonia" class="mk off recon" transform="translate(580.0,228.4)" tabindex="0">
+<g id="paphlagonia" class="mk people men off" transform="translate(580.0,228.4)" tabindex="0">
 <title>Paphlagonia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Paphlagonia</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<a href="provenance.html#paphlagonia"><text x="10" y="15" class="name">Paphlagonia</text></a>
-<text x="10" y="32" class="dim">region · Kastamonu/Sinop hinterland, Turkiye</text>
-<text x="10" y="45" class="dim">41.500, 33.500 · regional centre</text>
-<a href="anabasis.html#5.5.10"><text x="10" y="58" class="k">V · Mentioned only · 5.5.10, 5.6.1</text></a>
-<text x="10" y="71">Corylas its ruler; its cavalry a reason not to</text>
-<text x="10" y="84">march overland.</text>
-<a href="anabasis.html#6.1.1"><text x="10" y="97" class="k">VI · Mentioned only · 6.1.1, 6.1.6</text></a>
-<text x="10" y="110">Paphlagonian envoys entertained at the feast</text>
-<text x="10" y="123">with the war dances.</text>
-</g>
-</g>
-<g id="parrhasia" class="mk off recon" transform="translate(116.0,436.5)" tabindex="0">
-<title>Parrhasia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Parrhasia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-41.2" y="-8.0" width="82.4" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">PAPHLAGONIA</text>
+<rect class="hit" x="-41.2" y="-8.0" width="82.4" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<a href="provenance.html#paphlagonia"><text x="10" y="15" class="name">Paphlagonia</text></a>
+<text x="10" y="32" class="dim">region · Kastamonu/Sinop hinterland, Turkiye</text>
+<text x="10" y="45" class="dim">41.500, 33.500 · regional centre</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#5.5.10"><text x="10" y="71" class="k">V · Mentioned only · 5.5.10, 5.6.1</text></a>
+<text x="10" y="84">Corylas its ruler; its cavalry a reason not to</text>
+<text x="10" y="97">march overland.</text>
+<a href="anabasis.html#6.1.1"><text x="10" y="110" class="k">VI · Mentioned only · 6.1.1, 6.1.6</text></a>
+<text x="10" y="123">Paphlagonian envoys entertained at the feast</text>
+<text x="10" y="136">with the war dances.</text>
+</g>
+</g>
+<g id="parrhasia" class="mk people men off" transform="translate(116.0,436.5)" tabindex="0">
+<title>Parrhasia</title>
+<rect class="ring" x="-34.1" y="-8.0" width="68.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">PARRHASIA</text>
+<rect class="hit" x="-34.1" y="-8.0" width="68.2" height="12.0"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#parrhasia"><text x="10" y="15" class="name">Parrhasia</text></a>
 <text x="10" y="32" class="dim">district · southwest Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.400, 21.900 · regional centre</text>
-<a href="anabasis.html#1.1.1"><text x="10" y="58" class="k">I · Home of Xenias · 1.1.1</text></a>
-<text x="10" y="71">Parrhasian Arcadian.</text>
-<a href="anabasis.html#4.1.19"><text x="10" y="84" class="k">IV · Home of Callimachus · 4.1.19, 4.7.6</text></a>
-<text x="10" y="97">Parrhasian captain, rival of Agasias on the</text>
-<text x="10" y="110">wall.</text>
-<a href="anabasis.html#6.5.1"><text x="10" y="123" class="k">VI · Home of Arexion · 6.5.1</text></a>
-<text x="10" y="136">Parrhasian seer at Calpe.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.1"><text x="10" y="71" class="k">I · Home of Xenias · 1.1.1</text></a>
+<text x="10" y="84">Parrhasian Arcadian.</text>
+<a href="anabasis.html#4.1.19"><text x="10" y="97" class="k">IV · Home of Callimachus · 4.1.19, 4.7.6</text></a>
+<text x="10" y="110">Parrhasian captain, rival of Agasias on the</text>
+<text x="10" y="123">wall.</text>
+<a href="anabasis.html#6.5.1"><text x="10" y="136" class="k">VI · Home of Arexion · 6.5.1</text></a>
+<text x="10" y="149">Parrhasian seer at Calpe.</text>
 </g>
 </g>
 <g id="phasis_colchis" class="mk off" transform="translate(906.8,195.9)" tabindex="0">
@@ -2924,38 +2984,38 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">who diagnoses Xenophon&#x27;s poverty by the omens.</text>
 </g>
 </g>
-<g id="phoenicia" class="mk off recon" transform="translate(664.0,604.1)" tabindex="0">
+<g id="phoenicia" class="mk people men off" transform="translate(664.0,604.1)" tabindex="0">
 <title>Phoenicia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Phoenicia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-34.1" y="-8.0" width="68.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">PHOENICIA</text>
+<rect class="hit" x="-34.1" y="-8.0" width="68.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#phoenicia"><text x="10" y="15" class="name">Phoenicia</text></a>
 <text x="10" y="32" class="dim">region · Lebanese coast</text>
 <text x="10" y="45" class="dim">34.100, 35.600 · regional centre</text>
-<a href="anabasis.html#1.4.3"><text x="10" y="58" class="k">I · Mentioned only · 1.4.3, 1.7.9</text></a>
-<text x="10" y="71">Myriandus is a Phoenician trading settlement;</text>
-<text x="10" y="84">Abrocomas is summoned from Phoenicia.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.4.3"><text x="10" y="71" class="k">I · Mentioned only · 1.4.3, 1.7.9</text></a>
+<text x="10" y="84">Myriandus is a Phoenician trading settlement;</text>
+<text x="10" y="97">Abrocomas is summoned from Phoenicia.</text>
 </g>
 </g>
-<g id="pisidia" class="mk off recon" transform="translate(464.0,436.5)" tabindex="0">
+<g id="pisidia" class="mk people men off" transform="translate(464.0,436.5)" tabindex="0">
 <title>Pisidia</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Pisidia</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">PISIDIA</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#pisidia"><text x="10" y="15" class="name">Pisidia</text></a>
 <text x="10" y="32" class="dim">region · Burdur/Isparta region, Turkiye</text>
 <text x="10" y="45" class="dim">37.400, 30.600 · regional centre</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Mentioned only · 1.1.9, 1.2.1</text></a>
-<text x="10" y="71">The cover story for the expedition: a punitive</text>
-<text x="10" y="84">campaign against the Pisidians.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Mentioned only · 1.1.9, 1.2.1</text></a>
+<text x="10" y="84">The cover story for the expedition: a punitive</text>
+<text x="10" y="97">campaign against the Pisidians.</text>
 </g>
 </g>
 <g id="castolus" class="mk off recon" transform="translate(372.0,378.2)" tabindex="0">
@@ -3134,60 +3194,60 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="97">what he saw.</text>
 </g>
 </g>
-<g id="odrysae" class="mk off recon" transform="translate(260.0,203.0)" tabindex="0">
+<g id="odrysae" class="mk people men off" transform="translate(260.0,203.0)" tabindex="0">
 <title>Territory of the Odrysae</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Territory of the Odrysae</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">ODRYSAE</text>
+<rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
 <a href="provenance.html#odrysae"><text x="10" y="15" class="name">Territory of the Odrysae</text></a>
 <text x="10" y="32" class="dim">Odrysians</text>
 <text x="10" y="45" class="dim">people/territory · central Thrace, Bulgaria</text>
 <text x="10" y="58" class="dim">42.000, 25.500 · regional centre</text>
-<a href="anabasis.html#7.2.28"><text x="10" y="71" class="k">VII · Mentioned only · 7.2.28, 7.5.1</text></a>
-<text x="10" y="84">Seuthes&#x27; people; Teres&#x27; kingdom, from which</text>
-<text x="10" y="97">Maesades&#x27; district was lost.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="84" class="k">VII · Mentioned only · 7.2.28, 7.5.1</text></a>
+<text x="10" y="97">Seuthes&#x27; people; Teres&#x27; kingdom, from which</text>
+<text x="10" y="110">Maesades&#x27; district was lost.</text>
 </g>
 </g>
-<g id="teuthrania" class="mk off recon" transform="translate(320.8,356.3)" tabindex="0">
+<g id="teuthrania" class="mk people men off" transform="translate(320.8,382.3)" tabindex="0">
 <title>Teuthrania</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Teuthrania</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-37.6" y="-8.0" width="75.3" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">TEUTHRANIA</text>
+<rect class="hit" x="-37.6" y="-8.0" width="75.3" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#teuthrania"><text x="10" y="15" class="name">Teuthrania</text></a>
 <text x="10" y="32" class="dim">district · near Bergama, Turkiye</text>
 <text x="10" y="45" class="dim">38.980, 27.020 · reconstructed</text>
-<a href="anabasis.html#2.1.1"><text x="10" y="58" class="k">II · Home of Procles · 2.1.1</text></a>
-<text x="10" y="71">Ruler of Teuthrania, descendant of Damaratus</text>
-<text x="10" y="84">the Laconian.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#2.1.1"><text x="10" y="71" class="k">II · Home of Procles · 2.1.1</text></a>
+<text x="10" y="84">Ruler of Teuthrania, descendant of Damaratus</text>
+<text x="10" y="97">the Laconian.</text>
 </g>
 </g>
-<g id="aeolis" class="mk off recon" transform="translate(316.0,355.3)" tabindex="0">
+<g id="aeolis" class="mk people men off" transform="translate(316.0,368.3)" tabindex="0">
 <title>The Aeolis</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">The Aeolis</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">AEOLIS</text>
+<rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#aeolis"><text x="10" y="15" class="name">The Aeolis</text></a>
 <text x="10" y="32" class="dim">Aeolid</text>
 <text x="10" y="45" class="dim">region · north Aegean coast, Turkiye</text>
 <text x="10" y="58" class="dim">39.000, 26.900 · regional centre</text>
-<a href="anabasis.html#1.1"><text x="10" y="71" class="k">I · Mentioned only · 1.1</text></a>
-<text x="10" y="84">Among the territories from which Cyrus draws</text>
-<text x="10" y="97">troops.</text>
-<a href="anabasis.html#7.8"><text x="10" y="110" class="k">VII · Mentioned only · 7.8</text></a>
-<text x="10" y="123">The region of Gongylus&#x27;s and Procles&#x27;</text>
-<text x="10" y="136">holdings.</text>
+<text x="10" y="71" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1"><text x="10" y="84" class="k">I · Mentioned only · 1.1</text></a>
+<text x="10" y="97">Among the territories from which Cyrus draws</text>
+<text x="10" y="110">troops.</text>
+<a href="anabasis.html#7.8"><text x="10" y="123" class="k">VII · Mentioned only · 7.8</text></a>
+<text x="10" y="136">The region of Gongylus&#x27;s and Procles&#x27;</text>
+<text x="10" y="149">holdings.</text>
 </g>
 </g>
 <g id="chersonese" class="mk off recon" transform="translate(300.0,289.3)" tabindex="0">
@@ -3253,21 +3313,31 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="123">Hellespontine region.</text>
 </g>
 </g>
-<g id="peloponnese" class="mk off recon" transform="translate(132.0,431.5)" tabindex="0">
+<g id="peloponnese" class="mk people men off" transform="translate(132.0,457.5)" tabindex="0">
 <title>The Peloponnese</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">The Peloponnese</text>
-<circle class="hit" r="9"/>
+<path class="area" d="M28.5 -43.7 L35.3 -41.7 L32.8 -38.2 L35.0 -37.2 L34.8 -31.8 L41.5 -27.8 L40.5 -31.9 L44.0 -33.0 L43.8 -26.8 L49.0 -24.0 L38.5 -21.0 L37.2 -19.7 L39.1 -18.4 L34.8 -15.8 L30.9 -18.6 L33.3 -23.4 L29.8 -25.3 L28.2 -24.0 L24.9 -28.0 L22.2 -26.8 L19.1 -30.9 L17.0 -29.4 L18.3 -20.8 L24.3 -10.5 L24.1 -6.8 L27.3 -4.8 L32.6 10.5 L29.2 13.3 L29.4 17.2 L35.8 28.2 L26.9 23.7 L23.4 16.9 L20.6 16.1 L19.5 9.9 L15.4 9.1 L11.1 10.4 L10.1 17.1 L7.4 19.3 L7.6 30.3 L2.2 24.2 L3.5 14.3 L-3.1 4.6 L-6.5 3.6 L-5.9 -1.7 L-14.3 -0.3 L-15.1 6.3 L-13.2 9.8 L-16.7 13.2 L-19.1 9.1 L-23.7 8.6 L-23.6 2.3 L-29.2 -6.5 L-29.0 -10.4 L-24.2 -16.7 L-25.0 -20.7 L-30.0 -29.1 L-35.9 -33.9 L-39.5 -33.0 L-40.6 -40.5 L-47.5 -43.4 L-46.6 -48.6 L-39.0 -52.4 L-40.6 -52.1 L-37.0 -62.6 L-27.1 -59.2 L-18.0 -68.7 L15.2 -54.8 L22.7 -48.3 L25.8 -48.6 L28.5 -43.7Z"/>
+<rect class="ring" x="-41.2" y="-8.0" width="82.4" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">PELOPONNESE</text>
+<rect class="hit" x="-41.2" y="-8.0" width="82.4" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
 <a href="provenance.html#peloponnese"><text x="10" y="15" class="name">The Peloponnese</text></a>
 <text x="10" y="32" class="dim">region · southern Greece</text>
 <text x="10" y="45" class="dim">37.500, 22.300 · regional centre</text>
-<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Troops from here · 1.1.5, 1.4.1</text></a>
-<text x="10" y="71">Most of the mercenaries are Peloponnesian;</text>
-<text x="10" y="84">thirty-five ships come from there to Issus.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The peninsula south of the Isthmus, its coast</text>
+<text x="10" y="97">taken from the basemap and simplified at 0.03</text>
+<text x="10" y="110">degrees, closed by a straight line across the</text>
+<text x="10" y="123">Isthmus between the Saronic and Corinthian</text>
+<text x="10" y="136">gulfs.</text>
+<text x="10" y="149" class="dim">Source: the basemap coast (Natural Earth</text>
+<text x="10" y="162" class="dim">1:10m), closed across the Isthmus of Corinth;</text>
+<text x="10" y="175" class="dim">a peninsula&#x27;s extent is its coast</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="188" class="k">I · Troops from here · 1.1.5, 1.4.1</text></a>
+<text x="10" y="201">Most of the mercenaries are Peloponnesian;</text>
+<text x="10" y="214">thirty-five ships come from there to Issus.</text>
 </g>
 </g>
 <g id="thebes" class="mk off" transform="translate(172.7,389.8)" tabindex="0">
@@ -3289,58 +3359,65 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="110">Proxenus&#x27;s Boeotian background.</text>
 </g>
 </g>
-<g id="thessaly" class="mk off recon" transform="translate(136.0,329.9)" tabindex="0">
+<g id="thessaly" class="mk people men off" transform="translate(136.0,316.9)" tabindex="0">
 <title>Thessaly</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Thessaly</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-30.6" y="-8.0" width="61.2" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">THESSALY</text>
+<rect class="hit" x="-30.6" y="-8.0" width="61.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#thessaly"><text x="10" y="15" class="name">Thessaly</text></a>
 <text x="10" y="32" class="dim">region · Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.500, 22.400 · regional centre</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Aristippus · 1.1.9</text></a>
-<text x="10" y="71">Thessalian, given money for mercenaries in his</text>
-<text x="10" y="84">faction war.</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="97" class="k">I · Home of Menon · 1.2.6</text></a>
-<text x="10" y="110">Thessalian general, of Pharsalus, friend of</text>
-<text x="10" y="123">Aristippus.</text>
-<a href="anabasis.html#5.8.21"><text x="10" y="136" class="k">V · Home of Boiscus · 5.8.21</text></a>
-<text x="10" y="149">Thessalian boxer.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Aristippus · 1.1.9</text></a>
+<text x="10" y="84">Thessalian, given money for mercenaries in his</text>
+<text x="10" y="97">faction war.</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="110" class="k">I · Home of Menon · 1.2.6</text></a>
+<text x="10" y="123">Thessalian general, of Pharsalus, friend of</text>
+<text x="10" y="136">Aristippus.</text>
+<a href="anabasis.html#5.8.21"><text x="10" y="149" class="k">V · Home of Boiscus · 5.8.21</text></a>
+<text x="10" y="162">Thessalian boxer.</text>
 </g>
 </g>
-<g id="thrace" class="mk off recon" transform="translate(292.0,218.3)" tabindex="0">
+<g id="thrace" class="mk people men off" transform="translate(292.0,218.3)" tabindex="0">
 <title>Thrace</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Thrace</text>
-<circle class="hit" r="9"/>
+<rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
+<text class="plab" x="0" y="0">THRACE</text>
+<rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#thrace"><text x="10" y="15" class="name">Thrace</text></a>
 <text x="10" y="32" class="dim">region · Balkan Thrace and European Turkiye</text>
 <text x="10" y="45" class="dim">41.700, 26.300 · regional centre</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Mentioned only · 1.1.9, 1.3.1</text></a>
-<text x="10" y="71">Clearchus&#x27;s earlier war against the Thracians</text>
-<text x="10" y="84">above the Hellespont.</text>
-<a href="anabasis.html#2.2.3"><text x="10" y="97" class="k">II · Home of Miltocythes · 2.2.3</text></a>
-<text x="10" y="110">Thracian who deserts to the King with forty</text>
-<text x="10" y="123">horsemen.</text>
-<a href="anabasis.html#7.1.1"><text x="10" y="136" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades · 7.1.1, 7.2.28</text></a>
-<text x="10" y="149">Odrysian Thracian dynasts.</text>
+<text x="10" y="58" class="k">Only mentioned</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Mentioned only · 1.1.9, 1.3.1</text></a>
+<text x="10" y="84">Clearchus&#x27;s earlier war against the Thracians</text>
+<text x="10" y="97">above the Hellespont.</text>
+<a href="anabasis.html#2.2.3"><text x="10" y="110" class="k">II · Home of Miltocythes · 2.2.3</text></a>
+<text x="10" y="123">Thracian who deserts to the King with forty</text>
+<text x="10" y="136">horsemen.</text>
+<a href="anabasis.html#7.1.1"><text x="10" y="149" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades · 7.1.1, 7.2.28</text></a>
+<text x="10" y="162">Odrysian Thracian dynasts.</text>
 </g>
 </g>
 </g>
-<g class="legend" transform="translate(14,735)">
-<rect class="box" x="0" y="0" width="236" height="114" rx="2"/>
+<g class="legend" transform="translate(14,645)">
+<rect class="box" x="0" y="0" width="236" height="204" rx="2"/>
 <text class="t" x="12" y="22">The march of the Ten Thousand</text>
 <line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/><text x="34" y="43">Line of march</text>
 <circle cx="19" cy="55" r="4" fill="var(--pt-route)"/><text x="34" y="59">Stage of the march</text>
 <circle cx="19" cy="70" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="74">Named, not visited · hollow: reconstructed</text>
 <circle cx="19" cy="85" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="89">Alternative location, on hover</text>
 <text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>
+<text x="12" y="119" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="119">People or nation met on the march</text>
+<text x="13" y="134" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="134">People or nation only mentioned</text>
+<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, where one can be argued</text>
+<line x1="12" y1="163" x2="26" y2="163" class="modern"/>
+<text x="34" y="167">Persian Gulf head c. 400 BC after Geyer</text>
+<text x="34" y="180">and Sauvage 2020; dotted: modern</text>
+<text x="34" y="193">shoreline</text>
 </g>
 </svg>

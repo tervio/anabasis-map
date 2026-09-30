@@ -84,6 +84,8 @@ dd.far{color:var(--route)}
 h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:24px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
 p.grp{color:var(--ink-dim);max-width:78ch;margin:0 0 18px}
 section.context h2{font-style:italic;color:var(--ink-dim)}
+.plab{font-size:11px;letter-spacing:.14em;font-weight:600}
+dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px}
 @media (max-width:760px){
   .page{padding:20px 16px 80px}
   .cols{grid-template-columns:1fr}
@@ -106,6 +108,9 @@ def build(ctx):
     cross = getattr(ctx, "cross_links", False)   # Wave 3: links to the map and the text
     on_svg = build_svg.drawn_ids(ctx) if cross else set()
 
+    areas = ctx.areas["areas"] if ctx.areas else {}
+    ppl = common.peoples(common.named(ctx.places["places"]))
+    n_enc = sum(1 for p in ppl if common.prominence(p) == "encountered")
     by_method = collections.Counter(e["method"] for e in entries.values())
     matched = [e for e in entries.values() if e.get("pleiades")]
     dists = sorted(e["pleiades"]["distance_km"] for e in matched)
@@ -143,6 +148,15 @@ def build(ctx):
         h.append(f'<p class="sub">{esc(sub)}</p>')
         h.append('<div class="cols"><dl>')
         h.append(f'<dt>Our point</dt><dd>{fmt_coord(p["lat"], p["lon"])} · {CONF[p["coord_confidence"]]} ({p["coord_confidence"]})</dd>')
+        if common.is_people(p):
+            prom = common.prominence(p)
+            h.append(f'<dt>Prominence</dt><dd>{"met on the march, on its own ground" if prom == "encountered" else "only mentioned"}'
+                     f' · drawn as a label, <span class="plab">{esc(common.people_label(p["name"]))}</span></dd>')
+            a = areas.get(p["id"])
+            if a:
+                h.append(f'<dt>Extent</dt><dd class="reason">{esc(a["confidence"])}: {esc(a["note"])} <span class="src">Source: {esc(a["source"])}.</span></dd>')
+            else:
+                h.append('<dt>Extent</dt><dd>none drawn: no citable source lets one be argued, so the label stands alone</dd>')
         h.append(f'<dt>Method</dt><dd class="method">{METHOD[e["method"]]}</dd>')
         if pl:
             far = ' class="far"' if pl["distance_km"] > 25 else ""
@@ -225,6 +239,7 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <span><b>{len(matched)}</b> of {n} matched to Pleiades</span>
 <span><b>{sum(1 for p in places if p.get("alternatives"))}</b> with an alternative location</span>
 <span><b>{sum(1 for p in places if p.get("context"))}</b> context only</span>
+<span><b>{len(ppl)}</b> peoples and nations, {n_enc} met on the march, {len(areas)} with an argued extent</span>
 <span><b>{within5}</b> within 5 km</span>
 <span>median distance <b>{median:.1f} km</b></span>
 {"".join(f'<span><b>{by_method[k]}</b> {METHOD[k]}</span>' for k in METHOD if by_method.get(k))}
@@ -240,8 +255,10 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <ol>{idx_rest}</ol>
 <h2><a href="#context">Context only, never named</a></h2>
 <ol>{idx_ctx}</ol>
+{'<h2><a href="#basemap">The basemap at the head of the Gulf</a></h2>' if ctx.paleo else ''}
 </nav>
 """
+    body.append(basemap_section(ctx))
     tail = """
 <a class="top" href="#">Top</a>
 </div>
@@ -249,6 +266,62 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 </html>
 """
     return head + "\n".join(body) + tail
+
+
+PALEO_CONF = {"high": "the source draws it and independent evidence agrees",
+              "medium": "the source draws it; an atlas-scale synthesis",
+              "low": "another period's line carried forward; indicative"}
+
+
+def basemap_section(ctx):
+    """The basemap substitution at the head of the Gulf (Wave 4): what was drawn in
+    place of the modern shoreline, from which source, and what was dropped."""
+    if not ctx.paleo:
+        return ""
+    meta = ctx.paleo["meta"]
+    summary = ctx.geo["meta"]["paleo"]["layers"]
+    h = ['<h2 class="grp" id="basemap">The basemap at the head of the Gulf</h2>',
+         '<p class="grp">Everywhere else the coasts, rivers and lakes are Natural Earth, the modern shoreline. At the head '
+         'of the Persian Gulf, where the geography has changed more since 400 BC than anywhere on the map, the modern '
+         'basemap is dropped inside a box and a reconstruction drawn as the coast instead: ' + esc(meta["legend"]) +
+         '. The substitution happens once, in <code>scripts/common.py</code>, so both maps show the same picture. '
+         'The dropped modern shoreline is drawn under it as a thin dotted line.</p>',
+         '<section class="place" id="basemap-source"><h2>Source</h2>',
+         f'<div class="cols"><dl><dt>Source</dt><dd class="reason">{esc(meta["source"])}</dd>',
+         f'<dt>Licence</dt><dd>{esc(meta["licence"])}</dd>',
+         f'<dt>File</dt><dd><code>{esc(meta["source_file"])}</code>, seeded into <code>data/paleo.json</code> by <code>{esc(meta["seeded_by"])}</code> on {esc(meta["seeded"])}</dd>',
+         f'<dt>Processing</dt><dd class="reason">{esc(meta["processing"])}.</dd>',
+         '</dl><ul class="mentions">']
+    for n in meta.get("notes", []):
+        h.append(f'<li><p class="txt">{esc(n)}</p></li>')
+    h.append('</ul></div></section>')
+    for layer, spec in ctx.paleo["layers"].items():
+        sm = summary.get(layer, {})
+        box = spec["replace_box"]
+        h.append(f'<section class="place" id="basemap-{esc(layer)}"><h2>{esc(layer.capitalize())} layer</h2>')
+        h.append(f'<p class="sub">replaced within {box[0]}–{box[2]}°E, {box[1]}–{box[3]}°N · '
+                 f'{sm.get("modern_dropped", 0)} modern piece{"s" if sm.get("modern_dropped", 0) != 1 else ""} dropped · '
+                 f'{sm.get("lines", 0)} reconstructed line{"s" if sm.get("lines", 0) != 1 else ""}, {sm.get("vertices", 0)} vertices · '
+                 f'{sm.get("joins", 0)} join{"s" if sm.get("joins", 0) != 1 else ""} to the modern line at the box edge</p>')
+        if spec.get("note"):
+            h.append(f'<p class="grp">{esc(spec["note"])}</p>')
+        if spec["lines"]:
+            h.append('<ul class="mentions">')
+            for line in spec["lines"]:
+                mouth = f' · mouth at {line["mouth"][1]:.3f}, {line["mouth"][0]:.3f}' if line.get("mouth") else ""
+                h.append(f'<li><p class="kind">{esc(line["name"])} <span>· {esc(line["confidence"])}: {esc(PALEO_CONF[line["confidence"]])}'
+                         f' · {len(line["pts"])} vertices{mouth} · from the feature “{esc(line["feature"])}”</span></p>'
+                         f'<p class="txt">{esc(line["note"])}</p></li>')
+            h.append('</ul>')
+        h.append('</section>')
+    if meta.get("not_drawn"):
+        h.append('<section class="place" id="basemap-not-drawn"><h2>In the source file, not drawn</h2><ul class="mentions">')
+        for nd in meta["not_drawn"]:
+            h.append(f'<li><p class="kind">{esc(nd["feature"])} <span>· {esc(nd["why"])}</span></p></li>')
+        h.append('</ul></section>')
+    h.append('<p class="grp">The reconstructions disagree, and which one the map follows and why is recorded in '
+             '<code>docs/DECISIONS.md</code> and <code>docs/SOURCES.md</code>.</p>')
+    return "\n".join(h)
 
 
 def main():

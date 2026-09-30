@@ -3,7 +3,8 @@
 Recovery point for the roadmap session (`docs/ROADMAP.md`). Updated at every step that
 finishes, skips or blocks something.
 
-Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `master`.
+Waves 1 to 3: branch `claude/loving-dijkstra-961un9`, PR tervio/anabasis-map#2, merged.
+Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR (number filled in once opened) against `master`.
 
 ## Done
 
@@ -126,9 +127,61 @@ Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `mast
     now a `route_nearby` place with no stage: sighted from Theches, then coasted along
     and sailed. Stages after it renumbered; the march has 97 stages.
 
+- Wave 4: the Gulf head as it was, not as it is. Source as the roadmap decides: Geyer
+  and Sauvage 2020, the 700–300 BC coastline, from the committed de Graauw digitisation
+  (CC BY 4.0); no network used. `scripts/seed_paleo.py` writes `data/paleo.json`:
+  a `coast` layer (2 lines, 22 vertices after joining: the bay and a 4-vertex fragment
+  of the Khor Musa shore at the frame's edge), a `rivers` layer (5 lines, 80 vertices:
+  Euphrates below Nasiriyah to a mouth near Teredon at `low` confidence; Tigris below
+  32.2°N and its last reach to the bay head; Eulaeus/Karun K2; Choaspes/Karkheh) and a
+  `lake` layer with no lines (Lake Hammar dropped, the Chaldaean lake being a point in
+  the source). `common.substitute_paleo` drops the modern geometry inside each layer's
+  box (4 coast pieces, 5 river pieces, 2 lake rings), joins the reconstruction to the
+  modern lines within 0.03° (1 coast join, 2 river joins; the coast's SW end is 2 km
+  from the modern Kuwait coast at the Khor Subiya mouth) and keeps the dropped shore for
+  both maps to draw dotted. Validation per the roadmap (`common.validate_paleo`) runs in
+  the build. Both maps: the reconstructed coast with the coast token and weight, the
+  modern shoreline thin and dotted, PERSIAN GULF in the reconstructed water, one legend
+  line from `paleo.meta.legend`. Provenance page: a section "The basemap at the head of
+  the Gulf". Docs: README, DECISIONS (the disagreeing reconstructions, the classic line
+  described and not drawn), SOURCES, DATA, CLAUDE.md.
+  - Not drawn, and why (also in `paleo.json` `meta.not_drawn`): the three earlier
+    coastlines and Tigris courses, the canals, the Karun's tracks K1 and K3, the Dez
+    (nothing to join it to), the Chaldaean lake (a point, not an extent).
+  - The AWMC/Barrington file is not used; nothing inherits ODbL.
+
+- Wave 5: peoples and nations. Prominence derived from the mentions
+  (`common.prominence`): 24 encountered (a `route` or `route_nearby` mention), 26
+  mentioned, matching the roadmap's count. Both maps draw the 50 as labels in spaced
+  capitals (`common.people_label`: "CARDUCHI"), no ring: encountered at full weight and
+  always shown, mentioned smaller and muted under the existing toggle. The interactive
+  map places the labels on every draw, settlement labels first, then peoples by priority
+  (selected, hovered, encountered in route order, mentioned by name), each taking the
+  first of nine offsets that keeps it clear, else hidden until the zoom makes room; the
+  SVG is placed once by the build with the same offsets (21 candidates, all 50 placed
+  clear). The label is the hover, selection, `:target` and hash target; the detail
+  panel and the SVG tooltip say the prominence and the extent. Sidebar: a "Peoples and
+  nations" section, encountered in route order then mentioned by name, same keyboard
+  path. `data/areas.json`: 3 polygons, where a citable source lets an extent be argued:
+  Cilicia (`argued`, the plain of 1.2.22 between its two Gates, sea side from the
+  basemap), the Carduchi (`argued`, Tigris to Centrites, 3.5.15-17, 4.1.2-3, 4.3.1-2;
+  east side closed at the upper Great Zab and said to be a convention), the Peloponnese
+  (`conventional`, the basemap coast closed across the Isthmus). Drawn as a soft dashed
+  area under the label (encountered) or an outline on hover and selection (mentioned).
+  Validation per the roadmap (`common.validate_areas`, centroid tolerance 25 km; all
+  three centroids inside). Provenance page: a prominence line and an extent line on all
+  50 entries. Docs: DATA (areas file, the prominence rule), DECISIONS (each polygon's
+  argument, and what is not drawn and why), SOURCES, README, CLAUDE.md, the roadmap's
+  completion note.
+  - **Not drawn, deliberately** (47 of 50): the Pontic and Armenian peoples and the
+    Thracians have an extent along the route in the text and none across it; the
+    provinces and Greek regions have conventional bounds in the Barrington Atlas, which
+    could not be consulted (see Blockers); the Delta of Thrace's locality is unknown
+    (Dakyns' note at 7.1.33). Each can gain a polygon once a map can be cited.
+
 ## In progress
 
-Nothing. Waves 1 to 3 and the follow-up are complete.
+Nothing. Waves 4 and 5 are complete.
 
 ## To do (not blockers)
 
@@ -143,7 +196,16 @@ Nothing. Waves 1 to 3 and the follow-up are complete.
 
 ## Blockers
 
-None. Two things were refused by the network policy but did not block: pleiades.stoa.org
+- **Wave 5, sources for conventional extents.** The Barrington Atlas is not online and
+  the session's network reaches only raw.githubusercontent.com (pleiades.stoa.org and
+  the GitHub API were refused, as in Wave 1b). Tried: the Pleiades region entries via
+  the mirror already used (representative points only, no polygons) and the AWMC
+  geodata repository (no classical-period regional polygons known there). Result: the
+  provinces and Greek regions are labels alone; polygons were drawn only where the text
+  and the basemap argue an extent. Not a blocker for the wave, which the roadmap
+  designed for exactly this, but the reason `data/areas.json` has three entries.
+
+None otherwise. Two things were refused by the network policy in Waves 1 to 3 but did not block: pleiades.stoa.org
 and atlantides.org (the GitHub mirror of the Pleiades dump served instead, see Wave 1b),
 and the Google Fonts stylesheet when pages were screenshotted (the pages fall back to
 system faces, as designed).

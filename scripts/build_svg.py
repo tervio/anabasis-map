@@ -38,8 +38,12 @@ KIND = {
 }
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 
-# Sea labels, hand-placed as in the template.
-SEAS = [("BLACK SEA", 34.2, 42.9, 15), ("AEGEAN", 25.2, 38.4, 12), ("MEDITERRANEAN SEA", 32.4, 34.0, 13)]
+# Sea labels, hand-placed as in the template. The Gulf's two words sit in the
+# reconstructed water of c. 400 BC, which the frame cuts at 49E, so they are anchored
+# to the frame's edge rather than centred as the interactive map centres them.
+SEAS = [("BLACK SEA", 34.2, 42.9, 15, "middle"), ("AEGEAN", 25.2, 38.4, 12, "middle"),
+        ("MEDITERRANEAN SEA", 32.4, 34.0, 13, "middle"),
+        ("PERSIAN", 48.97, 30.22, 9, "end"), ("GULF", 48.97, 30.06, 9, "end")]
 
 CSS = """
 .bg{fill:var(--ground)}
@@ -47,6 +51,7 @@ CSS = """
 .river{stroke:var(--river);stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .lake{fill:var(--lake);stroke:var(--coast);stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .coast{stroke:var(--coast);stroke-width:1.3;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:FONT}
 text{font-family:FONT;fill:var(--ink)}
@@ -63,6 +68,13 @@ text{font-family:FONT;fill:var(--ink)}
 .mk:hover .lab,.mk:focus .lab,.mk:focus-within .lab,.mk:target .lab{opacity:1}
 .mk:target .ring,.mk:focus .ring{opacity:1}
 .mk:target .dot{stroke:var(--sel);stroke-width:1.6}
+.mk.people .plab{font-size:9.5px;font-weight:500;letter-spacing:1.8px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:2.4px;stroke-linejoin:round;cursor:pointer}
+.mk.people.men .plab{font-size:8px;font-weight:400;letter-spacing:1.3px;fill:var(--ink-dim);opacity:.85}
+.mk.people .ring{fill:none;stroke:var(--sel);stroke-width:1;opacity:0}
+.mk.people:target .ring,.mk.people:focus .ring{opacity:1}
+.area{fill:var(--ink);fill-opacity:.05;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
+.mk.people.men .area{fill-opacity:0;opacity:0}
+.mk.people:hover .area,.mk.people:focus .area,.mk.people:focus-within .area,.mk.people:target .area{fill-opacity:.12;opacity:1;stroke:var(--sel)}
 .ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
 .alt{display:none}
 .mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
@@ -101,7 +113,48 @@ def path_d(pts, k, tx, ty):
     return " ".join(("L" if i else "M") + f"{(k * px(p[0]) + tx):.1f} {(k * py(p[1]) + ty):.1f}" for i, p in enumerate(pts))
 
 
-def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False):
+def label_width(text, size, spacing, factor=0.72):
+    """An estimate of a label's rendered width, generous enough for the fallback face."""
+    return len(text) * size * factor + spacing * max(len(text) - 1, 0)
+
+
+# Offsets a people label may take, in order, to stay clear of labels already placed:
+# (dx, dy) in user units, dx of +-1 meaning half the label's width plus a little.
+OFFSETS = [(0, 0), (0, -13), (0, 13), (0, -26), (0, 26), (1, -7), (-1, -7), (1, 7), (-1, 7),
+           (0, -39), (0, 39), (1, -20), (-1, -20), (1, 20), (-1, 20), (2, 0), (-2, 0), (2, -13), (-2, -13), (2, 13), (-2, 13)]
+
+
+def overlaps(a, b, margin=2):
+    return a[0] < b[0] + b[2] + margin and a[0] + a[2] + margin > b[0] and a[1] < b[1] + b[3] + margin and a[1] + a[3] + margin > b[1]
+
+
+def place_people(people, taken):
+    """Give each people label the first offset that keeps it clear of every label
+    already placed (settlement anchors first, then the peoples in order), the way the
+    interactive map does at every zoom; here once, since the picture is static.
+    Returns {id: (dx, dy, w, h)} and the number that found no clear spot."""
+    out, crowded = {}, 0
+    for n in people:
+        w, h = n["w"], n["h"]
+        chosen = None
+        for ox, oy in OFFSETS:
+            if ox in (1, -1):
+                ox = ox * (w / 2 + 6)
+            elif ox in (2, -2):
+                ox = (ox / 2) * (w + 12)
+            box = (n["x"] + ox - w / 2, n["y"] + oy - h * 0.75, w, h)
+            if not any(overlaps(box, t) for t in taken):
+                chosen = (ox, oy, box)
+                break
+        if chosen is None:
+            crowded += 1
+            chosen = (0, 0, (n["x"] - w / 2, n["y"] - h * 0.75, w, h))
+        out[n["p"]["id"]] = (chosen[0], chosen[1], w, h)
+        taken.append(chosen[2])
+    return out, crowded
+
+
+def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
     """A <g class="tip"> beside the marker: name, modern name, confidence, mentions.
     mention_lines: [(label, [wrapped detail lines], href or None)]. With cross links
     the name links to the place's provenance entry. An invisible rect bridges the gap
@@ -112,6 +165,8 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False):
         lines.append(("dim", esc(", ".join(p["alt_names"])), None))
     lines.append(("dim", esc(p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")), None))
     lines.append(("dim", esc(f"{p['lat']:.3f}, {p['lon']:.3f} · {CONF[p['coord_confidence']]}"), None))
+    for cls, text in extra:
+        lines.append((cls, esc(text), None))
     for a in p.get("alternatives", []):
         lines.append(("k", esc(f"Alternative: {a['source']}, lit on the map"), a.get("uri")))
         for d in textwrap.wrap(a["note"], TIP_CHARS):
@@ -196,9 +251,11 @@ def build(ctx):
     ctx_inside = [p for p in context if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1]
     desc = (f"The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place "
             f"Xenophon names in the Anabasis: {len(inside)} of {len(places)} places drawn, {len(route)} on the march, "
+            f"{sum(1 for p in inside if common.is_people(p))} of them peoples and nations drawn as labels in capitals, "
             f"and {len(ctx_inside)} places drawn as background context only, which he does not name. "
             f"Equirectangular projection, standard parallel 38N, framed to {x0}-{x1}E, {y0}-{y1}N. "
             f"Hover or focus a marker for its record; anabasis_map.svg#<place id> highlights a place. "
+            + (f"{geo['meta']['paleo']['legend']}. " if geo["meta"].get("paleo") else "")
             + (f"Outside the frame and not drawn: {', '.join(p['name'] for p in outside)}." if outside else ""))
     out.append('<?xml version="1.0" encoding="UTF-8"?>')
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -217,6 +274,10 @@ def build(ctx):
     out.append("</g>")
 
     out.append("<g>")
+    # the modern shoreline where the reconstruction of c. 400 BC replaced it: thin, dotted, underneath
+    dropped = geo.get("dropped", {"coasts": [], "lakes": []})
+    for c in dropped["coasts"] + dropped["lakes"]:
+        out.append(f'<path class="modern" d="{path_d(c, k, tx, ty)}"/>')
     for r in geo["rivers"]:
         out.append(f'<path class="river" d="{path_d(r["pts"], k, tx, ty)}"/>')
     for l in geo["lakes"]:
@@ -226,8 +287,8 @@ def build(ctx):
     out.append("</g>")
     out.append(f'<path class="route" d="{path_d([(p["lon"], p["lat"]) for p in route], k, tx, ty)}"/>')
 
-    for t, lon, lat, size in SEAS:
-        out.append(f'<text class="sea" x="{X(lon):.1f}" y="{Y(lat):.1f}" font-size="{size}">{esc(t)}</text>')
+    for t, lon, lat, size, anchor in SEAS:
+        out.append(f'<text class="sea" x="{X(lon):.1f}" y="{Y(lat):.1f}" font-size="{size}" text-anchor="{anchor}">{esc(t)}</text>')
     # context objects: background labels with their explanation as a title
     out.append('<g class="context">')
     for p in ctx_inside:
@@ -235,10 +296,51 @@ def build(ctx):
                    f'not named by Xenophon. {esc(p["note"])}</title>{esc(p["name"])}</text>')
     out.append("</g>")
 
+    # peoples and nations (Wave 5): a label in spaced capitals is the marker, placed by
+    # the build so that it collides with no settlement label and no other people label;
+    # settlement labels that always show (the anchors) claim their space first
+    areas = ctx.areas["areas"] if ctx.areas else {}
+    taken = []
+    for p in inside:
+        if not common.is_people(p) and p["id"] in anchors:
+            taken.append((X(p["lon"]) + 8, Y(p["lat"]) - 4, label_width(p["name"], 9.5, 0, 0.58), 10))
+    people = []
+    for p in common.peoples_in_list_order(ctx.places["places"]):
+        if p in inside:
+            enc = common.prominence(p) == "encountered"
+            size, spacing = (9.5, 1.8) if enc else (8, 1.3)
+            label = common.people_label(p["name"])
+            people.append({"p": p, "x": X(p["lon"]), "y": Y(p["lat"]), "enc": enc, "label": label, "size": size,
+                           "w": label_width(label, size, spacing), "h": size})
+    placed, crowded = place_people(people, taken)
+    if crowded:
+        print(f"note: {crowded} people label(s) found no clear spot in the SVG and sit on their centroid", file=sys.stderr)
+
     # markers: hollow rings for reconstructed and regional points, as on the interactive map
     out.append('<g class="markers">')
     for p in inside:
         x, y = X(p["lon"]), Y(p["lat"])
+        if common.is_people(p):
+            dx, dy, w, h = placed[p["id"]]
+            enc = common.prominence(p) == "encountered"
+            cls = "mk people " + ("enc" if enc else "men") + (" on" if p.get("route_sequence") else " off")
+            out.append(f'<g id="{esc(p["id"])}" class="{cls}" transform="translate({x + dx:.1f},{y + dy:.1f})" tabindex="0">')
+            out.append(f'<title>{esc(p["name"])}</title>')
+            a = areas.get(p["id"])
+            if a:
+                d = " ".join(("L" if i else "M") + f"{X(q[0]) - x - dx:.1f} {Y(q[1]) - y - dy:.1f}" for i, q in enumerate(a["polygon"]))
+                out.append(f'<path class="area" d="{d}Z"/>')
+            out.append(f'<rect class="ring" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}" rx="2"/>')
+            out.append(f'<text class="plab" x="0" y="0">{esc(common.people_label(p["name"]))}</text>')
+            out.append(f'<rect class="hit" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}"/>')
+            extra = [("k", "Met on the march, on its own ground" if enc else "Only mentioned")]
+            if a:
+                extra.append(("k", f"Extent, {a['confidence']}"))
+                extra += [("", t) for t in textwrap.wrap(a["note"], TIP_CHARS)]
+                extra += [("dim", t) for t in textwrap.wrap("Source: " + a["source"], TIP_CHARS)]
+            out.append(tooltip(p, x + dx, y + dy, vb_w, vb_h, mention_lines(ctx, p), cross, extra))
+            out.append("</g>")
+            continue
         on = bool(p.get("route_sequence"))
         recon = p["coord_confidence"] in ("low", "region")
         cls = "mk " + ("on" if on else "off") + (" recon" if recon else "") + (" anchor" if p["id"] in anchors else "")
@@ -259,15 +361,26 @@ def build(ctx):
     out.append("</g>")
 
     # legend
-    lx, ly = 14, vb_h - 128
+    paleo = geo["meta"].get("paleo")
+    paleo_lines = textwrap.wrap(paleo["legend"], 40) if paleo else []
+    lh = 114 + 45 + (13 * len(paleo_lines) + 6 if paleo else 0)
+    lx, ly = 14, vb_h - lh - 14
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
-    out.append('<rect class="box" x="0" y="0" width="236" height="114" rx="2"/>')
+    out.append(f'<rect class="box" x="0" y="0" width="236" height="{lh}" rx="2"/>')
     out.append('<text class="t" x="12" y="22">The march of the Ten Thousand</text>')
     out.append('<line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/><text x="34" y="43">Line of march</text>')
     out.append('<circle cx="19" cy="55" r="4" fill="var(--pt-route)"/><text x="34" y="59">Stage of the march</text>')
     out.append('<circle cx="19" cy="70" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="74">Named, not visited · hollow: reconstructed</text>')
     out.append('<circle cx="19" cy="85" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="89">Alternative location, on hover</text>')
     out.append('<text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>')
+    out.append('<text x="12" y="119" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="119">People or nation met on the march</text>')
+    out.append('<text x="13" y="134" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="134">People or nation only mentioned</text>')
+    out.append('<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, where one can be argued</text>')
+    if paleo:
+        # the same legend line as the interactive map, wrapped to the box
+        out.append('<line x1="12" y1="163" x2="26" y2="163" class="modern"/>')
+        for i, t in enumerate(paleo_lines):
+            out.append(f'<text x="34" y="{167 + 13 * i}">{esc(t)}</text>')
     out.append("</g>")
     out.append("</svg>")
     doc = "\n".join(out) + "\n"

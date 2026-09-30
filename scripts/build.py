@@ -53,7 +53,16 @@ def main():
     ok = True
     ok &= report(common.TEXT.name, common.validate_text(ctx.text))
     ok &= report(common.PLACES.name, common.validate_places(ctx.places, ctx.text_index, refs_required=True))
-    ok &= report(common.GEO.name, common.validate_geo(ctx.geo))
+    ok &= report(common.GEO.name, common.validate_geo(ctx.geo_modern))
+    if ctx.paleo is None:
+        ok = report(common.PALEO.name, ["missing; run scripts/seed_paleo.py"])
+    else:
+        ok &= report(common.PALEO.name, common.validate_paleo(ctx.paleo, ctx.geo_modern))
+        ok &= report(common.GEO.name + " with the reconstruction", common.validate_geo(ctx.geo))
+    if ctx.areas is None:
+        ok = report(common.AREAS.name, ["missing"])
+    else:
+        ok &= report(common.AREAS.name, common.validate_areas(ctx.areas, ctx.places, ctx.geo_modern, ctx.text_index))
     if ctx.provenance is None:
         ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])
     else:
@@ -91,7 +100,9 @@ def main():
 
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
-    print(f"data ok: {c['places_total']} places, {c['on_route']} on route, {c['mentions_total']} mentions; "
+    print(f"data ok: {c['places_total']} places, {c['on_route']} on route, {c['mentions_total']} mentions, "
+          f"{c['peoples']['encountered']} peoples encountered and {c['peoples']['mentioned']} mentioned, "
+          f"{len(ctx.areas['areas'])} with an extent; "
           f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes")
     a = ctx.annotator
     print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
@@ -205,12 +216,12 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
 <li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
 <li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit.</p></li>
 </ul>
-<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain; the head of the Persian Gulf c. 400 BC after Geyer and Sauvage 2020, digitised by <a href="https://www.ancientportsantiques.com/">A. de Graauw</a>, CC BY 4.0. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
 </div>
 </body>
 </html>

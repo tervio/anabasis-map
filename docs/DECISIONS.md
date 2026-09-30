@@ -131,6 +131,97 @@ treats the dataset's place ids as that page's fragments and checks every other l
 against a real `id`. Six places lie outside the SVG's frame, so nothing links to them
 there; the provenance page says "outside the frame" instead.
 
+**The head of the Persian Gulf is drawn as it was about 400 BC, not as it is.** The
+bottom-right corner of the map is where the geography has changed most since the march,
+and a modern shoreline there would put the sea a hundred kilometres from where
+Xenophon's contemporaries found it. The reconstructions disagree, and the map takes a
+side. The classic account (de Morgan 1900, reproduced in Hansman 1978) has the Gulf
+reaching Amara and Ahwaz in the seventh century BC and, by the fourth, a great tidal
+lake at the confluence: on the map that line would run well over a hundred kilometres
+further north-west than the one drawn, with the Tigris and Euphrates ending in a lagoon
+around Qurnah and Amara. Sanlaville 1989 rejects that on core evidence and puts the
+Hellenistic coast near today's line at the Shatt al-Arab, with a lake at the confluence
+and a broad embayment on the Iranian side; Heyvaert and Baeteman 2007 show tidal flats
+and an embayment well north of Abadan on the Iranian side around 2500 cal BP; Geyer and
+Sauvage 2020 synthesise these into a coast some tens of kilometres north of the modern
+Faw peninsula, a Chaldaean lake south of Al-Qurnah and an embayment at Khor Musa. The
+AWMC/Barrington shoreline is period-coded, and its Classical line is essentially the
+modern coast: its northern embayment is Late Antique only. **The map follows Geyer and
+Sauvage, their coastline for 700–300 BC** (the owner's decision, 2026-09-30), as
+digitised by A. de Graauw. The classic line is described here and not drawn.
+
+How it is done: `data/paleo.json` holds the reconstructed lines in layers (`coast`,
+`rivers`, `lake`), each layer with a `replace_box`; `common.substitute_paleo` drops the
+modern Natural Earth geometry inside the box, draws the reconstruction in its place,
+joins it to the modern line at the box edge within a stated tolerance (the 700–300 BC
+shore ends 2 km from the modern Kuwait coast at the Khor Subiya mouth; the east edge of
+every box is the map's own edge at 49°E), and keeps the dropped modern coast and lake
+outlines aside so both maps draw them as a thin dotted line. The reconstructed coast
+draws exactly like every other coast: same token, same weight, no overlay. Bubiyan and
+Warbah, recent deltaic islands, and the whole Shatt al-Arab fall inside the box and go.
+The Tigris reaches the sea at the head of the bay (the file labels that last reach
+"Pasitigris"); the Euphrates keeps to the source's course south of the Hammar to a
+separate mouth on the bay's west shore near Teredon, where Nearchus found it in 325 BC
+(Arrian, *Indica* 41), a line the file labels 3000 BC for its upper reach and which
+is carried at `low` confidence; the Karun on its course K2 (the Eulaeus) and the Karkheh
+(Choaspes) are drawn to join the Tigris just above the bay head, since Natural Earth has
+no Karun in this box and routes the Karkheh through modern marshes. Lake Hammar is
+dropped: the source's Euphrates runs through its modern outline, and the lake the
+source records there, the Chaldaean lake, is a point in the file and not an extent, so
+nothing is drawn in its place. The Dez (Coprates) is not drawn because it would start
+at the box edge with nothing to join. The three earlier coastlines in the file are not
+drawn. The map box is unchanged, so the Khor Musa embayment lies almost wholly outside
+the frame.
+
+**Peoples and nations are labels, not points, and their prominence is derived, not
+declared.** Xenophon's geography is as much peoples as places, and a hollow ring at a
+"regional centroid" told a reader nothing true: there is no point at which Armenia is.
+The 50 places of feature type `people/territory`, `region` or `district` are now drawn
+on both maps as a label in spaced capitals, in the spirit of the sea labels and unlike
+the settlement labels, and the label is the thing you hover, select and link to. Which
+are prominent is read off the mentions: a people with a `route` or `route_nearby`
+mention was encountered on its own ground (24) and is labelled at full weight and always
+shown; the rest were only mentioned (26), and get a smaller, muted label under the
+"show places he only mentions" toggle. The interactive map places the labels at every
+draw so that they collide neither with settlement labels nor with each other, offsetting
+a label a little and, failing that, hiding it until the zoom makes room (the selected
+and the hovered are always shown); the SVG is placed once by the build with the same
+offsets. The sidebar lists them in their own section, encountered ones in route order
+and then the mentioned ones by name, with the same keyboard path as the rest.
+
+**A territory is drawn only where an extent can be argued from a citable source.**
+`data/areas.json` has three polygons and could easily have had fifty. It does not,
+because a boundary nobody has argued for is an invention, and the roadmap's rule is
+that the label alone is the honest rendering everywhere else. The arguments, one each:
+
+- **Cilicia** (`argued`): the Cilicia Xenophon crossed is the plain he describes at
+  1.2.22, "shut in on all sides by a steep and lofty wall of mountains from sea to
+  sea", entered by the Cilician Gates (1.2.21) and left by the Gates of Cilicia and
+  Syria (1.4.4), both places in the dataset and vertices of the ring; the sea side is
+  the basemap coast and the mountain front between the two Gates is traced by hand.
+  Rough Cilicia west of the Lamos is left out because the text never goes there.
+- **The Carduchi** (`argued`): the mountain block between the Tigris, which the army
+  left below the mountains near Cizre (4.1.2–3), and the Centrites, "the frontier river
+  between Armenia and the country of the Carduchians" (4.3.1), seven days of marching
+  apart (4.3.2); the Tigris side is the basemap river, the north side runs through the
+  dataset's Centrites crossing and up the Botan valley, the south side is the mountain
+  front above the plain. The east side is not in the text and is closed at the upper
+  Great Zab, the conventional limit of Gordyene, and the note says that side is a
+  convention. The dataset's centroid at Hakkari lies inside.
+- **The Peloponnese** (`conventional`): a peninsula's extent is its coast; the ring is
+  the basemap coast from the Saronic side of the Isthmus round to the Corinthian side,
+  simplified at 0.03°, closed across the Isthmus.
+
+What is deliberately not drawn: the peoples of the Pontus and Armenia (Macrones,
+Colchians, Drilae, Mossynoeci, Tibareni, Chalybes, Scythini, Taochi, Phasiani) and the
+Thracians of Books VI and VII, for whom the text gives an extent along the route (so
+many stages, from this river to that mountain, "from the mouth of the Euxine all the
+way to Heraclea" for Asiatic Thrace at 6.4.1) and nothing across it, so a polygon would
+invent the missing side; the provinces and Greek regions, whose conventional bounds are
+in the Barrington Atlas, which this session could not consult; and the Delta of Thrace,
+of which Dakyns' note at 7.1.33 says the exact locality is not known. Each of these can
+gain a polygon the day someone can cite a map for it.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are
@@ -146,12 +237,15 @@ one reading among several.
 book and nobody knows where it happened. Candidates for Theches run along the Pontic
 range from Madur Dağı eastward. The point here is indicative.
 
-**The basemap is modern geography.** Natural Earth draws the shoreline and river
-courses of today, and in this theatre they have moved since 401 BC. The Maeander and
-Cayster have silted their gulfs: Miletus and Ephesus, harbours in Xenophon's time, sit
-6–7 km inland of the drawn coast. The Cilician deltas have grown, the lower Euphrates
-and Tigris have shifted their beds, and the head of the Persian Gulf was further north.
-None of this is corrected for. It is a background, not a reconstruction.
+**The basemap is modern geography, except at the head of the Gulf.** Natural Earth
+draws the shoreline and river courses of today, and in this theatre they have moved
+since 401 BC. The Maeander and Cayster have silted their gulfs: Miletus and Ephesus,
+harbours in Xenophon's time, sit 6–7 km inland of the drawn coast. The Cilician deltas
+have grown and the lower Euphrates and Tigris have shifted their beds. None of this is
+corrected for; it is a background, not a reconstruction. The one exception is the head
+of the Persian Gulf, which is a reconstruction (above), and a reconstruction at atlas
+scale: the coast there is one published synthesis among several, its Euphrates is the
+weakest line on the map, and none of it should be measured against.
 
 **Rivers Natural Earth does not have.** The 1:10m river layer carries the Maeander,
 Euphrates (as Fırat and Al Furat), Tigris (as Dicle), Murat, Aras, Kızılırmak, Sakarya,

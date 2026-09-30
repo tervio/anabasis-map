@@ -110,16 +110,82 @@ places no restriction on use or attribution (naturalearthdata.com/about/terms-of
 
 The basemap is the modern shoreline and modern river courses. Where those differ from
 the geography of 401 BC (the silted gulfs of the Maeander and Cayster, the Cilician
-deltas, the lower Mesopotamian rivers), `docs/DECISIONS.md` says so. Not suitable for
-measurement: a coast simplified at 1.5 km is an orientation aid.
+deltas), `docs/DECISIONS.md` says so. Not suitable for measurement: a coast simplified
+at 1.5 km is an orientation aid. The one place the modern basemap is replaced is the
+head of the Persian Gulf, next.
+
+## The head of the Persian Gulf, c. 400 BC
+
+**Geyer and Sauvage 2020**: B. Geyer and M. Sauvage, the maps of the head of the Gulf
+through time in M. Sauvage (ed.), *Atlas historique du Proche-Orient ancien*, Les Belles
+Lettres, 2020, as digitised by Arthur de Graauw for his synthesis map of the ancient
+Tigris and Euphrates (Ancient Ports – Ports Antiques, ancientportsantiques.com, file
+`TigrisEuphrates.kml`), licence CC BY 4.0. Committed as
+`data/raw/gulf_delta_geyer_sauvage_2020_degraauw.geojson` (KML converted to GeoJSON,
+geometry untouched; see `data/raw/README.md`).
+
+- What is taken: the feature `Ancient coastline 700-300 BC` (the yellow line on de
+  Graauw's map), and the river courses `R Tigris Modern`, `R Pasitigris` (the last reach
+  of the Tigris from Qurnah to the bay head), `R Euphrates, Purattum, Buranun 3000 BC`
+  below Nasiriyah, `R Eulaeus, Ulai, Ulaya` (the Karun's course K2) and `R Choaspes`
+  (the Karkheh). `scripts/seed_paleo.py` selects them, reverses the rivers to run
+  downstream, cuts them at the reconstructed coast, clips them to the replace boxes,
+  simplifies with Douglas-Peucker at the basemap's 0.015° (vertices kept or dropped,
+  never moved) and writes `data/paleo.json`, which carries the same licence. Every line
+  there names its feature, a confidence and a note; the file's `meta.not_drawn` lists
+  the features left out and why (the earlier coastlines and courses, the canals, the
+  Dez, the Karun's other tracks).
+- The Euphrates course is labelled 3000 BC in the file (after Adams 1981) and is the
+  only Euphrates the file has; below Nasiriyah de Graauw carries it to a mouth at
+  Teredon (Diridotis), which Nearchus reached at the mouth of the Euphrates in 325 BC
+  (Arrian, *Indica* 41.6–8). It is drawn at `low` confidence and said so.
+- De Graauw's own notes on the features cite Adams 1981, Aqrawi 2001, Heyvaert and
+  Baeteman 2007, Heyvaert 2012 and 2013, Pournelle 2003 and 2007, Salles 2012 and
+  Walstra 2010; the descriptions are in the raw file.
+
+**The AWMC/Barrington shoreline** (`data/raw/gulf_shoreline_awmc_barrington.geojson`,
+from `AWMC/geodata`, ODbL 1.0) is committed for comparison and is not used: its
+Classical-period line is essentially the modern coast and its northern embayment is
+coded Late Antique only. Nothing in `data/paleo.json` or the outputs derives from it,
+so nothing inherits its share-alike licence.
+
+**The reconstructions the map does not follow**, and what they would have looked like,
+are summarised in `docs/ROADMAP.md` (Wave 4) and `docs/DECISIONS.md` from the papers
+in the author's `refs/paleo/` (git-ignored): de Morgan 1900 and Hansman 1978 (the
+classic account), Sanlaville 1989, Heyvaert and Baeteman 2007. This session did not
+read those papers; it followed the owner's decision and the digitised file.
+
+## Territories of peoples and nations
+
+`data/areas.json` holds a polygon only where an extent can be argued from a citable
+source (three today); the sources are the ones already in this file:
+
+- **Xenophon's text**, cited by section and resolving in `dist/anabasis.html`: the
+  Cilician plain "shut in on all sides by a steep and lofty wall of mountains from sea
+  to sea" (1.2.22) with its two Gates (1.2.21, 1.4.4); the Carduchian mountains entered
+  from the Tigris (4.1.2–3) and bounded by the Centrites, "the frontier river between
+  Armenia and the country of the Carduchians" (4.3.1), seven days across (4.3.2).
+- **The basemap** (Natural Earth, above) for every sea side and for the Tigris: the
+  Peloponnese ring is the basemap coast closed across the Isthmus.
+- The places in the dataset themselves (the two Gates, the Centrites crossing) as
+  vertices, so the polygons agree with the points.
+
+Not consulted, because unreachable from this session: the Barrington Atlas, which
+would give conventional bounds for the provinces and the Greek regions, and the
+commentaries on the Pontic peoples. Those stay labels alone until someone can cite a
+map; `docs/DECISIONS.md` lists them.
 
 ## Worth consulting for the next pass
 
 - **Pleiades** — now consulted (above); the next pass is a human reading of the
   entries with a large `distance_km`, and of the places Pleiades has no entry for.
 - **The Barrington Atlas of the Greek and Roman World** — the standard cartographic
-  reference, including for the disputed Armenian and Pontic stretches.
+  reference, including for the disputed Armenian and Pontic stretches, and the source
+  a conventional polygon for Lydia, Phrygia, Cappadocia, Lycaonia, Pisidia or the Greek
+  regions would cite in `data/areas.json`.
 - **Natural Earth** — already the basemap; its `ne_10m_ocean` and land polygons would
   allow a filled sea, and later releases may add rivers this box lacks.
+- **Geyer and Sauvage 2020** in the original, for the extent of the Chaldaean lake and
+  the marshes, which the digitised file has only as a point.
 - Commentaries on the *Anabasis* for the route arguments, particularly the Carduchian
   passage, the location of Theches, and the crossing points on the upper Euphrates.

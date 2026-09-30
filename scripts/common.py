@@ -21,6 +21,8 @@ GEO = DATA_DIR / "geo.json"
 TEXT = DATA_DIR / "anabasis_dakyns.json"
 PROVENANCE = DATA_DIR / "provenance.json"
 NAME_INDEX = DATA_DIR / "name_index.json"
+PALEO = DATA_DIR / "paleo.json"
+AREAS = DATA_DIR / "areas.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
@@ -82,6 +84,14 @@ def load_name_index():
     return load_json(NAME_INDEX)
 
 
+def load_paleo():
+    return load_json(PALEO)
+
+
+def load_areas():
+    return load_json(AREAS)
+
+
 def route_of(places):
     """Places on the march, in route order."""
     return sorted((p for p in places if p.get("route_sequence")), key=lambda p: p["route_sequence"])
@@ -95,6 +105,127 @@ def named(places):
 def context_of(places):
     """The context objects: drawn as background, never named in the text."""
     return [p for p in places if p.get("context")]
+
+
+# ---- peoples and nations (Wave 5) ----------------------------------------------------
+# A people, region or district is a territory, not a settlement: drawn as a label in
+# spaced capitals, never as a ring. Its prominence is derived from its mentions, not
+# from a flag: encountered on its own ground, or merely mentioned.
+
+PEOPLE_TYPES = {"people/territory", "region", "district"}
+ENCOUNTERED_KINDS = {"route", "route_nearby"}
+AREA_CONFIDENCE = {"conventional", "argued", "vague"}
+LABEL_PREFIXES = ("Country of the ", "Territory of the ", "The ")
+
+
+def is_people(p):
+    return p.get("feature_type") in PEOPLE_TYPES and not p.get("context")
+
+
+def peoples(places):
+    return [p for p in places if is_people(p)]
+
+
+def prominence(p):
+    """'encountered' if any mention is route or route_nearby, else 'mentioned'."""
+    return "encountered" if any(m.get("kind") in ENCOUNTERED_KINDS for m in p.get("mentions", [])) else "mentioned"
+
+
+def people_label(name):
+    """The map label for a people or nation: the bare name, capitalised, the article
+    and 'Country of the' stripped ('Country of the Carduchi' -> 'CARDUCHI')."""
+    for pre in LABEL_PREFIXES:
+        if name.startswith(pre):
+            name = name[len(pre):]
+            break
+    return name.upper()
+
+
+def peoples_in_list_order(places):
+    """Encountered peoples first in route order (those without a stage after them, by
+    name), then the mentioned ones alphabetically: the order the sidebar and the
+    provenance page use."""
+    ps = peoples(named(places))
+    enc = [p for p in ps if prominence(p) == "encountered"]
+    men = [p for p in ps if prominence(p) == "mentioned"]
+    enc.sort(key=lambda p: (0, p["route_sequence"]) if p.get("route_sequence") else (1, p["name"]))
+    men.sort(key=lambda p: p["name"])
+    return enc + men
+
+
+def point_in_ring(x, y, ring):
+    inside = False
+    n = len(ring)
+    for i in range(n - 1):
+        (x1, y1), (x2, y2) = ring[i], ring[i + 1]
+        if (y1 > y) != (y2 > y):
+            xi = x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+            if xi > x:
+                inside = not inside
+    return inside
+
+
+def km_to_ring(x, y, ring):
+    """Great-circle-ish distance in km from a point to the nearest point of a ring,
+    in the page's projected space (good enough at these latitudes)."""
+    best = None
+    for a, b in zip(ring, ring[1:]):
+        ax, ay, bx, by, px_, py_ = a[0] * K, a[1], b[0] * K, b[1], x * K, y
+        dx, dy = bx - ax, by - ay
+        t = 0.0 if dx == 0 and dy == 0 else max(0.0, min(1.0, ((px_ - ax) * dx + (py_ - ay) * dy) / (dx * dx + dy * dy)))
+        d = math.hypot(px_ - (ax + t * dx), py_ - (ay + t * dy))
+        best = d if best is None or d < best else best
+    return (best or 0.0) * 111.0
+
+
+def validate_areas(areas, places_doc, geo, text_index=None):
+    """Every key a people, region or district that exists; rings closed with at least
+    four vertices, inside the map box; the centroid inside the ring or within the
+    stated distance; source, confidence and note present; refs resolving."""
+    problems = []
+    meta = areas.get("meta", {})
+    tol = meta.get("centroid_tolerance_km")
+    if not isinstance(tol, (int, float)):
+        problems.append("meta.centroid_tolerance_km missing")
+        tol = 0
+    entries = areas.get("areas")
+    if not isinstance(entries, dict):
+        return problems + ["areas missing or not an object"]
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    x0, y0, x1, y1 = geo["meta"]["bbox"]
+    for pid, a in entries.items():
+        p = by_id.get(pid)
+        if p is None:
+            problems.append(f"{pid}: not a place")
+            continue
+        if not is_people(p):
+            problems.append(f"{pid}: not a people, region or district ({p.get('feature_type')})")
+        if not a.get("source"):
+            problems.append(f"{pid}: no source")
+        if a.get("confidence") not in AREA_CONFIDENCE:
+            problems.append(f"{pid}: bad confidence '{a.get('confidence')}'")
+        if not a.get("note"):
+            problems.append(f"{pid}: no note")
+        for r in a.get("refs", []):
+            if not parse_citation(r):
+                problems.append(f"{pid}: malformed citation '{r}'")
+            elif text_index is not None and text_index.resolve(r) is None:
+                problems.append(f"{pid}: citation {r} does not resolve")
+        ring = a.get("polygon")
+        if not isinstance(ring, list) or len(ring) < 5:
+            problems.append(f"{pid}: polygon needs at least four vertices plus the closing one")
+            continue
+        if ring[0] != ring[-1]:
+            problems.append(f"{pid}: ring is not closed")
+        for x, y in ring:
+            if not (x0 <= x <= x1 and y0 <= y <= y1):
+                problems.append(f"{pid}: vertex ({x}, {y}) outside the map box")
+                break
+        if not point_in_ring(p["lon"], p["lat"], ring):
+            d = km_to_ring(p["lon"], p["lat"], ring)
+            if d > tol:
+                problems.append(f"{pid}: centroid is {d:.0f} km outside its polygon (tolerance {tol} km)")
+    return problems
 
 
 def in_page_order(places):
@@ -386,11 +517,248 @@ def counts(doc):
         "context": len(context_of(places)),
         "on_route": sum(1 for p in places if p.get("route_sequence")),
         "with_alternatives": sum(1 for p in places if p.get("alternatives")),
+        "peoples": {"encountered": sum(1 for p in peoples(named(places)) if prominence(p) == "encountered"),
+                    "mentioned": sum(1 for p in peoples(named(places)) if prominence(p) == "mentioned")},
         "mentions_total": sum(kinds.values()),
         "mentions_by_kind": dict(sorted(kinds.items())),
         "coord_confidence": dict(sorted(collections.Counter(
             p["coord_confidence"] for p in places).items())),
     }
+
+
+# ---- the reconstructed Gulf head: substituting the basemap (Wave 4) ----------------
+# data/paleo.json holds polylines in named layers, each layer with a replace_box.
+# Inside that box the modern Natural Earth geometry of the layer is dropped and the
+# reconstruction drawn instead; the dropped modern coast (and lake outlines) are kept
+# aside so both maps can draw them dotted. This happens here, once, so the interactive
+# map and the SVG show the same picture.
+
+PALEO_LAYERS = {"coast": "coasts", "rivers": "rivers", "lake": "lakes", "marsh": None}
+PALEO_CONFIDENCE = {"high", "medium", "low"}
+
+
+def _clip_segment(a, b, box):
+    """Liang-Barsky: the part of a-b inside box as (p, q, t0, t1), or None."""
+    x0, y0, x1, y1 = box
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if p == 0:
+            if q < 0:
+                return None
+            continue
+        t = q / p
+        if p < 0:
+            if t > t1:
+                return None
+            t0 = max(t0, t)
+        else:
+            if t < t0:
+                return None
+            t1 = min(t1, t)
+    return [a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy], t0, t1
+
+
+def _round3(pts):
+    out = []
+    for x, y in pts:
+        q = [round(x, 3) + 0.0, round(y, 3) + 0.0]
+        if not out or q != out[-1]:
+            out.append(q)
+    return out
+
+
+def split_by_box(pts, box):
+    """A polyline split at a box: (pieces inside, pieces outside), each cut exactly at
+    the box edge, rounded to the basemap's three decimals."""
+    inside, outside, cur_in, cur_out = [], [], [], []
+    def flush(cur, dest):
+        if len(cur) > 1:
+            dest.append(cur)
+        return []
+    for a, b in zip(pts, pts[1:]):
+        seg = _clip_segment(a, b, box)
+        if seg is None:
+            cur_in = flush(cur_in, inside)
+            if not cur_out:
+                cur_out = [a]
+            cur_out.append(b)
+            continue
+        p, q, t0, t1 = seg
+        if t0 > 0:
+            if not cur_out:
+                cur_out = [a]
+            cur_out.append(p)
+        cur_out = flush(cur_out, outside)
+        if not cur_in or cur_in[-1] != p:
+            cur_in = flush(cur_in, inside)
+            cur_in = [p]
+        cur_in.append(q)
+        if t1 < 1:
+            cur_in = flush(cur_in, inside)
+            cur_out = [q, b]
+    flush(cur_in, inside)
+    flush(cur_out, outside)
+    return [_round3(x) for x in inside if len(_round3(x)) > 1], [_round3(x) for x in outside if len(_round3(x)) > 1]
+
+
+def _on_edge(p, box, eps=1e-6):
+    x0, y0, x1, y1 = box
+    return (abs(p[0] - x0) < eps or abs(p[0] - x1) < eps or abs(p[1] - y0) < eps or abs(p[1] - y1) < eps)
+
+
+def _same_edge(p, q, box, eps=1e-6):
+    x0, y0, x1, y1 = box
+    for v in (x0, x1):
+        if abs(p[0] - v) < eps and abs(q[0] - v) < eps:
+            return True
+    for v in (y0, y1):
+        if abs(p[1] - v) < eps and abs(q[1] - v) < eps:
+            return True
+    return False
+
+
+def _dist(p, q):
+    """Distance in the page's projected space, in degrees of latitude."""
+    return math.hypot((p[0] - q[0]) * K, p[1] - q[1])
+
+
+def _box_intersection(a, b):
+    return [max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])]
+
+
+def substitute_paleo(geo, paleo):
+    """Return (geo with the reconstruction drawn in, problems). geo is not modified.
+
+    Per layer: modern pieces inside the replace_box are dropped and the reconstructed
+    lines drawn instead. A reconstructed line whose end lies on the replace_box edge
+    (but not on the map's own edge, where every line simply stops) is joined to the
+    nearest cut end of a dropped modern line on that edge, within
+    meta.join_tolerance_deg; a coast that cannot be joined is a problem. The dropped
+    modern coast pieces and lake rings go into geo["dropped"] to be drawn dotted."""
+    problems = []
+    out = {"meta": dict(geo["meta"]), "coasts": list(geo["coasts"]), "rivers": list(geo["rivers"]),
+           "lakes": list(geo["lakes"]), "dropped": {"coasts": [], "lakes": []}}
+    bbox = geo["meta"]["bbox"]
+    tol = paleo["meta"].get("join_tolerance_deg", 0.03)
+    summary = {}
+    for layer, spec in paleo["layers"].items():
+        key = PALEO_LAYERS.get(layer)
+        if key is None:
+            continue
+        box = _box_intersection(spec["replace_box"], bbox)
+        cuts = []       # ends of modern pieces cut at the box edge
+        kept, dropped = [], []
+        if key == "lakes":
+            for lake in out["lakes"]:
+                pts = lake["pts"]
+                if any(box[0] <= x <= box[2] and box[1] <= y <= box[3] for x, y in pts):
+                    dropped.append(pts + [pts[0]])
+                else:
+                    kept.append(lake)
+        else:
+            for item in out[key]:
+                pts = item if key == "coasts" else item["pts"]
+                inside, outside = split_by_box(pts, box)
+                if not inside:
+                    kept.append(item)
+                    continue
+                dropped.extend(inside)
+                for piece in outside:
+                    kept.append(piece if key == "coasts" else {"name": item["name"], "pts": piece})
+                    for end in (piece[0], piece[-1]):
+                        if _on_edge(end, box):
+                            cuts.append(end)
+        joins = 0
+        drawn = []
+        for line in spec["lines"]:
+            pieces, _ = split_by_box(line["pts"], bbox)
+            for pts in pieces:
+                pts = list(pts)
+                for at in (0, -1):
+                    end = pts[at]
+                    if _on_edge(end, bbox):
+                        continue
+                    on_edge = _on_edge(end, box)
+                    if key == "coasts" and not on_edge:
+                        continue
+                    # a coast joins across its edge; a river joins the cut end of the modern
+                    # river it continues wherever that end is, within the tolerance
+                    near = [c for c in cuts if _same_edge(c, end, box)] if on_edge else cuts
+                    best = min(near, key=lambda c: _dist(c, end)) if near else None
+                    if best is not None and _dist(best, end) <= tol:
+                        if best != end:
+                            if at == 0:
+                                pts.insert(0, best)
+                            else:
+                                pts.append(best)
+                            joins += 1
+                    elif key == "coasts":
+                        problems.append(f"{layer}: '{line['name']}' ends at {end} on the replace_box edge "
+                                        f"but no modern coast is cut within {tol} degrees of it")
+                if key == "coasts":
+                    drawn.append(pts)
+                elif key == "rivers":
+                    drawn.append({"name": line["name"], "pts": pts})
+                else:
+                    drawn.append({"name": line["name"], "pts": pts[:-1] if pts[0] == pts[-1] else pts})
+        out[key] = kept + drawn
+        if key in ("coasts", "lakes"):
+            out["dropped"][key].extend(dropped)
+        summary[layer] = {"replace_box": spec["replace_box"], "lines": len(drawn),
+                          "vertices": sum(len(d if key == "coasts" else d["pts"]) for d in drawn),
+                          "modern_dropped": len(dropped), "joins": joins}
+    out["meta"]["paleo"] = {"source": paleo["meta"]["source"], "licence": paleo["meta"]["licence"],
+                            "legend": paleo["meta"]["legend"], "layers": summary}
+    return out, problems
+
+
+def validate_paleo(paleo, geo):
+    """Structure and the rules the roadmap sets: every line has at least two vertices
+    inside the map box, a non-empty source, a known confidence, a note, and lies within
+    its layer's replace_box; every layer names a box; the coast joins the modern coast
+    at the box edges (substitute_paleo reports that)."""
+    problems = []
+    meta = paleo.get("meta", {})
+    for field in ("source", "licence", "legend", "join_tolerance_deg"):
+        if not meta.get(field):
+            problems.append(f"meta.{field} missing")
+    layers = paleo.get("layers")
+    if not isinstance(layers, dict) or not layers:
+        return problems + ["layers missing or empty"]
+    bx0, by0, bx1, by1 = geo["meta"]["bbox"]
+    for layer, spec in layers.items():
+        if layer not in PALEO_LAYERS:
+            problems.append(f"{layer}: unknown layer (expected one of {sorted(PALEO_LAYERS)})")
+            continue
+        box = spec.get("replace_box")
+        if not (isinstance(box, list) and len(box) == 4 and box[0] < box[2] and box[1] < box[3]):
+            problems.append(f"{layer}: replace_box missing or malformed")
+            continue
+        for i, line in enumerate(spec.get("lines", [])):
+            where = f"{layer}[{i}] {line.get('name', '')}".strip()
+            pts = line.get("pts")
+            if not isinstance(pts, list) or len(pts) < 2:
+                problems.append(f"{where}: fewer than two vertices")
+                continue
+            if not line.get("source"):
+                problems.append(f"{where}: no source")
+            if line.get("confidence") not in PALEO_CONFIDENCE:
+                problems.append(f"{where}: bad confidence '{line.get('confidence')}'")
+            if not line.get("note"):
+                problems.append(f"{where}: no note")
+            inside = 0
+            for x, y in pts:
+                if not (box[0] - 1e-9 <= x <= box[2] + 1e-9 and box[1] - 1e-9 <= y <= box[3] + 1e-9):
+                    problems.append(f"{where}: vertex ({x}, {y}) outside the layer's replace_box")
+                    break
+                if bx0 <= x <= bx1 and by0 <= y <= by1:
+                    inside += 1
+            if inside < 2:
+                problems.append(f"{where}: fewer than two vertices inside the map box")
+    if not problems:
+        problems += substitute_paleo(geo, paleo)[1]
+    return problems
 
 
 # ---- HTML helpers ----------------------------------------------------------------
@@ -478,9 +846,13 @@ class Context:
 
     def __init__(self):
         self.places = load_places()
-        self.geo = load_geo()
+        self.geo_modern = load_geo()
+        self.paleo = load_paleo() if PALEO.exists() else None
+        # the basemap every output draws: the modern one with the Gulf head substituted
+        self.geo = substitute_paleo(self.geo_modern, self.paleo)[0] if self.paleo else self.geo_modern
         self.text = load_text()
         self.text_index = TextIndex(self.text)
+        self.areas = load_areas() if AREAS.exists() else None
         self.provenance = load_provenance() if PROVENANCE.exists() else None
         self.name_index = load_name_index() if NAME_INDEX.exists() else None
 

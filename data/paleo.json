@@ -1,0 +1,600 @@
+{
+ "meta": {
+  "title": "The head of the Persian Gulf about 400 BC, drawn in place of the modern basemap",
+  "source": "B. Geyer and M. Sauvage, maps of the head of the Gulf in M. Sauvage (ed.), Atlas historique du Proche-Orient ancien, Les Belles Lettres, 2020, as digitised by Arthur de Graauw (Ancient Ports - Ports Antiques, ancientportsantiques.com), file TigrisEuphrates.kml, CC BY 4.0",
+  "source_file": "data/raw/gulf_delta_geyer_sauvage_2020_degraauw.geojson",
+  "licence": "CC BY 4.0 (the source); this file is a selection and simplification of it and carries the same licence",
+  "seeded_by": "scripts/seed_paleo.py",
+  "seeded": "2026-09-30",
+  "coordinate_system": "WGS84 decimal degrees, [lon, lat], 3 decimals",
+  "processing": "lines selected by feature name; rivers reversed to run downstream and cut at the reconstructed coast; clipped to the layer's replace_box; Douglas-Peucker at 0.015 degrees in the page's projected space, as the basemap; rounded to 3 decimals",
+  "join_tolerance_deg": 0.03,
+  "legend": "Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline",
+  "confidence": {
+   "high": "the source draws it and independent evidence agrees",
+   "medium": "the source draws it; an atlas-scale synthesis, not a survey",
+   "low": "the source's line is of another period or carried forward as a conjecture; indicative only"
+  },
+  "not_drawn": [
+   {
+    "feature": "Ancient coastline 4000 BC",
+    "why": "an earlier state"
+   },
+   {
+    "feature": "Ancient coastline 2000-1800 BC",
+    "why": "an earlier state"
+   },
+   {
+    "feature": "Ancient coastline 1500-800 BC",
+    "why": "an earlier state"
+   },
+   {
+    "feature": "R Tigris, Idigna 5000-3000 BC",
+    "why": "an earlier course"
+   },
+   {
+    "feature": "R Tigris, Idigna, Ninagina, Idnigindu, Id-Nina-se-Du 3000-2000 BC",
+    "why": "an earlier course"
+   },
+   {
+    "feature": "R Tigris, Idigna 2000-1000 BC",
+    "why": "an earlier course"
+   },
+   {
+    "feature": "Iturungal 1 canal.",
+    "why": "a third-millennium canal"
+   },
+   {
+    "feature": "Iturungal 2 canal",
+    "why": "a third-millennium canal"
+   },
+   {
+    "feature": "Eannatum's boundary canal",
+    "why": "a third-millennium canal"
+   },
+   {
+    "feature": "R Paleo Karun",
+    "why": "the Karun's course K1, which the source says was eroded by 700-300 BC"
+   },
+   {
+    "feature": "R Mogaeus, Mogeus, Moaios, Mosaios?",
+    "why": "the Karun's modern course K3, later than AD 750"
+   },
+   {
+    "feature": "R Coprates",
+    "why": "the Dez; Natural Earth has no counterpart to join it to, so it would start at the box edge"
+   },
+   {
+    "feature": "R Hedyphon",
+    "why": "east of the map"
+   },
+   {
+    "feature": "R Arosis, Oroatis",
+    "why": "east of the map"
+   },
+   {
+    "feature": "Chaldaicus Lacus",
+    "why": "a point, not an extent: the lake at the confluence is not drawn"
+   }
+  ],
+  "notes": [
+   "The other three coastlines in the source file (4000, 2000-1800 and 1500-800 BC) are earlier states and are not drawn.",
+   "The AWMC/Barrington shoreline in data/raw (ODbL) is not used; nothing here inherits its licence.",
+   "The Shatt al-Arab is later than 400 BC and is dropped; the Tigris reaches the sea at the head of the bay and the Euphrates at Teredon on its west shore, as the source draws them.",
+   "The reconstructed coast is joined to the Natural Earth coast at the replace_box edge by scripts/common.py, within join_tolerance_deg; the east edge of every box is the map's own edge."
+  ],
+  "counts": {
+   "coast": {
+    "lines": 2,
+    "vertices": 21
+   },
+   "rivers": {
+    "lines": 5,
+    "vertices": 78
+   },
+   "lake": {
+    "lines": 0,
+    "vertices": 0
+   }
+  }
+ },
+ "layers": {
+  "coast": {
+   "replace_box": [
+    47.55,
+    29.58,
+    49.0,
+    31.0
+   ],
+   "lines": [
+    {
+     "name": "Persian Gulf, head, c. 400 BC",
+     "feature": "Ancient coastline 700-300 BC",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The 700-300 BC coastline of Geyer and Sauvage 2020: a bay reaching north to about 30.78N near modern Basra, with the Tigris entering at its head; some tens of kilometres north of today's Faw peninsula, which did not yet exist. An atlas-scale synthesis, not a survey; its western shore ends on the modern Kuwait coast at the Khor Subiya mouth.",
+     "pts": [
+      [
+       49.0,
+       30.406
+      ],
+      [
+       48.633,
+       30.453
+      ],
+      [
+       48.459,
+       30.382
+      ],
+      [
+       48.297,
+       30.421
+      ],
+      [
+       48.089,
+       30.597
+      ],
+      [
+       48.064,
+       30.724
+      ],
+      [
+       47.689,
+       30.779
+      ],
+      [
+       47.64,
+       30.764
+      ],
+      [
+       47.618,
+       30.72
+      ],
+      [
+       47.657,
+       30.662
+      ],
+      [
+       47.907,
+       30.418
+      ],
+      [
+       47.963,
+       30.307
+      ],
+      [
+       47.981,
+       30.009
+      ],
+      [
+       48.031,
+       29.933
+      ],
+      [
+       48.068,
+       29.776
+      ],
+      [
+       48.128,
+       29.742
+      ],
+      [
+       48.193,
+       29.58
+      ]
+     ]
+    },
+    {
+     "name": "Persian Gulf, head, c. 400 BC (fragment at the map's east edge)",
+     "feature": "Ancient coastline 700-300 BC",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The 700-300 BC coastline of Geyer and Sauvage 2020: a bay reaching north to about 30.78N near modern Basra, with the Tigris entering at its head; some tens of kilometres north of today's Faw peninsula, which did not yet exist. An atlas-scale synthesis, not a survey; its western shore ends on the modern Kuwait coast at the Khor Subiya mouth.",
+     "pts": [
+      [
+       49.0,
+       30.498
+      ],
+      [
+       48.951,
+       30.486
+      ],
+      [
+       48.958,
+       30.461
+      ],
+      [
+       49.0,
+       30.459
+      ]
+     ]
+    }
+   ]
+  },
+  "rivers": {
+   "replace_box": [
+    46.24,
+    29.58,
+    49.0,
+    32.2
+   ],
+   "lines": [
+    {
+     "name": "Euphrates",
+     "feature": "R Euphrates, Purattum, Buranun 3000 BC",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "low",
+     "note": "The source's only Euphrates course, labelled 3000 BC after Adams 1981 for its upper reach; below Nasiriyah it is the course de Graauw carries south of the Hammar to a separate mouth on the west shore of the bay near Teredon, where Nearchus found the Euphrates entering the sea in 325 BC (Arrian, Indica 41). Indicative only.",
+     "pts": [
+      [
+       46.24,
+       31.044
+      ],
+      [
+       46.298,
+       31.028
+      ],
+      [
+       46.312,
+       30.984
+      ],
+      [
+       46.475,
+       30.91
+      ],
+      [
+       46.507,
+       30.871
+      ],
+      [
+       46.65,
+       30.83
+      ],
+      [
+       46.845,
+       30.839
+      ],
+      [
+       47.164,
+       30.731
+      ],
+      [
+       47.259,
+       30.636
+      ],
+      [
+       47.338,
+       30.645
+      ],
+      [
+       47.415,
+       30.616
+      ],
+      [
+       47.516,
+       30.492
+      ],
+      [
+       47.65,
+       30.488
+      ],
+      [
+       47.808,
+       30.327
+      ],
+      [
+       47.984,
+       30.004
+      ]
+     ],
+     "mouth": [
+      47.984,
+      30.004
+     ]
+    },
+    {
+     "name": "Tigris",
+     "feature": "R Tigris Modern",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The Tigris below Amara on its northern course, which the source gives as the river's course since 2000 BC; it coincides with the modern course and is here only because it lies within the box.",
+     "pts": [
+      [
+       46.698,
+       32.2
+      ],
+      [
+       46.798,
+       32.064
+      ],
+      [
+       46.873,
+       32.076
+      ],
+      [
+       46.943,
+       31.884
+      ],
+      [
+       47.008,
+       31.855
+      ],
+      [
+       47.093,
+       31.891
+      ],
+      [
+       47.113,
+       31.855
+      ],
+      [
+       47.148,
+       31.856
+      ],
+      [
+       47.133,
+       31.775
+      ],
+      [
+       47.144,
+       31.714
+      ],
+      [
+       47.212,
+       31.653
+      ],
+      [
+       47.189,
+       31.62
+      ],
+      [
+       47.254,
+       31.581
+      ],
+      [
+       47.284,
+       31.517
+      ],
+      [
+       47.378,
+       31.48
+      ],
+      [
+       47.364,
+       31.451
+      ],
+      [
+       47.453,
+       31.352
+      ],
+      [
+       47.409,
+       31.308
+      ],
+      [
+       47.433,
+       31.287
+      ],
+      [
+       47.442,
+       31.008
+      ]
+     ]
+    },
+    {
+     "name": "Tigris, below Qurnah",
+     "feature": "R Pasitigris",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The last reach of the Tigris from the confluence at Qurnah to the head of the bay, which the file labels Pasitigris after the classical name for the lower stream; the Shatt al-Arab below this point is later, and was sea.",
+     "pts": [
+      [
+       47.442,
+       31.007
+      ],
+      [
+       47.48,
+       30.989
+      ],
+      [
+       47.497,
+       30.916
+      ],
+      [
+       47.58,
+       30.807
+      ],
+      [
+       47.64,
+       30.764
+      ]
+     ],
+     "mouth": [
+      47.64,
+      30.764
+     ]
+    },
+    {
+     "name": "Eulaeus (Karun)",
+     "feature": "R Eulaeus, Ulai, Ulaya",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The Karun on its course K2 from Shushtar past Ahvaz and west to join the Tigris just above the head of the bay, the Eulaeus of the classical sources, after Heyvaert and Baeteman 2007 as the source carries it; Natural Earth has no Karun in this box at all.",
+     "pts": [
+      [
+       48.884,
+       32.101
+      ],
+      [
+       48.783,
+       31.984
+      ],
+      [
+       48.872,
+       31.882
+      ],
+      [
+       48.841,
+       31.696
+      ],
+      [
+       48.886,
+       31.637
+      ],
+      [
+       48.871,
+       31.496
+      ],
+      [
+       48.698,
+       31.361
+      ],
+      [
+       48.36,
+       31.267
+      ],
+      [
+       48.32,
+       31.217
+      ],
+      [
+       48.257,
+       31.197
+      ],
+      [
+       48.234,
+       31.213
+      ],
+      [
+       48.177,
+       31.17
+      ],
+      [
+       48.139,
+       31.203
+      ],
+      [
+       48.12,
+       31.151
+      ],
+      [
+       48.074,
+       31.183
+      ],
+      [
+       48.024,
+       31.136
+      ],
+      [
+       47.979,
+       31.156
+      ],
+      [
+       47.876,
+       31.138
+      ],
+      [
+       47.85,
+       31.063
+      ],
+      [
+       47.724,
+       31.012
+      ],
+      [
+       47.687,
+       31.035
+      ],
+      [
+       47.678,
+       31.001
+      ],
+      [
+       47.617,
+       30.99
+      ],
+      [
+       47.638,
+       30.902
+      ],
+      [
+       47.614,
+       30.876
+      ],
+      [
+       47.58,
+       30.884
+      ],
+      [
+       47.623,
+       30.822
+      ],
+      [
+       47.58,
+       30.808
+      ]
+     ]
+    },
+    {
+     "name": "Choaspes (Karkheh)",
+     "feature": "R Choaspes",
+     "source": "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)",
+     "confidence": "medium",
+     "note": "The Karkheh below Susa joining the Eulaeus rather than, as today, losing itself in the Hawizeh marshes; after Heyvaert 2012 as the source carries it.",
+     "pts": [
+      [
+       48.213,
+       32.186
+      ],
+      [
+       48.227,
+       32.061
+      ],
+      [
+       48.274,
+       31.997
+      ],
+      [
+       48.258,
+       31.891
+      ],
+      [
+       48.366,
+       31.831
+      ],
+      [
+       48.592,
+       31.63
+      ],
+      [
+       48.444,
+       31.551
+      ],
+      [
+       48.422,
+       31.461
+      ],
+      [
+       48.452,
+       31.423
+      ],
+      [
+       48.417,
+       31.287
+      ]
+     ]
+    }
+   ]
+  },
+  "lake": {
+   "replace_box": [
+    46.6,
+    30.6,
+    47.7,
+    31.0
+   ],
+   "lines": [],
+   "note": "Lake Hammar is dropped: the source's Euphrates runs through its modern outline, and the lake it records here, the Chaldaean lake at the confluence, is a point in the file, not an extent. Nothing is drawn in its place."
+  }
+ }
+}

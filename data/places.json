@@ -30,6 +30,10 @@
       "context": 7,
       "on_route": 97,
       "with_alternatives": 6,
+      "peoples": {
+        "encountered": 24,
+        "mentioned": 26
+      },
       "mentions_total": 234,
       "mentions_by_kind": {
         "contingent_origin": 14,

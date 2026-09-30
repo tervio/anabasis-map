@@ -34,6 +34,14 @@ edit it.
 offline. To change the box, tolerance or exclusions, change the constants at the top of
 that script and re-run it; the file's `meta` block records what it was made with.
 
+**`data/paleo.json` is seeded, then curated, like provenance.** `scripts/seed_paleo.py`
+writes it from the committed Gulf reconstruction in `data/raw/` and overwrites it on
+re-run; which lines are taken, the replace boxes and what is deliberately left out are
+its `LINES`, `BOXES` and `NOT_DRAWN` tables. The substitution of the modern basemap
+happens in `common.substitute_paleo`, once, when the build loads the data; every output
+draws `ctx.geo` (substituted) and never `ctx.geo_modern`. Don't draw the reconstruction
+as an overlay: it is the coast.
+
 **Run the build before saying you're done.** It validates as well as builds, checks
 every link in every output, and rewrites `meta.counts` so the numbers in the file can't
 drift from the data. Running it twice must give no diff.
@@ -56,6 +64,15 @@ needs a citable source; the seeded ones are Pleiades points. If you can't source
 exists. Where a location is disputed, that goes in `coord_confidence`, not into a more
 confident-looking number. Every mention cites its passage in `refs`; find the passage
 in `data/anabasis_dakyns.json` and cite the section mark in force there.
+
+**Peoples and nations are labels, and their prominence is derived.** A place of feature
+type `people/territory`, `region` or `district` is drawn as a label in spaced capitals on
+both maps, never as a ring; `common.prominence()` reads whether the army met it on its
+own ground off its mentions (`route` or `route_nearby`), and `common.people_label()` makes
+the label. Don't add a prominence flag to the data. `data/areas.json` carries a polygon
+only where a citable source lets an extent be argued (three today), each with its
+argument in `docs/DECISIONS.md`; everywhere else the label alone is the honest
+rendering. Never draw a boundary nobody has argued for.
 
 **Don't quote the translations at length.** The `detail` strings are short paraphrases
 on purpose, and should stay that way. The one place the translation appears in full is
@@ -91,14 +108,17 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
 ```
 
 Mention kinds: `route`, `route_nearby`, `person_origin`, `contingent_origin`, `referenced`.
-`docs/DATA.md` has the full field reference for this file, for `anabasis_dakyns.json`
-and for `provenance.json`; `scripts/common.py` is the enforcing copy.
+`docs/DATA.md` has the full field reference for this file, for `anabasis_dakyns.json`,
+for `provenance.json`, for `paleo.json` and for `areas.json`; `scripts/common.py` is the
+enforcing copy.
 
 ## Shape of the build
 
 - `scripts/common.py` — paths, the projection (`px`, `py`, the same constants as the
   template), loading, validation, `TextIndex` (anchors and citation resolution),
-  `theme_css()` (the colour tokens lifted from the template), `check_links()`.
+  `substitute_paleo()` (the Gulf head of c. 400 BC drawn into the basemap, the dropped
+  modern coast kept in `geo["dropped"]` for the dotted line), `theme_css()` (the colour
+  tokens lifted from the template), `check_links()`.
 - `scripts/build.py` — loads, validates, calls each `build_<output>.build(ctx)`, builds
   `index.html`, checks the links across all outputs (the map's fragments are the place
   ids, handled in script), writes `dist/` and `docs/NAME_REPORT.md`. `--check` does
@@ -108,6 +128,9 @@ and for `provenance.json`; `scripts/common.py` is the enforcing copy.
   (`meta.ref_anchors`) and never resolves a citation itself.
 - `common.named()` / `common.context_of()` split the places; every list, count, index
   and marker uses the named ones, and the context objects are drawn as labels only.
+- `common.is_people()`, `prominence()`, `people_label()`, `peoples_in_list_order()` and
+  `validate_areas()` are the peoples-and-nations rules; `build_map.py` inlines the
+  derived `people`, `prominence`, `label` and `area` fields so the page derives nothing.
 - `scripts/build_<output>.py` — one per output, each importable and runnable alone.
   They render HTML by string building with `common.esc`; there is no template engine.
 
@@ -118,12 +141,21 @@ order:
 
 - **Projection** — equirectangular, standard parallel 38°N. `px(lon)`, `py(lat)`.
 - **`GEO`** — the inlined basemap: `coasts` (polylines), `rivers` and `lakes` (named,
-  with `pts`), all `[lon, lat]`. Drawn into `scene` as rivers, then lakes, then coasts.
+  with `pts`), all `[lon, lat]`, with the Gulf head already substituted, and `dropped`
+  (the modern coast and lake outlines the reconstruction replaced). Drawn into `scene`
+  as the dropped modern shore dotted, then rivers, then lakes, then coasts. The legend
+  line for the reconstruction comes from `GEO.meta.paleo.legend`.
 - **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
 - **`ANCHORS`** — ids whose labels show at every zoom.
-- **Two SVG groups** — `scene` is transformed for zoom (grid, water, route path);
-  `overlay` is untransformed, and markers and labels get their positions computed in
-  JS so they stay a constant size. Anything added to the map must pick a side.
+- **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
+  route path); `overlay` is untransformed, and markers and labels get their positions
+  computed in JS so they stay a constant size. Anything added to the map must pick a
+  side.
+- **`peopleNode()`** — a people or nation is a label in the overlay, its rect the hit
+  and selection target; `draw()` places the people labels after the settlement labels
+  have claimed their space, trying `OFFSETS` in order and hiding a label that finds no
+  room (never the selected or hovered one). `measure()` reads the label boxes once and
+  again when the web font arrives.
 - **Transform state** — `tx`, `ty`, `k`, written only through `setT()`, which clamps and
   batches into one `requestAnimationFrame`.
 - **`draw()`** — the single render path. Everything that changes the view ends here.
@@ -150,6 +182,11 @@ silently drifting.
 - The basemap is Natural Earth 1:10m simplified at 0.015°: good to orient by, not to
   measure against. It is also modern geography. Miletus and Ephesus sit inland of the
   drawn coast because their gulfs have silted; that is correct, not a data error.
+- The coast at the head of the Persian Gulf is a reconstruction, not Natural Earth:
+  Geyer and Sauvage 2020, the 700–300 BC line, an atlas-scale synthesis that other
+  reconstructions disagree with (`docs/DECISIONS.md`). The Euphrates below Nasiriyah
+  there is the source's 3000 BC course carried forward, at `low` confidence. Don't tidy
+  either into the modern line, and don't move places to meet them.
 - Natural Earth has no line for several rivers Xenophon names (Cydnus, Sarus, Chalus,
   Zab, Centrites, Teleboas, Harpasus, Colchian Phasis). Their river places stand with no
   river under them. Don't move the places to the nearest line; it is a different river.

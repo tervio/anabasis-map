@@ -306,6 +306,9 @@ point. They should be listed as what they are and drawn as territories.
 - Docs: `docs/DATA.md` (areas file, the prominence rule), `docs/DECISIONS.md` (each
   polygon's argument in a line), `docs/SOURCES.md`, `README.md`, `CLAUDE.md`.
 
+Waves 4 and 5 were completed in one session on 2026-09-30 as PR #3; `docs/STATUS.md`
+has the record, including what was deliberately not drawn and why.
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no

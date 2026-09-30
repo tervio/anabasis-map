@@ -15,7 +15,10 @@ data/anabasis_dakyns.json   the text, structured (generated from data/raw/pg1170
 data/provenance.json        per-place sourcing: Pleiades match, distance, method, reasoning
 data/name_index.json        surface forms of place names in the text -> place ids (seeded by script, hand-curated)
 data/geo.json               the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
+data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
+data/areas.json             territories of peoples and nations, a polygon only where a citable source lets an extent be argued (hand)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
+data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
 src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
 scripts/build.py            validates everything, builds every output and index.html, checks every link, writes docs/NAME_REPORT.md
 scripts/common.py           what the outputs share: projection, loading, validation, citations, link checking
@@ -27,6 +30,7 @@ scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.
 scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
 scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth (network)
+scripts/seed_paleo.py       seeds data/paleo.json from the committed Gulf reconstruction (offline)
 requirements.txt            what fetch_geo.py needs (shapely); everything else needs nothing
 dist/                       the built outputs (committed, so the repo is usable without running anything)
 docs/DATA.md                field-by-field description of the data files
@@ -67,6 +71,17 @@ python3 scripts/build.py
 
 Everything that can be made from free software, is: `fetch_geo.py` pins a release tag of
 the Natural Earth GitHub mirror and depends on nothing but Python and shapely.
+
+At the head of the Persian Gulf the modern shoreline is not the ancient one, and the
+map draws the coast of about 400 BC there instead: Geyer and Sauvage's 700–300 BC
+coastline (*Atlas historique du Proche-Orient ancien*, 2020), as digitised by A. de
+Graauw (CC BY 4.0) and committed under `data/raw/`. `scripts/seed_paleo.py` turns it
+into `data/paleo.json`; the build drops the modern geometry inside a box and draws the
+reconstruction as the coast, with the Tigris entering at the head of the bay and the
+Euphrates at a separate mouth near Teredon, and draws the modern shoreline it replaced
+(the Shatt al-Arab, Faw, Bubiyan, Lake Hammar) as a thin dotted line underneath. Both
+maps get the same result. Why this reconstruction and not another is in
+`docs/DECISIONS.md`.
 
 ## Text and provenance
 
@@ -114,6 +129,13 @@ highlight a place.
   provenance entry and to the SVG map.
 - Places whose location is disputed carry sourced alternative points; hovering or
   selecting the place lights them up, dashed, with the explanation on the point.
+- Peoples and nations (50: the Carduchi, Armenia, Cilicia, Lydia, the Greek regions...)
+  are labels in spaced capitals, not points: at full weight where the army met them on
+  their own ground (24, derived from their mentions), smaller and muted where they are
+  only mentioned (26, under the same checkbox). They have their own section in the
+  list. Three of them (Cilicia, the Carduchi, the Peloponnese) carry an argued extent,
+  drawn as a soft dashed area; the rest are labels alone, because no citable source
+  bounds them.
 - Places Xenophon never names (Marathon, the Taurus, Gambrium and four more) are
   background labels, like the coastlines of regions the army never saw: drawn for
   context, never listed or selected, with their explanation as a tooltip.
@@ -122,11 +144,13 @@ highlight a place.
 
 Treat the coordinates as three different things. 40 places are secure archaeological
 sites. 30 are approximate. 53 are regional centroids standing in for peoples and
-territories rather than settlements. The remaining 53 are reconstructed from Xenophon's
-own stage-and-parasang counts and are drawn as hollow rings on the map because they may
-be out by a great deal — Gymnias, Mount Theches, Corsote, Pylae and Charmande worst of
+territories rather than settlements, and are drawn as labels rather than points. The
+remaining 53 are reconstructed from Xenophon's own stage-and-parasang counts and are
+drawn as hollow rings on the map because they may be out by a great deal — Gymnias, Mount Theches, Corsote, Pylae and Charmande worst of
 all. The line between Corsote and the Wall of Media is a confident-looking guess.
 
 The coastlines, rivers and lakes are Natural Earth 1:10m data, simplified for a map
 that is read at the scale of a whole march. They are the modern shoreline and the modern
-river courses, which are not everywhere the ancient ones. See `docs/DECISIONS.md`.
+river courses, which are not everywhere the ancient ones, except at the head of the
+Persian Gulf, where the coast is a reconstruction of about 400 BC and its Euphrates the
+least certain line on the map. See `docs/DECISIONS.md`.

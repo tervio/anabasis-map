@@ -1,10 +1,11 @@
 # The dataset
 
-Five data files. `data/places.json` is the substance and is edited by hand;
-`data/anabasis_dakyns.json` is the text, generated; `data/provenance.json` and
-`data/name_index.json` are seeded by script and then curated by hand; `data/geo.json`
-is the basemap, generated and never touched. This file describes the first four (the
-basemap describes itself in its `meta` block).
+Seven data files. `data/places.json` is the substance and is edited by hand, and so is
+`data/areas.json`; `data/anabasis_dakyns.json` is the text, generated;
+`data/provenance.json`, `data/name_index.json` and `data/paleo.json` are seeded by
+script and then curated by hand; `data/geo.json` is the basemap, generated and never
+touched. This file describes all but the basemap, which describes itself in its `meta`
+block.
 
 ## places.json
 
@@ -49,7 +50,24 @@ basemap describes itself in its `meta` block).
 | `region` | representative centroid of a region or people, not a settlement | hollow ring |
 
 The hollow ring is the honest signal: it says "this is where the argument puts it", not
-"this is where it is".
+"this is where it is". A people, region or district is not drawn as a ring at all (see
+"Peoples and nations" below): its point is a representative centroid, and the maps
+draw it as a label.
+
+#### Peoples and nations
+
+A place whose `feature_type` is `people/territory`, `region` or `district` is a
+territory, not a settlement (50 today). The maps draw it as a label in spaced capitals,
+`common.people_label` (the article and "Country of the" stripped: `CARDUCHI`), never as
+a point, and list it in its own "Peoples and nations" section. Its **prominence** is
+derived from its mentions, not from a flag (`common.prominence`): **encountered** if
+any mention is `route` or `route_nearby`, that is, the army met it on its own ground (24:
+the Carduchi, Taochi, Chalybes, Macrones, Colchians, Cilicia, Armenia and so on), else
+**mentioned** (26: Persia, Lydia, the Greek regions, Egypt, Phoenicia, Hyrcania...).
+Encountered peoples are labelled at full weight and always shown; mentioned ones are
+smaller and muted and governed by the "show places he only mentions" toggle. Where
+`data/areas.json` has a polygon for the place, an encountered people gets a soft dashed
+area under its label; a mentioned one shows its outline only when hovered or selected.
 
 #### mentions[]
 
@@ -164,3 +182,59 @@ until it is re-seeded, so lasting decisions go into the script's `EXTRA` and
 The build checks that every id is a place and that no form is both plain and
 ambiguous. `docs/NAME_REPORT.md`, rewritten by every build, lists what the index did
 not catch.
+
+## paleo.json
+
+The head of the Persian Gulf about 400 BC, drawn in place of the modern basemap
+(`docs/ROADMAP.md`, Wave 4). Seeded by `scripts/seed_paleo.py` from
+`data/raw/gulf_delta_geyer_sauvage_2020_degraauw.geojson`; hand edits survive only until
+it is re-seeded, so lasting decisions go into the script's `LINES`, `BOXES` and
+`NOT_DRAWN` tables. `{meta, layers{}}`.
+
+| key | what |
+| --- | --- |
+| `meta.source`, `meta.licence`, `meta.source_file` | where the lines come from (CC BY 4.0) |
+| `meta.processing` | what the seed script did to them |
+| `meta.join_tolerance_deg` | how far, in degrees of latitude in the page's projected space, a reconstructed line's end may be from the cut end of the modern line it replaces and still be joined to it |
+| `meta.legend` | the one legend line both maps show |
+| `meta.not_drawn` | features of the source file deliberately left out, each with why |
+| `layers.<name>` | `coast`, `rivers`, `lake` or `marsh`: `{replace_box, lines[], note?}` |
+| `replace_box` | `[lon_min, lat_min, lon_max, lat_max]`: inside it the modern Natural Earth geometry of that layer is dropped and `lines` drawn instead |
+| `lines[]` | `{name, feature, source, confidence, note, pts, mouth?}`: `pts` is a `[lon, lat]` polyline (a ring for a lake); `feature` names the source feature; `confidence` is `high`, `medium` or `low` as `meta.confidence` defines them; `mouth` is where a river was cut at the reconstructed coast |
+
+The substitution is `common.substitute_paleo`, run once when the build loads the
+data, so both maps get the same basemap: the modern pieces inside the box are cut at
+its edge and dropped, the reconstructed lines are clipped to the map box, a coast end on
+the box edge is joined to the nearest modern cut end on that edge within the tolerance
+(a river end likewise, wherever the cut end is), and the dropped modern coast and lake
+outlines are kept in the basemap's `dropped` key to be drawn dotted.
+
+Invariants the build enforces: every layer names a well-formed box; every line has at
+least two vertices inside the map box, a non-empty `source`, a known `confidence` and a
+`note`, and lies within its layer's `replace_box`; every coast end on the box edge that
+is not on the map's edge joins a modern coast within the tolerance; the substituted
+basemap passes the same range check as the modern one.
+
+## areas.json
+
+Territories of peoples and nations, present only for a place whose extent can be argued
+from a citable source; every other people or nation is a label alone, which is the
+honest rendering. Hand-digitised: the sea sides are the basemap's own coast, the inland
+sides are traced by hand and the note says so. `{meta, areas{}}`, keyed by place id.
+
+| key | what |
+| --- | --- |
+| `meta.confidence` | the three levels, defined: `conventional` (a region with agreed bounds: a peninsula), `argued` (inferred from the narrative, the named boundary features and the commentaries), `vague` (only a general direction is known) |
+| `meta.centroid_tolerance_km` | how far the place's centroid may lie outside its polygon |
+| `meta.rule`, `meta.notes` | why most peoples have no polygon |
+| `areas.<id>.polygon` | one closed `[lon, lat]` ring, first vertex repeated, at least four vertices |
+| `areas.<id>.confidence` | one of the three |
+| `areas.<id>.source` | what the extent is argued from, citable |
+| `areas.<id>.refs` | citations in the text that the argument rests on, each resolving |
+| `areas.<id>.note` | the argument in a few sentences: which side rests on what, and which side is a convention |
+
+Invariants the build enforces (`common.validate_areas`): every key is a people, region
+or district that exists; `source`, `confidence` and `note` present; rings closed, with at
+least four vertices, inside the map box; every citation resolves; the place's centroid
+inside its polygon or within `centroid_tolerance_km` of it. `docs/DECISIONS.md` gives
+each polygon's argument in a line.
