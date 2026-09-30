@@ -243,8 +243,12 @@ anywhere else on the map. The map must show the best estimate of the geography o
   Baeteman 2007 show tidal flats and an embayment well north of Abadan on the Iranian
   side around 2500 cal BP; Geyer and Sauvage 2020 synthesise these into a coast some
   tens of kilometres north of the modern Faw peninsula, a Chaldaean lake south of
-  Al-Qurnah, and an embayment at Khor Musa. The map follows Geyer and Sauvage. Say so,
-  and say what the classic line would have looked like, without drawing it.
+  Al-Qurnah, and an embayment at Khor Musa. The AWMC/Barrington shoreline is period-coded: its
+  Classical-valid line (`TIMEPERIOD` containing C) is essentially the modern coast,
+  never north of 30.06°N and at most 19 km from Natural Earth; its northern embayment
+  to 30.78°N is coded Late Antique only and must not be used for 400 BC. The map follows
+  Geyer and Sauvage. Say so, and say what the classic line would have looked like,
+  without drawing it.
 - **Rivers.** The lower Euphrates and Tigris reached the sea separately; the Shatt
   al-Arab is later. Replace their lower courses from the same file, and the Pasitigris
   and Eulaeus (Karun and Karkheh) likewise, within their `replace_box`.
