@@ -53,10 +53,43 @@ Assembled per place, not from a single gazetteer, and graded by `coord_confidenc
 **Note on provenance.** The coordinates were compiled from general geographic knowledge
 in a session without network access, not transcribed from Pleiades, the Barrington
 Atlas, or another citable gazetteer. They are good enough to plot and reason with; they
-are not sourced to a standard reference. Anyone wanting citable positions should
-reconcile the `high` and `medium` entries against Pleiades (pleiades.stoa.org), which
-carries stable URIs, and record the Pleiades id per place. That is a well-defined future
-task and would materially improve the dataset.
+are not sourced to a standard reference. `data/provenance.json` and
+`dist/provenance.html` now record, per place, what Pleiades says and how far its point
+is from ours (see the next section). The coordinates themselves were not moved.
+
+## Pleiades
+
+**Pleiades**, the community gazetteer of ancient places (pleiades.stoa.org), CC-BY 3.0,
+copyright its contributors, the Ancient World Mapping Center and the Institute for the
+Study of the Ancient World. Consulted by `scripts/fetch_pleiades.py` on 2026-09-30.
+
+- pleiades.stoa.org itself and the daily dump on atlantides.org were not reachable from
+  the session that ran the script (the network policy refused the connections; the
+  attempts and their errors are in `provenance.json` `meta.attempts`). The data came
+  from the project's own GitHub mirror of the dump, `isawnyu/pleiades-datasets`, `main`
+  branch: `data/gis/places.csv` (title, representative point, precision, Barrington
+  Atlas reference) and `data/gis/names.csv` (every name and romanised form).
+- Matching: each place's name, its `alt_names`, and a set of respellings (Greek
+  endings, k for c, kh for ch, a dropped initial H, a doubled s) are looked up among
+  the Pleiades titles and names. Candidates whose title carries the name outrank those
+  that merely list it; a region is matched only on a title; a Pleiades river is never
+  matched to the plain, city or region named after it. The best candidate is taken if
+  it lies within the distance the feature type allows (settlements 100 km, 200 km where
+  our own point is a reconstruction; peoples 150 km; regions 400 km; rivers 600 km,
+  since Pleiades' point for a river is the whole river's). Nineteen entries that the
+  respellings cannot reach (Kilikiai Pylai for the Cilician Gates, Gordyene for the
+  Carduchian country, Meninx/Lotophagitis for the Lotus-eaters) are listed by id in the
+  script's `EXTRA_CANDIDATES`, each with the note that explains it; they pass the same
+  distance rule.
+- What the match means: the same name, close enough. Where the two points differ by
+  more than a few km the difference is recorded as `distance_km` and shown on the
+  provenance page; nothing was moved. The rough Pleiades locations (`precision:
+  rough`) are as approximate as ours.
+- Worth a human's eye: Pleiades places Thapsacus at a rough point on the lower
+  Euphrates, 735 km from our Dibsi Faraj, with a note that the site is lost; Gymnias is
+  127 km from ours; the Pontic Chalybes (Pleiades 857083) are 299 km from our Armenian
+  Chalybes and were not matched; the Colchis region point is 257 km from our centroid,
+  which stands for the Colchians of Book IV near Trapezus.
 
 ## Coastlines, rivers and lakes
 
@@ -82,8 +115,8 @@ measurement: a coast simplified at 1.5 km is an orientation aid.
 
 ## Worth consulting for the next pass
 
-- **Pleiades** — stable URIs and coordinates for ancient places; the obvious backbone
-  for a sourced version of this dataset.
+- **Pleiades** — now consulted (above); the next pass is a human reading of the
+  entries with a large `distance_km`, and of the places Pleiades has no entry for.
 - **The Barrington Atlas of the Greek and Roman World** — the standard cartographic
   reference, including for the disputed Armenian and Pontic stretches.
 - **Natural Earth** — already the basemap; its `ne_10m_ocean` and land polygons would

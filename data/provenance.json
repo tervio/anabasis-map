@@ -1,0 +1,3041 @@
+{
+  "meta": {
+    "compiled": "2026-09-30",
+    "pleiades_source": "mirror",
+    "pleiades_snapshot": "isawnyu/pleiades-datasets, main branch, as fetched 2026-09-30",
+    "attempts": [
+      {
+        "source": "dump",
+        "url": "https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz",
+        "result": "failed: URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+      },
+      {
+        "source": "mirror",
+        "url": "https://raw.githubusercontent.com/isawnyu/pleiades-datasets/main/data/gis/places.csv",
+        "result": "ok, 42369 places"
+      },
+      {
+        "source": "site",
+        "url": "https://pleiades.stoa.org/places/857359/json",
+        "result": "failed: URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+      }
+    ],
+    "license": "Pleiades data: Copyright the Pleiades contributors, Ancient World Mapping Center and Institute for the Study of the Ancient World; CC-BY 3.0.",
+    "notes": [
+      "Coordinates in places.json were not changed to match Pleiades; distance_km records the discrepancy.",
+      "A match is the nearest Pleiades place of the same name within the distance allowed for the feature type (settlements 100 km, 200 km for low-confidence points; peoples 150 km; regions 400 km; rivers 600 km). A Pleiades river is never matched to a plain, city or region named after it, a region only to a Pleiades title, and a title match outranks a match on a listed name.",
+      "Seeded by scripts/fetch_pleiades.py; hand edits are expected and survive only until it is re-run."
+    ],
+    "counts": {
+      "places": 176,
+      "pleiades_matches": 148
+    }
+  },
+  "places": {
+    "sardis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550867",
+        "uri": "https://pleiades.stoa.org/places/550867",
+        "title": " Sardis/Hyde?",
+        "lat": 38.48831,
+        "lon": 28.04029,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550867",
+        "Barrington Atlas 56 G5"
+      ],
+      "reasoning": "Pleiades 550867 ( Sardis/Hyde?, precise precision) is 0.0 km from our point, which was placed at Sart, Manisa Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "sardis"
+    },
+    "maeander_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "599777",
+        "uri": "https://pleiades.stoa.org/places/599777",
+        "title": "Maeander (river)",
+        "lat": 37.88542,
+        "lon": 28.48531,
+        "precision": "precise",
+        "distance_km": 44.7
+      },
+      "references": [
+        "Pleiades 599777",
+        "Barrington Atlas 61 E2"
+      ],
+      "reasoning": "Pleiades 599777 (Maeander (river), precise precision) is the river; its point is the river's representative point, 45 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "maeander"
+    },
+    "colossae": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "638811",
+        "uri": "https://pleiades.stoa.org/places/638811",
+        "title": "Colossae",
+        "lat": 37.78679,
+        "lon": 29.25992,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 638811",
+        "Barrington Atlas 65 B2"
+      ],
+      "reasoning": "Pleiades 638811 (Colossae, precise precision) is 0.4 km from our point, which was placed at near Honaz, Denizli Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "colossae"
+    },
+    "celaenae": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "638751",
+        "uri": "https://pleiades.stoa.org/places/638751",
+        "title": "Apamea/Kelainai/Kibotos",
+        "lat": 38.07008,
+        "lon": 30.17162,
+        "precision": "precise",
+        "distance_km": 0.9
+      },
+      "references": [
+        "Pleiades 638751",
+        "Barrington Atlas 65 D1"
+      ],
+      "reasoning": "Pleiades 638751 (Apamea/Kelainai/Kibotos, precise precision) is 0.9 km from our point, which was placed at Dinar, Afyonkarahisar Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "kelainai"
+    },
+    "marsyas_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "638986",
+        "uri": "https://pleiades.stoa.org/places/638986",
+        "title": "Marsyas (river)",
+        "lat": 38.08044,
+        "lon": 30.16018,
+        "precision": "precise",
+        "distance_km": 1.9
+      },
+      "references": [
+        "Pleiades 638986",
+        "Barrington Atlas 65 D1"
+      ],
+      "reasoning": "Pleiades 638986 (Marsyas (river), precise precision) is the river; its point is the river's representative point, 2 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "marsyas"
+    },
+    "peltae": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "ceramon_agora": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "caystru_pedion": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. The only Pleiades namesake is the river, Cayster (river) (550492) 249 km away, which is not the place named after it.",
+      "checked": "2026-09-30"
+    },
+    "thymbrium": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "tyriaeum": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "609564",
+        "uri": "https://pleiades.stoa.org/places/609564",
+        "title": "Tyr(i)aion?",
+        "lat": 38.28255,
+        "lon": 31.9043,
+        "precision": "precise",
+        "distance_km": 0.9
+      },
+      "references": [
+        "Pleiades 609564",
+        "Barrington Atlas 62 G5"
+      ],
+      "reasoning": "Pleiades 609564 (Tyr(i)aion?, precise precision) is 0.9 km from our point, which was placed at Ilgin, Konya Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "tyriaion"
+    },
+    "iconium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648647",
+        "uri": "https://pleiades.stoa.org/places/648647",
+        "title": "Iconium/Claudiconium",
+        "lat": 37.87246,
+        "lon": 32.4923,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 648647",
+        "Barrington Atlas 66 B1"
+      ],
+      "reasoning": "Pleiades 648647 (Iconium/Claudiconium, precise precision) is 0.3 km from our point, which was placed at Konya, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "iconium"
+    },
+    "lycaonia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648698",
+        "uri": "https://pleiades.stoa.org/places/648698",
+        "title": "Lycaonia (region)",
+        "lat": 37.63586,
+        "lon": 33.32287,
+        "precision": "precise",
+        "distance_km": 7.4
+      },
+      "references": [
+        "Pleiades 648698",
+        "Barrington Atlas 66 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 648698 (Lycaonia (region), precise precision) puts its point 7 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "lycaonia"
+    },
+    "cappadocia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "628949",
+        "uri": "https://pleiades.stoa.org/places/628949",
+        "title": "Cappadocia (region)",
+        "lat": 38.63387,
+        "lon": 35.84912,
+        "precision": "precise",
+        "distance_km": 91.2
+      },
+      "references": [
+        "Pleiades 628949",
+        "Barrington Atlas 64 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 628949 (Cappadocia (region), precise precision) puts its point 91 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "cappadocia"
+    },
+    "dana": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648801",
+        "uri": "https://pleiades.stoa.org/places/648801",
+        "title": "Tyana/Col. Aurelia Antoniniana",
+        "lat": 37.82315,
+        "lon": 34.57222,
+        "precision": "precise",
+        "distance_km": 3.8
+      },
+      "references": [
+        "Pleiades 648801",
+        "Barrington Atlas 66 F1"
+      ],
+      "reasoning": "Pleiades 648801 (Tyana/Col. Aurelia Antoniniana, precise precision) is 3.8 km from our point, which was placed at Kemerhisar, Nigde Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "dana"
+    },
+    "taurus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648792",
+        "uri": "https://pleiades.stoa.org/places/648792",
+        "title": "Taurus (mountain range)",
+        "lat": 37.4,
+        "lon": 34.63,
+        "precision": "precise",
+        "distance_km": 10.6
+      },
+      "references": [
+        "Pleiades 648792",
+        "Barrington Atlas 66 E2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 648792 (Taurus (mountain range), precise precision) puts its point 11 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "tauros"
+    },
+    "cilician_gates": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648670",
+        "uri": "https://pleiades.stoa.org/places/648670",
+        "title": "Kilikiai Pylai",
+        "lat": 37.28514,
+        "lon": 34.78625,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 648670",
+        "Barrington Atlas 66 F2"
+      ],
+      "reasoning": "Pleiades 648670 (Kilikiai Pylai, precise precision) is 0.3 km from our point, which was placed at Gulek Bogazi, Mersin Province, Turkiye from general knowledge. Pleiades titles the pass Kilikiai Pylai.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "cilicia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "981514",
+        "uri": "https://pleiades.stoa.org/places/981514",
+        "title": "Cilicia (Roman province)",
+        "lat": 37.03815,
+        "lon": 34.18127,
+        "precision": "rough",
+        "distance_km": 99.4
+      },
+      "references": [
+        "Pleiades 981514",
+        "Barrington Atlas 100 N4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 981514 (Cilicia (Roman province), rough precision) puts its point 99 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "cilicia"
+    },
+    "tarsus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648789",
+        "uri": "https://pleiades.stoa.org/places/648789",
+        "title": "Tarsus/Antiochia ad Cydnum",
+        "lat": 36.91404,
+        "lon": 34.89647,
+        "precision": "precise",
+        "distance_km": 0.5
+      },
+      "references": [
+        "Pleiades 648789",
+        "Barrington Atlas 66 F3"
+      ],
+      "reasoning": "Pleiades 648789 (Tarsus/Antiochia ad Cydnum, precise precision) is 0.5 km from our point, which was placed at Tarsus, Mersin Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "tarsos"
+    },
+    "cydnus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648615",
+        "uri": "https://pleiades.stoa.org/places/648615",
+        "title": "Cydnus (river)",
+        "lat": 36.96182,
+        "lon": 34.8623,
+        "precision": "precise",
+        "distance_km": 5.6
+      },
+      "references": [
+        "Pleiades 648615",
+        "Barrington Atlas 66 F2"
+      ],
+      "reasoning": "Pleiades 648615 (Cydnus (river), precise precision) is the river; its point is the river's representative point, 6 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "cydnus"
+    },
+    "psarus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648748",
+        "uri": "https://pleiades.stoa.org/places/648748",
+        "title": "(P)Saros/Sinarus/Koiranos (river)",
+        "lat": 37.10278,
+        "lon": 35.30548,
+        "precision": "precise",
+        "distance_km": 12.6
+      },
+      "references": [
+        "Pleiades 648748",
+        "Barrington Atlas 66 G2"
+      ],
+      "reasoning": "Pleiades 648748 ((P)Saros/Sinarus/Koiranos (river), precise precision) is the river; its point is the river's representative point, 13 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "psaros"
+    },
+    "pyramus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658576",
+        "uri": "https://pleiades.stoa.org/places/658576",
+        "title": "Pyramos (river)",
+        "lat": 37.37881,
+        "lon": 36.30213,
+        "precision": "precise",
+        "distance_km": 76.3
+      },
+      "references": [
+        "Pleiades 658576",
+        "Barrington Atlas 67 B3"
+      ],
+      "reasoning": "Pleiades 658576 (Pyramos (river), precise precision) is the river; its point is the river's representative point, 76 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "pyramos"
+    },
+    "issus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658490",
+        "uri": "https://pleiades.stoa.org/places/658490",
+        "title": "Issus/Nikopolis",
+        "lat": 36.85367,
+        "lon": 36.15704,
+        "precision": "precise",
+        "distance_km": 4.1
+      },
+      "references": [
+        "Pleiades 658490",
+        "Barrington Atlas 67 C3"
+      ],
+      "reasoning": "Pleiades 658490 (Issus/Nikopolis, precise precision) is 4.1 km from our point, which was placed at near Dortyol / Kinet Hoyuk, Hatay Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "issos"
+    },
+    "syrian_gates": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658508",
+        "uri": "https://pleiades.stoa.org/places/658508",
+        "title": "Kilikiai Pylai",
+        "lat": 36.65832,
+        "lon": 36.22792,
+        "precision": "precise",
+        "distance_km": 6.9
+      },
+      "references": [
+        "Pleiades 658508",
+        "Barrington Atlas 67 C3"
+      ],
+      "reasoning": "Pleiades 658508 (Kilikiai Pylai, precise precision) carries the name and lies 6.9 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Pleiades titles the coastal pass by the Pillar of Jonah Kilikiai Pylai; Xenophon's Gates of Cilicia and Syria are usually placed there. The Belen pass, Syriai Pylai, is Pleiades 658608.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "carsus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658504",
+        "uri": "https://pleiades.stoa.org/places/658504",
+        "title": "Karsos (river)",
+        "lat": 36.75,
+        "lon": 36.25,
+        "precision": "rough",
+        "distance_km": 16.5
+      },
+      "references": [
+        "Pleiades 658504",
+        "Barrington Atlas 67 C3"
+      ],
+      "reasoning": "Pleiades 658504 (Karsos (river), rough precision) is the river; its point is the river's representative point, 17 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "karsos"
+    },
+    "myriandus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658541",
+        "uri": "https://pleiades.stoa.org/places/658541",
+        "title": "Myriand(r)os",
+        "lat": 36.56585,
+        "lon": 36.11036,
+        "precision": "precise",
+        "distance_km": 4.0
+      },
+      "references": [
+        "Pleiades 658541",
+        "Barrington Atlas 67 C3"
+      ],
+      "reasoning": "Pleiades 658541 (Myriand(r)os, precise precision) carries the name and lies 4.0 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "myriandos"
+    },
+    "chalus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658408",
+        "uri": "https://pleiades.stoa.org/places/658408",
+        "title": "Belus/Chalos? (river)",
+        "lat": 36.25,
+        "lon": 37.25,
+        "precision": "rough",
+        "distance_km": 10.6
+      },
+      "references": [
+        "Pleiades 658408",
+        "Barrington Atlas 67 E4"
+      ],
+      "reasoning": "Pleiades 658408 (Belus/Chalos? (river), rough precision) is the river; its point is the river's representative point, 11 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "chalos"
+    },
+    "dardas_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "658451",
+        "uri": "https://pleiades.stoa.org/places/658451",
+        "title": "Dardas (river)",
+        "lat": 36.25,
+        "lon": 37.75,
+        "precision": "rough",
+        "distance_km": 48.9
+      },
+      "references": [
+        "Pleiades 658451",
+        "Barrington Atlas 67 F4"
+      ],
+      "reasoning": "Pleiades 658451 (Dardas (river), rough precision) is the river; its point is the river's representative point, 49 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "dardas"
+    },
+    "thapsacus": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Thapsacus (674270) 735 km away, beyond the 200 km allowed for a match.",
+      "checked": "2026-09-30"
+    },
+    "euphrates": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "912849",
+        "uri": "https://pleiades.stoa.org/places/912849",
+        "title": "Euphrates (river)",
+        "lat": 35.66004,
+        "lon": 39.37386,
+        "precision": "rough",
+        "distance_km": 78.2
+      },
+      "references": [
+        "Pleiades 912849",
+        "Barrington Atlas 93 A2"
+      ],
+      "reasoning": "Pleiades 912849 (Euphrates (river), rough precision) is the river; its point is the river's representative point, 78 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "euphrates"
+    },
+    "syria": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "981550",
+        "uri": "https://pleiades.stoa.org/places/981550",
+        "title": "Syria (Roman imperial province)",
+        "lat": 37.5,
+        "lon": 37.5,
+        "precision": "rough",
+        "distance_km": 226.8
+      },
+      "references": [
+        "Pleiades 981550",
+        "Barrington Atlas 100 P4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 981550 (Syria (Roman imperial province), rough precision) puts its point 227 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "syria"
+    },
+    "araxes_river_syria": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "893928",
+        "uri": "https://pleiades.stoa.org/places/893928",
+        "title": "Aborras/Chaboras (river)",
+        "lat": 36.34395,
+        "lon": 40.38713,
+        "precision": "precise",
+        "distance_km": 130.6
+      },
+      "references": [
+        "Pleiades 893928",
+        "Barrington Atlas 91 B2"
+      ],
+      "reasoning": "Pleiades 893928 (Aborras/Chaboras (river), precise precision) is the river; its point is the river's representative point, 131 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "khabur"
+    },
+    "arabia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874334",
+        "uri": "https://pleiades.stoa.org/places/874334",
+        "title": "Arabia (region in Mesopotamia)",
+        "lat": 37.03007,
+        "lon": 39.31985,
+        "precision": "precise",
+        "distance_km": 349.4
+      },
+      "references": [
+        "Pleiades 874334",
+        "Barrington Atlas 89 B3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 874334 (Arabia (region in Mesopotamia), precise precision) puts its point 349 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "arabia"
+    },
+    "mascas_river": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "corsote": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "pylae": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts (13 stages / 90 parasangs of famine). Pleiades has 2 places of this name, the nearest Panhormus?/Pylai (648731) 882 km away, beyond the 200 km allowed for a match.",
+      "checked": "2026-09-30"
+    },
+    "charmande": {
+      "method": "unsourced",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Placed from general knowledge as uncertain, west bank of the Euphrates, Iraq; nothing citable behind the point. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "babylonia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "912816",
+        "uri": "https://pleiades.stoa.org/places/912816",
+        "title": "Babylonia",
+        "lat": 31.62834,
+        "lon": 45.49541,
+        "precision": "precise",
+        "distance_km": 174.9
+      },
+      "references": [
+        "Pleiades 912816",
+        "Barrington Atlas 93 A1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 912816 (Babylonia, precise precision) puts its point 175 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "babylonia"
+    },
+    "kings_ditch": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "cunaxa": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "wall_of_media": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "896945",
+        "uri": "https://pleiades.stoa.org/places/896945",
+        "title": "Wall of Media",
+        "lat": 33.1216,
+        "lon": 44.2698,
+        "precision": "precise",
+        "distance_km": 31.1
+      },
+      "references": [
+        "Pleiades 896945",
+        "Barrington Atlas 91 F4"
+      ],
+      "reasoning": "Pleiades 896945 (Wall of Media, precise precision) carries the name and lies 31.1 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "wallofmedia"
+    },
+    "tigris": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "912964",
+        "uri": "https://pleiades.stoa.org/places/912964",
+        "title": "Tigris/Diglitus (river)",
+        "lat": 34.9238,
+        "lon": 43.7123,
+        "precision": "precise",
+        "distance_km": 186.7
+      },
+      "references": [
+        "Pleiades 912964",
+        "Barrington Atlas 93 C1"
+      ],
+      "reasoning": "Pleiades 912964 (Tigris/Diglitus (river), precise precision) is the river; its point is the river's representative point, 187 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "tigris"
+    },
+    "sittace": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "897847",
+        "uri": "https://pleiades.stoa.org/places/897847",
+        "title": "Sittace",
+        "lat": 34.088,
+        "lon": 44.45551,
+        "precision": "rough",
+        "distance_km": 99.6
+      },
+      "references": [
+        "Pleiades 897847"
+      ],
+      "reasoning": "Pleiades 897847 (Sittace, rough precision) carries the name and lies 99.6 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "sittace"
+    },
+    "physcus_river": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Physkos (599888) 1505 km away, beyond the 600 km allowed for a match.",
+      "checked": "2026-09-30"
+    },
+    "opis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "894056",
+        "uri": "https://pleiades.stoa.org/places/894056",
+        "title": "Opis",
+        "lat": 33.1844,
+        "lon": 44.7015,
+        "precision": "precise",
+        "distance_km": 55.2
+      },
+      "references": [
+        "Pleiades 894056",
+        "Barrington Atlas 91 F4"
+      ],
+      "reasoning": "Pleiades 894056 (Opis, precise precision) carries the name and lies 55.2 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "opis"
+    },
+    "media": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "903080",
+        "uri": "https://pleiades.stoa.org/places/903080",
+        "title": "Media/Mad(aya) (region)",
+        "lat": 35.04824,
+        "lon": 48.91933,
+        "precision": "precise",
+        "distance_km": 174.9
+      },
+      "references": [
+        "Pleiades 903080",
+        "Barrington Atlas 92 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 903080 (Media/Mad(aya) (region), precise precision) puts its point 175 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "media"
+    },
+    "villages_of_parysatis": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "caenae": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "zapatas_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "894183",
+        "uri": "https://pleiades.stoa.org/places/894183",
+        "title": "Zabas Megas (river)",
+        "lat": 37.18899,
+        "lon": 43.91603,
+        "precision": "precise",
+        "distance_km": 217.1
+      },
+      "references": [
+        "Pleiades 894183",
+        "Barrington Atlas 91 E1"
+      ],
+      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 217 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "zapatas"
+    },
+    "larisa": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "894019",
+        "uri": "https://pleiades.stoa.org/places/894019",
+        "title": "Nimrud",
+        "lat": 36.09998,
+        "lon": 43.33154,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 894019",
+        "Barrington Atlas 91 E1"
+      ],
+      "reasoning": "Pleiades 894019 (Nimrud, precise precision) is 0.4 km from our point, which was placed at Nimrud, Iraq from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "larisa"
+    },
+    "mespila": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874621",
+        "uri": "https://pleiades.stoa.org/places/874621",
+        "title": "Nineveh/Ninos",
+        "lat": 36.36076,
+        "lon": 43.15994,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 874621",
+        "Barrington Atlas 89 F4"
+      ],
+      "reasoning": "Pleiades 874621 (Nineveh/Ninos, precise precision) is 0.6 km from our point, which was placed at Nineveh, Mosul, Iraq from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "nineveh"
+    },
+    "carduchia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874488",
+        "uri": "https://pleiades.stoa.org/places/874488",
+        "title": "Gordyene/Corduena",
+        "lat": 37.6827,
+        "lon": 42.20054,
+        "precision": "precise",
+        "distance_km": 114.1
+      },
+      "references": [
+        "Pleiades 874488",
+        "Barrington Atlas 89 E3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 874488 (Gordyene/Corduena, precise precision) puts its point 114 km away. Pleiades lists the Carduchian country under its later name, Gordyene/Corduena.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "centrites_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874545",
+        "uri": "https://pleiades.stoa.org/places/874545",
+        "title": "Kentrites/Tigris/Zirmas (river)",
+        "lat": 37.91809,
+        "lon": 42.3421,
+        "precision": "precise",
+        "distance_km": 42.3
+      },
+      "references": [
+        "Pleiades 874545",
+        "Barrington Atlas 89 D3"
+      ],
+      "reasoning": "Pleiades 874545 (Kentrites/Tigris/Zirmas (river), precise precision) is the river; its point is the river's representative point, 42 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "kentrites"
+    },
+    "armenia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874350",
+        "uri": "https://pleiades.stoa.org/places/874350",
+        "title": "Armenia (region)",
+        "lat": 38.74014,
+        "lon": 42.16702,
+        "precision": "rough",
+        "distance_km": 77.1
+      },
+      "references": [
+        "Pleiades 874350",
+        "Barrington Atlas 89 C1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 874350 (Armenia (region), rough precision) puts its point 77 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "armenia"
+    },
+    "teleboas_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874721",
+        "uri": "https://pleiades.stoa.org/places/874721",
+        "title": "Teleboas? (river)",
+        "lat": 38.5,
+        "lon": 41.5,
+        "precision": "rough",
+        "distance_km": 25.6
+      },
+      "references": [
+        "Pleiades 874721",
+        "Barrington Atlas 89 D2"
+      ],
+      "reasoning": "Pleiades 874721 (Teleboas? (river), rough precision) is the river; its point is the river's representative point, 26 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "teleboas"
+    },
+    "euphrates_sources": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "912849",
+        "uri": "https://pleiades.stoa.org/places/912849",
+        "title": "Euphrates (river)",
+        "lat": 35.66004,
+        "lon": 39.37386,
+        "precision": "rough",
+        "distance_km": 428.8
+      },
+      "references": [
+        "Pleiades 912849",
+        "Barrington Atlas 93 A2"
+      ],
+      "reasoning": "Pleiades 912849 (Euphrates (river), rough precision) is the river; its point is the river's representative point, 429 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "euphrates"
+    },
+    "armenian_snow_plain": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "armenian_villages": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "phasis_river_armenia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874645",
+        "uri": "https://pleiades.stoa.org/places/874645",
+        "title": "Phasis (river)",
+        "lat": 39.5,
+        "lon": 41.5,
+        "precision": "rough",
+        "distance_km": 50.8
+      },
+      "references": [
+        "Pleiades 874645",
+        "Barrington Atlas 89 D1"
+      ],
+      "reasoning": "Pleiades 874645 (Phasis (river), rough precision) is the river; its point is the river's representative point, 51 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "phasis"
+    },
+    "phasiani": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874643",
+        "uri": "https://pleiades.stoa.org/places/874643",
+        "title": "Phasiane/Bassiane",
+        "lat": 39.92801,
+        "lon": 41.76223,
+        "precision": "precise",
+        "distance_km": 19.8
+      },
+      "references": [
+        "Pleiades 874643",
+        "Barrington Atlas 89 D1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 874643 (Phasiane/Bassiane, precise precision) puts its point 20 km away. Pleiades has the district Phasiane, the land of the Phasiani.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "taochi": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857343",
+        "uri": "https://pleiades.stoa.org/places/857343",
+        "title": "Taochoi",
+        "lat": 40.57848,
+        "lon": 41.66921,
+        "precision": "precise",
+        "distance_km": 22.9
+      },
+      "references": [
+        "Pleiades 857343",
+        "Barrington Atlas 87 G4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857343 (Taochoi, precise precision) puts its point 23 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "taochoi"
+    },
+    "chalybes": {
+      "method": "centroid",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "A representative centroid for the region or people, not a site. Pleiades has 1 place of this name, the nearest Chalybes (857083) 299 km away, beyond the 150 km allowed for a match.",
+      "checked": "2026-09-30"
+    },
+    "harpasus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857063",
+        "uri": "https://pleiades.stoa.org/places/857063",
+        "title": "Boas/Harpasos (river)",
+        "lat": 40.44053,
+        "lon": 40.82565,
+        "precision": "precise",
+        "distance_km": 17.9
+      },
+      "references": [
+        "Pleiades 857063",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Pleiades 857063 (Boas/Harpasos (river), precise precision) is the river; its point is the river's representative point, 18 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "harpasos"
+    },
+    "scythini": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857328",
+        "uri": "https://pleiades.stoa.org/places/857328",
+        "title": "Skythenoi",
+        "lat": 40.76493,
+        "lon": 39.41966,
+        "precision": "precise",
+        "distance_km": 91.1
+      },
+      "references": [
+        "Pleiades 857328",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857328 (Skythenoi, precise precision) puts its point 91 km away. Pleiades titles the people Skythenoi.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "gymnias": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "874492",
+        "uri": "https://pleiades.stoa.org/places/874492",
+        "title": "Gymnias/Daranissa/Datamisa",
+        "lat": 39.98474,
+        "lon": 41.66628,
+        "precision": "precise",
+        "distance_km": 126.7
+      },
+      "references": [
+        "Pleiades 874492",
+        "Barrington Atlas 89 D1"
+      ],
+      "reasoning": "Pleiades 874492 (Gymnias/Daranissa/Datamisa, precise precision) carries the name and lies 126.7 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "gymnias"
+    },
+    "theches": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857349",
+        "uri": "https://pleiades.stoa.org/places/857349",
+        "title": "Theches (mountain)",
+        "lat": 40.5,
+        "lon": 39.5,
+        "precision": "rough",
+        "distance_km": 51.9
+      },
+      "references": [
+        "Pleiades 857349",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Pleiades 857349 (Theches (mountain), rough precision) carries the name and lies 51.9 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "theches"
+    },
+    "euxine": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "1224",
+        "uri": "https://pleiades.stoa.org/places/1224",
+        "title": "Pontus Euxinus",
+        "lat": 43.07869,
+        "lon": 34.74255,
+        "precision": "precise",
+        "distance_km": 202.5
+      },
+      "references": [
+        "Pleiades 1224",
+        "Barrington Atlas 1 J2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 1224 (Pontus Euxinus, precise precision) puts its point 203 km away. Pleiades titles the sea Pontus Euxinus.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "macrones": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857224",
+        "uri": "https://pleiades.stoa.org/places/857224",
+        "title": "Makrones/Machelones",
+        "lat": 40.74619,
+        "lon": 40.04248,
+        "precision": "precise",
+        "distance_km": 3.6
+      },
+      "references": [
+        "Pleiades 857224",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857224 (Makrones/Machelones, precise precision) puts its point 4 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "makrones"
+    },
+    "colchis": {
+      "method": "centroid",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "trapezus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857359",
+        "uri": "https://pleiades.stoa.org/places/857359",
+        "title": "Trapezus",
+        "lat": 41.00427,
+        "lon": 39.72331,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 857359",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Pleiades 857359 (Trapezus, precise precision) is 0.6 km from our point, which was placed at Trabzon, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "trapezous"
+    },
+    "drilae": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857113",
+        "uri": "https://pleiades.stoa.org/places/857113",
+        "title": "Drilai",
+        "lat": 40.56951,
+        "lon": 39.32953,
+        "precision": "precise",
+        "distance_km": 57.3
+      },
+      "references": [
+        "Pleiades 857113",
+        "Barrington Atlas 87 E4"
+      ],
+      "reasoning": "Pleiades 857113 (Drilai, precise precision) carries the name and lies 57.3 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "drilai"
+    },
+    "cerasus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857185",
+        "uri": "https://pleiades.stoa.org/places/857185",
+        "title": "Kerasous/Pharnakeia",
+        "lat": 40.91913,
+        "lon": 38.39793,
+        "precision": "precise",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 857185",
+        "Barrington Atlas 87 D4"
+      ],
+      "reasoning": "Pleiades 857185 (Kerasous/Pharnakeia, precise precision) is 1.0 km from our point, which was placed at Giresun, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "cerasus"
+    },
+    "mossynoeci": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857239",
+        "uri": "https://pleiades.stoa.org/places/857239",
+        "title": "Mossynoeci",
+        "lat": 40.81118,
+        "lon": 38.13795,
+        "precision": "precise",
+        "distance_km": 49.8
+      },
+      "references": [
+        "Pleiades 857239",
+        "Barrington Atlas 87 C4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857239 (Mossynoeci, precise precision) puts its point 50 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "mossynoeci"
+    },
+    "tibareni": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857356",
+        "uri": "https://pleiades.stoa.org/places/857356",
+        "title": "Tibareni",
+        "lat": 40.91393,
+        "lon": 37.55389,
+        "precision": "precise",
+        "distance_km": 39.6
+      },
+      "references": [
+        "Pleiades 857356",
+        "Barrington Atlas 87 C4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857356 (Tibareni, precise precision) puts its point 40 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "tibareni"
+    },
+    "cotyora": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857200",
+        "uri": "https://pleiades.stoa.org/places/857200",
+        "title": "Kotyora",
+        "lat": 40.99843,
+        "lon": 37.87036,
+        "precision": "precise",
+        "distance_km": 1.7
+      },
+      "references": [
+        "Pleiades 857200",
+        "Barrington Atlas 87 C4"
+      ],
+      "reasoning": "Pleiades 857200 (Kotyora, precise precision) is 1.7 km from our point, which was placed at Ordu, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "kotyora"
+    },
+    "sinope": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857321",
+        "uri": "https://pleiades.stoa.org/places/857321",
+        "title": "Sinope",
+        "lat": 42.02578,
+        "lon": 35.14304,
+        "precision": "precise",
+        "distance_km": 0.9
+      },
+      "references": [
+        "Pleiades 857321",
+        "Barrington Atlas 87 A2"
+      ],
+      "reasoning": "Pleiades 857321 (Sinope, precise precision) is 0.9 km from our point, which was placed at Sinop, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "sinope"
+    },
+    "harmene": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "844865",
+        "uri": "https://pleiades.stoa.org/places/844865",
+        "title": "Armene",
+        "lat": 42.04923,
+        "lon": 35.04188,
+        "precision": "precise",
+        "distance_km": 4.5
+      },
+      "references": [
+        "Pleiades 844865",
+        "Barrington Atlas 86 F1"
+      ],
+      "reasoning": "Pleiades 844865 (Armene, precise precision) is 4.5 km from our point, which was placed at Akliman, near Sinop, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "armene"
+    },
+    "heraclea_pontica": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "844944",
+        "uri": "https://pleiades.stoa.org/places/844944",
+        "title": "Heraclea",
+        "lat": 41.28326,
+        "lon": 31.41741,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 844944",
+        "Barrington Atlas 86 B2"
+      ],
+      "reasoning": "Pleiades 844944 (Heraclea, precise precision) is 0.3 km from our point, which was placed at Karadeniz Eregli, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "heraclea"
+    },
+    "acherusian_chersonese": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "844849",
+        "uri": "https://pleiades.stoa.org/places/844849",
+        "title": "Acherousias Pr.",
+        "lat": 41.29822,
+        "lon": 31.38502,
+        "precision": "precise",
+        "distance_km": 3.1
+      },
+      "references": [
+        "Pleiades 844849",
+        "Barrington Atlas 86 B2"
+      ],
+      "reasoning": "Pleiades 844849 (Acherousias Pr., precise precision) is 3.1 km from our point, which was placed at cape near Karadeniz Eregli, Turkiye from general knowledge. Pleiades titles the headland Acherousias Pr.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "bithynian_thrace": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511189",
+        "uri": "https://pleiades.stoa.org/places/511189",
+        "title": "Bithynia (region)",
+        "lat": 40.56286,
+        "lon": 30.72018,
+        "precision": "precise",
+        "distance_km": 60.1
+      },
+      "references": [
+        "Pleiades 511189",
+        "Barrington Atlas 52 E4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 511189 (Bithynia (region), precise precision) puts its point 60 km away. Pleiades titles the region Bithynia; Xenophon calls it Thrace in Asia.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "calpe": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511285",
+        "uri": "https://pleiades.stoa.org/places/511285",
+        "title": "Kalpe",
+        "lat": 41.14352,
+        "lon": 30.19652,
+        "precision": "precise",
+        "distance_km": 3.3
+      },
+      "references": [
+        "Pleiades 511285",
+        "Barrington Atlas 52 G2"
+      ],
+      "reasoning": "Pleiades 511285 (Kalpe, precise precision) is 3.3 km from our point, which was placed at Kerpe, Kocaeli Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "kalpe"
+    },
+    "chrysopolis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "520995",
+        "uri": "https://pleiades.stoa.org/places/520995",
+        "title": "Chrysopolis",
+        "lat": 41.02064,
+        "lon": 29.01286,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 520995",
+        "Barrington Atlas 53 B2"
+      ],
+      "reasoning": "Pleiades 520995 (Chrysopolis, precise precision) is 0.6 km from our point, which was placed at Uskudar, Istanbul, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "chrysopolis"
+    },
+    "byzantium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "520985",
+        "uri": "https://pleiades.stoa.org/places/520985",
+        "title": "Byzantium",
+        "lat": 41.0059,
+        "lon": 28.97388,
+        "precision": "precise",
+        "distance_km": 0.8
+      },
+      "references": [
+        "Pleiades 520985",
+        "Barrington Atlas 53 A2"
+      ],
+      "reasoning": "Pleiades 520985 (Byzantium, precise precision) is 0.8 km from our point, which was placed at Istanbul, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "byzantion"
+    },
+    "thracian_villages_byzantium": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "perinthus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511357",
+        "uri": "https://pleiades.stoa.org/places/511357",
+        "title": "Perinthus/Heraclea",
+        "lat": 40.97101,
+        "lon": 27.95297,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 511357",
+        "Barrington Atlas 52 B3"
+      ],
+      "reasoning": "Pleiades 511357 (Perinthus/Heraclea, precise precision) is 0.3 km from our point, which was placed at Marmara Ereglisi, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "perinthus"
+    },
+    "selymbria": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511414",
+        "uri": "https://pleiades.stoa.org/places/511414",
+        "title": "Sely(m)bria/Eudoxiopolis",
+        "lat": 41.0785,
+        "lon": 28.24768,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 511414",
+        "Barrington Atlas 52 C2"
+      ],
+      "reasoning": "Pleiades 511414 (Sely(m)bria/Eudoxiopolis, precise precision) is 0.6 km from our point, which was placed at Silivri, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "selymbria"
+    },
+    "thynians": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511441",
+        "uri": "https://pleiades.stoa.org/places/511441",
+        "title": "Thynoi",
+        "lat": 41.78284,
+        "lon": 27.95586,
+        "precision": "precise",
+        "distance_km": 34.0
+      },
+      "references": [
+        "Pleiades 511441",
+        "Barrington Atlas 52 B1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 511441 (Thynoi, precise precision) puts its point 34 km away. Pleiades titles the people Thynoi.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "delta_of_thrace": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "melinophagi": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "salmydessus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511404",
+        "uri": "https://pleiades.stoa.org/places/511404",
+        "title": "Salmydessos (settlement)",
+        "lat": 41.63475,
+        "lon": 28.09573,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 511404",
+        "Barrington Atlas 52 C1"
+      ],
+      "reasoning": "Pleiades 511404 (Salmydessos (settlement), precise precision) is 0.4 km from our point, which was placed at Kiyikoy, Kirklareli Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "salmydessos"
+    },
+    "lampsacus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501570",
+        "uri": "https://pleiades.stoa.org/places/501570",
+        "title": "Pityoussa/Lampsacus",
+        "lat": 40.34669,
+        "lon": 26.69916,
+        "precision": "precise",
+        "distance_km": 1.1
+      },
+      "references": [
+        "Pleiades 501570",
+        "Barrington Atlas 51 H4"
+      ],
+      "reasoning": "Pleiades 501570 (Pityoussa/Lampsacus, precise precision) is 1.1 km from our point, which was placed at Lapseki, Canakkale Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "lampsacus"
+    },
+    "troad": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550944",
+        "uri": "https://pleiades.stoa.org/places/550944",
+        "title": "Troas (region)",
+        "lat": 39.89049,
+        "lon": 26.2977,
+        "precision": "rough",
+        "distance_km": 17.8
+      },
+      "references": [
+        "Pleiades 550944",
+        "Barrington Atlas 56 C2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 550944 (Troas (region), rough precision) puts its point 18 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "troad"
+    },
+    "mount_ida": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550592",
+        "uri": "https://pleiades.stoa.org/places/550592",
+        "title": "Ida (mountain)",
+        "lat": 39.69274,
+        "lon": 26.81918,
+        "precision": "precise",
+        "distance_km": 7.0
+      },
+      "references": [
+        "Pleiades 550592",
+        "Barrington Atlas 56 D2"
+      ],
+      "reasoning": "Pleiades 550592 (Ida (mountain), precise precision) is 7.0 km from our point, which was placed at Kaz Dagi, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "ida"
+    },
+    "antandrus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550433",
+        "uri": "https://pleiades.stoa.org/places/550433",
+        "title": "Antandros",
+        "lat": 39.57161,
+        "lon": 26.7863,
+        "precision": "precise",
+        "distance_km": 9.3
+      },
+      "references": [
+        "Pleiades 550433",
+        "Barrington Atlas 56 D2"
+      ],
+      "reasoning": "Pleiades 550433 (Antandros, precise precision) is 9.3 km from our point, which was placed at near Altinoluk, Balikesir Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "antandros"
+    },
+    "thebe_plain": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550919",
+        "uri": "https://pleiades.stoa.org/places/550919",
+        "title": "Thebe",
+        "lat": 39.59743,
+        "lon": 27.02017,
+        "precision": "precise",
+        "distance_km": 8.0
+      },
+      "references": [
+        "Pleiades 550919",
+        "Barrington Atlas 56 E2"
+      ],
+      "reasoning": "Pleiades 550919 (Thebe, precise precision) is 8.0 km from our point, which was placed at Edremit plain, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "thebe"
+    },
+    "adramyttium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550403",
+        "uri": "https://pleiades.stoa.org/places/550403",
+        "title": "Adramyttium",
+        "lat": 39.49864,
+        "lon": 26.9361,
+        "precision": "precise",
+        "distance_km": 12.8
+      },
+      "references": [
+        "Pleiades 550403",
+        "Barrington Atlas 56 D2"
+      ],
+      "reasoning": "Pleiades 550403 (Adramyttium, precise precision) is 12.8 km from our point, which was placed at Edremit, Balikesir Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "adramyttion"
+    },
+    "certonus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550675",
+        "uri": "https://pleiades.stoa.org/places/550675",
+        "title": "Kytonion?/Kertonos?",
+        "lat": 39.29156,
+        "lon": 27.09256,
+        "precision": "precise",
+        "distance_km": 11.3
+      },
+      "references": [
+        "Pleiades 550675",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550675 (Kytonion?/Kertonos?, precise precision) carries the name and lies 11.3 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "kertonos"
+    },
+    "caicus_plain": {
+      "method": "modern_site",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Placed at the modern site, Bakircay valley, Turkiye, from general knowledge. The only Pleiades namesake is the river, Caicus (river) (550491) 2 km away, which is not the place named after it.",
+      "checked": "2026-09-30"
+    },
+    "pergamum": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550812",
+        "uri": "https://pleiades.stoa.org/places/550812",
+        "title": "Pergamum",
+        "lat": 39.1325,
+        "lon": 27.18417,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550812",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550812 (Pergamum, precise precision) is 0.0 km from our point, which was placed at Bergama, Izmir Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "pergamon"
+    },
+    "asidates_tower": {
+      "method": "stage_count",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "halisarna": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550562",
+        "uri": "https://pleiades.stoa.org/places/550562",
+        "title": "Halisarna",
+        "lat": 39.04511,
+        "lon": 27.115,
+        "precision": "precise",
+        "distance_km": 12.9
+      },
+      "references": [
+        "Pleiades 550562",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550562 (Halisarna, precise precision) carries the name and lies 12.9 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "halisarna"
+    },
+    "parthenium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550804",
+        "uri": "https://pleiades.stoa.org/places/550804",
+        "title": "Parthenion",
+        "lat": 39.2181,
+        "lon": 27.3351,
+        "precision": "precise",
+        "distance_km": 24.9
+      },
+      "references": [
+        "Pleiades 550804",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550804 (Parthenion, precise precision) carries the name and lies 24.9 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "parthenion"
+    },
+    "apollonia_mysia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550442",
+        "uri": "https://pleiades.stoa.org/places/550442",
+        "title": "Apollonia",
+        "lat": 39.25,
+        "lon": 27.75,
+        "precision": "rough",
+        "distance_km": 14.1
+      },
+      "references": [
+        "Pleiades 550442",
+        "Barrington Atlas 56 F3"
+      ],
+      "reasoning": "Pleiades 550442 (Apollonia, rough precision) carries the name and lies 14.1 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "apollonia"
+    },
+    "comania": {
+      "method": "unsourced",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Placed from general knowledge as uncertain, Mysia, Turkiye; nothing citable behind the point. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "persia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "922698",
+        "uri": "https://pleiades.stoa.org/places/922698",
+        "title": "Persis/Pars",
+        "lat": 30.10337,
+        "lon": 52.49133,
+        "precision": "precise",
+        "distance_km": 69.0
+      },
+      "references": [
+        "Pleiades 922698",
+        "Barrington Atlas 94 B3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 922698 (Persis/Pars, precise precision) puts its point 69 km away. Pleiades titles the Persian homeland Persis/Pars.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "lydia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "991385",
+        "uri": "https://pleiades.stoa.org/places/991385",
+        "title": "Lydia (province)",
+        "lat": 38.35037,
+        "lon": 28.51662,
+        "precision": "rough",
+        "distance_km": 48.0
+      },
+      "references": [
+        "Pleiades 991385",
+        "Barrington Atlas 101 M4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 991385 (Lydia (province), rough precision) puts its point 48 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "lydia"
+    },
+    "greater_phrygia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "609502",
+        "uri": "https://pleiades.stoa.org/places/609502",
+        "title": "Phrygia",
+        "lat": 38.78304,
+        "lon": 30.47301,
+        "precision": "precise",
+        "distance_km": 3.0
+      },
+      "references": [
+        "Pleiades 609502",
+        "Barrington Atlas 62 C4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 609502 (Phrygia, precise precision) puts its point 3 km away. Pleiades titles the region Phrygia; Greater Phrygia is Xenophon's distinction.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "castolus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "609426",
+        "uri": "https://pleiades.stoa.org/places/609426",
+        "title": "Kastolou Pedion",
+        "lat": 38.75,
+        "lon": 28.75,
+        "precision": "rough",
+        "distance_km": 45.0
+      },
+      "references": [
+        "Pleiades 609426",
+        "Barrington Atlas 62 A4"
+      ],
+      "reasoning": "Pleiades 609426 (Kastolou Pedion, rough precision) carries the name and lies 45.0 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Pleiades titles the plain Kastolou Pedion.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "miletus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "599799",
+        "uri": "https://pleiades.stoa.org/places/599799",
+        "title": "Miletus",
+        "lat": 37.53046,
+        "lon": 27.27881,
+        "precision": "precise",
+        "distance_km": 0.1
+      },
+      "references": [
+        "Pleiades 599799",
+        "Barrington Atlas 61 E2"
+      ],
+      "reasoning": "Pleiades 599799 (Miletus, precise precision) is 0.1 km from our point, which was placed at Balat, Aydin Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "miletos"
+    },
+    "ionia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550597",
+        "uri": "https://pleiades.stoa.org/places/550597",
+        "title": "Ionia (region)",
+        "lat": 38.29906,
+        "lon": 26.80156,
+        "precision": "precise",
+        "distance_km": 36.5
+      },
+      "references": [
+        "Pleiades 550597",
+        "Barrington Atlas 56 D4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 550597 (Ionia (region), precise precision) puts its point 36 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "ionia"
+    },
+    "peloponnese": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570577",
+        "uri": "https://pleiades.stoa.org/places/570577",
+        "title": "Peloponnesus/Peloponnesos/Peloponnese",
+        "lat": 37.09278,
+        "lon": 22.33596,
+        "precision": "rough",
+        "distance_km": 45.4
+      },
+      "references": [
+        "Pleiades 570577",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 570577 (Peloponnesus/Peloponnesos/Peloponnese, rough precision) puts its point 45 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "peloponnese"
+    },
+    "lacedaemon": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570685",
+        "uri": "https://pleiades.stoa.org/places/570685",
+        "title": "Sparta",
+        "lat": 37.08178,
+        "lon": 22.42467,
+        "precision": "precise",
+        "distance_km": 0.8
+      },
+      "references": [
+        "Pleiades 570685",
+        "Barrington Atlas 58 C3"
+      ],
+      "reasoning": "Pleiades 570685 (Sparta, precise precision) is 0.8 km from our point, which was placed at Sparti, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "sparta"
+    },
+    "chersonese": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501386",
+        "uri": "https://pleiades.stoa.org/places/501386",
+        "title": "Chersonesus",
+        "lat": 40.33662,
+        "lon": 26.48798,
+        "precision": "precise",
+        "distance_km": 4.2
+      },
+      "references": [
+        "Pleiades 501386",
+        "Barrington Atlas 51 G4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 501386 (Chersonesus, precise precision) puts its point 4 km away. Pleiades titles the Thracian Chersonese Chersonesus.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "thrace": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "24323808",
+        "uri": "https://pleiades.stoa.org/places/24323808",
+        "title": "Thrace/Skudra (satrapy)",
+        "lat": 40.89838,
+        "lon": 25.83696,
+        "precision": "rough",
+        "distance_km": 97.2
+      },
+      "references": [
+        "Pleiades 24323808"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 24323808 (Thrace/Skudra (satrapy), rough precision) puts its point 97 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "thrace"
+    },
+    "thessaly": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "1332",
+        "uri": "https://pleiades.stoa.org/places/1332",
+        "title": "Thessalia",
+        "lat": 39.44387,
+        "lon": 22.29543,
+        "precision": "rough",
+        "distance_km": 10.9
+      },
+      "references": [
+        "Pleiades 1332",
+        "Barrington Atlas 1 H3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 1332 (Thessalia, rough precision) puts its point 11 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "thessaly"
+    },
+    "boeotia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540689",
+        "uri": "https://pleiades.stoa.org/places/540689",
+        "title": "Boeotia",
+        "lat": 38.3169,
+        "lon": 23.13492,
+        "precision": "rough",
+        "distance_km": 10.8
+      },
+      "references": [
+        "Pleiades 540689",
+        "Barrington Atlas 55 D3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 540689 (Boeotia, rough precision) puts its point 11 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "boeotia"
+    },
+    "stymphalus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570696",
+        "uri": "https://pleiades.stoa.org/places/570696",
+        "title": "Stymphalos",
+        "lat": 37.85935,
+        "lon": 22.4595,
+        "precision": "precise",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 570696",
+        "Barrington Atlas 58 C2"
+      ],
+      "reasoning": "Pleiades 570696 (Stymphalos, precise precision) is 1.0 km from our point, which was placed at Stymfalia, Corinthia, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "stymphalos"
+    },
+    "achaea": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570028",
+        "uri": "https://pleiades.stoa.org/places/570028",
+        "title": "Achaea/Achaia (region)",
+        "lat": 38.25441,
+        "lon": 21.77934,
+        "precision": "rough",
+        "distance_km": 20.2
+      },
+      "references": [
+        "Pleiades 570028",
+        "Barrington Atlas 58 B1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 570028 (Achaea/Achaia (region), rough precision) puts its point 20 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "achaea"
+    },
+    "megara": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570468",
+        "uri": "https://pleiades.stoa.org/places/570468",
+        "title": "Megara",
+        "lat": 37.98508,
+        "lon": 23.34016,
+        "precision": "precise",
+        "distance_km": 1.4
+      },
+      "references": [
+        "Pleiades 570468",
+        "Barrington Atlas 58 E2"
+      ],
+      "reasoning": "Pleiades 570468 (Megara, precise precision) is 1.4 km from our point, which was placed at Megara, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "megara"
+    },
+    "arcadia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570102",
+        "uri": "https://pleiades.stoa.org/places/570102",
+        "title": "Arcadia",
+        "lat": 37.56503,
+        "lon": 22.29917,
+        "precision": "rough",
+        "distance_km": 9.6
+      },
+      "references": [
+        "Pleiades 570102",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 570102 (Arcadia, rough precision) puts its point 10 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "arcadia"
+    },
+    "pisidia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "639060",
+        "uri": "https://pleiades.stoa.org/places/639060",
+        "title": "Pisidia (region)",
+        "lat": 37.4708,
+        "lon": 31.01459,
+        "precision": "precise",
+        "distance_km": 37.4
+      },
+      "references": [
+        "Pleiades 639060",
+        "Barrington Atlas 65 E3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 639060 (Pisidia (region), precise precision) puts its point 37 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "pisidia"
+    },
+    "mysia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550759",
+        "uri": "https://pleiades.stoa.org/places/550759",
+        "title": "Mysia (region)",
+        "lat": 39.59969,
+        "lon": 27.834,
+        "precision": "precise",
+        "distance_km": 11.5
+      },
+      "references": [
+        "Pleiades 550759",
+        "Barrington Atlas 56 E2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 550759 (Mysia (region), precise precision) puts its point 11 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "mysia"
+    },
+    "aeolis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550406",
+        "uri": "https://pleiades.stoa.org/places/550406",
+        "title": "Aeolis",
+        "lat": 38.84349,
+        "lon": 27.01162,
+        "precision": "rough",
+        "distance_km": 19.9
+      },
+      "references": [
+        "Pleiades 550406",
+        "Barrington Atlas 56 D3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 550406 (Aeolis, rough precision) puts its point 20 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "aeolis"
+    },
+    "parrhasia": {
+      "method": "centroid",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "samos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "599926",
+        "uri": "https://pleiades.stoa.org/places/599926",
+        "title": "Samos (island)",
+        "lat": 37.73246,
+        "lon": 26.83913,
+        "precision": "precise",
+        "distance_km": 5.7
+      },
+      "references": [
+        "Pleiades 599926",
+        "Barrington Atlas 61 D2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 599926 (Samos (island), precise precision) puts its point 6 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "samos"
+    },
+    "egypt": {
+      "method": "centroid",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "phoenicia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "678334",
+        "uri": "https://pleiades.stoa.org/places/678334",
+        "title": "Phoenice (region)",
+        "lat": 33.25,
+        "lon": 35.25,
+        "precision": "rough",
+        "distance_km": 99.9
+      },
+      "references": [
+        "Pleiades 678334",
+        "Barrington Atlas 69 B3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 678334 (Phoenice (region), rough precision) puts its point 100 km away. Pleiades titles the region Phoenice.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "syracuse": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "462503",
+        "uri": "https://pleiades.stoa.org/places/462503",
+        "title": "Syracusae/Syrakousai",
+        "lat": 37.07008,
+        "lon": 15.28334,
+        "precision": "rough",
+        "distance_km": 0.7
+      },
+      "references": [
+        "Pleiades 462503",
+        "Barrington Atlas 47 G4"
+      ],
+      "reasoning": "Pleiades 462503 (Syracusae/Syrakousai, rough precision) is 0.7 km from our point, which was placed at Siracusa, Sicily, Italy from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "syracuse"
+    },
+    "ambracia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "530794",
+        "uri": "https://pleiades.stoa.org/places/530794",
+        "title": "Ambracia",
+        "lat": 39.15492,
+        "lon": 20.99009,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 530794",
+        "Barrington Atlas 54 C3"
+      ],
+      "reasoning": "Pleiades 530794 (Ambracia, precise precision) is 0.6 km from our point, which was placed at Arta, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "ambracia"
+    },
+    "susa": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "912936",
+        "uri": "https://pleiades.stoa.org/places/912936",
+        "title": "Susa/Seleucia ad Eulaeum",
+        "lat": 32.18993,
+        "lon": 48.25354,
+        "precision": "precise",
+        "distance_km": 0.6
+      },
+      "references": [
+        "Pleiades 912936",
+        "Barrington Atlas 93 E1"
+      ],
+      "reasoning": "Pleiades 912936 (Susa/Seleucia ad Eulaeum, precise precision) is 0.6 km from our point, which was placed at Shush, Iran from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "susa"
+    },
+    "ecbatana": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "903021",
+        "uri": "https://pleiades.stoa.org/places/903021",
+        "title": "Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan",
+        "lat": 34.80556,
+        "lon": 48.51641,
+        "precision": "precise",
+        "distance_km": 1.1
+      },
+      "references": [
+        "Pleiades 903021",
+        "Barrington Atlas 92 D2"
+      ],
+      "reasoning": "Pleiades 903021 (Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan, precise precision) is 1.1 km from our point, which was placed at Hamadan, Iran from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "ecbatana"
+    },
+    "babylon": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "893951",
+        "uri": "https://pleiades.stoa.org/places/893951",
+        "title": "Babylon",
+        "lat": 32.5373,
+        "lon": 44.42498,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 893951",
+        "Barrington Atlas 91 F5"
+      ],
+      "reasoning": "Pleiades 893951 (Babylon, precise precision) is 0.3 km from our point, which was placed at Babil, Iraq from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "babylon"
+    },
+    "amphipolis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501347",
+        "uri": "https://pleiades.stoa.org/places/501347",
+        "title": "Amphipolis",
+        "lat": 40.82581,
+        "lon": 23.84158,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 501347",
+        "Barrington Atlas 51 B3"
+      ],
+      "reasoning": "Pleiades 501347 (Amphipolis, precise precision) is 0.4 km from our point, which was placed at Amfipoli, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "amphipolis"
+    },
+    "crete": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "1001897",
+        "uri": "https://pleiades.stoa.org/places/1001897",
+        "title": "Krete",
+        "lat": 37.5,
+        "lon": 22.5,
+        "precision": "rough",
+        "distance_km": 334.0
+      },
+      "references": [
+        "Pleiades 1001897",
+        "Barrington Atlas 102 D4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 1001897 (Krete, rough precision) puts its point 334 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "krete"
+    },
+    "rhodes": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "590031",
+        "uri": "https://pleiades.stoa.org/places/590031",
+        "title": "Rhodos (island)",
+        "lat": 36.17911,
+        "lon": 27.97208,
+        "precision": "precise",
+        "distance_km": 31.9
+      },
+      "references": [
+        "Pleiades 590031",
+        "Barrington Atlas 60 F3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 590031 (Rhodos (island), precise precision) puts its point 32 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "rhodes"
+    },
+    "teuthrania": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550916",
+        "uri": "https://pleiades.stoa.org/places/550916",
+        "title": "Teuthrania",
+        "lat": 39.03522,
+        "lon": 27.05477,
+        "precision": "precise",
+        "distance_km": 6.8
+      },
+      "references": [
+        "Pleiades 550916",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550916 (Teuthrania, precise precision) carries the name and lies 6.8 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "teuthrania"
+    },
+    "zacynthus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "531154",
+        "uri": "https://pleiades.stoa.org/places/531154",
+        "title": "Zakythos/Zacynthus (settlement)",
+        "lat": 37.79139,
+        "lon": 20.89528,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 531154"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 531154 (Zakythos/Zacynthus (settlement), precise precision) puts its point 0 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "zacynthus"
+    },
+    "thebes": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "541138",
+        "uri": "https://pleiades.stoa.org/places/541138",
+        "title": "Thebai/Thebae",
+        "lat": 38.31995,
+        "lon": 23.31765,
+        "precision": "precise",
+        "distance_km": 0.1
+      },
+      "references": [
+        "Pleiades 541138",
+        "Barrington Atlas 55 E4"
+      ],
+      "reasoning": "Pleiades 541138 (Thebai/Thebae, precise precision) is 0.1 km from our point, which was placed at Thiva, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "thebes"
+    },
+    "leontini": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "462279",
+        "uri": "https://pleiades.stoa.org/places/462279",
+        "title": "Leontini",
+        "lat": 37.28548,
+        "lon": 14.99812,
+        "precision": "precise",
+        "distance_km": 0.9
+      },
+      "references": [
+        "Pleiades 462279",
+        "Barrington Atlas 47 G4"
+      ],
+      "reasoning": "Pleiades 462279 (Leontini, precise precision) is 0.9 km from our point, which was placed at Lentini, Sicily, Italy from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "leontini"
+    },
+    "larisa_thessaly": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540905",
+        "uri": "https://pleiades.stoa.org/places/540905",
+        "title": "Larissa",
+        "lat": 39.63485,
+        "lon": 22.42097,
+        "precision": "precise",
+        "distance_km": 0.5
+      },
+      "references": [
+        "Pleiades 540905",
+        "Barrington Atlas 55 C1"
+      ],
+      "reasoning": "Pleiades 540905 (Larissa, precise precision) is 0.5 km from our point, which was placed at Larissa, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "larissa"
+    },
+    "dolopia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540737",
+        "uri": "https://pleiades.stoa.org/places/540737",
+        "title": "Dolopia",
+        "lat": 39.0907,
+        "lon": 21.95355,
+        "precision": "precise",
+        "distance_km": 21.9
+      },
+      "references": [
+        "Pleiades 540737",
+        "Barrington Atlas 55 B2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 540737 (Dolopia, precise precision) puts its point 22 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "dolopia"
+    },
+    "aenis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540611",
+        "uri": "https://pleiades.stoa.org/places/540611",
+        "title": "Ainis",
+        "lat": 38.86985,
+        "lon": 22.17632,
+        "precision": "precise",
+        "distance_km": 3.9
+      },
+      "references": [
+        "Pleiades 540611",
+        "Barrington Atlas 55 C3"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 540611 (Ainis, precise precision) puts its point 4 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "ainis"
+    },
+    "olynthus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "491678",
+        "uri": "https://pleiades.stoa.org/places/491678",
+        "title": "Olynthos",
+        "lat": 40.29524,
+        "lon": 23.35426,
+        "precision": "precise",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 491678",
+        "Barrington Atlas 50 D4"
+      ],
+      "reasoning": "Pleiades 491678 (Olynthos, precise precision) is 1.0 km from our point, which was placed at Olynthos, Chalkidiki, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "olynthos"
+    },
+    "athens": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "579885",
+        "uri": "https://pleiades.stoa.org/places/579885",
+        "title": "Athenae",
+        "lat": 37.97164,
+        "lon": 23.72391,
+        "precision": "rough",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 579885",
+        "Barrington Atlas 59 B3"
+      ],
+      "reasoning": "Pleiades 579885 (Athenae, rough precision) is 1.0 km from our point, which was placed at Athens, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "athens"
+    },
+    "delphi": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540726",
+        "uri": "https://pleiades.stoa.org/places/540726",
+        "title": "Delphi",
+        "lat": 38.48229,
+        "lon": 22.50117,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 540726",
+        "Barrington Atlas 55 D4"
+      ],
+      "reasoning": "Pleiades 540726 (Delphi, precise precision) is 0.0 km from our point, which was placed at Delphi, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "delphi"
+    },
+    "elis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570220",
+        "uri": "https://pleiades.stoa.org/places/570220",
+        "title": "Elis (city)",
+        "lat": 37.89127,
+        "lon": 21.37436,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 570220",
+        "Barrington Atlas 58 A2"
+      ],
+      "reasoning": "Pleiades 570220 (Elis (city), precise precision) is 0.3 km from our point, which was placed at Ilida, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "elis"
+    },
+    "marathon": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "580021",
+        "uri": "https://pleiades.stoa.org/places/580021",
+        "title": "Marathon",
+        "lat": 38.14655,
+        "lon": 23.97015,
+        "precision": "precise",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 580021",
+        "Barrington Atlas 59 C2"
+      ],
+      "reasoning": "Pleiades 580021 (Marathon, precise precision) is 1.0 km from our point, which was placed at Marathon, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "marathon"
+    },
+    "salamis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "580101",
+        "uri": "https://pleiades.stoa.org/places/580101",
+        "title": "Salamis (island)",
+        "lat": 37.94267,
+        "lon": 23.48434,
+        "precision": "precise",
+        "distance_km": 2.7
+      },
+      "references": [
+        "Pleiades 580101",
+        "Barrington Atlas 59 A3"
+      ],
+      "reasoning": "Pleiades 580101 (Salamis (island), precise precision) is 2.7 km from our point, which was placed at Salamina, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "salamis"
+    },
+    "lotus_eaters": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "344440",
+        "uri": "https://pleiades.stoa.org/places/344440",
+        "title": "Meninx/Lotophagitis/Girba (island)",
+        "lat": 33.78283,
+        "lon": 10.88569,
+        "precision": "precise",
+        "distance_km": 2.3
+      },
+      "references": [
+        "Pleiades 344440",
+        "Barrington Atlas 35 C1"
+      ],
+      "reasoning": "Pleiades 344440 (Meninx/Lotophagitis/Girba (island), precise precision) carries the name and lies 2.3 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Pleiades names Meninx, the island of Djerba, Lotophagitis: the traditional identification of the Lotus-eaters' land, which is all our point stands for.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "assyria": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "29492",
+        "uri": "https://pleiades.stoa.org/places/29492",
+        "title": "Assyria (kingdom)",
+        "lat": 36.20599,
+        "lon": 43.2705,
+        "precision": "rough",
+        "distance_km": 12.2
+      },
+      "references": [
+        "Pleiades 29492",
+        "Barrington Atlas 3 C2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 29492 (Assyria (kingdom), rough precision) puts its point 12 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "assyria"
+    },
+    "sicyon": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570668",
+        "uri": "https://pleiades.stoa.org/places/570668",
+        "title": "Sicyon/Demetrias",
+        "lat": 37.98382,
+        "lon": 22.71219,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 570668",
+        "Barrington Atlas 58 D2"
+      ],
+      "reasoning": "Pleiades 570668 (Sicyon/Demetrias, precise precision) is 0.4 km from our point, which was placed at Sikyona, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "sicyon"
+    },
+    "methydrium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570484",
+        "uri": "https://pleiades.stoa.org/places/570484",
+        "title": "Methydrion",
+        "lat": 37.6359,
+        "lon": 22.1751,
+        "precision": "precise",
+        "distance_km": 7.5
+      },
+      "references": [
+        "Pleiades 570484",
+        "Barrington Atlas 58 C2"
+      ],
+      "reasoning": "Pleiades 570484 (Methydrion, precise precision) carries the name and lies 7.5 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "methydrion"
+    },
+    "acarnania": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "530767",
+        "uri": "https://pleiades.stoa.org/places/530767",
+        "title": "Acarnania",
+        "lat": 38.69172,
+        "lon": 21.0498,
+        "precision": "precise",
+        "distance_km": 13.1
+      },
+      "references": [
+        "Pleiades 530767",
+        "Barrington Atlas 54 C4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 530767 (Acarnania, precise precision) puts its point 13 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "acarnania"
+    },
+    "chios": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550497",
+        "uri": "https://pleiades.stoa.org/places/550497",
+        "title": "Chios (island)",
+        "lat": 38.38364,
+        "lon": 26.01424,
+        "precision": "precise",
+        "distance_km": 2.0
+      },
+      "references": [
+        "Pleiades 550497",
+        "Barrington Atlas 56 B5"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 550497 (Chios (island), precise precision) puts its point 2 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "chios"
+    },
+    "lusi": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570438",
+        "uri": "https://pleiades.stoa.org/places/570438",
+        "title": "Lousoi",
+        "lat": 37.97183,
+        "lon": 22.11202,
+        "precision": "precise",
+        "distance_km": 4.7
+      },
+      "references": [
+        "Pleiades 570438",
+        "Barrington Atlas 58 C2"
+      ],
+      "reasoning": "Pleiades 570438 (Lousoi, precise precision) carries the name and lies 4.7 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Pleiades titles the city Lousoi.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "temnos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550908",
+        "uri": "https://pleiades.stoa.org/places/550908",
+        "title": "Temnos",
+        "lat": 38.67663,
+        "lon": 27.17263,
+        "precision": "precise",
+        "distance_km": 13.9
+      },
+      "references": [
+        "Pleiades 550908",
+        "Barrington Atlas 56 E4"
+      ],
+      "reasoning": "Pleiades 550908 (Temnos, precise precision) carries the name and lies 13.9 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "temnos"
+    },
+    "ephesus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "599612",
+        "uri": "https://pleiades.stoa.org/places/599612",
+        "title": "Ephesus/Arsinoe(ia)",
+        "lat": 37.94016,
+        "lon": 27.3424,
+        "precision": "precise",
+        "distance_km": 0.1
+      },
+      "references": [
+        "Pleiades 599612",
+        "Barrington Atlas 61 E2"
+      ],
+      "reasoning": "Pleiades 599612 (Ephesus/Arsinoe(ia), precise precision) is 0.1 km from our point, which was placed at Selcuk, Izmir Province, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "ephesos"
+    },
+    "scillus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570674",
+        "uri": "https://pleiades.stoa.org/places/570674",
+        "title": "Skillous",
+        "lat": 37.60972,
+        "lon": 21.60612,
+        "precision": "precise",
+        "distance_km": 4.5
+      },
+      "references": [
+        "Pleiades 570674",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Pleiades 570674 (Skillous, precise precision) carries the name and lies 4.5 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "skillous"
+    },
+    "olympia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570531",
+        "uri": "https://pleiades.stoa.org/places/570531",
+        "title": "Olympia",
+        "lat": 37.63868,
+        "lon": 21.63081,
+        "precision": "precise",
+        "distance_km": 0.1
+      },
+      "references": [
+        "Pleiades 570531",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Pleiades 570531 (Olympia, precise precision) is 0.1 km from our point, which was placed at Olympia, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "olympia"
+    },
+    "phasis_colchis": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857275",
+        "uri": "https://pleiades.stoa.org/places/857275",
+        "title": "Phasis (settlement)",
+        "lat": 42.13587,
+        "lon": 41.69232,
+        "precision": "precise",
+        "distance_km": 1.9
+      },
+      "references": [
+        "Pleiades 857275",
+        "Barrington Atlas 87 G2"
+      ],
+      "reasoning": "Pleiades 857275 (Phasis (settlement), precise precision) is the river; its point is the river's representative point, 2 km from our crossing point, which is placed from the text.",
+      "checked": "2026-09-30",
+      "matched_name": "phasis"
+    },
+    "dardanus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501393",
+        "uri": "https://pleiades.stoa.org/places/501393",
+        "title": "Dardanos",
+        "lat": 40.07973,
+        "lon": 26.37442,
+        "precision": "precise",
+        "distance_km": 3.6
+      },
+      "references": [
+        "Pleiades 501393",
+        "Barrington Atlas 51 G4"
+      ],
+      "reasoning": "Pleiades 501393 (Dardanos, precise precision) is 3.6 km from our point, which was placed at near Canakkale, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "dardanos"
+    },
+    "asine": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570125",
+        "uri": "https://pleiades.stoa.org/places/570125",
+        "title": "Asine",
+        "lat": 36.79451,
+        "lon": 21.96327,
+        "precision": "precise",
+        "distance_km": 10.4
+      },
+      "references": [
+        "Pleiades 570125",
+        "Barrington Atlas 58 B4"
+      ],
+      "reasoning": "Pleiades 570125 (Asine, precise precision) carries the name and lies 10.4 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
+      "checked": "2026-09-30",
+      "matched_name": "asine"
+    },
+    "paphlagonia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "845034",
+        "uri": "https://pleiades.stoa.org/places/845034",
+        "title": "Paphlagonia (region)",
+        "lat": 41.35015,
+        "lon": 33.86531,
+        "precision": "rough",
+        "distance_km": 34.7
+      },
+      "references": [
+        "Pleiades 845034",
+        "Barrington Atlas 86 C2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 845034 (Paphlagonia (region), rough precision) puts its point 35 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "paphlagonia"
+    },
+    "magnesia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540923",
+        "uri": "https://pleiades.stoa.org/places/540923",
+        "title": "Magnesia (region)",
+        "lat": 39.50668,
+        "lon": 22.92052,
+        "precision": "rough",
+        "distance_km": 19.4
+      },
+      "references": [
+        "Pleiades 540923",
+        "Barrington Atlas 55 D1"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 540923 (Magnesia (region), rough precision) puts its point 19 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "magnesia"
+    },
+    "mantinea": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570459",
+        "uri": "https://pleiades.stoa.org/places/570459",
+        "title": "Mantineia/Antigoneia",
+        "lat": 37.61738,
+        "lon": 22.39258,
+        "precision": "precise",
+        "distance_km": 0.1
+      },
+      "references": [
+        "Pleiades 570459",
+        "Barrington Atlas 58 C2"
+      ],
+      "reasoning": "Pleiades 570459 (Mantineia/Antigoneia, precise precision) is 0.1 km from our point, which was placed at Mantineia, Arcadia, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "mantineia"
+    },
+    "orchomenus_arcadia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570535",
+        "uri": "https://pleiades.stoa.org/places/570535",
+        "title": "Orchomenos (Arcadia)",
+        "lat": 37.72472,
+        "lon": 22.31536,
+        "precision": "precise",
+        "distance_km": 1.4
+      },
+      "references": [
+        "Pleiades 570535",
+        "Barrington Atlas 58 C2"
+      ],
+      "reasoning": "Pleiades 570535 (Orchomenos (Arcadia), precise precision) is 1.4 km from our point, which was placed at Orchomenos, Arcadia, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "orchomenos"
+    },
+    "chalcedon": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "520988",
+        "uri": "https://pleiades.stoa.org/places/520988",
+        "title": "Chalcedon",
+        "lat": 40.98339,
+        "lon": 29.02579,
+        "precision": "precise",
+        "distance_km": 0.5
+      },
+      "references": [
+        "Pleiades 520988",
+        "Barrington Atlas 53 B3"
+      ],
+      "reasoning": "Pleiades 520988 (Chalcedon, precise precision) is 0.5 km from our point, which was placed at Kadikoy, Istanbul, Turkiye from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "chalcedon"
+    },
+    "maroneia": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501507",
+        "uri": "https://pleiades.stoa.org/places/501507",
+        "title": "Maroneia",
+        "lat": 40.87375,
+        "lon": 25.51143,
+        "precision": "precise",
+        "distance_km": 1.0
+      },
+      "references": [
+        "Pleiades 501507",
+        "Barrington Atlas 51 F3"
+      ],
+      "reasoning": "Pleiades 501507 (Maroneia, precise precision) is 1.0 km from our point, which was placed at Maroneia, Rhodope, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "maroneia"
+    },
+    "odrysae": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "216906",
+        "uri": "https://pleiades.stoa.org/places/216906",
+        "title": "Odrysae",
+        "lat": 42.4048,
+        "lon": 26.82807,
+        "precision": "precise",
+        "distance_km": 118.3
+      },
+      "references": [
+        "Pleiades 216906",
+        "Barrington Atlas 22 D6"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 216906 (Odrysae, precise precision) puts its point 118 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "odrysae"
+    },
+    "melanditae": {
+      "method": "unsourced",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Placed from general knowledge as eastern Thrace; nothing citable behind the point. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "tranipsae": {
+      "method": "unsourced",
+      "pleiades": null,
+      "references": [],
+      "reasoning": "Placed from general knowledge as eastern Thrace; nothing citable behind the point. No Pleiades place carries this name or its variants.",
+      "checked": "2026-09-30"
+    },
+    "hellespont": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501434",
+        "uri": "https://pleiades.stoa.org/places/501434",
+        "title": "Hellespont (strait)",
+        "lat": 40.21881,
+        "lon": 26.47687,
+        "precision": "precise",
+        "distance_km": 6.9
+      },
+      "references": [
+        "Pleiades 501434",
+        "Barrington Atlas 51 H4"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 501434 (Hellespont (strait), precise precision) puts its point 7 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "hellespont"
+    },
+    "phlius": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570602",
+        "uri": "https://pleiades.stoa.org/places/570602",
+        "title": "Phleious",
+        "lat": 37.8446,
+        "lon": 22.64658,
+        "precision": "precise",
+        "distance_km": 0.7
+      },
+      "references": [
+        "Pleiades 570602",
+        "Barrington Atlas 58 D2"
+      ],
+      "reasoning": "Pleiades 570602 (Phleious, precise precision) is 0.7 km from our point, which was placed at near Nemea, Corinthia, Greece from general knowledge. Pleiades titles the city Phleious.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "eretria": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "579925",
+        "uri": "https://pleiades.stoa.org/places/579925",
+        "title": "Eretria (Euboea)",
+        "lat": 38.39992,
+        "lon": 23.79472,
+        "precision": "precise",
+        "distance_km": 0.4
+      },
+      "references": [
+        "Pleiades 579925",
+        "Barrington Atlas 59 C1"
+      ],
+      "reasoning": "Pleiades 579925 (Eretria (Euboea), precise precision) is 0.4 km from our point, which was placed at Eretria, Euboea, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "eretria"
+    },
+    "hyrcania": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "942333",
+        "uri": "https://pleiades.stoa.org/places/942333",
+        "title": "Varkana/Hyrcania/Gurgan",
+        "lat": 37.1,
+        "lon": 56.3,
+        "precision": "rough",
+        "distance_km": 173.6
+      },
+      "references": [
+        "Pleiades 942333",
+        "Barrington Atlas 96 C2"
+      ],
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 942333 (Varkana/Hyrcania/Gurgan, rough precision) puts its point 174 km away.",
+      "checked": "2026-09-30",
+      "matched_name": "hyrcania"
+    },
+    "gambrium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550542",
+        "uri": "https://pleiades.stoa.org/places/550542",
+        "title": "Gambreion",
+        "lat": 39.25,
+        "lon": 27.25,
+        "precision": "rough",
+        "distance_km": 28.1
+      },
+      "references": [
+        "Pleiades 550542",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550542 (Gambreion, rough precision) carries the name and lies 28.1 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Pleiades titles the town Gambreion; Palaegambrium has no entry.",
+      "checked": "2026-09-30",
+      "matched_name": "extra"
+    },
+    "plataea": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "541063",
+        "uri": "https://pleiades.stoa.org/places/541063",
+        "title": "Plataea",
+        "lat": 38.22108,
+        "lon": 23.27354,
+        "precision": "precise",
+        "distance_km": 0.3
+      },
+      "references": [
+        "Pleiades 541063",
+        "Barrington Atlas 55 E4"
+      ],
+      "reasoning": "Pleiades 541063 (Plataea, precise precision) is 0.3 km from our point, which was placed at Plataies, Boeotia, Greece from general knowledge.",
+      "checked": "2026-09-30",
+      "matched_name": "plataea"
+    }
+  }
+}

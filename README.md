@@ -1,35 +1,52 @@
 # Anabasis Map
 
 An interactive map of every place Xenophon names in the *Anabasis* — 176 of them, 99 on
-the line of march from Sardis to Pergamum — with the mentions that attach to each.
+the line of march from Sardis to Pergamum — with the mentions that attach to each; the
+text of the *Anabasis* in Dakyns' translation, anchored by section; a static SVG of the
+same map; and a provenance page saying where every coordinate came from.
 
-The output is one self-contained HTML file. No build step beyond inlining the data, no
-framework, no runtime fetch. Open `dist/anabasis_map.html` in a browser and it works.
+Every output is one self-contained file. No framework, no runtime fetch. Open anything
+in `dist/` in a browser and it works.
 
 ```
-data/places.json          the dataset — the real work lives here
-data/geo.json             the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
-src/map.template.html     the page: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
-scripts/build.py          inlines both data files into the template, validates, fixes meta counts
-scripts/fetch_geo.py      regenerates data/geo.json from Natural Earth (the only script that needs the network)
-requirements.txt          what fetch_geo.py needs (shapely); build.py needs nothing
-dist/anabasis_map.html    the built page (committed, so the repo is usable without running anything)
-docs/DATA.md              field-by-field description of the dataset
-docs/DECISIONS.md         why things are the way they are, and what is known to be shaky
-docs/SOURCES.md           the text, editions, and where the coordinates and basemap came from
-CLAUDE.md                 context for Claude Code
+data/places.json            the dataset — the real work lives here
+data/anabasis_dakyns.json   the text, structured (generated from data/raw/pg1170.txt)
+data/provenance.json        per-place sourcing: Pleiades match, distance, method, reasoning
+data/geo.json               the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
+data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
+src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
+scripts/build.py            validates everything, builds every output, checks every link
+scripts/common.py           what the outputs share: projection, loading, validation, citations, link checking
+scripts/build_map.py        dist/anabasis_map.html   the interactive map
+scripts/build_text.py       dist/anabasis.html       the text
+scripts/build_provenance.py dist/provenance.html     the provenance page
+scripts/build_svg.py        dist/anabasis_map.svg    the static map, CSS only, no script
+scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.json (offline; --download to refetch)
+scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
+scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth (network)
+requirements.txt            what fetch_geo.py needs (shapely); everything else needs nothing
+dist/                       the built outputs (committed, so the repo is usable without running anything)
+docs/DATA.md                field-by-field description of the data files
+docs/DECISIONS.md           why things are the way they are, and what is known to be shaky
+docs/SOURCES.md             the text, the gazetteer, the basemap: where everything came from
+docs/ROADMAP.md             the plan and the conventions every output shares
+docs/STATUS.md              what is done, in progress, skipped
+CLAUDE.md                   context for Claude Code
 ```
 
 ## Build
 
 ```bash
-python3 scripts/build.py           # rebuild dist/ from data/ + src/
-python3 scripts/build.py --check   # validate the data, write no page
+python3 scripts/build.py           # validate data/, rebuild every output in dist/, check links
+python3 scripts/build.py --check   # the same, writing nothing
+python3 scripts/build_text.py      # any one output on its own
 ```
 
 Python 3.9+, standard library only, offline. The build fails loudly on duplicate ids,
 gaps in the route sequence, out-of-range coordinates, unknown mention kinds, mentions
-outside books 1–7, and basemap vertices outside the clipping box.
+outside books 1–7, citations that do not resolve in the text, provenance entries that
+do not line up with the places, basemap vertices outside the clipping box, and any link
+in any output whose target does not exist. Running it twice produces no diff.
 
 ## Basemap
 
@@ -47,6 +64,20 @@ python3 scripts/build.py
 Everything that can be made from free software, is: `fetch_geo.py` pins a release tag of
 the Natural Earth GitHub mirror and depends on nothing but Python and shapely.
 
+## Text and provenance
+
+The text is Project Gutenberg eBook #1170, H. G. Dakyns' translation, committed
+unchanged as `data/raw/pg1170.txt` and parsed by `scripts/fetch_text.py` into
+`data/anabasis_dakyns.json`. `dist/anabasis.html` shows it with the section numbers in
+the margin and an anchor on every one of them: `anabasis.html#4.7.21` is Book IV,
+chapter 7, section 21, where the sea is sighted.
+
+`data/provenance.json` records, for each place, the Pleiades entry that matches it by
+name and proximity, the distance between the two points, the method behind our
+coordinates and a sentence of reasoning. `scripts/fetch_pleiades.py` seeds it from
+Pleiades (via the project's GitHub mirror when pleiades.stoa.org is not reachable);
+`dist/provenance.html` shows it. Nothing was moved to fit; see `docs/SOURCES.md`.
+
 ## Viewing
 
 ```bash
@@ -55,8 +86,10 @@ xdg-open dist/anabasis_map.html                  # Linux
 python3 -m http.server -d dist 8000              # or serve it
 ```
 
-The page loads two typefaces from Google Fonts; everything else is inline. Offline it
-falls back to system faces and is otherwise unaffected.
+The pages load two typefaces from Google Fonts; everything else is inline. Offline they
+fall back to system faces and are otherwise unaffected. The SVG opens in a browser on
+its own: hover a marker for its record, or open `anabasis_map.svg#trapezus` to
+highlight a place.
 
 ## What the map does
 

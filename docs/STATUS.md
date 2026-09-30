@@ -25,14 +25,39 @@ Branch: `claude/loving-dijkstra-961un9`. PR: draft against `master` (see below).
   - Quirk of the source: one inline marker, "(3)" after Cleanor's name in II.5, has no
     footnote in the Gutenberg file. It is left as plain text.
 
+- Wave 1b: provenance. `scripts/fetch_pleiades.py` tries the daily dump on
+  atlantides.org, then per-place JSON at pleiades.stoa.org, then the GitHub mirror
+  `isawnyu/pleiades-datasets` (`places.csv` + `names.csv`). The first two were refused
+  by the session's network policy (recorded in `provenance.json` `meta.attempts`); the
+  mirror worked. Result: 148 of 176 places matched (by name and respellings, confirmed
+  by proximity within a per-feature-type distance; 19 hand-listed candidates by
+  Pleiades id in `EXTRA_CANDIDATES`), 19 `stage_count`, 4 `centroid`, 4 `unsourced`,
+  1 `modern_site`. `scripts/build_provenance.py` renders `dist/provenance.html`. No
+  coordinate was moved.
+  - For a human: Pleiades' Thapsacus is a rough point 735 km from ours (their note says
+    the site is lost); Gymnias 127 km; Sittace 100 km; the Pontic Chalybes 299 km from
+    our Armenian point (not matched); the Colchis region point 257 km from our
+    Colchians centroid (not matched); Cayster plain and Caicus plain have only river
+    namesakes in Pleiades (not matched, by rule). Unmatched altogether: Peltae, Ceramon
+    Agora, Thymbrium, Mascas, Corsote, Pylae, Charmande, the King's Ditch, Cunaxa,
+    Physcus, the villages of Parysatis, Caenae, the Armenian snow plain and villages,
+    the Thracian villages, the Delta, the Melinophagi, Asidates' tower, Comania,
+    Parrhasia, Egypt, Melanditae, Tranipsae.
+- Wave 1c: the SVG map. `scripts/build_svg.py` renders `dist/anabasis_map.svg`: basemap,
+  route, markers by confidence, anchor labels read from the template's `ANCHORS`,
+  CSS-only hover/focus tooltip per marker (name, modern name, confidence, mentions by
+  book), `:target` highlight, theme tokens with `prefers-color-scheme`, no script
+  element (the build refuses one). Framed to the basemap box; 170 of 176 places drawn,
+  the six outside the box named in `<desc>`.
+- Wave 1 docs: README, DATA.md, DECISIONS.md, SOURCES.md, CLAUDE.md and the roadmap's
+  anchor convention updated to match what exists.
+
 ## In progress
 
-- Wave 1b: provenance (`scripts/fetch_pleiades.py` written and run; page next).
+- Wave 2: `refs` on every mention.
 
 ## Not started
 
-- Wave 1c: SVG map.
-- Wave 2: `refs` on every mention.
 - Wave 3: cross-links.
 
 ## Skipped
@@ -41,4 +66,7 @@ Branch: `claude/loving-dijkstra-961un9`. PR: draft against `master` (see below).
 
 ## Blockers
 
-(none yet)
+None. Two things were refused by the network policy but did not block: pleiades.stoa.org
+and atlantides.org (the GitHub mirror of the Pleiades dump served instead, see Wave 1b),
+and the Google Fonts stylesheet when pages were screenshotted (the pages fall back to
+system faces, as designed).

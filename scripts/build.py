@@ -25,6 +25,8 @@ import sys
 
 import common
 import build_map
+import build_provenance
+import build_svg
 import build_text
 
 
@@ -46,6 +48,10 @@ def main():
     ok &= report(common.TEXT.name, common.validate_text(ctx.text))
     ok &= report(common.PLACES.name, common.validate_places(ctx.places, ctx.text_index))
     ok &= report(common.GEO.name, common.validate_geo(ctx.geo))
+    if ctx.provenance is None:
+        ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])
+    else:
+        ok &= report(common.PROVENANCE.name, common.validate_provenance(ctx.provenance, ctx.places))
     if not ok:
         return 1
 
@@ -56,6 +62,8 @@ def main():
     outputs = {
         common.OUTPUTS["map"]: build_map.build(ctx),
         common.OUTPUTS["text"]: build_text.build(ctx),
+        common.OUTPUTS["provenance"]: build_provenance.build(ctx),
+        common.OUTPUTS["svg"]: build_svg.build(ctx),
     }
     if not report("links", common.check_links(outputs)):
         return 1

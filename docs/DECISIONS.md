@@ -53,6 +53,38 @@ would land under the detail panel.
 **Confidence is encoded, not smoothed.** Hollow rings for `low` and `region`. It would
 look tidier to draw every place the same way. It would also be a lie.
 
+**Every marginal section number is an anchor, not just paragraph starts.** The roadmap
+assumed the Gutenberg text prints the section number at the head of each paragraph. It
+prints it on the line where the section begins, which is a paragraph's first line for
+79 of 424 paragraphs; 167 carry one or more numbers mid-paragraph and 177 carry none.
+Anchoring only paragraph starts would have sent a citation to the wrong paragraph
+whenever the number sat mid-way, so `anabasis.html` anchors every number where it
+prints (`<span class="sec" id="1.1.5">`) and gives unnumbered paragraphs a suffixed id
+(`1.1.5b`). Resolution goes to the nearest mark not above the citation. The cost is that
+an anchor can land mid-paragraph, which is what the printed edition does too.
+
+**The text is Dakyns, unaltered.** Spelling, punctuation and the ASCII double hyphen of
+the Gutenberg file are kept in the data; the page shows the hyphen pair as a dash and
+does nothing else. Footnotes are his, numbered by chapter as he numbered them.
+
+**Provenance records, it does not correct.** `data/provenance.json` says for every
+place what Pleiades has and how far away it is. The rules that decide a match are in
+`scripts/fetch_pleiades.py` and `docs/SOURCES.md`; nineteen matches that the rules
+could not reach are listed there by Pleiades id with a note each. A discrepancy stays a
+number on the provenance page until a person decides what to do with it.
+
+**The SVG is framed to the basemap box, not to the march.** The interactive map opens
+fitted to the route and lets the viewer zoom out; a static picture has to choose once.
+19–49°E, 29–46°N shows the march at about half the width and keeps the Greek cities and
+Mesopotamia in the picture, which is where most of the off-route places are. Six
+places fall outside the box (Syracuse, Leontini, the Lotus-eaters, Egypt, Persia,
+Hyrcania); the SVG names them in its `<desc>` and does not draw them. Marker and label
+sizes are in the SVG's own pixel space, so the picture scales as a whole.
+
+**One theme, read from the map template.** The text, provenance and SVG pages take
+their colour tokens from the `:root` blocks of `src/map.template.html` at build time
+(`common.theme_css`), so there is one place to change a colour.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are
