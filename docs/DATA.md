@@ -32,8 +32,12 @@ basemap describes itself in its `meta` block).
 | `modern` | yes | modern place and country, or an honest "uncertain, <area>" |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
-| `route_sequence` | yes | integer 1–99, or `null` for places never reached |
-| `mentions` | yes | at least one |
+| `route_sequence` | yes | integer 1–98, or `null` for places never reached |
+| `mentions` | yes | at least one, unless the place is a context object (then exactly none) |
+| `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
+| `note` | context objects only | why the place is here and where the text alludes to it |
+| `see` | context objects only | citations of the allusion, each resolving in the text; may be empty |
+| `alternatives` | no | sourced alternative locations for a disputed place, `[{lat, lon, source, uri, note}]`; the maps light them up on hover or selection. Seeded from Pleiades by `scripts/seed_alternatives.py` (a Pleiades point 15 km or more from ours, for settlement-like places); hand-added entries with another `source` survive a re-seed |
 
 #### coord_confidence
 
@@ -85,7 +89,9 @@ else.
 - `route_sequence` values unique, and contiguous from 1 with no gaps
 - latitude in [-90, 90], longitude in [-180, 180]
 - `coord_confidence` one of the four
-- every place has at least one mention
+- every named place has at least one mention; a context object has none, no route
+  stage, a note, and `see` citations that resolve
+- every alternative has coordinates in range, a source and a note
 - every mention has a known kind, a book in 1–7, and a non-empty detail
 - every mention has `refs`, a non-empty list of well-formed citations in the mention's
   book, each of which resolves in the text; a chapter-level citation has a `ref_note`

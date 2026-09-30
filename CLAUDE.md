@@ -48,10 +48,11 @@ are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`); 
 standard library so a plain rebuild needs only `python3`.
 The rule is that the map stays replicable with free software.
 
-**Don't invent coordinates or mentions.** Every place in the dataset is meant to be a
-name Xenophon actually writes and every mention to paraphrase something in the text;
-where that is not so (Marathon, Gambrium, the Taurus), the mention's `ref_note` says so
-and `docs/STATUS.md` lists it. If you can't source it, leave it out and say the gap
+**Don't invent coordinates or mentions.** Every named place in the dataset is a name
+Xenophon actually writes and every mention paraphrases something in the text. The seven
+places that failed that test (Marathon, Gambrium, the Taurus and four more) are
+`context: true`: background labels with a note, no mentions. An `alternatives` entry
+needs a citable source; the seeded ones are Pleiades points. If you can't source it, leave it out and say the gap
 exists. Where a location is disputed, that goes in `coord_confidence`, not into a more
 confident-looking number. Every mention cites its passage in `refs`; find the passage
 in `data/anabasis_dakyns.json` and cite the section mark in force there.
@@ -77,8 +78,12 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
   "modern": "Trabzon, Turkiye",
   "lat": 41.0015, "lon": 39.7178,
   "coord_confidence": "high",    // high | medium | low | region
-  "route_sequence": 66,          // 1..99 position on the march, or null
-  "mentions": [                  // at least one
+  "route_sequence": 65,          // 1..98 position on the march, or null
+  "context": true,               // only on the seven places Xenophon never names: background labels,
+  "note": "...", "see": ["3.2.11"],   //   no mentions, no route stage; note says why, see cites the allusion
+  "alternatives": [{"lat": 41.67, "lon": 39.98, "source": "Pleiades 874492", "uri": "...", "note": "..."}],
+                                 // optional: sourced rival locations, lit on hover (seed_alternatives.py)
+  "mentions": [                  // at least one (none on a context object)
     {"kind": "route", "book": 4, "detail": "...", "person": "...",   // person only on *_origin
      "refs": ["4.8.22"], "ref_note": "..."}   // refs required; ref_note only where the text falls short
   ]
@@ -101,6 +106,8 @@ and for `provenance.json`; `scripts/common.py` is the enforcing copy.
 - Cross-links use the file names in `common.OUTPUTS` and the anchors `common.TextIndex`
   resolves; the map page gets its citation-to-anchor table inlined by `build_map.py`
   (`meta.ref_anchors`) and never resolves a citation itself.
+- `common.named()` / `common.context_of()` split the places; every list, count, index
+  and marker uses the named ones, and the context objects are drawn as labels only.
 - `scripts/build_<output>.py` — one per output, each importable and runnable alone.
   They render HTML by string building with `common.esc`; there is no template engine.
 

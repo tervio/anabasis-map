@@ -87,10 +87,21 @@ def route_of(places):
     return sorted((p for p in places if p.get("route_sequence")), key=lambda p: p["route_sequence"])
 
 
+def named(places):
+    """The places Xenophon names: everything that is not a context object."""
+    return [p for p in places if not p.get("context")]
+
+
+def context_of(places):
+    """The context objects: drawn as background, never named in the text."""
+    return [p for p in places if p.get("context")]
+
+
 def in_page_order(places):
-    """Route order first, then the rest alphabetically: the order every list uses."""
-    rest = sorted((p for p in places if not p.get("route_sequence")), key=lambda p: p["name"])
-    return route_of(places) + rest
+    """Route order first, then the rest alphabetically, then the context objects
+    alphabetically: the order every list uses."""
+    rest = sorted((p for p in named(places) if not p.get("route_sequence")), key=lambda p: p["name"])
+    return route_of(places) + rest + sorted(context_of(places), key=lambda p: p["name"])
 
 
 # ---- citations and the text index ------------------------------------------------
@@ -214,8 +225,29 @@ def validate_places(doc, text_index=None, refs_required=False):
             problems.append(f"{where}: lon out of range ({p.get('lon')})")
         if p.get("coord_confidence") not in VALID_CONFIDENCE:
             problems.append(f"{where}: bad coord_confidence '{p.get('coord_confidence')}'")
-        if not p.get("mentions"):
-            problems.append(f"{where}: no mentions")
+        if p.get("context"):
+            if p.get("mentions"):
+                problems.append(f"{where}: a context object cannot carry mentions")
+            if p.get("route_sequence"):
+                problems.append(f"{where}: a context object cannot be a stage of the march")
+            if not p.get("note"):
+                problems.append(f"{where}: a context object needs a note saying why it is here")
+            for r in p.get("see", []):
+                if not parse_citation(r):
+                    problems.append(f"{where}: malformed citation '{r}' in see")
+                elif text_index is not None and text_index.resolve(r) is None:
+                    problems.append(f"{where}: citation {r} in see does not resolve")
+        else:
+            if not p.get("mentions"):
+                problems.append(f"{where}: no mentions")
+            if p.get("note") or p.get("see"):
+                problems.append(f"{where}: note and see belong to context objects only")
+        for a in p.get("alternatives", []):
+            for field in ("lat", "lon", "source", "note"):
+                if field not in a:
+                    problems.append(f"{where}: alternative missing '{field}'")
+            if not (-90 <= a.get("lat", 999) <= 90 and -180 <= a.get("lon", 999) <= 180):
+                problems.append(f"{where}: alternative out of range")
         for m in p.get("mentions", []):
             if m.get("kind") not in VALID_KINDS:
                 problems.append(f"{where}: bad mention kind '{m.get('kind')}'")
@@ -350,7 +382,10 @@ def counts(doc):
     kinds = collections.Counter(m["kind"] for p in places for m in p["mentions"])
     return {
         "places_total": len(places),
+        "named": len(named(places)),
+        "context": len(context_of(places)),
         "on_route": sum(1 for p in places if p.get("route_sequence")),
+        "with_alternatives": sum(1 for p in places if p.get("alternatives")),
         "mentions_total": sum(kinds.values()),
         "mentions_by_kind": dict(sorted(kinds.items())),
         "coord_confidence": dict(sorted(collections.Counter(

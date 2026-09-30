@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 863" width="1200" height="863" role="img" aria-labelledby="title desc">
 <title id="title">The march of the Ten Thousand</title>
-<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 170 of 176 places drawn, 99 on the march. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
+<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 98 on the march, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
@@ -48,6 +48,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 .mk:hover .lab,.mk:focus .lab,.mk:focus-within .lab,.mk:target .lab{opacity:1}
 .mk:target .ring,.mk:focus .ring{opacity:1}
 .mk:target .dot{stroke:var(--sel);stroke-width:1.6}
+.ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
+.alt{display:none}
+.mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
+.alt line{stroke-width:1;stroke-dasharray:3 3}
+.alt .adot{fill:none;stroke-width:1.2;stroke-dasharray:2 1.5;cursor:help}
+.mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
+.mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
+.alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
@@ -276,10 +284,19 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="coast" d="M1154.0 101.6 L1146.6 101.7 L1145.1 103.4 L1150.5 105.2 L1154.7 102.3 L1154.0 101.6"/>
 <path class="coast" d="M1159.9 27.0 L1159.9 24.4 L1158.3 17.8 L1156.7 18.6 L1156.7 21.8 L1158.4 26.6 L1159.9 28.0 L1159.9 27.0"/>
 </g>
-<path class="route" d="M361.6 381.3 L398.0 403.5 L410.5 417.1 L446.6 402.8 L429.6 390.9 L440.0 370.6 L464.0 375.6 L496.8 388.3 L516.5 391.9 L539.7 412.5 L572.0 421.3 L632.0 375.6 L624.6 415.1 L630.0 436.5 L631.3 442.5 L652.0 456.8 L635.7 461.0 L652.8 457.4 L665.2 459.4 L688.0 463.6 L688.0 477.2 L686.4 476.1 L686.0 479.7 L726.0 497.5 L768.0 482.2 L782.0 513.7 L782.0 513.7 L760.0 533.0 L857.6 549.7 L880.0 599.0 L876.8 586.3 L876.8 586.3 L976.0 634.5 L1016.0 665.0 L1010.0 659.9 L1008.0 652.3 L1012.0 639.6 L1016.8 642.1 L1024.0 649.7 L1020.0 614.2 L1021.2 626.4 L1120.0 558.4 L1000.0 599.0 L996.0 583.7 L985.2 545.7 L973.1 502.6 L966.1 489.3 L976.0 441.6 L928.8 428.9 L900.0 345.2 L900.0 369.0 L892.0 345.2 L880.0 317.3 L892.0 309.6 L904.0 307.1 L908.0 299.5 L896.0 274.1 L860.0 289.3 L880.0 286.8 L848.0 294.4 L848.8 291.4 L844.0 274.1 L700.0 213.2 L840.0 266.5 L836.0 258.9 L828.7 253.7 L836.0 261.4 L775.6 258.2 L744.0 253.8 L728.0 246.2 L755.1 254.6 L646.1 201.9 L643.2 202.0 L496.6 239.3 L496.8 239.1 L452.0 253.8 L449.3 247.0 L400.6 252.5 L399.0 253.1 L376.0 238.6 L358.3 255.3 L369.8 250.1 L352.0 228.4 L376.0 231.0 L360.0 223.3 L364.0 221.7 L307.4 287.0 L300.0 312.2 L316.0 319.8 L315.3 328.3 L318.0 327.4 L321.0 325.3 L328.0 337.6 L332.0 350.2 L327.4 348.6 L334.0 352.8 L328.0 357.9 L336.0 355.3 L344.0 345.2"/>
+<path class="route" d="M361.6 381.3 L398.0 403.5 L410.5 417.1 L446.6 402.8 L429.6 390.9 L440.0 370.6 L464.0 375.6 L496.8 388.3 L516.5 391.9 L539.7 412.5 L572.0 421.3 L632.0 375.6 L624.6 415.1 L631.3 442.5 L652.0 456.8 L635.7 461.0 L652.8 457.4 L665.2 459.4 L688.0 463.6 L688.0 477.2 L686.4 476.1 L686.0 479.7 L726.0 497.5 L768.0 482.2 L782.0 513.7 L782.0 513.7 L760.0 533.0 L857.6 549.7 L880.0 599.0 L876.8 586.3 L876.8 586.3 L976.0 634.5 L1016.0 665.0 L1010.0 659.9 L1008.0 652.3 L1012.0 639.6 L1016.8 642.1 L1024.0 649.7 L1020.0 614.2 L1021.2 626.4 L1120.0 558.4 L1000.0 599.0 L996.0 583.7 L985.2 545.7 L973.1 502.6 L966.1 489.3 L976.0 441.6 L928.8 428.9 L900.0 345.2 L900.0 369.0 L892.0 345.2 L880.0 317.3 L892.0 309.6 L904.0 307.1 L908.0 299.5 L896.0 274.1 L860.0 289.3 L880.0 286.8 L848.0 294.4 L848.8 291.4 L844.0 274.1 L700.0 213.2 L840.0 266.5 L836.0 258.9 L828.7 253.7 L836.0 261.4 L775.6 258.2 L744.0 253.8 L728.0 246.2 L755.1 254.6 L646.1 201.9 L643.2 202.0 L496.6 239.3 L496.8 239.1 L452.0 253.8 L449.3 247.0 L400.6 252.5 L399.0 253.1 L376.0 238.6 L358.3 255.3 L369.8 250.1 L352.0 228.4 L376.0 231.0 L360.0 223.3 L364.0 221.7 L307.4 287.0 L300.0 312.2 L316.0 319.8 L315.3 328.3 L318.0 327.4 L321.0 325.3 L328.0 337.6 L332.0 350.2 L327.4 348.6 L334.0 352.8 L328.0 357.9 L336.0 355.3 L344.0 345.2"/>
 <text class="sea" x="608.0" y="157.4" font-size="15">BLACK SEA</text>
 <text class="sea" x="248.0" y="385.8" font-size="12">AEGEAN</text>
 <text class="sea" x="536.0" y="609.1" font-size="13">MEDITERRANEAN SEA</text>
+<g class="context">
+<text class="ctx" x="322.0" y="352.8"><title>Gambrium and Palaegambrium — shown for context, not named by Xenophon. Gambrium and Palaegambrium are not named in the Anabasis; that Gorgion, son of Gongylus, held them is Hellenica III.1.6. Gorgion and his family are at 7.8.8.</title>Gambrium and Palaegambrium</text>
+<text class="ctx" x="136.8" y="322.9"><title>Larisa (Thessalian) — shown for context, not named by Xenophon. Xenophon calls Aristippus, Menon&#x27;s patron, &#x27;the Thessalian&#x27; only (1.1.10); that he was of Larisa is Dakyns&#x27; footnote (3) to I.1. The city is here for that context.</title>Larisa (Thessalian)</text>
+<text class="ctx" x="198.4" y="398.5"><title>Marathon — shown for context, not named by Xenophon. Xenophon does not name Marathon. The Athenians&#x27; victory over the Persians and their vow to Artemis are recalled in his speech at 3.2.11-12; the battlefield is here for that context.</title>Marathon</text>
+<text class="ctx" x="630.0" y="436.5"><title>Mount Taurus — shown for context, not named by Xenophon. Xenophon names neither the Taurus nor any mountain here: the army &#x27;forces a passage into Cilicia&#x27; over &#x27;the mountains&#x27; (1.2.20-22), the Cilician Gates. The range is drawn for context and is not a stage of the march.</title>Mount Taurus</text>
+<text class="ctx" x="170.9" y="395.0"><title>Plataea — shown for context, not named by Xenophon. Xenophon does not name Plataea. The victories over Xerxes &#x27;by land and sea&#x27; are recalled at 3.2.13; the battlefield is here for that context.</title>Plataea</text>
+<text class="ctx" x="180.0" y="407.9"><title>Salamis — shown for context, not named by Xenophon. Xenophon does not name Salamis. The victories over Xerxes &#x27;by land and sea&#x27; are recalled at 3.2.13; the island is here for that context.</title>Salamis</text>
+<text class="ctx" x="76.0" y="416.7"><title>Zacynthus — shown for context, not named by Xenophon. No Zacynthian is named anywhere in Dakyns&#x27; text. The island was recorded as the home of a soldier named after the generals&#x27; arrest (II.5) and could not be located; it stays as context.</title>Zacynthus</text>
+</g>
 <g class="markers">
 <g id="sardis" class="mk on anchor" transform="translate(361.6,381.3)" tabindex="0">
 <title>Sardis</title>
@@ -511,23 +528,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#1.2.15"><text x="10" y="71" class="k">I · The army passed here · 1.2.15</text></a>
 <text x="10" y="84">Large, prosperous, populous; 3-day halt;</text>
 <text x="10" y="97">execution of Megaphernes and another noble.</text>
-</g>
-</g>
-<g id="taurus" class="mk on recon" transform="translate(630.0,436.5)" tabindex="0">
-<title>Mount Taurus</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">Mount Taurus</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#taurus"><text x="10" y="15" class="name">Mount Taurus</text></a>
-<text x="10" y="32" class="dim">mountain range · Toros Daglari, Turkiye</text>
-<text x="10" y="45" class="dim">37.400, 34.750 · regional centre</text>
-<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · The army passed here · 1.2.21</text></a>
-<text x="10" y="71">Crossed into Cilicia; Menon sent over by a</text>
-<text x="10" y="84">separate route with Epyaxa.</text>
 </g>
 </g>
 <g id="cilician_gates" class="mk on" transform="translate(631.3,442.5)" tabindex="0">
@@ -932,17 +932,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Wall of Media</text>
+<g class="alt"><line x1="0" y1="0" x2="-1.2" y2="14.1"/><circle class="adot" cx="-1.2" cy="14.1" r="4"><title>Pleiades puts Wall of Media here, 31 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="5.8" y="17.7">Pleiades 896945</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#wall_of_media"><text x="10" y="15" class="name">Wall of Media</text></a>
 <text x="10" y="32" class="dim">earthwork · uncertain, between Tigris and Euphrates, Iraq</text>
 <text x="10" y="45" class="dim">33.400, 44.300 · reconstructed</text>
-<a href="anabasis.html#2.4.7"><text x="10" y="58" class="k">II · The army passed here · 2.4.7</text></a>
-<text x="10" y="71">Twenty feet thick, a hundred high, said to be</text>
-<text x="10" y="84">twenty parasangs long, built of baked brick in</text>
-<text x="10" y="97">bitumen; passed on the retreat.</text>
+<a href="https://pleiades.stoa.org/places/896945"><text x="10" y="58" class="k">Alternative: Pleiades 896945, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Wall of Media here, 31 km from</text>
+<text x="10" y="84">the point the map uses (precise precision).</text>
+<text x="10" y="97">The map&#x27;s point is reconstructed from the</text>
+<text x="10" y="110">text; which is right is not settled.</text>
+<a href="anabasis.html#2.4.7"><text x="10" y="123" class="k">II · The army passed here · 2.4.7</text></a>
+<text x="10" y="136">Twenty feet thick, a hundred high, said to be</text>
+<text x="10" y="149">twenty parasangs long, built of baked brick in</text>
+<text x="10" y="162">bitumen; passed on the retreat.</text>
 </g>
 </g>
 <g id="tigris" class="mk on" transform="translate(1016.8,642.1)" tabindex="0">
@@ -970,17 +976,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Sittace</text>
+<g class="alt"><line x1="0" y1="0" x2="-5.8" y2="-45.1"/><circle class="adot" cx="-5.8" cy="-45.1" r="4"><title>Pleiades puts Sittace here, 100 km from the point the map uses (rough precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="1.2" y="-41.5">Pleiades 897847</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#sittace"><text x="10" y="15" class="name">Sittace</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near the Tigris, Iraq</text>
 <text x="10" y="45" class="dim">33.200, 44.600 · reconstructed</text>
-<a href="anabasis.html#2.4.13"><text x="10" y="58" class="k">II · The army passed here · 2.4.13</text></a>
-<text x="10" y="71">Large, populous, fifteen stades from the</text>
-<text x="10" y="84">Tigris; camp in a fine park; the anonymous</text>
-<text x="10" y="97">warning about the bridge.</text>
+<a href="https://pleiades.stoa.org/places/897847"><text x="10" y="58" class="k">Alternative: Pleiades 897847, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Sittace here, 100 km from the</text>
+<text x="10" y="84">point the map uses (rough precision). The</text>
+<text x="10" y="97">map&#x27;s point is reconstructed from the text;</text>
+<text x="10" y="110">which is right is not settled.</text>
+<a href="anabasis.html#2.4.13"><text x="10" y="123" class="k">II · The army passed here · 2.4.13</text></a>
+<text x="10" y="136">Large, populous, fifteen stades from the</text>
+<text x="10" y="149">Tigris; camp in a fine park; the anonymous</text>
+<text x="10" y="162">warning about the bridge.</text>
 </g>
 </g>
 <g id="physcus_river" class="mk on recon" transform="translate(1020.0,614.2)" tabindex="0">
@@ -1005,16 +1017,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Opis</text>
+<g class="alt"><line x1="0" y1="0" x2="6.9" y2="24.1"/><circle class="adot" cx="6.9" cy="24.1" r="4"><title>Pleiades puts Opis here, 55 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="13.9" y="27.7">Pleiades 894056</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#opis"><text x="10" y="15" class="name">Opis</text></a>
 <text x="10" y="32" class="dim">city · near Tulul al-Mujaili, Iraq</text>
 <text x="10" y="45" class="dim">33.660, 44.530 · reconstructed</text>
-<a href="anabasis.html#2.4.21"><text x="10" y="58" class="k">II · The army passed here · 2.4.21</text></a>
-<text x="10" y="71">The King&#x27;s bastard brother meets the army here</text>
-<text x="10" y="84">with a relief force from Susa and Ecbatana.</text>
+<a href="https://pleiades.stoa.org/places/894056"><text x="10" y="58" class="k">Alternative: Pleiades 894056, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Opis here, 55 km from the point</text>
+<text x="10" y="84">the map uses (precise precision). The map&#x27;s</text>
+<text x="10" y="97">point is reconstructed from the text; which is</text>
+<text x="10" y="110">right is not settled.</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="123" class="k">II · The army passed here · 2.4.21</text></a>
+<text x="10" y="136">The King&#x27;s bastard brother meets the army here</text>
+<text x="10" y="149">with a relief force from Susa and Ecbatana.</text>
 </g>
 </g>
 <g id="media" class="mk on recon" transform="translate(1120.0,558.4)" tabindex="0">
@@ -1381,16 +1399,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Gymnias</text>
+<g class="alt"><line x1="0" y1="0" x2="57.9" y2="14.0"/><circle class="adot" cx="57.9" cy="14.0" r="4"><title>Pleiades puts Gymnias/Daranissa/Datamisa here, 127 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="64.9" y="17.6">Pleiades 874492</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#gymnias"><text x="10" y="15" class="name">Gymnias</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near Bayburt, Turkiye</text>
 <text x="10" y="45" class="dim">40.260, 40.220 · reconstructed</text>
-<a href="anabasis.html#4.7.19"><text x="10" y="58" class="k">IV · The army passed here · 4.7.19</text></a>
-<text x="10" y="71">Large and prosperous; its ruler provides the</text>
-<text x="10" y="84">guide who promises the sea within five days.</text>
+<a href="https://pleiades.stoa.org/places/874492"><text x="10" y="58" class="k">Alternative: Pleiades 874492, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Gymnias/Daranissa/Datamisa here,</text>
+<text x="10" y="84">127 km from the point the map uses (precise</text>
+<text x="10" y="97">precision). The map&#x27;s point is reconstructed</text>
+<text x="10" y="110">from the text; which is right is not settled.</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="123" class="k">IV · The army passed here · 4.7.19</text></a>
+<text x="10" y="136">Large and prosperous; its ruler provides the</text>
+<text x="10" y="149">guide who promises the sea within five days.</text>
 </g>
 </g>
 <g id="theches" class="mk on recon" transform="translate(844.0,274.1)" tabindex="0">
@@ -1398,17 +1422,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Mount Theches</text>
+<g class="alt"><line x1="0" y1="0" x2="-24.0" y2="5.1"/><circle class="adot" cx="-24.0" cy="5.1" r="4"><title>Pleiades puts Theches (mountain) here, 52 km from the point the map uses (rough precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="-17.0" y="8.7">Pleiades 857349</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
 <a href="provenance.html#theches"><text x="10" y="15" class="name">Mount Theches</text></a>
 <text x="10" y="32" class="dim">mountain · uncertain, Pontic range south of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.600, 40.100 · reconstructed</text>
-<a href="anabasis.html#4.7.19"><text x="10" y="58" class="k">IV · The army passed here · 4.7.19</text></a>
-<text x="10" y="71">The summit from which the sea is sighted:</text>
-<text x="10" y="84">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
-<text x="10" y="97">raised there.</text>
+<a href="https://pleiades.stoa.org/places/857349"><text x="10" y="58" class="k">Alternative: Pleiades 857349, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Theches (mountain) here, 52 km</text>
+<text x="10" y="84">from the point the map uses (rough precision).</text>
+<text x="10" y="97">The map&#x27;s point is reconstructed from the</text>
+<text x="10" y="110">text; which is right is not settled.</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="123" class="k">IV · The army passed here · 4.7.19</text></a>
+<text x="10" y="136">The summit from which the sea is sighted:</text>
+<text x="10" y="149">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
+<text x="10" y="162">raised there.</text>
 </g>
 </g>
 <g id="euxine" class="mk on recon" transform="translate(700.0,213.2)" tabindex="0">
@@ -2049,16 +2079,22 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Parthenium</text>
+<g class="alt"><line x1="0" y1="0" x2="-2.6" y2="-11.1"/><circle class="adot" cx="-2.6" cy="-11.1" r="4"><title>Pleiades puts Parthenion here, 25 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="4.4" y="-7.5">Pleiades 550804</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
 <a href="provenance.html#parthenium"><text x="10" y="15" class="name">Parthenium</text></a>
 <text x="10" y="32" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">39.000, 27.400 · reconstructed</text>
-<a href="anabasis.html#7.8.14"><text x="10" y="58" class="k">VII · Beside the march · 7.8.14, 7.8.20</text></a>
-<text x="10" y="71">Held by Procles; troops from here join the</text>
-<text x="10" y="84">operations round Pergamum.</text>
+<a href="https://pleiades.stoa.org/places/550804"><text x="10" y="58" class="k">Alternative: Pleiades 550804, lit on the map</text></a>
+<text x="10" y="71">Pleiades puts Parthenion here, 25 km from the</text>
+<text x="10" y="84">point the map uses (precise precision). The</text>
+<text x="10" y="97">map&#x27;s point is reconstructed from the text;</text>
+<text x="10" y="110">which is right is not settled.</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="123" class="k">VII · Beside the march · 7.8.14, 7.8.20</text></a>
+<text x="10" y="136">Held by Procles; troops from here join the</text>
+<text x="10" y="149">operations round Pergamum.</text>
 </g>
 </g>
 <g id="apollonia_mysia" class="mk on recon" transform="translate(344.0,345.2)" tabindex="0">
@@ -2545,22 +2581,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">Halisarna and Gambrium as a Persian grant.</text>
 </g>
 </g>
-<g id="gambrium" class="mk off recon" transform="translate(322.0,352.8)" tabindex="0">
-<title>Gambrium and Palaegambrium</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Gambrium and Palaegambrium</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<a href="provenance.html#gambrium"><text x="10" y="15" class="name">Gambrium and Palaegambrium</text></a>
-<text x="10" y="32" class="dim">towns · uncertain, Mysia, Turkiye</text>
-<text x="10" y="45" class="dim">39.050, 27.050 · reconstructed</text>
-<a href="anabasis.html#7.8"><text x="10" y="58" class="k">VII · Mentioned only · 7.8</text></a>
-<text x="10" y="71">Held by Gorgion, son of Gongylus and Hellas.</text>
-</g>
-</g>
 <g id="greater_phrygia" class="mk off recon" transform="translate(460.0,365.5)" tabindex="0">
 <title>Greater Phrygia</title>
 <circle class="ring" r="8"/>
@@ -2630,23 +2650,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#1.2.21"><text x="10" y="266" class="k">I · Mentioned only · 1.2.21, 1.4.1</text></a>
 <text x="10" y="279">The Spartan authorities&#x27; relations with Cyrus</text>
 <text x="10" y="292">and with Clearchus.</text>
-</g>
-</g>
-<g id="larisa_thessaly" class="mk off" transform="translate(136.8,322.9)" tabindex="0">
-<title>Larisa (Thessalian)</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Larisa (Thessalian)</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#larisa_thessaly"><text x="10" y="15" class="name">Larisa (Thessalian)</text></a>
-<text x="10" y="32" class="dim">city · Larissa, Greece</text>
-<text x="10" y="45" class="dim">39.639, 22.419 · secure site</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Aristippus · 1.1.9</text></a>
-<text x="10" y="71">Thessalian of Larisa; his faction war is</text>
-<text x="10" y="84">funded by Cyrus.</text>
 </g>
 </g>
 <g id="lusi" class="mk off recon" transform="translate(126.4,406.6)" tabindex="0">
@@ -2719,23 +2722,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#6.1.6"><text x="10" y="58" class="k">VI · Troops from here · 6.1.6</text></a>
 <text x="10" y="71">Mantineans among the Arcadians whose armed</text>
 <text x="10" y="84">dancing impresses the Paphlagonians.</text>
-</g>
-</g>
-<g id="marathon" class="mk off" transform="translate(198.4,398.5)" tabindex="0">
-<title>Marathon</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Marathon</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#marathon"><text x="10" y="15" class="name">Marathon</text></a>
-<text x="10" y="32" class="dim">battlefield · Marathon, Greece</text>
-<text x="10" y="45" class="dim">38.150, 23.960 · secure site</text>
-<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
-<text x="10" y="71">Cited by Xenophon as proof that the Persians</text>
-<text x="10" y="84">can be beaten, with the vow to Artemis.</text>
 </g>
 </g>
 <g id="maroneia" class="mk off" transform="translate(260.8,259.9)" tabindex="0">
@@ -3010,23 +2996,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">command Cyrus holds.</text>
 </g>
 </g>
-<g id="plataea" class="mk off" transform="translate(170.9,395.0)" tabindex="0">
-<title>Plataea</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Plataea</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#plataea"><text x="10" y="15" class="name">Plataea</text></a>
-<text x="10" y="32" class="dim">battlefield/city · Plataies, Boeotia, Greece</text>
-<text x="10" y="45" class="dim">38.218, 23.273 · secure site</text>
-<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
-<text x="10" y="71">Cited among the ancestors&#x27; victories over the</text>
-<text x="10" y="84">Persians in Xenophon&#x27;s speech.</text>
-</g>
-</g>
 <g id="rhodes" class="mk off recon" transform="translate(368.0,487.3)" tabindex="0">
 <title>Rhodes</title>
 <circle class="ring" r="8"/>
@@ -3078,23 +3047,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · Beside the march · 1.2.6</text></a>
 <text x="10" y="71">Rises in the palace park at Celaenae and joins</text>
 <text x="10" y="84">the Maeander.</text>
-</g>
-</g>
-<g id="salamis" class="mk off" transform="translate(180.0,407.9)" tabindex="0">
-<title>Salamis</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Salamis</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#salamis"><text x="10" y="15" class="name">Salamis</text></a>
-<text x="10" y="32" class="dim">island/battlefield · Salamina, Greece</text>
-<text x="10" y="45" class="dim">37.964, 23.500 · secure site</text>
-<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
-<text x="10" y="71">Named with Marathon and Plataea among the</text>
-<text x="10" y="84">ancestors&#x27; victories over the King.</text>
 </g>
 </g>
 <g id="samos" class="mk off recon" transform="translate(316.0,418.8)" tabindex="0">
@@ -3379,29 +3331,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="149">Odrysian Thracian dynasts.</text>
 </g>
 </g>
-<g id="zacynthus" class="mk off recon" transform="translate(76.0,416.7)" tabindex="0">
-<title>Zacynthus</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="3"/>
-<text class="lab" x="8" y="3.6">Zacynthus</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<a href="provenance.html#zacynthus"><text x="10" y="15" class="name">Zacynthus</text></a>
-<text x="10" y="32" class="dim">island · Zakynthos, Greece</text>
-<text x="10" y="45" class="dim">37.790, 20.900 · regional centre</text>
-<a href="anabasis.html#2.5"><text x="10" y="58" class="k">II · Home of A Zacynthian soldier · 2.5</text></a>
-<text x="10" y="71">Named among the troops in the settlement after</text>
-<text x="10" y="84">the generals&#x27; arrest.</text>
 </g>
-</g>
-</g>
-<g class="legend" transform="translate(14,767)">
-<rect class="box" x="0" y="0" width="236" height="82" rx="2"/>
+<g class="legend" transform="translate(14,735)">
+<rect class="box" x="0" y="0" width="236" height="114" rx="2"/>
 <text class="t" x="12" y="22">The march of the Ten Thousand</text>
 <line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/><text x="34" y="43">Line of march</text>
 <circle cx="19" cy="55" r="4" fill="var(--pt-route)"/><text x="34" y="59">Stage of the march</text>
 <circle cx="19" cy="70" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="74">Named, not visited · hollow: reconstructed</text>
+<circle cx="19" cy="85" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="89">Alternative location, on hover</text>
+<text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>
 </g>
 </svg>

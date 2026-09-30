@@ -63,6 +63,14 @@ text{font-family:FONT;fill:var(--ink)}
 .mk:hover .lab,.mk:focus .lab,.mk:focus-within .lab,.mk:target .lab{opacity:1}
 .mk:target .ring,.mk:focus .ring{opacity:1}
 .mk:target .dot{stroke:var(--sel);stroke-width:1.6}
+.ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
+.alt{display:none}
+.mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
+.alt line{stroke-width:1;stroke-dasharray:3 3}
+.alt .adot{fill:none;stroke-width:1.2;stroke-dasharray:2 1.5;cursor:help}
+.mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
+.mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
+.alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
@@ -104,6 +112,10 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False):
         lines.append(("dim", esc(", ".join(p["alt_names"])), None))
     lines.append(("dim", esc(p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")), None))
     lines.append(("dim", esc(f"{p['lat']:.3f}, {p['lon']:.3f} · {CONF[p['coord_confidence']]}"), None))
+    for a in p.get("alternatives", []):
+        lines.append(("k", esc(f"Alternative: {a['source']}, lit on the map"), a.get("uri")))
+        for d in textwrap.wrap(a["note"], TIP_CHARS):
+            lines.append(("", esc(d), None))
     for label, detail, href in mention_lines:
         lines.append(("k", label, href))
         for d in detail:
@@ -156,12 +168,13 @@ def drawn_ids(ctx):
     """The places inside the basemap box, which are the ones the SVG draws and the
     only ones anabasis_map.svg#<id> can highlight."""
     x0, y0, x1, y1 = ctx.geo["meta"]["bbox"]
-    return {p["id"] for p in ctx.places["places"] if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1}
+    return {p["id"] for p in common.named(ctx.places["places"]) if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1}
 
 
 def build(ctx):
     geo = ctx.geo
-    places = common.in_page_order(ctx.places["places"])
+    places = common.in_page_order(common.named(ctx.places["places"]))
+    context = sorted(common.context_of(ctx.places["places"]), key=lambda p: p["name"])
     route = common.route_of(ctx.places["places"])
     anchors = anchors_from_template()
     cross = getattr(ctx, "cross_links", False)
@@ -180,8 +193,10 @@ def build(ctx):
     out = []
     inside = [p for p in places if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1]
     outside = [p for p in places if p not in inside]
+    ctx_inside = [p for p in context if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1]
     desc = (f"The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place "
-            f"Xenophon names in the Anabasis: {len(inside)} of {len(places)} places drawn, {len(route)} on the march. "
+            f"Xenophon names in the Anabasis: {len(inside)} of {len(places)} places drawn, {len(route)} on the march, "
+            f"and {len(ctx_inside)} places drawn as background context only, which he does not name. "
             f"Equirectangular projection, standard parallel 38N, framed to {x0}-{x1}E, {y0}-{y1}N. "
             f"Hover or focus a marker for its record; anabasis_map.svg#<place id> highlights a place. "
             + (f"Outside the frame and not drawn: {', '.join(p['name'] for p in outside)}." if outside else ""))
@@ -213,6 +228,12 @@ def build(ctx):
 
     for t, lon, lat, size in SEAS:
         out.append(f'<text class="sea" x="{X(lon):.1f}" y="{Y(lat):.1f}" font-size="{size}">{esc(t)}</text>')
+    # context objects: background labels with their explanation as a title
+    out.append('<g class="context">')
+    for p in ctx_inside:
+        out.append(f'<text class="ctx" x="{X(p["lon"]):.1f}" y="{Y(p["lat"]):.1f}"><title>{esc(p["name"])} — shown for context, '
+                   f'not named by Xenophon. {esc(p["note"])}</title>{esc(p["name"])}</text>')
+    out.append("</g>")
 
     # markers: hollow rings for reconstructed and regional points, as on the interactive map
     out.append('<g class="markers">')
@@ -227,19 +248,26 @@ def build(ctx):
         out.append('<circle class="ring" r="8"/>')
         out.append(f'<circle class="dot" r="{r}"/>')
         out.append(f'<text class="lab" x="8" y="3.6">{esc(p["name"])}</text>')
+        for a in p.get("alternatives", []):
+            dx, dy = X(a["lon"]) - x, Y(a["lat"]) - y
+            out.append(f'<g class="alt"><line x1="0" y1="0" x2="{dx:.1f}" y2="{dy:.1f}"/>'
+                       f'<circle class="adot" cx="{dx:.1f}" cy="{dy:.1f}" r="4"><title>{esc(a["note"])}</title></circle>'
+                       f'<text class="alab" x="{dx + 7:.1f}" y="{dy + 3.6:.1f}">{esc(a["source"])}</text></g>')
         out.append('<circle class="hit" r="9"/>')
         out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p), cross))
         out.append("</g>")
     out.append("</g>")
 
     # legend
-    lx, ly = 14, vb_h - 96
+    lx, ly = 14, vb_h - 128
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
-    out.append('<rect class="box" x="0" y="0" width="236" height="82" rx="2"/>')
+    out.append('<rect class="box" x="0" y="0" width="236" height="114" rx="2"/>')
     out.append('<text class="t" x="12" y="22">The march of the Ten Thousand</text>')
     out.append('<line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/><text x="34" y="43">Line of march</text>')
     out.append('<circle cx="19" cy="55" r="4" fill="var(--pt-route)"/><text x="34" y="59">Stage of the march</text>')
     out.append('<circle cx="19" cy="70" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="74">Named, not visited · hollow: reconstructed</text>')
+    out.append('<circle cx="19" cy="85" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="89">Alternative location, on hover</text>')
+    out.append('<text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>')
     out.append("</g>")
     out.append("</svg>")
     doc = "\n".join(out) + "\n"

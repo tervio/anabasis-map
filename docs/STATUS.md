@@ -107,9 +107,31 @@ Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `mast
     of the build) confirmed hash selection, zoom untouched, tooltip hover and links.
   - Docs updated: README, DATA.md, DECISIONS.md, CLAUDE.md.
 
+- Follow-up after the owner's inspection (post Wave 3):
+  - **Context objects.** The seven places Xenophon never names (Marathon, Salamis,
+    Plataea, Gambrium, Zacynthus, Larisa of Aristippus, the Taurus) are now
+    `context: true`: background labels on both maps, muted and italic, explanation as a
+    tooltip; not listed, not selectable, no mentions, no route stage. The Taurus was
+    stage 14, so the march is renumbered to 98 stages. Counts now: 169 named places,
+    98 on the march, 234 mentions, 7 context objects. No coordinate moved.
+  - **Alternative locations.** `scripts/seed_alternatives.py` adds Pleiades' point as
+    an `alternative` where a settlement-like place matched Pleiades 15 km or more away:
+    Gymnias, Theches, Sittace, Opis, the Wall of Media, Parthenium. Both maps light the
+    alternative up, dashed and joined to our point, while the place is hovered or
+    selected, with the explanation on the point; the detail panel and the provenance
+    page list them. Hand-added alternatives with another source survive a re-seed.
+  - Name index re-seeded without the context objects (387 forms, 2 ambiguous).
+
 ## In progress
 
-Nothing. Waves 1 to 3 are complete.
+Nothing. Waves 1 to 3 and the follow-up are complete.
+
+## To do (not blockers)
+
+- Prune `docs/NAME_REPORT.md`: read the 248 unlinked capitalised words once, move the
+  non-places into `ignore` in `data/name_index.json` and any place into `forms`.
+- Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,
+  Certonus), once each candidate has a citable coordinate.
 
 ## Skipped
 

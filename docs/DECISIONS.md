@@ -85,6 +85,29 @@ sizes are in the SVG's own pixel space, so the picture scales as a whole.
 their colour tokens from the `:root` blocks of `src/map.template.html` at build time
 (`common.theme_css`), so there is one place to change a colour.
 
+**Places Xenophon never names are background, not data.** Seven places in the dataset
+turned out to have no name in the text: Marathon, Salamis and Plataea (the victories
+are recalled at 3.2.11-13, the battlefields never named), Gambrium (from the
+*Hellenica*), Zacynthus (no Zacynthian anywhere), Larisa of Aristippus (Dakyns'
+footnote) and the Taurus (Xenophon says "the mountains"). They matter for reading the
+map, the way the coastline of Attica does, so they stay, as `context: true`: drawn on
+both maps as muted italic labels with their explanation as a tooltip, never listed,
+selected or counted among the places he names, with no mentions and no route stage.
+The Taurus was stage 14 of the march; the stages after it are renumbered, so the march
+now has 98 stages, and the line from Dana to the Cilician Gates no longer bends through
+the range's centroid. No coordinate changed.
+
+**A disputed location shows its rival.** Where a settlement-like place has a Pleiades
+match 15 km or more from our point, that point is carried as an `alternative` with its
+source and a sentence of explanation, and both maps light it up, dashed and joined to
+our point, while the place is hovered or selected; the explanation is on the point.
+Six places qualify (Gymnias, Theches, Sittace, Opis, the Wall of Media, Parthenium).
+Alternatives from other sources can be added by hand in the same shape; nothing is
+invented, so the candidates for Theches along the Pontic range that the literature
+argues over are not drawn until someone supplies a citable coordinate for each. The
+map's own point stays the usual reading; the alternative is a question, not a
+correction.
+
 **Place names in the text are linked by a curated index, not by guessing.**
 `data/name_index.json` says which surface forms are which place; the text page links
 exactly those, longest form first, case-sensitively, and resolves an ambiguous form
@@ -155,6 +178,13 @@ move in days rather than in names.
 
 ## Open questions worth a future session
 
+- Pruning `docs/NAME_REPORT.md`: the 248 capitalised words the name index does not link
+  are people, gods, Hellas and Hellenes, and sentence-initial words, with possibly a
+  place or a spelling among them. Someone should read the list once, move the
+  non-places into the index's `ignore` list and any place into `forms`. Not a blocker.
+- Alternative locations beyond Pleiades: the disputed points (Theches, the Armenian
+  rivers, Certonus, Corsote) have candidates in the commentaries that could go into
+  `alternatives` once each has a citable coordinate.
 - Whether to carry the parasang and stage counts as structured fields.
 - Whether `referenced` mentions should record the speaker, since many occur inside
   speeches and belong to the speaker's rhetoric rather than to Xenophon's narration.

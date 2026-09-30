@@ -5,7 +5,8 @@ Written by `scripts/build.py` on every build. It lists the capitalised words in 
 ## Summary
 
 - Occurrences of place names linked to the map: 911, across 161 places and 238 surface forms.
-- Places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, gambrium, kings_ditch, larisa_thessaly, marathon, plataea, pyramus_river, salamis, taurus, zacynthus.
+- Named places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, kings_ditch, pyramus_river.
+- Context objects (never named, never linked): gambrium, larisa_thessaly, marathon, plataea, salamis, taurus, zacynthus.
 - Ambiguous forms left unlinked: 0 occurrences.
 - Capitalised words matched by nothing: 248 distinct words.
 

@@ -77,7 +77,7 @@ def main():
         common.OUTPUTS["svg"]: build_svg.build(ctx),
     }
     outputs[common.OUTPUTS["index"]] = build_index(ctx)
-    virtual = {common.OUTPUTS["map"]: set(ctx.by_id)}   # the map selects its hash in script
+    virtual = {common.OUTPUTS["map"]: {p["id"] for p in common.named(ctx.places["places"])}}   # the map selects its hash in script
     if not report("links", common.check_links(outputs, virtual)):
         return 1
     # the map builds its links to the text in script from the inlined anchor table:
@@ -131,6 +131,7 @@ def validate_name_index(ctx):
 def name_report(ctx):
     """docs/NAME_REPORT.md: what the name index did not catch, for a human."""
     a = ctx.annotator
+    c_ctx = ", ".join(sorted(p["id"] for p in common.context_of(ctx.places["places"])))
     unmatched = a.unmatched(ctx.text)
     rows = sorted(unmatched.items(), key=lambda kv: (-kv[1][0], kv[0]))
     lines = ["# Name report", "",
@@ -144,8 +145,9 @@ def name_report(ctx):
              "## Summary", "",
              f"- Occurrences of place names linked to the map: {sum(a.linked.values())}, "
              f"across {len(a.linked)} places and {len(a.linked_forms)} surface forms.",
-             f"- Places with no linked occurrence: "
-             + ", ".join(sorted(pid for pid in ctx.by_id if pid not in a.linked)) + ".",
+             f"- Named places with no linked occurrence: "
+             + ", ".join(sorted(p["id"] for p in common.named(ctx.places["places"]) if p["id"] not in a.linked)) + ".",
+             f"- Context objects (never named, never linked): {c_ctx}.",
              f"- Ambiguous forms left unlinked: {len(a.unresolved)} occurrences.",
              f"- Capitalised words matched by nothing: {len(rows)} distinct words.", ""]
     if a.unresolved:
@@ -201,7 +203,7 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <body>
 <div class="page">
 <h1>The march of the Ten Thousand</h1>
-<p class="lede">Xenophon's <i>Anabasis</i> as places: {c['places_total']} of them, {c['on_route']} on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text. Four views of one dataset, each a single file.</p>
+<p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
 <li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>

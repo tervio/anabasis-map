@@ -7,8 +7,8 @@
    "ignore: capitalised words in the text that are not places, kept out of docs/NAME_REPORT.md."
   ],
   "counts": {
-   "forms": 393,
-   "ambiguous": 3,
+   "forms": 387,
+   "ambiguous": 2,
    "ignore": 0
   }
  },
@@ -154,7 +154,6 @@
   "Euphrates": "euphrates",
   "Euxine": "euxine",
   "Euxine Sea": "euxine",
-  "Gambrium and Palaegambrium": "gambrium",
   "Gates": "pylae",
   "Gates of Cilicia": "cilician_gates",
   "Gates of Cilicia and Syria": "syrian_gates",
@@ -190,6 +189,7 @@
   "Lampsacenes": "lampsacus",
   "Lampsacus": "lampsacus",
   "Land of the Lotus-eaters": "lotus_eaters",
+  "Larisa": "larisa",
   "Larissa": "larisa",
   "Leontini": "leontini",
   "Lotus-eaters": "lotus_eaters",
@@ -207,7 +207,6 @@
   "Maiandros": "maeander_river",
   "Mantinea": "mantinea",
   "Mantineans": "mantinea",
-  "Marathon": "marathon",
   "Maronea": "maroneia",
   "Maroneia": "maroneia",
   "Marsyas": "marsyas_river",
@@ -234,7 +233,6 @@
   "Mossynoecian": "mossynoeci",
   "Mossynoecians": "mossynoeci",
   "Mount Ida": "mount_ida",
-  "Mount Taurus": "taurus",
   "Mount Theches": "theches",
   "Myriandus": "myriandus",
   "Mysia": "mysia",
@@ -286,7 +284,6 @@
   "Plain of Thebe": "thebe_plain",
   "Plain of the Caicus": "caicus_plain",
   "Plain of the Cayster": "caystru_pedion",
-  "Plataea": "plataea",
   "Pontus": "euxine",
   "Potters' Market": "ceramon_agora",
   "Psarus": "psarus_river",
@@ -313,7 +310,6 @@
   "River Teleboas": "teleboas_river",
   "River Tigris": "tigris",
   "River Zapatas": "zapatas_river",
-  "Salamis": "salamis",
   "Salmydessus": "salmydessus",
   "Samian": "samos",
   "Samians": "samos",
@@ -349,7 +345,6 @@
   "Taochian": "taochi",
   "Taochians": "taochi",
   "Tarsus": "tarsus",
-  "Taurus": "taurus",
   "Teleboas": "teleboas_river",
   "Temenite": "temnos",
   "Temnos": "temnos",
@@ -394,7 +389,6 @@
   "Tyriaeum": "tyriaeum",
   "Villages of Parysatis": "villages_of_parysatis",
   "Wall of Media": "wall_of_media",
-  "Zacynthus": "zacynthus",
   "Zapatas": "zapatas_river",
   "gates of Cilicia and Syria": "syrian_gates",
   "millet-eating": "melinophagi",
@@ -408,10 +402,6 @@
   "wall of Media": "wall_of_media"
  },
  "ambiguous": {
-  "Larisa": [
-   "larisa",
-   "larisa_thessaly"
-  ],
   "Phasians": [
    "phasis_river_armenia",
    "phasiani",

@@ -180,7 +180,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--print", action="store_true", help="show the index instead of writing it")
     args = ap.parse_args()
-    places = common.load_places()["places"]
+    places = common.named(common.load_places()["places"])   # context objects are never in the text
     text_doc = common.load_text()
     forms, ambiguous, caps, lower = build_index(places, text_doc)
     doc = {

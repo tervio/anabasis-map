@@ -1,7 +1,8 @@
 # Anabasis Map
 
-An interactive map of every place Xenophon names in the *Anabasis* — 176 of them, 99 on
-the line of march from Sardis to Pergamum — with the mentions that attach to each; the
+An interactive map of every place Xenophon names in the *Anabasis* — 169 of them, 98 on
+the line of march from Sardis to Pergamum — with the mentions that attach to each, and
+seven more places drawn as background for context; the
 text of the *Anabasis* in Dakyns' translation, anchored by section; a static SVG of the
 same map; and a provenance page saying where every coordinate came from.
 
@@ -100,7 +101,7 @@ highlight a place.
 
 ## What the map does
 
-- The brass line follows `route_sequence` 1 → 99 in order.
+- The brass line follows `route_sequence` 1 → 98 in order.
 - The slider walks the march stage by stage, hiding everything not yet reached.
 - Clicking a place opens its record: position, certainty, and every mention Xenophon
   attaches to it, tagged by kind and book.
@@ -111,6 +112,11 @@ highlight a place.
   and selecting a place writes its id to the hash without adding a history entry.
 - Each mention's citations link to the passage in the text; each place links to its
   provenance entry and to the SVG map.
+- Places whose location is disputed carry sourced alternative points; hovering or
+  selecting the place lights them up, dashed, with the explanation on the point.
+- Places Xenophon never names (Marathon, the Taurus, Gambrium and four more) are
+  background labels, like the coastlines of regions the army never saw: drawn for
+  context, never listed or selected, with their explanation as a tooltip.
 
 ## The state of the data
 

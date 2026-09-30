@@ -81,6 +81,9 @@ dd.far{color:var(--route)}
 .mentions .refs{font-size:12.5px;color:var(--ink-dim)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:13.5px}
 .top{position:fixed;right:16px;bottom:16px;font-size:12.5px;background:var(--panel);border:1px solid var(--edge);padding:4px 9px;border-radius:2px}
+h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:24px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
+p.grp{color:var(--ink-dim);max-width:78ch;margin:0 0 18px}
+section.context h2{font-style:italic;color:var(--ink-dim)}
 @media (max-width:760px){
   .page{padding:20px 16px 80px}
   .cols{grid-template-columns:1fr}
@@ -114,13 +117,24 @@ def build(ctx):
         for p in places if p.get("route_sequence"))
     idx_rest = "".join(
         f'<li><span class="off">·</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
-        for p in places if not p.get("route_sequence"))
+        for p in places if not p.get("route_sequence") and not p.get("context"))
+    idx_ctx = "".join(
+        f'<li><span class="off">·</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
+        for p in places if p.get("context"))
 
     body = []
+    first_ctx = True
     for p in places:
         e = entries[p["id"]]
         pl = e.get("pleiades")
-        h = [f'<section class="place" id="{p["id"]}">']
+        h = []
+        if p.get("context") and first_ctx:
+            first_ctx = False
+            h.append('<h2 class="grp" id="context">Context only: places Xenophon does not name</h2>'
+                     '<p class="grp">Drawn on the maps as background labels, like the coastlines of regions the army never '
+                     'saw: the text alludes to them, or an editor supplied the name, but Xenophon never writes it. They '
+                     'carry no mentions; their coordinates have provenance like any other.</p>')
+        h.append(f'<section class="place{" context" if p.get("context") else ""}" id="{p["id"]}">')
         stage = f'<span class="stage">stage {p["route_sequence"]} of {route_len}</span>' if p.get("route_sequence") else ""
         h.append(f'<h2>{esc(p["name"])}{stage}</h2>')
         sub = p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")
@@ -142,6 +156,18 @@ def build(ctx):
             h.append('<dt>References</dt><dd>' + "; ".join(esc(r) for r in e["references"]) + "</dd>")
         h.append(f'<dt>Reasoning</dt><dd class="reason">{esc(e["reasoning"])}</dd>')
         h.append(f'<dt>Checked</dt><dd>{esc(e["checked"])}</dd>')
+        for a in p.get("alternatives", []):
+            src = f'<a href="{esc(a["uri"])}">{esc(a["source"])}</a>' if a.get("uri") else esc(a["source"])
+            h.append(f'<dt>Alternative</dt><dd class="reason">{src} · {fmt_coord(a["lat"], a["lon"])}. {esc(a["note"])} '
+                     f'The maps light it up when the place is hovered or selected.</dd>')
+        if p.get("context"):
+            see = ""
+            if p.get("see"):
+                if cross:
+                    see = " · " + ", ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in p["see"])
+                else:
+                    see = " · " + ", ".join(esc(r) for r in p["see"])
+            h.append(f'<dt>Why it is here</dt><dd class="reason">{esc(p["note"])}{see}</dd>')
         h.append("</dl>")
         h.append('<ul class="mentions">')
         for m in p["mentions"]:
@@ -156,7 +182,9 @@ def build(ctx):
             h.append(f'<li><p class="kind">{KIND[m["kind"]]}{who} <span>· Book {m["book"]}{refs}</span></p>'
                      f'<p class="txt">{esc(m["detail"])}</p></li>')
         h.append("</ul></div>")
-        if cross:
+        if cross and p.get("context"):
+            h.append('<p class="links"><span>A background label on both maps; not selectable</span></p>')
+        elif cross:
             svg = (f'<a href="{common.OUTPUTS["svg"]}#{p["id"]}">On the SVG map</a>' if p["id"] in on_svg
                    else '<span>Outside the SVG map\'s frame</span>')
             h.append(f'<p class="links"><a href="{common.OUTPUTS["map"]}#{p["id"]}">On the map</a>{svg}</p>')
@@ -195,6 +223,8 @@ representative point and ours. Nothing was moved to fit. A large distance is a d
 error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contributors.</p>
 <div class="summary">
 <span><b>{len(matched)}</b> of {n} matched to Pleiades</span>
+<span><b>{sum(1 for p in places if p.get("alternatives"))}</b> with an alternative location</span>
+<span><b>{sum(1 for p in places if p.get("context"))}</b> context only</span>
 <span><b>{within5}</b> within 5 km</span>
 <span>median distance <b>{median:.1f} km</b></span>
 {"".join(f'<span><b>{by_method[k]}</b> {METHOD[k]}</span>' for k in METHOD if by_method.get(k))}
@@ -208,6 +238,8 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <ol>{idx_route}</ol>
 <h2>Named, not visited</h2>
 <ol>{idx_rest}</ol>
+<h2><a href="#context">Context only, never named</a></h2>
+<ol>{idx_ctx}</ol>
 </nav>
 """
     tail = """
