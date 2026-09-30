@@ -1,0 +1,3491 @@
+{
+  "meta": {
+    "title": "Place names in Xenophon's Anabasis",
+    "description": "Unique place names from Xenophon's Anabasis with geographic coordinates and the types of mention attached to each. Route order follows the march of Cyrus and the Ten Thousand; mention types record how each name enters the text.",
+    "compiled": "2026-09-19",
+    "coordinate_system": "WGS84 decimal degrees",
+    "mention_kinds": {
+      "route": "The army physically passed through, camped at, crossed, or fought at this place.",
+      "route_nearby": "Adjacent to the line of march but not entered by the army (seen across a river, supplied the camp, raided from a base, refused entry).",
+      "person_origin": "A named individual is identified as being from here.",
+      "contingent_origin": "A body of troops, ships, or allies is identified as coming from here.",
+      "referenced": "Named in narrative, speech, digression, or simile without the army being there."
+    },
+    "coord_confidence": {
+      "high": "Securely identified site, excavated or continuously occupied.",
+      "medium": "Generally agreed identification, exact point approximate.",
+      "low": "Disputed or reconstructed from Xenophon's stage-and-parasang counts; point is indicative only.",
+      "region": "Coordinate is a representative centroid of a region or people, not a settlement."
+    },
+    "notes": [
+      "Xenophon never names Cunaxa; the name comes from Plutarch, Artaxerxes 8. It is included here under the battlefield entry.",
+      "River entries are given a coordinate at the crossing point or confluence described, not the river's whole course.",
+      "Book V.3 (Scillus, Ephesus, Olympia) is Xenophon's own later digression, hence 'referenced' rather than 'route'.",
+      "Referenced-only names follow the first-mention level of detail; recurring later mentions are not separately listed."
+    ],
+    "counts": {
+      "places_total": 176,
+      "on_route": 99,
+      "mentions_total": 241,
+      "mentions_by_kind": {
+        "contingent_origin": 14,
+        "person_origin": 67,
+        "referenced": 53,
+        "route": 100,
+        "route_nearby": 7
+      },
+      "coord_confidence": {
+        "high": 40,
+        "low": 53,
+        "medium": 30,
+        "region": 53
+      }
+    }
+  },
+  "places": [
+    {
+      "id": "sardis",
+      "name": "Sardis",
+      "feature_type": "city",
+      "modern": "Sart, Manisa Province, Turkiye",
+      "lat": 38.4886,
+      "lon": 28.0403,
+      "coord_confidence": "high",
+      "route_sequence": 1,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Cyrus musters the army and sets out."
+        }
+      ]
+    },
+    {
+      "id": "maeander_river",
+      "name": "River Maeander",
+      "alt_names": [
+        "Maiandros",
+        "Buyuk Menderes"
+      ],
+      "feature_type": "river",
+      "modern": "Buyuk Menderes, Turkiye",
+      "lat": 38.05,
+      "lon": 28.95,
+      "coord_confidence": "low",
+      "route_sequence": 2,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Crossed by a bridge of seven boats, 3 stages / 22 parasangs from Sardis."
+        },
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Its source rises in Cyrus's palace park at Celaenae."
+        }
+      ]
+    },
+    {
+      "id": "colossae",
+      "name": "Colossae",
+      "feature_type": "city",
+      "modern": "near Honaz, Denizli Province, Turkiye",
+      "lat": 37.7833,
+      "lon": 29.2625,
+      "coord_confidence": "high",
+      "route_sequence": 3,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Populous and prosperous city of Phrygia; 7-day halt, Menon joins."
+        }
+      ]
+    },
+    {
+      "id": "celaenae",
+      "name": "Celaenae",
+      "feature_type": "city",
+      "modern": "Dinar, Afyonkarahisar Province, Turkiye",
+      "lat": 38.0642,
+      "lon": 30.1653,
+      "coord_confidence": "high",
+      "route_sequence": 4,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "30-day halt; Cyrus's palace and game park, Xerxes' palace, sources of Marsyas and Maeander; review of the Greek force."
+        },
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Site of Apollo's flaying of Marsyas and of Xerxes' retreat from Greece."
+        }
+      ]
+    },
+    {
+      "id": "marsyas_river",
+      "name": "River Marsyas",
+      "feature_type": "river",
+      "modern": "stream at Dinar, Turkiye",
+      "lat": 38.0642,
+      "lon": 30.1653,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 1,
+          "detail": "Rises in the palace park at Celaenae and joins the Maeander."
+        }
+      ]
+    },
+    {
+      "id": "peltae",
+      "name": "Peltae",
+      "feature_type": "city",
+      "modern": "near Civril, Denizli Province, Turkiye",
+      "lat": 38.3,
+      "lon": 29.74,
+      "coord_confidence": "low",
+      "route_sequence": 5,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "3-day halt; Xenias holds the Lycaea festival with games."
+        }
+      ]
+    },
+    {
+      "id": "ceramon_agora",
+      "name": "Ceramon Agora",
+      "alt_names": [
+        "Ceramon-agora",
+        "Potters' Market"
+      ],
+      "feature_type": "town",
+      "modern": "uncertain, upper Maeander basin, Turkiye",
+      "lat": 38.7,
+      "lon": 30.0,
+      "coord_confidence": "low",
+      "route_sequence": 6,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Last inhabited town on the Mysian border; 5-day halt."
+        }
+      ]
+    },
+    {
+      "id": "caystru_pedion",
+      "name": "Plain of the Cayster",
+      "alt_names": [
+        "Caystru-pedion",
+        "Caystrou Pedion"
+      ],
+      "feature_type": "plain",
+      "modern": "uncertain, central Anatolia, Turkiye",
+      "lat": 38.6,
+      "lon": 30.6,
+      "coord_confidence": "low",
+      "route_sequence": 7,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "5-day halt; the troops' arrears of pay are demanded and Epyaxa's money settles them."
+        }
+      ]
+    },
+    {
+      "id": "thymbrium",
+      "name": "Thymbrium",
+      "feature_type": "city",
+      "modern": "near Aksehir, Konya Province, Turkiye",
+      "lat": 38.35,
+      "lon": 31.42,
+      "coord_confidence": "low",
+      "route_sequence": 8,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Halt beside the roadside spring said to be Midas's, where he trapped the satyr."
+        }
+      ]
+    },
+    {
+      "id": "tyriaeum",
+      "name": "Tyriaeum",
+      "feature_type": "city",
+      "modern": "Ilgin, Konya Province, Turkiye",
+      "lat": 38.2786,
+      "lon": 31.9128,
+      "coord_confidence": "medium",
+      "route_sequence": 9,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "3-day halt; the Greek review and mock charge staged for Epyaxa."
+        }
+      ]
+    },
+    {
+      "id": "iconium",
+      "name": "Iconium",
+      "feature_type": "city",
+      "modern": "Konya, Turkiye",
+      "lat": 37.8746,
+      "lon": 32.4932,
+      "coord_confidence": "high",
+      "route_sequence": 10,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Last city of Phrygia; 3-day halt."
+        }
+      ]
+    },
+    {
+      "id": "lycaonia",
+      "name": "Lycaonia",
+      "feature_type": "region",
+      "modern": "Konya/Karaman plateau, Turkiye",
+      "lat": 37.7,
+      "lon": 33.3,
+      "coord_confidence": "region",
+      "route_sequence": 11,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "5 stages / 30 parasangs; Cyrus gives it over to plunder as hostile country."
+        }
+      ]
+    },
+    {
+      "id": "cappadocia",
+      "name": "Cappadocia",
+      "feature_type": "region",
+      "modern": "Nevsehir/Nigde region, Turkiye",
+      "lat": 38.6,
+      "lon": 34.8,
+      "coord_confidence": "region",
+      "route_sequence": 12,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "4 stages / 25 parasangs to Dana."
+        },
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Part of the command Cyrus receives; Epyaxa is escorted home through it."
+        }
+      ]
+    },
+    {
+      "id": "dana",
+      "name": "Dana",
+      "alt_names": [
+        "Tyana"
+      ],
+      "feature_type": "city",
+      "modern": "Kemerhisar, Nigde Province, Turkiye",
+      "lat": 37.8225,
+      "lon": 34.6156,
+      "coord_confidence": "medium",
+      "route_sequence": 13,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Large, prosperous, populous; 3-day halt; execution of Megaphernes and another noble."
+        }
+      ]
+    },
+    {
+      "id": "taurus",
+      "name": "Mount Taurus",
+      "feature_type": "mountain range",
+      "modern": "Toros Daglari, Turkiye",
+      "lat": 37.4,
+      "lon": 34.75,
+      "coord_confidence": "region",
+      "route_sequence": 14,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Crossed into Cilicia; Menon sent over by a separate route with Epyaxa."
+        }
+      ]
+    },
+    {
+      "id": "cilician_gates",
+      "name": "Cilician Gates",
+      "alt_names": [
+        "Gates of Cilicia"
+      ],
+      "feature_type": "pass",
+      "modern": "Gulek Bogazi, Mersin Province, Turkiye",
+      "lat": 37.2833,
+      "lon": 34.7833,
+      "coord_confidence": "high",
+      "route_sequence": 15,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Narrow wagon road held by Syennesis and then abandoned."
+        }
+      ]
+    },
+    {
+      "id": "cilicia",
+      "name": "Cilicia",
+      "feature_type": "region",
+      "modern": "Cukurova, Turkiye",
+      "lat": 37.0,
+      "lon": 35.3,
+      "coord_confidence": "region",
+      "route_sequence": 16,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Great fertile plain with sesame, millet, wheat and barley, ringed by mountains."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Syennesis",
+          "detail": "King of Cilicia."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Epyaxa",
+          "detail": "Queen, wife of Syennesis."
+        },
+        {
+          "kind": "contingent_origin",
+          "book": 1,
+          "detail": "Cilician warships under Syennesis join the fleet at Issus."
+        }
+      ]
+    },
+    {
+      "id": "tarsus",
+      "name": "Tarsus",
+      "feature_type": "city",
+      "modern": "Tarsus, Mersin Province, Turkiye",
+      "lat": 36.9177,
+      "lon": 34.8925,
+      "coord_confidence": "high",
+      "route_sequence": 17,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "20-day halt on the Cydnus; the first mutiny and Clearchus's speech."
+        }
+      ]
+    },
+    {
+      "id": "cydnus_river",
+      "name": "River Cydnus",
+      "feature_type": "river",
+      "modern": "Berdan Cayi, Turkiye",
+      "lat": 36.9177,
+      "lon": 34.8925,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 1,
+          "detail": "Two plethra wide, flowing through the middle of Tarsus."
+        }
+      ]
+    },
+    {
+      "id": "psarus_river",
+      "name": "River Psarus",
+      "alt_names": [
+        "Sarus"
+      ],
+      "feature_type": "river",
+      "modern": "Seyhan, Turkiye",
+      "lat": 36.99,
+      "lon": 35.32,
+      "coord_confidence": "medium",
+      "route_sequence": 18,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Three plethra wide; 2 stages / 10 parasangs from Tarsus."
+        }
+      ]
+    },
+    {
+      "id": "pyramus_river",
+      "name": "River Pyramus",
+      "feature_type": "river",
+      "modern": "Ceyhan, Turkiye",
+      "lat": 36.95,
+      "lon": 35.63,
+      "coord_confidence": "medium",
+      "route_sequence": 19,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "A stade wide; 1 stage / 5 parasangs onward."
+        }
+      ]
+    },
+    {
+      "id": "issus",
+      "name": "Issus",
+      "feature_type": "city",
+      "modern": "near Dortyol / Kinet Hoyuk, Hatay Province, Turkiye",
+      "lat": 36.8667,
+      "lon": 36.2,
+      "coord_confidence": "medium",
+      "route_sequence": 20,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Last city of Cilicia, on the sea; 3-day halt; the fleet of 35 Peloponnesian and 25 Persian ships arrives with reinforcements."
+        }
+      ]
+    },
+    {
+      "id": "syrian_gates",
+      "name": "Gates of Cilicia and Syria",
+      "feature_type": "pass",
+      "modern": "Belen Pass area, Hatay Province, Turkiye",
+      "lat": 36.6,
+      "lon": 36.2,
+      "coord_confidence": "low",
+      "route_sequence": 21,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Two fortified walls with a river between; abandoned by Abrocomas."
+        }
+      ]
+    },
+    {
+      "id": "carsus_river",
+      "name": "River Carsus",
+      "feature_type": "river",
+      "modern": "uncertain, Hatay Province, Turkiye",
+      "lat": 36.62,
+      "lon": 36.16,
+      "coord_confidence": "low",
+      "route_sequence": 22,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "A plethron wide, between the two gate walls."
+        }
+      ]
+    },
+    {
+      "id": "myriandus",
+      "name": "Myriandus",
+      "feature_type": "city",
+      "modern": "near Iskenderun, Hatay Province, Turkiye",
+      "lat": 36.55,
+      "lon": 36.15,
+      "coord_confidence": "low",
+      "route_sequence": 23,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Phoenician trading port; 7-day halt; Xenias and Pasion desert by ship."
+        }
+      ]
+    },
+    {
+      "id": "chalus_river",
+      "name": "River Chalus",
+      "feature_type": "river",
+      "modern": "Quwayq, near Aleppo, Syria",
+      "lat": 36.2,
+      "lon": 37.15,
+      "coord_confidence": "low",
+      "route_sequence": 24,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "A plethron wide, full of large tame fish held sacred by the Syrians."
+        }
+      ]
+    },
+    {
+      "id": "dardas_river",
+      "name": "River Dardas",
+      "alt_names": [
+        "Daradax"
+      ],
+      "feature_type": "river",
+      "modern": "uncertain, northern Syria",
+      "lat": 36.5,
+      "lon": 38.2,
+      "coord_confidence": "low",
+      "route_sequence": 25,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Its sources lie beside Belesys's palace and great park, which Cyrus cuts down and burns."
+        }
+      ]
+    },
+    {
+      "id": "thapsacus",
+      "name": "Thapsacus",
+      "feature_type": "city",
+      "modern": "probably Dibsi Faraj, Syria",
+      "lat": 35.88,
+      "lon": 38.55,
+      "coord_confidence": "low",
+      "route_sequence": 26,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "5-day halt on the Euphrates; Cyrus announces the march on Babylon; the river is forded breast-high, taken as an omen."
+        }
+      ]
+    },
+    {
+      "id": "euphrates",
+      "name": "River Euphrates",
+      "feature_type": "river",
+      "modern": "Firat / Al-Furat",
+      "lat": 35.88,
+      "lon": 38.55,
+      "coord_confidence": "medium",
+      "route_sequence": 27,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Four stades wide at Thapsacus; followed downstream on the right hand for the rest of the advance."
+        },
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Its sources reached and forded in Armenia on the return march."
+        }
+      ]
+    },
+    {
+      "id": "syria",
+      "name": "Syria",
+      "feature_type": "region",
+      "modern": "northern Syria",
+      "lat": 35.5,
+      "lon": 38.0,
+      "coord_confidence": "region",
+      "route_sequence": 28,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "9 stages / 50 parasangs through it to the Araxes."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Belesys",
+          "detail": "Governor of Syria."
+        }
+      ]
+    },
+    {
+      "id": "araxes_river_syria",
+      "name": "River Araxes (Syrian)",
+      "alt_names": [
+        "Khabur"
+      ],
+      "feature_type": "river",
+      "modern": "Khabur, Syria",
+      "lat": 35.17,
+      "lon": 40.44,
+      "coord_confidence": "low",
+      "route_sequence": 29,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Villages full of grain and wine; 3-day halt to provision."
+        }
+      ]
+    },
+    {
+      "id": "arabia",
+      "name": "Arabia",
+      "feature_type": "region",
+      "modern": "Syrian/Mesopotamian desert steppe",
+      "lat": 34.2,
+      "lon": 41.0,
+      "coord_confidence": "region",
+      "route_sequence": 30,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "5 stages / 35 parasangs through level desert of wormwood and aromatic shrubs; wild asses, ostriches, bustards and gazelles."
+        }
+      ]
+    },
+    {
+      "id": "mascas_river",
+      "name": "River Mascas",
+      "feature_type": "river",
+      "modern": "uncertain, middle Euphrates, Syria/Iraq",
+      "lat": 34.45,
+      "lon": 40.92,
+      "coord_confidence": "low",
+      "route_sequence": 31,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "A plethron wide, encircling the deserted city of Corsote."
+        }
+      ]
+    },
+    {
+      "id": "corsote",
+      "name": "Corsote",
+      "feature_type": "city",
+      "modern": "uncertain, middle Euphrates, Syria/Iraq",
+      "lat": 34.45,
+      "lon": 40.92,
+      "coord_confidence": "low",
+      "route_sequence": 32,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Large deserted city ringed by the Mascas; 3-day halt to provision before the worst desert stretch."
+        }
+      ]
+    },
+    {
+      "id": "pylae",
+      "name": "Pylae",
+      "alt_names": [
+        "The Gates"
+      ],
+      "feature_type": "locality",
+      "modern": "uncertain, near the Euphrates in Iraq",
+      "lat": 33.5,
+      "lon": 43.4,
+      "coord_confidence": "low",
+      "route_sequence": 33,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Reached after 13 stages / 90 parasangs of famine; pack animals eaten, grain bought at famine prices."
+        }
+      ]
+    },
+    {
+      "id": "charmande",
+      "name": "Charmande",
+      "feature_type": "city",
+      "modern": "uncertain, west bank of the Euphrates, Iraq",
+      "lat": 34.0,
+      "lon": 42.4,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 1,
+          "detail": "Across the river; the soldiers cross on skin rafts to buy grain, wine and dates."
+        }
+      ]
+    },
+    {
+      "id": "babylonia",
+      "name": "Babylonia",
+      "feature_type": "region",
+      "modern": "central Iraq",
+      "lat": 32.9,
+      "lon": 44.4,
+      "coord_confidence": "region",
+      "route_sequence": 34,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Entered after 3 stages / 12 parasangs; the midnight review of the army."
+        }
+      ]
+    },
+    {
+      "id": "kings_ditch",
+      "name": "The King's Ditch",
+      "feature_type": "earthwork",
+      "modern": "uncertain, central Iraq",
+      "lat": 33.0,
+      "lon": 44.25,
+      "coord_confidence": "low",
+      "route_sequence": 35,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "Five fathoms deep, thirty wide, twelve parasangs long, dug as a defence; passed unopposed by the narrow gap beside the river."
+        }
+      ]
+    },
+    {
+      "id": "cunaxa",
+      "name": "Battlefield (Cunaxa)",
+      "feature_type": "battlefield",
+      "modern": "uncertain, near Falluja, Iraq",
+      "lat": 33.15,
+      "lon": 44.2,
+      "coord_confidence": "low",
+      "route_sequence": 36,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 1,
+          "detail": "The battle in which Cyrus is killed; Xenophon gives no name for the site."
+        }
+      ]
+    },
+    {
+      "id": "wall_of_media",
+      "name": "Wall of Media",
+      "feature_type": "earthwork",
+      "modern": "uncertain, between Tigris and Euphrates, Iraq",
+      "lat": 33.4,
+      "lon": 44.3,
+      "coord_confidence": "low",
+      "route_sequence": 37,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "Twenty feet thick, a hundred high, said to be twenty parasangs long, built of baked brick in bitumen; passed on the retreat."
+        }
+      ]
+    },
+    {
+      "id": "tigris",
+      "name": "River Tigris",
+      "feature_type": "river",
+      "modern": "Dicle / Dijlah",
+      "lat": 33.35,
+      "lon": 44.42,
+      "coord_confidence": "medium",
+      "route_sequence": 38,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "Crossed at Sittace by a bridge of thirty-seven boats; followed north thereafter."
+        },
+        {
+          "kind": "route",
+          "book": 3,
+          "detail": "The army marches up its left bank past Larisa and Mespila."
+        }
+      ]
+    },
+    {
+      "id": "sittace",
+      "name": "Sittace",
+      "feature_type": "city",
+      "modern": "uncertain, near the Tigris, Iraq",
+      "lat": 33.2,
+      "lon": 44.6,
+      "coord_confidence": "low",
+      "route_sequence": 39,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "Large, populous, fifteen stades from the Tigris; camp in a fine park; the anonymous warning about the bridge."
+        }
+      ]
+    },
+    {
+      "id": "physcus_river",
+      "name": "River Physcus",
+      "feature_type": "river",
+      "modern": "probably the Adhaim or Diyala, Iraq",
+      "lat": 33.9,
+      "lon": 44.5,
+      "coord_confidence": "low",
+      "route_sequence": 40,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "A plethron wide, with a bridge, beside the city of Opis."
+        }
+      ]
+    },
+    {
+      "id": "opis",
+      "name": "Opis",
+      "feature_type": "city",
+      "modern": "near Tulul al-Mujaili, Iraq",
+      "lat": 33.66,
+      "lon": 44.53,
+      "coord_confidence": "low",
+      "route_sequence": 41,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "The King's bastard brother meets the army here with a relief force from Susa and Ecbatana."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "feature_type": "region",
+      "modern": "northwestern Iran / eastern Iraq",
+      "lat": 35.0,
+      "lon": 47.0,
+      "coord_confidence": "region",
+      "route_sequence": 42,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "6 stages / 30 parasangs through deserted country to the villages of Parysatis, plundered by the Greeks at Tissaphernes' invitation."
+        },
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "The Medes as former rulers, dispossessed by the Persians; Medea their queen at Mespila."
+        }
+      ]
+    },
+    {
+      "id": "villages_of_parysatis",
+      "name": "Villages of Parysatis",
+      "feature_type": "villages",
+      "modern": "uncertain, middle Tigris, Iraq",
+      "lat": 34.2,
+      "lon": 44.0,
+      "coord_confidence": "low",
+      "route_sequence": 43,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "The queen mother's estates, given over to plunder as a slight to her."
+        }
+      ]
+    },
+    {
+      "id": "caenae",
+      "name": "Caenae",
+      "feature_type": "city",
+      "modern": "uncertain, on the Tigris, Iraq",
+      "lat": 34.5,
+      "lon": 43.9,
+      "coord_confidence": "low",
+      "route_sequence": 44,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 2,
+          "detail": "Large and prosperous, on the far bank; its people ferry over bread and cheese on skin rafts."
+        }
+      ]
+    },
+    {
+      "id": "zapatas_river",
+      "name": "River Zapatas",
+      "alt_names": [
+        "Great Zab"
+      ],
+      "feature_type": "river",
+      "modern": "Zab al-Kabir, Iraq",
+      "lat": 35.25,
+      "lon": 43.63,
+      "coord_confidence": "medium",
+      "route_sequence": 45,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 2,
+          "detail": "Four plethra wide; 3-day halt; Clearchus and the generals are seized by Tissaphernes."
+        },
+        {
+          "kind": "route",
+          "book": 3,
+          "detail": "Crossed by the reconstituted army under its new generals."
+        }
+      ]
+    },
+    {
+      "id": "larisa",
+      "name": "Larisa (Assyrian)",
+      "alt_names": [
+        "Kalhu",
+        "Nimrud"
+      ],
+      "feature_type": "city",
+      "modern": "Nimrud, Iraq",
+      "lat": 36.0983,
+      "lon": 43.3275,
+      "coord_confidence": "medium",
+      "route_sequence": 46,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 3,
+          "detail": "Deserted city with a brick wall on a stone base, and a stone pyramid beside it; Xenophon reports its capture by the Persians during an eclipse."
+        }
+      ]
+    },
+    {
+      "id": "mespila",
+      "name": "Mespila",
+      "alt_names": [
+        "Nineveh"
+      ],
+      "feature_type": "city",
+      "modern": "Nineveh, Mosul, Iraq",
+      "lat": 36.3597,
+      "lon": 43.1528,
+      "coord_confidence": "medium",
+      "route_sequence": 47,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 3,
+          "detail": "Deserted walled city of polished shell-stone and brick, said to have been the refuge of Medea when the Medes lost their empire."
+        }
+      ]
+    },
+    {
+      "id": "carduchia",
+      "name": "Country of the Carduchi",
+      "feature_type": "region",
+      "modern": "Hakkari / Sirnak mountains, Turkiye",
+      "lat": 37.3,
+      "lon": 43.4,
+      "coord_confidence": "region",
+      "route_sequence": 48,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Seven days of continuous fighting through the mountains, worse than anything the King's forces inflicted."
+        },
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Described to the Greeks as independent, hostile to the King, and destroyers of a royal army of 120,000."
+        }
+      ]
+    },
+    {
+      "id": "centrites_river",
+      "name": "River Centrites",
+      "alt_names": [
+        "Botan Su"
+      ],
+      "feature_type": "river",
+      "modern": "Botan Cayi, Turkiye",
+      "lat": 37.55,
+      "lon": 42.22,
+      "coord_confidence": "medium",
+      "route_sequence": 49,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Two plethra wide, boundary between Carduchia and Armenia; crossed at the ford found by two soldiers, with Carduchi behind and Armenians ahead."
+        }
+      ]
+    },
+    {
+      "id": "armenia",
+      "name": "Armenia",
+      "feature_type": "region",
+      "modern": "eastern Anatolia, Turkiye",
+      "lat": 39.2,
+      "lon": 41.5,
+      "coord_confidence": "region",
+      "route_sequence": 50,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Crossed in deep snow and north wind; the satrap Orontas and the truce with Tiribazus."
+        },
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "the village chief (comarch)",
+          "detail": "Armenian headman taken as guide."
+        }
+      ]
+    },
+    {
+      "id": "teleboas_river",
+      "name": "River Teleboas",
+      "feature_type": "river",
+      "modern": "Karasu near Mus, Turkiye",
+      "lat": 38.73,
+      "lon": 41.5,
+      "coord_confidence": "low",
+      "route_sequence": 51,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Small but beautiful, with villages along it; Tiribazus camps nearby and makes the truce."
+        }
+      ]
+    },
+    {
+      "id": "euphrates_sources",
+      "name": "Sources of the Euphrates",
+      "feature_type": "river headwaters",
+      "modern": "Murat Su headwaters, Turkiye",
+      "lat": 39.2,
+      "lon": 41.3,
+      "coord_confidence": "low",
+      "route_sequence": 52,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Forded navel-deep, 3 stages / 15 parasangs on."
+        }
+      ]
+    },
+    {
+      "id": "armenian_snow_plain",
+      "name": "The snow plain of Armenia",
+      "feature_type": "plain",
+      "modern": "Erzurum plateau, Turkiye",
+      "lat": 39.75,
+      "lon": 41.0,
+      "coord_confidence": "low",
+      "route_sequence": 53,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Six feet of snow and a killing north wind; frostbite, snow-blindness, men left behind."
+        }
+      ]
+    },
+    {
+      "id": "armenian_villages",
+      "name": "Armenian underground villages",
+      "feature_type": "villages",
+      "modern": "eastern Anatolian plateau, Turkiye",
+      "lat": 39.9,
+      "lon": 41.3,
+      "coord_confidence": "low",
+      "route_sequence": 54,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Houses entered from above by ladder, with livestock indoors and barley wine drunk through reeds; 7-day rest under the comarch's hospitality."
+        }
+      ]
+    },
+    {
+      "id": "phasis_river_armenia",
+      "name": "River Phasis (Armenian)",
+      "feature_type": "river",
+      "modern": "probably the upper Aras, Turkiye",
+      "lat": 39.95,
+      "lon": 41.6,
+      "coord_confidence": "low",
+      "route_sequence": 55,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "A plethron wide; 4-day halt; not to be confused with the Colchian Phasis."
+        }
+      ]
+    },
+    {
+      "id": "phasiani",
+      "name": "Country of the Phasiani",
+      "feature_type": "people/territory",
+      "modern": "upper Aras valley, Turkiye",
+      "lat": 40.1,
+      "lon": 41.7,
+      "coord_confidence": "region",
+      "route_sequence": 56,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "With Chalybes and Taochi, holds the pass; outflanked by the night march over the heights."
+        }
+      ]
+    },
+    {
+      "id": "taochi",
+      "name": "Country of the Taochi",
+      "feature_type": "people/territory",
+      "modern": "Tortum / Yusufeli area, Turkiye",
+      "lat": 40.6,
+      "lon": 41.4,
+      "coord_confidence": "region",
+      "route_sequence": 57,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "5 stages / 30 parasangs; the storming of the hilltop stronghold where the defenders throw their children and themselves from the cliff."
+        }
+      ]
+    },
+    {
+      "id": "chalybes",
+      "name": "Country of the Chalybes",
+      "feature_type": "people/territory",
+      "modern": "Bayburt / Gumushane uplands, Turkiye",
+      "lat": 40.3,
+      "lon": 40.5,
+      "coord_confidence": "region",
+      "route_sequence": 58,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "7 stages / 50 parasangs through the bravest people met; linen corselets, long spears, they cut off the heads of the fallen."
+        },
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "A second Chalybes, few and subject to the Mossynoeci, living by ironworking."
+        }
+      ]
+    },
+    {
+      "id": "harpasus_river",
+      "name": "River Harpasus",
+      "feature_type": "river",
+      "modern": "probably the Coruh, Turkiye",
+      "lat": 40.35,
+      "lon": 41.0,
+      "coord_confidence": "low",
+      "route_sequence": 59,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Four plethra wide; crossed on the way to the Scythini."
+        }
+      ]
+    },
+    {
+      "id": "scythini",
+      "name": "Country of the Scythini",
+      "feature_type": "people/territory",
+      "modern": "Bayburt / Gumushane region, Turkiye",
+      "lat": 40.2,
+      "lon": 40.2,
+      "coord_confidence": "region",
+      "route_sequence": 60,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "4 stages / 20 parasangs over a plain to villages; 3-day rest with plentiful supplies."
+        }
+      ]
+    },
+    {
+      "id": "gymnias",
+      "name": "Gymnias",
+      "feature_type": "city",
+      "modern": "uncertain, near Bayburt, Turkiye",
+      "lat": 40.26,
+      "lon": 40.22,
+      "coord_confidence": "low",
+      "route_sequence": 61,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Large and prosperous; its ruler provides the guide who promises the sea within five days."
+        }
+      ]
+    },
+    {
+      "id": "theches",
+      "name": "Mount Theches",
+      "feature_type": "mountain",
+      "modern": "uncertain, Pontic range south of Trabzon, Turkiye",
+      "lat": 40.6,
+      "lon": 40.1,
+      "coord_confidence": "low",
+      "route_sequence": 62,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "The summit from which the sea is sighted: 'Thalatta, thalatta'; the cairn of stones raised there."
+        }
+      ]
+    },
+    {
+      "id": "euxine",
+      "name": "The Euxine Sea",
+      "alt_names": [
+        "Pontus",
+        "Black Sea"
+      ],
+      "feature_type": "sea",
+      "modern": "Black Sea",
+      "lat": 41.8,
+      "lon": 36.5,
+      "coord_confidence": "region",
+      "route_sequence": 63,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Sighted from Mount Theches; the army coasts along it from Trapezus to Chrysopolis."
+        },
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Debated as a route home, and as a place to found a city."
+        }
+      ]
+    },
+    {
+      "id": "macrones",
+      "name": "Country of the Macrones",
+      "feature_type": "people/territory",
+      "modern": "hinterland of Trabzon, Turkiye",
+      "lat": 40.75,
+      "lon": 40.0,
+      "coord_confidence": "region",
+      "route_sequence": 64,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Passage negotiated by a soldier who had been a slave at Athens and spoke their language; spears exchanged as pledges."
+        }
+      ]
+    },
+    {
+      "id": "colchis",
+      "name": "Country of the Colchians",
+      "feature_type": "people/territory",
+      "modern": "eastern Pontic coast, Turkiye/Georgia",
+      "lat": 40.9,
+      "lon": 39.9,
+      "coord_confidence": "region",
+      "route_sequence": 65,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Defeated on the mountain by the advance in separate companies; then the villages whose honey drives the soldiers mad for a day."
+        }
+      ]
+    },
+    {
+      "id": "trapezus",
+      "name": "Trapezus",
+      "feature_type": "city",
+      "modern": "Trabzon, Turkiye",
+      "lat": 41.0015,
+      "lon": 39.7178,
+      "coord_confidence": "high",
+      "route_sequence": 66,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 4,
+          "detail": "Greek colony of Sinope in Colchian territory; 30-day stay, sacrifices to Zeus and Heracles, and the funeral games on the mountain."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Timesitheus",
+          "detail": "Proxenus of the Trapezuntines and interpreter for the Mossynoeci."
+        }
+      ]
+    },
+    {
+      "id": "drilae",
+      "name": "Country of the Drilae",
+      "feature_type": "people/territory",
+      "modern": "hinterland of Trabzon, Turkiye",
+      "lat": 40.85,
+      "lon": 39.9,
+      "coord_confidence": "low",
+      "route_sequence": 67,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "The most warlike people of the Pontus; their stronghold stormed and burnt on a plundering raid from Trapezus."
+        }
+      ]
+    },
+    {
+      "id": "cerasus",
+      "name": "Cerasus",
+      "feature_type": "city",
+      "modern": "Giresun, Turkiye",
+      "lat": 40.9128,
+      "lon": 38.3895,
+      "coord_confidence": "medium",
+      "route_sequence": 68,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "Colony of Sinope; 10-day stay, the muster counting 8,600 survivors, division of spoil, and the killing of the Cerasuntine envoys."
+        }
+      ]
+    },
+    {
+      "id": "mossynoeci",
+      "name": "Country of the Mossynoeci",
+      "feature_type": "people/territory",
+      "modern": "coast west of Giresun, Turkiye",
+      "lat": 41.0,
+      "lon": 37.6,
+      "coord_confidence": "region",
+      "route_sequence": 69,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "Alliance with one faction against the other; the wooden towers, the fattened children, the public acts Xenophon calls the strangest customs met on the march."
+        }
+      ]
+    },
+    {
+      "id": "tibareni",
+      "name": "Country of the Tibareni",
+      "feature_type": "people/territory",
+      "modern": "coast near Unye, Turkiye",
+      "lat": 41.15,
+      "lon": 37.2,
+      "coord_confidence": "region",
+      "route_sequence": 70,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "Level, easy country; the Greeks accept gifts and pass through peacefully after the omens forbid attack."
+        }
+      ]
+    },
+    {
+      "id": "cotyora",
+      "name": "Cotyora",
+      "feature_type": "city",
+      "modern": "Ordu, Turkiye",
+      "lat": 40.9839,
+      "lon": 37.8764,
+      "coord_confidence": "medium",
+      "route_sequence": 71,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 5,
+          "detail": "Colony of Sinope; 45-day stay, the debate about sailing home and about founding a city, Xenophon's defence against the charge of beating men."
+        }
+      ]
+    },
+    {
+      "id": "sinope",
+      "name": "Sinope",
+      "feature_type": "city",
+      "modern": "Sinop, Turkiye",
+      "lat": 42.0231,
+      "lon": 35.1531,
+      "coord_confidence": "high",
+      "route_sequence": 72,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "The army moors at its port of Harmene for five days; Cheirisophus is elected sole commander."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Hecatonymus",
+          "detail": "Spokesman of the Sinopean embassy."
+        },
+        {
+          "kind": "referenced",
+          "book": 4,
+          "detail": "Mother city of Trapezus, Cerasus and Cotyora."
+        }
+      ]
+    },
+    {
+      "id": "harmene",
+      "name": "Harmene",
+      "feature_type": "harbour",
+      "modern": "Akliman, near Sinop, Turkiye",
+      "lat": 42.02,
+      "lon": 35.08,
+      "coord_confidence": "medium",
+      "route_sequence": 73,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Port of Sinope; 5-day stay."
+        }
+      ]
+    },
+    {
+      "id": "heraclea_pontica",
+      "name": "Heraclea",
+      "feature_type": "city",
+      "modern": "Karadeniz Eregli, Turkiye",
+      "lat": 41.2861,
+      "lon": 31.4158,
+      "coord_confidence": "high",
+      "route_sequence": 74,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Megarian colony; the demand for money is refused, the city arms itself, and the army splits into Arcadian, Cheirisophan and Xenophontine divisions."
+        }
+      ]
+    },
+    {
+      "id": "acherusian_chersonese",
+      "name": "Acherusian Chersonese",
+      "feature_type": "peninsula",
+      "modern": "cape near Karadeniz Eregli, Turkiye",
+      "lat": 41.29,
+      "lon": 31.42,
+      "coord_confidence": "medium",
+      "route_sequence": 75,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Where Heracles is said to have gone down for Cerberus; the anchor-mark shown there."
+        }
+      ]
+    },
+    {
+      "id": "bithynian_thrace",
+      "name": "Bithynian Thrace",
+      "feature_type": "region",
+      "modern": "Bithynia, northwest Turkiye",
+      "lat": 41.0,
+      "lon": 30.3,
+      "coord_confidence": "region",
+      "route_sequence": 76,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Plundered by the divided army; the Arcadians besieged on a hill and rescued by Xenophon's force."
+        }
+      ]
+    },
+    {
+      "id": "calpe",
+      "name": "Calpe Harbour",
+      "feature_type": "harbour",
+      "modern": "Kerpe, Kocaeli Province, Turkiye",
+      "lat": 41.1333,
+      "lon": 30.2333,
+      "coord_confidence": "medium",
+      "route_sequence": 77,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Midway between Heraclea and Byzantium; the site Xenophon is accused of wanting for his city; the defeat of Neon's foragers and the victory over Pharnabazus's cavalry."
+        }
+      ]
+    },
+    {
+      "id": "chrysopolis",
+      "name": "Chrysopolis",
+      "feature_type": "city",
+      "modern": "Uskudar, Istanbul, Turkiye",
+      "lat": 41.0256,
+      "lon": 29.0153,
+      "coord_confidence": "high",
+      "route_sequence": 78,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "In Chalcedonia; 7-day stay selling the spoils."
+        }
+      ]
+    },
+    {
+      "id": "byzantium",
+      "name": "Byzantium",
+      "feature_type": "city",
+      "modern": "Istanbul, Turkiye",
+      "lat": 41.0131,
+      "lon": 28.9755,
+      "coord_confidence": "high",
+      "route_sequence": 79,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Ferried across by Anaxibius, then expelled; the army breaks in and Xenophon talks it out of sacking the city."
+        },
+        {
+          "kind": "person_origin",
+          "book": 6,
+          "person": "Cleander",
+          "detail": "Spartan governor at Byzantium."
+        }
+      ]
+    },
+    {
+      "id": "thracian_villages_byzantium",
+      "name": "Thracian villages above Byzantium",
+      "feature_type": "villages",
+      "modern": "Thracian hinterland of Istanbul, Turkiye",
+      "lat": 41.3,
+      "lon": 28.4,
+      "coord_confidence": "low",
+      "route_sequence": 80,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Where the army quarters before taking service with Seuthes."
+        }
+      ]
+    },
+    {
+      "id": "perinthus",
+      "name": "Perinthus",
+      "feature_type": "city",
+      "modern": "Marmara Ereglisi, Turkiye",
+      "lat": 40.9706,
+      "lon": 27.9569,
+      "coord_confidence": "high",
+      "route_sequence": 81,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "The army moves along the coast toward it; later Aristarchus forbids the crossing from here to Asia."
+        }
+      ]
+    },
+    {
+      "id": "selymbria",
+      "name": "Selymbria",
+      "feature_type": "city",
+      "modern": "Silivri, Turkiye",
+      "lat": 41.0736,
+      "lon": 28.2456,
+      "coord_confidence": "high",
+      "route_sequence": 82,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Passed on the Thracian coast march."
+        }
+      ]
+    },
+    {
+      "id": "thynians",
+      "name": "Country of the Thynians",
+      "feature_type": "people/territory",
+      "modern": "inland Thrace, Turkiye",
+      "lat": 41.5,
+      "lon": 27.8,
+      "coord_confidence": "region",
+      "route_sequence": 83,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Raided in Seuthes' campaign; the night attack on the Greek quarters in the plain."
+        }
+      ]
+    },
+    {
+      "id": "delta_of_thrace",
+      "name": "The Delta of Thrace",
+      "feature_type": "district",
+      "modern": "eastern Thrace, Turkiye",
+      "lat": 41.45,
+      "lon": 28.4,
+      "coord_confidence": "low",
+      "route_sequence": 84,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Part of Seuthes' ancestral territory, recovered with Greek help."
+        }
+      ]
+    },
+    {
+      "id": "melinophagi",
+      "name": "Country of the Melinophagi",
+      "alt_names": [
+        "Millet-eaters"
+      ],
+      "feature_type": "people/territory",
+      "modern": "Black Sea Thrace, Turkiye",
+      "lat": 41.6,
+      "lon": 28.0,
+      "coord_confidence": "low",
+      "route_sequence": 85,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Thracians above the Hellespont, campaigned against with Seuthes."
+        }
+      ]
+    },
+    {
+      "id": "salmydessus",
+      "name": "Salmydessus",
+      "feature_type": "city/coast",
+      "modern": "Kiyikoy, Kirklareli Province, Turkiye",
+      "lat": 41.6333,
+      "lon": 28.1,
+      "coord_confidence": "medium",
+      "route_sequence": 86,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "The shoal coast where ships run aground and the Thracians share out the wrecks; reached in the winter campaign."
+        }
+      ]
+    },
+    {
+      "id": "lampsacus",
+      "name": "Lampsacus",
+      "feature_type": "city",
+      "modern": "Lapseki, Canakkale Province, Turkiye",
+      "lat": 40.3453,
+      "lon": 26.6861,
+      "coord_confidence": "high",
+      "route_sequence": 87,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Landfall in Asia; Eucleides reads the omens and Xenophon's horse is sold and redeemed."
+        }
+      ]
+    },
+    {
+      "id": "troad",
+      "name": "The Troad",
+      "feature_type": "region",
+      "modern": "Biga peninsula, Turkiye",
+      "lat": 39.85,
+      "lon": 26.5,
+      "coord_confidence": "region",
+      "route_sequence": 88,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Crossed on the way south toward Pergamum."
+        }
+      ]
+    },
+    {
+      "id": "mount_ida",
+      "name": "Mount Ida",
+      "feature_type": "mountain",
+      "modern": "Kaz Dagi, Turkiye",
+      "lat": 39.7,
+      "lon": 26.9,
+      "coord_confidence": "medium",
+      "route_sequence": 89,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Crossed to reach Antandrus."
+        }
+      ]
+    },
+    {
+      "id": "antandrus",
+      "name": "Antandrus",
+      "feature_type": "city",
+      "modern": "near Altinoluk, Balikesir Province, Turkiye",
+      "lat": 39.5333,
+      "lon": 26.8833,
+      "coord_confidence": "medium",
+      "route_sequence": 90,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Reached over Ida; the coast road onward."
+        }
+      ]
+    },
+    {
+      "id": "thebe_plain",
+      "name": "Plain of Thebe",
+      "feature_type": "plain",
+      "modern": "Edremit plain, Turkiye",
+      "lat": 39.55,
+      "lon": 26.95,
+      "coord_confidence": "medium",
+      "route_sequence": 91,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Crossed toward Adramyttium."
+        }
+      ]
+    },
+    {
+      "id": "adramyttium",
+      "name": "Adramyttium",
+      "feature_type": "city",
+      "modern": "Edremit, Balikesir Province, Turkiye",
+      "lat": 39.5917,
+      "lon": 27.0242,
+      "coord_confidence": "high",
+      "route_sequence": 92,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Stage on the march to the Caicus plain."
+        }
+      ]
+    },
+    {
+      "id": "certonus",
+      "name": "Certonus",
+      "alt_names": [
+        "Carene",
+        "Cytonium"
+      ],
+      "feature_type": "town",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 39.35,
+      "lon": 27.2,
+      "coord_confidence": "low",
+      "route_sequence": 93,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Stage between Adramyttium and the Caicus plain; the name varies between manuscripts."
+        }
+      ]
+    },
+    {
+      "id": "caicus_plain",
+      "name": "Plain of the Caicus",
+      "feature_type": "plain",
+      "modern": "Bakircay valley, Turkiye",
+      "lat": 39.1,
+      "lon": 27.3,
+      "coord_confidence": "medium",
+      "route_sequence": 94,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Entered on the way to Pergamum."
+        }
+      ]
+    },
+    {
+      "id": "pergamum",
+      "name": "Pergamum",
+      "feature_type": "city",
+      "modern": "Bergama, Izmir Province, Turkiye",
+      "lat": 39.1325,
+      "lon": 27.1839,
+      "coord_confidence": "high",
+      "route_sequence": 95,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Xenophon lodges with Hellas, widow of Gongylus; the army is handed over to Thibron here."
+        }
+      ]
+    },
+    {
+      "id": "asidates_tower",
+      "name": "Tower of Asidates",
+      "feature_type": "fortified estate",
+      "modern": "uncertain, near Bergama, Turkiye",
+      "lat": 39.05,
+      "lon": 27.35,
+      "coord_confidence": "low",
+      "route_sequence": 96,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "The night raid that fails and the second attempt that captures Asidates, his family and his household, enriching the army at the last."
+        }
+      ]
+    },
+    {
+      "id": "halisarna",
+      "name": "Halisarna",
+      "feature_type": "town",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 38.95,
+      "lon": 27.2,
+      "coord_confidence": "low",
+      "route_sequence": 97,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 7,
+          "detail": "Held by Gorgion; forces from here join the pursuit of Asidates."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Gorgion",
+          "detail": "Son of Gongylus and Hellas, ruling Gambrium and Palaegambrium."
+        }
+      ]
+    },
+    {
+      "id": "parthenium",
+      "name": "Parthenium",
+      "feature_type": "town",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 39.0,
+      "lon": 27.4,
+      "coord_confidence": "low",
+      "route_sequence": 98,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 7,
+          "detail": "Held by Procles; troops from here join the operations round Pergamum."
+        }
+      ]
+    },
+    {
+      "id": "apollonia_mysia",
+      "name": "Apollonia (Mysian)",
+      "feature_type": "town",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 39.2,
+      "lon": 27.6,
+      "coord_confidence": "low",
+      "route_sequence": 99,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 7,
+          "detail": "Named among the places whose forces gather against the Greek raiders."
+        }
+      ]
+    },
+    {
+      "id": "comania",
+      "name": "Comania",
+      "feature_type": "town",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 39.1,
+      "lon": 27.5,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Source of the Assyrian hoplites and Hyrcanian cavalry garrisoned in the region."
+        }
+      ]
+    },
+    {
+      "id": "persia",
+      "name": "Persia",
+      "feature_type": "region",
+      "modern": "Fars, Iran",
+      "lat": 30.2,
+      "lon": 53.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "The King's realm; the Persians as rulers of the Medes and as the enemy throughout."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Orontas, Pategyas, Artagerses, Artapates and others",
+          "detail": "Identified as Persians."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Asidates",
+          "detail": "A Persian landholder in Mysia."
+        }
+      ]
+    },
+    {
+      "id": "lydia",
+      "name": "Lydia",
+      "feature_type": "region",
+      "modern": "western Anatolia, Turkiye",
+      "lat": 38.5,
+      "lon": 28.0,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Part of Cyrus's satrapy, with Greater Phrygia and Cappadocia."
+        },
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Apollonides",
+          "detail": "Exposed as a Lydian with pierced ears despite his Boeotian speech."
+        }
+      ]
+    },
+    {
+      "id": "greater_phrygia",
+      "name": "Greater Phrygia",
+      "feature_type": "region",
+      "modern": "west-central Anatolia, Turkiye",
+      "lat": 38.8,
+      "lon": 30.5,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Part of Cyrus's command; Colossae, Celaenae and Iconium lie within it."
+        },
+        {
+          "kind": "referenced",
+          "book": 6,
+          "detail": "The satrapy of Pharnabazus, whose cavalry fights the Greeks near Calpe."
+        }
+      ]
+    },
+    {
+      "id": "castolus",
+      "name": "Plain of Castolus",
+      "feature_type": "plain",
+      "modern": "uncertain, Lydia, Turkiye",
+      "lat": 38.55,
+      "lon": 28.3,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "The mustering ground of the forces whose command Cyrus holds."
+        }
+      ]
+    },
+    {
+      "id": "miletus",
+      "name": "Miletus",
+      "feature_type": "city",
+      "modern": "Balat, Aydin Province, Turkiye",
+      "lat": 37.5306,
+      "lon": 27.2781,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Besieged by Cyrus after Tissaphernes suppresses a plot and exiles part of the citizen body."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Cyrus's second concubine",
+          "detail": "A Milesian woman who escapes at the battle."
+        }
+      ]
+    },
+    {
+      "id": "ionia",
+      "name": "Ionia",
+      "feature_type": "region",
+      "modern": "Aegean coast, Turkiye",
+      "lat": 38.2,
+      "lon": 27.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Its cities revolt from Tissaphernes to Cyrus, giving the pretext for raising the army."
+        }
+      ]
+    },
+    {
+      "id": "peloponnese",
+      "name": "The Peloponnese",
+      "feature_type": "region",
+      "modern": "southern Greece",
+      "lat": 37.5,
+      "lon": 22.3,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 1,
+          "detail": "Most of the mercenaries are Peloponnesian; thirty-five ships come from there to Issus."
+        }
+      ]
+    },
+    {
+      "id": "lacedaemon",
+      "name": "Lacedaemon",
+      "alt_names": [
+        "Sparta"
+      ],
+      "feature_type": "city/state",
+      "modern": "Sparti, Greece",
+      "lat": 37.075,
+      "lon": 22.425,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Clearchus",
+          "detail": "Lacedaemonian exile under sentence of death."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Cheirisophus",
+          "detail": "Lacedaemonian, later joint and then sole commander."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Pythagoras",
+          "detail": "Lacedaemonian admiral of the fleet."
+        },
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Cleonymus, Dracontius",
+          "detail": "Laconian and Spartan exile respectively."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Dexippus",
+          "detail": "Laconian perioecus who steals the ship."
+        },
+        {
+          "kind": "person_origin",
+          "book": 6,
+          "person": "Cleander",
+          "detail": "Spartan governor of Byzantium."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Aristarchus, Charminus, Polynicus",
+          "detail": "Spartan harmost and envoys."
+        },
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "The Spartan authorities' relations with Cyrus and with Clearchus."
+        }
+      ]
+    },
+    {
+      "id": "chersonese",
+      "name": "The Chersonese",
+      "feature_type": "peninsula",
+      "modern": "Gallipoli peninsula, Turkiye",
+      "lat": 40.3,
+      "lon": 26.5,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Where Clearchus made war on the Thracians with Cyrus's money."
+        },
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Aristarchus's proposed destination for the army."
+        }
+      ]
+    },
+    {
+      "id": "thrace",
+      "name": "Thrace",
+      "feature_type": "region",
+      "modern": "Balkan Thrace and European Turkiye",
+      "lat": 41.7,
+      "lon": 26.3,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Clearchus's earlier war against the Thracians above the Hellespont."
+        },
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "Miltocythes",
+          "detail": "Thracian who deserts to the King with forty horsemen."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Seuthes, Maesades, Teres, Medosades",
+          "detail": "Odrysian Thracian dynasts."
+        }
+      ]
+    },
+    {
+      "id": "thessaly",
+      "name": "Thessaly",
+      "feature_type": "region",
+      "modern": "Thessaly, Greece",
+      "lat": 39.5,
+      "lon": 22.4,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Aristippus",
+          "detail": "Thessalian, given money for mercenaries in his faction war."
+        },
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Menon",
+          "detail": "Thessalian general, of Pharsalus, friend of Aristippus."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Boiscus",
+          "detail": "Thessalian boxer."
+        }
+      ]
+    },
+    {
+      "id": "boeotia",
+      "name": "Boeotia",
+      "feature_type": "region",
+      "modern": "Boeotia, Greece",
+      "lat": 38.4,
+      "lon": 23.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Proxenus",
+          "detail": "Boeotian general, Xenophon's guest-friend."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Thorax",
+          "detail": "Boeotian general."
+        },
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Apollonides speaks with a Boeotian accent."
+        }
+      ]
+    },
+    {
+      "id": "stymphalus",
+      "name": "Stymphalus",
+      "feature_type": "city",
+      "modern": "Stymfalia, Corinthia, Greece",
+      "lat": 37.8667,
+      "lon": 22.4667,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Sophaenetus",
+          "detail": "Arcadian general from Stymphalus."
+        },
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Agasias",
+          "detail": "Stymphalian captain, one of the boldest men in the army."
+        }
+      ]
+    },
+    {
+      "id": "achaea",
+      "name": "Achaea",
+      "feature_type": "region",
+      "modern": "Achaea, Greece",
+      "lat": 38.1,
+      "lon": 21.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Socrates",
+          "detail": "Achaean general."
+        },
+        {
+          "kind": "person_origin",
+          "book": 6,
+          "person": "Lycon",
+          "detail": "Achaean, urges demanding money from Heraclea."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Phryniscus",
+          "detail": "Achaean general under Seuthes."
+        },
+        {
+          "kind": "contingent_origin",
+          "book": 6,
+          "detail": "Arcadians and Achaeans form the largest faction and split off as a separate army."
+        }
+      ]
+    },
+    {
+      "id": "megara",
+      "name": "Megara",
+      "feature_type": "city",
+      "modern": "Megara, Greece",
+      "lat": 37.9972,
+      "lon": 23.3417,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Pasion",
+          "detail": "Megarian captain who deserts at Myriandus."
+        },
+        {
+          "kind": "referenced",
+          "book": 6,
+          "detail": "Mother city of Heraclea Pontica."
+        }
+      ]
+    },
+    {
+      "id": "arcadia",
+      "name": "Arcadia",
+      "feature_type": "region",
+      "modern": "Arcadia, Greece",
+      "lat": 37.6,
+      "lon": 22.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Xenias",
+          "detail": "Arcadian of Parrhasia, commander of the garrison troops."
+        },
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "Nicarchus, Agias",
+          "detail": "Arcadian officers."
+        },
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Basias",
+          "detail": "Arcadian killed in the Carduchian fighting."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Arystas",
+          "detail": "Arcadian known for his appetite."
+        },
+        {
+          "kind": "contingent_origin",
+          "book": 6,
+          "detail": "More than half the army is Arcadian or Achaean."
+        }
+      ]
+    },
+    {
+      "id": "pisidia",
+      "name": "Pisidia",
+      "feature_type": "region",
+      "modern": "Burdur/Isparta region, Turkiye",
+      "lat": 37.4,
+      "lon": 30.6,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "The cover story for the expedition: a punitive campaign against the Pisidians."
+        }
+      ]
+    },
+    {
+      "id": "mysia",
+      "name": "Mysia",
+      "feature_type": "region",
+      "modern": "northwest Anatolia, Turkiye",
+      "lat": 39.5,
+      "lon": 27.8,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Ceramon Agora lies on its border; the Mysians raid the King's territory with impunity."
+        },
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "The final operations round Pergamum take place in it."
+        }
+      ]
+    },
+    {
+      "id": "aeolis",
+      "name": "The Aeolis",
+      "feature_type": "region",
+      "modern": "north Aegean coast, Turkiye",
+      "lat": 39.0,
+      "lon": 26.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Among the territories from which Cyrus draws troops."
+        },
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "The region of Gongylus's and Procles' holdings."
+        }
+      ]
+    },
+    {
+      "id": "parrhasia",
+      "name": "Parrhasia",
+      "feature_type": "district",
+      "modern": "southwest Arcadia, Greece",
+      "lat": 37.4,
+      "lon": 21.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Xenias",
+          "detail": "Parrhasian Arcadian."
+        },
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Callimachus",
+          "detail": "Parrhasian captain, rival of Agasias on the wall."
+        },
+        {
+          "kind": "person_origin",
+          "book": 6,
+          "person": "Arexion",
+          "detail": "Parrhasian seer at Calpe."
+        }
+      ]
+    },
+    {
+      "id": "samos",
+      "name": "Samos",
+      "feature_type": "island",
+      "modern": "Samos, Greece",
+      "lat": 37.75,
+      "lon": 26.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Gaulites",
+          "detail": "Samian exile in Cyrus's confidence."
+        }
+      ]
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt",
+      "feature_type": "region",
+      "modern": "Egypt",
+      "lat": 26.8,
+      "lon": 30.8,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Tamos",
+          "detail": "Egyptian admiral of Cyrus's fleet."
+        },
+        {
+          "kind": "referenced",
+          "book": 2,
+          "detail": "Egyptian troops in the King's line of battle."
+        }
+      ]
+    },
+    {
+      "id": "phoenicia",
+      "name": "Phoenicia",
+      "feature_type": "region",
+      "modern": "Lebanese coast",
+      "lat": 34.1,
+      "lon": 35.6,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Myriandus is a Phoenician trading settlement; Abrocomas is summoned from Phoenicia."
+        }
+      ]
+    },
+    {
+      "id": "syracuse",
+      "name": "Syracuse",
+      "feature_type": "city",
+      "modern": "Siracusa, Sicily, Italy",
+      "lat": 37.0755,
+      "lon": 15.2866,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Sosis",
+          "detail": "Syracusan bringing 300 hoplites to Celaenae."
+        }
+      ]
+    },
+    {
+      "id": "ambracia",
+      "name": "Ambracia",
+      "feature_type": "city",
+      "modern": "Arta, Greece",
+      "lat": 39.16,
+      "lon": 20.99,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Silanus",
+          "detail": "Ambraciot seer, paid three thousand darics for a true prophecy."
+        }
+      ]
+    },
+    {
+      "id": "susa",
+      "name": "Susa",
+      "feature_type": "city",
+      "modern": "Shush, Iran",
+      "lat": 32.19,
+      "lon": 48.26,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Royal capital; the King's forces and reinforcements come from there."
+        }
+      ]
+    },
+    {
+      "id": "ecbatana",
+      "name": "Ecbatana",
+      "feature_type": "city",
+      "modern": "Hamadan, Iran",
+      "lat": 34.7956,
+      "lon": 48.5158,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Named with Susa as the seat from which royal forces are summoned."
+        }
+      ]
+    },
+    {
+      "id": "babylon",
+      "name": "Babylon",
+      "feature_type": "city",
+      "modern": "Babil, Iraq",
+      "lat": 32.5355,
+      "lon": 44.4275,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "The objective revealed at Thapsacus; the Greeks reckon themselves ten thousand stades from home there."
+        }
+      ]
+    },
+    {
+      "id": "amphipolis",
+      "name": "Amphipolis",
+      "feature_type": "city",
+      "modern": "Amfipoli, Greece",
+      "lat": 40.8231,
+      "lon": 23.8442,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "person": "Episthenes",
+          "detail": "Amphipolitan commander of the peltasts."
+        }
+      ]
+    },
+    {
+      "id": "crete",
+      "name": "Crete",
+      "feature_type": "island",
+      "modern": "Crete, Greece",
+      "lat": 35.2,
+      "lon": 24.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 1,
+          "detail": "The Cretan archers, about two hundred, who serve throughout and are outranged by the Persian bows."
+        }
+      ]
+    },
+    {
+      "id": "rhodes",
+      "name": "Rhodes",
+      "feature_type": "island",
+      "modern": "Rhodes, Greece",
+      "lat": 36.4,
+      "lon": 28.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 3,
+          "detail": "The Rhodian slingers raised in the army, who outrange the Persians; one Rhodian offers to ferry the army across the Tigris on inflated skins."
+        }
+      ]
+    },
+    {
+      "id": "teuthrania",
+      "name": "Teuthrania",
+      "feature_type": "district",
+      "modern": "near Bergama, Turkiye",
+      "lat": 38.98,
+      "lon": 27.02,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "Procles",
+          "detail": "Ruler of Teuthrania, descendant of Damaratus the Laconian."
+        }
+      ]
+    },
+    {
+      "id": "zacynthus",
+      "name": "Zacynthus",
+      "feature_type": "island",
+      "modern": "Zakynthos, Greece",
+      "lat": 37.79,
+      "lon": 20.9,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "A Zacynthian soldier",
+          "detail": "Named among the troops in the settlement after the generals' arrest."
+        }
+      ]
+    },
+    {
+      "id": "thebes",
+      "name": "Thebes",
+      "feature_type": "city",
+      "modern": "Thiva, Greece",
+      "lat": 38.3211,
+      "lon": 23.3181,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Coeratadas",
+          "detail": "Theban who briefly takes command and resigns when he cannot feed the army."
+        },
+        {
+          "kind": "referenced",
+          "book": 2,
+          "detail": "Proxenus's Boeotian background."
+        }
+      ]
+    },
+    {
+      "id": "leontini",
+      "name": "Leontini",
+      "feature_type": "city",
+      "modern": "Lentini, Sicily, Italy",
+      "lat": 37.29,
+      "lon": 14.99,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "Gorgias",
+          "detail": "Named as the teacher Proxenus paid to study under."
+        }
+      ]
+    },
+    {
+      "id": "larisa_thessaly",
+      "name": "Larisa (Thessalian)",
+      "feature_type": "city",
+      "modern": "Larissa, Greece",
+      "lat": 39.639,
+      "lon": 22.4191,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 2,
+          "person": "Aristippus",
+          "detail": "Thessalian of Larisa; his faction war is funded by Cyrus."
+        }
+      ]
+    },
+    {
+      "id": "dolopia",
+      "name": "Dolopia",
+      "feature_type": "region",
+      "modern": "Dolopia, central Greece",
+      "lat": 39.1,
+      "lon": 21.7,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 2,
+          "detail": "Dolopians among the troops formerly led by Menon and Aristippus."
+        }
+      ]
+    },
+    {
+      "id": "aenis",
+      "name": "Aenis",
+      "alt_names": [
+        "Aeniania"
+      ],
+      "feature_type": "region",
+      "modern": "Spercheios valley, Greece",
+      "lat": 38.9,
+      "lon": 22.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 2,
+          "detail": "Aenianians among Menon's troops."
+        },
+        {
+          "kind": "contingent_origin",
+          "book": 6,
+          "detail": "Aenianians and Magnesians dance the carpaea at the feast for the Paphlagonians."
+        }
+      ]
+    },
+    {
+      "id": "olynthus",
+      "name": "Olynthus",
+      "feature_type": "city",
+      "modern": "Olynthos, Chalkidiki, Greece",
+      "lat": 40.2925,
+      "lon": 23.3428,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 2,
+          "detail": "Olynthians among the troops."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Episthenes of Olynthus",
+          "detail": "Who offers his life for the Thracian boy."
+        }
+      ]
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "feature_type": "city",
+      "modern": "Athens, Greece",
+      "lat": 37.9755,
+      "lon": 23.7348,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Xenophon",
+          "detail": "The narrator, an Athenian, neither general nor captain when he joins."
+        },
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Lycius son of Polystratus",
+          "detail": "Athenian commander of the cavalry squadron."
+        },
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Polycrates",
+          "detail": "Athenian captain."
+        },
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Gnesippus",
+          "detail": "Athenian at Seuthes' feast."
+        },
+        {
+          "kind": "referenced",
+          "book": 4,
+          "detail": "The Macronian light-armed man had been a slave at Athens."
+        },
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Athenian sacrifices to Artemis Agrotera for Marathon."
+        }
+      ]
+    },
+    {
+      "id": "delphi",
+      "name": "Delphi",
+      "feature_type": "sanctuary",
+      "modern": "Delphi, Greece",
+      "lat": 38.4824,
+      "lon": 22.501,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Xenophon consults Apollo there before joining, and Socrates faults the way he framed the question."
+        },
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Apollo's tithe dedicated there in the Athenian treasury."
+        }
+      ]
+    },
+    {
+      "id": "elis",
+      "name": "Elis",
+      "feature_type": "region/city",
+      "modern": "Ilida, Greece",
+      "lat": 37.8897,
+      "lon": 21.3775,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Hieronymus",
+          "detail": "Elean, the senior captain who speaks first at the council."
+        }
+      ]
+    },
+    {
+      "id": "marathon",
+      "name": "Marathon",
+      "feature_type": "battlefield",
+      "modern": "Marathon, Greece",
+      "lat": 38.15,
+      "lon": 23.96,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Cited by Xenophon as proof that the Persians can be beaten, with the vow to Artemis."
+        }
+      ]
+    },
+    {
+      "id": "salamis",
+      "name": "Salamis",
+      "feature_type": "island/battlefield",
+      "modern": "Salamina, Greece",
+      "lat": 37.9636,
+      "lon": 23.5,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Named with Marathon and Plataea among the ancestors' victories over the King."
+        }
+      ]
+    },
+    {
+      "id": "lotus_eaters",
+      "name": "Land of the Lotus-eaters",
+      "feature_type": "legendary place",
+      "modern": "traditionally Djerba, Tunisia",
+      "lat": 33.8,
+      "lon": 10.9,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Xenophon's warning that the soldiers risk forgetting home like the lotus-eaters."
+        }
+      ]
+    },
+    {
+      "id": "assyria",
+      "name": "Assyria",
+      "feature_type": "region",
+      "modern": "northern Iraq",
+      "lat": 36.3,
+      "lon": 43.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Larisa and Mespila described as cities of the former Assyrian and Median empire."
+        },
+        {
+          "kind": "contingent_origin",
+          "book": 7,
+          "detail": "Assyrian hoplites among the forces defending Asidates."
+        }
+      ]
+    },
+    {
+      "id": "sicyon",
+      "name": "Sicyon",
+      "feature_type": "city",
+      "modern": "Sikyona, Greece",
+      "lat": 37.9833,
+      "lon": 22.7167,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Soteridas",
+          "detail": "Sicyonian who complains of Xenophon riding while others walk."
+        }
+      ]
+    },
+    {
+      "id": "methydrium",
+      "name": "Methydrium",
+      "feature_type": "city",
+      "modern": "near Vytina, Arcadia, Greece",
+      "lat": 37.7,
+      "lon": 22.15,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 3,
+          "person": "Aristonymus",
+          "detail": "Methydrian captain, prominent in the mountain fighting."
+        }
+      ]
+    },
+    {
+      "id": "acarnania",
+      "name": "Acarnania",
+      "feature_type": "region",
+      "modern": "Aetolia-Acarnania, Greece",
+      "lat": 38.7,
+      "lon": 21.2,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Aeschines",
+          "detail": "Acarnanian commander of peltasts."
+        }
+      ]
+    },
+    {
+      "id": "chios",
+      "name": "Chios",
+      "feature_type": "island",
+      "modern": "Chios, Greece",
+      "lat": 38.37,
+      "lon": 26.0,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Aristeas",
+          "detail": "Chian, repeatedly useful in emergencies."
+        }
+      ]
+    },
+    {
+      "id": "lusi",
+      "name": "Lusi",
+      "feature_type": "city",
+      "modern": "near Kalavryta, Achaea, Greece",
+      "lat": 37.99,
+      "lon": 22.16,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Eurylochus",
+          "detail": "Of Lusi, an Arcadian, who shields Xenophon in the assault."
+        }
+      ]
+    },
+    {
+      "id": "temnos",
+      "name": "Temnos",
+      "feature_type": "city",
+      "modern": "near Menemen, Izmir Province, Turkiye",
+      "lat": 38.8,
+      "lon": 27.2,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "person": "Democrates",
+          "detail": "Temnite scout, trusted for never lying about what he saw."
+        }
+      ]
+    },
+    {
+      "id": "ephesus",
+      "name": "Ephesus",
+      "feature_type": "city",
+      "modern": "Selcuk, Izmir Province, Turkiye",
+      "lat": 37.9397,
+      "lon": 27.3417,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Xenophon leaves Artemis's tithe with Megabyzus the sacristan there; the temple at Scillus is built as a small copy of it."
+        }
+      ]
+    },
+    {
+      "id": "scillus",
+      "name": "Scillus",
+      "feature_type": "city/estate",
+      "modern": "near Olympia, Elis, Greece",
+      "lat": 37.63,
+      "lon": 21.65,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Xenophon's estate in exile, where he founds the temple and festival of Artemis with the tithe money; the digression describing its river, woods and hunting."
+        }
+      ]
+    },
+    {
+      "id": "olympia",
+      "name": "Olympia",
+      "feature_type": "sanctuary",
+      "modern": "Olympia, Greece",
+      "lat": 37.6383,
+      "lon": 21.63,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Scillus lies on the road from Sparta to Olympia, about twenty stades from the temple of Zeus."
+        }
+      ]
+    },
+    {
+      "id": "phasis_colchis",
+      "name": "Phasis (Colchian)",
+      "feature_type": "river/city",
+      "modern": "Rioni river, Poti, Georgia",
+      "lat": 42.14,
+      "lon": 41.67,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Where the descendants of Aeetes rule; proposed as a destination by some of the soldiers."
+        }
+      ]
+    },
+    {
+      "id": "dardanus",
+      "name": "Dardanus",
+      "feature_type": "city",
+      "modern": "near Canakkale, Turkiye",
+      "lat": 40.05,
+      "lon": 26.39,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Timasion",
+          "detail": "Dardanian general and exile, who promises to lead the army back to the Troad."
+        }
+      ]
+    },
+    {
+      "id": "asine",
+      "name": "Asine",
+      "feature_type": "city",
+      "modern": "Koroni area, Messenia, Greece",
+      "lat": 36.8167,
+      "lon": 21.85,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "person": "Neon",
+          "detail": "Of Asine, Cheirisophus's second and later his successor."
+        }
+      ]
+    },
+    {
+      "id": "paphlagonia",
+      "name": "Paphlagonia",
+      "feature_type": "region",
+      "modern": "Kastamonu/Sinop hinterland, Turkiye",
+      "lat": 41.5,
+      "lon": 33.5,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Corylas its ruler; its cavalry a reason not to march overland."
+        },
+        {
+          "kind": "referenced",
+          "book": 6,
+          "detail": "Paphlagonian envoys entertained at the feast with the war dances."
+        }
+      ]
+    },
+    {
+      "id": "magnesia",
+      "name": "Magnesia",
+      "feature_type": "region",
+      "modern": "Magnesia, Thessaly, Greece",
+      "lat": 39.4,
+      "lon": 23.1,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 6,
+          "detail": "Magnesians dance the carpaea with the Aenianians at the feast."
+        }
+      ]
+    },
+    {
+      "id": "mantinea",
+      "name": "Mantinea",
+      "feature_type": "city",
+      "modern": "Mantineia, Arcadia, Greece",
+      "lat": 37.6167,
+      "lon": 22.3917,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 6,
+          "detail": "Mantineans among the Arcadians whose armed dancing impresses the Paphlagonians."
+        }
+      ]
+    },
+    {
+      "id": "orchomenus_arcadia",
+      "name": "Orchomenus (Arcadian)",
+      "feature_type": "city",
+      "modern": "Orchomenos, Arcadia, Greece",
+      "lat": 37.72,
+      "lon": 22.3,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 6,
+          "person": "Cleanor",
+          "detail": "Orchomenian general, the eldest of the commanders."
+        }
+      ]
+    },
+    {
+      "id": "chalcedon",
+      "name": "Chalcedon",
+      "feature_type": "city",
+      "modern": "Kadikoy, Istanbul, Turkiye",
+      "lat": 40.98,
+      "lon": 29.03,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 6,
+          "detail": "Chrysopolis described as lying in Chalcedonia."
+        }
+      ]
+    },
+    {
+      "id": "maroneia",
+      "name": "Maroneia",
+      "feature_type": "city",
+      "modern": "Maroneia, Rhodope, Greece",
+      "lat": 40.88,
+      "lon": 25.52,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Heracleides",
+          "detail": "Of Maroneia, Seuthes' agent who cheats the army of its pay."
+        }
+      ]
+    },
+    {
+      "id": "odrysae",
+      "name": "Territory of the Odrysae",
+      "feature_type": "people/territory",
+      "modern": "central Thrace, Bulgaria",
+      "lat": 42.0,
+      "lon": 25.5,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Seuthes' people; Teres' kingdom, from which Maesades' district was lost."
+        }
+      ]
+    },
+    {
+      "id": "melanditae",
+      "name": "Country of the Melanditae",
+      "feature_type": "people/territory",
+      "modern": "eastern Thrace",
+      "lat": 41.6,
+      "lon": 27.5,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "With the Thynians and Tranipsae, the territory Maesades ruled and Seuthes seeks to recover."
+        }
+      ]
+    },
+    {
+      "id": "tranipsae",
+      "name": "Country of the Tranipsae",
+      "feature_type": "people/territory",
+      "modern": "eastern Thrace",
+      "lat": 41.55,
+      "lon": 27.6,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Named with the Melanditae and Thynians as Maesades' lost domain."
+        }
+      ]
+    },
+    {
+      "id": "hellespont",
+      "name": "The Hellespont",
+      "feature_type": "strait",
+      "modern": "Dardanelles, Turkiye",
+      "lat": 40.2,
+      "lon": 26.4,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Clearchus's Thracian war is fought above it; troops cross it to join Cyrus."
+        },
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Anaxibius's and Aristarchus's authority in the Hellespontine region."
+        }
+      ]
+    },
+    {
+      "id": "phlius",
+      "name": "Phlius",
+      "feature_type": "city",
+      "modern": "near Nemea, Corinthia, Greece",
+      "lat": 37.85,
+      "lon": 22.65,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Eucleides",
+          "detail": "Phliasian seer, son of Cleagoras the painter, who diagnoses Xenophon's poverty by the omens."
+        }
+      ]
+    },
+    {
+      "id": "eretria",
+      "name": "Eretria",
+      "feature_type": "city",
+      "modern": "Eretria, Euboea, Greece",
+      "lat": 38.3975,
+      "lon": 23.7906,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "person": "Gongylus",
+          "detail": "Eretrian whose descendants hold Pergamum, Halisarna and Gambrium as a Persian grant."
+        }
+      ]
+    },
+    {
+      "id": "hyrcania",
+      "name": "Hyrcania",
+      "feature_type": "region",
+      "modern": "Golestan/Mazandaran, Iran",
+      "lat": 36.5,
+      "lon": 54.5,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 7,
+          "detail": "Hyrcanian cavalry among the Persian garrison troops around Pergamum."
+        }
+      ]
+    },
+    {
+      "id": "gambrium",
+      "name": "Gambrium and Palaegambrium",
+      "feature_type": "towns",
+      "modern": "uncertain, Mysia, Turkiye",
+      "lat": 39.05,
+      "lon": 27.05,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Held by Gorgion, son of Gongylus and Hellas."
+        }
+      ]
+    },
+    {
+      "id": "plataea",
+      "name": "Plataea",
+      "feature_type": "battlefield/city",
+      "modern": "Plataies, Boeotia, Greece",
+      "lat": 38.2183,
+      "lon": 23.2731,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 3,
+          "detail": "Cited among the ancestors' victories over the Persians in Xenophon's speech."
+        }
+      ]
+    }
+  ]
+}
