@@ -12,6 +12,9 @@ The outputs (see docs/ROADMAP.md), each from its own scripts/build_<output>.py:
     dist/anabasis_map.svg    static CSS-only map         build_svg.py
     dist/index.html          landing page                (here)
 
+It also writes docs/NAME_REPORT.md, the list of capitalised words in the text that
+matched no place name, for a human to review (not with --check).
+
 Standard library only; the network is never touched. data/geo.json comes from
 scripts/fetch_geo.py and data/anabasis_dakyns.json from scripts/fetch_text.py, both
 committed. The build fails on invalid data and on any link, in any output, whose
@@ -28,6 +31,9 @@ import build_map
 import build_provenance
 import build_svg
 import build_text
+
+
+NAME_REPORT = common.ROOT / "docs" / "NAME_REPORT.md"
 
 
 def report(name, problems):
@@ -52,6 +58,10 @@ def main():
         ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])
     else:
         ok &= report(common.PROVENANCE.name, common.validate_provenance(ctx.provenance, ctx.places))
+    if ctx.name_index is None:
+        ok = report(common.NAME_INDEX.name, ["missing; run scripts/seed_name_index.py"])
+    else:
+        ok &= report(common.NAME_INDEX.name, validate_name_index(ctx))
     if not ok:
         return 1
 
@@ -59,19 +69,33 @@ def main():
     ctx.places["meta"]["counts"] = common.counts(ctx.places)
     common.PLACES.write_text(json.dumps(ctx.places, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    ctx.cross_links = True
     outputs = {
         common.OUTPUTS["map"]: build_map.build(ctx),
         common.OUTPUTS["text"]: build_text.build(ctx),
         common.OUTPUTS["provenance"]: build_provenance.build(ctx),
         common.OUTPUTS["svg"]: build_svg.build(ctx),
     }
-    if not report("links", common.check_links(outputs)):
+    outputs[common.OUTPUTS["index"]] = build_index(ctx)
+    virtual = {common.OUTPUTS["map"]: set(ctx.by_id)}   # the map selects its hash in script
+    if not report("links", common.check_links(outputs, virtual)):
         return 1
+    # the map builds its links to the text in script from the inlined anchor table:
+    # every anchor in that table must exist in the text page
+    text_ids = common.scan(outputs[common.OUTPUTS["text"]])[0]
+    refs = {r for p in ctx.places["places"] for m in p["mentions"] for r in m["refs"]}
+    bad = sorted(r for r in refs if ctx.text_index.resolve(r) not in text_ids)
+    if not report("ref anchors", [f"citation {r} resolves to no anchor in the text page" for r in bad]):
+        return 1
+    names = name_report(ctx)
 
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
     print(f"data ok: {c['places_total']} places, {c['on_route']} on route, {c['mentions_total']} mentions; "
           f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes")
+    a = ctx.annotator
+    print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
+          f"{len(a.unresolved)} ambiguous left unlinked, {names['unmatched']} capitalised words unmatched")
     if args.check:
         print("check ok:", ", ".join(f"{n} {len(d.encode('utf-8')) // 1024} KB" for n, d in outputs.items()))
         return 0
@@ -80,7 +104,116 @@ def main():
     for name, doc in outputs.items():
         (common.DIST / name).write_text(doc, encoding="utf-8")
         print(f"built dist/{name}  {len(doc.encode('utf-8')) // 1024} KB")
+    NAME_REPORT.write_text(names["text"], encoding="utf-8")
+    print(f"wrote {NAME_REPORT.relative_to(common.ROOT)}")
     return 0
+
+
+def validate_name_index(ctx):
+    """Every id in the index must be a place; forms and ambiguous must not overlap."""
+    problems = []
+    idx = ctx.name_index
+    ids = set(ctx.by_id)
+    for f, pid in idx.get("forms", {}).items():
+        if pid not in ids:
+            problems.append(f"form '{f}' -> unknown place '{pid}'")
+    for f, cands in idx.get("ambiguous", {}).items():
+        if f in idx.get("forms", {}):
+            problems.append(f"'{f}' is both a form and ambiguous")
+        if not isinstance(cands, list) or len(cands) < 2:
+            problems.append(f"ambiguous '{f}' needs at least two candidates")
+        for pid in cands:
+            if pid not in ids:
+                problems.append(f"ambiguous '{f}' -> unknown place '{pid}'")
+    return problems
+
+
+def name_report(ctx):
+    """docs/NAME_REPORT.md: what the name index did not catch, for a human."""
+    a = ctx.annotator
+    unmatched = a.unmatched(ctx.text)
+    rows = sorted(unmatched.items(), key=lambda kv: (-kv[1][0], kv[0]))
+    lines = ["# Name report", "",
+             "Written by `scripts/build.py` on every build. It lists the capitalised words in "
+             "Dakyns' text that the name index (`data/name_index.json`) did not link to any place, "
+             "for a human to review: most are people, gods and sentence-initial words, but a place "
+             "the dataset lacks, or a spelling the index lacks, would show up here too. A word that "
+             "also occurs in lower case anywhere in the text is left out as not a proper noun. To "
+             "silence a word that is not a place, add it to `ignore` in the index; to link one, add "
+             "it to `forms` (or to `EXTRA` in `scripts/seed_name_index.py` so a re-seed keeps it).", "",
+             "## Summary", "",
+             f"- Occurrences of place names linked to the map: {sum(a.linked.values())}, "
+             f"across {len(a.linked)} places and {len(a.linked_forms)} surface forms.",
+             f"- Places with no linked occurrence: "
+             + ", ".join(sorted(pid for pid in ctx.by_id if pid not in a.linked)) + ".",
+             f"- Ambiguous forms left unlinked: {len(a.unresolved)} occurrences.",
+             f"- Capitalised words matched by nothing: {len(rows)} distinct words.", ""]
+    if a.unresolved:
+        lines += ["## Ambiguous occurrences left unlinked", "",
+                  "The form is claimed by several places and none, or more than one, has a mention in "
+                  "that book. Resolve by giving the right place a mention in the book, or by editing the index.", "",
+                  "| form | at | candidates |", "| --- | --- | --- |"]
+        for form, cite, cands in a.unresolved:
+            lines.append(f"| {form} | [{cite}]({common.OUTPUTS['text']}#{cite}) | {', '.join(cands)} |")
+        lines.append("")
+    lines += ["## Capitalised words matched by nothing", "",
+              "| word | count | first at |", "| --- | --- | --- |"]
+    for w, (n, where) in rows:
+        lines.append(f"| {w} | {n} | {', '.join(where)} |")
+    lines.append("")
+    return {"text": "\n".join(lines), "unmatched": len(rows)}
+
+
+def build_index(ctx):
+    """dist/index.html: the four outputs, one sentence each."""
+    c = ctx.places["meta"]["counts"]
+    t = ctx.text["meta"]["counts"]
+    pm = ctx.provenance["meta"]["counts"]
+    o = common.OUTPUTS
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The march of the Ten Thousand</title>
+<meta name="description" content="Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, a static SVG map, and the provenance of every coordinate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{common.FONTS}" rel="stylesheet">
+<style>
+{common.theme_css()}
+*,*::before,*::after{{box-sizing:border-box}}
+body{{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}}
+.page{{max-width:680px;margin:0 auto;padding:56px 24px 96px}}
+h1{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 10px}}
+p.lede{{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}}
+ul{{list-style:none;margin:0;padding:0}}
+li{{border-top:1px solid var(--edge);padding:18px 0}}
+li a.t{{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}}
+li a.t:hover{{color:var(--coast)}}
+li p{{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}}
+li code{{font-size:13px;color:var(--ink-dim)}}
+.foot{{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}}
+.foot a{{color:var(--coast);text-decoration:none}}
+.foot a:hover{{text-decoration:underline}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>The march of the Ten Thousand</h1>
+<p class="lede">Xenophon's <i>Anabasis</i> as places: {c['places_total']} of them, {c['on_route']} on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text. Four views of one dataset, each a single file.</p>
+<ul>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
+<li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
+<li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit.</p></li>
+</ul>
+<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+</div>
+</body>
+</html>
+"""
+
 
 
 if __name__ == "__main__":

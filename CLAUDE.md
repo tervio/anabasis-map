@@ -25,6 +25,9 @@ the parser and re-run it.
 **`data/provenance.json` is seeded, then curated.** `scripts/fetch_pleiades.py` writes it
 and overwrites it on re-run; lasting hand decisions go into the script's
 `EXTRA_CANDIDATES` table or into an entry's `reasoning` with the script left alone.
+`data/name_index.json` works the same way with `scripts/seed_name_index.py` and its
+`EXTRA` and `NOT_FORMS` tables. `docs/NAME_REPORT.md` is written by the build; do not
+edit it.
 
 **Never hand-edit `data/geo.json` either.** It is the Natural Earth basemap, produced by
 `python3 scripts/fetch_geo.py` (network, shapely) and committed so that the build stays
@@ -91,8 +94,13 @@ and for `provenance.json`; `scripts/common.py` is the enforcing copy.
 - `scripts/common.py` — paths, the projection (`px`, `py`, the same constants as the
   template), loading, validation, `TextIndex` (anchors and citation resolution),
   `theme_css()` (the colour tokens lifted from the template), `check_links()`.
-- `scripts/build.py` — loads, validates, calls each `build_<output>.build(ctx)`, checks
-  the links across all outputs, then writes. `--check` does everything but write.
+- `scripts/build.py` — loads, validates, calls each `build_<output>.build(ctx)`, builds
+  `index.html`, checks the links across all outputs (the map's fragments are the place
+  ids, handled in script), writes `dist/` and `docs/NAME_REPORT.md`. `--check` does
+  everything but write.
+- Cross-links use the file names in `common.OUTPUTS` and the anchors `common.TextIndex`
+  resolves; the map page gets its citation-to-anchor table inlined by `build_map.py`
+  (`meta.ref_anchors`) and never resolves a citation itself.
 - `scripts/build_<output>.py` — one per output, each importable and runnable alone.
   They render HTML by string building with `common.esc`; there is no template engine.
 

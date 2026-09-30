@@ -111,6 +111,13 @@ svg#map.dragging{cursor:grabbing}
 .detail .kind{font-size:12.5px;color:var(--route);margin:0 0 2px}
 .detail .kind span{color:var(--ink-dim)}
 .detail .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5;margin:0;color:var(--ink)}
+.detail .refs{font-size:12.5px;color:var(--ink-dim);margin:3px 0 0}
+.detail a{color:var(--coast);text-decoration:none}
+.detail a:hover{text-decoration:underline}
+.detail .links{font-size:12.5px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
+.masthead .more{margin-top:8px;font-size:12.5px}
+.masthead .more a{color:var(--coast);text-decoration:none}
+.masthead .more a:hover{text-decoration:underline}
 .close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:17px;line-height:1}
 .hint{
   position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--ink-dim);
@@ -136,6 +143,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="masthead">
       <h1>The march of the Ten Thousand</h1>
       <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it.</p>
+      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="anabasis_map.svg">As an SVG</a> · <a href="index.html">About</a></p>
     </div>
     <div class="controls">
       <div class="stage-row">
@@ -173,6 +181,9 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 "use strict";
 var DATA = JSON.parse(document.getElementById("data").textContent);
 var places = DATA.places;
+/* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
+var REF_ANCHORS = DATA.meta.ref_anchors || {};
+var SVG_OUTSIDE = {}; (DATA.meta.svg_outside || []).forEach(function(id){SVG_OUTSIDE[id]=1;});
 
 /* ---- projection: equirectangular, standard parallel 38N ---- */
 var K = Math.cos(38*Math.PI/180);
@@ -401,7 +412,21 @@ function select(id,recentre){
   if(n.p.route_sequence && n.p.route_sequence>stageVal){ stage.value=n.p.route_sequence; setStage(n.p.route_sequence); }
   if(recentre) bringIntoView(n.p);
   renderDetail(n.p); markSelected(); draw();
+  writeHash(id);
 }
+/* The hash names the selected place: anabasis_map.html#trapezus. Written without a
+   history entry, read on load and on hashchange; the zoom is never touched. */
+function writeHash(id){
+  var want = id ? "#"+id : "";
+  if(location.hash===want) return;
+  if(history.replaceState) history.replaceState(null,"",location.pathname+location.search+want);
+  else location.hash = want;
+}
+function applyHash(){
+  var id = decodeURIComponent(location.hash.slice(1));
+  if(id && byId[id] && id!==selected) select(id,true);
+}
+window.addEventListener("hashchange",applyHash);
 /* Pan to a place at the current zoom. Never changes k, and stays put if the
    place is already comfortably in view (clear of the detail panel). */
 function bringIntoView(p){
@@ -434,8 +459,16 @@ function renderDetail(p){
   h+='</dl>';
   p.mentions.forEach(function(m){
     h+='<div class="mention"><p class="kind">'+KIND[m.kind]+(m.person?" "+m.person:"")+
-       ' <span>· Book '+m.book+'</span></p><p class="txt"></p></div>';
+       ' <span>· Book '+m.book+'</span></p><p class="txt"></p>';
+    if(m.refs&&m.refs.length){
+      h+='<p class="refs">In the text: '+m.refs.map(function(r){
+        var a=REF_ANCHORS[r]; return a ? '<a href="anabasis.html#'+a+'">'+r+'</a>' : r;
+      }).join(", ")+(m.ref_note?' <span title="'+m.ref_note.replace(/"/g,"&quot;")+'">†</span>':'')+'</p>';
+    }
+    h+='</div>';
   });
+  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a>'+
+     (SVG_OUTSIDE[p.id] ? '' : ' · <a href="anabasis_map.svg#'+p.id+'">On the SVG map</a>')+'</p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
@@ -445,7 +478,7 @@ function renderDetail(p){
   detail.querySelector(".close").addEventListener("click",function(){
     detail.hidden=true;
     if(selected&&byId[selected])byId[selected].ring.setAttribute("opacity",0);
-    selected=null; markSelected(); draw();
+    selected=null; markSelected(); draw(); writeHash(null);
   });
 }
 svg.addEventListener("click",function(){ /* clicks on empty map keep selection */ });
@@ -479,6 +512,7 @@ fit(routePts,0.88);
 renderList();
 setStage(route.length);
 runIntro();
+applyHash();
 })();
 </script>
 </body>

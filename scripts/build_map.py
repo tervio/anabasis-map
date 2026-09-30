@@ -9,14 +9,23 @@ Importable (build(ctx) returns the page) and runnable on its own:
     python3 scripts/build_map.py
 """
 
+import copy
 import json
 import sys
 
+import build_svg
 import common
 
 
 def build(ctx):
-    raw = json.dumps(ctx.places, ensure_ascii=False, indent=2)
+    # The inlined copy carries the citation -> anchor table for the detail panel's links
+    # to the text; the resolution happens here, in the build, never in the page.
+    doc = copy.deepcopy(ctx.places)
+    refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])})
+    doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}
+    drawn = build_svg.drawn_ids(ctx)
+    doc["meta"]["svg_outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
+    raw = json.dumps(doc, ensure_ascii=False, indent=2)
     # the basemap is inlined compactly: it is bulk, not something anyone reads in the page
     geo_raw = json.dumps(ctx.geo, ensure_ascii=False, separators=(",", ":"))
 

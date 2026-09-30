@@ -71,8 +71,9 @@ text{font-family:FONT;fill:var(--ink)}
 .tip .name{font-family:SERIF;font-size:14px;font-weight:500}
 .tip .dim{fill:var(--ink-dim)}
 .tip .k{fill:var(--route)}
-.tip a{fill:var(--coast)}
-.tip a:hover{text-decoration:underline}
+.tip a text{fill:var(--coast)}
+.tip a:hover text{text-decoration:underline}
+.tip .bridge{pointer-events:all}
 .legend text{font-size:11px;fill:var(--ink-dim)}
 .legend .t{font-family:SERIF;font-size:16px;fill:var(--ink)}
 .legend .box{fill:var(--panel);fill-opacity:.86;stroke:var(--edge)}
@@ -92,10 +93,13 @@ def path_d(pts, k, tx, ty):
     return " ".join(("L" if i else "M") + f"{(k * px(p[0]) + tx):.1f} {(k * py(p[1]) + ty):.1f}" for i, p in enumerate(pts))
 
 
-def tooltip(p, x, y, vb_w, vb_h, mention_lines):
+def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False):
     """A <g class="tip"> beside the marker: name, modern name, confidence, mentions.
-    mention_lines: [(label, [wrapped detail lines], href or None)]."""
-    lines = [("name", esc(p["name"]), None)]
+    mention_lines: [(label, [wrapped detail lines], href or None)]. With cross links
+    the name links to the place's provenance entry. An invisible rect bridges the gap
+    between the marker and the box so the tooltip stays open while the pointer moves
+    onto it."""
+    lines = [("name", esc(p["name"]), f"{common.OUTPUTS['provenance']}#{p['id']}" if cross else None)]
     if p.get("alt_names"):
         lines.append(("dim", esc(", ".join(p["alt_names"])), None))
     lines.append(("dim", esc(p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")), None))
@@ -113,7 +117,13 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines):
         oy = vb_h - 8 - h - y
     if y + oy < 8:
         oy = 8 - y
+    # bridge, in marker coordinates, from the marker to the near edge of the box
+    if ox > 0:
+        bx0, bx1 = -12, ox + 2
+    else:
+        bx0, bx1 = ox + w - 2, 12
     out = [f'<g class="tip" transform="translate({ox},{oy})">',
+           f'<rect class="bridge" x="{bx0 - ox}" y="{-12 - oy}" width="{bx1 - bx0}" height="24" fill="transparent"/>',
            f'<rect class="box" x="0" y="0" width="{w}" height="{h}" rx="2"/>']
     ty = 12 + 3
     for i, (cls, text, href) in enumerate(lines):
@@ -142,11 +152,19 @@ def mention_lines(ctx, p):
     return out
 
 
+def drawn_ids(ctx):
+    """The places inside the basemap box, which are the ones the SVG draws and the
+    only ones anabasis_map.svg#<id> can highlight."""
+    x0, y0, x1, y1 = ctx.geo["meta"]["bbox"]
+    return {p["id"] for p in ctx.places["places"] if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1}
+
+
 def build(ctx):
     geo = ctx.geo
     places = common.in_page_order(ctx.places["places"])
     route = common.route_of(ctx.places["places"])
     anchors = anchors_from_template()
+    cross = getattr(ctx, "cross_links", False)
     x0, y0, x1, y1 = geo["meta"]["bbox"]
 
     # the box fills the picture: k scales projected units to user units
@@ -210,7 +228,7 @@ def build(ctx):
         out.append(f'<circle class="dot" r="{r}"/>')
         out.append(f'<text class="lab" x="8" y="3.6">{esc(p["name"])}</text>')
         out.append('<circle class="hit" r="9"/>')
-        out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p)))
+        out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p), cross))
         out.append("</g>")
     out.append("</g>")
 

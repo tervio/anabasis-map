@@ -11,6 +11,7 @@ name index is loaded (Wave 3), place names are linked to the map. Importable
     python3 scripts/build_text.py
 """
 
+import collections
 import re
 import sys
 
@@ -136,10 +137,76 @@ def fn_markers(html_text, have):
     return RE_FN.sub(sub, html_text)
 
 
+class Annotator:
+    """Finds place names in a paragraph from data/name_index.json and turns them into
+    links to the map. Forms are matched case-sensitively at word boundaries, longest
+    first; an ambiguous form is resolved to the one candidate with a mention in the
+    book, else left unlinked and reported. Keeps the counts the name report needs."""
+
+    def __init__(self, ctx):
+        idx = ctx.name_index
+        self.forms = dict(idx["forms"])
+        self.ambiguous = {f: list(ids) for f, ids in idx.get("ambiguous", {}).items()}
+        self.ignore = set(idx.get("ignore", []))
+        self.by_id = ctx.by_id
+        self.books = {pid: {m["book"] for m in p["mentions"]} for pid, p in self.by_id.items()}
+        allforms = sorted(set(self.forms) | set(self.ambiguous), key=len, reverse=True)
+        self.rx = re.compile(r"(?<![A-Za-z])(" + "|".join(re.escape(f) for f in allforms) + r")(?![A-Za-z])")
+        self.linked = collections.Counter()      # place id -> occurrences linked
+        self.linked_forms = collections.Counter()
+        self.unresolved = []                     # (form, citation, candidates)
+
+    def links(self, book, cite, text):
+        out = []
+        for m in self.rx.finditer(text):
+            form = m.group(1)
+            pid = self.forms.get(form)
+            if pid is None:
+                cands = [c for c in self.ambiguous[form] if book in self.books[c]]
+                if len(cands) != 1:
+                    self.unresolved.append((form, cite, self.ambiguous[form]))
+                    continue
+                pid = cands[0]
+            self.linked[pid] += 1
+            self.linked_forms[form] += 1
+            out.append((m.start(), m.end(), f"{common.OUTPUTS['map']}#{pid}", self.by_id[pid]["name"]))
+        return out
+
+    def unmatched(self, text_doc):
+        """Capitalised words that never occur in lower case, were never linked, and are
+        not on the ignore list: what a human should look at. {word: (count, [citations])}"""
+        caps, lower = collections.Counter(), set()
+        where = collections.defaultdict(list)
+        ti = TextIndexRef.index
+        for b in text_doc["books"]:
+            for c in b["chapters"]:
+                anchors = ti.anchors[(b["n"], c["n"])]
+                for p, (pid, _) in zip(c["paragraphs"], anchors):
+                    for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*", p["text"]):
+                        if w[0].isupper():
+                            caps[w] += 1
+                            if len(where[w]) < 3 and pid not in where[w]:
+                                where[w].append(pid)
+                        else:
+                            lower.add(w.lower())
+        linked_words = set()
+        for f in self.linked_forms:
+            linked_words.update(f.split())
+        return {w: (n, where[w]) for w, n in caps.items()
+                if w.lower() not in lower and w not in linked_words and w not in self.ignore}
+
+
+class TextIndexRef:
+    index = None
+
+
 def build(ctx):
     doc = ctx.text
     meta = doc["meta"]
-    annotate = getattr(ctx, "annotate_text", None)   # Wave 3 hook: (book, chapter, text) -> links
+    TextIndexRef.index = ctx.text_index
+    cross = getattr(ctx, "cross_links", False)
+    annotator = Annotator(ctx) if (cross and ctx.name_index) else None
+    ctx.annotator = annotator
 
     toc = []
     body = []
@@ -160,7 +227,7 @@ def build(ctx):
             for p, (pid, marks) in zip(c["paragraphs"], anchors):
                 # the first-line mark shares the paragraph's id: no second id for it
                 spans = [(s, (None if off == 0 and pid == mid else mid), off) for s, mid, off in marks]
-                links = annotate(bn, cn, p["text"]) if annotate else ()
+                links = annotator.links(bn, pid, p["text"]) if annotator else ()
                 inner = render_paragraph(p["text"], spans, p["notes"], links)
                 inner = inner.replace("{FN}", f"fn-{cid}")
                 body.append(f'<div class="para"><p id="{pid}">{inner}</p>')
@@ -171,6 +238,12 @@ def build(ctx):
                 body.append("</div>")
 
     counts = meta["counts"]
+    links = ""
+    if cross:
+        links = (f'<div class="links"><a href="{common.OUTPUTS["map"]}">The interactive map</a>'
+                 f'<a href="{common.OUTPUTS["svg"]}">The map as an SVG</a>'
+                 f'<a href="{common.OUTPUTS["provenance"]}">Where the coordinates come from</a>'
+                 f'<a href="{common.OUTPUTS["index"]}">About this set</a></div>')
     head = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -194,6 +267,7 @@ def build(ctx):
 <ol>
 {"".join(toc)}
 </ol>
+{links}
 </nav>
 <main>
 <div class="front">
@@ -201,7 +275,7 @@ def build(ctx):
 ({esc(meta['source'])}, public domain). The numbers in the margin are the section numbers of the
 standard reference system, printed where each section begins; the anchors on this page follow them,
 so that <code>#1.2.6</code> lands on Book I, chapter 2, section 6. Footnotes are Dakyns' own, numbered by chapter.
-Words in braces are the Gutenberg transcriber's transliterations of Greek.</p>
+Words in braces are the Gutenberg transcriber's transliterations of Greek.{" Place names are linked to the map: a dotted underline marks one." if annotator else ""}</p>
 <p>{counts['books']} books, {counts['chapters']} chapters, {counts['paragraphs']} paragraphs, {counts['section_marks']} section marks, {counts['footnotes']} footnotes.</p>
 </div>
 """

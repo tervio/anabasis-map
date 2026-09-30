@@ -56,8 +56,9 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 .tip .name{font-family:Spectral,Georgia,serif;font-size:14px;font-weight:500}
 .tip .dim{fill:var(--ink-dim)}
 .tip .k{fill:var(--route)}
-.tip a{fill:var(--coast)}
-.tip a:hover{text-decoration:underline}
+.tip a text{fill:var(--coast)}
+.tip a:hover text{text-decoration:underline}
+.tip .bridge{pointer-events:all}
 .legend text{font-size:11px;fill:var(--ink-dim)}
 .legend .t{font-family:Spectral,Georgia,serif;font-size:16px;fill:var(--ink)}
 .legend .box{fill:var(--panel);fill-opacity:.86;stroke:var(--edge)}
@@ -287,11 +288,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Sardis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Sardis</text>
+<a href="provenance.html#sardis"><text x="10" y="15" class="name">Sardis</text></a>
 <text x="10" y="32" class="dim">city · Sart, Manisa Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.489, 28.040 · secure site</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="58" class="k">I · The army passed here · 1.2.1</text></a>
 <text x="10" y="71">Cyrus musters the army and sets out.</text>
 </g>
 </g>
@@ -302,15 +304,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Maeander</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">River Maeander</text>
+<a href="provenance.html#maeander_river"><text x="10" y="15" class="name">River Maeander</text></a>
 <text x="10" y="32" class="dim">Maiandros, Buyuk Menderes</text>
 <text x="10" y="45" class="dim">river · Buyuk Menderes, Turkiye</text>
 <text x="10" y="58" class="dim">38.050, 28.950 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="71" class="k">I · The army passed here · 1.2.1</text></a>
 <text x="10" y="84">Crossed by a bridge of seven boats, 3 stages /</text>
 <text x="10" y="97">22 parasangs from Sardis.</text>
-<text x="10" y="110" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="110" class="k">I · Mentioned only · 1.2.6</text></a>
 <text x="10" y="123">Its source rises in Cyrus&#x27;s palace park at</text>
 <text x="10" y="136">Celaenae.</text>
 </g>
@@ -322,11 +325,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Colossae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Colossae</text>
+<a href="provenance.html#colossae"><text x="10" y="15" class="name">Colossae</text></a>
 <text x="10" y="32" class="dim">city · near Honaz, Denizli Province, Turkiye</text>
 <text x="10" y="45" class="dim">37.783, 29.262 · secure site</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · The army passed here · 1.2.6</text></a>
 <text x="10" y="71">Populous and prosperous city of Phrygia; 7-day</text>
 <text x="10" y="84">halt, Menon joins.</text>
 </g>
@@ -338,15 +342,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Celaenae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Celaenae</text>
+<a href="provenance.html#celaenae"><text x="10" y="15" class="name">Celaenae</text></a>
 <text x="10" y="32" class="dim">city · Dinar, Afyonkarahisar Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.064, 30.165 · secure site</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · The army passed here · 1.2.6</text></a>
 <text x="10" y="71">30-day halt; Cyrus&#x27;s palace and game park,</text>
 <text x="10" y="84">Xerxes&#x27; palace, sources of Marsyas and</text>
 <text x="10" y="97">Maeander; review of the Greek force.</text>
-<text x="10" y="110" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="110" class="k">I · Mentioned only · 1.2.6</text></a>
 <text x="10" y="123">Site of Apollo&#x27;s flaying of Marsyas and of</text>
 <text x="10" y="136">Xerxes&#x27; retreat from Greece.</text>
 </g>
@@ -358,11 +363,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Peltae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Peltae</text>
+<a href="provenance.html#peltae"><text x="10" y="15" class="name">Peltae</text></a>
 <text x="10" y="32" class="dim">city · near Civril, Denizli Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.300, 29.740 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="71">3-day halt; Xenias holds the Lycaea festival</text>
 <text x="10" y="84">with games.</text>
 </g>
@@ -374,12 +380,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Ceramon Agora</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Ceramon Agora</text>
+<a href="provenance.html#ceramon_agora"><text x="10" y="15" class="name">Ceramon Agora</text></a>
 <text x="10" y="32" class="dim">Ceramon-agora, Potters&#x27; Market</text>
 <text x="10" y="45" class="dim">town · uncertain, upper Maeander basin, Turkiye</text>
 <text x="10" y="58" class="dim">38.700, 30.000 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="71" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="84">Last inhabited town on the Mysian border;</text>
 <text x="10" y="97">5-day halt.</text>
 </g>
@@ -391,12 +398,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Plain of the Cayster</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Plain of the Cayster</text>
+<a href="provenance.html#caystru_pedion"><text x="10" y="15" class="name">Plain of the Cayster</text></a>
 <text x="10" y="32" class="dim">Caystru-pedion, Caystrou Pedion</text>
 <text x="10" y="45" class="dim">plain · uncertain, central Anatolia, Turkiye</text>
 <text x="10" y="58" class="dim">38.600, 30.600 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="71" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="84">5-day halt; the troops&#x27; arrears of pay are</text>
 <text x="10" y="97">demanded and Epyaxa&#x27;s money settles them.</text>
 </g>
@@ -408,11 +416,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thymbrium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Thymbrium</text>
+<a href="provenance.html#thymbrium"><text x="10" y="15" class="name">Thymbrium</text></a>
 <text x="10" y="32" class="dim">city · near Aksehir, Konya Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.350, 31.420 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="71">Halt beside the roadside spring said to be</text>
 <text x="10" y="84">Midas&#x27;s, where he trapped the satyr.</text>
 </g>
@@ -424,11 +433,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Tyriaeum</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Tyriaeum</text>
+<a href="provenance.html#tyriaeum"><text x="10" y="15" class="name">Tyriaeum</text></a>
 <text x="10" y="32" class="dim">city · Ilgin, Konya Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.279, 31.913 · approximate</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="71">3-day halt; the Greek review and mock charge</text>
 <text x="10" y="84">staged for Epyaxa.</text>
 </g>
@@ -440,11 +450,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Iconium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Iconium</text>
+<a href="provenance.html#iconium"><text x="10" y="15" class="name">Iconium</text></a>
 <text x="10" y="32" class="dim">city · Konya, Turkiye</text>
 <text x="10" y="45" class="dim">37.875, 32.493 · secure site</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="58" class="k">I · The army passed here · 1.2.15</text></a>
 <text x="10" y="71">Last city of Phrygia; 3-day halt.</text>
 </g>
 </g>
@@ -455,11 +466,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Lycaonia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Lycaonia</text>
+<a href="provenance.html#lycaonia"><text x="10" y="15" class="name">Lycaonia</text></a>
 <text x="10" y="32" class="dim">region · Konya/Karaman plateau, Turkiye</text>
 <text x="10" y="45" class="dim">37.700, 33.300 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="58" class="k">I · The army passed here · 1.2.15</text></a>
 <text x="10" y="71">5 stages / 30 parasangs; Cyrus gives it over</text>
 <text x="10" y="84">to plunder as hostile country.</text>
 </g>
@@ -471,13 +483,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Cappadocia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Cappadocia</text>
+<a href="provenance.html#cappadocia"><text x="10" y="15" class="name">Cappadocia</text></a>
 <text x="10" y="32" class="dim">region · Nevsehir/Nigde region, Turkiye</text>
 <text x="10" y="45" class="dim">38.600, 34.800 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="58" class="k">I · The army passed here · 1.2.15</text></a>
 <text x="10" y="71">4 stages / 25 parasangs to Dana.</text>
-<text x="10" y="84" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="84" class="k">I · Mentioned only · 1.2.15, 1.9.5</text></a>
 <text x="10" y="97">Part of the command Cyrus receives; Epyaxa is</text>
 <text x="10" y="110">escorted home through it.</text>
 </g>
@@ -489,12 +502,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Dana</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Dana</text>
+<a href="provenance.html#dana"><text x="10" y="15" class="name">Dana</text></a>
 <text x="10" y="32" class="dim">Tyana</text>
 <text x="10" y="45" class="dim">city · Kemerhisar, Nigde Province, Turkiye</text>
 <text x="10" y="58" class="dim">37.822, 34.616 · approximate</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="71" class="k">I · The army passed here · 1.2.15</text></a>
 <text x="10" y="84">Large, prosperous, populous; 3-day halt;</text>
 <text x="10" y="97">execution of Megaphernes and another noble.</text>
 </g>
@@ -506,11 +520,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mount Taurus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Mount Taurus</text>
+<a href="provenance.html#taurus"><text x="10" y="15" class="name">Mount Taurus</text></a>
 <text x="10" y="32" class="dim">mountain range · Toros Daglari, Turkiye</text>
 <text x="10" y="45" class="dim">37.400, 34.750 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · The army passed here · 1.2.21</text></a>
 <text x="10" y="71">Crossed into Cilicia; Menon sent over by a</text>
 <text x="10" y="84">separate route with Epyaxa.</text>
 </g>
@@ -522,12 +537,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Cilician Gates</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Cilician Gates</text>
+<a href="provenance.html#cilician_gates"><text x="10" y="15" class="name">Cilician Gates</text></a>
 <text x="10" y="32" class="dim">Gates of Cilicia</text>
 <text x="10" y="45" class="dim">pass · Gulek Bogazi, Mersin Province, Turkiye</text>
 <text x="10" y="58" class="dim">37.283, 34.783 · secure site</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="71" class="k">I · The army passed here · 1.2.21</text></a>
 <text x="10" y="84">Narrow wagon road held by Syennesis and then</text>
 <text x="10" y="97">abandoned.</text>
 </g>
@@ -539,18 +555,19 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Cilicia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="187" rx="2"/>
-<text x="10" y="15" class="name">Cilicia</text>
+<a href="provenance.html#cilicia"><text x="10" y="15" class="name">Cilicia</text></a>
 <text x="10" y="32" class="dim">region · Cukurova, Turkiye</text>
 <text x="10" y="45" class="dim">37.000, 35.300 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · The army passed here · 1.2.21</text></a>
 <text x="10" y="71">Great fertile plain with sesame, millet, wheat</text>
 <text x="10" y="84">and barley, ringed by mountains.</text>
-<text x="10" y="97" class="k">I · Home of Syennesis</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="97" class="k">I · Home of Syennesis · 1.2.10</text></a>
 <text x="10" y="110">King of Cilicia.</text>
-<text x="10" y="123" class="k">I · Home of Epyaxa</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="123" class="k">I · Home of Epyaxa · 1.2.10</text></a>
 <text x="10" y="136">Queen, wife of Syennesis.</text>
-<text x="10" y="149" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.4"><text x="10" y="149" class="k">I · Troops from here · 1.4</text></a>
 <text x="10" y="162">Cilician warships under Syennesis join the</text>
 <text x="10" y="175">fleet at Issus.</text>
 </g>
@@ -562,11 +579,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Tarsus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Tarsus</text>
+<a href="provenance.html#tarsus"><text x="10" y="15" class="name">Tarsus</text></a>
 <text x="10" y="32" class="dim">city · Tarsus, Mersin Province, Turkiye</text>
 <text x="10" y="45" class="dim">36.918, 34.892 · secure site</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · The army passed here · 1.2.21, 1.3.1</text></a>
 <text x="10" y="71">20-day halt on the Cydnus; the first mutiny</text>
 <text x="10" y="84">and Clearchus&#x27;s speech.</text>
 </g>
@@ -578,12 +596,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Psarus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">River Psarus</text>
+<a href="provenance.html#psarus_river"><text x="10" y="15" class="name">River Psarus</text></a>
 <text x="10" y="32" class="dim">Sarus</text>
 <text x="10" y="45" class="dim">river · Seyhan, Turkiye</text>
 <text x="10" y="58" class="dim">36.990, 35.320 · approximate</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="71" class="k">I · The army passed here · 1.4.1</text></a>
 <text x="10" y="84">Three plethra wide; 2 stages / 10 parasangs</text>
 <text x="10" y="97">from Tarsus.</text>
 </g>
@@ -595,11 +614,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Pyramus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">River Pyramus</text>
+<a href="provenance.html#pyramus_river"><text x="10" y="15" class="name">River Pyramus</text></a>
 <text x="10" y="32" class="dim">river · Ceyhan, Turkiye</text>
 <text x="10" y="45" class="dim">36.950, 35.630 · approximate</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="58" class="k">I · The army passed here · 1.4.1</text></a>
 <text x="10" y="71">A stade wide; 1 stage / 5 parasangs onward.</text>
 </g>
 </g>
@@ -610,12 +630,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Issus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Issus</text>
+<a href="provenance.html#issus"><text x="10" y="15" class="name">Issus</text></a>
 <text x="10" y="32" class="dim">Issi</text>
 <text x="10" y="45" class="dim">city · near Dortyol / Kinet Hoyuk, Hatay Province, Turkiye</text>
 <text x="10" y="58" class="dim">36.867, 36.200 · approximate</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="71" class="k">I · The army passed here · 1.4.1</text></a>
 <text x="10" y="84">Last city of Cilicia, on the sea; 3-day halt;</text>
 <text x="10" y="97">the fleet of 35 Peloponnesian and 25 Persian</text>
 <text x="10" y="110">ships arrives with reinforcements.</text>
@@ -628,11 +649,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Gates of Cilicia and Syria</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Gates of Cilicia and Syria</text>
+<a href="provenance.html#syrian_gates"><text x="10" y="15" class="name">Gates of Cilicia and Syria</text></a>
 <text x="10" y="32" class="dim">pass · Belen Pass area, Hatay Province, Turkiye</text>
 <text x="10" y="45" class="dim">36.600, 36.200 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.3"><text x="10" y="58" class="k">I · The army passed here · 1.4.3</text></a>
 <text x="10" y="71">Two fortified walls with a river between;</text>
 <text x="10" y="84">abandoned by Abrocomas.</text>
 </g>
@@ -644,11 +666,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Carsus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">River Carsus</text>
+<a href="provenance.html#carsus_river"><text x="10" y="15" class="name">River Carsus</text></a>
 <text x="10" y="32" class="dim">river · uncertain, Hatay Province, Turkiye</text>
 <text x="10" y="45" class="dim">36.620, 36.160 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.3"><text x="10" y="58" class="k">I · The army passed here · 1.4.3</text></a>
 <text x="10" y="71">A plethron wide, between the two gate walls.</text>
 </g>
 </g>
@@ -659,11 +682,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Myriandus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Myriandus</text>
+<a href="provenance.html#myriandus"><text x="10" y="15" class="name">Myriandus</text></a>
 <text x="10" y="32" class="dim">city · near Iskenderun, Hatay Province, Turkiye</text>
 <text x="10" y="45" class="dim">36.550, 36.150 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.3"><text x="10" y="58" class="k">I · The army passed here · 1.4.3</text></a>
 <text x="10" y="71">Phoenician trading port; 7-day halt; Xenias</text>
 <text x="10" y="84">and Pasion desert by ship.</text>
 </g>
@@ -675,11 +699,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Chalus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Chalus</text>
+<a href="provenance.html#chalus_river"><text x="10" y="15" class="name">River Chalus</text></a>
 <text x="10" y="32" class="dim">river · Quwayq, near Aleppo, Syria</text>
 <text x="10" y="45" class="dim">36.200, 37.150 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="58" class="k">I · The army passed here · 1.4.8</text></a>
 <text x="10" y="71">A plethron wide, full of large tame fish held</text>
 <text x="10" y="84">sacred by the Syrians.</text>
 </g>
@@ -691,12 +716,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Dardas</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">River Dardas</text>
+<a href="provenance.html#dardas_river"><text x="10" y="15" class="name">River Dardas</text></a>
 <text x="10" y="32" class="dim">Daradax</text>
 <text x="10" y="45" class="dim">river · uncertain, northern Syria</text>
 <text x="10" y="58" class="dim">36.500, 38.200 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="71" class="k">I · The army passed here · 1.4.8</text></a>
 <text x="10" y="84">Its sources lie beside Belesys&#x27;s palace and</text>
 <text x="10" y="97">great park, which Cyrus cuts down and burns.</text>
 </g>
@@ -708,11 +734,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thapsacus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Thapsacus</text>
+<a href="provenance.html#thapsacus"><text x="10" y="15" class="name">Thapsacus</text></a>
 <text x="10" y="32" class="dim">city · probably Dibsi Faraj, Syria</text>
 <text x="10" y="45" class="dim">35.880, 38.550 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.11"><text x="10" y="58" class="k">I · The army passed here · 1.4.11</text></a>
 <text x="10" y="71">5-day halt on the Euphrates; Cyrus announces</text>
 <text x="10" y="84">the march on Babylon; the river is forded</text>
 <text x="10" y="97">breast-high, taken as an omen.</text>
@@ -725,15 +752,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Euphrates</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">River Euphrates</text>
+<a href="provenance.html#euphrates"><text x="10" y="15" class="name">River Euphrates</text></a>
 <text x="10" y="32" class="dim">river · Firat / Al-Furat</text>
 <text x="10" y="45" class="dim">35.880, 38.550 · approximate</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.11"><text x="10" y="58" class="k">I · The army passed here · 1.4.11, 1.5.1</text></a>
 <text x="10" y="71">Four stades wide at Thapsacus; followed</text>
 <text x="10" y="84">downstream on the right hand for the rest of</text>
 <text x="10" y="97">the advance.</text>
-<text x="10" y="110" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.5.1"><text x="10" y="110" class="k">IV · The army passed here · 4.5.1</text></a>
 <text x="10" y="123">Its sources reached and forded in Armenia on</text>
 <text x="10" y="136">the return march.</text>
 </g>
@@ -745,14 +773,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Syria</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Syria</text>
+<a href="provenance.html#syria"><text x="10" y="15" class="name">Syria</text></a>
 <text x="10" y="32" class="dim">region · northern Syria</text>
 <text x="10" y="45" class="dim">35.500, 38.000 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.16"><text x="10" y="58" class="k">I · The army passed here · 1.4.16</text></a>
 <text x="10" y="71">9 stages / 50 parasangs through it to the</text>
 <text x="10" y="84">Araxes.</text>
-<text x="10" y="97" class="k">I · Home of Belesys</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="97" class="k">I · Home of Belesys · 1.4.8</text></a>
 <text x="10" y="110">Governor of Syria.</text>
 </g>
 </g>
@@ -763,12 +792,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Araxes (Syrian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">River Araxes (Syrian)</text>
+<a href="provenance.html#araxes_river_syria"><text x="10" y="15" class="name">River Araxes (Syrian)</text></a>
 <text x="10" y="32" class="dim">Khabur</text>
 <text x="10" y="45" class="dim">river · Khabur, Syria</text>
 <text x="10" y="58" class="dim">35.170, 40.440 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.4.16"><text x="10" y="71" class="k">I · The army passed here · 1.4.16</text></a>
 <text x="10" y="84">Villages full of grain and wine; 3-day halt to</text>
 <text x="10" y="97">provision.</text>
 </g>
@@ -780,11 +810,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Arabia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Arabia</text>
+<a href="provenance.html#arabia"><text x="10" y="15" class="name">Arabia</text></a>
 <text x="10" y="32" class="dim">region · Syrian/Mesopotamian desert steppe</text>
 <text x="10" y="45" class="dim">34.200, 41.000 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.5.1"><text x="10" y="58" class="k">I · The army passed here · 1.5.1</text></a>
 <text x="10" y="71">5 stages / 35 parasangs through level desert</text>
 <text x="10" y="84">of wormwood and aromatic shrubs; wild asses,</text>
 <text x="10" y="97">ostriches, bustards and gazelles.</text>
@@ -797,11 +828,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Mascas</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Mascas</text>
+<a href="provenance.html#mascas_river"><text x="10" y="15" class="name">River Mascas</text></a>
 <text x="10" y="32" class="dim">river · uncertain, middle Euphrates, Syria/Iraq</text>
 <text x="10" y="45" class="dim">34.450, 40.920 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.5.3"><text x="10" y="58" class="k">I · The army passed here · 1.5.3</text></a>
 <text x="10" y="71">A plethron wide, encircling the deserted city</text>
 <text x="10" y="84">of Corsote.</text>
 </g>
@@ -813,11 +845,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Corsote</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Corsote</text>
+<a href="provenance.html#corsote"><text x="10" y="15" class="name">Corsote</text></a>
 <text x="10" y="32" class="dim">city · uncertain, middle Euphrates, Syria/Iraq</text>
 <text x="10" y="45" class="dim">34.450, 40.920 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.5.3"><text x="10" y="58" class="k">I · The army passed here · 1.5.3</text></a>
 <text x="10" y="71">Large deserted city ringed by the Mascas;</text>
 <text x="10" y="84">3-day halt to provision before the worst</text>
 <text x="10" y="97">desert stretch.</text>
@@ -830,12 +863,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Pylae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Pylae</text>
+<a href="provenance.html#pylae"><text x="10" y="15" class="name">Pylae</text></a>
 <text x="10" y="32" class="dim">The Gates</text>
 <text x="10" y="45" class="dim">locality · uncertain, near the Euphrates in Iraq</text>
 <text x="10" y="58" class="dim">33.500, 43.400 · reconstructed</text>
-<text x="10" y="71" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.5.3"><text x="10" y="71" class="k">I · The army passed here · 1.5.3</text></a>
 <text x="10" y="84">Reached after 13 stages / 90 parasangs of</text>
 <text x="10" y="97">famine; pack animals eaten, grain bought at</text>
 <text x="10" y="110">famine prices.</text>
@@ -848,11 +882,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Babylonia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Babylonia</text>
+<a href="provenance.html#babylonia"><text x="10" y="15" class="name">Babylonia</text></a>
 <text x="10" y="32" class="dim">region · central Iraq</text>
 <text x="10" y="45" class="dim">32.900, 44.400 · regional centre</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.7.1"><text x="10" y="58" class="k">I · The army passed here · 1.7.1</text></a>
 <text x="10" y="71">Entered after 3 stages / 12 parasangs; the</text>
 <text x="10" y="84">midnight review of the army.</text>
 </g>
@@ -864,11 +899,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The King&#x27;s Ditch</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">The King&#x27;s Ditch</text>
+<a href="provenance.html#kings_ditch"><text x="10" y="15" class="name">The King&#x27;s Ditch</text></a>
 <text x="10" y="32" class="dim">earthwork · uncertain, central Iraq</text>
 <text x="10" y="45" class="dim">33.000, 44.250 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.7.9"><text x="10" y="58" class="k">I · The army passed here · 1.7.9, 1.7.15</text></a>
 <text x="10" y="71">Five fathoms deep, thirty wide, twelve</text>
 <text x="10" y="84">parasangs long, dug as a defence; passed</text>
 <text x="10" y="97">unopposed by the narrow gap beside the river.</text>
@@ -881,11 +917,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Battlefield (Cunaxa)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Battlefield (Cunaxa)</text>
+<a href="provenance.html#cunaxa"><text x="10" y="15" class="name">Battlefield (Cunaxa)</text></a>
 <text x="10" y="32" class="dim">battlefield · uncertain, near Falluja, Iraq</text>
 <text x="10" y="45" class="dim">33.150, 44.200 · reconstructed</text>
-<text x="10" y="58" class="k">I · The army passed here</text>
+<a href="anabasis.html#1.8"><text x="10" y="58" class="k">I · The army passed here · 1.8</text></a>
 <text x="10" y="71">The battle in which Cyrus is killed; Xenophon</text>
 <text x="10" y="84">gives no name for the site.</text>
 </g>
@@ -897,11 +934,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Wall of Media</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Wall of Media</text>
+<a href="provenance.html#wall_of_media"><text x="10" y="15" class="name">Wall of Media</text></a>
 <text x="10" y="32" class="dim">earthwork · uncertain, between Tigris and Euphrates, Iraq</text>
 <text x="10" y="45" class="dim">33.400, 44.300 · reconstructed</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.7"><text x="10" y="58" class="k">II · The army passed here · 2.4.7</text></a>
 <text x="10" y="71">Twenty feet thick, a hundred high, said to be</text>
 <text x="10" y="84">twenty parasangs long, built of baked brick in</text>
 <text x="10" y="97">bitumen; passed on the retreat.</text>
@@ -914,14 +952,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Tigris</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">River Tigris</text>
+<a href="provenance.html#tigris"><text x="10" y="15" class="name">River Tigris</text></a>
 <text x="10" y="32" class="dim">river · Dicle / Dijlah</text>
 <text x="10" y="45" class="dim">33.350, 44.420 · approximate</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.7"><text x="10" y="58" class="k">II · The army passed here · 2.4.7, 2.4.21</text></a>
 <text x="10" y="71">Crossed at Sittace by a bridge of thirty-seven</text>
 <text x="10" y="84">boats; followed north thereafter.</text>
-<text x="10" y="97" class="k">III · The army passed here</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="97" class="k">III · The army passed here · 3.4.3</text></a>
 <text x="10" y="110">The army marches up its left bank past Larisa</text>
 <text x="10" y="123">and Mespila.</text>
 </g>
@@ -933,11 +972,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Sittace</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Sittace</text>
+<a href="provenance.html#sittace"><text x="10" y="15" class="name">Sittace</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near the Tigris, Iraq</text>
 <text x="10" y="45" class="dim">33.200, 44.600 · reconstructed</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.13"><text x="10" y="58" class="k">II · The army passed here · 2.4.13</text></a>
 <text x="10" y="71">Large, populous, fifteen stades from the</text>
 <text x="10" y="84">Tigris; camp in a fine park; the anonymous</text>
 <text x="10" y="97">warning about the bridge.</text>
@@ -950,11 +990,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Physcus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Physcus</text>
+<a href="provenance.html#physcus_river"><text x="10" y="15" class="name">River Physcus</text></a>
 <text x="10" y="32" class="dim">river · probably the Adhaim or Diyala, Iraq</text>
 <text x="10" y="45" class="dim">33.900, 44.500 · reconstructed</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="58" class="k">II · The army passed here · 2.4.21</text></a>
 <text x="10" y="71">A plethron wide, with a bridge, beside the</text>
 <text x="10" y="84">city of Opis.</text>
 </g>
@@ -966,11 +1007,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Opis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Opis</text>
+<a href="provenance.html#opis"><text x="10" y="15" class="name">Opis</text></a>
 <text x="10" y="32" class="dim">city · near Tulul al-Mujaili, Iraq</text>
 <text x="10" y="45" class="dim">33.660, 44.530 · reconstructed</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="58" class="k">II · The army passed here · 2.4.21</text></a>
 <text x="10" y="71">The King&#x27;s bastard brother meets the army here</text>
 <text x="10" y="84">with a relief force from Susa and Ecbatana.</text>
 </g>
@@ -982,16 +1024,17 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Media</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
-<text x="10" y="15" class="name">Media</text>
+<a href="provenance.html#media"><text x="10" y="15" class="name">Media</text></a>
 <text x="10" y="32" class="dim">region · northwestern Iran / eastern Iraq</text>
 <text x="10" y="45" class="dim">35.000, 47.000 · regional centre</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.27"><text x="10" y="58" class="k">II · The army passed here · 2.4.27</text></a>
 <text x="10" y="71">6 stages / 30 parasangs through deserted</text>
 <text x="10" y="84">country to the villages of Parysatis,</text>
 <text x="10" y="97">plundered by the Greeks at Tissaphernes&#x27;</text>
 <text x="10" y="110">invitation.</text>
-<text x="10" y="123" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="123" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
 <text x="10" y="136">The Medes as former rulers, dispossessed by</text>
 <text x="10" y="149">the Persians; Medea their queen at Mespila.</text>
 </g>
@@ -1003,11 +1046,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Villages of Parysatis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Villages of Parysatis</text>
+<a href="provenance.html#villages_of_parysatis"><text x="10" y="15" class="name">Villages of Parysatis</text></a>
 <text x="10" y="32" class="dim">villages · uncertain, middle Tigris, Iraq</text>
 <text x="10" y="45" class="dim">34.200, 44.000 · reconstructed</text>
-<text x="10" y="58" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.4.27"><text x="10" y="58" class="k">II · The army passed here · 2.4.27</text></a>
 <text x="10" y="71">The queen mother&#x27;s estates, given over to</text>
 <text x="10" y="84">plunder as a slight to her.</text>
 </g>
@@ -1019,11 +1063,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Caenae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Caenae</text>
+<a href="provenance.html#caenae"><text x="10" y="15" class="name">Caenae</text></a>
 <text x="10" y="32" class="dim">city · uncertain, on the Tigris, Iraq</text>
 <text x="10" y="45" class="dim">34.500, 43.900 · reconstructed</text>
-<text x="10" y="58" class="k">II · Beside the march</text>
+<a href="anabasis.html#2.4.27"><text x="10" y="58" class="k">II · Beside the march · 2.4.27</text></a>
 <text x="10" y="71">Large and prosperous, on the far bank; its</text>
 <text x="10" y="84">people ferry over bread and cheese on skin</text>
 <text x="10" y="97">rafts.</text>
@@ -1036,15 +1081,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Zapatas</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">River Zapatas</text>
+<a href="provenance.html#zapatas_river"><text x="10" y="15" class="name">River Zapatas</text></a>
 <text x="10" y="32" class="dim">Great Zab</text>
 <text x="10" y="45" class="dim">river · Zab al-Kabir, Iraq</text>
 <text x="10" y="58" class="dim">35.250, 43.630 · approximate</text>
-<text x="10" y="71" class="k">II · The army passed here</text>
+<a href="anabasis.html#2.5.1"><text x="10" y="71" class="k">II · The army passed here · 2.5.1</text></a>
 <text x="10" y="84">Four plethra wide; 3-day halt; Clearchus and</text>
 <text x="10" y="97">the generals are seized by Tissaphernes.</text>
-<text x="10" y="110" class="k">III · The army passed here</text>
+<a href="anabasis.html#3.3.3"><text x="10" y="110" class="k">III · The army passed here · 3.3.3</text></a>
 <text x="10" y="123">Crossed by the reconstituted army under its</text>
 <text x="10" y="136">new generals.</text>
 </g>
@@ -1056,12 +1102,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Larisa (Assyrian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Larisa (Assyrian)</text>
+<a href="provenance.html#larisa"><text x="10" y="15" class="name">Larisa (Assyrian)</text></a>
 <text x="10" y="32" class="dim">Kalhu, Nimrud, Larissa</text>
 <text x="10" y="45" class="dim">city · Nimrud, Iraq</text>
 <text x="10" y="58" class="dim">36.098, 43.328 · approximate</text>
-<text x="10" y="71" class="k">III · The army passed here</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="71" class="k">III · The army passed here · 3.4.3</text></a>
 <text x="10" y="84">Deserted city with a brick wall on a stone</text>
 <text x="10" y="97">base, and a stone pyramid beside it; Xenophon</text>
 <text x="10" y="110">reports its capture by the Persians during an</text>
@@ -1075,12 +1122,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mespila</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Mespila</text>
+<a href="provenance.html#mespila"><text x="10" y="15" class="name">Mespila</text></a>
 <text x="10" y="32" class="dim">Nineveh</text>
 <text x="10" y="45" class="dim">city · Nineveh, Mosul, Iraq</text>
 <text x="10" y="58" class="dim">36.360, 43.153 · approximate</text>
-<text x="10" y="71" class="k">III · The army passed here</text>
+<a href="anabasis.html#3.4.10"><text x="10" y="71" class="k">III · The army passed here · 3.4.10</text></a>
 <text x="10" y="84">Deserted walled city of polished shell-stone</text>
 <text x="10" y="97">and brick, said to have been the refuge of</text>
 <text x="10" y="110">Medea when the Medes lost their empire.</text>
@@ -1093,16 +1141,17 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Carduchi</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
-<text x="10" y="15" class="name">Country of the Carduchi</text>
+<a href="provenance.html#carduchia"><text x="10" y="15" class="name">Country of the Carduchi</text></a>
 <text x="10" y="32" class="dim">Carduchians, Kurds</text>
 <text x="10" y="45" class="dim">region · Hakkari / Sirnak mountains, Turkiye</text>
 <text x="10" y="58" class="dim">37.300, 43.400 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.1.6"><text x="10" y="71" class="k">IV · The army passed here · 4.1.6, 4.3.1</text></a>
 <text x="10" y="84">Seven days of continuous fighting through the</text>
 <text x="10" y="97">mountains, worse than anything the King&#x27;s</text>
 <text x="10" y="110">forces inflicted.</text>
-<text x="10" y="123" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.5.12"><text x="10" y="123" class="k">III · Mentioned only · 3.5.12, 3.5.17</text></a>
 <text x="10" y="136">Described to the Greeks as independent,</text>
 <text x="10" y="149">hostile to the King, and destroyers of a royal</text>
 <text x="10" y="162">army of 120,000.</text>
@@ -1115,12 +1164,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Centrites</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">River Centrites</text>
+<a href="provenance.html#centrites_river"><text x="10" y="15" class="name">River Centrites</text></a>
 <text x="10" y="32" class="dim">Botan Su</text>
 <text x="10" y="45" class="dim">river · Botan Cayi, Turkiye</text>
 <text x="10" y="58" class="dim">37.550, 42.220 · approximate</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.3.1"><text x="10" y="71" class="k">IV · The army passed here · 4.3.1</text></a>
 <text x="10" y="84">Two plethra wide, boundary between Carduchia</text>
 <text x="10" y="97">and Armenia; crossed at the ford found by two</text>
 <text x="10" y="110">soldiers, with Carduchi behind and Armenians</text>
@@ -1134,14 +1184,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Armenia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Armenia</text>
+<a href="provenance.html#armenia"><text x="10" y="15" class="name">Armenia</text></a>
 <text x="10" y="32" class="dim">region · eastern Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">39.200, 41.500 · regional centre</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.3.1"><text x="10" y="58" class="k">IV · The army passed here · 4.3.1, 4.4.1, 4.5.1</text></a>
 <text x="10" y="71">Crossed in deep snow and north wind; the</text>
 <text x="10" y="84">satrap Orontas and the truce with Tiribazus.</text>
-<text x="10" y="97" class="k">IV · Home of the village chief (comarch)</text>
+<a href="anabasis.html#4.5.5"><text x="10" y="97" class="k">IV · Home of the village chief (comarch) · 4.5.5</text></a>
 <text x="10" y="110">Armenian headman taken as guide.</text>
 </g>
 </g>
@@ -1152,11 +1203,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Teleboas</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Teleboas</text>
+<a href="provenance.html#teleboas_river"><text x="10" y="15" class="name">River Teleboas</text></a>
 <text x="10" y="32" class="dim">river · Karasu near Mus, Turkiye</text>
 <text x="10" y="45" class="dim">38.730, 41.500 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.4.1"><text x="10" y="58" class="k">IV · The army passed here · 4.4.1</text></a>
 <text x="10" y="71">Small but beautiful, with villages along it;</text>
 <text x="10" y="84">Tiribazus camps nearby and makes the truce.</text>
 </g>
@@ -1168,11 +1220,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Sources of the Euphrates</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Sources of the Euphrates</text>
+<a href="provenance.html#euphrates_sources"><text x="10" y="15" class="name">Sources of the Euphrates</text></a>
 <text x="10" y="32" class="dim">river headwaters · Murat Su headwaters, Turkiye</text>
 <text x="10" y="45" class="dim">39.200, 41.300 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.5.1"><text x="10" y="58" class="k">IV · The army passed here · 4.5.1</text></a>
 <text x="10" y="71">Forded navel-deep, 3 stages / 15 parasangs on.</text>
 </g>
 </g>
@@ -1183,11 +1236,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The snow plain of Armenia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">The snow plain of Armenia</text>
+<a href="provenance.html#armenian_snow_plain"><text x="10" y="15" class="name">The snow plain of Armenia</text></a>
 <text x="10" y="32" class="dim">plain · Erzurum plateau, Turkiye</text>
 <text x="10" y="45" class="dim">39.750, 41.000 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.5.1"><text x="10" y="58" class="k">IV · The army passed here · 4.5.1, 4.5.12</text></a>
 <text x="10" y="71">Six feet of snow and a killing north wind;</text>
 <text x="10" y="84">frostbite, snow-blindness, men left behind.</text>
 </g>
@@ -1199,11 +1253,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Armenian underground villages</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Armenian underground villages</text>
+<a href="provenance.html#armenian_villages"><text x="10" y="15" class="name">Armenian underground villages</text></a>
 <text x="10" y="32" class="dim">villages · eastern Anatolian plateau, Turkiye</text>
 <text x="10" y="45" class="dim">39.900, 41.300 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.5.19"><text x="10" y="58" class="k">IV · The army passed here · 4.5.19, 4.5.33</text></a>
 <text x="10" y="71">Houses entered from above by ladder, with</text>
 <text x="10" y="84">livestock indoors and barley wine drunk</text>
 <text x="10" y="97">through reeds; 7-day rest under the comarch&#x27;s</text>
@@ -1217,11 +1272,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Phasis (Armenian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Phasis (Armenian)</text>
+<a href="provenance.html#phasis_river_armenia"><text x="10" y="15" class="name">River Phasis (Armenian)</text></a>
 <text x="10" y="32" class="dim">river · probably the upper Aras, Turkiye</text>
 <text x="10" y="45" class="dim">39.950, 41.600 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.6.2"><text x="10" y="58" class="k">IV · The army passed here · 4.6.2</text></a>
 <text x="10" y="71">A plethron wide; 4-day halt; not to be</text>
 <text x="10" y="84">confused with the Colchian Phasis.</text>
 </g>
@@ -1233,12 +1289,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Phasiani</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Country of the Phasiani</text>
+<a href="provenance.html#phasiani"><text x="10" y="15" class="name">Country of the Phasiani</text></a>
 <text x="10" y="32" class="dim">Phasianians</text>
 <text x="10" y="45" class="dim">people/territory · upper Aras valley, Turkiye</text>
 <text x="10" y="58" class="dim">40.100, 41.700 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.6.2"><text x="10" y="71" class="k">IV · The army passed here · 4.6.2</text></a>
 <text x="10" y="84">With Chalybes and Taochi, holds the pass;</text>
 <text x="10" y="97">outflanked by the night march over the</text>
 <text x="10" y="110">heights.</text>
@@ -1251,12 +1308,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Taochi</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Country of the Taochi</text>
+<a href="provenance.html#taochi"><text x="10" y="15" class="name">Country of the Taochi</text></a>
 <text x="10" y="32" class="dim">Taochians</text>
 <text x="10" y="45" class="dim">people/territory · Tortum / Yusufeli area, Turkiye</text>
 <text x="10" y="58" class="dim">40.600, 41.400 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.1"><text x="10" y="71" class="k">IV · The army passed here · 4.7.1</text></a>
 <text x="10" y="84">5 stages / 30 parasangs; the storming of the</text>
 <text x="10" y="97">hilltop stronghold where the defenders throw</text>
 <text x="10" y="110">their children and themselves from the cliff.</text>
@@ -1269,15 +1327,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Chalybes</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Country of the Chalybes</text>
+<a href="provenance.html#chalybes"><text x="10" y="15" class="name">Country of the Chalybes</text></a>
 <text x="10" y="32" class="dim">people/territory · Bayburt / Gumushane uplands, Turkiye</text>
 <text x="10" y="45" class="dim">40.300, 40.500 · regional centre</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.13"><text x="10" y="58" class="k">IV · The army passed here · 4.7.13</text></a>
 <text x="10" y="71">7 stages / 50 parasangs through the bravest</text>
 <text x="10" y="84">people met; linen corselets, long spears, they</text>
 <text x="10" y="97">cut off the heads of the fallen.</text>
-<text x="10" y="110" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.5.1"><text x="10" y="110" class="k">V · The army passed here · 5.5.1</text></a>
 <text x="10" y="123">A second Chalybes, few and subject to the</text>
 <text x="10" y="136">Mossynoeci, living by ironworking.</text>
 </g>
@@ -1289,11 +1348,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Harpasus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Harpasus</text>
+<a href="provenance.html#harpasus_river"><text x="10" y="15" class="name">River Harpasus</text></a>
 <text x="10" y="32" class="dim">river · probably the Coruh, Turkiye</text>
 <text x="10" y="45" class="dim">40.350, 41.000 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.13"><text x="10" y="58" class="k">IV · The army passed here · 4.7.13</text></a>
 <text x="10" y="71">Four plethra wide; crossed on the way to the</text>
 <text x="10" y="84">Scythini.</text>
 </g>
@@ -1305,12 +1365,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Scythini</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Country of the Scythini</text>
+<a href="provenance.html#scythini"><text x="10" y="15" class="name">Country of the Scythini</text></a>
 <text x="10" y="32" class="dim">Scythenians</text>
 <text x="10" y="45" class="dim">people/territory · Bayburt / Gumushane region, Turkiye</text>
 <text x="10" y="58" class="dim">40.200, 40.200 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.13"><text x="10" y="71" class="k">IV · The army passed here · 4.7.13</text></a>
 <text x="10" y="84">4 stages / 20 parasangs over a plain to</text>
 <text x="10" y="97">villages; 3-day rest with plentiful supplies.</text>
 </g>
@@ -1322,11 +1383,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Gymnias</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Gymnias</text>
+<a href="provenance.html#gymnias"><text x="10" y="15" class="name">Gymnias</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near Bayburt, Turkiye</text>
 <text x="10" y="45" class="dim">40.260, 40.220 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="58" class="k">IV · The army passed here · 4.7.19</text></a>
 <text x="10" y="71">Large and prosperous; its ruler provides the</text>
 <text x="10" y="84">guide who promises the sea within five days.</text>
 </g>
@@ -1338,11 +1400,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mount Theches</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Mount Theches</text>
+<a href="provenance.html#theches"><text x="10" y="15" class="name">Mount Theches</text></a>
 <text x="10" y="32" class="dim">mountain · uncertain, Pontic range south of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.600, 40.100 · reconstructed</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="58" class="k">IV · The army passed here · 4.7.19</text></a>
 <text x="10" y="71">The summit from which the sea is sighted:</text>
 <text x="10" y="84">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
 <text x="10" y="97">raised there.</text>
@@ -1355,15 +1418,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Euxine Sea</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">The Euxine Sea</text>
+<a href="provenance.html#euxine"><text x="10" y="15" class="name">The Euxine Sea</text></a>
 <text x="10" y="32" class="dim">Pontus, Black Sea</text>
 <text x="10" y="45" class="dim">sea · Black Sea</text>
 <text x="10" y="58" class="dim">41.800, 36.500 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="71" class="k">IV · The army passed here · 4.7.19, 4.8.22</text></a>
 <text x="10" y="84">Sighted from Mount Theches; the army coasts</text>
 <text x="10" y="97">along it from Trapezus to Chrysopolis.</text>
-<text x="10" y="110" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.6.9"><text x="10" y="110" class="k">V · Mentioned only · 5.6.9, 5.6.15</text></a>
 <text x="10" y="123">Debated as a route home, and as a place to</text>
 <text x="10" y="136">found a city.</text>
 </g>
@@ -1375,11 +1439,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Macrones</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Country of the Macrones</text>
+<a href="provenance.html#macrones"><text x="10" y="15" class="name">Country of the Macrones</text></a>
 <text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.750, 40.000 · regional centre</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.8.1"><text x="10" y="58" class="k">IV · The army passed here · 4.8.1, 4.8.5</text></a>
 <text x="10" y="71">Passage negotiated by a soldier who had been a</text>
 <text x="10" y="84">slave at Athens and spoke their language;</text>
 <text x="10" y="97">spears exchanged as pledges.</text>
@@ -1392,12 +1457,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Colchians</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Country of the Colchians</text>
+<a href="provenance.html#colchis"><text x="10" y="15" class="name">Country of the Colchians</text></a>
 <text x="10" y="32" class="dim">Colchians</text>
 <text x="10" y="45" class="dim">people/territory · eastern Pontic coast, Turkiye/Georgia</text>
 <text x="10" y="58" class="dim">40.900, 39.900 · regional centre</text>
-<text x="10" y="71" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.8.5"><text x="10" y="71" class="k">IV · The army passed here · 4.8.5, 4.8.16, 4.8.22</text></a>
 <text x="10" y="84">Defeated on the mountain by the advance in</text>
 <text x="10" y="97">separate companies; then the villages whose</text>
 <text x="10" y="110">honey drives the soldiers mad for a day.</text>
@@ -1410,15 +1476,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Trapezus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Trapezus</text>
+<a href="provenance.html#trapezus"><text x="10" y="15" class="name">Trapezus</text></a>
 <text x="10" y="32" class="dim">city · Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">41.002, 39.718 · secure site</text>
-<text x="10" y="58" class="k">IV · The army passed here</text>
+<a href="anabasis.html#4.8.22"><text x="10" y="58" class="k">IV · The army passed here · 4.8.22</text></a>
 <text x="10" y="71">Greek colony of Sinope in Colchian territory;</text>
 <text x="10" y="84">30-day stay, sacrifices to Zeus and Heracles,</text>
 <text x="10" y="97">and the funeral games on the mountain.</text>
-<text x="10" y="110" class="k">V · Home of Timesitheus</text>
+<a href="anabasis.html#5.4.1"><text x="10" y="110" class="k">V · Home of Timesitheus · 5.4.1</text></a>
 <text x="10" y="123">Proxenus of the Trapezuntines and interpreter</text>
 <text x="10" y="136">for the Mossynoeci.</text>
 </g>
@@ -1430,11 +1497,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Drilae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Country of the Drilae</text>
+<a href="provenance.html#drilae"><text x="10" y="15" class="name">Country of the Drilae</text></a>
 <text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.850, 39.900 · reconstructed</text>
-<text x="10" y="58" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.2.1"><text x="10" y="58" class="k">V · The army passed here · 5.2.1</text></a>
 <text x="10" y="71">The most warlike people of the Pontus; their</text>
 <text x="10" y="84">stronghold stormed and burnt on a plundering</text>
 <text x="10" y="97">raid from Trapezus.</text>
@@ -1447,11 +1515,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Cerasus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Cerasus</text>
+<a href="provenance.html#cerasus"><text x="10" y="15" class="name">Cerasus</text></a>
 <text x="10" y="32" class="dim">city · Giresun, Turkiye</text>
 <text x="10" y="45" class="dim">40.913, 38.389 · approximate</text>
-<text x="10" y="58" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.3.1"><text x="10" y="58" class="k">V · The army passed here · 5.3.1, 5.7.11</text></a>
 <text x="10" y="71">Colony of Sinope; 10-day stay, the muster</text>
 <text x="10" y="84">counting 8,600 survivors, division of spoil,</text>
 <text x="10" y="97">and the killing of the Cerasuntine envoys.</text>
@@ -1464,12 +1533,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Mossynoeci</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Country of the Mossynoeci</text>
+<a href="provenance.html#mossynoeci"><text x="10" y="15" class="name">Country of the Mossynoeci</text></a>
 <text x="10" y="32" class="dim">Mossynoecians</text>
 <text x="10" y="45" class="dim">people/territory · coast west of Giresun, Turkiye</text>
 <text x="10" y="58" class="dim">41.000, 37.600 · regional centre</text>
-<text x="10" y="71" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.4.1"><text x="10" y="71" class="k">V · The army passed here · 5.4.1, 5.4.23</text></a>
 <text x="10" y="84">Alliance with one faction against the other;</text>
 <text x="10" y="97">the wooden towers, the fattened children, the</text>
 <text x="10" y="110">public acts Xenophon calls the strangest</text>
@@ -1483,12 +1553,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Tibareni</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Country of the Tibareni</text>
+<a href="provenance.html#tibareni"><text x="10" y="15" class="name">Country of the Tibareni</text></a>
 <text x="10" y="32" class="dim">Tibarenians</text>
 <text x="10" y="45" class="dim">people/territory · coast near Unye, Turkiye</text>
 <text x="10" y="58" class="dim">41.150, 37.200 · regional centre</text>
-<text x="10" y="71" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.5.1"><text x="10" y="71" class="k">V · The army passed here · 5.5.1, 5.5.2</text></a>
 <text x="10" y="84">Level, easy country; the Greeks accept gifts</text>
 <text x="10" y="97">and pass through peacefully after the omens</text>
 <text x="10" y="110">forbid attack.</text>
@@ -1501,11 +1572,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Cotyora</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Cotyora</text>
+<a href="provenance.html#cotyora"><text x="10" y="15" class="name">Cotyora</text></a>
 <text x="10" y="32" class="dim">city · Ordu, Turkiye</text>
 <text x="10" y="45" class="dim">40.984, 37.876 · approximate</text>
-<text x="10" y="58" class="k">V · The army passed here</text>
+<a href="anabasis.html#5.5.2"><text x="10" y="58" class="k">V · The army passed here · 5.5.2, 5.6.15, 5.8.1</text></a>
 <text x="10" y="71">Colony of Sinope; 45-day stay, the debate</text>
 <text x="10" y="84">about sailing home and about founding a city,</text>
 <text x="10" y="97">Xenophon&#x27;s defence against the charge of</text>
@@ -1519,16 +1591,17 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Sinope</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Sinope</text>
+<a href="provenance.html#sinope"><text x="10" y="15" class="name">Sinope</text></a>
 <text x="10" y="32" class="dim">city · Sinop, Turkiye</text>
 <text x="10" y="45" class="dim">42.023, 35.153 · secure site</text>
-<text x="10" y="58" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.1.11"><text x="10" y="58" class="k">VI · The army passed here · 6.1.11, 6.1.17</text></a>
 <text x="10" y="71">The army moors at its port of Harmene for five</text>
 <text x="10" y="84">days; Cheirisophus is elected sole commander.</text>
-<text x="10" y="97" class="k">V · Home of Hecatonymus</text>
+<a href="anabasis.html#5.5.2"><text x="10" y="97" class="k">V · Home of Hecatonymus · 5.5.2</text></a>
 <text x="10" y="110">Spokesman of the Sinopean embassy.</text>
-<text x="10" y="123" class="k">IV · Mentioned only</text>
+<a href="anabasis.html#4.8.22"><text x="10" y="123" class="k">IV · Mentioned only · 4.8.22</text></a>
 <text x="10" y="136">Mother city of Trapezus, Cerasus and Cotyora.</text>
 </g>
 </g>
@@ -1539,11 +1612,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Harmene</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Harmene</text>
+<a href="provenance.html#harmene"><text x="10" y="15" class="name">Harmene</text></a>
 <text x="10" y="32" class="dim">harbour · Akliman, near Sinop, Turkiye</text>
 <text x="10" y="45" class="dim">42.020, 35.080 · approximate</text>
-<text x="10" y="58" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.1.11"><text x="10" y="58" class="k">VI · The army passed here · 6.1.11, 6.1.17</text></a>
 <text x="10" y="71">Port of Sinope; 5-day stay.</text>
 </g>
 </g>
@@ -1554,11 +1628,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Heraclea</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Heraclea</text>
+<a href="provenance.html#heraclea_pontica"><text x="10" y="15" class="name">Heraclea</text></a>
 <text x="10" y="32" class="dim">city · Karadeniz Eregli, Turkiye</text>
 <text x="10" y="45" class="dim">41.286, 31.416 · secure site</text>
-<text x="10" y="58" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="58" class="k">VI · The army passed here · 6.2.1, 6.2.4, 6.2.16</text></a>
 <text x="10" y="71">Megarian colony; the demand for money is</text>
 <text x="10" y="84">refused, the city arms itself, and the army</text>
 <text x="10" y="97">splits into Arcadian, Cheirisophan and</text>
@@ -1572,11 +1647,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Acherusian Chersonese</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Acherusian Chersonese</text>
+<a href="provenance.html#acherusian_chersonese"><text x="10" y="15" class="name">Acherusian Chersonese</text></a>
 <text x="10" y="32" class="dim">peninsula · cape near Karadeniz Eregli, Turkiye</text>
 <text x="10" y="45" class="dim">41.290, 31.420 · approximate</text>
-<text x="10" y="58" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="58" class="k">VI · The army passed here · 6.2.1</text></a>
 <text x="10" y="71">Where Heracles is said to have gone down for</text>
 <text x="10" y="84">Cerberus; the anchor-mark shown there.</text>
 </g>
@@ -1588,12 +1664,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Bithynian Thrace</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Bithynian Thrace</text>
+<a href="provenance.html#bithynian_thrace"><text x="10" y="15" class="name">Bithynian Thrace</text></a>
 <text x="10" y="32" class="dim">Asiatic Thrace</text>
 <text x="10" y="45" class="dim">region · Bithynia, northwest Turkiye</text>
 <text x="10" y="58" class="dim">41.000, 30.300 · regional centre</text>
-<text x="10" y="71" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.3.1"><text x="10" y="71" class="k">VI · The army passed here · 6.3.1, 6.3.10, 6.4.1</text></a>
 <text x="10" y="84">Plundered by the divided army; the Arcadians</text>
 <text x="10" y="97">besieged on a hill and rescued by Xenophon&#x27;s</text>
 <text x="10" y="110">force.</text>
@@ -1606,12 +1683,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Calpe Harbour</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Calpe Harbour</text>
+<a href="provenance.html#calpe"><text x="10" y="15" class="name">Calpe Harbour</text></a>
 <text x="10" y="32" class="dim">Calpe Haven</text>
 <text x="10" y="45" class="dim">harbour · Kerpe, Kocaeli Province, Turkiye</text>
 <text x="10" y="58" class="dim">41.133, 30.233 · approximate</text>
-<text x="10" y="71" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.2.16"><text x="10" y="71" class="k">VI · The army passed here · 6.2.16, 6.4.1, 6.5.7</text></a>
 <text x="10" y="84">Midway between Heraclea and Byzantium; the</text>
 <text x="10" y="97">site Xenophon is accused of wanting for his</text>
 <text x="10" y="110">city; the defeat of Neon&#x27;s foragers and the</text>
@@ -1625,11 +1703,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Chrysopolis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Chrysopolis</text>
+<a href="provenance.html#chrysopolis"><text x="10" y="15" class="name">Chrysopolis</text></a>
 <text x="10" y="32" class="dim">city · Uskudar, Istanbul, Turkiye</text>
 <text x="10" y="45" class="dim">41.026, 29.015 · secure site</text>
-<text x="10" y="58" class="k">VI · The army passed here</text>
+<a href="anabasis.html#6.6.35"><text x="10" y="58" class="k">VI · The army passed here · 6.6.35</text></a>
 <text x="10" y="71">In Chalcedonia; 7-day stay selling the spoils.</text>
 </g>
 </g>
@@ -1640,15 +1719,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Byzantium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Byzantium</text>
+<a href="provenance.html#byzantium"><text x="10" y="15" class="name">Byzantium</text></a>
 <text x="10" y="32" class="dim">city · Istanbul, Turkiye</text>
 <text x="10" y="45" class="dim">41.013, 28.976 · secure site</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.1.1"><text x="10" y="58" class="k">VII · The army passed here · 7.1.1, 7.1.13, 7.1.19</text></a>
 <text x="10" y="71">Ferried across by Anaxibius, then expelled;</text>
 <text x="10" y="84">the army breaks in and Xenophon talks it out</text>
 <text x="10" y="97">of sacking the city.</text>
-<text x="10" y="110" class="k">VI · Home of Cleander</text>
+<a href="anabasis.html#6.2.10"><text x="10" y="110" class="k">VI · Home of Cleander · 6.2.10</text></a>
 <text x="10" y="123">Spartan governor at Byzantium.</text>
 </g>
 </g>
@@ -1659,11 +1739,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thracian villages above Byzantium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Thracian villages above Byzantium</text>
+<a href="provenance.html#thracian_villages_byzantium"><text x="10" y="15" class="name">Thracian villages above Byzantium</text></a>
 <text x="10" y="32" class="dim">villages · Thracian hinterland of Istanbul, Turkiye</text>
 <text x="10" y="45" class="dim">41.300, 28.400 · reconstructed</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.1.13"><text x="10" y="58" class="k">VII · The army passed here · 7.1.13, 7.2.1</text></a>
 <text x="10" y="71">Where the army quarters before taking service</text>
 <text x="10" y="84">with Seuthes.</text>
 </g>
@@ -1675,11 +1756,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Perinthus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Perinthus</text>
+<a href="provenance.html#perinthus"><text x="10" y="15" class="name">Perinthus</text></a>
 <text x="10" y="32" class="dim">city · Marmara Ereglisi, Turkiye</text>
 <text x="10" y="45" class="dim">40.971, 27.957 · secure site</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.2.3"><text x="10" y="58" class="k">VII · The army passed here · 7.2.3, 7.2.10</text></a>
 <text x="10" y="71">The army moves along the coast toward it;</text>
 <text x="10" y="84">later Aristarchus forbids the crossing from</text>
 <text x="10" y="97">here to Asia.</text>
@@ -1692,12 +1774,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Selymbria</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Selymbria</text>
+<a href="provenance.html#selymbria"><text x="10" y="15" class="name">Selymbria</text></a>
 <text x="10" y="32" class="dim">Selybria</text>
 <text x="10" y="45" class="dim">city · Silivri, Turkiye</text>
 <text x="10" y="58" class="dim">41.074, 28.246 · secure site</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.5.14"><text x="10" y="71" class="k">VII · The army passed here · 7.5.14</text></a>
 <text x="10" y="84">Passed on the Thracian coast march.</text>
 </g>
 </g>
@@ -1708,12 +1791,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Thynians</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Country of the Thynians</text>
+<a href="provenance.html#thynians"><text x="10" y="15" class="name">Country of the Thynians</text></a>
 <text x="10" y="32" class="dim">Thynians</text>
 <text x="10" y="45" class="dim">people/territory · inland Thrace, Turkiye</text>
 <text x="10" y="58" class="dim">41.500, 27.800 · regional centre</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.2.21"><text x="10" y="71" class="k">VII · The army passed here · 7.2.21, 7.4.12</text></a>
 <text x="10" y="84">Raided in Seuthes&#x27; campaign; the night attack</text>
 <text x="10" y="97">on the Greek quarters in the plain.</text>
 </g>
@@ -1725,11 +1809,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Delta of Thrace</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">The Delta of Thrace</text>
+<a href="provenance.html#delta_of_thrace"><text x="10" y="15" class="name">The Delta of Thrace</text></a>
 <text x="10" y="32" class="dim">district · eastern Thrace, Turkiye</text>
 <text x="10" y="45" class="dim">41.450, 28.400 · reconstructed</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.1.33"><text x="10" y="58" class="k">VII · The army passed here · 7.1.33, 7.5.1</text></a>
 <text x="10" y="71">Part of Seuthes&#x27; ancestral territory,</text>
 <text x="10" y="84">recovered with Greek help.</text>
 </g>
@@ -1741,12 +1826,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Melinophagi</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Country of the Melinophagi</text>
+<a href="provenance.html#melinophagi"><text x="10" y="15" class="name">Country of the Melinophagi</text></a>
 <text x="10" y="32" class="dim">Millet-eaters, Millet-eating Thracians</text>
 <text x="10" y="45" class="dim">people/territory · Black Sea Thrace, Turkiye</text>
 <text x="10" y="58" class="dim">41.600, 28.000 · reconstructed</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.5.8"><text x="10" y="71" class="k">VII · The army passed here · 7.5.8</text></a>
 <text x="10" y="84">Thracians above the Hellespont, campaigned</text>
 <text x="10" y="97">against with Seuthes.</text>
 </g>
@@ -1758,11 +1844,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Salmydessus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Salmydessus</text>
+<a href="provenance.html#salmydessus"><text x="10" y="15" class="name">Salmydessus</text></a>
 <text x="10" y="32" class="dim">city/coast · Kiyikoy, Kirklareli Province, Turkiye</text>
 <text x="10" y="45" class="dim">41.633, 28.100 · approximate</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.5.8"><text x="10" y="58" class="k">VII · The army passed here · 7.5.8</text></a>
 <text x="10" y="71">The shoal coast where ships run aground and</text>
 <text x="10" y="84">the Thracians share out the wrecks; reached in</text>
 <text x="10" y="97">the winter campaign.</text>
@@ -1775,11 +1862,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Lampsacus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Lampsacus</text>
+<a href="provenance.html#lampsacus"><text x="10" y="15" class="name">Lampsacus</text></a>
 <text x="10" y="32" class="dim">city · Lapseki, Canakkale Province, Turkiye</text>
 <text x="10" y="45" class="dim">40.345, 26.686 · secure site</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · The army passed here · 7.8.1</text></a>
 <text x="10" y="71">Landfall in Asia; Eucleides reads the omens</text>
 <text x="10" y="84">and Xenophon&#x27;s horse is sold and redeemed.</text>
 </g>
@@ -1791,11 +1879,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Troad</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">The Troad</text>
+<a href="provenance.html#troad"><text x="10" y="15" class="name">The Troad</text></a>
 <text x="10" y="32" class="dim">region · Biga peninsula, Turkiye</text>
 <text x="10" y="45" class="dim">39.850, 26.500 · regional centre</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · The army passed here · 7.8.1</text></a>
 <text x="10" y="71">Crossed on the way south toward Pergamum.</text>
 </g>
 </g>
@@ -1806,11 +1895,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mount Ida</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Mount Ida</text>
+<a href="provenance.html#mount_ida"><text x="10" y="15" class="name">Mount Ida</text></a>
 <text x="10" y="32" class="dim">mountain · Kaz Dagi, Turkiye</text>
 <text x="10" y="45" class="dim">39.700, 26.900 · approximate</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · The army passed here · 7.8.1</text></a>
 <text x="10" y="71">Crossed to reach Antandrus.</text>
 </g>
 </g>
@@ -1821,11 +1911,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Antandrus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Antandrus</text>
+<a href="provenance.html#antandrus"><text x="10" y="15" class="name">Antandrus</text></a>
 <text x="10" y="32" class="dim">city · near Altinoluk, Balikesir Province, Turkiye</text>
 <text x="10" y="45" class="dim">39.533, 26.883 · approximate</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · The army passed here · 7.8.1</text></a>
 <text x="10" y="71">Reached over Ida; the coast road onward.</text>
 </g>
 </g>
@@ -1836,11 +1927,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Plain of Thebe</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Plain of Thebe</text>
+<a href="provenance.html#thebe_plain"><text x="10" y="15" class="name">Plain of Thebe</text></a>
 <text x="10" y="32" class="dim">plain · Edremit plain, Turkiye</text>
 <text x="10" y="45" class="dim">39.550, 26.950 · approximate</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="58" class="k">VII · The army passed here · 7.8.8</text></a>
 <text x="10" y="71">Crossed toward Adramyttium.</text>
 </g>
 </g>
@@ -1851,12 +1943,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Adramyttium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Adramyttium</text>
+<a href="provenance.html#adramyttium"><text x="10" y="15" class="name">Adramyttium</text></a>
 <text x="10" y="32" class="dim">Adramytium</text>
 <text x="10" y="45" class="dim">city · Edremit, Balikesir Province, Turkiye</text>
 <text x="10" y="58" class="dim">39.592, 27.024 · secure site</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="71" class="k">VII · The army passed here · 7.8.8</text></a>
 <text x="10" y="84">Stage on the march to the Caicus plain.</text>
 </g>
 </g>
@@ -1867,12 +1960,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Certonus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Certonus</text>
+<a href="provenance.html#certonus"><text x="10" y="15" class="name">Certonus</text></a>
 <text x="10" y="32" class="dim">Carene, Cytonium</text>
 <text x="10" y="45" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="58" class="dim">39.350, 27.200 · reconstructed</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="71" class="k">VII · The army passed here · 7.8.8</text></a>
 <text x="10" y="84">Stage between Adramyttium and the Caicus</text>
 <text x="10" y="97">plain; the name varies between manuscripts.</text>
 </g>
@@ -1884,11 +1978,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Plain of the Caicus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Plain of the Caicus</text>
+<a href="provenance.html#caicus_plain"><text x="10" y="15" class="name">Plain of the Caicus</text></a>
 <text x="10" y="32" class="dim">plain · Bakircay valley, Turkiye</text>
 <text x="10" y="45" class="dim">39.100, 27.300 · approximate</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="58" class="k">VII · The army passed here · 7.8.8</text></a>
 <text x="10" y="71">Entered on the way to Pergamum.</text>
 </g>
 </g>
@@ -1899,12 +1994,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Pergamum</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Pergamum</text>
+<a href="provenance.html#pergamum"><text x="10" y="15" class="name">Pergamum</text></a>
 <text x="10" y="32" class="dim">Pergamus</text>
 <text x="10" y="45" class="dim">city · Bergama, Izmir Province, Turkiye</text>
 <text x="10" y="58" class="dim">39.133, 27.184 · secure site</text>
-<text x="10" y="71" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="71" class="k">VII · The army passed here · 7.8.8, 7.8.20</text></a>
 <text x="10" y="84">Xenophon lodges with Hellas, widow of</text>
 <text x="10" y="97">Gongylus; the army is handed over to Thibron</text>
 <text x="10" y="110">here.</text>
@@ -1917,11 +2013,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Tower of Asidates</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Tower of Asidates</text>
+<a href="provenance.html#asidates_tower"><text x="10" y="15" class="name">Tower of Asidates</text></a>
 <text x="10" y="32" class="dim">fortified estate · uncertain, near Bergama, Turkiye</text>
 <text x="10" y="45" class="dim">39.050, 27.350 · reconstructed</text>
-<text x="10" y="58" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="58" class="k">VII · The army passed here · 7.8.8, 7.8.14, 7.8.20</text></a>
 <text x="10" y="71">The night raid that fails and the second</text>
 <text x="10" y="84">attempt that captures Asidates, his family and</text>
 <text x="10" y="97">his household, enriching the army at the last.</text>
@@ -1934,14 +2031,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Halisarna</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Halisarna</text>
+<a href="provenance.html#halisarna"><text x="10" y="15" class="name">Halisarna</text></a>
 <text x="10" y="32" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">38.950, 27.200 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Beside the march</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="58" class="k">VII · Beside the march · 7.8.14</text></a>
 <text x="10" y="71">Held by Gorgion; forces from here join the</text>
 <text x="10" y="84">pursuit of Asidates.</text>
-<text x="10" y="97" class="k">VII · Home of Gorgion</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="97" class="k">VII · Home of Gorgion · 7.8.8, 7.8.14</text></a>
 <text x="10" y="110">Son of Gongylus and Hellas, ruling Gambrium</text>
 <text x="10" y="123">and Palaegambrium.</text>
 </g>
@@ -1953,11 +2051,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Parthenium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Parthenium</text>
+<a href="provenance.html#parthenium"><text x="10" y="15" class="name">Parthenium</text></a>
 <text x="10" y="32" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">39.000, 27.400 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Beside the march</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="58" class="k">VII · Beside the march · 7.8.14, 7.8.20</text></a>
 <text x="10" y="71">Held by Procles; troops from here join the</text>
 <text x="10" y="84">operations round Pergamum.</text>
 </g>
@@ -1969,11 +2068,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Apollonia (Mysian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Apollonia (Mysian)</text>
+<a href="provenance.html#apollonia_mysia"><text x="10" y="15" class="name">Apollonia (Mysian)</text></a>
 <text x="10" y="32" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">39.200, 27.600 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Beside the march</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="58" class="k">VII · Beside the march · 7.8.14</text></a>
 <text x="10" y="71">Named among the places whose forces gather</text>
 <text x="10" y="84">against the Greek raiders.</text>
 </g>
@@ -1985,12 +2085,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Acarnania</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Acarnania</text>
+<a href="provenance.html#acarnania"><text x="10" y="15" class="name">Acarnania</text></a>
 <text x="10" y="32" class="dim">Arcarnanian</text>
 <text x="10" y="45" class="dim">region · Aetolia-Acarnania, Greece</text>
 <text x="10" y="58" class="dim">38.700, 21.200 · regional centre</text>
-<text x="10" y="71" class="k">IV · Home of Aeschines</text>
+<a href="anabasis.html#4.3.17"><text x="10" y="71" class="k">IV · Home of Aeschines · 4.3.17, 4.8.16</text></a>
 <text x="10" y="84">Acarnanian commander of peltasts.</text>
 </g>
 </g>
@@ -2001,17 +2102,18 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Achaea</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
-<text x="10" y="15" class="name">Achaea</text>
+<a href="provenance.html#achaea"><text x="10" y="15" class="name">Achaea</text></a>
 <text x="10" y="32" class="dim">region · Achaea, Greece</text>
 <text x="10" y="45" class="dim">38.100, 21.900 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Socrates</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Socrates · 1.1.9</text></a>
 <text x="10" y="71">Achaean general.</text>
-<text x="10" y="84" class="k">VI · Home of Lycon</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="84" class="k">VI · Home of Lycon · 6.2.1, 6.2.4</text></a>
 <text x="10" y="97">Achaean, urges demanding money from Heraclea.</text>
-<text x="10" y="110" class="k">VII · Home of Phryniscus</text>
+<a href="anabasis.html#7.2.1"><text x="10" y="110" class="k">VII · Home of Phryniscus · 7.2.1</text></a>
 <text x="10" y="123">Achaean general under Seuthes.</text>
-<text x="10" y="136" class="k">VI · Troops from here</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="136" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
 <text x="10" y="149">Arcadians and Achaeans form the largest</text>
 <text x="10" y="162">faction and split off as a separate army.</text>
 </g>
@@ -2023,14 +2125,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Aenis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Aenis</text>
+<a href="provenance.html#aenis"><text x="10" y="15" class="name">Aenis</text></a>
 <text x="10" y="32" class="dim">Aeniania, Aenianes, Aenianians</text>
 <text x="10" y="45" class="dim">region · Spercheios valley, Greece</text>
 <text x="10" y="58" class="dim">38.900, 22.200 · regional centre</text>
-<text x="10" y="71" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Troops from here · 1.2.6</text></a>
 <text x="10" y="84">Aenianians among Menon&#x27;s troops.</text>
-<text x="10" y="97" class="k">VI · Troops from here</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="97" class="k">VI · Troops from here · 6.1.6</text></a>
 <text x="10" y="110">Aenianians and Magnesians dance the carpaea at</text>
 <text x="10" y="123">the feast for the Paphlagonians.</text>
 </g>
@@ -2042,11 +2145,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Ambracia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Ambracia</text>
+<a href="provenance.html#ambracia"><text x="10" y="15" class="name">Ambracia</text></a>
 <text x="10" y="32" class="dim">city · Arta, Greece</text>
 <text x="10" y="45" class="dim">39.160, 20.990 · approximate</text>
-<text x="10" y="58" class="k">I · Home of Silanus</text>
+<a href="anabasis.html#1.7.15"><text x="10" y="58" class="k">I · Home of Silanus · 1.7.15</text></a>
 <text x="10" y="71">Ambraciot seer, paid three thousand darics for</text>
 <text x="10" y="84">a true prophecy.</text>
 </g>
@@ -2058,11 +2162,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Amphipolis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Amphipolis</text>
+<a href="provenance.html#amphipolis"><text x="10" y="15" class="name">Amphipolis</text></a>
 <text x="10" y="32" class="dim">city · Amfipoli, Greece</text>
 <text x="10" y="45" class="dim">40.823, 23.844 · secure site</text>
-<text x="10" y="58" class="k">I · Home of Episthenes</text>
+<a href="anabasis.html#1.10.3"><text x="10" y="58" class="k">I · Home of Episthenes · 1.10.3</text></a>
 <text x="10" y="71">Amphipolitan commander of the peltasts.</text>
 </g>
 </g>
@@ -2073,20 +2178,21 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Arcadia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="213" rx="2"/>
-<text x="10" y="15" class="name">Arcadia</text>
+<a href="provenance.html#arcadia"><text x="10" y="15" class="name">Arcadia</text></a>
 <text x="10" y="32" class="dim">region · Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.600, 22.200 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Xenias</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="58" class="k">I · Home of Xenias · 1.2.1</text></a>
 <text x="10" y="71">Arcadian of Parrhasia, commander of the</text>
 <text x="10" y="84">garrison troops.</text>
-<text x="10" y="97" class="k">II · Home of Nicarchus, Agias</text>
+<a href="anabasis.html#2.5.24"><text x="10" y="97" class="k">II · Home of Nicarchus, Agias · 2.5.24, 2.5.32</text></a>
 <text x="10" y="110">Arcadian officers.</text>
-<text x="10" y="123" class="k">IV · Home of Basias</text>
+<a href="anabasis.html#4.1.13"><text x="10" y="123" class="k">IV · Home of Basias · 4.1.13</text></a>
 <text x="10" y="136">Arcadian killed in the Carduchian fighting.</text>
-<text x="10" y="149" class="k">VII · Home of Arystas</text>
+<a href="anabasis.html#7.3.21"><text x="10" y="149" class="k">VII · Home of Arystas · 7.3.21</text></a>
 <text x="10" y="162">Arcadian known for his appetite.</text>
-<text x="10" y="175" class="k">VI · Troops from here</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="175" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
 <text x="10" y="188">More than half the army is Arcadian or</text>
 <text x="10" y="201">Achaean.</text>
 </g>
@@ -2098,11 +2204,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Asine</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Asine</text>
+<a href="provenance.html#asine"><text x="10" y="15" class="name">Asine</text></a>
 <text x="10" y="32" class="dim">city · Koroni area, Messenia, Greece</text>
 <text x="10" y="45" class="dim">36.817, 21.850 · reconstructed</text>
-<text x="10" y="58" class="k">V · Home of Neon</text>
+<a href="anabasis.html#5.3.3"><text x="10" y="58" class="k">V · Home of Neon · 5.3.3</text></a>
 <text x="10" y="71">Of Asine, Cheirisophus&#x27;s second and later his</text>
 <text x="10" y="84">successor.</text>
 </g>
@@ -2114,14 +2221,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Assyria</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Assyria</text>
+<a href="provenance.html#assyria"><text x="10" y="15" class="name">Assyria</text></a>
 <text x="10" y="32" class="dim">region · northern Iraq</text>
 <text x="10" y="45" class="dim">36.300, 43.200 · regional centre</text>
-<text x="10" y="58" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="58" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
 <text x="10" y="71">Larisa and Mespila described as cities of the</text>
 <text x="10" y="84">former Assyrian and Median empire.</text>
-<text x="10" y="97" class="k">VII · Troops from here</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="97" class="k">VII · Troops from here · 7.8.14</text></a>
 <text x="10" y="110">Assyrian hoplites among the forces defending</text>
 <text x="10" y="123">Asidates.</text>
 </g>
@@ -2133,23 +2241,24 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Athens</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="252" rx="2"/>
-<text x="10" y="15" class="name">Athens</text>
+<a href="provenance.html#athens"><text x="10" y="15" class="name">Athens</text></a>
 <text x="10" y="32" class="dim">city · Athens, Greece</text>
 <text x="10" y="45" class="dim">37.975, 23.735 · secure site</text>
-<text x="10" y="58" class="k">III · Home of Xenophon</text>
+<a href="anabasis.html#3.1.1"><text x="10" y="58" class="k">III · Home of Xenophon · 3.1.1</text></a>
 <text x="10" y="71">The narrator, an Athenian, neither general nor</text>
 <text x="10" y="84">captain when he joins.</text>
-<text x="10" y="97" class="k">III · Home of Lycius son of Polystratus</text>
+<a href="anabasis.html#3.3.18"><text x="10" y="97" class="k">III · Home of Lycius son of Polystratus · 3.3.18</text></a>
 <text x="10" y="110">Athenian commander of the cavalry squadron.</text>
-<text x="10" y="123" class="k">V · Home of Polycrates</text>
+<a href="anabasis.html#5.1.16"><text x="10" y="123" class="k">V · Home of Polycrates · 5.1.16</text></a>
 <text x="10" y="136">Athenian captain.</text>
-<text x="10" y="149" class="k">VII · Home of Gnesippus</text>
+<a href="anabasis.html#7.3.28"><text x="10" y="149" class="k">VII · Home of Gnesippus · 7.3.28</text></a>
 <text x="10" y="162">Athenian at Seuthes&#x27; feast.</text>
-<text x="10" y="175" class="k">IV · Mentioned only</text>
+<a href="anabasis.html#4.8.1"><text x="10" y="175" class="k">IV · Mentioned only · 4.8.1</text></a>
 <text x="10" y="188">The Macronian light-armed man had been a slave</text>
 <text x="10" y="201">at Athens.</text>
-<text x="10" y="214" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.2.11"><text x="10" y="214" class="k">III · Mentioned only · 3.2.11</text></a>
 <text x="10" y="227">Athenian sacrifices to Artemis Agrotera for</text>
 <text x="10" y="240">Marathon.</text>
 </g>
@@ -2161,11 +2270,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Babylon</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Babylon</text>
+<a href="provenance.html#babylon"><text x="10" y="15" class="name">Babylon</text></a>
 <text x="10" y="32" class="dim">city · Babil, Iraq</text>
 <text x="10" y="45" class="dim">32.535, 44.428 · secure site</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.4.11"><text x="10" y="58" class="k">I · Mentioned only · 1.4.11</text></a>
 <text x="10" y="71">The objective revealed at Thapsacus; the</text>
 <text x="10" y="84">Greeks reckon themselves ten thousand stades</text>
 <text x="10" y="97">from home there.</text>
@@ -2178,15 +2288,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Boeotia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Boeotia</text>
+<a href="provenance.html#boeotia"><text x="10" y="15" class="name">Boeotia</text></a>
 <text x="10" y="32" class="dim">region · Boeotia, Greece</text>
 <text x="10" y="45" class="dim">38.400, 23.200 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Proxenus</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Proxenus · 1.1.9</text></a>
 <text x="10" y="71">Boeotian general, Xenophon&#x27;s guest-friend.</text>
-<text x="10" y="84" class="k">V · Home of Thorax</text>
+<a href="anabasis.html#5.6.15"><text x="10" y="84" class="k">V · Home of Thorax · 5.6.15</text></a>
 <text x="10" y="97">Boeotian general.</text>
-<text x="10" y="110" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.1.21"><text x="10" y="110" class="k">III · Mentioned only · 3.1.21, 3.1.27</text></a>
 <text x="10" y="123">Apollonides speaks with a Boeotian accent.</text>
 </g>
 </g>
@@ -2197,12 +2308,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Chalcedon</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Chalcedon</text>
+<a href="provenance.html#chalcedon"><text x="10" y="15" class="name">Chalcedon</text></a>
 <text x="10" y="32" class="dim">Chalcedonia</text>
 <text x="10" y="45" class="dim">city · Kadikoy, Istanbul, Turkiye</text>
 <text x="10" y="58" class="dim">40.980, 29.030 · secure site</text>
-<text x="10" y="71" class="k">VI · Mentioned only</text>
+<a href="anabasis.html#6.6.35"><text x="10" y="71" class="k">VI · Mentioned only · 6.6.35</text></a>
 <text x="10" y="84">Chrysopolis described as lying in Chalcedonia.</text>
 </g>
 </g>
@@ -2213,11 +2325,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Charmande</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Charmande</text>
+<a href="provenance.html#charmande"><text x="10" y="15" class="name">Charmande</text></a>
 <text x="10" y="32" class="dim">city · uncertain, west bank of the Euphrates, Iraq</text>
 <text x="10" y="45" class="dim">34.000, 42.400 · reconstructed</text>
-<text x="10" y="58" class="k">I · Beside the march</text>
+<a href="anabasis.html#1.5.8"><text x="10" y="58" class="k">I · Beside the march · 1.5.8</text></a>
 <text x="10" y="71">Across the river; the soldiers cross on skin</text>
 <text x="10" y="84">rafts to buy grain, wine and dates.</text>
 </g>
@@ -2229,11 +2342,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Chios</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Chios</text>
+<a href="provenance.html#chios"><text x="10" y="15" class="name">Chios</text></a>
 <text x="10" y="32" class="dim">island · Chios, Greece</text>
 <text x="10" y="45" class="dim">38.370, 26.000 · regional centre</text>
-<text x="10" y="58" class="k">IV · Home of Aristeas</text>
+<a href="anabasis.html#4.1.27"><text x="10" y="58" class="k">IV · Home of Aristeas · 4.1.27</text></a>
 <text x="10" y="71">Chian, repeatedly useful in emergencies.</text>
 </g>
 </g>
@@ -2244,11 +2358,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Comania</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Comania</text>
+<a href="provenance.html#comania"><text x="10" y="15" class="name">Comania</text></a>
 <text x="10" y="32" class="dim">town · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">39.100, 27.500 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="58" class="k">VII · Mentioned only · 7.8.14</text></a>
 <text x="10" y="71">Source of the Assyrian hoplites and Hyrcanian</text>
 <text x="10" y="84">cavalry garrisoned in the region.</text>
 </g>
@@ -2260,11 +2375,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Melanditae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Country of the Melanditae</text>
+<a href="provenance.html#melanditae"><text x="10" y="15" class="name">Country of the Melanditae</text></a>
 <text x="10" y="32" class="dim">people/territory · eastern Thrace</text>
 <text x="10" y="45" class="dim">41.600, 27.500 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="58" class="k">VII · Mentioned only · 7.2.28</text></a>
 <text x="10" y="71">With the Thynians and Tranipsae, the territory</text>
 <text x="10" y="84">Maesades ruled and Seuthes seeks to recover.</text>
 </g>
@@ -2276,11 +2392,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Country of the Tranipsae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Country of the Tranipsae</text>
+<a href="provenance.html#tranipsae"><text x="10" y="15" class="name">Country of the Tranipsae</text></a>
 <text x="10" y="32" class="dim">people/territory · eastern Thrace</text>
 <text x="10" y="45" class="dim">41.550, 27.600 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="58" class="k">VII · Mentioned only · 7.2.28</text></a>
 <text x="10" y="71">Named with the Melanditae and Thynians as</text>
 <text x="10" y="84">Maesades&#x27; lost domain.</text>
 </g>
@@ -2292,11 +2409,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Crete</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Crete</text>
+<a href="provenance.html#crete"><text x="10" y="15" class="name">Crete</text></a>
 <text x="10" y="32" class="dim">island · Crete, Greece</text>
 <text x="10" y="45" class="dim">35.200, 24.900 · regional centre</text>
-<text x="10" y="58" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · Troops from here · 1.2.6</text></a>
 <text x="10" y="71">The Cretan archers, about two hundred, who</text>
 <text x="10" y="84">serve throughout and are outranged by the</text>
 <text x="10" y="97">Persian bows.</text>
@@ -2309,11 +2427,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Dardanus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Dardanus</text>
+<a href="provenance.html#dardanus"><text x="10" y="15" class="name">Dardanus</text></a>
 <text x="10" y="32" class="dim">city · near Canakkale, Turkiye</text>
 <text x="10" y="45" class="dim">40.050, 26.390 · approximate</text>
-<text x="10" y="58" class="k">V · Home of Timasion</text>
+<a href="anabasis.html#5.6.15"><text x="10" y="58" class="k">V · Home of Timasion · 5.6.15</text></a>
 <text x="10" y="71">Dardanian general and exile, who promises to</text>
 <text x="10" y="84">lead the army back to the Troad.</text>
 </g>
@@ -2325,15 +2444,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Delphi</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Delphi</text>
+<a href="provenance.html#delphi"><text x="10" y="15" class="name">Delphi</text></a>
 <text x="10" y="32" class="dim">sanctuary · Delphi, Greece</text>
 <text x="10" y="45" class="dim">38.482, 22.501 · secure site</text>
-<text x="10" y="58" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.1.1"><text x="10" y="58" class="k">III · Mentioned only · 3.1.1</text></a>
 <text x="10" y="71">Xenophon consults Apollo there before joining,</text>
 <text x="10" y="84">and Socrates faults the way he framed the</text>
 <text x="10" y="97">question.</text>
-<text x="10" y="110" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.3.3"><text x="10" y="110" class="k">V · Mentioned only · 5.3.3</text></a>
 <text x="10" y="123">Apollo&#x27;s tithe dedicated there in the Athenian</text>
 <text x="10" y="136">treasury.</text>
 </g>
@@ -2345,12 +2465,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Dolopia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Dolopia</text>
+<a href="provenance.html#dolopia"><text x="10" y="15" class="name">Dolopia</text></a>
 <text x="10" y="32" class="dim">Dolopes</text>
 <text x="10" y="45" class="dim">region · Dolopia, central Greece</text>
 <text x="10" y="58" class="dim">39.100, 21.700 · regional centre</text>
-<text x="10" y="71" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Troops from here · 1.2.6</text></a>
 <text x="10" y="84">Dolopians among the troops formerly led by</text>
 <text x="10" y="97">Menon and Aristippus.</text>
 </g>
@@ -2362,11 +2483,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Ecbatana</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Ecbatana</text>
+<a href="provenance.html#ecbatana"><text x="10" y="15" class="name">Ecbatana</text></a>
 <text x="10" y="32" class="dim">city · Hamadan, Iran</text>
 <text x="10" y="45" class="dim">34.796, 48.516 · secure site</text>
-<text x="10" y="58" class="k">II · Mentioned only</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="58" class="k">II · Mentioned only · 2.4.21</text></a>
 <text x="10" y="71">Named with Susa as the seat from which royal</text>
 <text x="10" y="84">forces are summoned.</text>
 </g>
@@ -2378,11 +2500,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Elis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Elis</text>
+<a href="provenance.html#elis"><text x="10" y="15" class="name">Elis</text></a>
 <text x="10" y="32" class="dim">region/city · Ilida, Greece</text>
 <text x="10" y="45" class="dim">37.890, 21.378 · approximate</text>
-<text x="10" y="58" class="k">III · Home of Hieronymus</text>
+<a href="anabasis.html#3.1.27"><text x="10" y="58" class="k">III · Home of Hieronymus · 3.1.27</text></a>
 <text x="10" y="71">Elean, the senior captain who speaks first at</text>
 <text x="10" y="84">the council.</text>
 </g>
@@ -2394,11 +2517,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Ephesus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Ephesus</text>
+<a href="provenance.html#ephesus"><text x="10" y="15" class="name">Ephesus</text></a>
 <text x="10" y="32" class="dim">city · Selcuk, Izmir Province, Turkiye</text>
 <text x="10" y="45" class="dim">37.940, 27.342 · secure site</text>
-<text x="10" y="58" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.3.3"><text x="10" y="58" class="k">V · Mentioned only · 5.3.3, 5.3.7</text></a>
 <text x="10" y="71">Xenophon leaves Artemis&#x27;s tithe with Megabyzus</text>
 <text x="10" y="84">the sacristan there; the temple at Scillus is</text>
 <text x="10" y="97">built as a small copy of it.</text>
@@ -2411,11 +2535,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Eretria</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Eretria</text>
+<a href="provenance.html#eretria"><text x="10" y="15" class="name">Eretria</text></a>
 <text x="10" y="32" class="dim">city · Eretria, Euboea, Greece</text>
 <text x="10" y="45" class="dim">38.398, 23.791 · secure site</text>
-<text x="10" y="58" class="k">VII · Home of Gongylus</text>
+<a href="anabasis.html#7.8.8"><text x="10" y="58" class="k">VII · Home of Gongylus · 7.8.8</text></a>
 <text x="10" y="71">Eretrian whose descendants hold Pergamum,</text>
 <text x="10" y="84">Halisarna and Gambrium as a Persian grant.</text>
 </g>
@@ -2427,11 +2552,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Gambrium and Palaegambrium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Gambrium and Palaegambrium</text>
+<a href="provenance.html#gambrium"><text x="10" y="15" class="name">Gambrium and Palaegambrium</text></a>
 <text x="10" y="32" class="dim">towns · uncertain, Mysia, Turkiye</text>
 <text x="10" y="45" class="dim">39.050, 27.050 · reconstructed</text>
-<text x="10" y="58" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.8"><text x="10" y="58" class="k">VII · Mentioned only · 7.8</text></a>
 <text x="10" y="71">Held by Gorgion, son of Gongylus and Hellas.</text>
 </g>
 </g>
@@ -2442,15 +2568,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Greater Phrygia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Greater Phrygia</text>
+<a href="provenance.html#greater_phrygia"><text x="10" y="15" class="name">Greater Phrygia</text></a>
 <text x="10" y="32" class="dim">Great Phrygia</text>
 <text x="10" y="45" class="dim">region · west-central Anatolia, Turkiye</text>
 <text x="10" y="58" class="dim">38.800, 30.500 · regional centre</text>
-<text x="10" y="71" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="71" class="k">I · Mentioned only · 1.2.6, 1.2.15, 1.9.5</text></a>
 <text x="10" y="84">Part of Cyrus&#x27;s command; Colossae, Celaenae</text>
 <text x="10" y="97">and Iconium lie within it.</text>
-<text x="10" y="110" class="k">VI · Mentioned only</text>
+<a href="anabasis.html#6.4.22"><text x="10" y="110" class="k">VI · Mentioned only · 6.4.22</text></a>
 <text x="10" y="123">The satrapy of Pharnabazus, whose cavalry</text>
 <text x="10" y="136">fights the Greeks near Calpe.</text>
 </g>
@@ -2462,11 +2589,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Ionia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Ionia</text>
+<a href="provenance.html#ionia"><text x="10" y="15" class="name">Ionia</text></a>
 <text x="10" y="32" class="dim">region · Aegean coast, Turkiye</text>
 <text x="10" y="45" class="dim">38.200, 27.200 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Mentioned only · 1.1.5</text></a>
 <text x="10" y="71">Its cities revolt from Tissaphernes to Cyrus,</text>
 <text x="10" y="84">giving the pretext for raising the army.</text>
 </g>
@@ -2478,27 +2606,28 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Lacedaemon</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="304" rx="2"/>
-<text x="10" y="15" class="name">Lacedaemon</text>
+<a href="provenance.html#lacedaemon"><text x="10" y="15" class="name">Lacedaemon</text></a>
 <text x="10" y="32" class="dim">Sparta</text>
 <text x="10" y="45" class="dim">city/state · Sparti, Greece</text>
 <text x="10" y="58" class="dim">37.075, 22.425 · secure site</text>
-<text x="10" y="71" class="k">I · Home of Clearchus</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="71" class="k">I · Home of Clearchus · 1.1.5</text></a>
 <text x="10" y="84">Lacedaemonian exile under sentence of death.</text>
-<text x="10" y="97" class="k">I · Home of Cheirisophus</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="97" class="k">I · Home of Cheirisophus · 1.4.1</text></a>
 <text x="10" y="110">Lacedaemonian, later joint and then sole</text>
 <text x="10" y="123">commander.</text>
-<text x="10" y="136" class="k">I · Home of Pythagoras</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="136" class="k">I · Home of Pythagoras · 1.4.1</text></a>
 <text x="10" y="149">Lacedaemonian admiral of the fleet.</text>
-<text x="10" y="162" class="k">IV · Home of Cleonymus, Dracontius</text>
+<a href="anabasis.html#4.1.13"><text x="10" y="162" class="k">IV · Home of Cleonymus, Dracontius · 4.1.13, 4.8.22</text></a>
 <text x="10" y="175">Laconian and Spartan exile respectively.</text>
-<text x="10" y="188" class="k">V · Home of Dexippus</text>
+<a href="anabasis.html#5.1.10"><text x="10" y="188" class="k">V · Home of Dexippus · 5.1.10</text></a>
 <text x="10" y="201">Laconian perioecus who steals the ship.</text>
-<text x="10" y="214" class="k">VI · Home of Cleander</text>
+<a href="anabasis.html#6.2.10"><text x="10" y="214" class="k">VI · Home of Cleander · 6.2.10, 6.6.2</text></a>
 <text x="10" y="227">Spartan governor of Byzantium.</text>
-<text x="10" y="240" class="k">VII · Home of Aristarchus, Charminus, Polynicus</text>
+<a href="anabasis.html#7.2.3"><text x="10" y="240" class="k">VII · Home of Aristarchus, Charminus, Polynicus · 7.2.3, 7.6.1</text></a>
 <text x="10" y="253">Spartan harmost and envoys.</text>
-<text x="10" y="266" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="266" class="k">I · Mentioned only · 1.2.21, 1.4.1</text></a>
 <text x="10" y="279">The Spartan authorities&#x27; relations with Cyrus</text>
 <text x="10" y="292">and with Clearchus.</text>
 </g>
@@ -2510,11 +2639,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Larisa (Thessalian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Larisa (Thessalian)</text>
+<a href="provenance.html#larisa_thessaly"><text x="10" y="15" class="name">Larisa (Thessalian)</text></a>
 <text x="10" y="32" class="dim">city · Larissa, Greece</text>
 <text x="10" y="45" class="dim">39.639, 22.419 · secure site</text>
-<text x="10" y="58" class="k">I · Home of Aristippus</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Aristippus · 1.1.9</text></a>
 <text x="10" y="71">Thessalian of Larisa; his faction war is</text>
 <text x="10" y="84">funded by Cyrus.</text>
 </g>
@@ -2526,12 +2656,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Lusi</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Lusi</text>
+<a href="provenance.html#lusi"><text x="10" y="15" class="name">Lusi</text></a>
 <text x="10" y="32" class="dim">Lusia</text>
 <text x="10" y="45" class="dim">city · near Kalavryta, Achaea, Greece</text>
 <text x="10" y="58" class="dim">37.990, 22.160 · reconstructed</text>
-<text x="10" y="71" class="k">IV · Home of Eurylochus</text>
+<a href="anabasis.html#4.2.20"><text x="10" y="71" class="k">IV · Home of Eurylochus · 4.2.20, 4.7.6</text></a>
 <text x="10" y="84">Of Lusi, an Arcadian, who shields Xenophon in</text>
 <text x="10" y="97">the assault.</text>
 </g>
@@ -2543,14 +2674,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Lydia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Lydia</text>
+<a href="provenance.html#lydia"><text x="10" y="15" class="name">Lydia</text></a>
 <text x="10" y="32" class="dim">region · western Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">38.500, 28.000 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.9.5"><text x="10" y="58" class="k">I · Mentioned only · 1.9.5</text></a>
 <text x="10" y="71">Part of Cyrus&#x27;s satrapy, with Greater Phrygia</text>
 <text x="10" y="84">and Cappadocia.</text>
-<text x="10" y="97" class="k">III · Home of Apollonides</text>
+<a href="anabasis.html#3.1.27"><text x="10" y="97" class="k">III · Home of Apollonides · 3.1.27</text></a>
 <text x="10" y="110">Exposed as a Lydian with pierced ears despite</text>
 <text x="10" y="123">his Boeotian speech.</text>
 </g>
@@ -2562,11 +2694,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Magnesia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Magnesia</text>
+<a href="provenance.html#magnesia"><text x="10" y="15" class="name">Magnesia</text></a>
 <text x="10" y="32" class="dim">region · Magnesia, Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.400, 23.100 · regional centre</text>
-<text x="10" y="58" class="k">VI · Troops from here</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="58" class="k">VI · Troops from here · 6.1.6</text></a>
 <text x="10" y="71">Magnesians dance the carpaea with the</text>
 <text x="10" y="84">Aenianians at the feast.</text>
 </g>
@@ -2578,11 +2711,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mantinea</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Mantinea</text>
+<a href="provenance.html#mantinea"><text x="10" y="15" class="name">Mantinea</text></a>
 <text x="10" y="32" class="dim">city · Mantineia, Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.617, 22.392 · secure site</text>
-<text x="10" y="58" class="k">VI · Troops from here</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="58" class="k">VI · Troops from here · 6.1.6</text></a>
 <text x="10" y="71">Mantineans among the Arcadians whose armed</text>
 <text x="10" y="84">dancing impresses the Paphlagonians.</text>
 </g>
@@ -2594,11 +2728,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Marathon</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Marathon</text>
+<a href="provenance.html#marathon"><text x="10" y="15" class="name">Marathon</text></a>
 <text x="10" y="32" class="dim">battlefield · Marathon, Greece</text>
 <text x="10" y="45" class="dim">38.150, 23.960 · secure site</text>
-<text x="10" y="58" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
 <text x="10" y="71">Cited by Xenophon as proof that the Persians</text>
 <text x="10" y="84">can be beaten, with the vow to Artemis.</text>
 </g>
@@ -2610,12 +2745,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Maroneia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Maroneia</text>
+<a href="provenance.html#maroneia"><text x="10" y="15" class="name">Maroneia</text></a>
 <text x="10" y="32" class="dim">Maronea</text>
 <text x="10" y="45" class="dim">city · Maroneia, Rhodope, Greece</text>
 <text x="10" y="58" class="dim">40.880, 25.520 · approximate</text>
-<text x="10" y="71" class="k">VII · Home of Heracleides</text>
+<a href="anabasis.html#7.3.16"><text x="10" y="71" class="k">VII · Home of Heracleides · 7.3.16</text></a>
 <text x="10" y="84">Of Maroneia, Seuthes&#x27; agent who cheats the</text>
 <text x="10" y="97">army of its pay.</text>
 </g>
@@ -2627,13 +2763,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Megara</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Megara</text>
+<a href="provenance.html#megara"><text x="10" y="15" class="name">Megara</text></a>
 <text x="10" y="32" class="dim">city · Megara, Greece</text>
 <text x="10" y="45" class="dim">37.997, 23.342 · secure site</text>
-<text x="10" y="58" class="k">I · Home of Pasion</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="58" class="k">I · Home of Pasion · 1.2.1, 1.4.3</text></a>
 <text x="10" y="71">Megarian captain who deserts at Myriandus.</text>
-<text x="10" y="84" class="k">VI · Mentioned only</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="84" class="k">VI · Mentioned only · 6.2.1</text></a>
 <text x="10" y="97">Mother city of Heraclea Pontica.</text>
 </g>
 </g>
@@ -2644,11 +2781,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Methydrium</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Methydrium</text>
+<a href="provenance.html#methydrium"><text x="10" y="15" class="name">Methydrium</text></a>
 <text x="10" y="32" class="dim">city · near Vytina, Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.700, 22.150 · reconstructed</text>
-<text x="10" y="58" class="k">IV · Home of Aristonymus</text>
+<a href="anabasis.html#4.1.19"><text x="10" y="58" class="k">IV · Home of Aristonymus · 4.1.19, 4.6.17, 4.7.6</text></a>
 <text x="10" y="71">Methydrian captain, prominent in the mountain</text>
 <text x="10" y="84">fighting.</text>
 </g>
@@ -2660,15 +2798,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Miletus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Miletus</text>
+<a href="provenance.html#miletus"><text x="10" y="15" class="name">Miletus</text></a>
 <text x="10" y="32" class="dim">city · Balat, Aydin Province, Turkiye</text>
 <text x="10" y="45" class="dim">37.531, 27.278 · secure site</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Mentioned only · 1.1.5</text></a>
 <text x="10" y="71">Besieged by Cyrus after Tissaphernes</text>
 <text x="10" y="84">suppresses a plot and exiles part of the</text>
 <text x="10" y="97">citizen body.</text>
-<text x="10" y="110" class="k">I · Home of Cyrus&#x27;s second concubine</text>
+<a href="anabasis.html#1.10.1"><text x="10" y="110" class="k">I · Home of Cyrus&#x27;s second concubine · 1.10.1</text></a>
 <text x="10" y="123">A Milesian woman who escapes at the battle.</text>
 </g>
 </g>
@@ -2679,14 +2818,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Mysia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Mysia</text>
+<a href="provenance.html#mysia"><text x="10" y="15" class="name">Mysia</text></a>
 <text x="10" y="32" class="dim">region · northwest Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">39.500, 27.800 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · Mentioned only · 1.2.10, 1.6.6</text></a>
 <text x="10" y="71">Ceramon Agora lies on its border; the Mysians</text>
 <text x="10" y="84">raid the King&#x27;s territory with impunity.</text>
-<text x="10" y="97" class="k">VII · The army passed here</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="97" class="k">VII · The army passed here · 7.8.1, 7.8.8</text></a>
 <text x="10" y="110">The final operations round Pergamum take place</text>
 <text x="10" y="123">in it.</text>
 </g>
@@ -2698,11 +2838,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Olympia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Olympia</text>
+<a href="provenance.html#olympia"><text x="10" y="15" class="name">Olympia</text></a>
 <text x="10" y="32" class="dim">sanctuary · Olympia, Greece</text>
 <text x="10" y="45" class="dim">37.638, 21.630 · secure site</text>
-<text x="10" y="58" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.3.7"><text x="10" y="58" class="k">V · Mentioned only · 5.3.7</text></a>
 <text x="10" y="71">Scillus lies on the road from Sparta to</text>
 <text x="10" y="84">Olympia, about twenty stades from the temple</text>
 <text x="10" y="97">of Zeus.</text>
@@ -2715,13 +2856,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Olynthus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Olynthus</text>
+<a href="provenance.html#olynthus"><text x="10" y="15" class="name">Olynthus</text></a>
 <text x="10" y="32" class="dim">city · Olynthos, Chalkidiki, Greece</text>
 <text x="10" y="45" class="dim">40.292, 23.343 · secure site</text>
-<text x="10" y="58" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · Troops from here · 1.2.6</text></a>
 <text x="10" y="71">Olynthians among the troops.</text>
-<text x="10" y="84" class="k">VII · Home of Episthenes of Olynthus</text>
+<a href="anabasis.html#7.4.5"><text x="10" y="84" class="k">VII · Home of Episthenes of Olynthus · 7.4.5</text></a>
 <text x="10" y="97">Who offers his life for the Thracian boy.</text>
 </g>
 </g>
@@ -2732,11 +2874,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Orchomenus (Arcadian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Orchomenus (Arcadian)</text>
+<a href="provenance.html#orchomenus_arcadia"><text x="10" y="15" class="name">Orchomenus (Arcadian)</text></a>
 <text x="10" y="32" class="dim">city · Orchomenos, Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.720, 22.300 · approximate</text>
-<text x="10" y="58" class="k">VI · Home of Cleanor</text>
+<a href="anabasis.html#6.4.22"><text x="10" y="58" class="k">VI · Home of Cleanor · 6.4.22</text></a>
 <text x="10" y="71">Orchomenian general, the eldest of the</text>
 <text x="10" y="84">commanders.</text>
 </g>
@@ -2748,14 +2891,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Paphlagonia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">Paphlagonia</text>
+<a href="provenance.html#paphlagonia"><text x="10" y="15" class="name">Paphlagonia</text></a>
 <text x="10" y="32" class="dim">region · Kastamonu/Sinop hinterland, Turkiye</text>
 <text x="10" y="45" class="dim">41.500, 33.500 · regional centre</text>
-<text x="10" y="58" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.5.10"><text x="10" y="58" class="k">V · Mentioned only · 5.5.10, 5.6.1</text></a>
 <text x="10" y="71">Corylas its ruler; its cavalry a reason not to</text>
 <text x="10" y="84">march overland.</text>
-<text x="10" y="97" class="k">VI · Mentioned only</text>
+<a href="anabasis.html#6.1.1"><text x="10" y="97" class="k">VI · Mentioned only · 6.1.1, 6.1.6</text></a>
 <text x="10" y="110">Paphlagonian envoys entertained at the feast</text>
 <text x="10" y="123">with the war dances.</text>
 </g>
@@ -2767,16 +2911,17 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Parrhasia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">Parrhasia</text>
+<a href="provenance.html#parrhasia"><text x="10" y="15" class="name">Parrhasia</text></a>
 <text x="10" y="32" class="dim">district · southwest Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.400, 21.900 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Xenias</text>
+<a href="anabasis.html#1.1.1"><text x="10" y="58" class="k">I · Home of Xenias · 1.1.1</text></a>
 <text x="10" y="71">Parrhasian Arcadian.</text>
-<text x="10" y="84" class="k">IV · Home of Callimachus</text>
+<a href="anabasis.html#4.1.19"><text x="10" y="84" class="k">IV · Home of Callimachus · 4.1.19, 4.7.6</text></a>
 <text x="10" y="97">Parrhasian captain, rival of Agasias on the</text>
 <text x="10" y="110">wall.</text>
-<text x="10" y="123" class="k">VI · Home of Arexion</text>
+<a href="anabasis.html#6.5.1"><text x="10" y="123" class="k">VI · Home of Arexion · 6.5.1</text></a>
 <text x="10" y="136">Parrhasian seer at Calpe.</text>
 </g>
 </g>
@@ -2787,11 +2932,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Phasis (Colchian)</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Phasis (Colchian)</text>
+<a href="provenance.html#phasis_colchis"><text x="10" y="15" class="name">Phasis (Colchian)</text></a>
 <text x="10" y="32" class="dim">river/city · Rioni river, Poti, Georgia</text>
 <text x="10" y="45" class="dim">42.140, 41.670 · approximate</text>
-<text x="10" y="58" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.6.36"><text x="10" y="58" class="k">V · Mentioned only · 5.6.36, 5.7.1</text></a>
 <text x="10" y="71">Where the descendants of Aeetes rule; proposed</text>
 <text x="10" y="84">as a destination by some of the soldiers.</text>
 </g>
@@ -2803,11 +2949,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Phlius</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Phlius</text>
+<a href="provenance.html#phlius"><text x="10" y="15" class="name">Phlius</text></a>
 <text x="10" y="32" class="dim">city · near Nemea, Corinthia, Greece</text>
 <text x="10" y="45" class="dim">37.850, 22.650 · approximate</text>
-<text x="10" y="58" class="k">VII · Home of Eucleides</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="58" class="k">VII · Home of Eucleides · 7.8.1</text></a>
 <text x="10" y="71">Phliasian seer, son of Cleagoras the painter,</text>
 <text x="10" y="84">who diagnoses Xenophon&#x27;s poverty by the omens.</text>
 </g>
@@ -2819,11 +2966,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Phoenicia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Phoenicia</text>
+<a href="provenance.html#phoenicia"><text x="10" y="15" class="name">Phoenicia</text></a>
 <text x="10" y="32" class="dim">region · Lebanese coast</text>
 <text x="10" y="45" class="dim">34.100, 35.600 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.4.3"><text x="10" y="58" class="k">I · Mentioned only · 1.4.3, 1.7.9</text></a>
 <text x="10" y="71">Myriandus is a Phoenician trading settlement;</text>
 <text x="10" y="84">Abrocomas is summoned from Phoenicia.</text>
 </g>
@@ -2835,11 +2983,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Pisidia</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Pisidia</text>
+<a href="provenance.html#pisidia"><text x="10" y="15" class="name">Pisidia</text></a>
 <text x="10" y="32" class="dim">region · Burdur/Isparta region, Turkiye</text>
 <text x="10" y="45" class="dim">37.400, 30.600 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Mentioned only · 1.1.9, 1.2.1</text></a>
 <text x="10" y="71">The cover story for the expedition: a punitive</text>
 <text x="10" y="84">campaign against the Pisidians.</text>
 </g>
@@ -2851,11 +3000,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Plain of Castolus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Plain of Castolus</text>
+<a href="provenance.html#castolus"><text x="10" y="15" class="name">Plain of Castolus</text></a>
 <text x="10" y="32" class="dim">plain · uncertain, Lydia, Turkiye</text>
 <text x="10" y="45" class="dim">38.550, 28.300 · reconstructed</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.1"><text x="10" y="58" class="k">I · Mentioned only · 1.1.1, 1.9.5</text></a>
 <text x="10" y="71">The mustering ground of the forces whose</text>
 <text x="10" y="84">command Cyrus holds.</text>
 </g>
@@ -2867,11 +3017,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Plataea</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Plataea</text>
+<a href="provenance.html#plataea"><text x="10" y="15" class="name">Plataea</text></a>
 <text x="10" y="32" class="dim">battlefield/city · Plataies, Boeotia, Greece</text>
 <text x="10" y="45" class="dim">38.218, 23.273 · secure site</text>
-<text x="10" y="58" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
 <text x="10" y="71">Cited among the ancestors&#x27; victories over the</text>
 <text x="10" y="84">Persians in Xenophon&#x27;s speech.</text>
 </g>
@@ -2883,11 +3034,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Rhodes</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Rhodes</text>
+<a href="provenance.html#rhodes"><text x="10" y="15" class="name">Rhodes</text></a>
 <text x="10" y="32" class="dim">island · Rhodes, Greece</text>
 <text x="10" y="45" class="dim">36.400, 28.200 · regional centre</text>
-<text x="10" y="58" class="k">III · Troops from here</text>
+<a href="anabasis.html#3.3.10"><text x="10" y="58" class="k">III · Troops from here · 3.3.10, 3.4.10, 3.5.4</text></a>
 <text x="10" y="71">The Rhodian slingers raised in the army, who</text>
 <text x="10" y="84">outrange the Persians; one Rhodian offers to</text>
 <text x="10" y="97">ferry the army across the Tigris on inflated</text>
@@ -2901,11 +3053,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Cydnus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Cydnus</text>
+<a href="provenance.html#cydnus_river"><text x="10" y="15" class="name">River Cydnus</text></a>
 <text x="10" y="32" class="dim">river · Berdan Cayi, Turkiye</text>
 <text x="10" y="45" class="dim">36.918, 34.892 · secure site</text>
-<text x="10" y="58" class="k">I · Beside the march</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="58" class="k">I · Beside the march · 1.2.21</text></a>
 <text x="10" y="71">Two plethra wide, flowing through the middle</text>
 <text x="10" y="84">of Tarsus.</text>
 </g>
@@ -2917,11 +3070,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">River Marsyas</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">River Marsyas</text>
+<a href="provenance.html#marsyas_river"><text x="10" y="15" class="name">River Marsyas</text></a>
 <text x="10" y="32" class="dim">river · stream at Dinar, Turkiye</text>
 <text x="10" y="45" class="dim">38.064, 30.165 · approximate</text>
-<text x="10" y="58" class="k">I · Beside the march</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="58" class="k">I · Beside the march · 1.2.6</text></a>
 <text x="10" y="71">Rises in the palace park at Celaenae and joins</text>
 <text x="10" y="84">the Maeander.</text>
 </g>
@@ -2933,11 +3087,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Salamis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Salamis</text>
+<a href="provenance.html#salamis"><text x="10" y="15" class="name">Salamis</text></a>
 <text x="10" y="32" class="dim">island/battlefield · Salamina, Greece</text>
 <text x="10" y="45" class="dim">37.964, 23.500 · secure site</text>
-<text x="10" y="58" class="k">III · Mentioned only</text>
+<a href="anabasis.html#3.2.11"><text x="10" y="58" class="k">III · Mentioned only · 3.2.11</text></a>
 <text x="10" y="71">Named with Marathon and Plataea among the</text>
 <text x="10" y="84">ancestors&#x27; victories over the King.</text>
 </g>
@@ -2949,11 +3104,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Samos</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="83" rx="2"/>
-<text x="10" y="15" class="name">Samos</text>
+<a href="provenance.html#samos"><text x="10" y="15" class="name">Samos</text></a>
 <text x="10" y="32" class="dim">island · Samos, Greece</text>
 <text x="10" y="45" class="dim">37.750, 26.900 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Gaulites</text>
+<a href="anabasis.html#1.7.4"><text x="10" y="58" class="k">I · Home of Gaulites · 1.7.4</text></a>
 <text x="10" y="71">Samian exile in Cyrus&#x27;s confidence.</text>
 </g>
 </g>
@@ -2964,11 +3120,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Scillus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Scillus</text>
+<a href="provenance.html#scillus"><text x="10" y="15" class="name">Scillus</text></a>
 <text x="10" y="32" class="dim">city/estate · near Olympia, Elis, Greece</text>
 <text x="10" y="45" class="dim">37.630, 21.650 · reconstructed</text>
-<text x="10" y="58" class="k">V · Mentioned only</text>
+<a href="anabasis.html#5.3.7"><text x="10" y="58" class="k">V · Mentioned only · 5.3.7</text></a>
 <text x="10" y="71">Xenophon&#x27;s estate in exile, where he founds</text>
 <text x="10" y="84">the temple and festival of Artemis with the</text>
 <text x="10" y="97">tithe money; the digression describing its</text>
@@ -2982,11 +3139,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Sicyon</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Sicyon</text>
+<a href="provenance.html#sicyon"><text x="10" y="15" class="name">Sicyon</text></a>
 <text x="10" y="32" class="dim">city · Sikyona, Greece</text>
 <text x="10" y="45" class="dim">37.983, 22.717 · secure site</text>
-<text x="10" y="58" class="k">III · Home of Soteridas</text>
+<a href="anabasis.html#3.4.39"><text x="10" y="58" class="k">III · Home of Soteridas · 3.4.39</text></a>
 <text x="10" y="71">Sicyonian who complains of Xenophon riding</text>
 <text x="10" y="84">while others walk.</text>
 </g>
@@ -2998,13 +3156,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Stymphalus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Stymphalus</text>
+<a href="provenance.html#stymphalus"><text x="10" y="15" class="name">Stymphalus</text></a>
 <text x="10" y="32" class="dim">city · Stymfalia, Corinthia, Greece</text>
 <text x="10" y="45" class="dim">37.867, 22.467 · approximate</text>
-<text x="10" y="58" class="k">I · Home of Sophaenetus</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Sophaenetus · 1.1.9</text></a>
 <text x="10" y="71">Arcadian general from Stymphalus.</text>
-<text x="10" y="84" class="k">III · Home of Agasias</text>
+<a href="anabasis.html#3.1.27"><text x="10" y="84" class="k">III · Home of Agasias · 3.1.27</text></a>
 <text x="10" y="97">Stymphalian captain, one of the boldest men in</text>
 <text x="10" y="110">the army.</text>
 </g>
@@ -3016,11 +3175,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Susa</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Susa</text>
+<a href="provenance.html#susa"><text x="10" y="15" class="name">Susa</text></a>
 <text x="10" y="32" class="dim">city · Shush, Iran</text>
 <text x="10" y="45" class="dim">32.190, 48.260 · secure site</text>
-<text x="10" y="58" class="k">II · Mentioned only</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="58" class="k">II · Mentioned only · 2.4.21</text></a>
 <text x="10" y="71">Royal capital; the King&#x27;s forces and</text>
 <text x="10" y="84">reinforcements come from there.</text>
 </g>
@@ -3032,12 +3192,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Temnos</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Temnos</text>
+<a href="provenance.html#temnos"><text x="10" y="15" class="name">Temnos</text></a>
 <text x="10" y="32" class="dim">Temenite</text>
 <text x="10" y="45" class="dim">city · near Menemen, Izmir Province, Turkiye</text>
 <text x="10" y="58" class="dim">38.800, 27.200 · reconstructed</text>
-<text x="10" y="71" class="k">IV · Home of Democrates</text>
+<a href="anabasis.html#4.4.12"><text x="10" y="71" class="k">IV · Home of Democrates · 4.4.12</text></a>
 <text x="10" y="84">Temnite scout, trusted for never lying about</text>
 <text x="10" y="97">what he saw.</text>
 </g>
@@ -3049,12 +3210,13 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Territory of the Odrysae</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
-<text x="10" y="15" class="name">Territory of the Odrysae</text>
+<a href="provenance.html#odrysae"><text x="10" y="15" class="name">Territory of the Odrysae</text></a>
 <text x="10" y="32" class="dim">Odrysians</text>
 <text x="10" y="45" class="dim">people/territory · central Thrace, Bulgaria</text>
 <text x="10" y="58" class="dim">42.000, 25.500 · regional centre</text>
-<text x="10" y="71" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.2.28"><text x="10" y="71" class="k">VII · Mentioned only · 7.2.28, 7.5.1</text></a>
 <text x="10" y="84">Seuthes&#x27; people; Teres&#x27; kingdom, from which</text>
 <text x="10" y="97">Maesades&#x27; district was lost.</text>
 </g>
@@ -3066,11 +3228,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Teuthrania</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Teuthrania</text>
+<a href="provenance.html#teuthrania"><text x="10" y="15" class="name">Teuthrania</text></a>
 <text x="10" y="32" class="dim">district · near Bergama, Turkiye</text>
 <text x="10" y="45" class="dim">38.980, 27.020 · reconstructed</text>
-<text x="10" y="58" class="k">II · Home of Procles</text>
+<a href="anabasis.html#2.1.1"><text x="10" y="58" class="k">II · Home of Procles · 2.1.1</text></a>
 <text x="10" y="71">Ruler of Teuthrania, descendant of Damaratus</text>
 <text x="10" y="84">the Laconian.</text>
 </g>
@@ -3082,15 +3245,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Aeolis</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<text x="10" y="15" class="name">The Aeolis</text>
+<a href="provenance.html#aeolis"><text x="10" y="15" class="name">The Aeolis</text></a>
 <text x="10" y="32" class="dim">Aeolid</text>
 <text x="10" y="45" class="dim">region · north Aegean coast, Turkiye</text>
 <text x="10" y="58" class="dim">39.000, 26.900 · regional centre</text>
-<text x="10" y="71" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1"><text x="10" y="71" class="k">I · Mentioned only · 1.1</text></a>
 <text x="10" y="84">Among the territories from which Cyrus draws</text>
 <text x="10" y="97">troops.</text>
-<text x="10" y="110" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.8"><text x="10" y="110" class="k">VII · Mentioned only · 7.8</text></a>
 <text x="10" y="123">The region of Gongylus&#x27;s and Procles&#x27;</text>
 <text x="10" y="136">holdings.</text>
 </g>
@@ -3102,14 +3266,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Chersonese</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">The Chersonese</text>
+<a href="provenance.html#chersonese"><text x="10" y="15" class="name">The Chersonese</text></a>
 <text x="10" y="32" class="dim">peninsula · Gallipoli peninsula, Turkiye</text>
 <text x="10" y="45" class="dim">40.300, 26.500 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Mentioned only · 1.1.5, 1.1.9, 1.3.1</text></a>
 <text x="10" y="71">Where Clearchus made war on the Thracians with</text>
 <text x="10" y="84">Cyrus&#x27;s money.</text>
-<text x="10" y="97" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.1.13"><text x="10" y="97" class="k">VII · Mentioned only · 7.1.13, 7.6.10</text></a>
 <text x="10" y="110">Aristarchus&#x27;s proposed destination for the</text>
 <text x="10" y="123">army.</text>
 </g>
@@ -3121,14 +3286,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Hellespont</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
-<text x="10" y="15" class="name">The Hellespont</text>
+<a href="provenance.html#hellespont"><text x="10" y="15" class="name">The Hellespont</text></a>
 <text x="10" y="32" class="dim">strait · Dardanelles, Turkiye</text>
 <text x="10" y="45" class="dim">40.200, 26.400 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Mentioned only · 1.1.9</text></a>
 <text x="10" y="71">Clearchus&#x27;s Thracian war is fought above it;</text>
 <text x="10" y="84">troops cross it to join Cyrus.</text>
-<text x="10" y="97" class="k">VII · Mentioned only</text>
+<a href="anabasis.html#7.2.3"><text x="10" y="97" class="k">VII · Mentioned only · 7.2.3</text></a>
 <text x="10" y="110">Anaxibius&#x27;s and Aristarchus&#x27;s authority in the</text>
 <text x="10" y="123">Hellespontine region.</text>
 </g>
@@ -3140,11 +3306,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">The Peloponnese</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">The Peloponnese</text>
+<a href="provenance.html#peloponnese"><text x="10" y="15" class="name">The Peloponnese</text></a>
 <text x="10" y="32" class="dim">region · southern Greece</text>
 <text x="10" y="45" class="dim">37.500, 22.300 · regional centre</text>
-<text x="10" y="58" class="k">I · Troops from here</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="58" class="k">I · Troops from here · 1.1.5, 1.4.1</text></a>
 <text x="10" y="71">Most of the mercenaries are Peloponnesian;</text>
 <text x="10" y="84">thirty-five ships come from there to Issus.</text>
 </g>
@@ -3156,14 +3323,15 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thebes</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
-<text x="10" y="15" class="name">Thebes</text>
+<a href="provenance.html#thebes"><text x="10" y="15" class="name">Thebes</text></a>
 <text x="10" y="32" class="dim">city · Thiva, Greece</text>
 <text x="10" y="45" class="dim">38.321, 23.318 · secure site</text>
-<text x="10" y="58" class="k">VII · Home of Coeratadas</text>
+<a href="anabasis.html#7.1.33"><text x="10" y="58" class="k">VII · Home of Coeratadas · 7.1.33</text></a>
 <text x="10" y="71">Theban who briefly takes command and resigns</text>
 <text x="10" y="84">when he cannot feed the army.</text>
-<text x="10" y="97" class="k">II · Mentioned only</text>
+<a href="anabasis.html#2.1.9"><text x="10" y="97" class="k">II · Mentioned only · 2.1.9</text></a>
 <text x="10" y="110">Proxenus&#x27;s Boeotian background.</text>
 </g>
 </g>
@@ -3174,17 +3342,18 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thessaly</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
-<text x="10" y="15" class="name">Thessaly</text>
+<a href="provenance.html#thessaly"><text x="10" y="15" class="name">Thessaly</text></a>
 <text x="10" y="32" class="dim">region · Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.500, 22.400 · regional centre</text>
-<text x="10" y="58" class="k">I · Home of Aristippus</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Home of Aristippus · 1.1.9</text></a>
 <text x="10" y="71">Thessalian, given money for mercenaries in his</text>
 <text x="10" y="84">faction war.</text>
-<text x="10" y="97" class="k">I · Home of Menon</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="97" class="k">I · Home of Menon · 1.2.6</text></a>
 <text x="10" y="110">Thessalian general, of Pharsalus, friend of</text>
 <text x="10" y="123">Aristippus.</text>
-<text x="10" y="136" class="k">V · Home of Boiscus</text>
+<a href="anabasis.html#5.8.21"><text x="10" y="136" class="k">V · Home of Boiscus · 5.8.21</text></a>
 <text x="10" y="149">Thessalian boxer.</text>
 </g>
 </g>
@@ -3195,17 +3364,18 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Thrace</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
-<text x="10" y="15" class="name">Thrace</text>
+<a href="provenance.html#thrace"><text x="10" y="15" class="name">Thrace</text></a>
 <text x="10" y="32" class="dim">region · Balkan Thrace and European Turkiye</text>
 <text x="10" y="45" class="dim">41.700, 26.300 · regional centre</text>
-<text x="10" y="58" class="k">I · Mentioned only</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="58" class="k">I · Mentioned only · 1.1.9, 1.3.1</text></a>
 <text x="10" y="71">Clearchus&#x27;s earlier war against the Thracians</text>
 <text x="10" y="84">above the Hellespont.</text>
-<text x="10" y="97" class="k">II · Home of Miltocythes</text>
+<a href="anabasis.html#2.2.3"><text x="10" y="97" class="k">II · Home of Miltocythes · 2.2.3</text></a>
 <text x="10" y="110">Thracian who deserts to the King with forty</text>
 <text x="10" y="123">horsemen.</text>
-<text x="10" y="136" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades</text>
+<a href="anabasis.html#7.1.1"><text x="10" y="136" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades · 7.1.1, 7.2.28</text></a>
 <text x="10" y="149">Odrysian Thracian dynasts.</text>
 </g>
 </g>
@@ -3216,11 +3386,12 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="lab" x="8" y="3.6">Zacynthus</text>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
 <rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
-<text x="10" y="15" class="name">Zacynthus</text>
+<a href="provenance.html#zacynthus"><text x="10" y="15" class="name">Zacynthus</text></a>
 <text x="10" y="32" class="dim">island · Zakynthos, Greece</text>
 <text x="10" y="45" class="dim">37.790, 20.900 · regional centre</text>
-<text x="10" y="58" class="k">II · Home of A Zacynthian soldier</text>
+<a href="anabasis.html#2.5"><text x="10" y="58" class="k">II · Home of A Zacynthian soldier · 2.5</text></a>
 <text x="10" y="71">Named among the troops in the settlement after</text>
 <text x="10" y="84">the generals&#x27; arrest.</text>
 </g>

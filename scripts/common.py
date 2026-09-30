@@ -407,10 +407,15 @@ def scan(document):
     return c.ids, c.hrefs
 
 
-def check_links(outputs):
+def check_links(outputs, virtual=None):
     """outputs: {filename: document text}. Every relative link in every document must
-    name an output that exists and, if it has a fragment, an id in it. Returns problems."""
+    name an output that exists and, if it has a fragment, an id in it. `virtual` maps an
+    output to fragments it answers without a static id: the interactive map selects the
+    place named in its hash in script, so its fragments are the place ids. Returns problems."""
     scanned = {name: scan(doc) for name, doc in outputs.items()}
+    for name, ids in (virtual or {}).items():
+        if name in scanned:
+            scanned[name] = (scanned[name][0] | set(ids), scanned[name][1])
     problems = []
     for name, (_, hrefs) in scanned.items():
         seen = set()

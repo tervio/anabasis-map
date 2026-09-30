@@ -85,6 +85,22 @@ sizes are in the SVG's own pixel space, so the picture scales as a whole.
 their colour tokens from the `:root` blocks of `src/map.template.html` at build time
 (`common.theme_css`), so there is one place to change a colour.
 
+**Place names in the text are linked by a curated index, not by guessing.**
+`data/name_index.json` says which surface forms are which place; the text page links
+exactly those, longest form first, case-sensitively, and resolves an ambiguous form
+("Phasis") by which candidate has a mention in that book, else leaves it unlinked and
+says so in `docs/NAME_REPORT.md`. Demonyms count as the place ("Trapezuntines",
+"Carduchians", "Kurds"); people do not, even when named for a place (Asidates is not
+his tower, Parysatis is not her villages). Fourteen places have no linked occurrence
+because the text never names them as such: the unnamed battlefield, the snow plain,
+Marathon and the rest of the `ref_note` list in `docs/STATUS.md`.
+
+**A link's target may be a hash the page handles.** The interactive map draws its
+markers in script, so `anabasis_map.html#trapezus` has no static `id`. The link check
+treats the dataset's place ids as that page's fragments and checks every other link
+against a real `id`. Six places lie outside the SVG's frame, so nothing links to them
+there; the provenance page says "outside the frame" instead.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are

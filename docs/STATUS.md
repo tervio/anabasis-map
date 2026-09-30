@@ -3,7 +3,7 @@
 Recovery point for the roadmap session (`docs/ROADMAP.md`). Updated at every step that
 finishes, skips or blocks something.
 
-Branch: `claude/loving-dijkstra-961un9`. PR: draft against `master` (see below).
+Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `master`.
 
 ## Done
 
@@ -83,9 +83,33 @@ Branch: `claude/loving-dijkstra-961un9`. PR: draft against `master` (see below).
     (Thessalian), Zacynthus, and (in Dakyns only) the Pyramus. The halisarna/Gorgion
     mention looks like an error for Procles. None of these were removed or reworded.
 
+- Wave 3: cross-links, all outputs.
+  - Map: `anabasis_map.html#<id>` selects the place on load and on `hashchange` and
+    brings it into view at the current zoom; selecting writes the hash (no history
+    entry); each mention's citations link to `anabasis.html#<anchor>` through a
+    citation-to-anchor table the build inlines (`meta.ref_anchors`); the place links to
+    `provenance.html#<id>` and, when inside its frame, to the SVG.
+  - SVG: tooltip mention labels link to the text, the name to provenance; an invisible
+    bridge keeps the tooltip open while the pointer moves from the marker onto it.
+  - Text: `scripts/seed_name_index.py` seeds `data/name_index.json` (393 forms, 313 of
+    them occurring in the text; 3 ambiguous forms resolved per occurrence by book).
+    `build_text.py` links every occurrence: 911 occurrences across 161 places, 0
+    ambiguous occurrences left unlinked. `docs/NAME_REPORT.md`, written by the build,
+    lists the 248 capitalised words that matched nothing (people, gods, Hellas and
+    Hellenes, sentence-initial words) and the 14 places with no linked occurrence
+    (all in the `ref_note` list above: the text never names them as such).
+  - Provenance page: links to the map, the SVG (or "outside the frame" for the six
+    places the SVG does not draw) and each mention's passage.
+  - `dist/index.html` links the four outputs with a sentence each.
+  - Validation: every link in every output is checked against a real `id`, or, for the
+    map, against the place ids its script answers to; every citation anchor the map
+    inlines is checked to exist in the text page. Browser checks (Playwright, not part
+    of the build) confirmed hash selection, zoom untouched, tooltip hover and links.
+  - Docs updated: README, DATA.md, DECISIONS.md, CLAUDE.md.
+
 ## In progress
 
-- Wave 3: cross-links.
+Nothing. Waves 1 to 3 are complete.
 
 ## Skipped
 

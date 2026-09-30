@@ -12,10 +12,11 @@ in `dist/` in a browser and it works.
 data/places.json            the dataset — the real work lives here
 data/anabasis_dakyns.json   the text, structured (generated from data/raw/pg1170.txt)
 data/provenance.json        per-place sourcing: Pleiades match, distance, method, reasoning
+data/name_index.json        surface forms of place names in the text -> place ids (seeded by script, hand-curated)
 data/geo.json               the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
-scripts/build.py            validates everything, builds every output, checks every link
+scripts/build.py            validates everything, builds every output and index.html, checks every link, writes docs/NAME_REPORT.md
 scripts/common.py           what the outputs share: projection, loading, validation, citations, link checking
 scripts/build_map.py        dist/anabasis_map.html   the interactive map
 scripts/build_text.py       dist/anabasis.html       the text
@@ -23,6 +24,7 @@ scripts/build_provenance.py dist/provenance.html     the provenance page
 scripts/build_svg.py        dist/anabasis_map.svg    the static map, CSS only, no script
 scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.json (offline; --download to refetch)
 scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
+scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth (network)
 requirements.txt            what fetch_geo.py needs (shapely); everything else needs nothing
 dist/                       the built outputs (committed, so the repo is usable without running anything)
@@ -31,6 +33,7 @@ docs/DECISIONS.md           why things are the way they are, and what is known t
 docs/SOURCES.md             the text, the gazetteer, the basemap: where everything came from
 docs/ROADMAP.md             the plan and the conventions every output shares
 docs/STATUS.md              what is done, in progress, skipped
+docs/NAME_REPORT.md         capitalised words in the text the name index did not link, for review (written by the build)
 CLAUDE.md                   context for Claude Code
 ```
 
@@ -70,7 +73,11 @@ The text is Project Gutenberg eBook #1170, H. G. Dakyns' translation, committed
 unchanged as `data/raw/pg1170.txt` and parsed by `scripts/fetch_text.py` into
 `data/anabasis_dakyns.json`. `dist/anabasis.html` shows it with the section numbers in
 the margin and an anchor on every one of them: `anabasis.html#4.7.21` is Book IV,
-chapter 7, section 21, where the sea is sighted.
+chapter 7, section 21, where the sea is sighted. Every place name in it links to the
+map (`data/name_index.json` says which words are which place), and every mention on
+the map links back to its passage, so `anabasis_map.html#trapezus` and
+`anabasis.html#4.8.22` are two ends of the same thread. `dist/index.html` links the four
+outputs.
 
 `data/provenance.json` records, for each place, the Pleiades entry that matches it by
 name and proximity, the distance between the two points, the method behind our
@@ -100,6 +107,10 @@ highlight a place.
 - A checkbox drops the 77 places he only refers to, leaving the march alone.
 - Pan and zoom are the viewer's; selecting a place never changes the zoom level, and
   only pans when the place is off-screen.
+- The hash names the selected place: `anabasis_map.html#trapezus` opens on Trapezus,
+  and selecting a place writes its id to the hash without adding a history entry.
+- Each mention's citations link to the passage in the text; each place links to its
+  provenance entry and to the SVG map.
 
 ## The state of the data
 

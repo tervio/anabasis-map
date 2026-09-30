@@ -14,6 +14,7 @@ Importable (build(ctx) returns the page) and runnable on its own:
 import collections
 import sys
 
+import build_svg
 import common
 from common import esc
 
@@ -100,6 +101,7 @@ def build(ctx):
     places = common.in_page_order(ctx.places["places"])
     route_len = len(common.route_of(ctx.places["places"]))
     cross = getattr(ctx, "cross_links", False)   # Wave 3: links to the map and the text
+    on_svg = build_svg.drawn_ids(ctx) if cross else set()
 
     by_method = collections.Counter(e["method"] for e in entries.values())
     matched = [e for e in entries.values() if e.get("pleiades")]
@@ -155,8 +157,9 @@ def build(ctx):
                      f'<p class="txt">{esc(m["detail"])}</p></li>')
         h.append("</ul></div>")
         if cross:
-            h.append(f'<p class="links"><a href="{common.OUTPUTS["map"]}#{p["id"]}">On the map</a>'
-                     f'<a href="{common.OUTPUTS["svg"]}#{p["id"]}">On the SVG map</a></p>')
+            svg = (f'<a href="{common.OUTPUTS["svg"]}#{p["id"]}">On the SVG map</a>' if p["id"] in on_svg
+                   else '<span>Outside the SVG map\'s frame</span>')
+            h.append(f'<p class="links"><a href="{common.OUTPUTS["map"]}#{p["id"]}">On the map</a>{svg}</p>')
         h.append("</section>")
         body.append("\n".join(h))
 
@@ -196,6 +199,7 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <span>median distance <b>{median:.1f} km</b></span>
 {"".join(f'<span><b>{by_method[k]}</b> {METHOD[k]}</span>' for k in METHOD if by_method.get(k))}
 </div>
+{('<p class="links"><a href="' + common.OUTPUTS["map"] + '">The interactive map</a><a href="' + common.OUTPUTS["text"] + '">The text</a><a href="' + common.OUTPUTS["svg"] + '">The map as an SVG</a><a href="' + common.OUTPUTS["index"] + '">About this set</a></p>') if cross else ''}
 <p class="attempts">Compiled {esc(meta.get("compiled", ""))}, Pleiades from {esc(meta.get("pleiades_snapshot") or "no source")}. Sources tried, in order:</p>
 <ul class="attempts">{attempts}</ul>
 </header>

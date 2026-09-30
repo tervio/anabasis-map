@@ -1,10 +1,10 @@
 # The dataset
 
-Four data files. `data/places.json` is the substance and is edited by hand;
-`data/anabasis_dakyns.json` is the text, generated; `data/provenance.json` is seeded by
-script and then curated by hand; `data/geo.json` is the basemap, generated and never
-touched. This file describes the first three (the basemap describes itself in its
-`meta` block).
+Five data files. `data/places.json` is the substance and is edited by hand;
+`data/anabasis_dakyns.json` is the text, generated; `data/provenance.json` and
+`data/name_index.json` are seeded by script and then curated by hand; `data/geo.json`
+is the basemap, generated and never touched. This file describes the first four (the
+basemap describes itself in its `meta` block).
 
 ## places.json
 
@@ -141,3 +141,20 @@ only until the script is re-run, so put lasting decisions into the script's
 failed, the licence line, the matching rules, and `counts`. Coordinates in
 `places.json` are never changed by any of this; `distance_km` is the discrepancy,
 recorded for a human to judge.
+
+## name_index.json
+
+`{meta, forms{}, ambiguous{}, ignore[]}`. Seeded by `scripts/seed_name_index.py` from
+the names, the alt_names and the capitalised words of the text; hand edits survive only
+until it is re-seeded, so lasting decisions go into the script's `EXTRA` and
+`NOT_FORMS` tables.
+
+| key | what |
+| --- | --- |
+| `forms` | a surface form as Dakyns' text has it (`Trapezuntines`, `wall of Media`, `Kurds`) mapped to one place id. Matched case-sensitively at word boundaries, longest form first. |
+| `ambiguous` | a form claimed by several places (`Phasis`). The text page resolves each occurrence to the one candidate with a mention in that book, and otherwise leaves it unlinked and reports it. |
+| `ignore` | capitalised words that are not places, kept out of `docs/NAME_REPORT.md`. Empty when seeded: the report is what a human reads to fill it. |
+
+The build checks that every id is a place and that no form is both plain and
+ambiguous. `docs/NAME_REPORT.md`, rewritten by every build, lists what the index did
+not catch.

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The march of the Ten Thousand</title>
+<meta name="description" content="Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, a static SVG map, and the provenance of every coordinate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
+  --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
+  --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
+  --sea-label:#1E4A58; --lake:#10303C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="dark"]){}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
+    --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+    --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
+    --sea-label:#C3D3D3; --lake:#D3E2E4;
+  }
+}
+:root[data-theme="light"]{
+  --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
+  --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+  --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
+  --sea-label:#C3D3D3; --lake:#D3E2E4;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:680px;margin:0 auto;padding:56px 24px 96px}
+h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 10px}
+p.lede{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--edge);padding:18px 0}
+li a.t{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+li a.t:hover{color:var(--coast)}
+li p{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}
+li code{font-size:13px;color:var(--ink-dim)}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}
+.foot a{color:var(--coast);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>The march of the Ten Thousand</h1>
+<p class="lede">Xenophon's <i>Anabasis</i> as places: 176 of them, 99 on the line of march from Sardis to Pergamum, 241 mentions, every one cited to the text. Four views of one dataset, each a single file.</p>
+<ul>
+<li><a class="t" href="anabasis_map.html">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. <code>anabasis_map.html#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 424 paragraphs and 274 section numbers anchored, 157 footnotes, and every place name linked to the map. <code>anabasis.html#4.7.21</code> is the sea sighted.</p></li>
+<li><a class="t" href="anabasis_map.svg">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>anabasis_map.svg#trapezus</code> to highlight a place.</p></li>
+<li><a class="t" href="provenance.html">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match (148 of 176), the distance between the two points, and the reasoning; nothing was moved to fit.</p></li>
+</ul>
+<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+</div>
+</body>
+</html>
