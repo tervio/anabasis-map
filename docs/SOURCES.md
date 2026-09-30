@@ -36,13 +36,27 @@ reconcile the `high` and `medium` entries against Pleiades (pleiades.stoa.org), 
 carries stable URIs, and record the Pleiades id per place. That is a well-defined future
 task and would materially improve the dataset.
 
-## Coastlines and rivers
+## Coastlines, rivers and lakes
 
-Hand-drawn `[lon, lat]` arrays in `src/map.template.html` (`COASTS`, `RIVERS`). Drawn
-from memory as an orientation aid, not derived from any dataset. Not suitable for
-measurement. The replacement path is Natural Earth 1:50m physical vectors
-(naturalearthdata.com, public domain), clipped to roughly 25–48°E and 30–43°N,
-simplified, and baked into the template at build time.
+**Natural Earth**, version 5.1.2, 1:10m physical vectors. Public domain: Natural Earth
+places no restriction on use or attribution (naturalearthdata.com/about/terms-of-use).
+
+- Layers: `ne_10m_coastline`, `ne_10m_rivers_lake_centerlines`, `ne_10m_lakes`.
+- Fetched as GeoJSON from the project's GitHub mirror at the `v5.1.2` release tag,
+  `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/`,
+  by `scripts/fetch_geo.py`, and not from naturalearthdata.com, which is not always
+  reachable.
+- Processed: clipped to 19–49°E, 29–46°N; simplified with Douglas-Peucker at 0.015° in
+  the page's projected space (topology preserved); rounded to three decimals; pieces
+  under 0.06° across dropped. Reservoirs (`featurecla = Reservoir`) and the Suez,
+  Ismailiya and Gharraf canals and the Hindiyah channel are excluded as modern works.
+- Result: `data/geo.json`, whose `meta` block repeats all of the above so the file
+  describes its own provenance. About 4,500 vertices in all.
+
+The basemap is the modern shoreline and modern river courses. Where those differ from
+the geography of 401 BC (the silted gulfs of the Maeander and Cayster, the Cilician
+deltas, the lower Mesopotamian rivers), `docs/DECISIONS.md` says so. Not suitable for
+measurement: a coast simplified at 1.5 km is an orientation aid.
 
 ## Worth consulting for the next pass
 
@@ -50,6 +64,7 @@ simplified, and baked into the template at build time.
   for a sourced version of this dataset.
 - **The Barrington Atlas of the Greek and Roman World** — the standard cartographic
   reference, including for the disputed Armenian and Pontic stretches.
-- **Natural Earth** — public-domain basemap vectors.
+- **Natural Earth** — already the basemap; its `ne_10m_ocean` and land polygons would
+  allow a filled sea, and later releases may add rivers this box lacks.
 - Commentaries on the *Anabasis* for the route arguments, particularly the Carduchian
   passage, the location of Theches, and the crossing points on the upper Euphrates.

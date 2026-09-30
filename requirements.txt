@@ -1,0 +1,2 @@
+# Only scripts/fetch_geo.py needs this. scripts/build.py runs on the standard library.
+shapely>=2.0

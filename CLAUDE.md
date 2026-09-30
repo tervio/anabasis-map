@@ -9,14 +9,24 @@ is the substance of the project; the page is a viewer for it.
 
 **Never hand-edit `dist/anabasis_map.html`.** It is generated. Edit `src/map.template.html`
 or `data/places.json` and run `python3 scripts/build.py`. The template holds exactly one
-`__DATA__` placeholder, inside a `<script type="application/json" id="data">` tag.
+`__DATA__` placeholder and exactly one `__GEO__` placeholder, each inside its own
+`<script type="application/json">` tag.
+
+**Never hand-edit `data/geo.json` either.** It is the Natural Earth basemap, produced by
+`python3 scripts/fetch_geo.py` (network, shapely) and committed so that the build stays
+offline. To change the box, tolerance or exclusions, change the constants at the top of
+that script and re-run it; the file's `meta` block records what it was made with.
 
 **Run the build before saying you're done.** It validates as well as builds, and it
 rewrites `meta.counts` so the numbers in the file can't drift from the data.
 
 **Keep the page self-contained.** One HTML file, no bundler, no framework, no runtime
-fetch, no local storage. The only external request is the Google Fonts stylesheet. If a
-change would require a dependency, say so before adding it.
+fetch, no local storage. The only external request is the Google Fonts stylesheet.
+
+**Dependencies.** The page has none. Python packages that are free and pip-installable
+are fine in `scripts/fetch_geo.py` (list them in `requirements.txt`); keep
+`scripts/build.py` on the standard library so a plain rebuild needs only `python3`.
+The rule is that the map stays replicable with free software.
 
 **Don't invent coordinates or mentions.** Every place in the dataset is a name Xenophon
 actually writes; every mention paraphrases something in the text. If you can't source it,
@@ -55,7 +65,9 @@ Mention kinds: `route`, `route_nearby`, `person_origin`, `contingent_origin`, `r
 order:
 
 - **Projection** — equirectangular, standard parallel 38°N. `px(lon)`, `py(lat)`.
-- **`COASTS` / `RIVERS` / `SEAS`** — hand-drawn `[lon, lat]` guides. Not survey data.
+- **`GEO`** — the inlined basemap: `coasts` (polylines), `rivers` and `lakes` (named,
+  with `pts`), all `[lon, lat]`. Drawn into `scene` as rivers, then lakes, then coasts.
+- **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
 - **`ANCHORS`** — ids whose labels show at every zoom.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, route path);
   `overlay` is untransformed, and markers and labels get their positions computed in
@@ -79,8 +91,14 @@ order:
 
 - The desert leg (Corsote → Pylae → Wall of Media) and the Armenian rivers are the least
   certain parts of the route. Don't tidy them into false precision.
-- Coastlines are drawn from memory and are good enough to orient by, not to measure
-  against. Replacing them with real Natural Earth data is a reasonable future task and
-  would need a network fetch at build time, not at view time.
+- The basemap is Natural Earth 1:10m simplified at 0.015°: good to orient by, not to
+  measure against. It is also modern geography. Miletus and Ephesus sit inland of the
+  drawn coast because their gulfs have silted; that is correct, not a data error.
+- Natural Earth has no line for several rivers Xenophon names (Cydnus, Sarus, Chalus,
+  Zab, Centrites, Teleboas, Harpasus, Colchian Phasis). Their river places stand with no
+  river under them. Don't move the places to the nearest line; it is a different river.
+  `docs/DECISIONS.md` lists the offsets.
+- Modern reservoirs and canals are filtered out in `fetch_geo.py`. If a new Natural Earth
+  release adds more, extend the exclusion lists there rather than editing `geo.json`.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset
   says so in `meta.notes`.

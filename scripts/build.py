@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build dist/anabasis_map.html by inlining data/places.json into src/map.template.html.
+"""Build dist/anabasis_map.html by inlining data/places.json and data/geo.json into
+src/map.template.html.
 
 The page is deliberately a single self-contained file: no bundler, no runtime
 fetch, no network at view time (the only external request is the Google Fonts
-stylesheet). Run this after any edit to either the template or the data.
+stylesheet). Run this after any edit to the template or either data file.
+data/geo.json is produced by scripts/fetch_geo.py and committed; this script never
+touches the network.
 
     python3 scripts/build.py          # build
     python3 scripts/build.py --check  # validate data only, write nothing
@@ -17,6 +20,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "places.json"
+GEO = ROOT / "data" / "geo.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 OUT = ROOT / "dist" / "anabasis_map.html"
 
@@ -67,6 +71,37 @@ def validate(doc):
     return problems
 
 
+def validate_geo(geo):
+    """Return a list of problems with data/geo.json. Structure and range only: the
+    geometry itself comes from Natural Earth and is not second-guessed here."""
+    problems = []
+    meta = geo.get("meta", {})
+    bbox = meta.get("bbox")
+    if not (isinstance(bbox, list) and len(bbox) == 4):
+        problems.append("meta.bbox missing or malformed")
+        bbox = [-180, -90, 180, 90]
+    x0, y0, x1, y1 = bbox
+    layers = (("coasts", lambda c: c), ("rivers", lambda r: r["pts"]), ("lakes", lambda l: l["pts"]))
+    for key, pts_of in layers:
+        items = geo.get(key)
+        if not isinstance(items, list) or not items:
+            problems.append(f"{key}: missing or empty")
+            continue
+        for i, item in enumerate(items):
+            try:
+                pts = pts_of(item)
+            except (KeyError, TypeError):
+                problems.append(f"{key}[{i}]: malformed entry")
+                continue
+            if len(pts) < (3 if key == "lakes" else 2):
+                problems.append(f"{key}[{i}]: too few vertices ({len(pts)})")
+            for lon, lat in pts:
+                if not (x0 - 1e-9 <= lon <= x1 + 1e-9 and y0 - 1e-9 <= lat <= y1 + 1e-9):
+                    problems.append(f"{key}[{i}]: vertex outside bbox ({lon}, {lat})")
+                    break
+    return problems
+
+
 def counts(doc):
     places = doc["places"]
     kinds = collections.Counter(m["kind"] for p in places for m in p["mentions"])
@@ -95,29 +130,44 @@ def main():
             print("  -", p, file=sys.stderr)
         return 1
 
+    geo = json.loads(GEO.read_text())
+    problems = validate_geo(geo)
+    if problems:
+        print(f"{len(problems)} problem(s) in {GEO.name}:", file=sys.stderr)
+        for p in problems:
+            print("  -", p, file=sys.stderr)
+        return 1
+
     # keep meta.counts honest on every build
     doc["meta"]["counts"] = counts(doc)
     raw = json.dumps(doc, ensure_ascii=False, indent=2)
     DATA.write_text(raw + "\n")
+    # the basemap is inlined compactly: it is bulk, not something anyone reads in the page
+    geo_raw = json.dumps(geo, ensure_ascii=False, separators=(",", ":"))
 
     if args.check:
         print("data ok:", json.dumps(doc["meta"]["counts"]))
+        print("geo ok:", json.dumps(geo["meta"]["counts"]))
         return 0
 
     tpl = TEMPLATE.read_text()
-    if tpl.count("__DATA__") != 1:
-        print("template must contain exactly one __DATA__ placeholder", file=sys.stderr)
-        return 1
-    if "</script" in raw.lower():
-        print("data contains a </script sequence and cannot be inlined safely", file=sys.stderr)
-        return 1
+    for slot in ("__DATA__", "__GEO__"):
+        if tpl.count(slot) != 1:
+            print(f"template must contain exactly one {slot} placeholder", file=sys.stderr)
+            return 1
+    for name, text in ((DATA.name, raw), (GEO.name, geo_raw)):
+        if "</script" in text.lower():
+            print(f"{name} contains a </script sequence and cannot be inlined safely", file=sys.stderr)
+            return 1
 
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(tpl.replace("__DATA__", raw))
+    OUT.write_text(tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw))
     c = doc["meta"]["counts"]
+    g = geo["meta"]["counts"]
     print(f"built {OUT.relative_to(ROOT)}  "
-          f"{len(OUT.read_text()) // 1024} KB  "
-          f"{c['places_total']} places, {c['on_route']} on route")
+          f"{OUT.stat().st_size // 1024} KB  "
+          f"{c['places_total']} places, {c['on_route']} on route; "
+          f"basemap {g['coast_vertices'] + g['river_vertices'] + g['lake_vertices']} vertices")
     return 0
 
 

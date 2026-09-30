@@ -14,7 +14,31 @@ built `dist/` — and the build keeps them identical.
 **Equirectangular projection, standard parallel 38°N.** The theatre spans 27° of
 longitude and 16° of latitude in the mid-latitudes; a conic would be more correct and
 would complicate every coordinate transform in the file for a difference you cannot see
-at this scale. Revisit only if the map gains real basemap data.
+at this scale. The arrival of real basemap data was the moment to revisit this, and the
+answer was to keep it: with the Natural Earth coast in place, every securely located
+coastal city in the dataset (Sinope, Trapezus, Byzantium, Chalcedon, Heraclea and the
+rest) lands within about 2 km of the shoreline, which is as good a check on the
+projection as the data allows.
+
+**The basemap is Natural Earth, fetched once and committed.** `scripts/fetch_geo.py`
+downloads the 1:10m coastline, river and lake layers from a pinned release tag of the
+Natural Earth GitHub mirror, clips them to 19–49°E, 29–46°N, simplifies them with
+Douglas-Peucker at 0.015° (about 1.5 km, or 1.5 units of the page's coordinate space)
+and writes `data/geo.json`. That file is committed, so `scripts/build.py` stays offline
+and standard-library only; the fetch script is the one place a third-party package
+(shapely) is allowed. The box is wider than the march because the text keeps naming the
+Greek mainland, Cyprus, Egypt and the head of the Persian Gulf, and a viewer who zooms
+out to find Athens should find a coast under it. Anything outside the box, Syracuse and
+the far Persian places among them, floats without one. The 1:10m data was chosen over
+1:50m because at 0.015° it simplifies to the same order of size while keeping the
+Aegean islands and the Cilician and Pontic coasts recognisable; the whole basemap is
+about 4,500 vertices and 70 KB.
+
+**Modern reservoirs and canals are dropped.** Natural Earth records the hydrography of
+today. Keban, Atatürk, Assad, Tharthar and the other reservoirs on the Euphrates and
+Tigris, and the Suez, Ismailiya and Gharraf canals, are excluded in `fetch_geo.py` by
+feature class and by name. The river centrelines that run through the excluded
+reservoirs are kept, so the rivers stay continuous.
 
 **Markers live in an untransformed overlay.** Their screen positions are computed in JS
 on every draw rather than inheriting the zoom transform. This keeps dots and labels a
@@ -44,11 +68,32 @@ one reading among several.
 book and nobody knows where it happened. Candidates for Theches run along the Pontic
 range from Madur Dağı eastward. The point here is indicative.
 
-**Coastlines and rivers.** Hand-drawn `[lon, lat]` arrays in the template, written from
-memory because the build environment had no network access. Accurate enough to orient
-by, not to measure against. Replacing them with Natural Earth 1:50m coastline data,
-clipped to the theatre and simplified, is the obvious improvement — fetched at build
-time and baked in, so the page stays self-contained.
+**The basemap is modern geography.** Natural Earth draws the shoreline and river
+courses of today, and in this theatre they have moved since 401 BC. The Maeander and
+Cayster have silted their gulfs: Miletus and Ephesus, harbours in Xenophon's time, sit
+6–7 km inland of the drawn coast. The Cilician deltas have grown, the lower Euphrates
+and Tigris have shifted their beds, and the head of the Persian Gulf was further north.
+None of this is corrected for. It is a background, not a reconstruction.
+
+**Rivers Natural Earth does not have.** The 1:10m river layer carries the Maeander,
+Euphrates (as Fırat and Al Furat), Tigris (as Dicle), Murat, Aras, Kızılırmak, Sakarya,
+Kelkit, Ceyhan and Jordan in this box, and not much else that Xenophon names. The
+Cydnus, Sarus (Psarus), Carsus, Chalus, Great Zab (Zapatas), Centrites, Teleboas,
+Harpasus and Colchian Phasis are absent, and the river places for them stand on their
+own, with no line under them. The nearest drawn line to each is a different river
+(Ceyhan, Al Furat, Tigris, Dicle, Murat, Fırat, Kuban), between 12 and 130 km away, and that is
+what a viewer at high zoom will see. The points were not moved: the coordinates are
+the crossing points argued from the text, and the basemap's gaps are the basemap's.
+
+**River places that sit off their line.** Where Natural Earth does carry the river, the
+dataset's point is within a few km of it: Maeander 2 km, Marsyas 2 km, Pyramus 1 km,
+Euphrates at Thapsacus 2 km, Araxes 3 km, Mascas 2 km, Tigris 4 km, Physcus 5 km,
+Dardas 6 km. The three furthest are tributary mouths against the main stream, which is
+the expected geometry. Two look wrong at zoom and are recorded rather than fixed:
+`euphrates_sources` is 26 km from the Murat line, and `phasis_river_armenia` is 24 km
+from the Fırat with the Aras (its usual identification) nowhere nearby, because both are
+`low` confidence points on a stretch where the identification itself is disputed. Nudging
+either onto a line would be lending a guess the authority of the basemap.
 
 **Cunaxa.** Xenophon never names the battlefield. The name comes from Plutarch,
 *Artaxerxes* 8. The dataset uses it as a label with a note, because "the battlefield" is
