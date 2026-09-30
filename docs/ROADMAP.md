@@ -212,6 +212,12 @@ the Persian Gulf and the lower Tigris and Euphrates have changed more since 400 
 anywhere else on the map. The map must show the best estimate of the geography of about
 400 BC there, **drawn as the coast**, not as an overlay.
 
+**Decision (owner, 2026-09-30): follow Geyer and Sauvage 2020, their coastline for
+700–300 BC.** It is the yellow line on de Graauw's synthesis map and the feature named
+`Ancient coastline 700-300 BC` in `data/raw/gulf_delta_geyer_sauvage_2020_degraauw.geojson`.
+The other three coastlines in that file (4000, 2000–1800, 1500–800 BC) are earlier
+states and are not drawn.
+
 - **Rendering rule.** The c. 400 BC coastline renders exactly like every other coastline
   on the map: same token, same weight. The modern coastline, where it differs, is drawn
   as a thin dotted line, unobtrusive, so a reader can see what changed without the
