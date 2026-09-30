@@ -46,7 +46,7 @@ def main():
     ctx = common.load_context()
     ok = True
     ok &= report(common.TEXT.name, common.validate_text(ctx.text))
-    ok &= report(common.PLACES.name, common.validate_places(ctx.places, ctx.text_index))
+    ok &= report(common.PLACES.name, common.validate_places(ctx.places, ctx.text_index, refs_required=True))
     ok &= report(common.GEO.name, common.validate_geo(ctx.geo))
     if ctx.provenance is None:
         ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])

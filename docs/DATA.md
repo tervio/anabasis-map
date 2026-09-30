@@ -55,6 +55,8 @@ The hollow ring is the honest signal: it says "this is where the argument puts i
 | `book` | yes | 1–7 |
 | `detail` | yes | a short paraphrase of what the text says. Not a quotation. |
 | `person` | only on origin kinds | the named individual or individuals |
+| `refs` | yes | non-empty list of citations, `book.chapter.section` or `book.chapter`, each in the mention's book and each resolving in the text (see below) |
+| `ref_note` | when a citation is chapter-level; optional otherwise | why the passage could not be cited by section, or in what way the text falls short of the mention (a name Xenophon does not use, a detail from another work) |
 
 | kind | meaning |
 | --- | --- |
@@ -63,6 +65,15 @@ The hollow ring is the honest signal: it says "this is where the argument puts i
 | `person_origin` | a named individual is identified as being from here |
 | `contingent_origin` | a body of troops, ships or allies comes from here |
 | `referenced` | named in narrative, speech or digression, with the army elsewhere |
+
+A citation names the section printed in the margin where the passage begins, as
+`scripts/common.py` resolves it: `1.2.6` lands on the anchor of the greatest marked
+section of I.2 not above 6. Where a paragraph carries no number the citation is the last
+number in force before it. A mention may cite several passages. Where the text has no
+passage to cite, the citation is the chapter (`"1.8"`) and `ref_note` says why; where a
+section can be cited but the text does not actually say what the mention says (Marathon
+is never named; Taurus is "the mountains"), the section is cited and `ref_note` records
+the gap. `docs/STATUS.md` lists every such note.
 
 A place can carry several mentions of different kinds. Trapezus is both a stage of the
 march and the home of Timesitheus. Lacedaemon carries eight origin records and nothing
@@ -76,8 +87,8 @@ else.
 - `coord_confidence` one of the four
 - every place has at least one mention
 - every mention has a known kind, a book in 1–7, and a non-empty detail
-- a mention's `refs`, when present, is a non-empty list of citations in the mention's
-  book, each of which resolves in the text (`refs` becomes required in Wave 2)
+- every mention has `refs`, a non-empty list of well-formed citations in the mention's
+  book, each of which resolves in the text; a chapter-level citation has a `ref_note`
 
 ### Working with it elsewhere
 

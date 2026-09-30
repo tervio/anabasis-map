@@ -52,11 +52,38 @@ Branch: `claude/loving-dijkstra-961un9`. PR: draft against `master` (see below).
 - Wave 1 docs: README, DATA.md, DECISIONS.md, SOURCES.md, CLAUDE.md and the roadmap's
   anchor convention updated to match what exists.
 
+- Wave 2: `refs` on every mention. All 241 mentions now cite their passage (321
+  citations in all); every citation is checked by the build to be well-formed, in the
+  mention's book, and to resolve to an anchor in the text (`refs_required=True`). Each
+  section number was computed from the text by a chapter-and-phrase lookup, not typed
+  in. Dakyns' spellings added to `alt_names` where they differ (Selybria, Adramytium,
+  Larissa, Pergamus, Great Phrygia, Lusia, Maronea, Aeolid, Issi, Chalcedonia, Calpe
+  Haven, Asiatic Thrace) and the forms Dakyns uses for peoples whose place name never
+  appears as such (Carduchians and Kurds, Phasianians, Taochians, Scythenians,
+  Tibarenians, Mossynoecians, Colchians, Thynians, Odrysians, Dolopes, Aenianes,
+  Millet-eating Thracians, Temenite, Arcarnanian). `docs/DATA.md` updated.
+  - **Book numbers corrected** (the passage the mention paraphrases is plainly in
+    another book; the detail was left as written): Susa and Ecbatana 1 → 2 (2.4.25);
+    Larisa (Thessalian) 2 → 1 (1.1.10); Dolopia, Aenis, Olynthus contingents 2 → 1
+    (1.2.6); Egypt's troops in the King's line 2 → 1 (1.8.9); Parrhasia's Callimachus
+    and Methydrium's Aristonymus 3 → 4.
+  - **Chapter-level citations with `ref_note`** (the passage could not be found): the
+    battlefield of Cunaxa (1.8, never named); Cilician warships at Issus (1.4, not in
+    Dakyns); the Aeolis in Book I (1.1) and Book VII (7.8); a Zacynthian soldier (2.5,
+    no Zacynthian anywhere in the text); Gambrium (7.8, from Hellenica III.1.6).
+  - **Section-level citations with `ref_note`** (the passage exists but the text does
+    not say quite what the mention says): Taurus ("the mountains", 1.2.21); the Pyramus
+    (omitted by Dakyns, 1.4.1); Larisa of Aristippus (Dakyns' footnote, 1.1.9);
+    Marathon, Salamis, Plataea (victories recalled, battlefields unnamed, 3.2.11);
+    Assyria at Larissa and Mespila ("the Medes", 3.4.3); Democrates "a Temenite"
+    (4.4.12); Cleanor "the Arcadian" in Book VI (6.4.22); Gorgion attached to Halisarna
+    where Dakyns has Procles (7.8.14).
+  - **For a human**: the places Xenophon does not name in the Anabasis in Dakyns' text
+    are Marathon, Salamis, Plataea, Gambrium and Palaegambrium, the Taurus, Larisa
+    (Thessalian), Zacynthus, and (in Dakyns only) the Pyramus. The halisarna/Gorgion
+    mention looks like an error for Procles. None of these were removed or reworded.
+
 ## In progress
-
-- Wave 2: `refs` on every mention.
-
-## Not started
 
 - Wave 3: cross-links.
 

@@ -45,10 +45,13 @@ are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`); 
 standard library so a plain rebuild needs only `python3`.
 The rule is that the map stays replicable with free software.
 
-**Don't invent coordinates or mentions.** Every place in the dataset is a name Xenophon
-actually writes; every mention paraphrases something in the text. If you can't source it,
-leave it out and say the gap exists. Where a location is disputed, that goes in
-`coord_confidence`, not into a more confident-looking number.
+**Don't invent coordinates or mentions.** Every place in the dataset is meant to be a
+name Xenophon actually writes and every mention to paraphrase something in the text;
+where that is not so (Marathon, Gambrium, the Taurus), the mention's `ref_note` says so
+and `docs/STATUS.md` lists it. If you can't source it, leave it out and say the gap
+exists. Where a location is disputed, that goes in `coord_confidence`, not into a more
+confident-looking number. Every mention cites its passage in `refs`; find the passage
+in `data/anabasis_dakyns.json` and cite the section mark in force there.
 
 **Don't quote the translations at length.** The `detail` strings are short paraphrases
 on purpose, and should stay that way. The one place the translation appears in full is
@@ -73,7 +76,8 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
   "coord_confidence": "high",    // high | medium | low | region
   "route_sequence": 66,          // 1..99 position on the march, or null
   "mentions": [                  // at least one
-    {"kind": "route", "book": 4, "detail": "...", "person": "..."}  // person only on *_origin
+    {"kind": "route", "book": 4, "detail": "...", "person": "...",   // person only on *_origin
+     "refs": ["4.8.22"], "ref_note": "..."}   // refs required; ref_note only where the text falls short
   ]
 }
 ```
