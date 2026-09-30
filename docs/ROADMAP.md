@@ -27,13 +27,21 @@ same projection, same basemap, same route, same markers.
 ### Citations and anchors
 
 - A **citation** is `book.chapter.section`, e.g. `1.2.6`, the standard reference form.
-- The text page anchors **every paragraph** with the citation of the section at which
-  it begins: `<p id="1.2.6">`. The Gutenberg text prints that section number in the
-  margin at the start of each paragraph, so anchors are paragraph-precise, not
-  section-precise. Chapters get `id="1.2"`, books `id="1"`.
-- A citation **resolves** to the paragraph of that chapter whose starting section is the
-  greatest one not above the cited section. `1.2.8` resolves to `#1.2.6` if the next
-  paragraph starts at `1.2.10`. The build does this resolution; nothing else should.
+- The text page anchors **every paragraph** and **every marginal section number**. The
+  Gutenberg text prints a section number in the margin on the line where that section
+  begins, which is the first line of a paragraph for only about a fifth of paragraphs
+  (Wave 1a found 79 of 424); most numbers sit mid-paragraph, some paragraphs carry
+  several, and many carry none. So: a paragraph whose first line carries a number is
+  `<p id="1.2.6">`; a number printed mid-paragraph is `<span class="sec" id="1.2.8">` at
+  the start of its line; a paragraph with no number on its first line shares the most
+  recent number's anchor with a letter suffix, `<p id="1.2.6b">`. Chapters get
+  `id="1.2"`, books `id="1"`. Not every section is marked, so anchors are as precise as
+  the printed numbers, no more.
+- A citation **resolves** to the anchor of the greatest marked section of that chapter
+  not above the cited section, whether that anchor is a paragraph or a span. `1.2.8`
+  resolves to `#1.2.6` if the next mark is `1.2.10`. A chapter citation `1.2` resolves
+  to `#1.2`. The build does this resolution (`common.TextIndex.resolve`); nothing else
+  should.
 - A place on the map is addressed by its id: `anabasis_map.html#trapezus` selects the
   place and pans to it; `anabasis_map.svg#trapezus` highlights it via `:target`;
   `provenance.html#trapezus` is its provenance entry.
@@ -63,17 +71,22 @@ mention stays as `docs/DATA.md` describes it.
 {
   "meta": {"source": "...", "license": "...", "fetched": "2026-09-30", "translator": "H. G. Dakyns"},
   "books": [{"n": 1, "chapters": [{"n": 1, "paragraphs": [
-      {"section": 1, "text": "Darius and Parysatis had two sons...", "notes": [{"n": 1, "text": "Parrhasia, a district..."}]},
-      {"section": 5, "text": "...", "notes": []}
+      {"section": 1, "marks": [[1, 0]], "text": "Darius and Parysatis had two sons...", "notes": [{"n": 1, "text": "Parrhasia, a district..."}]},
+      {"section": null, "marks": [[5, 812]], "text": "Now when Darius was dead...", "notes": []}
   ]}]}]
 }
 ```
 
-`section` is the marginal number printed at the paragraph's start, or `null` for a
-paragraph that has none (then it shares the previous paragraph's anchor with a suffix,
-`1.2.6b`). Dakyns' own footnotes, marked `(1)` inline, are kept with the paragraph they
-belong to and keep his per-chapter numbering. The Project Gutenberg header and footer
-are stripped; the text is public domain and the Gutenberg trademark is not used.
+`section` is the marginal number printed on the paragraph's first line, or `null` for a
+paragraph that has none there (then it shares the most recent number's anchor with a
+suffix, `1.2.6b`). `marks` lists every marginal number in the paragraph as
+`[section, offset]`, the offset being the character position in `text` of the line the
+number was printed on; the first mark repeats `section` at offset 0 when there is one.
+Books II–VII open with Dakyns' recap of the story so far, kept as the book's `preamble`
+(a list of paragraphs, empty for Books I and VI). Dakyns' own footnotes, marked `(1)`
+inline, are kept with the paragraph they belong to and keep his per-chapter numbering.
+The Project Gutenberg header and footer are stripped; the text is public domain and the
+Gutenberg trademark is not used.
 
 **`data/provenance.json`**, keyed by place id, one entry per place, no extras:
 

@@ -53,6 +53,84 @@ would land under the detail panel.
 **Confidence is encoded, not smoothed.** Hollow rings for `low` and `region`. It would
 look tidier to draw every place the same way. It would also be a lie.
 
+**Every marginal section number is an anchor, not just paragraph starts.** The roadmap
+assumed the Gutenberg text prints the section number at the head of each paragraph. It
+prints it on the line where the section begins, which is a paragraph's first line for
+79 of 424 paragraphs; 167 carry one or more numbers mid-paragraph and 177 carry none.
+Anchoring only paragraph starts would have sent a citation to the wrong paragraph
+whenever the number sat mid-way, so `anabasis.html` anchors every number where it
+prints (`<span class="sec" id="1.1.5">`) and gives unnumbered paragraphs a suffixed id
+(`1.1.5b`). Resolution goes to the nearest mark not above the citation. The cost is that
+an anchor can land mid-paragraph, which is what the printed edition does too.
+
+**The text is Dakyns, unaltered.** Spelling, punctuation and the ASCII double hyphen of
+the Gutenberg file are kept in the data; the page shows the hyphen pair as a dash and
+does nothing else. Footnotes are his, numbered by chapter as he numbered them.
+
+**Provenance records, it does not correct.** `data/provenance.json` says for every
+place what Pleiades has and how far away it is. The rules that decide a match are in
+`scripts/fetch_pleiades.py` and `docs/SOURCES.md`; nineteen matches that the rules
+could not reach are listed there by Pleiades id with a note each. A discrepancy stays a
+number on the provenance page until a person decides what to do with it.
+
+**The SVG is framed to the basemap box, not to the march.** The interactive map opens
+fitted to the route and lets the viewer zoom out; a static picture has to choose once.
+19–49°E, 29–46°N shows the march at about half the width and keeps the Greek cities and
+Mesopotamia in the picture, which is where most of the off-route places are. Six
+places fall outside the box (Syracuse, Leontini, the Lotus-eaters, Egypt, Persia,
+Hyrcania); the SVG names them in its `<desc>` and does not draw them. Marker and label
+sizes are in the SVG's own pixel space, so the picture scales as a whole.
+
+**One theme, read from the map template.** The text, provenance and SVG pages take
+their colour tokens from the `:root` blocks of `src/map.template.html` at build time
+(`common.theme_css`), so there is one place to change a colour.
+
+**Places Xenophon never names are background, not data.** Seven places in the dataset
+turned out to have no name in the text: Marathon, Salamis and Plataea (the victories
+are recalled at 3.2.11-13, the battlefields never named), Gambrium (from the
+*Hellenica*), Zacynthus (no Zacynthian anywhere), Larisa of Aristippus (Dakyns'
+footnote) and the Taurus (Xenophon says "the mountains"). They matter for reading the
+map, the way the coastline of Attica does, so they stay, as `context: true`: drawn on
+both maps as muted italic labels with their explanation as a tooltip, never listed,
+selected or counted among the places he names, with no mentions and no route stage.
+The Taurus was stage 14 of the march; the stages after it are renumbered, so the march
+now has 98 stages, and the line from Dana to the Cilician Gates no longer bends through
+the range's centroid. No coordinate changed.
+
+**The sea is not a stage.** The Euxine had been a stage of the march between Mount
+Theches and the Macrones, with a point out in the water north of Sinope, so the brass
+line ran out to sea and back. The place the army reached on that day is the high ground
+of Theches, from which they first saw the sea and still had days of marching to the
+shore. The Euxine stays on the map as a place the text names (`route_nearby`: sighted,
+then coasted along and sailed), with no `route_sequence`; the march has 97 stages.
+
+**A disputed location shows its rival.** Where a settlement-like place has a Pleiades
+match 15 km or more from our point, that point is carried as an `alternative` with its
+source and a sentence of explanation, and both maps light it up, dashed and joined to
+our point, while the place is hovered or selected; the explanation is on the point.
+Six places qualify (Gymnias, Theches, Sittace, Opis, the Wall of Media, Parthenium).
+Alternatives from other sources can be added by hand in the same shape; nothing is
+invented, so the candidates for Theches along the Pontic range that the literature
+argues over are not drawn until someone supplies a citable coordinate for each. The
+map's own point stays the usual reading; the alternative is a question, not a
+correction.
+
+**Place names in the text are linked by a curated index, not by guessing.**
+`data/name_index.json` says which surface forms are which place; the text page links
+exactly those, longest form first, case-sensitively, and resolves an ambiguous form
+("Phasis") by which candidate has a mention in that book, else leaves it unlinked and
+says so in `docs/NAME_REPORT.md`. Demonyms count as the place ("Trapezuntines",
+"Carduchians", "Kurds"); people do not, even when named for a place (Asidates is not
+his tower, Parysatis is not her villages). Fourteen places have no linked occurrence
+because the text never names them as such: the unnamed battlefield, the snow plain,
+Marathon and the rest of the `ref_note` list in `docs/STATUS.md`.
+
+**A link's target may be a hash the page handles.** The interactive map draws its
+markers in script, so `anabasis_map.html#trapezus` has no static `id`. The link check
+treats the dataset's place ids as that page's fragments and checks every other link
+against a real `id`. Six places lie outside the SVG's frame, so nothing links to them
+there; the provenance page says "outside the frame" instead.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are
@@ -107,6 +185,13 @@ move in days rather than in names.
 
 ## Open questions worth a future session
 
+- Pruning `docs/NAME_REPORT.md`: the 248 capitalised words the name index does not link
+  are people, gods, Hellas and Hellenes, and sentence-initial words, with possibly a
+  place or a spelling among them. Someone should read the list once, move the
+  non-places into the index's `ignore` list and any place into `forms`. Not a blocker.
+- Alternative locations beyond Pleiades: the disputed points (Theches, the Armenian
+  rivers, Certonus, Corsote) have candidates in the commentaries that could go into
+  `alternatives` once each has a citable coordinate.
 - Whether to carry the parasang and stage counts as structured fields.
 - Whether `referenced` mentions should record the speaker, since many occur inside
   speeches and belong to the speaker's rhetoric rather than to Xenophon's narration.

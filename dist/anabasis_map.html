@@ -111,6 +111,15 @@ svg#map.dragging{cursor:grabbing}
 .detail .kind{font-size:12.5px;color:var(--route);margin:0 0 2px}
 .detail .kind span{color:var(--ink-dim)}
 .detail .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5;margin:0;color:var(--ink)}
+.detail .refs{font-size:12.5px;color:var(--ink-dim);margin:3px 0 0}
+.detail a{color:var(--coast);text-decoration:none}
+.detail a:hover{text-decoration:underline}
+.detail .links{font-size:12.5px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
+.detail .alts{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:12.5px;color:var(--ink-dim)}
+.detail .alts b{color:var(--ink);font-weight:500}
+.masthead .more{margin-top:8px;font-size:12.5px}
+.masthead .more a{color:var(--coast);text-decoration:none}
+.masthead .more a:hover{text-decoration:underline}
 .close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:17px;line-height:1}
 .hint{
   position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--ink-dim);
@@ -136,6 +145,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="masthead">
       <h1>The march of the Ten Thousand</h1>
       <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it.</p>
+      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="anabasis_map.svg">As an SVG</a> · <a href="index.html">About</a></p>
     </div>
     <div class="controls">
       <div class="stage-row">
@@ -159,6 +169,8 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="row"><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--route)" stroke-width="2"/></svg></span> Line of march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="var(--pt-route)"/></svg></span> Stage of the march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/></svg></span> Named, not visited</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/></svg></span> Alternative location, on hover</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="9" fill="var(--sea-label)" font-style="italic">Ab</text></svg></span> Context only, never named</div>
       <p class="note">Coasts, rivers and lakes are Natural Earth, simplified for orientation. Hollow rings mark places whose position is reconstructed from Xenophon's day-counts and may be out by a good deal.</p>
     </div>
     <div class="hint">Drag to pan, scroll to zoom</div>
@@ -189,18 +201,22 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "Xenophon never names Cunaxa; the name comes from Plutarch, Artaxerxes 8. It is included here under the battlefield entry.",
       "River entries are given a coordinate at the crossing point or confluence described, not the river's whole course.",
       "Book V.3 (Scillus, Ephesus, Olympia) is Xenophon's own later digression, hence 'referenced' rather than 'route'.",
-      "Referenced-only names follow the first-mention level of detail; recurring later mentions are not separately listed."
+      "Referenced-only names follow the first-mention level of detail; recurring later mentions are not separately listed.",
+      "Seven places are drawn for context only (`context: true`): the text alludes to them or an editor supplied the name, but Xenophon never writes it. They carry a note and no mentions."
     ],
     "counts": {
       "places_total": 176,
-      "on_route": 99,
-      "mentions_total": 241,
+      "named": 169,
+      "context": 7,
+      "on_route": 97,
+      "with_alternatives": 6,
+      "mentions_total": 234,
       "mentions_by_kind": {
         "contingent_origin": 14,
-        "person_origin": 67,
-        "referenced": 53,
-        "route": 100,
-        "route_nearby": 7
+        "person_origin": 65,
+        "referenced": 49,
+        "route": 98,
+        "route_nearby": 8
       },
       "coord_confidence": {
         "high": 40,
@@ -208,7 +224,164 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         "medium": 30,
         "region": 53
       }
-    }
+    },
+    "ref_anchors": {
+      "1.1": "1.1",
+      "1.1.1": "1.1.1",
+      "1.1.5": "1.1.5",
+      "1.1.9": "1.1.9",
+      "1.10.1": "1.10.1",
+      "1.10.3": "1.10.3",
+      "1.2.1": "1.2.1",
+      "1.2.10": "1.2.10",
+      "1.2.15": "1.2.15",
+      "1.2.21": "1.2.21",
+      "1.2.6": "1.2.6",
+      "1.3.1": "1.3.1",
+      "1.4": "1.4",
+      "1.4.1": "1.4.1",
+      "1.4.11": "1.4.11",
+      "1.4.16": "1.4.16",
+      "1.4.3": "1.4.3",
+      "1.4.8": "1.4.8",
+      "1.5.1": "1.5.1",
+      "1.5.3": "1.5.3",
+      "1.5.8": "1.5.8",
+      "1.6.1": "1.6.1",
+      "1.6.6": "1.6.6",
+      "1.7.1": "1.7.1",
+      "1.7.15": "1.7.15",
+      "1.7.4": "1.7.4",
+      "1.7.9": "1.7.9",
+      "1.8": "1.8",
+      "1.8.1": "1.8.1",
+      "1.8.21": "1.8.21",
+      "1.8.27": "1.8.27",
+      "1.9.5": "1.9.5",
+      "2.1.1": "2.1.1",
+      "2.1.9": "2.1.9",
+      "2.2.3": "2.2.3",
+      "2.4.13": "2.4.13",
+      "2.4.21": "2.4.21",
+      "2.4.27": "2.4.27",
+      "2.4.7": "2.4.7",
+      "2.5.1": "2.5.1",
+      "2.5.24": "2.5.24",
+      "2.5.32": "2.5.32",
+      "2.6.11": "2.6.11",
+      "3.1.1": "3.1.1",
+      "3.1.21": "3.1.21",
+      "3.1.27": "3.1.27",
+      "3.2.11": "3.2.11",
+      "3.2.22": "3.2.22",
+      "3.3.10": "3.3.10",
+      "3.3.18": "3.3.18",
+      "3.3.3": "3.3.3",
+      "3.4.10": "3.4.10",
+      "3.4.3": "3.4.3",
+      "3.4.39": "3.4.39",
+      "3.5.12": "3.5.12",
+      "3.5.17": "3.5.17",
+      "3.5.4": "3.5.4",
+      "4.1.13": "4.1.13",
+      "4.1.19": "4.1.19",
+      "4.1.27": "4.1.27",
+      "4.1.6": "4.1.6",
+      "4.2.20": "4.2.20",
+      "4.3.1": "4.3.1",
+      "4.3.17": "4.3.17",
+      "4.4.1": "4.4.1",
+      "4.4.12": "4.4.12",
+      "4.5.1": "4.5.1",
+      "4.5.12": "4.5.12",
+      "4.5.19": "4.5.19",
+      "4.5.33": "4.5.33",
+      "4.5.5": "4.5.5",
+      "4.6.17": "4.6.17",
+      "4.6.2": "4.6.2",
+      "4.7.1": "4.7.1",
+      "4.7.13": "4.7.13",
+      "4.7.19": "4.7.19",
+      "4.7.6": "4.7.6",
+      "4.8.1": "4.8.1",
+      "4.8.16": "4.8.16",
+      "4.8.22": "4.8.22",
+      "4.8.5": "4.8.5",
+      "5.1.10": "5.1.10",
+      "5.1.16": "5.1.16",
+      "5.2.1": "5.2.1",
+      "5.3.1": "5.3.1",
+      "5.3.3": "5.3.3",
+      "5.3.7": "5.3.7",
+      "5.4.1": "5.4.1",
+      "5.4.23": "5.4.23",
+      "5.5.1": "5.5.1",
+      "5.5.10": "5.5.10",
+      "5.5.2": "5.5.2",
+      "5.6.1": "5.6.1",
+      "5.6.15": "5.6.15",
+      "5.6.36": "5.6.36",
+      "5.6.9": "5.6.9",
+      "5.7.1": "5.7.1",
+      "5.7.11": "5.7.11",
+      "5.8.1": "5.8.1",
+      "5.8.21": "5.8.21",
+      "6.1.1": "6.1.1",
+      "6.1.11": "6.1.11",
+      "6.1.17": "6.1.17",
+      "6.1.6": "6.1.6",
+      "6.2.1": "6.2.1",
+      "6.2.10": "6.2.10",
+      "6.2.16": "6.2.16",
+      "6.2.4": "6.2.4",
+      "6.3.1": "6.3.1",
+      "6.3.10": "6.3.10",
+      "6.4.1": "6.4.1",
+      "6.4.22": "6.4.22",
+      "6.5.1": "6.5.1",
+      "6.5.7": "6.5.7",
+      "6.6.2": "6.6.2",
+      "6.6.35": "6.6.35",
+      "7.1.1": "7.1.1",
+      "7.1.13": "7.1.13",
+      "7.1.19": "7.1.19",
+      "7.1.33": "7.1.33",
+      "7.2.1": "7.2.1",
+      "7.2.10": "7.2.10",
+      "7.2.21": "7.2.21",
+      "7.2.28": "7.2.28",
+      "7.2.3": "7.2.3",
+      "7.3.16": "7.3.16",
+      "7.3.21": "7.3.21",
+      "7.3.28": "7.3.28",
+      "7.4.12": "7.4.12",
+      "7.4.5": "7.4.5",
+      "7.5.1": "7.5.1",
+      "7.5.14": "7.5.14",
+      "7.5.8": "7.5.8",
+      "7.6.1": "7.6.1",
+      "7.6.10": "7.6.10",
+      "7.8": "7.8",
+      "7.8.1": "7.8.1",
+      "7.8.14": "7.8.14",
+      "7.8.20": "7.8.20",
+      "7.8.8": "7.8.8"
+    },
+    "svg_outside": [
+      "egypt",
+      "gambrium",
+      "hyrcania",
+      "larisa_thessaly",
+      "leontini",
+      "lotus_eaters",
+      "marathon",
+      "persia",
+      "plataea",
+      "salamis",
+      "syracuse",
+      "taurus",
+      "zacynthus"
+    ]
   },
   "places": [
     {
@@ -224,7 +397,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Cyrus musters the army and sets out."
+          "detail": "Cyrus musters the army and sets out.",
+          "refs": [
+            "1.2.1"
+          ]
         }
       ]
     },
@@ -245,12 +421,18 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Crossed by a bridge of seven boats, 3 stages / 22 parasangs from Sardis."
+          "detail": "Crossed by a bridge of seven boats, 3 stages / 22 parasangs from Sardis.",
+          "refs": [
+            "1.2.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Its source rises in Cyrus's palace park at Celaenae."
+          "detail": "Its source rises in Cyrus's palace park at Celaenae.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -267,7 +449,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Populous and prosperous city of Phrygia; 7-day halt, Menon joins."
+          "detail": "Populous and prosperous city of Phrygia; 7-day halt, Menon joins.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -284,12 +469,18 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "30-day halt; Cyrus's palace and game park, Xerxes' palace, sources of Marsyas and Maeander; review of the Greek force."
+          "detail": "30-day halt; Cyrus's palace and game park, Xerxes' palace, sources of Marsyas and Maeander; review of the Greek force.",
+          "refs": [
+            "1.2.6"
+          ]
         },
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Site of Apollo's flaying of Marsyas and of Xerxes' retreat from Greece."
+          "detail": "Site of Apollo's flaying of Marsyas and of Xerxes' retreat from Greece.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -306,7 +497,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route_nearby",
           "book": 1,
-          "detail": "Rises in the palace park at Celaenae and joins the Maeander."
+          "detail": "Rises in the palace park at Celaenae and joins the Maeander.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -323,7 +517,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "3-day halt; Xenias holds the Lycaea festival with games."
+          "detail": "3-day halt; Xenias holds the Lycaea festival with games.",
+          "refs": [
+            "1.2.10"
+          ]
         }
       ]
     },
@@ -344,7 +541,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Last inhabited town on the Mysian border; 5-day halt."
+          "detail": "Last inhabited town on the Mysian border; 5-day halt.",
+          "refs": [
+            "1.2.10"
+          ]
         }
       ]
     },
@@ -365,7 +565,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "5-day halt; the troops' arrears of pay are demanded and Epyaxa's money settles them."
+          "detail": "5-day halt; the troops' arrears of pay are demanded and Epyaxa's money settles them.",
+          "refs": [
+            "1.2.10"
+          ]
         }
       ]
     },
@@ -382,7 +585,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Halt beside the roadside spring said to be Midas's, where he trapped the satyr."
+          "detail": "Halt beside the roadside spring said to be Midas's, where he trapped the satyr.",
+          "refs": [
+            "1.2.10"
+          ]
         }
       ]
     },
@@ -399,7 +605,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "3-day halt; the Greek review and mock charge staged for Epyaxa."
+          "detail": "3-day halt; the Greek review and mock charge staged for Epyaxa.",
+          "refs": [
+            "1.2.10"
+          ]
         }
       ]
     },
@@ -416,7 +625,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Last city of Phrygia; 3-day halt."
+          "detail": "Last city of Phrygia; 3-day halt.",
+          "refs": [
+            "1.2.15"
+          ]
         }
       ]
     },
@@ -433,7 +645,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "5 stages / 30 parasangs; Cyrus gives it over to plunder as hostile country."
+          "detail": "5 stages / 30 parasangs; Cyrus gives it over to plunder as hostile country.",
+          "refs": [
+            "1.2.15"
+          ]
         }
       ]
     },
@@ -450,12 +665,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "4 stages / 25 parasangs to Dana."
+          "detail": "4 stages / 25 parasangs to Dana.",
+          "refs": [
+            "1.2.15"
+          ]
         },
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Part of the command Cyrus receives; Epyaxa is escorted home through it."
+          "detail": "Part of the command Cyrus receives; Epyaxa is escorted home through it.",
+          "refs": [
+            "1.2.15",
+            "1.9.5"
+          ]
         }
       ]
     },
@@ -475,7 +697,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route",
           "book": 1,
-          "detail": "Large, prosperous, populous; 3-day halt; execution of Megaphernes and another noble."
+          "detail": "Large, prosperous, populous; 3-day halt; execution of Megaphernes and another noble.",
+          "refs": [
+            "1.2.15"
+          ]
         }
       ]
     },
@@ -487,14 +712,13 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 37.4,
       "lon": 34.75,
       "coord_confidence": "region",
-      "route_sequence": 14,
-      "mentions": [
-        {
-          "kind": "route",
-          "book": 1,
-          "detail": "Crossed into Cilicia; Menon sent over by a separate route with Epyaxa."
-        }
-      ]
+      "route_sequence": null,
+      "context": true,
+      "note": "Xenophon names neither the Taurus nor any mountain here: the army 'forces a passage into Cilicia' over 'the mountains' (1.2.20-22), the Cilician Gates. The range is drawn for context and is not a stage of the march.",
+      "see": [
+        "1.2.21"
+      ],
+      "mentions": []
     },
     {
       "id": "cilician_gates",
@@ -507,12 +731,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 37.2833,
       "lon": 34.7833,
       "coord_confidence": "high",
-      "route_sequence": 15,
+      "route_sequence": 14,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Narrow wagon road held by Syennesis and then abandoned."
+          "detail": "Narrow wagon road held by Syennesis and then abandoned.",
+          "refs": [
+            "1.2.21"
+          ]
         }
       ]
     },
@@ -524,29 +751,42 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 37.0,
       "lon": 35.3,
       "coord_confidence": "region",
-      "route_sequence": 16,
+      "route_sequence": 15,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Great fertile plain with sesame, millet, wheat and barley, ringed by mountains."
+          "detail": "Great fertile plain with sesame, millet, wheat and barley, ringed by mountains.",
+          "refs": [
+            "1.2.21"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "King of Cilicia.",
           "person": "Syennesis",
-          "detail": "King of Cilicia."
+          "refs": [
+            "1.2.10"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Queen, wife of Syennesis.",
           "person": "Epyaxa",
-          "detail": "Queen, wife of Syennesis."
+          "refs": [
+            "1.2.10"
+          ]
         },
         {
           "kind": "contingent_origin",
           "book": 1,
-          "detail": "Cilician warships under Syennesis join the fleet at Issus."
+          "detail": "Cilician warships under Syennesis join the fleet at Issus.",
+          "refs": [
+            "1.4"
+          ],
+          "ref_note": "Dakyns' account of the fleet at Issus (1.4.2-3) names Peloponnesian ships and Tamos's squadron, not Cilician warships; the mention could not be located in the translation."
         }
       ]
     },
@@ -558,12 +798,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.9177,
       "lon": 34.8925,
       "coord_confidence": "high",
-      "route_sequence": 17,
+      "route_sequence": 16,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "20-day halt on the Cydnus; the first mutiny and Clearchus's speech."
+          "detail": "20-day halt on the Cydnus; the first mutiny and Clearchus's speech.",
+          "refs": [
+            "1.2.21",
+            "1.3.1"
+          ]
         }
       ]
     },
@@ -580,7 +824,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route_nearby",
           "book": 1,
-          "detail": "Two plethra wide, flowing through the middle of Tarsus."
+          "detail": "Two plethra wide, flowing through the middle of Tarsus.",
+          "refs": [
+            "1.2.21"
+          ]
         }
       ]
     },
@@ -595,12 +842,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.99,
       "lon": 35.32,
       "coord_confidence": "medium",
-      "route_sequence": 18,
+      "route_sequence": 17,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Three plethra wide; 2 stages / 10 parasangs from Tarsus."
+          "detail": "Three plethra wide; 2 stages / 10 parasangs from Tarsus.",
+          "refs": [
+            "1.4.1"
+          ]
         }
       ]
     },
@@ -612,29 +862,39 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.95,
       "lon": 35.63,
       "coord_confidence": "medium",
-      "route_sequence": 19,
+      "route_sequence": 18,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "A stade wide; 1 stage / 5 parasangs onward."
+          "detail": "A stade wide; 1 stage / 5 parasangs onward.",
+          "refs": [
+            "1.4.1"
+          ],
+          "ref_note": "The Gutenberg text of Dakyns runs straight from the Psarus to Issi and does not name the Pyramus (Greek 1.4.1); the stage belongs between the two."
         }
       ]
     },
     {
       "id": "issus",
       "name": "Issus",
+      "alt_names": [
+        "Issi"
+      ],
       "feature_type": "city",
       "modern": "near Dortyol / Kinet Hoyuk, Hatay Province, Turkiye",
       "lat": 36.8667,
       "lon": 36.2,
       "coord_confidence": "medium",
-      "route_sequence": 20,
+      "route_sequence": 19,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Last city of Cilicia, on the sea; 3-day halt; the fleet of 35 Peloponnesian and 25 Persian ships arrives with reinforcements."
+          "detail": "Last city of Cilicia, on the sea; 3-day halt; the fleet of 35 Peloponnesian and 25 Persian ships arrives with reinforcements.",
+          "refs": [
+            "1.4.1"
+          ]
         }
       ]
     },
@@ -646,12 +906,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.6,
       "lon": 36.2,
       "coord_confidence": "low",
-      "route_sequence": 21,
+      "route_sequence": 20,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Two fortified walls with a river between; abandoned by Abrocomas."
+          "detail": "Two fortified walls with a river between; abandoned by Abrocomas.",
+          "refs": [
+            "1.4.3"
+          ]
         }
       ]
     },
@@ -663,12 +926,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.62,
       "lon": 36.16,
       "coord_confidence": "low",
-      "route_sequence": 22,
+      "route_sequence": 21,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "A plethron wide, between the two gate walls."
+          "detail": "A plethron wide, between the two gate walls.",
+          "refs": [
+            "1.4.3"
+          ]
         }
       ]
     },
@@ -680,12 +946,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.55,
       "lon": 36.15,
       "coord_confidence": "low",
-      "route_sequence": 23,
+      "route_sequence": 22,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Phoenician trading port; 7-day halt; Xenias and Pasion desert by ship."
+          "detail": "Phoenician trading port; 7-day halt; Xenias and Pasion desert by ship.",
+          "refs": [
+            "1.4.3"
+          ]
         }
       ]
     },
@@ -697,12 +966,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.2,
       "lon": 37.15,
       "coord_confidence": "low",
-      "route_sequence": 24,
+      "route_sequence": 23,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "A plethron wide, full of large tame fish held sacred by the Syrians."
+          "detail": "A plethron wide, full of large tame fish held sacred by the Syrians.",
+          "refs": [
+            "1.4.8"
+          ]
         }
       ]
     },
@@ -717,12 +989,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.5,
       "lon": 38.2,
       "coord_confidence": "low",
-      "route_sequence": 25,
+      "route_sequence": 24,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Its sources lie beside Belesys's palace and great park, which Cyrus cuts down and burns."
+          "detail": "Its sources lie beside Belesys's palace and great park, which Cyrus cuts down and burns.",
+          "refs": [
+            "1.4.8"
+          ]
         }
       ]
     },
@@ -734,12 +1009,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.88,
       "lon": 38.55,
       "coord_confidence": "low",
-      "route_sequence": 26,
+      "route_sequence": 25,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "5-day halt on the Euphrates; Cyrus announces the march on Babylon; the river is forded breast-high, taken as an omen."
+          "detail": "5-day halt on the Euphrates; Cyrus announces the march on Babylon; the river is forded breast-high, taken as an omen.",
+          "refs": [
+            "1.4.11"
+          ]
         }
       ]
     },
@@ -751,17 +1029,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.88,
       "lon": 38.55,
       "coord_confidence": "medium",
-      "route_sequence": 27,
+      "route_sequence": 26,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Four stades wide at Thapsacus; followed downstream on the right hand for the rest of the advance."
+          "detail": "Four stades wide at Thapsacus; followed downstream on the right hand for the rest of the advance.",
+          "refs": [
+            "1.4.11",
+            "1.5.1"
+          ]
         },
         {
           "kind": "route",
           "book": 4,
-          "detail": "Its sources reached and forded in Armenia on the return march."
+          "detail": "Its sources reached and forded in Armenia on the return march.",
+          "refs": [
+            "4.5.1"
+          ]
         }
       ]
     },
@@ -773,18 +1058,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.5,
       "lon": 38.0,
       "coord_confidence": "region",
-      "route_sequence": 28,
+      "route_sequence": 27,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "9 stages / 50 parasangs through it to the Araxes."
+          "detail": "9 stages / 50 parasangs through it to the Araxes.",
+          "refs": [
+            "1.4.16"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Governor of Syria.",
           "person": "Belesys",
-          "detail": "Governor of Syria."
+          "refs": [
+            "1.4.8"
+          ]
         }
       ]
     },
@@ -799,12 +1090,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.17,
       "lon": 40.44,
       "coord_confidence": "low",
-      "route_sequence": 29,
+      "route_sequence": 28,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Villages full of grain and wine; 3-day halt to provision."
+          "detail": "Villages full of grain and wine; 3-day halt to provision.",
+          "refs": [
+            "1.4.16"
+          ]
         }
       ]
     },
@@ -816,12 +1110,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 34.2,
       "lon": 41.0,
       "coord_confidence": "region",
-      "route_sequence": 30,
+      "route_sequence": 29,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "5 stages / 35 parasangs through level desert of wormwood and aromatic shrubs; wild asses, ostriches, bustards and gazelles."
+          "detail": "5 stages / 35 parasangs through level desert of wormwood and aromatic shrubs; wild asses, ostriches, bustards and gazelles.",
+          "refs": [
+            "1.5.1"
+          ]
         }
       ]
     },
@@ -833,12 +1130,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 34.45,
       "lon": 40.92,
       "coord_confidence": "low",
-      "route_sequence": 31,
+      "route_sequence": 30,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "A plethron wide, encircling the deserted city of Corsote."
+          "detail": "A plethron wide, encircling the deserted city of Corsote.",
+          "refs": [
+            "1.5.3"
+          ]
         }
       ]
     },
@@ -850,12 +1150,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 34.45,
       "lon": 40.92,
       "coord_confidence": "low",
-      "route_sequence": 32,
+      "route_sequence": 31,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Large deserted city ringed by the Mascas; 3-day halt to provision before the worst desert stretch."
+          "detail": "Large deserted city ringed by the Mascas; 3-day halt to provision before the worst desert stretch.",
+          "refs": [
+            "1.5.3"
+          ]
         }
       ]
     },
@@ -870,12 +1173,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.5,
       "lon": 43.4,
       "coord_confidence": "low",
-      "route_sequence": 33,
+      "route_sequence": 32,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Reached after 13 stages / 90 parasangs of famine; pack animals eaten, grain bought at famine prices."
+          "detail": "Reached after 13 stages / 90 parasangs of famine; pack animals eaten, grain bought at famine prices.",
+          "refs": [
+            "1.5.3"
+          ]
         }
       ]
     },
@@ -892,7 +1198,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "route_nearby",
           "book": 1,
-          "detail": "Across the river; the soldiers cross on skin rafts to buy grain, wine and dates."
+          "detail": "Across the river; the soldiers cross on skin rafts to buy grain, wine and dates.",
+          "refs": [
+            "1.5.8"
+          ]
         }
       ]
     },
@@ -904,12 +1213,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 32.9,
       "lon": 44.4,
       "coord_confidence": "region",
-      "route_sequence": 34,
+      "route_sequence": 33,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Entered after 3 stages / 12 parasangs; the midnight review of the army."
+          "detail": "Entered after 3 stages / 12 parasangs; the midnight review of the army.",
+          "refs": [
+            "1.7.1"
+          ]
         }
       ]
     },
@@ -921,12 +1233,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.0,
       "lon": 44.25,
       "coord_confidence": "low",
-      "route_sequence": 35,
+      "route_sequence": 34,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "Five fathoms deep, thirty wide, twelve parasangs long, dug as a defence; passed unopposed by the narrow gap beside the river."
+          "detail": "Five fathoms deep, thirty wide, twelve parasangs long, dug as a defence; passed unopposed by the narrow gap beside the river.",
+          "refs": [
+            "1.7.9",
+            "1.7.15"
+          ]
         }
       ]
     },
@@ -938,12 +1254,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.15,
       "lon": 44.2,
       "coord_confidence": "low",
-      "route_sequence": 36,
+      "route_sequence": 35,
       "mentions": [
         {
           "kind": "route",
           "book": 1,
-          "detail": "The battle in which Cyrus is killed; Xenophon gives no name for the site."
+          "detail": "The battle in which Cyrus is killed; Xenophon gives no name for the site.",
+          "refs": [
+            "1.8"
+          ],
+          "ref_note": "Xenophon never names the battlefield; the battle fills chapter I.8. The name Cunaxa is Plutarch's (Artaxerxes 8)."
         }
       ]
     },
@@ -955,12 +1275,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.4,
       "lon": 44.3,
       "coord_confidence": "low",
-      "route_sequence": 37,
+      "route_sequence": 36,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "Twenty feet thick, a hundred high, said to be twenty parasangs long, built of baked brick in bitumen; passed on the retreat."
+          "detail": "Twenty feet thick, a hundred high, said to be twenty parasangs long, built of baked brick in bitumen; passed on the retreat.",
+          "refs": [
+            "2.4.7"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 33.1216,
+          "lon": 44.2698,
+          "source": "Pleiades 896945",
+          "uri": "https://pleiades.stoa.org/places/896945",
+          "note": "Pleiades puts Wall of Media here, 31 km from the point the map uses (precise precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -972,17 +1304,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.35,
       "lon": 44.42,
       "coord_confidence": "medium",
-      "route_sequence": 38,
+      "route_sequence": 37,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "Crossed at Sittace by a bridge of thirty-seven boats; followed north thereafter."
+          "detail": "Crossed at Sittace by a bridge of thirty-seven boats; followed north thereafter.",
+          "refs": [
+            "2.4.7",
+            "2.4.21"
+          ]
         },
         {
           "kind": "route",
           "book": 3,
-          "detail": "The army marches up its left bank past Larisa and Mespila."
+          "detail": "The army marches up its left bank past Larisa and Mespila.",
+          "refs": [
+            "3.4.3"
+          ]
         }
       ]
     },
@@ -994,12 +1333,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.2,
       "lon": 44.6,
       "coord_confidence": "low",
-      "route_sequence": 39,
+      "route_sequence": 38,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "Large, populous, fifteen stades from the Tigris; camp in a fine park; the anonymous warning about the bridge."
+          "detail": "Large, populous, fifteen stades from the Tigris; camp in a fine park; the anonymous warning about the bridge.",
+          "refs": [
+            "2.4.13"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 34.088,
+          "lon": 44.45551,
+          "source": "Pleiades 897847",
+          "uri": "https://pleiades.stoa.org/places/897847",
+          "note": "Pleiades puts Sittace here, 100 km from the point the map uses (rough precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -1011,12 +1362,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.9,
       "lon": 44.5,
       "coord_confidence": "low",
-      "route_sequence": 40,
+      "route_sequence": 39,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "A plethron wide, with a bridge, beside the city of Opis."
+          "detail": "A plethron wide, with a bridge, beside the city of Opis.",
+          "refs": [
+            "2.4.21"
+          ]
         }
       ]
     },
@@ -1028,12 +1382,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 33.66,
       "lon": 44.53,
       "coord_confidence": "low",
-      "route_sequence": 41,
+      "route_sequence": 40,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "The King's bastard brother meets the army here with a relief force from Susa and Ecbatana."
+          "detail": "The King's bastard brother meets the army here with a relief force from Susa and Ecbatana.",
+          "refs": [
+            "2.4.21"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 33.1844,
+          "lon": 44.7015,
+          "source": "Pleiades 894056",
+          "uri": "https://pleiades.stoa.org/places/894056",
+          "note": "Pleiades puts Opis here, 55 km from the point the map uses (precise precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -1045,17 +1411,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.0,
       "lon": 47.0,
       "coord_confidence": "region",
-      "route_sequence": 42,
+      "route_sequence": 41,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "6 stages / 30 parasangs through deserted country to the villages of Parysatis, plundered by the Greeks at Tissaphernes' invitation."
+          "detail": "6 stages / 30 parasangs through deserted country to the villages of Parysatis, plundered by the Greeks at Tissaphernes' invitation.",
+          "refs": [
+            "2.4.27"
+          ]
         },
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "The Medes as former rulers, dispossessed by the Persians; Medea their queen at Mespila."
+          "detail": "The Medes as former rulers, dispossessed by the Persians; Medea their queen at Mespila.",
+          "refs": [
+            "3.4.3",
+            "3.4.10"
+          ]
         }
       ]
     },
@@ -1067,12 +1440,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 34.2,
       "lon": 44.0,
       "coord_confidence": "low",
-      "route_sequence": 43,
+      "route_sequence": 42,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "The queen mother's estates, given over to plunder as a slight to her."
+          "detail": "The queen mother's estates, given over to plunder as a slight to her.",
+          "refs": [
+            "2.4.27"
+          ]
         }
       ]
     },
@@ -1084,12 +1460,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 34.5,
       "lon": 43.9,
       "coord_confidence": "low",
-      "route_sequence": 44,
+      "route_sequence": 43,
       "mentions": [
         {
           "kind": "route_nearby",
           "book": 2,
-          "detail": "Large and prosperous, on the far bank; its people ferry over bread and cheese on skin rafts."
+          "detail": "Large and prosperous, on the far bank; its people ferry over bread and cheese on skin rafts.",
+          "refs": [
+            "2.4.27"
+          ]
         }
       ]
     },
@@ -1104,17 +1483,23 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 35.25,
       "lon": 43.63,
       "coord_confidence": "medium",
-      "route_sequence": 45,
+      "route_sequence": 44,
       "mentions": [
         {
           "kind": "route",
           "book": 2,
-          "detail": "Four plethra wide; 3-day halt; Clearchus and the generals are seized by Tissaphernes."
+          "detail": "Four plethra wide; 3-day halt; Clearchus and the generals are seized by Tissaphernes.",
+          "refs": [
+            "2.5.1"
+          ]
         },
         {
           "kind": "route",
           "book": 3,
-          "detail": "Crossed by the reconstituted army under its new generals."
+          "detail": "Crossed by the reconstituted army under its new generals.",
+          "refs": [
+            "3.3.3"
+          ]
         }
       ]
     },
@@ -1123,19 +1508,23 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "name": "Larisa (Assyrian)",
       "alt_names": [
         "Kalhu",
-        "Nimrud"
+        "Nimrud",
+        "Larissa"
       ],
       "feature_type": "city",
       "modern": "Nimrud, Iraq",
       "lat": 36.0983,
       "lon": 43.3275,
       "coord_confidence": "medium",
-      "route_sequence": 46,
+      "route_sequence": 45,
       "mentions": [
         {
           "kind": "route",
           "book": 3,
-          "detail": "Deserted city with a brick wall on a stone base, and a stone pyramid beside it; Xenophon reports its capture by the Persians during an eclipse."
+          "detail": "Deserted city with a brick wall on a stone base, and a stone pyramid beside it; Xenophon reports its capture by the Persians during an eclipse.",
+          "refs": [
+            "3.4.3"
+          ]
         }
       ]
     },
@@ -1150,34 +1539,49 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 36.3597,
       "lon": 43.1528,
       "coord_confidence": "medium",
-      "route_sequence": 47,
+      "route_sequence": 46,
       "mentions": [
         {
           "kind": "route",
           "book": 3,
-          "detail": "Deserted walled city of polished shell-stone and brick, said to have been the refuge of Medea when the Medes lost their empire."
+          "detail": "Deserted walled city of polished shell-stone and brick, said to have been the refuge of Medea when the Medes lost their empire.",
+          "refs": [
+            "3.4.10"
+          ]
         }
       ]
     },
     {
       "id": "carduchia",
       "name": "Country of the Carduchi",
+      "alt_names": [
+        "Carduchians",
+        "Kurds"
+      ],
       "feature_type": "region",
       "modern": "Hakkari / Sirnak mountains, Turkiye",
       "lat": 37.3,
       "lon": 43.4,
       "coord_confidence": "region",
-      "route_sequence": 48,
+      "route_sequence": 47,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Seven days of continuous fighting through the mountains, worse than anything the King's forces inflicted."
+          "detail": "Seven days of continuous fighting through the mountains, worse than anything the King's forces inflicted.",
+          "refs": [
+            "4.1.6",
+            "4.3.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Described to the Greeks as independent, hostile to the King, and destroyers of a royal army of 120,000."
+          "detail": "Described to the Greeks as independent, hostile to the King, and destroyers of a royal army of 120,000.",
+          "refs": [
+            "3.5.12",
+            "3.5.17"
+          ]
         }
       ]
     },
@@ -1192,12 +1596,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 37.55,
       "lon": 42.22,
       "coord_confidence": "medium",
-      "route_sequence": 49,
+      "route_sequence": 48,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Two plethra wide, boundary between Carduchia and Armenia; crossed at the ford found by two soldiers, with Carduchi behind and Armenians ahead."
+          "detail": "Two plethra wide, boundary between Carduchia and Armenia; crossed at the ford found by two soldiers, with Carduchi behind and Armenians ahead.",
+          "refs": [
+            "4.3.1"
+          ]
         }
       ]
     },
@@ -1209,18 +1616,26 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.2,
       "lon": 41.5,
       "coord_confidence": "region",
-      "route_sequence": 50,
+      "route_sequence": 49,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Crossed in deep snow and north wind; the satrap Orontas and the truce with Tiribazus."
+          "detail": "Crossed in deep snow and north wind; the satrap Orontas and the truce with Tiribazus.",
+          "refs": [
+            "4.3.1",
+            "4.4.1",
+            "4.5.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Armenian headman taken as guide.",
           "person": "the village chief (comarch)",
-          "detail": "Armenian headman taken as guide."
+          "refs": [
+            "4.5.5"
+          ]
         }
       ]
     },
@@ -1232,12 +1647,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 38.73,
       "lon": 41.5,
       "coord_confidence": "low",
-      "route_sequence": 51,
+      "route_sequence": 50,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Small but beautiful, with villages along it; Tiribazus camps nearby and makes the truce."
+          "detail": "Small but beautiful, with villages along it; Tiribazus camps nearby and makes the truce.",
+          "refs": [
+            "4.4.1"
+          ]
         }
       ]
     },
@@ -1249,12 +1667,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.2,
       "lon": 41.3,
       "coord_confidence": "low",
-      "route_sequence": 52,
+      "route_sequence": 51,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Forded navel-deep, 3 stages / 15 parasangs on."
+          "detail": "Forded navel-deep, 3 stages / 15 parasangs on.",
+          "refs": [
+            "4.5.1"
+          ]
         }
       ]
     },
@@ -1266,12 +1687,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.75,
       "lon": 41.0,
       "coord_confidence": "low",
-      "route_sequence": 53,
+      "route_sequence": 52,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Six feet of snow and a killing north wind; frostbite, snow-blindness, men left behind."
+          "detail": "Six feet of snow and a killing north wind; frostbite, snow-blindness, men left behind.",
+          "refs": [
+            "4.5.1",
+            "4.5.12"
+          ]
         }
       ]
     },
@@ -1283,12 +1708,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.9,
       "lon": 41.3,
       "coord_confidence": "low",
-      "route_sequence": 54,
+      "route_sequence": 53,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Houses entered from above by ladder, with livestock indoors and barley wine drunk through reeds; 7-day rest under the comarch's hospitality."
+          "detail": "Houses entered from above by ladder, with livestock indoors and barley wine drunk through reeds; 7-day rest under the comarch's hospitality.",
+          "refs": [
+            "4.5.19",
+            "4.5.33"
+          ]
         }
       ]
     },
@@ -1300,46 +1729,61 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.95,
       "lon": 41.6,
       "coord_confidence": "low",
-      "route_sequence": 55,
+      "route_sequence": 54,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "A plethron wide; 4-day halt; not to be confused with the Colchian Phasis."
+          "detail": "A plethron wide; 4-day halt; not to be confused with the Colchian Phasis.",
+          "refs": [
+            "4.6.2"
+          ]
         }
       ]
     },
     {
       "id": "phasiani",
       "name": "Country of the Phasiani",
+      "alt_names": [
+        "Phasianians"
+      ],
       "feature_type": "people/territory",
       "modern": "upper Aras valley, Turkiye",
       "lat": 40.1,
       "lon": 41.7,
       "coord_confidence": "region",
-      "route_sequence": 56,
+      "route_sequence": 55,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "With Chalybes and Taochi, holds the pass; outflanked by the night march over the heights."
+          "detail": "With Chalybes and Taochi, holds the pass; outflanked by the night march over the heights.",
+          "refs": [
+            "4.6.2"
+          ]
         }
       ]
     },
     {
       "id": "taochi",
       "name": "Country of the Taochi",
+      "alt_names": [
+        "Taochians"
+      ],
       "feature_type": "people/territory",
       "modern": "Tortum / Yusufeli area, Turkiye",
       "lat": 40.6,
       "lon": 41.4,
       "coord_confidence": "region",
-      "route_sequence": 57,
+      "route_sequence": 56,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "5 stages / 30 parasangs; the storming of the hilltop stronghold where the defenders throw their children and themselves from the cliff."
+          "detail": "5 stages / 30 parasangs; the storming of the hilltop stronghold where the defenders throw their children and themselves from the cliff.",
+          "refs": [
+            "4.7.1"
+          ]
         }
       ]
     },
@@ -1351,17 +1795,23 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.3,
       "lon": 40.5,
       "coord_confidence": "region",
-      "route_sequence": 58,
+      "route_sequence": 57,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "7 stages / 50 parasangs through the bravest people met; linen corselets, long spears, they cut off the heads of the fallen."
+          "detail": "7 stages / 50 parasangs through the bravest people met; linen corselets, long spears, they cut off the heads of the fallen.",
+          "refs": [
+            "4.7.13"
+          ]
         },
         {
           "kind": "route",
           "book": 5,
-          "detail": "A second Chalybes, few and subject to the Mossynoeci, living by ironworking."
+          "detail": "A second Chalybes, few and subject to the Mossynoeci, living by ironworking.",
+          "refs": [
+            "5.5.1"
+          ]
         }
       ]
     },
@@ -1373,29 +1823,38 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.35,
       "lon": 41.0,
       "coord_confidence": "low",
-      "route_sequence": 59,
+      "route_sequence": 58,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Four plethra wide; crossed on the way to the Scythini."
+          "detail": "Four plethra wide; crossed on the way to the Scythini.",
+          "refs": [
+            "4.7.13"
+          ]
         }
       ]
     },
     {
       "id": "scythini",
       "name": "Country of the Scythini",
+      "alt_names": [
+        "Scythenians"
+      ],
       "feature_type": "people/territory",
       "modern": "Bayburt / Gumushane region, Turkiye",
       "lat": 40.2,
       "lon": 40.2,
       "coord_confidence": "region",
-      "route_sequence": 60,
+      "route_sequence": 59,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "4 stages / 20 parasangs over a plain to villages; 3-day rest with plentiful supplies."
+          "detail": "4 stages / 20 parasangs over a plain to villages; 3-day rest with plentiful supplies.",
+          "refs": [
+            "4.7.13"
+          ]
         }
       ]
     },
@@ -1407,12 +1866,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.26,
       "lon": 40.22,
       "coord_confidence": "low",
-      "route_sequence": 61,
+      "route_sequence": 60,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Large and prosperous; its ruler provides the guide who promises the sea within five days."
+          "detail": "Large and prosperous; its ruler provides the guide who promises the sea within five days.",
+          "refs": [
+            "4.7.19"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 39.98474,
+          "lon": 41.66628,
+          "source": "Pleiades 874492",
+          "uri": "https://pleiades.stoa.org/places/874492",
+          "note": "Pleiades puts Gymnias/Daranissa/Datamisa here, 127 km from the point the map uses (precise precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -1424,12 +1895,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.6,
       "lon": 40.1,
       "coord_confidence": "low",
-      "route_sequence": 62,
+      "route_sequence": 61,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "The summit from which the sea is sighted: 'Thalatta, thalatta'; the cairn of stones raised there."
+          "detail": "The summit from which the sea is sighted: 'Thalatta, thalatta'; the cairn of stones raised there.",
+          "refs": [
+            "4.7.19"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 40.5,
+          "lon": 39.5,
+          "source": "Pleiades 857349",
+          "uri": "https://pleiades.stoa.org/places/857349",
+          "note": "Pleiades puts Theches (mountain) here, 52 km from the point the map uses (rough precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -1445,17 +1928,25 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.8,
       "lon": 36.5,
       "coord_confidence": "region",
-      "route_sequence": 63,
+      "route_sequence": null,
       "mentions": [
         {
-          "kind": "route",
+          "kind": "route_nearby",
           "book": 4,
-          "detail": "Sighted from Mount Theches; the army coasts along it from Trapezus to Chrysopolis."
+          "detail": "Sighted from Mount Theches, still days from the shore; the army then marches along its coast from Trapezus and sails it from Cotyora to Calpe.",
+          "refs": [
+            "4.7.19",
+            "4.8.22"
+          ]
         },
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Debated as a route home, and as a place to found a city."
+          "detail": "Debated as a route home, and as a place to found a city.",
+          "refs": [
+            "5.6.9",
+            "5.6.15"
+          ]
         }
       ]
     },
@@ -1467,29 +1958,41 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.75,
       "lon": 40.0,
       "coord_confidence": "region",
-      "route_sequence": 64,
+      "route_sequence": 62,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Passage negotiated by a soldier who had been a slave at Athens and spoke their language; spears exchanged as pledges."
+          "detail": "Passage negotiated by a soldier who had been a slave at Athens and spoke their language; spears exchanged as pledges.",
+          "refs": [
+            "4.8.1",
+            "4.8.5"
+          ]
         }
       ]
     },
     {
       "id": "colchis",
       "name": "Country of the Colchians",
+      "alt_names": [
+        "Colchians"
+      ],
       "feature_type": "people/territory",
       "modern": "eastern Pontic coast, Turkiye/Georgia",
       "lat": 40.9,
       "lon": 39.9,
       "coord_confidence": "region",
-      "route_sequence": 65,
+      "route_sequence": 63,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Defeated on the mountain by the advance in separate companies; then the villages whose honey drives the soldiers mad for a day."
+          "detail": "Defeated on the mountain by the advance in separate companies; then the villages whose honey drives the soldiers mad for a day.",
+          "refs": [
+            "4.8.5",
+            "4.8.16",
+            "4.8.22"
+          ]
         }
       ]
     },
@@ -1501,18 +2004,24 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.0015,
       "lon": 39.7178,
       "coord_confidence": "high",
-      "route_sequence": 66,
+      "route_sequence": 64,
       "mentions": [
         {
           "kind": "route",
           "book": 4,
-          "detail": "Greek colony of Sinope in Colchian territory; 30-day stay, sacrifices to Zeus and Heracles, and the funeral games on the mountain."
+          "detail": "Greek colony of Sinope in Colchian territory; 30-day stay, sacrifices to Zeus and Heracles, and the funeral games on the mountain.",
+          "refs": [
+            "4.8.22"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Proxenus of the Trapezuntines and interpreter for the Mossynoeci.",
           "person": "Timesitheus",
-          "detail": "Proxenus of the Trapezuntines and interpreter for the Mossynoeci."
+          "refs": [
+            "5.4.1"
+          ]
         }
       ]
     },
@@ -1524,12 +2033,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.85,
       "lon": 39.9,
       "coord_confidence": "low",
-      "route_sequence": 67,
+      "route_sequence": 65,
       "mentions": [
         {
           "kind": "route",
           "book": 5,
-          "detail": "The most warlike people of the Pontus; their stronghold stormed and burnt on a plundering raid from Trapezus."
+          "detail": "The most warlike people of the Pontus; their stronghold stormed and burnt on a plundering raid from Trapezus.",
+          "refs": [
+            "5.2.1"
+          ]
         }
       ]
     },
@@ -1541,46 +2053,64 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.9128,
       "lon": 38.3895,
       "coord_confidence": "medium",
-      "route_sequence": 68,
+      "route_sequence": 66,
       "mentions": [
         {
           "kind": "route",
           "book": 5,
-          "detail": "Colony of Sinope; 10-day stay, the muster counting 8,600 survivors, division of spoil, and the killing of the Cerasuntine envoys."
+          "detail": "Colony of Sinope; 10-day stay, the muster counting 8,600 survivors, division of spoil, and the killing of the Cerasuntine envoys.",
+          "refs": [
+            "5.3.1",
+            "5.7.11"
+          ]
         }
       ]
     },
     {
       "id": "mossynoeci",
       "name": "Country of the Mossynoeci",
+      "alt_names": [
+        "Mossynoecians"
+      ],
       "feature_type": "people/territory",
       "modern": "coast west of Giresun, Turkiye",
       "lat": 41.0,
       "lon": 37.6,
       "coord_confidence": "region",
-      "route_sequence": 69,
+      "route_sequence": 67,
       "mentions": [
         {
           "kind": "route",
           "book": 5,
-          "detail": "Alliance with one faction against the other; the wooden towers, the fattened children, the public acts Xenophon calls the strangest customs met on the march."
+          "detail": "Alliance with one faction against the other; the wooden towers, the fattened children, the public acts Xenophon calls the strangest customs met on the march.",
+          "refs": [
+            "5.4.1",
+            "5.4.23"
+          ]
         }
       ]
     },
     {
       "id": "tibareni",
       "name": "Country of the Tibareni",
+      "alt_names": [
+        "Tibarenians"
+      ],
       "feature_type": "people/territory",
       "modern": "coast near Unye, Turkiye",
       "lat": 41.15,
       "lon": 37.2,
       "coord_confidence": "region",
-      "route_sequence": 70,
+      "route_sequence": 68,
       "mentions": [
         {
           "kind": "route",
           "book": 5,
-          "detail": "Level, easy country; the Greeks accept gifts and pass through peacefully after the omens forbid attack."
+          "detail": "Level, easy country; the Greeks accept gifts and pass through peacefully after the omens forbid attack.",
+          "refs": [
+            "5.5.1",
+            "5.5.2"
+          ]
         }
       ]
     },
@@ -1592,12 +2122,17 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.9839,
       "lon": 37.8764,
       "coord_confidence": "medium",
-      "route_sequence": 71,
+      "route_sequence": 69,
       "mentions": [
         {
           "kind": "route",
           "book": 5,
-          "detail": "Colony of Sinope; 45-day stay, the debate about sailing home and about founding a city, Xenophon's defence against the charge of beating men."
+          "detail": "Colony of Sinope; 45-day stay, the debate about sailing home and about founding a city, Xenophon's defence against the charge of beating men.",
+          "refs": [
+            "5.5.2",
+            "5.6.15",
+            "5.8.1"
+          ]
         }
       ]
     },
@@ -1609,23 +2144,33 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 42.0231,
       "lon": 35.1531,
       "coord_confidence": "high",
-      "route_sequence": 72,
+      "route_sequence": 70,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "The army moors at its port of Harmene for five days; Cheirisophus is elected sole commander."
+          "detail": "The army moors at its port of Harmene for five days; Cheirisophus is elected sole commander.",
+          "refs": [
+            "6.1.11",
+            "6.1.17"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Spokesman of the Sinopean embassy.",
           "person": "Hecatonymus",
-          "detail": "Spokesman of the Sinopean embassy."
+          "refs": [
+            "5.5.2"
+          ]
         },
         {
           "kind": "referenced",
           "book": 4,
-          "detail": "Mother city of Trapezus, Cerasus and Cotyora."
+          "detail": "Mother city of Trapezus, Cerasus and Cotyora.",
+          "refs": [
+            "4.8.22"
+          ]
         }
       ]
     },
@@ -1637,12 +2182,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 42.02,
       "lon": 35.08,
       "coord_confidence": "medium",
-      "route_sequence": 73,
+      "route_sequence": 71,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "Port of Sinope; 5-day stay."
+          "detail": "Port of Sinope; 5-day stay.",
+          "refs": [
+            "6.1.11",
+            "6.1.17"
+          ]
         }
       ]
     },
@@ -1654,12 +2203,17 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.2861,
       "lon": 31.4158,
       "coord_confidence": "high",
-      "route_sequence": 74,
+      "route_sequence": 72,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "Megarian colony; the demand for money is refused, the city arms itself, and the army splits into Arcadian, Cheirisophan and Xenophontine divisions."
+          "detail": "Megarian colony; the demand for money is refused, the city arms itself, and the army splits into Arcadian, Cheirisophan and Xenophontine divisions.",
+          "refs": [
+            "6.2.1",
+            "6.2.4",
+            "6.2.16"
+          ]
         }
       ]
     },
@@ -1671,46 +2225,65 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.29,
       "lon": 31.42,
       "coord_confidence": "medium",
-      "route_sequence": 75,
+      "route_sequence": 73,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "Where Heracles is said to have gone down for Cerberus; the anchor-mark shown there."
+          "detail": "Where Heracles is said to have gone down for Cerberus; the anchor-mark shown there.",
+          "refs": [
+            "6.2.1"
+          ]
         }
       ]
     },
     {
       "id": "bithynian_thrace",
       "name": "Bithynian Thrace",
+      "alt_names": [
+        "Asiatic Thrace"
+      ],
       "feature_type": "region",
       "modern": "Bithynia, northwest Turkiye",
       "lat": 41.0,
       "lon": 30.3,
       "coord_confidence": "region",
-      "route_sequence": 76,
+      "route_sequence": 74,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "Plundered by the divided army; the Arcadians besieged on a hill and rescued by Xenophon's force."
+          "detail": "Plundered by the divided army; the Arcadians besieged on a hill and rescued by Xenophon's force.",
+          "refs": [
+            "6.3.1",
+            "6.3.10",
+            "6.4.1"
+          ]
         }
       ]
     },
     {
       "id": "calpe",
       "name": "Calpe Harbour",
+      "alt_names": [
+        "Calpe Haven"
+      ],
       "feature_type": "harbour",
       "modern": "Kerpe, Kocaeli Province, Turkiye",
       "lat": 41.1333,
       "lon": 30.2333,
       "coord_confidence": "medium",
-      "route_sequence": 77,
+      "route_sequence": 75,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "Midway between Heraclea and Byzantium; the site Xenophon is accused of wanting for his city; the defeat of Neon's foragers and the victory over Pharnabazus's cavalry."
+          "detail": "Midway between Heraclea and Byzantium; the site Xenophon is accused of wanting for his city; the defeat of Neon's foragers and the victory over Pharnabazus's cavalry.",
+          "refs": [
+            "6.2.16",
+            "6.4.1",
+            "6.5.7"
+          ]
         }
       ]
     },
@@ -1722,12 +2295,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.0256,
       "lon": 29.0153,
       "coord_confidence": "high",
-      "route_sequence": 78,
+      "route_sequence": 76,
       "mentions": [
         {
           "kind": "route",
           "book": 6,
-          "detail": "In Chalcedonia; 7-day stay selling the spoils."
+          "detail": "In Chalcedonia; 7-day stay selling the spoils.",
+          "refs": [
+            "6.6.35"
+          ]
         }
       ]
     },
@@ -1739,18 +2315,26 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.0131,
       "lon": 28.9755,
       "coord_confidence": "high",
-      "route_sequence": 79,
+      "route_sequence": 77,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Ferried across by Anaxibius, then expelled; the army breaks in and Xenophon talks it out of sacking the city."
+          "detail": "Ferried across by Anaxibius, then expelled; the army breaks in and Xenophon talks it out of sacking the city.",
+          "refs": [
+            "7.1.1",
+            "7.1.13",
+            "7.1.19"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 6,
+          "detail": "Spartan governor at Byzantium.",
           "person": "Cleander",
-          "detail": "Spartan governor at Byzantium."
+          "refs": [
+            "6.2.10"
+          ]
         }
       ]
     },
@@ -1762,12 +2346,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.3,
       "lon": 28.4,
       "coord_confidence": "low",
-      "route_sequence": 80,
+      "route_sequence": 78,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Where the army quarters before taking service with Seuthes."
+          "detail": "Where the army quarters before taking service with Seuthes.",
+          "refs": [
+            "7.1.13",
+            "7.2.1"
+          ]
         }
       ]
     },
@@ -1779,46 +2367,63 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.9706,
       "lon": 27.9569,
       "coord_confidence": "high",
-      "route_sequence": 81,
+      "route_sequence": 79,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "The army moves along the coast toward it; later Aristarchus forbids the crossing from here to Asia."
+          "detail": "The army moves along the coast toward it; later Aristarchus forbids the crossing from here to Asia.",
+          "refs": [
+            "7.2.3",
+            "7.2.10"
+          ]
         }
       ]
     },
     {
       "id": "selymbria",
       "name": "Selymbria",
+      "alt_names": [
+        "Selybria"
+      ],
       "feature_type": "city",
       "modern": "Silivri, Turkiye",
       "lat": 41.0736,
       "lon": 28.2456,
       "coord_confidence": "high",
-      "route_sequence": 82,
+      "route_sequence": 80,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Passed on the Thracian coast march."
+          "detail": "Passed on the Thracian coast march.",
+          "refs": [
+            "7.5.14"
+          ]
         }
       ]
     },
     {
       "id": "thynians",
       "name": "Country of the Thynians",
+      "alt_names": [
+        "Thynians"
+      ],
       "feature_type": "people/territory",
       "modern": "inland Thrace, Turkiye",
       "lat": 41.5,
       "lon": 27.8,
       "coord_confidence": "region",
-      "route_sequence": 83,
+      "route_sequence": 81,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Raided in Seuthes' campaign; the night attack on the Greek quarters in the plain."
+          "detail": "Raided in Seuthes' campaign; the night attack on the Greek quarters in the plain.",
+          "refs": [
+            "7.2.21",
+            "7.4.12"
+          ]
         }
       ]
     },
@@ -1830,12 +2435,16 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.45,
       "lon": 28.4,
       "coord_confidence": "low",
-      "route_sequence": 84,
+      "route_sequence": 82,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Part of Seuthes' ancestral territory, recovered with Greek help."
+          "detail": "Part of Seuthes' ancestral territory, recovered with Greek help.",
+          "refs": [
+            "7.1.33",
+            "7.5.1"
+          ]
         }
       ]
     },
@@ -1843,19 +2452,23 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "id": "melinophagi",
       "name": "Country of the Melinophagi",
       "alt_names": [
-        "Millet-eaters"
+        "Millet-eaters",
+        "Millet-eating Thracians"
       ],
       "feature_type": "people/territory",
       "modern": "Black Sea Thrace, Turkiye",
       "lat": 41.6,
       "lon": 28.0,
       "coord_confidence": "low",
-      "route_sequence": 85,
+      "route_sequence": 83,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Thracians above the Hellespont, campaigned against with Seuthes."
+          "detail": "Thracians above the Hellespont, campaigned against with Seuthes.",
+          "refs": [
+            "7.5.8"
+          ]
         }
       ]
     },
@@ -1867,12 +2480,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 41.6333,
       "lon": 28.1,
       "coord_confidence": "medium",
-      "route_sequence": 86,
+      "route_sequence": 84,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "The shoal coast where ships run aground and the Thracians share out the wrecks; reached in the winter campaign."
+          "detail": "The shoal coast where ships run aground and the Thracians share out the wrecks; reached in the winter campaign.",
+          "refs": [
+            "7.5.8"
+          ]
         }
       ]
     },
@@ -1884,12 +2500,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 40.3453,
       "lon": 26.6861,
       "coord_confidence": "high",
-      "route_sequence": 87,
+      "route_sequence": 85,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Landfall in Asia; Eucleides reads the omens and Xenophon's horse is sold and redeemed."
+          "detail": "Landfall in Asia; Eucleides reads the omens and Xenophon's horse is sold and redeemed.",
+          "refs": [
+            "7.8.1"
+          ]
         }
       ]
     },
@@ -1901,12 +2520,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.85,
       "lon": 26.5,
       "coord_confidence": "region",
-      "route_sequence": 88,
+      "route_sequence": 86,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Crossed on the way south toward Pergamum."
+          "detail": "Crossed on the way south toward Pergamum.",
+          "refs": [
+            "7.8.1"
+          ]
         }
       ]
     },
@@ -1918,12 +2540,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.7,
       "lon": 26.9,
       "coord_confidence": "medium",
-      "route_sequence": 89,
+      "route_sequence": 87,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Crossed to reach Antandrus."
+          "detail": "Crossed to reach Antandrus.",
+          "refs": [
+            "7.8.1"
+          ]
         }
       ]
     },
@@ -1935,12 +2560,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.5333,
       "lon": 26.8833,
       "coord_confidence": "medium",
-      "route_sequence": 90,
+      "route_sequence": 88,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Reached over Ida; the coast road onward."
+          "detail": "Reached over Ida; the coast road onward.",
+          "refs": [
+            "7.8.1"
+          ]
         }
       ]
     },
@@ -1952,29 +2580,38 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.55,
       "lon": 26.95,
       "coord_confidence": "medium",
-      "route_sequence": 91,
+      "route_sequence": 89,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Crossed toward Adramyttium."
+          "detail": "Crossed toward Adramyttium.",
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
     {
       "id": "adramyttium",
       "name": "Adramyttium",
+      "alt_names": [
+        "Adramytium"
+      ],
       "feature_type": "city",
       "modern": "Edremit, Balikesir Province, Turkiye",
       "lat": 39.5917,
       "lon": 27.0242,
       "coord_confidence": "high",
-      "route_sequence": 92,
+      "route_sequence": 90,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Stage on the march to the Caicus plain."
+          "detail": "Stage on the march to the Caicus plain.",
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
@@ -1990,12 +2627,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.35,
       "lon": 27.2,
       "coord_confidence": "low",
-      "route_sequence": 93,
+      "route_sequence": 91,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Stage between Adramyttium and the Caicus plain; the name varies between manuscripts."
+          "detail": "Stage between Adramyttium and the Caicus plain; the name varies between manuscripts.",
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
@@ -2007,29 +2647,39 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.1,
       "lon": 27.3,
       "coord_confidence": "medium",
-      "route_sequence": 94,
+      "route_sequence": 92,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Entered on the way to Pergamum."
+          "detail": "Entered on the way to Pergamum.",
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
     {
       "id": "pergamum",
       "name": "Pergamum",
+      "alt_names": [
+        "Pergamus"
+      ],
       "feature_type": "city",
       "modern": "Bergama, Izmir Province, Turkiye",
       "lat": 39.1325,
       "lon": 27.1839,
       "coord_confidence": "high",
-      "route_sequence": 95,
+      "route_sequence": 93,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "Xenophon lodges with Hellas, widow of Gongylus; the army is handed over to Thibron here."
+          "detail": "Xenophon lodges with Hellas, widow of Gongylus; the army is handed over to Thibron here.",
+          "refs": [
+            "7.8.8",
+            "7.8.20"
+          ]
         }
       ]
     },
@@ -2041,12 +2691,17 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.05,
       "lon": 27.35,
       "coord_confidence": "low",
-      "route_sequence": 96,
+      "route_sequence": 94,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "The night raid that fails and the second attempt that captures Asidates, his family and his household, enriching the army at the last."
+          "detail": "The night raid that fails and the second attempt that captures Asidates, his family and his household, enriching the army at the last.",
+          "refs": [
+            "7.8.8",
+            "7.8.14",
+            "7.8.20"
+          ]
         }
       ]
     },
@@ -2058,18 +2713,26 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 38.95,
       "lon": 27.2,
       "coord_confidence": "low",
-      "route_sequence": 97,
+      "route_sequence": 95,
       "mentions": [
         {
           "kind": "route_nearby",
           "book": 7,
-          "detail": "Held by Gorgion; forces from here join the pursuit of Asidates."
+          "detail": "Held by Gorgion; forces from here join the pursuit of Asidates.",
+          "refs": [
+            "7.8.14"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Son of Gongylus and Hellas, ruling Gambrium and Palaegambrium.",
           "person": "Gorgion",
-          "detail": "Son of Gongylus and Hellas, ruling Gambrium and Palaegambrium."
+          "refs": [
+            "7.8.8",
+            "7.8.14"
+          ],
+          "ref_note": "Dakyns names Procles, not Gorgion, with Halisarna and Teuthrania (7.8.17); Gorgion is Hellas's son at 7.8.8. The mention as recorded is not supported by the text."
         }
       ]
     },
@@ -2081,12 +2744,25 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.0,
       "lon": 27.4,
       "coord_confidence": "low",
-      "route_sequence": 98,
+      "route_sequence": 96,
       "mentions": [
         {
           "kind": "route_nearby",
           "book": 7,
-          "detail": "Held by Procles; troops from here join the operations round Pergamum."
+          "detail": "Held by Procles; troops from here join the operations round Pergamum.",
+          "refs": [
+            "7.8.14",
+            "7.8.20"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 39.2181,
+          "lon": 27.3351,
+          "source": "Pleiades 550804",
+          "uri": "https://pleiades.stoa.org/places/550804",
+          "note": "Pleiades puts Parthenion here, 25 km from the point the map uses (precise precision). The map's point is reconstructed from the text; which is right is not settled."
         }
       ]
     },
@@ -2098,12 +2774,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lat": 39.2,
       "lon": 27.6,
       "coord_confidence": "low",
-      "route_sequence": 99,
+      "route_sequence": 97,
       "mentions": [
         {
           "kind": "route_nearby",
           "book": 7,
-          "detail": "Named among the places whose forces gather against the Greek raiders."
+          "detail": "Named among the places whose forces gather against the Greek raiders.",
+          "refs": [
+            "7.8.14"
+          ]
         }
       ]
     },
@@ -2120,7 +2799,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "Source of the Assyrian hoplites and Hyrcanian cavalry garrisoned in the region."
+          "detail": "Source of the Assyrian hoplites and Hyrcanian cavalry garrisoned in the region.",
+          "refs": [
+            "7.8.14"
+          ]
         }
       ]
     },
@@ -2137,19 +2819,31 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The King's realm; the Persians as rulers of the Medes and as the enemy throughout."
+          "detail": "The King's realm; the Persians as rulers of the Medes and as the enemy throughout.",
+          "refs": [
+            "1.8.21"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Identified as Persians.",
           "person": "Orontas, Pategyas, Artagerses, Artapates and others",
-          "detail": "Identified as Persians."
+          "refs": [
+            "1.6.1",
+            "1.8.1",
+            "1.8.21",
+            "1.8.27"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "A Persian landholder in Mysia.",
           "person": "Asidates",
-          "detail": "A Persian landholder in Mysia."
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
@@ -2166,19 +2860,28 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Part of Cyrus's satrapy, with Greater Phrygia and Cappadocia."
+          "detail": "Part of Cyrus's satrapy, with Greater Phrygia and Cappadocia.",
+          "refs": [
+            "1.9.5"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "Exposed as a Lydian with pierced ears despite his Boeotian speech.",
           "person": "Apollonides",
-          "detail": "Exposed as a Lydian with pierced ears despite his Boeotian speech."
+          "refs": [
+            "3.1.27"
+          ]
         }
       ]
     },
     {
       "id": "greater_phrygia",
       "name": "Greater Phrygia",
+      "alt_names": [
+        "Great Phrygia"
+      ],
       "feature_type": "region",
       "modern": "west-central Anatolia, Turkiye",
       "lat": 38.8,
@@ -2189,12 +2892,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Part of Cyrus's command; Colossae, Celaenae and Iconium lie within it."
+          "detail": "Part of Cyrus's command; Colossae, Celaenae and Iconium lie within it.",
+          "refs": [
+            "1.2.6",
+            "1.2.15",
+            "1.9.5"
+          ]
         },
         {
           "kind": "referenced",
           "book": 6,
-          "detail": "The satrapy of Pharnabazus, whose cavalry fights the Greeks near Calpe."
+          "detail": "The satrapy of Pharnabazus, whose cavalry fights the Greeks near Calpe.",
+          "refs": [
+            "6.4.22"
+          ]
         }
       ]
     },
@@ -2211,7 +2922,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The mustering ground of the forces whose command Cyrus holds."
+          "detail": "The mustering ground of the forces whose command Cyrus holds.",
+          "refs": [
+            "1.1.1",
+            "1.9.5"
+          ]
         }
       ]
     },
@@ -2228,13 +2943,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Besieged by Cyrus after Tissaphernes suppresses a plot and exiles part of the citizen body."
+          "detail": "Besieged by Cyrus after Tissaphernes suppresses a plot and exiles part of the citizen body.",
+          "refs": [
+            "1.1.5"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "A Milesian woman who escapes at the battle.",
           "person": "Cyrus's second concubine",
-          "detail": "A Milesian woman who escapes at the battle."
+          "refs": [
+            "1.10.1"
+          ]
         }
       ]
     },
@@ -2251,7 +2972,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Its cities revolt from Tissaphernes to Cyrus, giving the pretext for raising the army."
+          "detail": "Its cities revolt from Tissaphernes to Cyrus, giving the pretext for raising the army.",
+          "refs": [
+            "1.1.5"
+          ]
         }
       ]
     },
@@ -2268,7 +2992,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 1,
-          "detail": "Most of the mercenaries are Peloponnesian; thirty-five ships come from there to Issus."
+          "detail": "Most of the mercenaries are Peloponnesian; thirty-five ships come from there to Issus.",
+          "refs": [
+            "1.1.5",
+            "1.4.1"
+          ]
         }
       ]
     },
@@ -2288,49 +3016,77 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Lacedaemonian exile under sentence of death.",
           "person": "Clearchus",
-          "detail": "Lacedaemonian exile under sentence of death."
+          "refs": [
+            "1.1.5"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Lacedaemonian, later joint and then sole commander.",
           "person": "Cheirisophus",
-          "detail": "Lacedaemonian, later joint and then sole commander."
+          "refs": [
+            "1.4.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Lacedaemonian admiral of the fleet.",
           "person": "Pythagoras",
-          "detail": "Lacedaemonian admiral of the fleet."
+          "refs": [
+            "1.4.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Laconian and Spartan exile respectively.",
           "person": "Cleonymus, Dracontius",
-          "detail": "Laconian and Spartan exile respectively."
+          "refs": [
+            "4.1.13",
+            "4.8.22"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Laconian perioecus who steals the ship.",
           "person": "Dexippus",
-          "detail": "Laconian perioecus who steals the ship."
+          "refs": [
+            "5.1.10"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 6,
+          "detail": "Spartan governor of Byzantium.",
           "person": "Cleander",
-          "detail": "Spartan governor of Byzantium."
+          "refs": [
+            "6.2.10",
+            "6.6.2"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Spartan harmost and envoys.",
           "person": "Aristarchus, Charminus, Polynicus",
-          "detail": "Spartan harmost and envoys."
+          "refs": [
+            "7.2.3",
+            "7.6.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The Spartan authorities' relations with Cyrus and with Clearchus."
+          "detail": "The Spartan authorities' relations with Cyrus and with Clearchus.",
+          "refs": [
+            "1.2.21",
+            "1.4.1"
+          ]
         }
       ]
     },
@@ -2347,12 +3103,21 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Where Clearchus made war on the Thracians with Cyrus's money."
+          "detail": "Where Clearchus made war on the Thracians with Cyrus's money.",
+          "refs": [
+            "1.1.5",
+            "1.1.9",
+            "1.3.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "Aristarchus's proposed destination for the army."
+          "detail": "Aristarchus's proposed destination for the army.",
+          "refs": [
+            "7.1.13",
+            "7.6.10"
+          ]
         }
       ]
     },
@@ -2369,19 +3134,30 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Clearchus's earlier war against the Thracians above the Hellespont."
+          "detail": "Clearchus's earlier war against the Thracians above the Hellespont.",
+          "refs": [
+            "1.1.9",
+            "1.3.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 2,
+          "detail": "Thracian who deserts to the King with forty horsemen.",
           "person": "Miltocythes",
-          "detail": "Thracian who deserts to the King with forty horsemen."
+          "refs": [
+            "2.2.3"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Odrysian Thracian dynasts.",
           "person": "Seuthes, Maesades, Teres, Medosades",
-          "detail": "Odrysian Thracian dynasts."
+          "refs": [
+            "7.1.1",
+            "7.2.28"
+          ]
         }
       ]
     },
@@ -2398,20 +3174,29 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Thessalian, given money for mercenaries in his faction war.",
           "person": "Aristippus",
-          "detail": "Thessalian, given money for mercenaries in his faction war."
+          "refs": [
+            "1.1.9"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Thessalian general, of Pharsalus, friend of Aristippus.",
           "person": "Menon",
-          "detail": "Thessalian general, of Pharsalus, friend of Aristippus."
+          "refs": [
+            "1.2.6"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Thessalian boxer.",
           "person": "Boiscus",
-          "detail": "Thessalian boxer."
+          "refs": [
+            "5.8.21"
+          ]
         }
       ]
     },
@@ -2428,19 +3213,29 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Boeotian general, Xenophon's guest-friend.",
           "person": "Proxenus",
-          "detail": "Boeotian general, Xenophon's guest-friend."
+          "refs": [
+            "1.1.9"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Boeotian general.",
           "person": "Thorax",
-          "detail": "Boeotian general."
+          "refs": [
+            "5.6.15"
+          ]
         },
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Apollonides speaks with a Boeotian accent."
+          "detail": "Apollonides speaks with a Boeotian accent.",
+          "refs": [
+            "3.1.21",
+            "3.1.27"
+          ]
         }
       ]
     },
@@ -2457,14 +3252,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Arcadian general from Stymphalus.",
           "person": "Sophaenetus",
-          "detail": "Arcadian general from Stymphalus."
+          "refs": [
+            "1.1.9"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "Stymphalian captain, one of the boldest men in the army.",
           "person": "Agasias",
-          "detail": "Stymphalian captain, one of the boldest men in the army."
+          "refs": [
+            "3.1.27"
+          ]
         }
       ]
     },
@@ -2481,25 +3282,39 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Achaean general.",
           "person": "Socrates",
-          "detail": "Achaean general."
+          "refs": [
+            "1.1.9"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 6,
+          "detail": "Achaean, urges demanding money from Heraclea.",
           "person": "Lycon",
-          "detail": "Achaean, urges demanding money from Heraclea."
+          "refs": [
+            "6.2.1",
+            "6.2.4"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Achaean general under Seuthes.",
           "person": "Phryniscus",
-          "detail": "Achaean general under Seuthes."
+          "refs": [
+            "7.2.1"
+          ]
         },
         {
           "kind": "contingent_origin",
           "book": 6,
-          "detail": "Arcadians and Achaeans form the largest faction and split off as a separate army."
+          "detail": "Arcadians and Achaeans form the largest faction and split off as a separate army.",
+          "refs": [
+            "6.2.4",
+            "6.2.10"
+          ]
         }
       ]
     },
@@ -2516,13 +3331,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Megarian captain who deserts at Myriandus.",
           "person": "Pasion",
-          "detail": "Megarian captain who deserts at Myriandus."
+          "refs": [
+            "1.2.1",
+            "1.4.3"
+          ]
         },
         {
           "kind": "referenced",
           "book": 6,
-          "detail": "Mother city of Heraclea Pontica."
+          "detail": "Mother city of Heraclea Pontica.",
+          "refs": [
+            "6.2.1"
+          ]
         }
       ]
     },
@@ -2539,31 +3361,48 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Arcadian of Parrhasia, commander of the garrison troops.",
           "person": "Xenias",
-          "detail": "Arcadian of Parrhasia, commander of the garrison troops."
+          "refs": [
+            "1.2.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 2,
+          "detail": "Arcadian officers.",
           "person": "Nicarchus, Agias",
-          "detail": "Arcadian officers."
+          "refs": [
+            "2.5.24",
+            "2.5.32"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Arcadian killed in the Carduchian fighting.",
           "person": "Basias",
-          "detail": "Arcadian killed in the Carduchian fighting."
+          "refs": [
+            "4.1.13"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Arcadian known for his appetite.",
           "person": "Arystas",
-          "detail": "Arcadian known for his appetite."
+          "refs": [
+            "7.3.21"
+          ]
         },
         {
           "kind": "contingent_origin",
           "book": 6,
-          "detail": "More than half the army is Arcadian or Achaean."
+          "detail": "More than half the army is Arcadian or Achaean.",
+          "refs": [
+            "6.2.4",
+            "6.2.10"
+          ]
         }
       ]
     },
@@ -2580,7 +3419,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The cover story for the expedition: a punitive campaign against the Pisidians."
+          "detail": "The cover story for the expedition: a punitive campaign against the Pisidians.",
+          "refs": [
+            "1.1.9",
+            "1.2.1"
+          ]
         }
       ]
     },
@@ -2597,18 +3440,29 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Ceramon Agora lies on its border; the Mysians raid the King's territory with impunity."
+          "detail": "Ceramon Agora lies on its border; the Mysians raid the King's territory with impunity.",
+          "refs": [
+            "1.2.10",
+            "1.6.6"
+          ]
         },
         {
           "kind": "route",
           "book": 7,
-          "detail": "The final operations round Pergamum take place in it."
+          "detail": "The final operations round Pergamum take place in it.",
+          "refs": [
+            "7.8.1",
+            "7.8.8"
+          ]
         }
       ]
     },
     {
       "id": "aeolis",
       "name": "The Aeolis",
+      "alt_names": [
+        "Aeolid"
+      ],
       "feature_type": "region",
       "modern": "north Aegean coast, Turkiye",
       "lat": 39.0,
@@ -2619,12 +3473,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Among the territories from which Cyrus draws troops."
+          "detail": "Among the territories from which Cyrus draws troops.",
+          "refs": [
+            "1.1"
+          ],
+          "ref_note": "No passage in Dakyns' Book I names the Aeolis; the territories Cyrus draws on are given as Ionia (1.1.6) and Lydia, Great Phrygia and Cappadocia (1.9.7). The Aeolid is named at 5.6.24."
         },
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "The region of Gongylus's and Procles' holdings."
+          "detail": "The region of Gongylus's and Procles' holdings.",
+          "refs": [
+            "7.8"
+          ],
+          "ref_note": "Dakyns' Book VII does not name the Aeolis; Gongylus's family and Procles are at 7.8.8 and 7.8.17."
         }
       ]
     },
@@ -2641,20 +3503,30 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Parrhasian Arcadian.",
           "person": "Xenias",
-          "detail": "Parrhasian Arcadian."
+          "refs": [
+            "1.1.1"
+          ]
         },
         {
           "kind": "person_origin",
-          "book": 3,
+          "book": 4,
+          "detail": "Parrhasian captain, rival of Agasias on the wall.",
           "person": "Callimachus",
-          "detail": "Parrhasian captain, rival of Agasias on the wall."
+          "refs": [
+            "4.1.19",
+            "4.7.6"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 6,
+          "detail": "Parrhasian seer at Calpe.",
           "person": "Arexion",
-          "detail": "Parrhasian seer at Calpe."
+          "refs": [
+            "6.5.1"
+          ]
         }
       ]
     },
@@ -2671,8 +3543,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Samian exile in Cyrus's confidence.",
           "person": "Gaulites",
-          "detail": "Samian exile in Cyrus's confidence."
+          "refs": [
+            "1.7.4"
+          ]
         }
       ]
     },
@@ -2689,13 +3564,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Egyptian admiral of Cyrus's fleet.",
           "person": "Tamos",
-          "detail": "Egyptian admiral of Cyrus's fleet."
+          "refs": [
+            "1.4.1"
+          ]
         },
         {
           "kind": "referenced",
-          "book": 2,
-          "detail": "Egyptian troops in the King's line of battle."
+          "book": 1,
+          "detail": "Egyptian troops in the King's line of battle.",
+          "refs": [
+            "1.8.1"
+          ]
         }
       ]
     },
@@ -2712,7 +3593,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Myriandus is a Phoenician trading settlement; Abrocomas is summoned from Phoenicia."
+          "detail": "Myriandus is a Phoenician trading settlement; Abrocomas is summoned from Phoenicia.",
+          "refs": [
+            "1.4.3",
+            "1.7.9"
+          ]
         }
       ]
     },
@@ -2729,8 +3614,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Syracusan bringing 300 hoplites to Celaenae.",
           "person": "Sosis",
-          "detail": "Syracusan bringing 300 hoplites to Celaenae."
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -2747,8 +3635,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Ambraciot seer, paid three thousand darics for a true prophecy.",
           "person": "Silanus",
-          "detail": "Ambraciot seer, paid three thousand darics for a true prophecy."
+          "refs": [
+            "1.7.15"
+          ]
         }
       ]
     },
@@ -2764,8 +3655,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "referenced",
-          "book": 1,
-          "detail": "Royal capital; the King's forces and reinforcements come from there."
+          "book": 2,
+          "detail": "Royal capital; the King's forces and reinforcements come from there.",
+          "refs": [
+            "2.4.21"
+          ]
         }
       ]
     },
@@ -2781,8 +3675,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "referenced",
-          "book": 1,
-          "detail": "Named with Susa as the seat from which royal forces are summoned."
+          "book": 2,
+          "detail": "Named with Susa as the seat from which royal forces are summoned.",
+          "refs": [
+            "2.4.21"
+          ]
         }
       ]
     },
@@ -2799,7 +3696,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The objective revealed at Thapsacus; the Greeks reckon themselves ten thousand stades from home there."
+          "detail": "The objective revealed at Thapsacus; the Greeks reckon themselves ten thousand stades from home there.",
+          "refs": [
+            "1.4.11"
+          ]
         }
       ]
     },
@@ -2816,8 +3716,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 1,
+          "detail": "Amphipolitan commander of the peltasts.",
           "person": "Episthenes",
-          "detail": "Amphipolitan commander of the peltasts."
+          "refs": [
+            "1.10.3"
+          ]
         }
       ]
     },
@@ -2834,7 +3737,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 1,
-          "detail": "The Cretan archers, about two hundred, who serve throughout and are outranged by the Persian bows."
+          "detail": "The Cretan archers, about two hundred, who serve throughout and are outranged by the Persian bows.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -2851,7 +3757,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 3,
-          "detail": "The Rhodian slingers raised in the army, who outrange the Persians; one Rhodian offers to ferry the army across the Tigris on inflated skins."
+          "detail": "The Rhodian slingers raised in the army, who outrange the Persians; one Rhodian offers to ferry the army across the Tigris on inflated skins.",
+          "refs": [
+            "3.3.10",
+            "3.4.10",
+            "3.5.4"
+          ]
         }
       ]
     },
@@ -2868,8 +3779,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 2,
+          "detail": "Ruler of Teuthrania, descendant of Damaratus the Laconian.",
           "person": "Procles",
-          "detail": "Ruler of Teuthrania, descendant of Damaratus the Laconian."
+          "refs": [
+            "2.1.1"
+          ]
         }
       ]
     },
@@ -2882,14 +3796,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 20.9,
       "coord_confidence": "region",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "person_origin",
-          "book": 2,
-          "person": "A Zacynthian soldier",
-          "detail": "Named among the troops in the settlement after the generals' arrest."
-        }
-      ]
+      "context": true,
+      "note": "No Zacynthian is named anywhere in Dakyns' text. The island was recorded as the home of a soldier named after the generals' arrest (II.5) and could not be located; it stays as context.",
+      "see": [
+        "2.5"
+      ],
+      "mentions": []
     },
     {
       "id": "thebes",
@@ -2904,13 +3816,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Theban who briefly takes command and resigns when he cannot feed the army.",
           "person": "Coeratadas",
-          "detail": "Theban who briefly takes command and resigns when he cannot feed the army."
+          "refs": [
+            "7.1.33"
+          ]
         },
         {
           "kind": "referenced",
           "book": 2,
-          "detail": "Proxenus's Boeotian background."
+          "detail": "Proxenus's Boeotian background.",
+          "refs": [
+            "2.1.9"
+          ]
         }
       ]
     },
@@ -2927,8 +3845,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 2,
+          "detail": "Named as the teacher Proxenus paid to study under.",
           "person": "Gorgias",
-          "detail": "Named as the teacher Proxenus paid to study under."
+          "refs": [
+            "2.6.11"
+          ]
         }
       ]
     },
@@ -2941,18 +3862,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 22.4191,
       "coord_confidence": "high",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "person_origin",
-          "book": 2,
-          "person": "Aristippus",
-          "detail": "Thessalian of Larisa; his faction war is funded by Cyrus."
-        }
-      ]
+      "context": true,
+      "note": "Xenophon calls Aristippus, Menon's patron, 'the Thessalian' only (1.1.10); that he was of Larisa is Dakyns' footnote (3) to I.1. The city is here for that context.",
+      "see": [
+        "1.1.9"
+      ],
+      "mentions": []
     },
     {
       "id": "dolopia",
       "name": "Dolopia",
+      "alt_names": [
+        "Dolopes"
+      ],
       "feature_type": "region",
       "modern": "Dolopia, central Greece",
       "lat": 39.1,
@@ -2962,8 +3884,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "contingent_origin",
-          "book": 2,
-          "detail": "Dolopians among the troops formerly led by Menon and Aristippus."
+          "book": 1,
+          "detail": "Dolopians among the troops formerly led by Menon and Aristippus.",
+          "refs": [
+            "1.2.6"
+          ]
         }
       ]
     },
@@ -2971,7 +3896,9 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "id": "aenis",
       "name": "Aenis",
       "alt_names": [
-        "Aeniania"
+        "Aeniania",
+        "Aenianes",
+        "Aenianians"
       ],
       "feature_type": "region",
       "modern": "Spercheios valley, Greece",
@@ -2982,13 +3909,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "contingent_origin",
-          "book": 2,
-          "detail": "Aenianians among Menon's troops."
+          "book": 1,
+          "detail": "Aenianians among Menon's troops.",
+          "refs": [
+            "1.2.6"
+          ]
         },
         {
           "kind": "contingent_origin",
           "book": 6,
-          "detail": "Aenianians and Magnesians dance the carpaea at the feast for the Paphlagonians."
+          "detail": "Aenianians and Magnesians dance the carpaea at the feast for the Paphlagonians.",
+          "refs": [
+            "6.1.6"
+          ]
         }
       ]
     },
@@ -3004,14 +3937,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "contingent_origin",
-          "book": 2,
-          "detail": "Olynthians among the troops."
+          "book": 1,
+          "detail": "Olynthians among the troops.",
+          "refs": [
+            "1.2.6"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Who offers his life for the Thracian boy.",
           "person": "Episthenes of Olynthus",
-          "detail": "Who offers his life for the Thracian boy."
+          "refs": [
+            "7.4.5"
+          ]
         }
       ]
     },
@@ -3028,36 +3967,54 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "The narrator, an Athenian, neither general nor captain when he joins.",
           "person": "Xenophon",
-          "detail": "The narrator, an Athenian, neither general nor captain when he joins."
+          "refs": [
+            "3.1.1"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "Athenian commander of the cavalry squadron.",
           "person": "Lycius son of Polystratus",
-          "detail": "Athenian commander of the cavalry squadron."
+          "refs": [
+            "3.3.18"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Athenian captain.",
           "person": "Polycrates",
-          "detail": "Athenian captain."
+          "refs": [
+            "5.1.16"
+          ]
         },
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Athenian at Seuthes' feast.",
           "person": "Gnesippus",
-          "detail": "Athenian at Seuthes' feast."
+          "refs": [
+            "7.3.28"
+          ]
         },
         {
           "kind": "referenced",
           "book": 4,
-          "detail": "The Macronian light-armed man had been a slave at Athens."
+          "detail": "The Macronian light-armed man had been a slave at Athens.",
+          "refs": [
+            "4.8.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Athenian sacrifices to Artemis Agrotera for Marathon."
+          "detail": "Athenian sacrifices to Artemis Agrotera for Marathon.",
+          "refs": [
+            "3.2.11"
+          ]
         }
       ]
     },
@@ -3074,12 +4031,18 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Xenophon consults Apollo there before joining, and Socrates faults the way he framed the question."
+          "detail": "Xenophon consults Apollo there before joining, and Socrates faults the way he framed the question.",
+          "refs": [
+            "3.1.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Apollo's tithe dedicated there in the Athenian treasury."
+          "detail": "Apollo's tithe dedicated there in the Athenian treasury.",
+          "refs": [
+            "5.3.3"
+          ]
         }
       ]
     },
@@ -3096,8 +4059,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "Elean, the senior captain who speaks first at the council.",
           "person": "Hieronymus",
-          "detail": "Elean, the senior captain who speaks first at the council."
+          "refs": [
+            "3.1.27"
+          ]
         }
       ]
     },
@@ -3110,13 +4076,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 23.96,
       "coord_confidence": "high",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "referenced",
-          "book": 3,
-          "detail": "Cited by Xenophon as proof that the Persians can be beaten, with the vow to Artemis."
-        }
-      ]
+      "context": true,
+      "note": "Xenophon does not name Marathon. The Athenians' victory over the Persians and their vow to Artemis are recalled in his speech at 3.2.11-12; the battlefield is here for that context.",
+      "see": [
+        "3.2.11"
+      ],
+      "mentions": []
     },
     {
       "id": "salamis",
@@ -3127,13 +4092,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 23.5,
       "coord_confidence": "high",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "referenced",
-          "book": 3,
-          "detail": "Named with Marathon and Plataea among the ancestors' victories over the King."
-        }
-      ]
+      "context": true,
+      "note": "Xenophon does not name Salamis. The victories over Xerxes 'by land and sea' are recalled at 3.2.13; the island is here for that context.",
+      "see": [
+        "3.2.11"
+      ],
+      "mentions": []
     },
     {
       "id": "lotus_eaters",
@@ -3148,7 +4112,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Xenophon's warning that the soldiers risk forgetting home like the lotus-eaters."
+          "detail": "Xenophon's warning that the soldiers risk forgetting home like the lotus-eaters.",
+          "refs": [
+            "3.2.22"
+          ]
         }
       ]
     },
@@ -3165,12 +4132,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Larisa and Mespila described as cities of the former Assyrian and Median empire."
+          "detail": "Larisa and Mespila described as cities of the former Assyrian and Median empire.",
+          "refs": [
+            "3.4.3",
+            "3.4.10"
+          ],
+          "ref_note": "Dakyns, like Xenophon, says the Medes once held Larissa and Mespila; Assyria is not named there."
         },
         {
           "kind": "contingent_origin",
           "book": 7,
-          "detail": "Assyrian hoplites among the forces defending Asidates."
+          "detail": "Assyrian hoplites among the forces defending Asidates.",
+          "refs": [
+            "7.8.14"
+          ]
         }
       ]
     },
@@ -3187,8 +4162,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 3,
+          "detail": "Sicyonian who complains of Xenophon riding while others walk.",
           "person": "Soteridas",
-          "detail": "Sicyonian who complains of Xenophon riding while others walk."
+          "refs": [
+            "3.4.39"
+          ]
         }
       ]
     },
@@ -3204,15 +4182,23 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "mentions": [
         {
           "kind": "person_origin",
-          "book": 3,
+          "book": 4,
+          "detail": "Methydrian captain, prominent in the mountain fighting.",
           "person": "Aristonymus",
-          "detail": "Methydrian captain, prominent in the mountain fighting."
+          "refs": [
+            "4.1.19",
+            "4.6.17",
+            "4.7.6"
+          ]
         }
       ]
     },
     {
       "id": "acarnania",
       "name": "Acarnania",
+      "alt_names": [
+        "Arcarnanian"
+      ],
       "feature_type": "region",
       "modern": "Aetolia-Acarnania, Greece",
       "lat": 38.7,
@@ -3223,8 +4209,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Acarnanian commander of peltasts.",
           "person": "Aeschines",
-          "detail": "Acarnanian commander of peltasts."
+          "refs": [
+            "4.3.17",
+            "4.8.16"
+          ]
         }
       ]
     },
@@ -3241,14 +4231,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Chian, repeatedly useful in emergencies.",
           "person": "Aristeas",
-          "detail": "Chian, repeatedly useful in emergencies."
+          "refs": [
+            "4.1.27"
+          ]
         }
       ]
     },
     {
       "id": "lusi",
       "name": "Lusi",
+      "alt_names": [
+        "Lusia"
+      ],
       "feature_type": "city",
       "modern": "near Kalavryta, Achaea, Greece",
       "lat": 37.99,
@@ -3259,14 +4255,21 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Of Lusi, an Arcadian, who shields Xenophon in the assault.",
           "person": "Eurylochus",
-          "detail": "Of Lusi, an Arcadian, who shields Xenophon in the assault."
+          "refs": [
+            "4.2.20",
+            "4.7.6"
+          ]
         }
       ]
     },
     {
       "id": "temnos",
       "name": "Temnos",
+      "alt_names": [
+        "Temenite"
+      ],
       "feature_type": "city",
       "modern": "near Menemen, Izmir Province, Turkiye",
       "lat": 38.8,
@@ -3277,8 +4280,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 4,
+          "detail": "Temnite scout, trusted for never lying about what he saw.",
           "person": "Democrates",
-          "detail": "Temnite scout, trusted for never lying about what he saw."
+          "refs": [
+            "4.4.12"
+          ],
+          "ref_note": "Dakyns writes 'Democrates, a Temenite' (Greek: of Temnos)."
         }
       ]
     },
@@ -3295,7 +4302,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Xenophon leaves Artemis's tithe with Megabyzus the sacristan there; the temple at Scillus is built as a small copy of it."
+          "detail": "Xenophon leaves Artemis's tithe with Megabyzus the sacristan there; the temple at Scillus is built as a small copy of it.",
+          "refs": [
+            "5.3.3",
+            "5.3.7"
+          ]
         }
       ]
     },
@@ -3312,7 +4323,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Xenophon's estate in exile, where he founds the temple and festival of Artemis with the tithe money; the digression describing its river, woods and hunting."
+          "detail": "Xenophon's estate in exile, where he founds the temple and festival of Artemis with the tithe money; the digression describing its river, woods and hunting.",
+          "refs": [
+            "5.3.7"
+          ]
         }
       ]
     },
@@ -3329,7 +4343,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Scillus lies on the road from Sparta to Olympia, about twenty stades from the temple of Zeus."
+          "detail": "Scillus lies on the road from Sparta to Olympia, about twenty stades from the temple of Zeus.",
+          "refs": [
+            "5.3.7"
+          ]
         }
       ]
     },
@@ -3346,7 +4363,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Where the descendants of Aeetes rule; proposed as a destination by some of the soldiers."
+          "detail": "Where the descendants of Aeetes rule; proposed as a destination by some of the soldiers.",
+          "refs": [
+            "5.6.36",
+            "5.7.1"
+          ]
         }
       ]
     },
@@ -3363,8 +4384,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Dardanian general and exile, who promises to lead the army back to the Troad.",
           "person": "Timasion",
-          "detail": "Dardanian general and exile, who promises to lead the army back to the Troad."
+          "refs": [
+            "5.6.15"
+          ]
         }
       ]
     },
@@ -3381,8 +4405,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 5,
+          "detail": "Of Asine, Cheirisophus's second and later his successor.",
           "person": "Neon",
-          "detail": "Of Asine, Cheirisophus's second and later his successor."
+          "refs": [
+            "5.3.3"
+          ]
         }
       ]
     },
@@ -3399,12 +4426,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 5,
-          "detail": "Corylas its ruler; its cavalry a reason not to march overland."
+          "detail": "Corylas its ruler; its cavalry a reason not to march overland.",
+          "refs": [
+            "5.5.10",
+            "5.6.1"
+          ]
         },
         {
           "kind": "referenced",
           "book": 6,
-          "detail": "Paphlagonian envoys entertained at the feast with the war dances."
+          "detail": "Paphlagonian envoys entertained at the feast with the war dances.",
+          "refs": [
+            "6.1.1",
+            "6.1.6"
+          ]
         }
       ]
     },
@@ -3421,7 +4456,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 6,
-          "detail": "Magnesians dance the carpaea with the Aenianians at the feast."
+          "detail": "Magnesians dance the carpaea with the Aenianians at the feast.",
+          "refs": [
+            "6.1.6"
+          ]
         }
       ]
     },
@@ -3438,7 +4476,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 6,
-          "detail": "Mantineans among the Arcadians whose armed dancing impresses the Paphlagonians."
+          "detail": "Mantineans among the Arcadians whose armed dancing impresses the Paphlagonians.",
+          "refs": [
+            "6.1.6"
+          ]
         }
       ]
     },
@@ -3455,14 +4496,21 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 6,
+          "detail": "Orchomenian general, the eldest of the commanders.",
           "person": "Cleanor",
-          "detail": "Orchomenian general, the eldest of the commanders."
+          "refs": [
+            "6.4.22"
+          ],
+          "ref_note": "Book VI calls Cleanor 'the Arcadian' only; he is 'of Orchomenus' at 2.5.32, 4.8.16, 7.1.39 and 7.5.1, and the eldest of the generals at 2.1.9."
         }
       ]
     },
     {
       "id": "chalcedon",
       "name": "Chalcedon",
+      "alt_names": [
+        "Chalcedonia"
+      ],
       "feature_type": "city",
       "modern": "Kadikoy, Istanbul, Turkiye",
       "lat": 40.98,
@@ -3473,13 +4521,19 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 6,
-          "detail": "Chrysopolis described as lying in Chalcedonia."
+          "detail": "Chrysopolis described as lying in Chalcedonia.",
+          "refs": [
+            "6.6.35"
+          ]
         }
       ]
     },
     {
       "id": "maroneia",
       "name": "Maroneia",
+      "alt_names": [
+        "Maronea"
+      ],
       "feature_type": "city",
       "modern": "Maroneia, Rhodope, Greece",
       "lat": 40.88,
@@ -3490,14 +4544,20 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Of Maroneia, Seuthes' agent who cheats the army of its pay.",
           "person": "Heracleides",
-          "detail": "Of Maroneia, Seuthes' agent who cheats the army of its pay."
+          "refs": [
+            "7.3.16"
+          ]
         }
       ]
     },
     {
       "id": "odrysae",
       "name": "Territory of the Odrysae",
+      "alt_names": [
+        "Odrysians"
+      ],
       "feature_type": "people/territory",
       "modern": "central Thrace, Bulgaria",
       "lat": 42.0,
@@ -3508,7 +4568,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "Seuthes' people; Teres' kingdom, from which Maesades' district was lost."
+          "detail": "Seuthes' people; Teres' kingdom, from which Maesades' district was lost.",
+          "refs": [
+            "7.2.28",
+            "7.5.1"
+          ]
         }
       ]
     },
@@ -3525,7 +4589,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "With the Thynians and Tranipsae, the territory Maesades ruled and Seuthes seeks to recover."
+          "detail": "With the Thynians and Tranipsae, the territory Maesades ruled and Seuthes seeks to recover.",
+          "refs": [
+            "7.2.28"
+          ]
         }
       ]
     },
@@ -3542,7 +4609,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "Named with the Melanditae and Thynians as Maesades' lost domain."
+          "detail": "Named with the Melanditae and Thynians as Maesades' lost domain.",
+          "refs": [
+            "7.2.28"
+          ]
         }
       ]
     },
@@ -3559,12 +4629,18 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Clearchus's Thracian war is fought above it; troops cross it to join Cyrus."
+          "detail": "Clearchus's Thracian war is fought above it; troops cross it to join Cyrus.",
+          "refs": [
+            "1.1.9"
+          ]
         },
         {
           "kind": "referenced",
           "book": 7,
-          "detail": "Anaxibius's and Aristarchus's authority in the Hellespontine region."
+          "detail": "Anaxibius's and Aristarchus's authority in the Hellespontine region.",
+          "refs": [
+            "7.2.3"
+          ]
         }
       ]
     },
@@ -3581,8 +4657,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Phliasian seer, son of Cleagoras the painter, who diagnoses Xenophon's poverty by the omens.",
           "person": "Eucleides",
-          "detail": "Phliasian seer, son of Cleagoras the painter, who diagnoses Xenophon's poverty by the omens."
+          "refs": [
+            "7.8.1"
+          ]
         }
       ]
     },
@@ -3599,8 +4678,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 7,
+          "detail": "Eretrian whose descendants hold Pergamum, Halisarna and Gambrium as a Persian grant.",
           "person": "Gongylus",
-          "detail": "Eretrian whose descendants hold Pergamum, Halisarna and Gambrium as a Persian grant."
+          "refs": [
+            "7.8.8"
+          ]
         }
       ]
     },
@@ -3617,7 +4699,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "contingent_origin",
           "book": 7,
-          "detail": "Hyrcanian cavalry among the Persian garrison troops around Pergamum."
+          "detail": "Hyrcanian cavalry among the Persian garrison troops around Pergamum.",
+          "refs": [
+            "7.8.14"
+          ]
         }
       ]
     },
@@ -3630,13 +4715,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 27.05,
       "coord_confidence": "low",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "referenced",
-          "book": 7,
-          "detail": "Held by Gorgion, son of Gongylus and Hellas."
-        }
-      ]
+      "context": true,
+      "note": "Gambrium and Palaegambrium are not named in the Anabasis; that Gorgion, son of Gongylus, held them is Hellenica III.1.6. Gorgion and his family are at 7.8.8.",
+      "see": [
+        "7.8.8"
+      ],
+      "mentions": []
     },
     {
       "id": "plataea",
@@ -3647,13 +4731,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "lon": 23.2731,
       "coord_confidence": "high",
       "route_sequence": null,
-      "mentions": [
-        {
-          "kind": "referenced",
-          "book": 3,
-          "detail": "Cited among the ancestors' victories over the Persians in Xenophon's speech."
-        }
-      ]
+      "context": true,
+      "note": "Xenophon does not name Plataea. The victories over Xerxes 'by land and sea' are recalled at 3.2.13; the battlefield is here for that context.",
+      "see": [
+        "3.2.11"
+      ],
+      "mentions": []
     }
   ]
 }</script>
@@ -3662,7 +4745,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 (function(){
 "use strict";
 var DATA = JSON.parse(document.getElementById("data").textContent);
-var places = DATA.places;
+/* context objects are background, like the coastlines: drawn, never listed or selected */
+var places = DATA.places.filter(function(p){return !p.context;});
+var contextPlaces = DATA.places.filter(function(p){return p.context;});
+/* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
+var REF_ANCHORS = DATA.meta.ref_anchors || {};
+var SVG_OUTSIDE = {}; (DATA.meta.svg_outside || []).forEach(function(id){SVG_OUTSIDE[id]=1;});
 
 /* ---- projection: equirectangular, standard parallel 38N ---- */
 var K = Math.cos(38*Math.PI/180);
@@ -3722,6 +4810,13 @@ SEAS.forEach(function(s){
   var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":"3","text-anchor":"middle"});
   t.textContent=s.t; t.dataset.lon=s.lon; t.dataset.lat=s.lat; overlay.appendChild(t);
 });
+/* context objects: a muted label with its explanation as a native tooltip */
+contextPlaces.forEach(function(p){
+  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":10,"font-style":"italic","text-anchor":"middle","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2,"stroke-linejoin":"round"});
+  t.textContent=p.name; t.dataset.lon=p.lon; t.dataset.lat=p.lat;
+  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=p.name+" — shown for context, not named by Xenophon. "+p.note; t.appendChild(ti);
+  overlay.appendChild(t);
+});
 var seaNodes = Array.prototype.slice.call(overlay.querySelectorAll("text"));
 
 /* markers */
@@ -3742,10 +4837,27 @@ var nodes = places.map(function(p){
   lab.textContent = p.name;
   g.appendChild(ring); g.appendChild(dot); g.appendChild(lab); g.appendChild(hit);
   overlay.appendChild(g);
-  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute};
+  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute,alts:[]};
+  /* alternative locations: dashed, lit while the place is hovered or selected */
+  (p.alternatives||[]).forEach(function(a){
+    var ag = el("g",{class:"alt",opacity:0});
+    var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
+    var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
+    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    at.textContent = a.source;
+    var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
+    ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
+    ag.addEventListener("mouseenter",function(){hovered=p.id;draw();});
+    ag.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
+    overlay.insertBefore(ag, g);
+    o.alts.push({a:a,g:ag,line:line,dot:ad,lab:at});
+  });
   g.addEventListener("click",function(e){e.stopPropagation();select(p.id,false);});
+  g.addEventListener("mouseenter",function(){if(o.alts.length){hovered=p.id;draw();}});
+  g.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
   return o;
 });
+var hovered=null;
 var byId = {}; nodes.forEach(function(n){byId[n.p.id]=n;});
 
 /* ---- transform ---- */
@@ -3777,6 +4889,17 @@ function draw(){
     var vis = (n.onRoute||showOther.checked) && (!n.onRoute || n.p.route_sequence<=stageVal);
     n.g.style.display = vis?"":"none";
     n.lab.setAttribute("opacity", vis && (showLab || ANCHORS[n.p.id] || n.p.id===selected) ? 1 : 0);
+    if(n.alts.length){
+      var lit = vis && (hovered===n.p.id || selected===n.p.id);
+      n.alts.forEach(function(al){
+        var ax=k*px(al.a.lon)+tx, ay=k*py(al.a.lat)+ty;
+        al.g.setAttribute("opacity", lit?1:0); al.g.style.pointerEvents = lit?"":"none";
+        al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
+        al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
+        al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
+        al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
+      });
+    }
   });
   seaNodes.forEach(function(t){
     t.setAttribute("x",(k*px(+t.dataset.lon)+tx).toFixed(2));
@@ -3891,7 +5014,21 @@ function select(id,recentre){
   if(n.p.route_sequence && n.p.route_sequence>stageVal){ stage.value=n.p.route_sequence; setStage(n.p.route_sequence); }
   if(recentre) bringIntoView(n.p);
   renderDetail(n.p); markSelected(); draw();
+  writeHash(id);
 }
+/* The hash names the selected place: anabasis_map.html#trapezus. Written without a
+   history entry, read on load and on hashchange; the zoom is never touched. */
+function writeHash(id){
+  var want = id ? "#"+id : "";
+  if(location.hash===want) return;
+  if(history.replaceState) history.replaceState(null,"",location.pathname+location.search+want);
+  else location.hash = want;
+}
+function applyHash(){
+  var id = decodeURIComponent(location.hash.slice(1));
+  if(id && byId[id] && id!==selected) select(id,true);
+}
+window.addEventListener("hashchange",applyHash);
 /* Pan to a place at the current zoom. Never changes k, and stays put if the
    place is already comfortably in view (clear of the detail panel). */
 function bringIntoView(p){
@@ -3924,8 +5061,23 @@ function renderDetail(p){
   h+='</dl>';
   p.mentions.forEach(function(m){
     h+='<div class="mention"><p class="kind">'+KIND[m.kind]+(m.person?" "+m.person:"")+
-       ' <span>· Book '+m.book+'</span></p><p class="txt"></p></div>';
+       ' <span>· Book '+m.book+'</span></p><p class="txt"></p>';
+    if(m.refs&&m.refs.length){
+      h+='<p class="refs">In the text: '+m.refs.map(function(r){
+        var a=REF_ANCHORS[r]; return a ? '<a href="anabasis.html#'+a+'">'+r+'</a>' : r;
+      }).join(", ")+(m.ref_note?' <span title="'+m.ref_note.replace(/"/g,"&quot;")+'">†</span>':'')+'</p>';
+    }
+    h+='</div>';
   });
+  if(p.alternatives&&p.alternatives.length){
+    h+='<div class="alts"><b>Alternative location'+(p.alternatives.length>1?'s':'')+'</b>, lit on the map:';
+    p.alternatives.forEach(function(a){
+      h+='<p>'+(a.uri?'<a href="'+a.uri+'">'+a.source+'</a>':a.source)+' · '+a.lat.toFixed(3)+', '+a.lon.toFixed(3)+'<br>'+a.note.replace(/</g,"&lt;")+'</p>';
+    });
+    h+='</div>';
+  }
+  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a>'+
+     (SVG_OUTSIDE[p.id] ? '' : ' · <a href="anabasis_map.svg#'+p.id+'">On the SVG map</a>')+'</p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
@@ -3935,7 +5087,7 @@ function renderDetail(p){
   detail.querySelector(".close").addEventListener("click",function(){
     detail.hidden=true;
     if(selected&&byId[selected])byId[selected].ring.setAttribute("opacity",0);
-    selected=null; markSelected(); draw();
+    selected=null; markSelected(); draw(); writeHash(null);
   });
 }
 svg.addEventListener("click",function(){ /* clicks on empty map keep selection */ });
@@ -3969,6 +5121,7 @@ fit(routePts,0.88);
 renderList();
 setStage(route.length);
 runIntro();
+applyHash();
 })();
 </script>
 </body>

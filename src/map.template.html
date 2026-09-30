@@ -111,6 +111,15 @@ svg#map.dragging{cursor:grabbing}
 .detail .kind{font-size:12.5px;color:var(--route);margin:0 0 2px}
 .detail .kind span{color:var(--ink-dim)}
 .detail .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5;margin:0;color:var(--ink)}
+.detail .refs{font-size:12.5px;color:var(--ink-dim);margin:3px 0 0}
+.detail a{color:var(--coast);text-decoration:none}
+.detail a:hover{text-decoration:underline}
+.detail .links{font-size:12.5px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
+.detail .alts{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:12.5px;color:var(--ink-dim)}
+.detail .alts b{color:var(--ink);font-weight:500}
+.masthead .more{margin-top:8px;font-size:12.5px}
+.masthead .more a{color:var(--coast);text-decoration:none}
+.masthead .more a:hover{text-decoration:underline}
 .close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:17px;line-height:1}
 .hint{
   position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--ink-dim);
@@ -136,6 +145,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="masthead">
       <h1>The march of the Ten Thousand</h1>
       <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it.</p>
+      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="anabasis_map.svg">As an SVG</a> · <a href="index.html">About</a></p>
     </div>
     <div class="controls">
       <div class="stage-row">
@@ -159,6 +169,8 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="row"><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--route)" stroke-width="2"/></svg></span> Line of march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="var(--pt-route)"/></svg></span> Stage of the march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/></svg></span> Named, not visited</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/></svg></span> Alternative location, on hover</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="9" fill="var(--sea-label)" font-style="italic">Ab</text></svg></span> Context only, never named</div>
       <p class="note">Coasts, rivers and lakes are Natural Earth, simplified for orientation. Hollow rings mark places whose position is reconstructed from Xenophon's day-counts and may be out by a good deal.</p>
     </div>
     <div class="hint">Drag to pan, scroll to zoom</div>
@@ -172,7 +184,12 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 (function(){
 "use strict";
 var DATA = JSON.parse(document.getElementById("data").textContent);
-var places = DATA.places;
+/* context objects are background, like the coastlines: drawn, never listed or selected */
+var places = DATA.places.filter(function(p){return !p.context;});
+var contextPlaces = DATA.places.filter(function(p){return p.context;});
+/* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
+var REF_ANCHORS = DATA.meta.ref_anchors || {};
+var SVG_OUTSIDE = {}; (DATA.meta.svg_outside || []).forEach(function(id){SVG_OUTSIDE[id]=1;});
 
 /* ---- projection: equirectangular, standard parallel 38N ---- */
 var K = Math.cos(38*Math.PI/180);
@@ -232,6 +249,13 @@ SEAS.forEach(function(s){
   var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":"3","text-anchor":"middle"});
   t.textContent=s.t; t.dataset.lon=s.lon; t.dataset.lat=s.lat; overlay.appendChild(t);
 });
+/* context objects: a muted label with its explanation as a native tooltip */
+contextPlaces.forEach(function(p){
+  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":10,"font-style":"italic","text-anchor":"middle","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2,"stroke-linejoin":"round"});
+  t.textContent=p.name; t.dataset.lon=p.lon; t.dataset.lat=p.lat;
+  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=p.name+" — shown for context, not named by Xenophon. "+p.note; t.appendChild(ti);
+  overlay.appendChild(t);
+});
 var seaNodes = Array.prototype.slice.call(overlay.querySelectorAll("text"));
 
 /* markers */
@@ -252,10 +276,27 @@ var nodes = places.map(function(p){
   lab.textContent = p.name;
   g.appendChild(ring); g.appendChild(dot); g.appendChild(lab); g.appendChild(hit);
   overlay.appendChild(g);
-  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute};
+  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute,alts:[]};
+  /* alternative locations: dashed, lit while the place is hovered or selected */
+  (p.alternatives||[]).forEach(function(a){
+    var ag = el("g",{class:"alt",opacity:0});
+    var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
+    var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
+    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    at.textContent = a.source;
+    var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
+    ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
+    ag.addEventListener("mouseenter",function(){hovered=p.id;draw();});
+    ag.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
+    overlay.insertBefore(ag, g);
+    o.alts.push({a:a,g:ag,line:line,dot:ad,lab:at});
+  });
   g.addEventListener("click",function(e){e.stopPropagation();select(p.id,false);});
+  g.addEventListener("mouseenter",function(){if(o.alts.length){hovered=p.id;draw();}});
+  g.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
   return o;
 });
+var hovered=null;
 var byId = {}; nodes.forEach(function(n){byId[n.p.id]=n;});
 
 /* ---- transform ---- */
@@ -287,6 +328,17 @@ function draw(){
     var vis = (n.onRoute||showOther.checked) && (!n.onRoute || n.p.route_sequence<=stageVal);
     n.g.style.display = vis?"":"none";
     n.lab.setAttribute("opacity", vis && (showLab || ANCHORS[n.p.id] || n.p.id===selected) ? 1 : 0);
+    if(n.alts.length){
+      var lit = vis && (hovered===n.p.id || selected===n.p.id);
+      n.alts.forEach(function(al){
+        var ax=k*px(al.a.lon)+tx, ay=k*py(al.a.lat)+ty;
+        al.g.setAttribute("opacity", lit?1:0); al.g.style.pointerEvents = lit?"":"none";
+        al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
+        al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
+        al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
+        al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
+      });
+    }
   });
   seaNodes.forEach(function(t){
     t.setAttribute("x",(k*px(+t.dataset.lon)+tx).toFixed(2));
@@ -401,7 +453,21 @@ function select(id,recentre){
   if(n.p.route_sequence && n.p.route_sequence>stageVal){ stage.value=n.p.route_sequence; setStage(n.p.route_sequence); }
   if(recentre) bringIntoView(n.p);
   renderDetail(n.p); markSelected(); draw();
+  writeHash(id);
 }
+/* The hash names the selected place: anabasis_map.html#trapezus. Written without a
+   history entry, read on load and on hashchange; the zoom is never touched. */
+function writeHash(id){
+  var want = id ? "#"+id : "";
+  if(location.hash===want) return;
+  if(history.replaceState) history.replaceState(null,"",location.pathname+location.search+want);
+  else location.hash = want;
+}
+function applyHash(){
+  var id = decodeURIComponent(location.hash.slice(1));
+  if(id && byId[id] && id!==selected) select(id,true);
+}
+window.addEventListener("hashchange",applyHash);
 /* Pan to a place at the current zoom. Never changes k, and stays put if the
    place is already comfortably in view (clear of the detail panel). */
 function bringIntoView(p){
@@ -434,8 +500,23 @@ function renderDetail(p){
   h+='</dl>';
   p.mentions.forEach(function(m){
     h+='<div class="mention"><p class="kind">'+KIND[m.kind]+(m.person?" "+m.person:"")+
-       ' <span>· Book '+m.book+'</span></p><p class="txt"></p></div>';
+       ' <span>· Book '+m.book+'</span></p><p class="txt"></p>';
+    if(m.refs&&m.refs.length){
+      h+='<p class="refs">In the text: '+m.refs.map(function(r){
+        var a=REF_ANCHORS[r]; return a ? '<a href="anabasis.html#'+a+'">'+r+'</a>' : r;
+      }).join(", ")+(m.ref_note?' <span title="'+m.ref_note.replace(/"/g,"&quot;")+'">†</span>':'')+'</p>';
+    }
+    h+='</div>';
   });
+  if(p.alternatives&&p.alternatives.length){
+    h+='<div class="alts"><b>Alternative location'+(p.alternatives.length>1?'s':'')+'</b>, lit on the map:';
+    p.alternatives.forEach(function(a){
+      h+='<p>'+(a.uri?'<a href="'+a.uri+'">'+a.source+'</a>':a.source)+' · '+a.lat.toFixed(3)+', '+a.lon.toFixed(3)+'<br>'+a.note.replace(/</g,"&lt;")+'</p>';
+    });
+    h+='</div>';
+  }
+  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a>'+
+     (SVG_OUTSIDE[p.id] ? '' : ' · <a href="anabasis_map.svg#'+p.id+'">On the SVG map</a>')+'</p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
@@ -445,7 +526,7 @@ function renderDetail(p){
   detail.querySelector(".close").addEventListener("click",function(){
     detail.hidden=true;
     if(selected&&byId[selected])byId[selected].ring.setAttribute("opacity",0);
-    selected=null; markSelected(); draw();
+    selected=null; markSelected(); draw(); writeHash(null);
   });
 }
 svg.addEventListener("click",function(){ /* clicks on empty map keep selection */ });
@@ -479,6 +560,7 @@ fit(routePts,0.88);
 renderList();
 setStage(route.length);
 runIntro();
+applyHash();
 })();
 </script>
 </body>
