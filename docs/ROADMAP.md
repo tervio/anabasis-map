@@ -60,6 +60,12 @@ same projection, same basemap, same route, same markers.
 | `data/name_index.json` | surface forms in the text mapped to place ids | hand, seeded by script | yes |
 | `data/paleo.json` | reconstructed ancient geography drawn in place of the modern basemap where it matters (Wave 4) | hand-digitised, each line with a source | yes |
 | `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued or sourced (Waves 5–6) | hand-digitised or seeded by `scripts/fetch_regions.py`, each with a source | yes |
+| `data/raw/etopo2022_15s_box.tif` | ETOPO 2022 surface elevation, 15 arc-seconds, cut to the map box, Int16 metres (Wave 7) | download, cut with `gdal_translate`; the command is in `data/raw/README.md` | never |
+| `data/raw/hydrorivers_v10_box.geojson.gz` | HydroRIVERS reaches of at least 1 m³/s in the box, with discharge and network ids (Waves 7–8) | download, clipped | never |
+| `data/raw/itinere_roads_2024_box.geojson.gz` | Itiner-e roads of the Roman Empire in the box (Wave 8) | download, clipped and simplified to 50 m | never |
+| `data/terrain.json` and the relief image beside it | the greyscale relief the pages blend onto the land colour, water masked from vectors (Wave 7) | `scripts/fetch_terrain.py` | never |
+| `data/legs.json` | the 96 legs between stages: Xenophon's stages and parasangs, clues from the text, constraints on the path (Wave 8) | hand, seeded by `scripts/seed_legs.py` | yes |
+| `data/route.json` | the inferred line of march, one polyline per leg with confidence and diagnostics (Wave 8) | `scripts/infer_route.py` | never |
 
 **Mentions** gain one field, `refs`: a non-empty list of citation strings, each of
 which must resolve. Because anchors are paragraph-precise, cite the section printed at
@@ -362,6 +368,171 @@ under `data/raw/` so this wave needs no network.
   and the build warns above 25 km median. Docs: `docs/DATA.md`, `docs/DECISIONS.md`,
   `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md` (verdicts updated), `README.md`, `CLAUDE.md`.
 
+### Wave 7: relief under the lines, and detail that grows with the zoom
+
+The basemap is a line drawing simplified at 0.015°, and it looks like one. The map
+should look like a map: relief under the lines, finer coasts and rivers when the viewer
+zooms in, and the rivers Xenophon names drawn where Natural Earth has none. Modern
+topography is acceptable everywhere except where the geography has been reconstructed
+(today only the head of the Gulf, Wave 4): there the reconstruction is the coast, and
+the relief must agree with it.
+
+- **Data, already in the repo** (`data/raw/README.md`, `docs/SOURCE_REVIEW.md`).
+  `data/raw/etopo2022_15s_box.tif`: ETOPO 2022 surface elevation (NOAA NCEI, public
+  domain) at 15 arc-seconds cut to the map box, Int16 metres, 7200 × 4080 cells,
+  nodata −32768; its land heights come from the Copernicus GLO-30 DEM. `data/raw/hydrorivers_v10_box.geojson.gz`:
+  HydroRIVERS v1.0 reaches in the box with mean discharge of at least 1 m³/s
+  (`ORD_FLOW` ≤ 6; 33,940 reaches with `DIS_AV_CMS`, `ORD_FLOW`, `MAIN_RIV`,
+  `NEXT_DOWN`), free for any use with attribution. Natural Earth land polygons
+  (`ne_10m_land`) come from the GitHub mirror `fetch_geo.py` already uses (reachable
+  from the cloud), for the water mask. Nothing else needs the network.
+- **`scripts/fetch_terrain.py`** (numpy and GDAL or rasterio; free packages, listed in
+  `requirements.txt`) writes `data/terrain.json` (bbox, pixel size, source, method,
+  blend, sizes) and the relief image beside it. **The water mask comes from vectors,
+  never from elevation** (the Caspian is below sea level, the Dead Sea far below, the
+  delta near zero): land is the Natural Earth land polygons, minus the water of
+  c. 400 BC, plus the lakes `geo.json` draws. The ancient water is derived, not
+  digitised: within each `paleo.json` coast `replace_box`, split the box by the
+  reconstructed coastline and take the side the modern sea is on. Every water cell is
+  one flat value; every land cell is a hillshade (a slope-shade may be blended in).
+  Produce it as **one greyscale image** that the pages blend onto the theme's land
+  colour with CSS (`mix-blend-mode`), so that one raster serves both themes and the
+  water keeps the theme's water colour; if a hypsometric tint is wanted, add it only if
+  it fits the budget and works in both themes. Never draw the relief over the water.
+- **Resolution and budget.** Render at the DEM's own resolution first and measure. The
+  interactive map stays under **8 MB** on disk and the SVG under **6 MB**; if the full
+  resolution does not fit, drop to 30 arc-seconds (3600 × 2040) and say so in
+  `terrain.json`. Data URIs are inlined by the build (the self-contained rule); the
+  HTML may use WebP, the SVG uses PNG or JPEG so that viewers other than browsers still
+  render it. The image is equirectangular in lon/lat, so on both pages it is one
+  `<image>` placed by the projection, behind the water group in `scene` on the HTML map.
+- **Vector detail at zoom.** `fetch_geo.py` gains a second level: coasts and lakes
+  from the same Natural Earth layers at tolerance 0.003°, and rivers from HydroRIVERS
+  (geometry only, `ORD_FLOW` ≤ 5, simplified to 0.003°), written into `geo.json` as
+  `fine` layers with their own `meta`. The HTML map shows the coarse layers below a
+  zoom threshold and the fine ones above it (a class toggled in `draw()`); the SVG,
+  which cannot switch, draws the fine coasts and the coarse rivers plus the named
+  rivers below. The paleo substitution applies to the fine layers exactly as to the
+  coarse ones: `common.substitute_paleo` handles both.
+- **The rivers Xenophon names.** A curated table in `fetch_geo.py` maps each river
+  place to its HydroRIVERS main stem (`MAIN_RIV`, checked against the reach nearest
+  the place): the Cydnus, Sarus (Psarus), Pyramus, Carsus, Chalus, Dardas, Araxes
+  (Khabur), Mascas, Physcus, Zapatas (Great Zab), Centrites (Bohtan), Teleboas,
+  Harpasus, the Phasis of Book IV (Aras) and the Colchian Phasis (Rioni), so that every
+  river place stands on a drawn line at every zoom. Where the identification is the
+  conventional one among several (Teleboas, Harpasus, the Armenian Phasis:
+  `docs/DECISIONS.md`), the line carries `identification: conventional` and the point
+  is not moved. `common.py` warns for any river place more than 5 km from its line.
+- **Validation.** `terrain.json`'s bbox equals `geo.json`'s; image dimensions match
+  it; every named place whose feature type is not a sea, harbour or coast lies on a
+  land cell of the mask (within one cell); the build warns when an output exceeds its
+  budget. Running the build twice gives no diff (the image bytes are committed, the
+  build only inlines them).
+- **Credits.** The legend's credit line gains "Relief: ETOPO 2022 (NOAA NCEI); rivers:
+  HydroRIVERS (Lehner and Grill 2013)" on both maps. Docs: `README.md` (basemap),
+  `docs/DATA.md` (terrain files, fine layers, the river table), `docs/DECISIONS.md`
+  (blend and resolution chosen, each river identification), `docs/SOURCES.md`,
+  `docs/SOURCE_REVIEW.md` (verdicts confirmed or changed), `CLAUDE.md` (the relief
+  and the fine layers are generated, the mask is vector-derived, and the "rivers
+  Natural Earth does not have" weak point is rewritten).
+
+### Wave 8: the line of march as a path, not a chord
+
+Today the route is 96 straight chords between the 97 stage points. Armies follow
+valleys, passes and roads. This wave infers, leg by leg, the most plausible path that
+is consistent with the text and the terrain, records how it was inferred, and draws it
+as what it is: a hypothesis. Coming up with the method is the task; the specification
+below fixes the inputs, the outputs and the rules, not the cost function.
+
+- **Decisions (owner, 2026-09-30).** A cost-surface, least-cost-path inference over
+  the Wave 7 DEM, with rivers as barriers priced by discharge, roads as attractors and
+  the text as constraints. The coordinates of the stage points do not move (standing
+  rule): where the inference argues against a point, that is a diagnostic in
+  provenance, not a change. Sea legs are drawn as paths over water. Xenophon's
+  parasangs are a diagnostic, not a target. Wave 7 runs first; this wave reads its
+  mask, its DEM and its rivers.
+- **Step 1, the legs: `data/legs.json`**, seeded by `scripts/seed_legs.py` from the
+  text, then curated (like provenance). One record per consecutive pair of stages
+  (96): `from`, `to`, `mode` (`march`, `sail`, `mixed`), Xenophon's `stathmoi` and
+  `parasangs` where he gives them, `refs`, `halt_days`, `clues` and `constraints`. The
+  text has 51 mentions of parasangs (Book I 27, II 6, III 4, IV 14, none after);
+  Dakyns writes "three stages--twenty parasangs--" and spells the numbers out, so the
+  seeder parses number words and cites the paragraph it read. A clue is a short
+  paraphrase with a citation: "kept the Euphrates on the right", "took to the
+  mountains because the road along the river was held", "crossed by a bridge of
+  boats", "a guide from the village", "snow to the depth of a fathom". Constraints
+  are derived from clues and cite them: `via` (points or place ids the path must pass:
+  a pass, a crossing), `bank` (a river and the side to keep), `avoid` (a polygon or
+  a named area), `corridor` (a river the march followed, and how far from it). Nothing
+  from the commentaries goes into `clues`; a commentator's view goes into `notes`
+  with its citation. Legs whose two stages are the same point are zero-length legs.
+- **Step 2, the cost surface: `scripts/infer_route.py`.** From the DEM, walking time
+  per cell by Tobler's hiking function or a stated alternative, anisotropic (the
+  slope in the direction of travel), on a window per leg (the bounding box of the
+  endpoints and the `via` points padded by 40 % and at least 30 km; coarsen to
+  30 arc-seconds if the window exceeds a stated cell count, and say so). Water cells
+  are impassable, from the Wave 7 mask. HydroRIVERS reaches are linear barriers priced
+  by discharge: free below a stated threshold, a time penalty above it, impassable
+  above a higher one, except at `via` crossings and at a leg's endpoint when it is a
+  river place, since a river place is a crossing by construction. Roads are attractors:
+  cells within a buffer of an Itiner-e segment cost a factor below one, `Certain` main
+  roads lower than `Conjectured` ones. **Run every leg with and without the road
+  attractor** and record whether and how far the path moved: the Roman-road hypothesis
+  is thereby tested, not assumed. Marsh, desert and season are not modelled; say so.
+  The search is Dijkstra on 8 or 16 neighbours (scikit-image's `route_through_array`
+  or an own implementation); `via` by chaining, `bank` and `avoid` by masking,
+  `corridor` by a penalty that grows with distance from the river. Deterministic,
+  parameters in the output's `meta`, and under about half an hour on a laptop.
+- **Step 3, diagnostics, per leg.** The path length, the chord length, `parasangs`
+  when given, the implied kilometres per parasang, and a flag when outside 4.5–6.5 km.
+  Herodotus' parasang is 30 stadia, about 5.3 km; Paradeisopoulos (GRBS 2014, CC BY,
+  `docs/SOURCE_REVIEW.md`) argues that Xenophon also counts an hour's march of about
+  3 km on rough ground, so a low value is a known pattern, not necessarily an error.
+  Also the cost with and without roads and the share of the path on a road. All of it
+  goes into `data/route.json` under `diagnostics` and into one table in
+  `docs/DECISIONS.md`. A mismatch is recorded, not fixed.
+- **Step 4, the file and the drawing.** `data/route.json`: `meta` (method, parameters,
+  DEM, sources, run date, package versions) and `legs[]` with `from`, `to`, `mode`,
+  `confidence`, `points` as `[lon, lat]` simplified to 0.003°, and `diagnostics`.
+  `confidence` is `attested` when the text names the road, valley, pass or crossing
+  and the path follows it; `inferred` when the least-cost path meets no contradiction;
+  `uncertain` when an endpoint is `low` confidence or the diagnostics disagree. Both
+  maps draw the route from this file and nothing else: `attested` and `inferred` in the
+  route token at full weight, `uncertain` dashed, `sail` legs in a distinct dash over
+  the water; the legend says "Line of march, inferred from the terrain; dashed where
+  uncertain". The stage slider and the intro line-draw follow the polyline (up to
+  stage n means the legs up to n). The chord is no longer drawn; `build.py --chords`
+  draws it instead for comparison. The provenance page gets a section "The line of
+  march": per leg, the numbers and one sentence of reasoning, linking the passages.
+- **Sea legs.** Read the text for who sailed and who marched: the sick by ship from
+  Trapezus to Cerasus (V.3), the army by ship from Cotyora to Sinope and on to
+  Heraclea (V.5–VI.1), the Arcadians by ship from Heraclea to Calpe while the rest
+  marched (VI.2–3), Chrysopolis to Byzantium across the strait (VI.6–VII.1). Set
+  `mode` per leg; a `sail` leg is the shortest water path, kept near the coast where
+  the text implies coasting; a `mixed` leg draws both.
+- **Roman roads, and older routes (the owner's 2b).** Itiner-e (de Soto et al. 2025,
+  CC BY 4.0; `data/raw/itinere_roads_2024_box.geojson.gz`, 4,971 segments in the box
+  with `Type`, `Segment_s`, `Itinerary`) is the attractor. It shows the network of
+  c. AD 150, five centuries after the march; `meta` says so, and the with/without
+  comparison is the evidence for or against using it. No dataset of Achaemenid or
+  earlier routes exists (`docs/SOURCE_REVIEW.md`): the Royal Road is known from
+  Herodotus 5.52–53 as stations and distances, its course through Anatolia is
+  disputed, and Cyrus's own route in Book I is the best evidence for the southern
+  road, so nothing is drawn for it. The AWMC/Barrington roads (ODbL, on GitHub) are
+  the second best: consult, do not copy.
+- **What a session must not do.** Move points; take a commentary's route as data;
+  present the inferred line as a survey; smooth a leg that the text and the terrain
+  cannot reconcile (the desert leg, the Armenian legs, Gymnias to Theches): those are
+  `uncertain` with a note saying why.
+- **Validation** in the build (standard library): exactly one leg per consecutive
+  pair of `route_sequence` places, in order; each leg's first and last point within
+  1 km of its stages' coordinates; every point inside the map box; `mode` and
+  `confidence` from the fixed vocabularies; every `refs` entry resolves; and the
+  fetch script, not the build, checks that no `march` leg crosses a water cell. Docs:
+  `docs/DATA.md` (legs, route), `docs/DECISIONS.md` (cost model, the per-leg table),
+  `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md`, `README.md`, `CLAUDE.md` (the line is
+  inferred; never hand-edit `route.json`; change `legs.json` or the script and re-run).
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
@@ -371,4 +542,7 @@ mentions with refs, places with a Pleiades match, occurrences linked, unmatched 
 reported. For Wave 4: lines drawn, vertices, the source chosen. For Wave 5: peoples
 listed by prominence, polygons drawn with their confidence, sources cited. For Wave 6:
 polygons sourced per map with fit residuals, regions that did not map, and the
-licence consequences recorded.
+licence consequences recorded. For Wave 7: the relief's
+resolution and the size of each output, the fine layers' vertex counts, and the river
+places now standing on a line. For Wave 8: legs with parasangs parsed, legs by
+confidence, the diagnostics table, and how many legs the road attractor moved.

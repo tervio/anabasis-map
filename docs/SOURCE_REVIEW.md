@@ -55,3 +55,49 @@ Teuthrania. Their extents, if drawn at all, are arguments from the text.
 Working files from the evaluation (SVG path parser, control-point and ICP fits) are in
 the session scratchpad and are not committed; `scripts/fetch_regions.py` will supersede
 them.
+
+## Relief and rivers for the basemap (Wave 7, 2026-09-30)
+
+The owner's target: modern topography under the map everywhere except in the
+reconstructed zones, more detail as the viewer zooms, and the rivers Xenophon names
+drawn where Natural Earth has none. Cloud sessions cannot reach the data hosts below,
+so the chosen files are cut to the map box and committed.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| ETOPO 2022, 15 arc-second surface elevation, NOAA NCEI, doi:10.25921/fd45-gt74 | global relief on land and sea floor; land heights from the Copernicus GLO-30 DEM; 15° × 15° GeoTIFF tiles of about 29 MB in the NCEI directory `mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/` (the THREDDS subset service and the catalogued GeoTIFF paths returned 404) | public domain (US government work) | **chosen**: nine tiles cut to the box with `gdal_translate` as `data/raw/etopo2022_15s_box.tif`, 7200 × 4080 cells, Int16 metres |
+| Copernicus DEM GLO-90, AWS Open Data bucket `copernicus-dem-90m` | 3 arc-second (90 m) 1° tiles as Cloud-Optimised GeoTIFF, about 5 MB each, no login; a tile came down in under a second here | Copernicus DEM licence: free use and redistribution with attribution to the European Union, ESA, DLR and Airbus | **second best**: the upgrade path for passes and gorges, about 330 land tiles for the box (around 1.5 GB), so only a corridor subset would ever be committed; whether the cloud environment can reach the bucket is untested |
+| GEBCO 2024 grid | 15 arc-second land and bathymetry; download by web tool or a 7.5 GB global file | public domain | **second best**: same resolution as ETOPO, no subset endpoint found; not tested |
+| SRTM 1 and 3 arc-second (USGS) | 30 and 90 m | public domain | **dead end** for us: the download needs an Earthdata login |
+| Natural Earth shaded-relief rasters (SR_HR, GRAY_HR) | 1:10m relief, 21600 × 10800 global | public domain | **poor** for zooming: about 1800 × 1020 pixels over the box |
+| HydroRIVERS v1.0, Europe and Middle East (data.hydrosheds.org, Lehner and Grill 2013) | 938,544 reaches, 152,283 in the box, each with mean discharge, stream order, network ids; every river place in the dataset is within 5 km of a reach of at least 1 m³/s except the Marsyas (32 km) and the Carsus (15 km), so the Cydnus, Sarus, Chalus, Zapatas, Centrites, Teleboas, Harpasus and both Phasis rivers can be drawn | HydroSHEDS licence: free for non-commercial and commercial use, attribution required (`refs/terrain/HydroRIVERS_TechDoc_v10.pdf` §4) | **chosen**: reaches of `ORD_FLOW` ≤ 6 (33,940) as `data/raw/hydrorivers_v10_box.geojson.gz` |
+| Natural Earth 10m rivers and lake centrelines | in use since Wave 1 | public domain | **kept** as the coarse layer; lacks nine of Xenophon's rivers (`docs/DECISIONS.md`) |
+| OpenStreetMap waterways | everything | ODbL | **poor** fit: share-alike, and far more than a map at this scale needs |
+
+## Roads, routes and the march itself (Wave 8, 2026-09-30)
+
+For inferring the path between stages. Two kinds of source: data that can enter the
+cost surface, and reconstructions of the route that can only be argued against.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| Itiner-e, static version 2024 (de Soto, Pažout, Brughmans et al. 2025, *Scientific Data*; Zenodo 10.5281/zenodo.17122148, v1.3) | 14,769 road segments of the Roman Empire c. AD 150, 299,171 km; 4,971 segments in the box with `Type` (main or secondary), `Segment_s` (Certain 723, Conjectured 4,063, Hypothetical 185), `Itinerary` (Peutinger, Antonine), dates, bibliography; the GeoPackage is in World Mercator | CC BY 4.0 | **chosen** as the road attractor: `data/raw/itinere_roads_2024_box.geojson.gz`, reprojected, clipped, simplified to 50 m, seven fields kept; the full record is on Zenodo |
+| AWMC `Cultural-Data/roads` (Barrington Atlas), github.com/AWMC/geodata | 3,166 road lines, 911 in the box; `Major_or_M` and `Known_or_a` flags, sparse period codes (mostly R and RL), a few names (via Sebaste, Strata Diocletiana, Via Egnatia) | ODbL | **second best**: reachable from the cloud on GitHub; consult, do not copy. Copy in `refs/route/awmc_roads.geojson` |
+| DARMC Roman roads (Harvard) | the older digitisation Itiner-e supersedes | CC BY-NC-SA | **second best**, superseded |
+| ORBIS (Stanford) | a travel network with coarse road geometry | CC BY | **poor** for paths: its edges are corridors at atlas scale |
+| David French, *Roman Roads and Milestones of Asia Minor* (BIAA electronic monographs) | the ground survey behind the Anatolian roads in Itiner-e, with route maps | free PDFs from the BIAA | **second best** for reading a leg; not data |
+| The Persian Royal Road | Herodotus 5.52–53 gives stations and distances; its Anatolian course is disputed (north via the Halys and Cappadocia, or south through the Cilician Gates); French 1998 (*Iran* 36), Graf 1994, the PersianTRAIL project (Cambridge, ongoing) and Salaris 2025 (*Antiquity*, Susa–Persepolis by least-cost path) | no data released by anyone | **dead end** for data: an argued corridor, of which Book I itself is the main witness |
+| OWTRAD, Old World Trade Routes (T. M. Ciolek) | route nodes and links, 4000 BC to AD 1820 | CC BY-NC 2.5; every page under ciolek.com/OWTRAD returned 404 on 2026-09-30 | **dead end**: the site is gone; the World Historical Gazetteer copy (dataset 12, CC BY 4.0) is places only |
+| Pleiades | places, with `road` and `bridge` types, no lines | CC BY | **dead end** for paths, useful for `via` points |
+
+Reconstructions of the march. None is data; they are what the inferred line is
+compared with, and the public-domain ones could one day be georeferenced as
+`alternative` routes.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| Paradeisopoulos, "A Chronology Model for Xenophon's Anabasis", *GRBS* 53 (2013) 645–686, and "Route and Parasangs in Xenophon's Anabasis", *GRBS* 54 (2014) 220–254 | the parasang problem: Herodotus' 30 stadia (about 5.3 km) fits the highways, but 125 parasangs from the Khabur to Pylae cover 379 km, about 3 km each, which he reads as an hour's march; Diodorus' extra days; an eastward loop along the Araxes | CC BY 3.0; `refs/route/` | **chosen** as the diagnostic's frame: two parasang lengths, both known |
+| Ainsworth, *Travels in the Track of the Ten Thousand Greeks* (1844) | an itinerary walked on the ground with a map; archive.org `travelsintrackt00ainsgoog` | public domain; `refs/route/` | **second best**: a route to compare with, especially Mesopotamia and Kurdistan |
+| Rennell 1816 (archive.org `10216448bsb`, a 304 MB scan, not kept); Koch, *Der Zug der Zehntausend* 1850 (`bub_gb_ewZYAAAAcAAJ_2`, download failed); Kiepert's maps in the Anthon 1848 and Crosby 1875 editions | the first reconstructions and their maps | public domain | **second best**, at hand on archive.org |
+| Lendle, *Kommentar zu Xenophons Anabasis* (1995); Manfredi, *La strada dei Diecimila* (1986); Mitford, "Thalatta, Thalatta", *Anatolian Studies* 50 (2000); Brennan, *In the Tracks of the Ten Thousand* (2005); Brennan and Thomas, *The Landmark Xenophon's Anabasis* (2021, forty maps); Reade, "Xenophon's Route through Babylonia and Assyria", *Iraq* 77 (2015) 173–202 | the modern reconstructions, leg by leg | copyright | **second best**: cite, do not copy |
+| Rayburn, "How Modern Geospatial Analyses Reveal Authorial Intent", CAMWS 2025 poster (`refs/route/`); Colgan, "Tracking the Ten Thousand", DH Benelux 2026 proposal (Zenodo 20549629, CC BY) | GIS reconstructions with viewshed and cost-surface analysis, an interactive map promised | no data released | **dead end** for data today; worth checking again |
