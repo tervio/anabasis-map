@@ -238,7 +238,8 @@ anywhere else on the map. The map must show the best estimate of the geography o
   disagree, and the map takes a side: the classic account (de Morgan 1900, reproduced
   in Hansman 1978) has the Gulf near Amara and Ahwaz in the seventh century BC and a
   great tidal lake at the confluence in the fourth; Sanlaville 1989 rejects that on
-  core evidence and puts the Hellenistic coast near or south of today's; Heyvaert and
+  core evidence and puts the Hellenistic coast near today's line at the Shatt al-Arab,
+  with a lake at the confluence and a broad embayment on the Iranian side; Heyvaert and
   Baeteman 2007 show tidal flats and an embayment well north of Abadan on the Iranian
   side around 2500 cal BP; Geyer and Sauvage 2020 synthesise these into a coast some
   tens of kilometres north of the modern Faw peninsula, a Chaldaean lake south of
