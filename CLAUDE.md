@@ -8,7 +8,9 @@ Four outputs in `dist/`, all from `python3 scripts/build.py`: the interactive ma
 CSS-only SVG map, the text of the *Anabasis* in Dakyns' translation with every section
 anchored, and a provenance page for the coordinates. `docs/ROADMAP.md` fixes the anchor
 scheme, the data files and the build layout every output shares; `docs/STATUS.md` says
-where the work stands. Read both before changing anything structural.
+where the work stands; `docs/SOURCE_REVIEW.md` records every external source evaluated,
+chosen, kept as second best or rejected, so consult it before searching for one. Read
+them before changing anything structural.
 
 ## Rules of the road
 

@@ -59,7 +59,7 @@ same projection, same basemap, same route, same markers.
 | `data/provenance.json` | per-place sourcing | hand, seeded by `scripts/fetch_pleiades.py` | yes |
 | `data/name_index.json` | surface forms in the text mapped to place ids | hand, seeded by script | yes |
 | `data/paleo.json` | reconstructed ancient geography drawn in place of the modern basemap where it matters (Wave 4) | hand-digitised, each line with a source | yes |
-| `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued (Wave 5) | hand-digitised, each with a source | yes |
+| `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued or sourced (Waves 5–6) | hand-digitised or seeded by `scripts/fetch_regions.py`, each with a source | yes |
 
 **Mentions** gain one field, `refs`: a non-empty list of citation strings, each of
 which must resolve. Because anchors are paragraph-precise, cite the section printed at
@@ -309,6 +309,59 @@ point. They should be listed as what they are and drawn as territories.
 Waves 4 and 5 were completed in one session on 2026-09-30 as PR #3; `docs/STATUS.md`
 has the record, including what was deliberately not drawn and why.
 
+### Wave 6: sourced polygons for the peoples and nations
+
+Wave 5 left 47 of the 50 peoples and nations as labels alone because no citable source
+for their bounds was reachable. `docs/SOURCE_REVIEW.md` records the search; three
+open-licence vector maps on Wikimedia Commons are the answer, and they are committed
+under `data/raw/` so this wave needs no network.
+
+- **Sources, in this order.** (1) `commons_Map_Anatolia_ancient_regions-en.svg`
+  (CC BY-SA 3.0) for Mysia, the Troad, the Aeolis, Lydia, Ionia, Greater Phrygia,
+  Lycaonia, Pisidia, Cilicia, Cappadocia, Paphlagonia and Bithynian Thrace. (2)
+  `commons_Ancient_Regions_Greece_and_Asia-en.svg` (CC BY 4.0) for Arcadia, Boeotia,
+  Achaea, Acarnania, Thessaly, Magnesia, Aenis, Dolopia and the Peloponnese as the
+  union of its regions. (3) As a second step, `commons_Achaemenid-satrapies.svg`
+  (CC BY-SA 4.0, after Jacobs 2006) for Media, Babylonia, Assyria, Persia, Armenia,
+  Syria, Phoenicia, Egypt, Hyrcania and Arabia.
+- **Georeferencing, in `scripts/fetch_regions.py`.** Parse the SVGs (paths, cumulative
+  transforms), and fit each map to coordinates: for the Anatolia map an affine fit of
+  its Turkey outline to the Natural Earth country outline is enough (tested: median
+  5 km); for the Greek map, label control points from Pleiades then iterative closest
+  point against the Natural Earth coast, with a conic model if the affine leaves the
+  90th percentile above 25 km (tested affine: median 10 km, p90 49 km); for the
+  satrapy map, a curated list of unambiguous city labels (Sinope, Trapezus, Byzantium,
+  Cyzicus, Sardis, Ephesus, Tarsus, Babylon, Susa, Ecbatana, Persepolis, Damascus,
+  Tyre, Memphis and the like) matched to Pleiades and a fitted conic projection via
+  pyproj, since affine and thin-plate-spline fits both failed (120 km and 73 km).
+  Record every fit's residuals in the file's `meta`. Free packages are fine
+  (`requirements.txt`).
+- **From borders to polygons.** Region fills or closed border paths become polygons;
+  clip to the map box; simplify to the basemap's tolerance; map the map's region
+  names to our place ids through `name` and `alt_names`, and list what did not map.
+  Write each into `data/areas.json` with `source` (map, author, licence, URL),
+  `confidence: conventional`, the fit residual, and a note. The three argued polygons
+  from Wave 5 (Cilicia, the Carduchi, the Peloponnese) are replaced by the sourced
+  version where one exists, with the argued outline kept as an `alternative` the way
+  disputed places carry one.
+- **Cross-check, not copy.** Compare each polygon with the Pleiades member-place hull
+  where there is one (Troad, Thessaly, Boeotia, Magnesia, Aeolis, Mysia, Arcadia,
+  Ionia) and with the AWMC label arc; report disagreements in `docs/DECISIONS.md`. Do
+  not copy AWMC geometry (ODbL).
+- **Say what the maps are.** The Anatolia map shows the 2nd century BC: Galatia and
+  Pontus exist and Phrygia is smaller than in 400 BC; record that per region. The
+  satrapy map is administrative, not ethnic; say so where a people and a satrapy
+  differ. Polygons derived from the two CC BY-SA maps are themselves CC BY-SA:
+  `docs/SOURCES.md` must state it.
+- **Still label-only.** The Pontic peoples (Carduchi, Phasiani, Taochi, Chalybes,
+  Scythini, Macrones, Colchians, Drilae, Mossynoeci, Tibareni), the Thracian tribes
+  (Thynians, Melinophagi, Melanditae, Tranipsae, the Delta), Parrhasia and Teuthrania
+  have no source. Leave them as labels unless an extent can be argued from the text
+  and said to be argued.
+- **Validation** as in Wave 5, plus: every sourced polygon's fit residual is recorded
+  and the build warns above 25 km median. Docs: `docs/DATA.md`, `docs/DECISIONS.md`,
+  `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md` (verdicts updated), `README.md`, `CLAUDE.md`.
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
@@ -316,4 +369,6 @@ All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
 summarises each wave with numbers. For Waves 1 to 3 those were paragraphs anchored,
 mentions with refs, places with a Pleiades match, occurrences linked, unmatched names
 reported. For Wave 4: lines drawn, vertices, the source chosen. For Wave 5: peoples
-listed by prominence, polygons drawn with their confidence, sources cited.
+listed by prominence, polygons drawn with their confidence, sources cited. For Wave 6:
+polygons sourced per map with fit residuals, regions that did not map, and the
+licence consequences recorded.
