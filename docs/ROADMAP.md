@@ -209,34 +209,51 @@ Waves 1 to 3 were completed in one session on 2026-09-30 and merged as PR #2.
 
 The basemap is the modern shoreline. At the bottom-right corner of the map the head of
 the Persian Gulf and the lower Tigris and Euphrates have changed more since 400 BC than
-anywhere else on the map: the delta has prograded, the two rivers reached the sea
-separately, and the Shatt al-Arab is later. The map should show the best estimate of
-the geography of about 400 BC there.
+anywhere else on the map. The map must show the best estimate of the geography of about
+400 BC there, **drawn as the coast**, not as an overlay.
 
-- **Data.** A new hand-digitised `data/paleo.json`: `[lon, lat]` polylines in named
-  layers (`coast`, `rivers`, optionally `marsh`), each line carrying `source`,
+- **Rendering rule.** The c. 400 BC coastline renders exactly like every other coastline
+  on the map: same token, same weight. The modern coastline, where it differs, is drawn
+  as a thin dotted line, unobtrusive, so a reader can see what changed without the
+  modern shape competing with the ancient one. The `SEAS` label for the Gulf sits in the
+  reconstructed water. The legend has one line: "Persian Gulf head c. 400 BC after Geyer
+  and Sauvage 2020; dotted: modern shoreline". Both maps, same result.
+- **Data, already in the repo.** `data/raw/gulf_delta_geyer_sauvage_2020_degraauw.geojson`
+  (CC BY 4.0) holds the coastline for 700–300 BC and the ancient courses of the lower
+  Euphrates, Tigris, Pasitigris and Eulaeus, digitised by A. de Graauw after Geyer and
+  Sauvage's maps in the *Atlas historique du Proche-Orient ancien* (2020). That is the
+  primary source: the current scholarly synthesis. `data/raw/gulf_shoreline_awmc_barrington.geojson`
+  (ODbL) is the Barrington Atlas convention, for comparison; if any of its geometry is
+  used, `data/paleo.json` inherits ODbL and `docs/SOURCES.md` says so. See
+  `data/raw/README.md`.
+- **How it is applied.** A new `data/paleo.json`: `[lon, lat]` polylines in named
+  layers (`coast`, `rivers`, optionally `marsh` and `lake`), each line carrying `source`,
   `confidence` and a one-sentence `note`, plus a `replace_box` per layer giving the
   lon/lat rectangle within which the modern basemap geometry of that layer is dropped
-  and this drawn instead. Never edit `data/geo.json`; the substitution happens in
-  `scripts/common.py` so both maps get the same result.
-- **The reconstruction must cite its source, and say what it is not.** Accounts differ
-  widely. The classic view (de Morgan, early twentieth century) puts the ancient
-  shoreline far to the north-west, near the Amara-Nasiriyah line; later geological work
-  (Larsen and Evans 1978; Aqrawi 2001; Heyvaert and Baeteman 2007) argues subsidence
-  has offset much of the sedimentation and that the shift is smaller. Choose one
-  reconstruction, draw it, and record in `docs/DECISIONS.md` which was chosen, why, and
-  what the alternatives would look like; put the references in `docs/SOURCES.md`. If a
-  second reconstruction is worth seeing, it may be a fainter `alternative` line in the
-  same file, the way disputed places carry `alternatives`.
-- **Drawn as a reconstruction.** A distinct style (dashed, its own token) for the
-  replaced coast and river reaches, a legend entry saying "Gulf head c. 400 BC,
-  reconstruction after <source>", and the `SEAS` label for the Gulf moved to sit in the
-  reconstructed water. It must read as an argument, not a survey.
+  and this drawn instead; the dropped modern coast is kept aside and drawn dotted. The
+  substitution happens in `scripts/common.py` so both maps get the same result. Never
+  edit `data/geo.json`. Join the reconstructed lines to the Natural Earth coast cleanly
+  at the box edge.
+- **What to record, in `docs/DECISIONS.md` and `docs/SOURCES.md`.** The reconstructions
+  disagree, and the map takes a side: the classic account (de Morgan 1900, reproduced
+  in Hansman 1978) has the Gulf near Amara and Ahwaz in the seventh century BC and a
+  great tidal lake at the confluence in the fourth; Sanlaville 1989 rejects that on
+  core evidence and puts the Hellenistic coast near or south of today's; Heyvaert and
+  Baeteman 2007 show tidal flats and an embayment well north of Abadan on the Iranian
+  side around 2500 cal BP; Geyer and Sauvage 2020 synthesise these into a coast some
+  tens of kilometres north of the modern Faw peninsula, a Chaldaean lake south of
+  Al-Qurnah, and an embayment at Khor Musa. The map follows Geyer and Sauvage. Say so,
+  and say what the classic line would have looked like, without drawing it.
+- **Rivers.** The lower Euphrates and Tigris reached the sea separately; the Shatt
+  al-Arab is later. Replace their lower courses from the same file, and the Pasitigris
+  and Eulaeus (Karun and Karkheh) likewise, within their `replace_box`.
 - **Validation.** Every line has at least two vertices inside the map box, a non-empty
-  `source`, and lies within its layer's `replace_box`. The provenance page gets a short
-  section on the basemap substitutions.
+  `source`, and lies within its layer's `replace_box`; the coast layer connects to the
+  Natural Earth coast at both box edges within a stated tolerance. The provenance page
+  gets a short section on the basemap substitution.
 - Docs: `README.md` (basemap section), `docs/DECISIONS.md`, `docs/SOURCES.md`,
-  `docs/DATA.md`, `CLAUDE.md` (known weak points).
+  `docs/DATA.md`, `CLAUDE.md` (known weak points: the coast there is a reconstruction,
+  and which one).
 
 ### Wave 5: peoples and nations
 
