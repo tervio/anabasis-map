@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 863" width="1200" height="863" role="img" aria-labelledby="title desc">
 <title id="title">The march of the Ten Thousand</title>
-<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 98 on the march, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
+<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 97 on the march, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
@@ -284,7 +284,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="coast" d="M1154.0 101.6 L1146.6 101.7 L1145.1 103.4 L1150.5 105.2 L1154.7 102.3 L1154.0 101.6"/>
 <path class="coast" d="M1159.9 27.0 L1159.9 24.4 L1158.3 17.8 L1156.7 18.6 L1156.7 21.8 L1158.4 26.6 L1159.9 28.0 L1159.9 27.0"/>
 </g>
-<path class="route" d="M361.6 381.3 L398.0 403.5 L410.5 417.1 L446.6 402.8 L429.6 390.9 L440.0 370.6 L464.0 375.6 L496.8 388.3 L516.5 391.9 L539.7 412.5 L572.0 421.3 L632.0 375.6 L624.6 415.1 L631.3 442.5 L652.0 456.8 L635.7 461.0 L652.8 457.4 L665.2 459.4 L688.0 463.6 L688.0 477.2 L686.4 476.1 L686.0 479.7 L726.0 497.5 L768.0 482.2 L782.0 513.7 L782.0 513.7 L760.0 533.0 L857.6 549.7 L880.0 599.0 L876.8 586.3 L876.8 586.3 L976.0 634.5 L1016.0 665.0 L1010.0 659.9 L1008.0 652.3 L1012.0 639.6 L1016.8 642.1 L1024.0 649.7 L1020.0 614.2 L1021.2 626.4 L1120.0 558.4 L1000.0 599.0 L996.0 583.7 L985.2 545.7 L973.1 502.6 L966.1 489.3 L976.0 441.6 L928.8 428.9 L900.0 345.2 L900.0 369.0 L892.0 345.2 L880.0 317.3 L892.0 309.6 L904.0 307.1 L908.0 299.5 L896.0 274.1 L860.0 289.3 L880.0 286.8 L848.0 294.4 L848.8 291.4 L844.0 274.1 L700.0 213.2 L840.0 266.5 L836.0 258.9 L828.7 253.7 L836.0 261.4 L775.6 258.2 L744.0 253.8 L728.0 246.2 L755.1 254.6 L646.1 201.9 L643.2 202.0 L496.6 239.3 L496.8 239.1 L452.0 253.8 L449.3 247.0 L400.6 252.5 L399.0 253.1 L376.0 238.6 L358.3 255.3 L369.8 250.1 L352.0 228.4 L376.0 231.0 L360.0 223.3 L364.0 221.7 L307.4 287.0 L300.0 312.2 L316.0 319.8 L315.3 328.3 L318.0 327.4 L321.0 325.3 L328.0 337.6 L332.0 350.2 L327.4 348.6 L334.0 352.8 L328.0 357.9 L336.0 355.3 L344.0 345.2"/>
+<path class="route" d="M361.6 381.3 L398.0 403.5 L410.5 417.1 L446.6 402.8 L429.6 390.9 L440.0 370.6 L464.0 375.6 L496.8 388.3 L516.5 391.9 L539.7 412.5 L572.0 421.3 L632.0 375.6 L624.6 415.1 L631.3 442.5 L652.0 456.8 L635.7 461.0 L652.8 457.4 L665.2 459.4 L688.0 463.6 L688.0 477.2 L686.4 476.1 L686.0 479.7 L726.0 497.5 L768.0 482.2 L782.0 513.7 L782.0 513.7 L760.0 533.0 L857.6 549.7 L880.0 599.0 L876.8 586.3 L876.8 586.3 L976.0 634.5 L1016.0 665.0 L1010.0 659.9 L1008.0 652.3 L1012.0 639.6 L1016.8 642.1 L1024.0 649.7 L1020.0 614.2 L1021.2 626.4 L1120.0 558.4 L1000.0 599.0 L996.0 583.7 L985.2 545.7 L973.1 502.6 L966.1 489.3 L976.0 441.6 L928.8 428.9 L900.0 345.2 L900.0 369.0 L892.0 345.2 L880.0 317.3 L892.0 309.6 L904.0 307.1 L908.0 299.5 L896.0 274.1 L860.0 289.3 L880.0 286.8 L848.0 294.4 L848.8 291.4 L844.0 274.1 L840.0 266.5 L836.0 258.9 L828.7 253.7 L836.0 261.4 L775.6 258.2 L744.0 253.8 L728.0 246.2 L755.1 254.6 L646.1 201.9 L643.2 202.0 L496.6 239.3 L496.8 239.1 L452.0 253.8 L449.3 247.0 L400.6 252.5 L399.0 253.1 L376.0 238.6 L358.3 255.3 L369.8 250.1 L352.0 228.4 L376.0 231.0 L360.0 223.3 L364.0 221.7 L307.4 287.0 L300.0 312.2 L316.0 319.8 L315.3 328.3 L318.0 327.4 L321.0 325.3 L328.0 337.6 L332.0 350.2 L327.4 348.6 L334.0 352.8 L328.0 357.9 L336.0 355.3 L344.0 345.2"/>
 <text class="sea" x="608.0" y="157.4" font-size="15">BLACK SEA</text>
 <text class="sea" x="248.0" y="385.8" font-size="12">AEGEAN</text>
 <text class="sea" x="536.0" y="609.1" font-size="13">MEDITERRANEAN SEA</text>
@@ -1439,27 +1439,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="136">The summit from which the sea is sighted:</text>
 <text x="10" y="149">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
 <text x="10" y="162">raised there.</text>
-</g>
-</g>
-<g id="euxine" class="mk on recon" transform="translate(700.0,213.2)" tabindex="0">
-<title>The Euxine Sea</title>
-<circle class="ring" r="8"/>
-<circle class="dot" r="4"/>
-<text class="lab" x="8" y="3.6">The Euxine Sea</text>
-<circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
-<a href="provenance.html#euxine"><text x="10" y="15" class="name">The Euxine Sea</text></a>
-<text x="10" y="32" class="dim">Pontus, Black Sea</text>
-<text x="10" y="45" class="dim">sea · Black Sea</text>
-<text x="10" y="58" class="dim">41.800, 36.500 · regional centre</text>
-<a href="anabasis.html#4.7.19"><text x="10" y="71" class="k">IV · The army passed here · 4.7.19, 4.8.22</text></a>
-<text x="10" y="84">Sighted from Mount Theches; the army coasts</text>
-<text x="10" y="97">along it from Trapezus to Chrysopolis.</text>
-<a href="anabasis.html#5.6.9"><text x="10" y="110" class="k">V · Mentioned only · 5.6.9, 5.6.15</text></a>
-<text x="10" y="123">Debated as a route home, and as a place to</text>
-<text x="10" y="136">found a city.</text>
 </g>
 </g>
 <g id="macrones" class="mk on recon" transform="translate(840.0,266.5)" tabindex="0">
@@ -3229,6 +3208,29 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#7.1.13"><text x="10" y="97" class="k">VII · Mentioned only · 7.1.13, 7.6.10</text></a>
 <text x="10" y="110">Aristarchus&#x27;s proposed destination for the</text>
 <text x="10" y="123">army.</text>
+</g>
+</g>
+<g id="euxine" class="mk off recon" transform="translate(700.0,213.2)" tabindex="0">
+<title>The Euxine Sea</title>
+<circle class="ring" r="8"/>
+<circle class="dot" r="3"/>
+<text class="lab" x="8" y="3.6">The Euxine Sea</text>
+<circle class="hit" r="9"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<a href="provenance.html#euxine"><text x="10" y="15" class="name">The Euxine Sea</text></a>
+<text x="10" y="32" class="dim">Pontus, Black Sea</text>
+<text x="10" y="45" class="dim">sea · Black Sea</text>
+<text x="10" y="58" class="dim">41.800, 36.500 · regional centre</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="71" class="k">IV · Beside the march · 4.7.19, 4.8.22</text></a>
+<text x="10" y="84">Sighted from Mount Theches, still days from</text>
+<text x="10" y="97">the shore; the army then marches along its</text>
+<text x="10" y="110">coast from Trapezus and sails it from Cotyora</text>
+<text x="10" y="123">to Calpe.</text>
+<a href="anabasis.html#5.6.9"><text x="10" y="136" class="k">V · Mentioned only · 5.6.9, 5.6.15</text></a>
+<text x="10" y="149">Debated as a route home, and as a place to</text>
+<text x="10" y="162">found a city.</text>
 </g>
 </g>
 <g id="hellespont" class="mk off recon" transform="translate(296.0,294.4)" tabindex="0">

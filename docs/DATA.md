@@ -32,7 +32,7 @@ basemap describes itself in its `meta` block).
 | `modern` | yes | modern place and country, or an honest "uncertain, <area>" |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
-| `route_sequence` | yes | integer 1–98, or `null` for places never reached |
+| `route_sequence` | yes | integer 1–97, or `null` for places never reached |
 | `mentions` | yes | at least one, unless the place is a context object (then exactly none) |
 | `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
 | `note` | context objects only | why the place is here and where the text alludes to it |

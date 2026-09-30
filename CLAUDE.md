@@ -78,7 +78,7 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
   "modern": "Trabzon, Turkiye",
   "lat": 41.0015, "lon": 39.7178,
   "coord_confidence": "high",    // high | medium | low | region
-  "route_sequence": 65,          // 1..98 position on the march, or null
+  "route_sequence": 65,          // 1..97 position on the march, or null
   "context": true,               // only on the seven places Xenophon never names: background labels,
   "note": "...", "see": ["3.2.11"],   //   no mentions, no route stage; note says why, see cites the allusion
   "alternatives": [{"lat": 41.67, "lon": 39.98, "source": "Pleiades 874492", "uri": "...", "note": "..."}],

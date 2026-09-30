@@ -112,8 +112,8 @@ Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `mast
     Plataea, Gambrium, Zacynthus, Larisa of Aristippus, the Taurus) are now
     `context: true`: background labels on both maps, muted and italic, explanation as a
     tooltip; not listed, not selectable, no mentions, no route stage. The Taurus was
-    stage 14, so the march is renumbered to 98 stages. Counts now: 169 named places,
-    98 on the march, 234 mentions, 7 context objects. No coordinate moved.
+    stage 14, so the march was renumbered. Counts now: 169 named places, 97 on the
+    march, 234 mentions, 7 context objects. No coordinate moved.
   - **Alternative locations.** `scripts/seed_alternatives.py` adds Pleiades' point as
     an `alternative` where a settlement-like place matched Pleiades 15 km or more away:
     Gymnias, Theches, Sittace, Opis, the Wall of Media, Parthenium. Both maps light the
@@ -121,6 +121,10 @@ Branch: `claude/loving-dijkstra-961un9`. PR: tervio/anabasis-map#2 against `mast
     selected, with the explanation on the point; the detail panel and the provenance
     page list them. Hand-added alternatives with another source survive a re-seed.
   - Name index re-seeded without the context objects (387 forms, 2 ambiguous).
+  - **The Euxine is no longer a stage.** Its point (in the sea north of Sinope) was
+    stage 62, between Theches and the Macrones, so the route line ran out to sea. It is
+    now a `route_nearby` place with no stage: sighted from Theches, then coasted along
+    and sailed. Stages after it renumbered; the march has 97 stages.
 
 ## In progress
 

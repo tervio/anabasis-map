@@ -97,6 +97,13 @@ The Taurus was stage 14 of the march; the stages after it are renumbered, so the
 now has 98 stages, and the line from Dana to the Cilician Gates no longer bends through
 the range's centroid. No coordinate changed.
 
+**The sea is not a stage.** The Euxine had been a stage of the march between Mount
+Theches and the Macrones, with a point out in the water north of Sinope, so the brass
+line ran out to sea and back. The place the army reached on that day is the high ground
+of Theches, from which they first saw the sea and still had days of marching to the
+shore. The Euxine stays on the map as a place the text names (`route_nearby`: sighted,
+then coasted along and sailed), with no `route_sequence`; the march has 97 stages.
+
 **A disputed location shows its rival.** Where a settlement-like place has a Pleiades
 match 15 km or more from our point, that point is carried as an `alternative` with its
 source and a sentence of explanation, and both maps light it up, dashed and joined to
