@@ -3,7 +3,11 @@
 ## What this is
 
 A single-file interactive map of the places named in Xenophon's *Anabasis*. The dataset
-is the substance of the project; the page is a viewer for it.
+is the substance of the project; the page is a viewer for it. Three more outputs are
+planned and specified in `docs/ROADMAP.md`: a CSS-only SVG map, the text of the
+*Anabasis* in Dakyns' translation cross-linked with the map, and a provenance page for
+the coordinates. Read the roadmap before starting any of that work; it fixes the anchor
+scheme, the data files and the build layout that every output must share.
 
 ## Rules of the road
 
@@ -20,12 +24,14 @@ that script and re-run it; the file's `meta` block records what it was made with
 **Run the build before saying you're done.** It validates as well as builds, and it
 rewrites `meta.counts` so the numbers in the file can't drift from the data.
 
-**Keep the page self-contained.** One HTML file, no bundler, no framework, no runtime
-fetch, no local storage. The only external request is the Google Fonts stylesheet.
+**Keep every output self-contained.** One file each, no bundler, no framework, no
+runtime fetch, no local storage. The only external request is the Google Fonts
+stylesheet.
 
 **Dependencies.** The page has none. Python packages that are free and pip-installable
-are fine in `scripts/fetch_geo.py` (list them in `requirements.txt`); keep
-`scripts/build.py` on the standard library so a plain rebuild needs only `python3`.
+are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`); keep
+`scripts/build.py` and everything it imports on the standard library so a plain rebuild
+needs only `python3`.
 The rule is that the map stays replicable with free software.
 
 **Don't invent coordinates or mentions.** Every place in the dataset is a name Xenophon
