@@ -489,6 +489,18 @@ Nothing. Wave 9 is complete.
   says so; on the interactive map it follows the zoom, on the SVG it is fixed. Plethra,
   fathoms and cubits appear in the text for widths and depths only and do not belong
   on it.
+- Episodes of interest (asked 2026-10-01): the memorable incidents of the book, each
+  with its own entry in a list, a location and a map symbol of its own, distinct from
+  the places and the stages. The example given: the mad honey, the soldiers poisoned by
+  the honey of the Colchian hills above Trapezus (4.8.20–21; Wikipedia, "Mad honey").
+  First step: a list of candidates read from the text, each with its citation, the
+  place or leg it belongs to, how surely it can be located, and one line of what
+  happens; the owner chooses from it. Then a data file (`data/episodes.json`: id,
+  title, refs, the place id or a point on a leg, a short paraphrase, never a long
+  quotation), validated by the build; a symbol on both maps with its own legend entry,
+  a section in the sidebar and on the SVG, each entry linking to the passage in the
+  text and to the place's provenance; the location rule as for places (a cited point,
+  or the stage the text puts it at, with its confidence).
 
 ## Skipped
 
