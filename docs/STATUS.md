@@ -517,6 +517,25 @@ Nothing. Wave 9 is complete.
   intro line-draw follow all branches of a divided leg together. Today the detachments
   by sea are recorded as `also_by_sea` and drawn thin on the interactive map only;
   this item replaces that with branches.
+- Provenance cards for the legs (asked 2026-10-01): the provenance page gives every
+  place a card; every leg of the line of march gets one too, in the same form, and the
+  card is where the leg's uncertainty is said, concisely. Today the page's "The line
+  of march" section lists the 73 legs with their numbers after one sentence of method;
+  this item reshapes it: a **method summary** at the top of the section, which
+  defines once the terms the cards then use without re-explaining them (least-cost
+  path and walking time on the slope; water impassable; river barrier priced by
+  discharge; extent of a region stage; attractor, with and without; snapped endpoint;
+  the parasang diagnostic and its flag; attested, inferred, uncertain; cited and
+  must-have-been sail legs), so that a card can say "inferred; roads moved it 23 km;
+  parasang flagged at 8.6" and be understood. A card holds: the two stages and the
+  regions passed; Xenophon's figures with the citations; mode and, for a sail leg,
+  its citation; the extent used per region and its source; path and chord length; what
+  the roads and the reconstructions did, with the reconstructions considered; the
+  confidence and, in one or two sentences, why; links to the passages and to the two
+  stages' place cards; an anchor `#leg-N` the maps link to. Algorithmic detail stays out
+  of the page: the summary refers to `scripts/infer_route.py` and `docs/DECISIONS.md`
+  on GitHub by link (the repository is private today, so the link serves the owner
+  until it is opened; the path is given in words as well).
 
 ## Skipped
 
