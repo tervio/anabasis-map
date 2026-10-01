@@ -501,6 +501,22 @@ Nothing. Wave 9 is complete.
   a section in the sidebar and on the SVG, each entry linking to the passage in the
   text and to the place's provenance; the location rule as for places (a cited point,
   or the stage the text puts it at, with its confidence).
+- Divided marches (asked 2026-10-01): research the parts of the journey where the army
+  moved as two or three large units on different routes, and render every unit's route,
+  the divided stretches drawn slightly differently from the stretches where the army
+  was one body (same token, a lighter or doubled stroke; the legend says so). Starting
+  points from the text, to be verified and completed by reading it through: Menon's
+  division crossing into Cilicia by the mountain route while Cyrus took the Gates
+  (1.2.20–25); the fleet along the Cilician and Syrian coast beside the march (1.4);
+  the sick by sea from Trapezus while the rest marched (5.3); the three-way division
+  from Heraclea to Calpe, the Arcadians and Achaeans by sea, Cheirisophus along the
+  coast, Xenophon inland (6.2–6.3), which matters most for the Black Sea legs; and
+  whatever the Thracian books hold (7.2–7.6). Each case is a leg with parallel
+  branches in `data/legs.json`, one per unit with its name, size where the text gives
+  it, mode and citations, inferred and drawn like any leg; the stage slider and the
+  intro line-draw follow all branches of a divided leg together. Today the detachments
+  by sea are recorded as `also_by_sea` and drawn thin on the interactive map only;
+  this item replaces that with branches.
 
 ## Skipped
 
