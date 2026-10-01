@@ -6,7 +6,8 @@ finishes, skips or blocks something.
 Waves 1 to 3: branch `claude/loving-dijkstra-961un9`, PR tervio/anabasis-map#2, merged.
 Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR tervio/anabasis-map#3, merged.
 Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4, merged.
-Waves 7 and 8: branch `claude/festive-feynman-x7ybgi`, one draft PR against `master`.
+Waves 7 and 8: branch `claude/festive-feynman-x7ybgi`, PR tervio/anabasis-map#5, merged.
+Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 
 ## Done
 
@@ -379,9 +380,99 @@ Waves 7 and 8: branch `claude/festive-feynman-x7ybgi`, one draft PR against `mas
     Paradeisopoulos), SOURCE_REVIEW (verdicts), CLAUDE.md, the roadmap's completion
     note; `requirements.txt` says what infer_route.py uses.
 
+- Wave 9: stages as points and regions, and the march as the most likely line
+  (2026-10-01).
+  - **Stage kinds.** `common.stage_kind` derives `point` or `region` from the feature
+    type: 74 points, 23 regions (Lycaonia, Cappadocia, Cilicia, Syria, Arabia, Babylonia,
+    Media, the Carduchi, Armenia, the Phasiani, Taochi, Chalybes, Scythini, Macrones,
+    Colchians, Drilae, Mossynoeci, Tibareni, Bithynian Thrace, the Thynians, the Delta,
+    the Melinophagi, the Troad). A region keeps its number, mentions, prominence and
+    label and stops being a waypoint; the build fails if the first or last stage is a
+    region. `data/places.json` was edited once, for the Thracian order: Selymbria moves
+    from 80 to 84 and the Thynians, the Delta, the Melinophagi and Salmydessus up one
+    (7.5.1, 7.5.12, 7.5.15, 7.7.1, 7.8.1; `docs/DECISIONS.md`). No coordinate moved.
+  - **The legs.** `scripts/seed_legs.py` re-seeded: 73 legs between the point stages,
+    each with `through` (23 region entries) and an extent per region from the script's
+    `REGIONS` table: 4 `areas.json` polygons (Cilicia, Babylonia, the Carduchi, the
+    Troad), 18 argued (9 discs about the label, 7 corridors along a river or the coast
+    between two points, 2 polygons drawn from the text: Cappadocia and Armenia), 1
+    unknown (the Delta). The Cappadocia, Syria, Armenia and Media polygons are not used,
+    because the text puts the march outside them, and each says why. The Drilae are an
+    excursion. 60 figures, each with a `span` of stage numbers (a region's marker counts
+    as a stage); 32 legs with a full parasang count (791), 46 with a stage count; 134
+    clues, 30 constraints (`until`/`after` added on two), 14 attested. Modes: 67 march,
+    6 sail, every sail leg `cited`; 3 marches with a detachment `also_by_sea` (the sick
+    from Trapezus and from Cerasus, the Arcadians and Xenophon's own division to Calpe);
+    `mixed` is gone. What Wave 9 dropped from Wave 8 is in the file's
+    `meta.changes_from_wave8`.
+  - **The reconstructions.** `data/reconstructions.json`, curated by hand from the
+    four readable sources under `data/raw/` (three agents read them for identifications
+    with page and verbatim quote; every quote was machine-checked against the file):
+    114 waypoints (Ainsworth 51, Rennell 41, Paradeisopoulos 2013 22) and 88 notes
+    (identifications no coordinate could be given under the rule, with why). Coordinates:
+    20 from the authors' own figures (Ainsworth's observed positions, p. 237; Rennell's
+    and Paradeisopoulos' distances and bearings; points placed on a river the author
+    names), 94 from a gazetteer (Pleiades, Natural Earth populated places, three
+    HydroRIVERS confluences). 62 stages have a waypoint; 58 waypoints lie within 15 km of
+    our point, 24 beyond 50 km. Validated by the build.
+  - **The inference.** `scripts/infer_route.py` chains the regions by dynamic
+    programming (a virtual source joined to every reachable cell of the previous region
+    at its cost, so the best entry cells are chosen jointly), applies constraints per
+    segment, treats the reconstructions as an attractor (0.8 per agreeing source within
+    3 km, floor 0.5), runs every leg four times (roads and reconstructions each on and
+    off) and records the movement, never routes a march over water (every 100 m
+    sampled; two consecutive samples on water fail the run), snaps the five stages in
+    the sea for the search only (the Carsus 2.8 km, Perinthus 0.9, Selymbria 0.8,
+    Salmydessus 0.6, Antandrus 4.5), and writes `stages[]`, a marker on the line for
+    every stage. 2.1 minutes, deterministic, parameters and versions in `meta`.
+  - **The numbers.** 73 legs: 14 attested, 11 inferred, 48 uncertain (Wave 8: 9, 10, 77
+    of 96), all drawn solid; the roads moved 26 of 65 land paths by more than 1 km, the
+    reconstructions 11 of the 53 with a waypoint in reach (largest: Dana to the Gates
+    7.0 km, Pylae to the Ditch 3.1 km); 26 of 39 parasang counts flagged (the absurd
+    values of the centroids are gone: the worst are the Psarus to Issus at 16.8, where
+    Dakyns lost a stage, and the Chalybes at 0.6, whose label stands west of the
+    Harpasus); 5,190 km of path against 4,733 km of chords; no leg unroutable, no march
+    path on water.
+  - **The pages.** Both maps draw every march leg solid, sail legs dotted, and a small
+    open marker on the line for each region stage; the interactive map lists a region
+    as "through Lycaonia", draws each leg up to the marker of the stage reached, shows
+    the leg's sentence of uncertainty in the stage's panel, draws a detachment's voyage
+    thin, and has a "show uncertainty" toggle (off by default) that dashes the uncertain
+    legs; the SVG is solid and does not draw the detachments. The legend reads "Line of
+    march, inferred from the text, the terrain and the reconstructions" and "By sea".
+    The provenance page gives each leg its regions and markers, its figures with the
+    implied km per parasang, the two attractors' effects, the reconstructions
+    considered (and which were in reach), the sail citation; each stage entry its
+    marker, its leg's sentence and the reconstructions that identify it. Browser-checked
+    with Playwright (slider, toggle, markers, the detail panel; no script errors).
+  - **Validation.** `common.validate_legs` (one leg per pair of point stages, `through`
+    equal to the regions between, every extent complete, sail cited, spans sane, a
+    warning for a polygon not used without a reason), `validate_route` (markers one per
+    stage, a region's a vertex of its leg inside its extent), `validate_reconstructions`
+    (source, page, coordinate method, box, paraphrase length) run in the build; the
+    water check is the fetch script's and fails. Running the build twice gives no diff.
+  - **For a human.** (1) The dataset's Zapatas point (35.25 N, 43.63 E) and the stem
+    Wave 7 drew for it lie on the Lesser Zab (139 m³/s there); the Great Zab, which every
+    reconstruction reads, joins the Tigris 80 km north. (2) The Chalybes label stands
+    west of the Harpasus and the Mossynoeci and Tibareni labels 23 and 57 km west of
+    Cotyora, beyond the legs that pass them; the path loops west for the Chalybes
+    (0.6 km a parasang) and the Pontic extents follow the text's order instead of the
+    labels. (3) The reconstructions put Thapsacus, Cunaxa, Sittace, Caenae, the
+    Euphrates sources, Gymnias, Theches and Cerasus 25 to 250 km from the dataset's
+    points; recorded on the provenance page, nothing moved. (4) Where a corridor extent
+    covers a whole leg the region's marker sits at the leg's start, as the roadmap's rule
+    says (Cilicia, Syria, Arabia, Media, Bithynian Thrace). (5) The identifications the
+    two allowed gazetteers cannot coordinate (Hınıs, Pasinler, Kağızman, Aydıntepe,
+    Sandıklı, Kop Dağı, the Çaldıran plain) are notes until a gazetteer is admitted.
+  - Docs: README, DATA (stage kinds, `through`, extents, `reconstructions.json`,
+    `stages[]`), DECISIONS (the extent per region, the sea legs, the Thracian order, the
+    reconstructions followed, confidence and the solid line, the diagnostics, the
+    per-leg table re-run), SOURCES, SOURCE_REVIEW (the reconstructions re-verdicted, the
+    gazetteers), CLAUDE.md, the roadmap's completion note. No new dependency.
+
 ## In progress
 
-Nothing. Waves 7 and 8 are complete.
+Nothing. Wave 9 is complete.
 
 ## To do (not blockers)
 
@@ -395,6 +486,13 @@ Nothing. Waves 7 and 8 are complete.
 (nothing yet)
 
 ## Blockers
+
+None in Wave 9: the sources were in `data/raw/`, the GitHub mirrors of Natural Earth
+and Pleiades answered for the gazetteer lookups, and nothing else needed the network.
+Two limits worth knowing, neither a blocker: the copyrighted reconstructions (Lendle,
+Manfredi, Mitford, Brennan, the Landmark edition, Reade) stay uncited, as the roadmap
+foresaw; and the two allowed gazetteers lack the eastern Anatolian villages the
+readable sources name, so those identifications are notes, not waypoints.
 
 None in Waves 7 and 8: the data was in `data/raw/`, the Natural Earth mirror answered,
 and nothing else needed the network.

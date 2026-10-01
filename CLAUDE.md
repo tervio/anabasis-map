@@ -62,20 +62,57 @@ happens in `common.substitute_paleo`, once, when the build loads the data; every
 draws `ctx.geo` (substituted) and never `ctx.geo_modern`. Don't draw the reconstruction
 as an overlay: it is the coast.
 
+**Stages are points or regions, and the line runs between the points.**
+`common.stage_kind()` derives it from the feature type: a `people/territory`, `region` or
+`district` is a region (23 of 97 stages), everything else a point. A region stage keeps
+its number, mentions and label but is never an endpoint, a via point or a snapped point
+of the inference: a leg runs between consecutive point stages (73 legs) and the regions
+between them are constraints the path must enter, in order, each with an extent in
+`legs.json` `through` (the `areas.json` polygon where the text does not contradict it,
+else an argued disc, corridor or polygon with its sources, else `unknown`, which
+constrains nothing). The region's coordinates are its label's position and never move.
+Every stage gets a marker on the line in `route.json` `stages[]`; nothing is written
+back to `places.json`. The first and last stages are points; the build fails otherwise.
+
 **`data/legs.json` is seeded, then curated, like provenance.** `scripts/seed_legs.py`
 writes it from the text and overwrites it on re-run; every lasting decision (mode,
-figures, halts, clues, constraints, notes) lives in the script's `LEGS` table, each
-clue with a verbatim `find` phrase from Dakyns that the seeder cites from the text.
-Nothing from a commentary goes into `clues`; a commentator's view goes into `notes`
-with its citation.
+figures and their spans, halts, clues, constraints, notes, the regions' extents) lives
+in the script's `LEGS` and `REGIONS` tables, each clue with a verbatim `find` phrase from
+Dakyns that the seeder cites from the text. Nothing from a commentary goes into `clues`;
+a commentator's view goes into `notes` with its citation.
+
+**No sea without a citation.** `mode` is `march` or `sail`. A leg is `sail` only where
+the text says the body whose line we draw went by ship (`sail.why: cited`, with the
+passage) or where no land path joins its ends (`must have been`). The line is the main
+body's, Xenophon's own where the army split; a detachment's voyage is `also_by_sea`,
+cited, drawn thin on the interactive map and not on the SVG. A march path never touches
+a water cell of the mask: `infer_route.py` fails if one does. A stage that lies in the
+sea on the mask is routed from the nearest land cell for the search only, the distance
+recorded; an unroutable leg is drawn as its chord, never by sea.
+
+**`data/reconstructions.json` is curated by hand and never seeded over.** It records
+what researchers identify about the places the army passed, as cited waypoints the
+inference uses as attractors (never as hard via points), and as notes where no
+coordinate can be had. Cite only what can be read from `data/raw/`, with the page; an
+author's identification is a fact to cite, an author's drawn line on a copyrighted map
+is never traced, a recollection without a page is a note marked unverified, never a
+waypoint. A coordinate comes from the author's own figures, from a name looked up in
+Natural Earth populated places or Pleiades, or from a georeferenced public-domain map,
+and the waypoint says which. The build validates the file.
 
 **Never hand-edit `data/route.json`.** It is the line of march inferred by
 `python3 scripts/infer_route.py` (numpy, scipy, tifffile, Pillow, shapely; about two
-minutes) from the DEM, the mask, the rivers, the roads and `legs.json`; the parameters
-and package versions are in its `meta`. To change the line, change `legs.json` (through
-`seed_legs.py`) or the script's parameters and re-run. The stage coordinates never
-move: where the inference argues against a point, that is a diagnostic in the file
-and on the provenance page. Both maps draw the route from this file and nothing else;
+minutes) from the DEM, the mask, the rivers, the roads, the reconstructions and
+`legs.json`; the parameters and package versions are in its `meta`, and every leg is run
+with and without the roads and with and without the reconstructions, the movement
+recorded. To change the line, change `legs.json` (through `seed_legs.py`),
+`reconstructions.json` or the script's parameters and re-run. The stage coordinates
+never move: where the inference or a researcher argues against a point, that is a
+diagnostic in the file and on the provenance page. Both maps draw the route from this
+file and nothing else, **every march leg solid whatever its confidence**: the most
+likely route is the reader's aid, and the uncertainty is said in words (`confidence`,
+`why_uncertain`, `sentence`) in the sidebar and on the provenance page; the interactive
+map's "show uncertainty" toggle dashes the uncertain legs, off by default.
 `python3 scripts/build.py --chords` draws the straight chords instead, for comparison.
 
 **Run the build before saying you're done.** It validates as well as builds, checks
@@ -177,6 +214,10 @@ enforcing copy.
 - Cross-links use the file names in `common.OUTPUTS` and the anchors `common.TextIndex`
   resolves; the map page gets its citation-to-anchor table inlined by `build_map.py`
   (`meta.ref_anchors`) and never resolves a citation itself.
+- `common.stage_kind()`, `point_stages()`, `region_stages()` and `legs_between()` are
+  the stage rules; `validate_legs()`, `validate_route()` (with `marker_in_extent()`)
+  and `validate_reconstructions()` enforce Wave 9's invariants; `route_for_drawing()`
+  gives both maps the legs and the stage markers.
 - `common.named()` / `common.context_of()` split the places; every list, count, index
   and marker uses the named ones, and the context objects are drawn as labels only.
 - `common.is_people()`, `prominence()`, `people_label()`, `peoples_in_list_order()` and
@@ -203,10 +244,14 @@ order:
   coasts. The legend line for the reconstruction comes from `GEO.meta.paleo.legend`.
 - **`TERRAIN`** — the relief image as a data URI, placed by the bbox over a
   ground-coloured rect and blended (`--relief-blend`, `--relief-opacity`).
-- **`ROUTE`** — the legs of the line of march from `data/route.json`: one path per
-  leg in `gRoute`, attested and inferred solid, uncertain dashed, sail legs dotted,
-  a mixed leg both; the stage slider shows the legs up to the stage, the intro draws
-  one solid overlay path and then hands over to the legs. The page infers nothing.
+- **`ROUTE`** — the legs of the line of march from `data/route.json` and its stage
+  markers: one path per leg in `gRoute`, every march leg solid, sail legs dotted, a
+  detachment's voyage thin and dotted, uncertain legs dashed only under the "show
+  uncertainty" toggle; the stage slider shows the legs up to the marker of the stage
+  reached (a region's marker is a vertex of its leg), the intro draws one solid overlay
+  path and then hands over to the legs. A region stage's marker is a small open mark in
+  the overlay at `stages[].point`, its label staying where it is. The page infers
+  nothing: the sentence it shows for a stage is the leg's `sentence`.
 - **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
 - **`ANCHORS`** — ids whose labels show at every zoom.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
@@ -240,17 +285,26 @@ silently drifting.
 ## Known weak points
 
 - The desert leg (Corsote → Pylae → Wall of Media), the Armenian legs and Gymnias to
-  Theches are the least certain parts of the route, and the inferred line draws them
-  dashed. Don't tidy them into false precision.
-- Several stages are a region's representative centroid (Lycaonia, Cappadocia, Cilicia,
-  Syria, Arabia, Babylonia, Media, the Carduchi, Armenia, the Pontic peoples), and the
-  inferred line has to pass through them: Media's centroid is 260 km east of the Tigris,
-  Armenia's near Erzurum, the Carduchi's at Hakkari, so the line makes excursions the
-  army did not. Every leg to or from one is `uncertain` and says so; the parasang
-  diagnostics (20 and 40 km a parasang) record it. Moving a stage is the owner's call.
-- The Arabia centroid lies on the far (right) bank of the Euphrates from the army, so
-  the "Euphrates on the right" constraint is dropped on the two legs that touch it, and
-  the file says so.
+  Theches are the least certain parts of the route; the line is drawn solid there like
+  everywhere else, and the sidebar and the provenance page say why it is uncertain.
+  Don't tidy them into false precision, and don't dash them: the uncertainty lives in
+  words and in the toggle.
+- The region stages (Lycaonia, Cappadocia, Cilicia, Syria, Arabia, Babylonia, Media, the
+  Carduchi, Armenia, the Pontic peoples, the Thracians, the Troad) are passed through,
+  not visited: their extents are argued in `seed_legs.py`'s `REGIONS` table and listed
+  in `docs/DECISIONS.md`, and the Cappadocia, Syria, Armenia and Media polygons of
+  `areas.json` are not used as extents because the text puts the march outside them.
+  Where a corridor extent covers the whole leg (Cilicia, Syria, Arabia, Media, Bithynian
+  Thrace) the region's marker sits at the leg's start, as the roadmap's rule says.
+- The Pontic peoples' labels sit where the dataset put them, which for the Chalybes is
+  west of the Harpasus and for the Mossynoeci and Tibareni west of Cotyora, beyond the
+  leg that passes them; the extents follow the text's order and the diagnostics show
+  what the labels cost (0.6 to 1.8 km a parasang). The dataset's Zapatas point and its
+  drawn stem stand on the Lesser Zab, 80 km south of the Great Zab that every
+  reconstruction reads; recorded on the provenance page, not moved.
+- Five stages lie in the sea on the mask (the Carsus, Perinthus, Selymbria,
+  Salmydessus, Antandrus) and are routed from the nearest land cell for the search; the
+  Thracian order of `places.json` was corrected in Wave 9 (Selymbria after Salmydessus).
 - The basemap is Natural Earth 1:10m simplified at 0.015° (0.003° at the fine level),
   with ETOPO 2022 relief under it: good to orient by, not to measure against. It is
   also modern geography. Miletus and Ephesus sit inland of the drawn coast because their

@@ -69,11 +69,18 @@ def main():
     if ctx.legs is None:
         ok = report(common.LEGS.name, ["missing; run scripts/seed_legs.py"])
     else:
-        ok &= report(common.LEGS.name, common.validate_legs(ctx.legs, ctx.places, ctx.text_index))
+        problems, warnings = common.validate_legs(ctx.legs, ctx.places, ctx.text_index, ctx.areas)
+        for w in warnings:
+            print("warning:", w, file=sys.stderr)
+        ok &= report(common.LEGS.name, problems)
+    if ctx.reconstructions is None:
+        ok = report(common.RECONSTRUCTIONS.name, ["missing"])
+    else:
+        ok &= report(common.RECONSTRUCTIONS.name, common.validate_reconstructions(ctx.reconstructions, ctx.places, ctx.legs, ctx.geo))
     if ctx.route is None:
         ok = report(common.ROUTE.name, ["missing; run scripts/infer_route.py"])
     else:
-        ok &= report(common.ROUTE.name, common.validate_route(ctx.route, ctx.legs, ctx.places, ctx.geo))
+        ok &= report(common.ROUTE.name, common.validate_route(ctx.route, ctx.legs, ctx.places, ctx.geo, ctx.areas))
     if ctx.terrain is None:
         ok = report(common.TERRAIN.name, ["missing; run scripts/fetch_terrain.py"])
     else:
@@ -122,12 +129,14 @@ def main():
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
     rc = ctx.route["meta"]["counts"]
-    print(f"data ok: {c['places_total']} places, {c['on_route']} on route, {c['mentions_total']} mentions, "
+    print(f"data ok: {c['places_total']} places, {c['on_route']} on route ({rc['stages_by_kind']['point']} points, {rc['stages_by_kind']['region']} regions), "
+          f"{c['mentions_total']} mentions, "
           f"{c['peoples']['encountered']} peoples encountered and {c['peoples']['mentioned']} mentioned, "
           f"{len(ctx.areas['areas'])} with an extent; "
           f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes; "
           f"route {rc['legs']} legs, {rc['by_confidence']['attested']} attested, {rc['by_confidence']['inferred']} inferred, "
-          f"{rc['by_confidence']['uncertain']} uncertain")
+          f"{rc['by_confidence']['uncertain']} uncertain, {rc['by_mode']['sail']} by sea; "
+          f"{ctx.reconstructions['meta']['counts']['waypoints']} reconstruction waypoints")
     a = ctx.annotator
     print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
           f"{len(a.unresolved)} ambiguous left unlinked, {names['unmatched']} capitalised words unmatched")
@@ -246,7 +255,7 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is inferred from the terrain leg by leg ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain and dashed). The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
 <li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
 <li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit. And one entry per leg of the march: the numbers behind the inferred line.</p></li>

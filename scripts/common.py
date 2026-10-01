@@ -27,6 +27,7 @@ AREAS = DATA_DIR / "areas.json"
 TERRAIN = DATA_DIR / "terrain.json"
 LEGS = DATA_DIR / "legs.json"
 ROUTE = DATA_DIR / "route.json"
+RECONSTRUCTIONS = DATA_DIR / "reconstructions.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
@@ -111,9 +112,48 @@ def load_route():
     return load_json(ROUTE)
 
 
+def load_reconstructions():
+    return load_json(RECONSTRUCTIONS)
+
+
 def route_of(places):
     """Places on the march, in route order."""
     return sorted((p for p in places if p.get("route_sequence")), key=lambda p: p["route_sequence"])
+
+
+# ---- stages as points and regions (Wave 9) -------------------------------------------
+# A stage whose feature type is a people, region or district is a region: the march
+# passed through it, and its coordinates are its label's position, never a point the
+# path visits. A leg of the march runs between consecutive point stages, and the
+# regions between them are constraints the path must enter (data/legs.json `through`).
+# Nothing is stored: the kind is derived here and only here.
+
+def stage_kind(p):
+    """'region' for a people, region or district, 'point' for everything else."""
+    return "region" if p.get("feature_type") in PEOPLE_TYPES else "point"
+
+
+def point_stages(places):
+    return [p for p in route_of(places) if stage_kind(p) == "point"]
+
+
+def region_stages(places):
+    return [p for p in route_of(places) if stage_kind(p) == "region"]
+
+
+def legs_between(places):
+    """The expected legs: (from point, to point, [regions between]) for each pair of
+    consecutive point stages, in march order."""
+    stages = route_of(places)
+    out, pending, start = [], [], None
+    for p in stages:
+        if stage_kind(p) == "point":
+            if start is not None:
+                out.append((start, p, pending))
+            start, pending = p, []
+        else:
+            pending.append(p)
+    return out
 
 
 def named(places):
@@ -1034,10 +1074,15 @@ def validate_terrain(terrain, geo, places_doc, mask):
 
 # ---- the legs and the inferred line of march (Wave 8) ----------------------------------
 
-LEG_MODES = {"march", "sail", "mixed"}
+LEG_MODES = {"march", "sail"}
 ROUTE_CONFIDENCE = {"attested", "inferred", "uncertain"}
 CONSTRAINT_KINDS = {"bank", "corridor", "via", "avoid"}
+EXTENT_KINDS = {"polygon", "argued", "unknown"}
+EXTENT_SHAPES = {"disc", "corridor", "polygon"}
+SAIL_WHY = {"cited", "must have been"}
+COORD_METHODS = {"author", "gazetteer", "georeferenced"}
 ROUTE_END_KM = 1.0
+MARKER_SLACK_KM = 3.0   # a region marker may lie this far outside its corridor extent (the build's loose check)
 
 
 def haversine_km(lon1, lat1, lon2, lat2):
@@ -1047,35 +1092,120 @@ def haversine_km(lon1, lat1, lon2, lat2):
     return 2 * 6371.0 * math.asin(math.sqrt(a))
 
 
-def validate_legs(legs, places_doc, text_index=None):
-    """Exactly one leg per consecutive pair of stages, in order; modes and constraint
-    kinds from the vocabularies; every citation resolves; clues and figures cited."""
+def _extent_problems(where, t, areas, text_index):
+    """Problems with one `through` entry's extent (data/legs.json, Wave 9)."""
     problems = []
-    stages = route_of(places_doc["places"])
+    ext = t.get("extent")
+    if not isinstance(ext, dict) or ext.get("kind") not in EXTENT_KINDS:
+        return [f"{where}: through {t.get('id')} needs an extent of kind polygon, argued or unknown"]
+    if ext["kind"] == "polygon":
+        if not (areas and t["id"] in areas.get("areas", {})):
+            problems.append(f"{where}: through {t['id']} says polygon but data/areas.json has none")
+    elif ext["kind"] == "argued":
+        shape = ext.get("shape")
+        if shape not in EXTENT_SHAPES:
+            problems.append(f"{where}: through {t['id']} argued extent has shape '{shape}'")
+        elif shape == "disc":
+            if not (isinstance(ext.get("radius_km"), (int, float)) and ext["radius_km"] > 0):
+                problems.append(f"{where}: through {t['id']} disc needs radius_km")
+        elif shape == "corridor":
+            if not (ext.get("river") or ext.get("coast")):
+                problems.append(f"{where}: through {t['id']} corridor needs a river or coast: true")
+            if not (isinstance(ext.get("max_km"), (int, float)) and ext["max_km"] > 0):
+                problems.append(f"{where}: through {t['id']} corridor needs max_km")
+            b = ext.get("between")
+            if not (isinstance(b, list) and len(b) == 2):
+                problems.append(f"{where}: through {t['id']} corridor needs between [id, id]")
+        elif shape == "polygon":
+            ring = ext.get("ring")
+            if not (isinstance(ring, list) and len(ring) >= 4 and ring[0] == ring[-1]):
+                problems.append(f"{where}: through {t['id']} polygon extent needs a closed ring of at least four vertices")
+        if not ext.get("sources"):
+            problems.append(f"{where}: through {t['id']} argued extent cites no sources")
+        if ext.get("confidence") != "argued":
+            problems.append(f"{where}: through {t['id']} argued extent must say confidence: argued")
+        for r in ext.get("refs", []):
+            if not parse_citation(r):
+                problems.append(f"{where}: through {t['id']} extent: malformed citation '{r}'")
+            elif text_index is not None and text_index.resolve(r) is None:
+                problems.append(f"{where}: through {t['id']} extent: citation {r} does not resolve")
+    else:
+        if not ext.get("note"):
+            problems.append(f"{where}: through {t['id']} is unknown and says not why")
+    return problems
+
+
+def validate_legs(legs, places_doc, text_index=None, areas=None):
+    """Exactly one leg per consecutive pair of point stages, in order; `through` equal
+    to the region stages between them; every region with an extent or unknown with a
+    note; modes march or sail, a sail leg cited or 'must have been'; constraint kinds
+    from the vocabulary; every citation resolves; figures with sane spans. Returns
+    (problems, warnings): a warning where a region with an areas.json polygon uses an
+    argued extent and does not say why."""
+    problems, warnings = [], []
+    places = places_doc["places"]
+    stages = route_of(places)
+    if stages and stage_kind(stages[0]) != "point":
+        problems.append(f"the first stage ({stages[0]['id']}) is a region; the first and last stages must be points")
+    if stages and stage_kind(stages[-1]) != "point":
+        problems.append(f"the last stage ({stages[-1]['id']}) is a region; the first and last stages must be points")
     entries = legs.get("legs")
     if not isinstance(entries, list):
-        return ["legs missing or not a list"]
-    expected = [(a["id"], b["id"]) for a, b in zip(stages, stages[1:])]
+        return ["legs missing or not a list"], warnings
+    expected = legs_between(places)
     got = [(l.get("from"), l.get("to")) for l in entries]
-    if got != expected:
-        problems.append(f"legs are not one per consecutive pair of stages in order ({len(got)} legs, {len(expected)} pairs)")
-    for l in entries:
+    if got != [(a["id"], b["id"]) for a, b, _ in expected]:
+        problems.append(f"legs are not one per consecutive pair of point stages in order ({len(got)} legs, {len(expected)} pairs)")
+        return problems, warnings
+    area_ids = set(areas.get("areas", {})) if areas else set()
+    for i, (l, (a, b, regions)) in enumerate(zip(entries, expected)):
         where = f"leg {l.get('n')} {l.get('from')} -> {l.get('to')}"
-        if l.get("n") != stages[0]["route_sequence"] + entries.index(l):
-            problems.append(f"{where}: n is not the from stage's route_sequence")
+        if l.get("n") != i + 1:
+            problems.append(f"{where}: n must be {i + 1}")
+        if l.get("from_seq") != a["route_sequence"] or l.get("to_seq") != b["route_sequence"]:
+            problems.append(f"{where}: from_seq/to_seq must be {a['route_sequence']}/{b['route_sequence']}")
+        through = l.get("through", [])
+        if [t.get("id") for t in through] != [r["id"] for r in regions]:
+            problems.append(f"{where}: through must be {[r['id'] for r in regions]}, in order")
+        else:
+            for t in through:
+                problems += _extent_problems(where, t, areas, text_index)
+                ext = t.get("extent") or {}
+                if t["id"] in area_ids and ext.get("kind") != "polygon" and not ext.get("why_not_polygon"):
+                    warnings.append(f"{where}: {t['id']} has a polygon in data/areas.json but the extent used is {ext.get('kind')} and the note does not say why")
+                if t.get("excursion") and not t.get("note"):
+                    problems.append(f"{where}: through {t['id']} is an excursion without a note")
         if l.get("mode") not in LEG_MODES:
             problems.append(f"{where}: bad mode '{l.get('mode')}'")
+        if l.get("mode") == "sail":
+            sail = l.get("sail")
+            if not isinstance(sail, dict) or sail.get("why") not in SAIL_WHY:
+                problems.append(f"{where}: a sail leg needs sail.why of 'cited' or 'must have been'")
+            elif sail["why"] == "cited" and not sail.get("ref"):
+                problems.append(f"{where}: a cited sail leg needs sail.ref")
+        if l.get("also_by_sea") is not None:
+            abs_ = l["also_by_sea"]
+            if not (isinstance(abs_, dict) and abs_.get("who") and abs_.get("ref")):
+                problems.append(f"{where}: also_by_sea needs who and ref")
         for key in ("stathmoi", "parasangs"):
             if l.get(key) is not None and not (isinstance(l[key], int) and l[key] > 0):
                 problems.append(f"{where}: {key} must be a positive integer or null")
         cites = list(l.get("refs", [])) + [f.get("ref") for f in l.get("figures", [])] + [c.get("ref") for c in l.get("clues", [])]
         if l.get("halt_ref"):
             cites.append(l["halt_ref"])
+        if isinstance(l.get("sail"), dict) and l["sail"].get("ref"):
+            cites.append(l["sail"]["ref"])
+        if isinstance(l.get("also_by_sea"), dict) and l["also_by_sea"].get("ref"):
+            cites.append(l["also_by_sea"]["ref"])
         for r in cites:
             if not parse_citation(r):
                 problems.append(f"{where}: malformed citation '{r}'")
             elif text_index is not None and text_index.resolve(r) is None:
                 problems.append(f"{where}: citation {r} does not resolve")
+        for f in l.get("figures", []):
+            sp = f.get("span")
+            if not (isinstance(sp, list) and len(sp) == 2 and 1 <= sp[0] < sp[1] <= b["route_sequence"] and sp[1] > a["route_sequence"]):
+                problems.append(f"{where}: figure span {sp} must end at or before this leg's to stage and after its from stage")
         for c in l.get("clues", []):
             if not c.get("text"):
                 problems.append(f"{where}: a clue without text")
@@ -1086,75 +1216,221 @@ def validate_legs(legs, places_doc, text_index=None):
                 problems.append(f"{where}: constraint does not cite one of the leg's clues")
         if l.get("attested") is not None and not (isinstance(l["attested"], int) and 0 <= l["attested"] < len(l.get("clues", []))):
             problems.append(f"{where}: attested does not name one of the leg's clues")
-        if l.get("covers") is not None:
-            c = l["covers"]
-            if not (isinstance(c, list) and len(c) == 2 and c[0] < c[1] == l.get("n", -1) + 1):
-                problems.append(f"{where}: covers {c} must end at this leg's to stage")
-    return problems
+    return problems, warnings
 
 
-def validate_route(route, legs, places_doc, geo):
-    """Exactly one leg per consecutive pair of route_sequence places, in order; each
-    leg's first and last point within ROUTE_END_KM of its stages' coordinates; every
-    point inside the map box; mode and confidence from the vocabularies; the mode as
-    data/legs.json has it; a mixed leg carries both paths."""
+def _km_to_polyline(x, y, pts):
+    return km_to_ring(x, y, pts)
+
+
+def marker_in_extent(point, extent, region, geo, areas, places_by_id=None):
+    """Whether a region stage's marker lies inside the region's extent (the build's
+    check, loose for corridors: MARKER_SLACK_KM beyond the stated width). Returns
+    (ok, description)."""
+    x, y = point
+    kind = extent.get("kind")
+    if kind == "unknown":
+        return True, "unknown"
+    if kind == "polygon":
+        ring = areas["areas"][region["id"]]["polygon"]
+        return point_in_ring(x, y, ring), "the areas.json polygon"
+    shape = extent.get("shape")
+    if shape == "disc":
+        d = haversine_km(x, y, region["lon"], region["lat"])
+        return d <= extent["radius_km"] + 0.5, f"a disc of {extent['radius_km']} km"
+    if shape == "polygon":
+        return point_in_ring(x, y, extent["ring"]), "an argued polygon"
+    if shape == "corridor":
+        # between the two bounding points, by projection onto their chord
+        ends = []
+        for e in extent.get("between", []):
+            if isinstance(e, str):
+                q = places_by_id[e] if places_by_id else None
+                if q is None:
+                    return False, f"between names {e}, which is not a place"
+                ends.append((q["lon"], q["lat"]))
+            else:
+                ends.append((e[0], e[1]))
+        if len(ends) == 2:
+            (ax, ay), (bx, by) = ends
+            dx, dy = (bx - ax) * K, by - ay
+            t = ((x - ax) * K * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-12)
+            if not (-0.02 <= t <= 1.02):
+                return False, "beyond the corridor's ends"
+        if extent.get("coast"):
+            layers = geo.get("fine") or geo
+            best = min((_km_to_polyline(x, y, c) for c in layers["coasts"]), default=1e9)
+            return best <= extent["max_km"] + MARKER_SLACK_KM, f"within {extent['max_km']} km of the coast"
+        lines = [r["pts"] for r in geo.get("named_rivers", []) if r["id"] == extent["river"]]
+        if not lines:
+            return False, f"the river {extent['river']} has no line"
+        best = min(_km_to_polyline(x, y, l) for l in lines)
+        return best <= extent["max_km"] + MARKER_SLACK_KM, f"within {extent['max_km']} km of {extent['river']}"
+    return False, "an extent of unknown shape"
+
+
+def validate_route(route, legs, places_doc, geo, areas=None):
+    """Exactly one leg per consecutive pair of point stages, in order; the mode as
+    data/legs.json has it; confidence from the vocabulary; each leg's first and last
+    point within ROUTE_END_KM of its stages' coordinates; every point inside the map
+    box; `stages[]` one per stage in order with its kind, and for a region stage a
+    marker that is a vertex of its leg's path and lies inside the region's extent."""
     problems = []
-    stages = route_of(places_doc["places"])
-    by_id = {p["id"]: p for p in places_doc["places"]}
+    places = places_doc["places"]
+    stages = route_of(places)
+    by_id = {p["id"]: p for p in places}
     entries = route.get("legs")
     if not isinstance(entries, list):
         return ["legs missing or not a list"]
-    expected = [(a["id"], b["id"]) for a, b in zip(stages, stages[1:])]
-    if [(l.get("from"), l.get("to")) for l in entries] != expected:
-        problems.append(f"route legs are not one per consecutive pair of stages in order ({len(entries)} legs, {len(expected)} pairs)")
+    expected = legs_between(places)
+    if [(l.get("from"), l.get("to")) for l in entries] != [(a["id"], b["id"]) for a, b, _ in expected]:
+        problems.append(f"route legs are not one per consecutive pair of point stages in order ({len(entries)} legs, {len(expected)} pairs)")
         return problems
     leg_modes = {l["n"]: l["mode"] for l in legs.get("legs", [])} if legs else {}
+    leg_through = {l["n"]: {t["id"]: t for t in l.get("through", [])} for l in legs.get("legs", [])} if legs else {}
     x0, y0, x1, y1 = geo["meta"]["bbox"]
+    by_n = {}
     for l in entries:
         where = f"route leg {l.get('n')} {l['from']} -> {l['to']}"
+        by_n[l.get("n")] = l
         if l.get("mode") not in LEG_MODES:
             problems.append(f"{where}: bad mode '{l.get('mode')}'")
         if leg_modes and leg_modes.get(l.get("n")) != l.get("mode"):
             problems.append(f"{where}: mode '{l.get('mode')}' differs from legs.json's '{leg_modes.get(l.get('n'))}'")
         if l.get("confidence") not in ROUTE_CONFIDENCE:
             problems.append(f"{where}: bad confidence '{l.get('confidence')}'")
-        keys = ["points"] + (["sail_points"] if l.get("mode") == "mixed" else [])
-        for key in keys:
-            pts = l.get(key)
-            if not isinstance(pts, list) or len(pts) < 2:
-                problems.append(f"{where}: {key} needs at least two points")
-                continue
-            a, b = by_id[l["from"]], by_id[l["to"]]
-            for what, pt, p in (("first", pts[0], a), ("last", pts[-1], b)):
-                d = haversine_km(pt[0], pt[1], p["lon"], p["lat"])
-                if d > ROUTE_END_KM:
-                    problems.append(f"{where}: {key} {what} point is {d:.2f} km from {p['id']}")
-            for x, y in pts:
-                if not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9):
-                    problems.append(f"{where}: {key} vertex ({x}, {y}) outside the map box")
-                    break
+        pts = l.get("points")
+        if not isinstance(pts, list) or len(pts) < 2:
+            problems.append(f"{where}: points needs at least two points")
+            continue
+        a, b = by_id[l["from"]], by_id[l["to"]]
+        for what, pt, p in (("first", pts[0], a), ("last", pts[-1], b)):
+            d = haversine_km(pt[0], pt[1], p["lon"], p["lat"])
+            if d > ROUTE_END_KM:
+                problems.append(f"{where}: {what} point is {d:.2f} km from {p['id']}")
+        for x, y in pts:
+            if not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9):
+                problems.append(f"{where}: vertex ({x}, {y}) outside the map box")
+                break
+        if l.get("also_by_sea_points") is not None:
+            sp = l["also_by_sea_points"]
+            if not isinstance(sp, list) or len(sp) < 2:
+                problems.append(f"{where}: also_by_sea_points needs at least two points")
+    # the markers
+    smarks = route.get("stages")
+    if not isinstance(smarks, list):
+        problems.append("stages missing or not a list")
+        return problems
+    if [m.get("id") for m in smarks] != [p["id"] for p in stages]:
+        problems.append(f"stages must list every stage in route order ({len(smarks)} entries, {len(stages)} stages)")
+        return problems
+    for m, p in zip(smarks, stages):
+        where = f"stage {m.get('sequence')} {p['id']}"
+        if m.get("sequence") != p["route_sequence"] or m.get("kind") != stage_kind(p):
+            problems.append(f"{where}: sequence/kind must be {p['route_sequence']}/{stage_kind(p)}")
+        pt = m.get("point")
+        if not (isinstance(pt, list) and len(pt) == 2):
+            problems.append(f"{where}: needs a point [lon, lat]")
+            continue
+        if stage_kind(p) == "point":
+            if haversine_km(pt[0], pt[1], p["lon"], p["lat"]) > ROUTE_END_KM:
+                problems.append(f"{where}: the marker of a point stage must be its coordinate")
+            continue
+        leg = by_n.get(m.get("leg"))
+        if leg is None:
+            problems.append(f"{where}: leg {m.get('leg')} does not exist")
+            continue
+        v = m.get("vertex")
+        if not (isinstance(v, int) and 0 <= v < len(leg["points"])) or [round(c, 4) for c in leg["points"][v]] != [round(c, 4) for c in pt]:
+            problems.append(f"{where}: the marker must be vertex {v} of leg {leg['n']}'s points")
+        t = leg_through.get(leg["n"], {}).get(p["id"])
+        if t is None:
+            problems.append(f"{where}: leg {leg['n']} does not pass through {p['id']} in data/legs.json")
+            continue
+        ok, what = marker_in_extent(pt, t["extent"], p, geo, areas, by_id)
+        if not ok:
+            problems.append(f"{where}: the marker lies outside its extent ({what})")
+        if t["extent"].get("kind") == "unknown" and not m.get("note"):
+            problems.append(f"{where}: the extent is unknown and the marker has no note saying how it was placed")
+    return problems
+
+
+def validate_reconstructions(recon, places_doc, legs, geo):
+    """Every waypoint has a source among sources[], a leg or stage that exists, a
+    coordinate inside the map box, a coord_method from the vocabulary, a page or map,
+    and a paraphrase of at most a sentence; every source has id, citation, licence."""
+    problems = []
+    sources = recon.get("sources")
+    wps = recon.get("waypoints")
+    if not isinstance(sources, list) or not isinstance(wps, list):
+        return ["reconstructions.json needs sources[] and waypoints[]"]
+    ids = set()
+    for s in sources:
+        for k in ("id", "citation", "licence"):
+            if not s.get(k):
+                problems.append(f"source {s.get('id')}: missing {k}")
+        if s.get("id") in ids:
+            problems.append(f"source {s['id']}: duplicate id")
+        ids.add(s.get("id"))
+        if s.get("file") and not (ROOT / s["file"]).exists():
+            problems.append(f"source {s['id']}: file {s['file']} does not exist")
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    leg_pairs = {(l["from"], l["to"]) for l in legs.get("legs", [])} if legs else set()
+    x0, y0, x1, y1 = geo["meta"]["bbox"]
+    for i, w in enumerate(wps):
+        where = f"waypoint {i} ({w.get('source')}: {w.get('what', '')[:40]})"
+        if w.get("source") not in ids:
+            problems.append(f"{where}: unknown source")
+        if w.get("stage") is not None:
+            p = by_id.get(w["stage"])
+            if p is None or not p.get("route_sequence"):
+                problems.append(f"{where}: stage {w.get('stage')} is not a stage")
+        elif w.get("leg") is not None:
+            lg = w["leg"]
+            if not (isinstance(lg, list) and len(lg) == 2 and tuple(lg) in leg_pairs):
+                problems.append(f"{where}: leg {lg} is not a leg of data/legs.json")
+        else:
+            problems.append(f"{where}: needs a stage or a leg")
+        for k in ("lat", "lon"):
+            if not isinstance(w.get(k), (int, float)):
+                problems.append(f"{where}: missing {k}")
+        if isinstance(w.get("lat"), (int, float)) and isinstance(w.get("lon"), (int, float)):
+            if not (x0 <= w["lon"] <= x1 and y0 <= w["lat"] <= y1):
+                problems.append(f"{where}: outside the map box")
+        cm = w.get("coord_method")
+        if not (isinstance(cm, dict) and cm.get("method") in COORD_METHODS and cm.get("detail")):
+            problems.append(f"{where}: coord_method needs method (author, gazetteer or georeferenced) and detail")
+        if not (w.get("page") or w.get("map")):
+            problems.append(f"{where}: needs a page or a map")
+        if not w.get("what"):
+            problems.append(f"{where}: needs what (what the author identifies)")
+        para = w.get("paraphrase", "")
+        if not para or len(para) > 320:
+            problems.append(f"{where}: paraphrase must be present and at most a sentence")
+        if w.get("unverified"):
+            problems.append(f"{where}: an unverified recollection is a note, never a waypoint")
     return problems
 
 
 def route_for_drawing(ctx):
     """The legs both maps draw: data/route.json's, or, with build.py --chords, the
-    straight chords between the stages in the same shape, for comparison. Each leg:
-    n, from, to, mode, confidence, points, and sail_points for a mixed leg."""
-    stages = route_of(ctx.places["places"])
+    straight chords between the point stages in the same shape, for comparison. Each
+    leg: n, from, to, mode, confidence, points, and also_by_sea_points where a
+    detachment sailed. Also the stage markers (route.json stages[]), one per stage."""
+    places = ctx.places["places"]
     if ctx.chords or ctx.route is None:
         modes = {l["n"]: l["mode"] for l in ctx.legs["legs"]} if ctx.legs else {}
-        out = []
-        for a, b in zip(stages, stages[1:]):
-            n = a["route_sequence"]
-            leg = {"n": n, "from": a["id"], "to": b["id"], "mode": modes.get(n, "march"), "confidence": "inferred",
-                   "points": [[a["lon"], a["lat"]], [b["lon"], b["lat"]]]}
-            if leg["mode"] == "mixed":
-                leg["sail_points"] = list(leg["points"])
-            out.append(leg)
-        return out, "the straight chords between the stages (a comparison build, not the inferred line)"
-    legs = [{k: l[k] for k in ("n", "from", "to", "mode", "confidence", "points") } | ({"sail_points": l["sail_points"]} if l.get("sail_points") else {})
-            for l in ctx.route["legs"]]
-    return legs, "Line of march, inferred from the terrain; dashed where uncertain"
+        out, marks = [], []
+        for n, (a, b, regions) in enumerate(legs_between(places), start=1):
+            out.append({"n": n, "from": a["id"], "to": b["id"], "mode": modes.get(n, "march"), "confidence": "inferred",
+                        "points": [[a["lon"], a["lat"]], [b["lon"], b["lat"]]]})
+        for p in route_of(places):
+            marks.append({"sequence": p["route_sequence"], "id": p["id"], "kind": stage_kind(p), "point": [p["lon"], p["lat"]]})
+        return out, marks, "the straight chords between the point stages (a comparison build, not the inferred line)"
+    keys = ("n", "from", "to", "mode", "confidence", "points", "why_uncertain", "also_by_sea_points")
+    legs = [{k: l[k] for k in keys if k in l} for l in ctx.route["legs"]]
+    marks = [{k: m[k] for k in ("sequence", "id", "kind", "point", "leg", "vertex", "km_from_previous", "note") if k in m} for m in ctx.route["stages"]]
+    return legs, marks, "Line of march, inferred from the text, the terrain and the reconstructions"
 
 
 # ---- HTML helpers ----------------------------------------------------------------
@@ -1253,6 +1529,7 @@ class Context:
         self.mask = read_mask_png(DATA_DIR / self.terrain["mask"]["file"]) if self.terrain else None
         self.legs = load_legs() if LEGS.exists() else None
         self.route = load_route() if ROUTE.exists() else None
+        self.reconstructions = load_reconstructions() if RECONSTRUCTIONS.exists() else None
         self.chords = False   # build.py --chords: draw the chords instead of the inferred line
         self.provenance = load_provenance() if PROVENANCE.exists() else None
         self.name_index = load_name_index() if NAME_INDEX.exists() else None

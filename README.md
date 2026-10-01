@@ -18,8 +18,9 @@ data/geo.json               the basemap: Natural Earth coasts, rivers and lakes 
 data/terrain.json           the relief under the map: resolution, method, blend, sizes; with relief.webp (the HTML map), relief.jpg (the SVG) and terrain_mask.png (the vector-derived water mask) beside it
 data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
-data/legs.json              the 96 legs between the stages: Xenophon's stages and parasangs, clues and constraints, cited (seeded by scripts/seed_legs.py, curated in its table)
-data/route.json             the line of march inferred leg by leg from the terrain, with diagnostics (scripts/infer_route.py; never hand-edited)
+data/legs.json              the 73 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited (seeded by scripts/seed_legs.py, curated in its tables)
+data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
+data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
 data/raw/etopo2022_15s_box.tif, hydrorivers_v10_box.geojson.gz, itinere_roads_2024_box.geojson.gz   the DEM, the rivers and the Roman roads, cut to the map box
@@ -37,7 +38,7 @@ scripts/seed_name_index.py  seeds data/name_index.json from the names and the te
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth and HydroRIVERS (network)
 scripts/fetch_terrain.py    makes the relief image, the water mask and data/terrain.json from the ETOPO DEM (network for the land polygons)
 scripts/seed_legs.py        seeds data/legs.json from the text and its curated table (offline)
-scripts/infer_route.py      infers data/route.json: a least-cost path per leg over the DEM, rivers as barriers, roads as a tested attractor (offline, about two minutes)
+scripts/infer_route.py      infers data/route.json: a least-cost path per leg over the DEM through the regions passed, rivers as barriers, roads and reconstructions as tested attractors, never over water (offline, about two minutes)
 scripts/seed_paleo.py       seeds data/paleo.json from the committed Gulf reconstruction (offline)
 requirements.txt            what the fetch_*.py scripts need (shapely, numpy, tifffile, Pillow...); the build needs nothing
 dist/                       the built outputs (committed, so the repo is usable without running anything)
@@ -117,28 +118,40 @@ maps get the same result. Why this reconstruction and not another is in
 
 ## The line of march
 
-The brass line is inferred, not drawn by hand: `scripts/infer_route.py` finds, for each
-of the 96 legs between the 97 stages, the least-cost path over the ETOPO DEM, walking
-time by Tobler's hiking function on the slope in the direction of travel, the water
-impassable from the vector-derived mask, every HydroRIVERS reach a barrier priced by
-its discharge (free under 10 m³/s, a time penalty above, uncrossable above 300 m³/s
-except where a stage is a river place or the text names a crossing), and the Roman
-roads of Itiner-e (c. AD 150) as an attractor that every leg is run with and without,
-so that the file says whether and how far the roads moved the path. What Xenophon says
-about each leg is in `data/legs.json`, seeded from the text by `scripts/seed_legs.py`
-and curated in its table: his stages and parasangs, parsed from Dakyns' number words
-and cited; the clues ("keeping the Euphrates on the right", "the ford four furlongs
-upstream"); the constraints derived from them. Parasangs are a diagnostic, not a
-target: the file records the implied kilometres per parasang for every count and
-flags the ones outside 4.5 to 6.5 km. A leg is `attested` where the text names the
-way, `inferred` where the path meets no contradiction, and `uncertain`, drawn dashed,
-where an endpoint is a reconstructed point or a region's centroid or the diagnostics
-disagree with the text. Sea legs are the shortest water path, kept near the coast where
-the text implies coasting. The provenance page has the numbers per leg; the method and
-the table are in `docs/DECISIONS.md`. The stage coordinates never move.
+The brass line is the most likely route, inferred rather than drawn by hand, and drawn
+solid however uncertain: the uncertainty is said in words, in the sidebar's stage entry
+and on the provenance page, not in the line. A stage is a point or a region
+(`common.stage_kind`: a people, region or district is a region, 23 of the 97 stages).
+`scripts/infer_route.py` finds, for each of the 73 legs between consecutive point
+stages, the least-cost path over the ETOPO DEM, walking time by Tobler's hiking
+function on the slope in the direction of travel, the water impassable from the
+vector-derived mask (a march never crosses water; a leg is by sea only where the text
+says so or no land path exists), every HydroRIVERS reach a barrier priced by its
+discharge, and the regions the leg passes as constraints the path must enter, in order,
+chained by dynamic programming over their extents (the `areas.json` polygon where the
+text does not contradict it, else an argued disc, corridor or polygon, else unknown).
+Two attractors are tested rather than assumed, each leg being run with and without
+them: the Roman roads of Itiner-e (c. AD 150) and the researchers' reconstructions,
+`data/reconstructions.json`, where what Ainsworth (1844), Rennell (1816) and
+Paradeisopoulos (2013, 2014) identify is recorded as cited waypoints with coordinates
+from the authors' own figures or a gazetteer. The text constrains, the scholars attract,
+the terrain decides. What Xenophon says about each leg is in `data/legs.json`, seeded
+from the text by `scripts/seed_legs.py` and curated in its tables: his stages and
+parasangs, parsed from Dakyns' number words and cited, each figure with the span of
+stages it is measured between; the clues; the constraints derived from them; the regions
+passed with their extents. Every stage gets a marker on the line (`route.json`
+`stages[]`): a point stage its own coordinate, a region the midpoint of the path's run
+inside its extent, drawn as a small open mark and listed as "through Lycaonia".
+Parasangs are a diagnostic, not a target: the file records the implied kilometres per
+parasang for every count and flags the ones outside 4.5 to 6.5 km. A leg is `attested`
+where the text names the way, `inferred` where the path meets no contradiction, and
+`uncertain` where an endpoint is a reconstructed point or the diagnostics disagree with
+the text; the interactive map can dash the uncertain legs on request. The provenance
+page has the numbers per leg and the reconstructions considered; the method and the
+table are in `docs/DECISIONS.md`. The stage coordinates never move.
 
 ```bash
-python3 scripts/seed_legs.py       # re-seed data/legs.json from the text and the script's table
+python3 scripts/seed_legs.py       # re-seed data/legs.json from the text and the script's tables
 python3 scripts/infer_route.py     # re-infer data/route.json (about two minutes, deterministic)
 python3 scripts/build.py
 ```
@@ -176,10 +189,15 @@ highlight a place.
 
 ## What the map does
 
-- The brass line follows `route_sequence` 1 → 97 in order, as a path inferred from the
-  terrain leg by leg (`data/route.json`): solid where attested or inferred, dashed where
-  uncertain, dotted over the water where the army sailed.
-- The slider walks the march stage by stage, hiding everything not yet reached.
+- The brass line follows the stages in order, as the most likely route inferred leg by
+  leg from the text, the terrain and the reconstructions (`data/route.json`): solid
+  whatever its confidence, dotted over the water where the army sailed, a detachment's
+  voyage thin. A region the march passed through (Lycaonia, the Carduchi) is a label,
+  not a point, with a small open marker on the line where the path enters its extent;
+  the sidebar lists it as "through Lycaonia". The "show uncertainty" toggle dashes the
+  uncertain legs.
+- The slider walks the march stage by stage, hiding everything not yet reached, and
+  draws each leg up to the marker of the stage reached.
 - Clicking a place opens its record: position, certainty, and every mention Xenophon
   attaches to it, tagged by kind and book.
 - A checkbox drops the 77 places he only refers to, leaving the march alone.
@@ -213,8 +231,9 @@ sites. 30 are approximate. 53 are regional centroids standing in for peoples and
 territories rather than settlements, and are drawn as labels rather than points. The
 remaining 53 are reconstructed from Xenophon's own stage-and-parasang counts and are
 drawn as hollow rings on the map because they may be out by a great deal — Gymnias, Mount Theches, Corsote, Pylae and Charmande worst of
-all. The line between Corsote and the Wall of Media is drawn dashed for that reason, as
-is every leg that starts or ends at such a point or at a region's centroid.
+all. The line between Corsote and the Wall of Media is uncertain for that reason, as is
+every leg that starts or ends at such a point; it is drawn solid all the same, and each
+stage's entry says in a sentence how its leg was inferred and why it is uncertain.
 
 The coastlines, rivers and lakes are Natural Earth 1:10m data, simplified for a map
 that is read at the scale of a whole march, with a finer level for the zooms at which a

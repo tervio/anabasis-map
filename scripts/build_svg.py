@@ -54,8 +54,8 @@ CSS = """
 .coast{stroke:var(--coast);stroke-width:1.3;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.route.unc{stroke-dasharray:7 5}
 .route.sail{stroke-width:2.4;stroke-dasharray:1 5}
+.rmk{fill:none;stroke:var(--pt-route);stroke-width:1.1}
 .sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:FONT}
 text{font-family:FONT;fill:var(--ink)}
 .mk{cursor:pointer;outline:none}
@@ -302,19 +302,19 @@ def build(ctx):
     for c in shore["coasts"]:
         out.append(f'<path class="coast" d="{path_d(c, k, tx, ty)}"/>')
     out.append("</g>")
-    # the line of march (Wave 8): one path per leg of data/route.json, attested and
-    # inferred at full weight, uncertain dashed, by sea in its own dash; never the chord
-    # (build.py --chords draws that instead, and the legend says so)
-    legs, route_legend = common.route_for_drawing(ctx)
+    # the line of march (Waves 8-9): one path per leg of data/route.json between
+    # consecutive point stages, every march leg solid whatever its confidence (the
+    # uncertainty is said in words, here in the title), a sail leg in its own dash;
+    # never the chord (build.py --chords draws that instead, and the legend says so);
+    # a detachment's voyage is not drawn on the SVG
+    legs, marks, route_legend = common.route_for_drawing(ctx)
     out.append('<g class="march">')
     for l in legs:
-        parts = [(l["points"], l["mode"] == "sail")]
-        if l["mode"] == "mixed" and l.get("sail_points"):
-            parts.append((l["sail_points"], True))
-        for pts, sail in parts:
-            cls = "route" + (" sail" if sail else "") + (" unc" if l["confidence"] == "uncertain" and not sail else "")
-            out.append(f'<path class="{cls}" d="{path_d(pts, k, tx, ty)}"><title>Leg {l["n"]}: {esc(l["from"].replace("_", " "))} to '
-                       f'{esc(l["to"].replace("_", " "))} ({l["mode"]}, {l["confidence"]})</title></path>')
+        sail = l["mode"] == "sail"
+        cls = "route" + (" sail" if sail else "")
+        why = f'; {l["why_uncertain"]}' if l.get("why_uncertain") else ""
+        out.append(f'<path class="{cls}" d="{path_d(l["points"], k, tx, ty)}"><title>Leg {l["n"]}: {esc(l["from"].replace("_", " "))} to '
+                   f'{esc(l["to"].replace("_", " "))} ({l["mode"]}, {l["confidence"]}{esc(why)})</title></path>')
     out.append('</g>')
 
     for t, lon, lat, size, anchor in SEAS:
@@ -346,6 +346,16 @@ def build(ctx):
     if crowded:
         print(f"note: {crowded} people label(s) found no clear spot in the SVG and sit on their centroid", file=sys.stderr)
 
+    # a region stage's marker: a small open mark on the line where the march entered
+    # its extent (data/route.json stages[]); the label stays at the region's position
+    out.append('<g class="regionmarks">')
+    for m in marks:
+        if m["kind"] == "region" and m.get("point"):
+            p = ctx.by_id[m["id"]]
+            if p in inside:
+                note = m.get("note") or "the march enters the region here"
+                out.append(f'<circle class="rmk" cx="{X(m["point"][0]):.1f}" cy="{Y(m["point"][1]):.1f}" r="2.6"><title>Stage {m["sequence"]}, through {esc(p["name"])}: {esc(note)}</title></circle>')
+    out.append('</g>')
     # markers: hollow rings for reconstructed and regional points, as on the interactive map
     out.append('<g class="markers">')
     for p in inside:
@@ -403,7 +413,7 @@ def build(ctx):
     credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
     credit_lines = textwrap.wrap(credit, 42)
     route_lines = textwrap.wrap(route_legend, 40)
-    lh = 114 + 45 + (13 * len(paleo_lines) + 6 if paleo else 0) + 12 * len(credit_lines) + 6 + 13 * (len(route_lines) - 1) + 15
+    lh = 114 + 60 + (13 * len(paleo_lines) + 6 if paleo else 0) + 12 * len(credit_lines) + 6 + 13 * (len(route_lines) - 1) + 15
     lx, ly = 14, vb_h - lh - 14
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
     out.append(f'<rect class="box" x="0" y="0" width="236" height="{lh}" rx="2"/>')
@@ -414,6 +424,8 @@ def build(ctx):
     dy = 13 * (len(route_lines) - 1) + 15
     out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="34" y="{43 + dy}">By sea</text>')
     out.append(f'<circle cx="19" cy="{55 + dy}" r="4" fill="var(--pt-route)"/><text x="34" y="{59 + dy}">Stage of the march</text>')
+    out.append(f'<circle cx="19" cy="{70 + dy}" r="2.6" class="rmk"/><text x="34" y="{74 + dy}">Region passed through: marker on the line</text>')
+    dy += 15
     out.append(f'<circle cx="19" cy="{70 + dy}" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="{74 + dy}">Named, not visited · hollow: reconstructed</text>')
     out.append(f'<circle cx="19" cy="{85 + dy}" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="{89 + dy}">Alternative location, on hover</text>')
     out.append(f'<text class="ctx" x="19" y="{104 + dy}">Ab</text><text x="34" y="{104 + dy}">Context only, never named</text>')

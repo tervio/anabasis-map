@@ -2058,7 +2058,7 @@
       "lat": 41.0736,
       "lon": 28.2456,
       "coord_confidence": "high",
-      "route_sequence": 80,
+      "route_sequence": 84,
       "mentions": [
         {
           "kind": "route",
@@ -2081,7 +2081,7 @@
       "lat": 41.5,
       "lon": 27.8,
       "coord_confidence": "region",
-      "route_sequence": 81,
+      "route_sequence": 80,
       "mentions": [
         {
           "kind": "route",
@@ -2102,7 +2102,7 @@
       "lat": 41.45,
       "lon": 28.4,
       "coord_confidence": "low",
-      "route_sequence": 82,
+      "route_sequence": 81,
       "mentions": [
         {
           "kind": "route",
@@ -2127,7 +2127,7 @@
       "lat": 41.6,
       "lon": 28.0,
       "coord_confidence": "low",
-      "route_sequence": 83,
+      "route_sequence": 82,
       "mentions": [
         {
           "kind": "route",
@@ -2147,7 +2147,7 @@
       "lat": 41.6333,
       "lon": 28.1,
       "coord_confidence": "medium",
-      "route_sequence": 84,
+      "route_sequence": 83,
       "mentions": [
         {
           "kind": "route",

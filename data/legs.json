@@ -1,38 +1,69 @@
 {
   "meta": {
-    "title": "The legs of the march: what Xenophon says between each pair of stages",
+    "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
     "seeded_by": "scripts/seed_legs.py",
     "seeded": "2026-10-01",
     "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
-    "rule": "one leg per consecutive pair of route_sequence stages; a figure spanning several legs is recorded on the leg ending where it ends, with covers [first, last]; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows",
+    "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
     "modes": {
-      "march": "the army marched between the two stages",
-      "sail": "the army went by ship; the path is over water",
-      "mixed": "part of the army sailed and part marched; both paths are drawn"
+      "march": "the body whose line is drawn marched between the two stages; the path never touches water",
+      "sail": "that body went by ship (sail.why cited, with the passage) or no land path joins the stages (sail.why 'must have been'); the path is over water"
     },
+    "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a detachment's voyage is also_by_sea; a march path never touches water",
     "constraints": {
       "bank": "the river named (a river place id of data/geo.json's named rivers) stayed on the given side of the marchers",
       "corridor": "the march followed the river named, or the coast, within max_km of it",
       "via": "the path passes the place id or [lon, lat] given",
       "avoid": "the path keeps out of the polygon or the area id given"
     },
+    "extents": {
+      "polygon": "the region's polygon in data/areas.json, where one exists and the text does not contradict it",
+      "argued": "an extent argued from the text and the reconstructions where no polygon exists or the text contradicts it: a disc of stated radius around the label, a corridor along a river or the coast between two points, or a polygon drawn from the text; confidence argued, with its sources",
+      "unknown": "no extent can be argued; the region constrains nothing and the marker is placed midway between its neighbours"
+    },
     "parasang": "a diagnostic, not a target: Herodotus' parasang is 30 stadia, about 5.3 km; Paradeisopoulos (GRBS 54, 2014) reads Xenophon's as also an hour's march of about 3 km on rough ground",
+    "changes_from_wave8": [
+      "The 23 region stages are no longer leg endpoints: 96 legs between 97 stages become 73 legs between the 74 point stages, each with `through` listing the regions between its ends and the extent the path must enter (REGIONS). The 23 Wave 8 notes saying 'the stage is X's representative centroid; the path to it and back is the stage sequence's' are dropped with the problem they described.",
+      "mode `mixed` is gone: the six legs that had it (Trapezus to Cotyora in four legs, Heraclea to Calpe in two) are `march` with the detachment's voyage in `also_by_sea`, cited; the three legs Drilae-Cerasus, Cerasus-Mossynoeci-Tibareni-Cotyora collapse into Trapezus-Cerasus and Cerasus-Cotyora.",
+      "The Thracian order corrected in data/places.json: Selymbria follows Salmydessus (7.5.15), so the leg Selymbria-Thynians and the sea leg Salmydessus-Lampsacus through the Bosporus are gone; the voyage to Lampsacus leaves Selymbria (7.8.1) and a march Salmydessus-Selymbria is added. The Wave 8 notes recording the dataset's wrong order are dropped.",
+      "`covers` becomes `span` on every figure, measured between stage markers; the three-day figure to Cerasus now spans Trapezus-Cerasus, the Drilae being a sortie.",
+      "The Tigris corridor of the Carduchi leg applies `until` the Carduchian mountains are entered, not to the whole leg Mespila-Centrites; the Pontic coast corridor of the Melinophagi applies `after` their coast is reached, not to the inland march from Perinthus to the Thynians.",
+      "Every sail leg says why (`sail.why`, cited); the Wave 8 sail legs are kept except Salmydessus-Lampsacus."
+    ],
     "counts": {
-      "legs": 96,
-      "figures": 60,
-      "with_stathmoi": 56,
-      "with_parasangs": 40,
-      "stathmoi_total": 201,
-      "parasangs_total": 808,
-      "modes": {
-        "march": 84,
-        "sail": 6,
-        "mixed": 6
+      "legs": 73,
+      "point_stages": 74,
+      "region_stages": 23,
+      "regions_passed": 23,
+      "extents_by_kind": {
+        "polygon": 4,
+        "argued": 18,
+        "unknown": 1
       },
+      "argued_extents_by_shape": {
+        "disc": 9,
+        "corridor": 7,
+        "polygon": 2
+      },
+      "excursions": 1,
+      "figures": 60,
+      "with_stathmoi": 46,
+      "with_parasangs": 32,
+      "stathmoi_total": 201,
+      "parasangs_total": 791,
+      "modes": {
+        "march": 67,
+        "sail": 6
+      },
+      "sail_why": {
+        "cited": 6,
+        "must have been": 0
+      },
+      "also_by_sea": 3,
       "zero_length": 2,
-      "clues": 132,
+      "clues": 134,
       "constraints": 30,
-      "attested": 34
+      "attested": 30
     }
   },
   "legs": [
@@ -40,7 +71,10 @@
       "n": 1,
       "from": "sardis",
       "to": "maeander_river",
+      "from_seq": 1,
+      "to_seq": 2,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 22,
       "figures": [
@@ -48,7 +82,11 @@
           "stathmoi": 3,
           "parasangs": 22,
           "ref": "1.2.1",
-          "read": "marched on and on through Lydia three stages, making two-and-twenty parasangs"
+          "read": "marched on and on through Lydia three stages, making two-and-twenty parasangs",
+          "span": [
+            1,
+            2
+          ]
         }
       ],
       "refs": [
@@ -73,7 +111,10 @@
       "n": 2,
       "from": "maeander_river",
       "to": "colossae",
+      "from_seq": 2,
+      "to_seq": 3,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": 8,
       "figures": [
@@ -81,7 +122,11 @@
           "stathmoi": 1,
           "parasangs": 8,
           "ref": "1.2.1",
-          "read": "Crossing it, he marched through Phrygia a single stage, of eight parasangs, to Colossae"
+          "read": "Crossing it, he marched through Phrygia a single stage, of eight parasangs, to Colossae",
+          "span": [
+            2,
+            3
+          ]
         }
       ],
       "refs": [
@@ -104,7 +149,10 @@
       "n": 3,
       "from": "colossae",
       "to": "celaenae",
+      "from_seq": 3,
+      "to_seq": 4,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 20,
       "figures": [
@@ -112,7 +160,11 @@
           "stathmoi": 3,
           "parasangs": 20,
           "ref": "1.2.6",
-          "read": "From this place he marched three stages, twenty parasangs in all, to Celaenae"
+          "read": "From this place he marched three stages, twenty parasangs in all, to Celaenae",
+          "span": [
+            3,
+            4
+          ]
         }
       ],
       "refs": [
@@ -138,7 +190,10 @@
       "n": 4,
       "from": "celaenae",
       "to": "peltae",
+      "from_seq": 4,
+      "to_seq": 5,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 10,
       "figures": [
@@ -146,7 +201,11 @@
           "stathmoi": 2,
           "parasangs": 10,
           "ref": "1.2.10",
-          "read": "From this place he continued his march two stages--ten parasangs--to the populous city of Peltae"
+          "read": "From this place he continued his march two stages--ten parasangs--to the populous city of Peltae",
+          "span": [
+            4,
+            5
+          ]
         }
       ],
       "refs": [
@@ -168,7 +227,10 @@
       "n": 5,
       "from": "peltae",
       "to": "ceramon_agora",
+      "from_seq": 5,
+      "to_seq": 6,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 12,
       "figures": [
@@ -176,7 +238,11 @@
           "stathmoi": 2,
           "parasangs": 12,
           "ref": "1.2.10",
-          "read": "From this place the march was continued two stages--twelve parasangs--to Ceramon-agora"
+          "read": "From this place the march was continued two stages--twelve parasangs--to Ceramon-agora",
+          "span": [
+            5,
+            6
+          ]
         }
       ],
       "refs": [
@@ -197,7 +263,10 @@
       "n": 6,
       "from": "ceramon_agora",
       "to": "caystru_pedion",
+      "from_seq": 6,
+      "to_seq": 7,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 30,
       "figures": [
@@ -205,7 +274,11 @@
           "stathmoi": 3,
           "parasangs": 30,
           "ref": "1.2.10",
-          "read": "Thence a march of three stages--thirty parasangs--brought him to Caystru-pedion"
+          "read": "Thence a march of three stages--thirty parasangs--brought him to Caystru-pedion",
+          "span": [
+            6,
+            7
+          ]
         }
       ],
       "refs": [
@@ -227,7 +300,10 @@
       "n": 7,
       "from": "caystru_pedion",
       "to": "thymbrium",
+      "from_seq": 7,
+      "to_seq": 8,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 10,
       "figures": [
@@ -235,7 +311,11 @@
           "stathmoi": 2,
           "parasangs": 10,
           "ref": "1.2.10",
-          "read": "From this place he marched two stages--ten parasangs--to Thymbrium"
+          "read": "From this place he marched two stages--ten parasangs--to Thymbrium",
+          "span": [
+            7,
+            8
+          ]
         }
       ],
       "refs": [
@@ -256,7 +336,10 @@
       "n": 8,
       "from": "thymbrium",
       "to": "tyriaeum",
+      "from_seq": 8,
+      "to_seq": 9,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 10,
       "figures": [
@@ -264,7 +347,11 @@
           "stathmoi": 2,
           "parasangs": 10,
           "ref": "1.2.10",
-          "read": "From this place he marched two stages--ten parasangs--to Tyriaeum"
+          "read": "From this place he marched two stages--ten parasangs--to Tyriaeum",
+          "span": [
+            8,
+            9
+          ]
         }
       ],
       "refs": [
@@ -286,7 +373,10 @@
       "n": 9,
       "from": "tyriaeum",
       "to": "iconium",
+      "from_seq": 9,
+      "to_seq": 10,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 20,
       "figures": [
@@ -294,7 +384,11 @@
           "stathmoi": 3,
           "parasangs": 20,
           "ref": "1.2.15",
-          "read": "From this place he marched on three stages--twenty parasangs--to Iconium"
+          "read": "From this place he marched on three stages--twenty parasangs--to Iconium",
+          "span": [
+            9,
+            10
+          ]
         }
       ],
       "refs": [
@@ -315,71 +409,93 @@
     {
       "n": 10,
       "from": "iconium",
-      "to": "lycaonia",
+      "to": "dana",
+      "from_seq": 10,
+      "to_seq": 13,
       "mode": "march",
-      "stathmoi": 5,
-      "parasangs": 30,
+      "through": [
+        {
+          "id": "lycaonia",
+          "seq": 11,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 40,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: Iconium is the last city of Phrygia and the five stages beyond it are through Lycaonia, so the region begins east of Konya and is crossed on the way to Cappadocia and Dana (Tyana)",
+              "the Anatolia map's LYCAONIA label lies 80 km from the dataset's label (data/areas.json meta.fits.anatolia); no open-licence map bounds the region"
+            ],
+            "refs": [
+              "1.2.15",
+              "1.2.15"
+            ]
+          },
+          "note": "No polygon exists; the extent is a disc of 40 km about the label on the Konya plateau, which the direct road from Iconium to Dana crosses."
+        },
+        {
+          "id": "cappadocia",
+          "seq": 12,
+          "extent": {
+            "kind": "argued",
+            "shape": "polygon",
+            "confidence": "argued",
+            "ring": [
+              [
+                34.0,
+                37.5
+              ],
+              [
+                35.4,
+                37.5
+              ],
+              [
+                35.4,
+                38.7
+              ],
+              [
+                34.0,
+                38.7
+              ],
+              [
+                34.0,
+                37.5
+              ]
+            ],
+            "sources": [
+              "Xenophon: four stages through Cappadocia to Dana, a populous city, so Dana lies in the Cappadocia the army crossed",
+              "Dana is Tyana at Kemerhisar (data/places.json, Rennell 1816, Ainsworth 1844; data/reconstructions.json)"
+            ],
+            "why_not_polygon": "the satrapy map's labelled piece (Jacobs' Cappadocia) stops 90 km north of Dana, which the text puts inside Cappadocia; the map's unnamed piece along the Taurus is where Dana lies",
+            "refs": [
+              "1.2.15"
+            ]
+          },
+          "note": "The polygon in data/areas.json is not used: it excludes Dana, which the text puts in Cappadocia. The extent is the plain of Tyana between the Lycaonian steppe and the Taurus, a rectangle 34.0-35.4 E, 37.5-38.7 N drawn from the text and the identification of Dana."
+        }
+      ],
+      "stathmoi": 9,
+      "parasangs": 55,
       "figures": [
         {
           "stathmoi": 5,
           "parasangs": 30,
           "ref": "1.2.15",
-          "read": "Thence he marched through Lycaonia five stages--thirty parasangs"
-        }
-      ],
-      "refs": [
-        "1.2.15"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "through Lycaonia, five stages, thirty parasangs; the country given up to plunder",
-          "ref": "1.2.15"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Lycaonia's representative centroid, not a point the text names; the five stages are the crossing of the region."
-      ]
-    },
-    {
-      "n": 11,
-      "from": "lycaonia",
-      "to": "cappadocia",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "1.2.15"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "Cyrus sent Menon's division by the shorter road into Cilicia with Epyaxa; the rest marched on through Cappadocia",
-          "ref": "1.2.15"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Cappadocia's representative centroid. Xenophon's figure for the stretch, four stages and twenty-five parasangs, runs from Lycaonia to Dana and is recorded on the next leg with covers [11, 13]."
-      ]
-    },
-    {
-      "n": 12,
-      "from": "cappadocia",
-      "to": "dana",
-      "mode": "march",
-      "stathmoi": 4,
-      "parasangs": 25,
-      "figures": [
+          "read": "Thence he marched through Lycaonia five stages--thirty parasangs",
+          "span": [
+            10,
+            11
+          ]
+        },
         {
           "stathmoi": 4,
           "parasangs": 25,
           "ref": "1.2.15",
-          "read": "With the rest of the troops he continued his march through Cappadocia four stages--twenty-five parasangs--to Dana"
+          "read": "With the rest of the troops he continued his march through Cappadocia four stages--twenty-five parasangs--to Dana",
+          "span": [
+            11,
+            13
+          ]
         }
       ],
       "refs": [
@@ -388,6 +504,14 @@
       "halt_days": 3,
       "clues": [
         {
+          "text": "through Lycaonia, five stages, thirty parasangs; the country given up to plunder",
+          "ref": "1.2.15"
+        },
+        {
+          "text": "Cyrus sent Menon's division by the shorter road into Cilicia with Epyaxa; the rest marched on through Cappadocia",
+          "ref": "1.2.15"
+        },
+        {
           "text": "through Cappadocia, four stages, twenty-five parasangs, to Dana",
           "ref": "1.2.15"
         }
@@ -395,17 +519,16 @@
       "constraints": [],
       "attested": null,
       "notes": [],
-      "covers": [
-        11,
-        13
-      ],
       "halt_ref": "1.2.15"
     },
     {
-      "n": 13,
+      "n": 11,
       "from": "dana",
       "to": "cilician_gates",
+      "from_seq": 13,
+      "to_seq": 14,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -431,34 +554,24 @@
       "halt_ref": "1.2.21"
     },
     {
-      "n": 14,
+      "n": 12,
       "from": "cilician_gates",
-      "to": "cilicia",
+      "to": "tarsus",
+      "from_seq": 14,
+      "to_seq": 16,
       "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "1.2.21"
-      ],
-      "halt_days": 0,
-      "clues": [
+      "through": [
         {
-          "text": "descended from the pass into the Cilician plain, well watered and shut in by mountains from sea to sea",
-          "ref": "1.2.21"
+          "id": "cilicia",
+          "seq": 15,
+          "extent": {
+            "kind": "polygon",
+            "confidence": "conventional",
+            "source": "data/areas.json"
+          },
+          "note": "The satrapy map's Cilicia (data/areas.json), from the Taurus to the Amanus; the Gates and Tarsus both lie inside it."
         }
       ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Cilicia's representative centroid, which lies east of Tarsus; the path to it and back is the stage sequence's, not the text's. Xenophon's four stages and twenty-five parasangs run from the pass to Tarsus and are on the next leg with covers [14, 16]."
-      ]
-    },
-    {
-      "n": 15,
-      "from": "cilicia",
-      "to": "tarsus",
-      "mode": "march",
       "stathmoi": 4,
       "parasangs": 25,
       "figures": [
@@ -466,7 +579,11 @@
           "stathmoi": 4,
           "parasangs": 25,
           "ref": "1.2.21",
-          "read": "Descending through this plain country, he advanced four stages--twenty-five parasangs--to Tarsus"
+          "read": "Descending through this plain country, he advanced four stages--twenty-five parasangs--to Tarsus",
+          "span": [
+            14,
+            16
+          ]
         }
       ],
       "refs": [
@@ -475,6 +592,10 @@
       ],
       "halt_days": 20,
       "clues": [
+        {
+          "text": "descended from the pass into the Cilician plain, well watered and shut in by mountains from sea to sea",
+          "ref": "1.2.21"
+        },
         {
           "text": "down through the plain, four stages, twenty-five parasangs, to Tarsus; the Cydnus through the city",
           "ref": "1.2.21"
@@ -487,17 +608,16 @@
       "constraints": [],
       "attested": null,
       "notes": [],
-      "covers": [
-        14,
-        16
-      ],
       "halt_ref": "1.3.1"
     },
     {
-      "n": 16,
+      "n": 13,
       "from": "tarsus",
       "to": "psarus_river",
+      "from_seq": 16,
+      "to_seq": 17,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 10,
       "figures": [
@@ -505,7 +625,11 @@
           "stathmoi": 2,
           "parasangs": 10,
           "ref": "1.4.1",
-          "read": "From this point he marched two stages--ten parasangs--to the river Psarus"
+          "read": "From this point he marched two stages--ten parasangs--to the river Psarus",
+          "span": [
+            16,
+            17
+          ]
         }
       ],
       "refs": [
@@ -523,10 +647,13 @@
       "notes": []
     },
     {
-      "n": 17,
+      "n": 14,
       "from": "psarus_river",
       "to": "pyramus_river",
+      "from_seq": 17,
+      "to_seq": 18,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -547,10 +674,13 @@
       ]
     },
     {
-      "n": 18,
+      "n": 15,
       "from": "pyramus_river",
       "to": "issus",
+      "from_seq": 18,
+      "to_seq": 19,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": 5,
       "figures": [
@@ -558,7 +688,11 @@
           "stathmoi": 1,
           "parasangs": 5,
           "ref": "1.4.1",
-          "read": "and from the Psarus he marched a single stage--five parasangs--to Issi"
+          "read": "and from the Psarus he marched a single stage--five parasangs--to Issi",
+          "span": [
+            17,
+            19
+          ]
         }
       ],
       "refs": [
@@ -574,17 +708,16 @@
       "constraints": [],
       "attested": null,
       "notes": [],
-      "covers": [
-        17,
-        19
-      ],
       "halt_ref": "1.4.1"
     },
     {
-      "n": 19,
+      "n": 16,
       "from": "issus",
       "to": "syrian_gates",
+      "from_seq": 19,
+      "to_seq": 20,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": 5,
       "figures": [
@@ -592,7 +725,11 @@
           "stathmoi": 1,
           "parasangs": 5,
           "ref": "1.4.3",
-          "read": "From Issi, he marched a single stage--five parasangs--to the gates of Cilicia and Syria"
+          "read": "From Issi, he marched a single stage--five parasangs--to the gates of Cilicia and Syria",
+          "span": [
+            19,
+            20
+          ]
         }
       ],
       "refs": [
@@ -622,10 +759,13 @@
       "notes": []
     },
     {
-      "n": 20,
+      "n": 17,
       "from": "syrian_gates",
       "to": "carsus_river",
+      "from_seq": 20,
+      "to_seq": 21,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -646,10 +786,13 @@
       ]
     },
     {
-      "n": 21,
+      "n": 18,
       "from": "carsus_river",
       "to": "myriandus",
+      "from_seq": 21,
+      "to_seq": 22,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": 5,
       "figures": [
@@ -657,7 +800,11 @@
           "stathmoi": 1,
           "parasangs": 5,
           "ref": "1.4.3",
-          "read": "From this point Cyrus pursued his march, through Syria a single stage--five parasangs--to Myriandus"
+          "read": "From this point Cyrus pursued his march, through Syria a single stage--five parasangs--to Myriandus",
+          "span": [
+            21,
+            22
+          ]
         }
       ],
       "refs": [
@@ -684,10 +831,13 @@
       "halt_ref": "1.4.3"
     },
     {
-      "n": 22,
+      "n": 19,
       "from": "myriandus",
       "to": "chalus_river",
+      "from_seq": 22,
+      "to_seq": 23,
       "mode": "march",
+      "through": [],
       "stathmoi": 4,
       "parasangs": 20,
       "figures": [
@@ -695,7 +845,11 @@
           "stathmoi": 4,
           "parasangs": 20,
           "ref": "1.4.8",
-          "read": "After this Cyrus marched onwards four stages--twenty parasangs--to the river Chalus"
+          "read": "After this Cyrus marched onwards four stages--twenty parasangs--to the river Chalus",
+          "span": [
+            22,
+            23
+          ]
         }
       ],
       "refs": [
@@ -715,10 +869,13 @@
       ]
     },
     {
-      "n": 23,
+      "n": 20,
       "from": "chalus_river",
       "to": "dardas_river",
+      "from_seq": 23,
+      "to_seq": 24,
       "mode": "march",
+      "through": [],
       "stathmoi": 5,
       "parasangs": 30,
       "figures": [
@@ -726,7 +883,11 @@
           "stathmoi": 5,
           "parasangs": 30,
           "ref": "1.4.8",
-          "read": "From this point he marched on five stages--thirty parasangs--to the sources of the river Dardas"
+          "read": "From this point he marched on five stages--thirty parasangs--to the sources of the river Dardas",
+          "span": [
+            23,
+            24
+          ]
         }
       ],
       "refs": [
@@ -744,10 +905,13 @@
       "notes": []
     },
     {
-      "n": 24,
+      "n": 21,
       "from": "dardas_river",
       "to": "thapsacus",
+      "from_seq": 24,
+      "to_seq": 25,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 15,
       "figures": [
@@ -755,7 +919,11 @@
           "stathmoi": 3,
           "parasangs": 15,
           "ref": "1.4.8",
-          "read": "Thence he marched on three stages--fifteen parasangs--to the river Euphrates"
+          "read": "Thence he marched on three stages--fifteen parasangs--to the river Euphrates",
+          "span": [
+            24,
+            25
+          ]
         }
       ],
       "refs": [
@@ -775,10 +943,13 @@
       "halt_ref": "1.4.11"
     },
     {
-      "n": 25,
+      "n": 22,
       "from": "thapsacus",
       "to": "euphrates",
+      "from_seq": 25,
+      "to_seq": 26,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -800,34 +971,37 @@
       "zero_length": true
     },
     {
-      "n": 26,
+      "n": 23,
       "from": "euphrates",
-      "to": "syria",
+      "to": "araxes_river_syria",
+      "from_seq": 26,
+      "to_seq": 28,
       "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "1.4.16"
-      ],
-      "halt_days": 0,
-      "clues": [
+      "through": [
         {
-          "text": "from the crossing, through Syria along the Euphrates",
-          "ref": "1.4.16"
+          "id": "syria",
+          "seq": 27,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "river": "euphrates",
+            "max_km": 25,
+            "between": [
+              "euphrates",
+              "araxes_river_syria"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: nine stages through Syria from the crossing at Thapsacus to the Araxes (Khabur), so his Syria runs along the Euphrates to the Khabur mouth"
+            ],
+            "why_not_polygon": "the satrapy map's Eber-Nari stops 40 km west of Thapsacus and 180 km west of the Araxes; the Syria the army marched through is the Euphrates valley east of it",
+            "refs": [
+              "1.4.16"
+            ]
+          },
+          "note": "The polygon in data/areas.json is not used: the march 'through Syria' from Thapsacus to the Araxes lies outside Eber-Nari. The extent is the Euphrates corridor between the two, within 25 km of the river."
         }
       ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Syria's representative centroid. Xenophon's nine stages and fifty parasangs run from the crossing to the Araxes and are on the next leg with covers [26, 28]."
-      ]
-    },
-    {
-      "n": 27,
-      "from": "syria",
-      "to": "araxes_river_syria",
-      "mode": "march",
       "stathmoi": 9,
       "parasangs": 50,
       "figures": [
@@ -835,7 +1009,11 @@
           "stathmoi": 9,
           "parasangs": 50,
           "ref": "1.4.16",
-          "read": "From this place he continued his march through Syria nine stages--fifty parasangs--and they reached the river Araxes"
+          "read": "From this place he continued his march through Syria nine stages--fifty parasangs--and they reached the river Araxes",
+          "span": [
+            26,
+            28
+          ]
         }
       ],
       "refs": [
@@ -843,6 +1021,10 @@
       ],
       "halt_days": 3,
       "clues": [
+        {
+          "text": "from the crossing, through Syria along the Euphrates",
+          "ref": "1.4.16"
+        },
         {
           "text": "nine stages, fifty parasangs, through Syria to the Araxes; villages full of corn and wine",
           "ref": "1.4.16"
@@ -853,7 +1035,7 @@
           "kind": "corridor",
           "river": "euphrates",
           "max_km": 25,
-          "clue": 0,
+          "clue": 1,
           "ref": "1.4.16"
         }
       ],
@@ -861,56 +1043,39 @@
       "notes": [
         "Xenophon does not say the Euphrates was kept in sight on this stretch; the corridor follows from the next leg, where he does, and from the Araxes (Khabur) being a tributary reached at its mouth."
       ],
-      "covers": [
-        26,
-        28
-      ],
       "halt_ref": "1.4.16"
     },
     {
-      "n": 28,
+      "n": 24,
       "from": "araxes_river_syria",
-      "to": "arabia",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "1.5.1"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "through Arabia with the Euphrates on the right, over a level plain like the sea, full of wormwood",
-          "ref": "1.5.1"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "bank",
-          "river": "euphrates",
-          "side": "right",
-          "clue": 0,
-          "ref": "1.5.1"
-        },
-        {
-          "kind": "corridor",
-          "river": "euphrates",
-          "max_km": 20,
-          "clue": 0,
-          "ref": "1.5.1"
-        }
-      ],
-      "attested": 0,
-      "notes": [
-        "The stage is Arabia's representative centroid on the Euphrates. Xenophon's five desert stages and thirty-five parasangs run from the Araxes to the Mascas and Corsote and are on the next leg with covers [28, 30]."
-      ]
-    },
-    {
-      "n": 29,
-      "from": "arabia",
       "to": "mascas_river",
+      "from_seq": 28,
+      "to_seq": 30,
       "mode": "march",
+      "through": [
+        {
+          "id": "arabia",
+          "seq": 29,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "river": "euphrates",
+            "max_km": 20,
+            "between": [
+              "araxes_river_syria",
+              "mascas_river"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: through Arabia with the Euphrates on the right, five desert stages from the Araxes to the Mascas; his Arabia is the steppe along the left bank"
+            ],
+            "refs": [
+              "1.5.1"
+            ]
+          },
+          "note": "No polygon exists (the satrapy map's Arabia is 500 km away). The extent is the Euphrates corridor from the Araxes to the Mascas, within 20 km of the river, the bank the army kept."
+        }
+      ],
       "stathmoi": 5,
       "parasangs": 35,
       "figures": [
@@ -918,7 +1083,11 @@
           "stathmoi": 5,
           "parasangs": 35,
           "ref": "1.5.1",
-          "read": "Thence he marched on through Arabia, keeping the Euphrates on the right, five desert stages--thirty-five parasangs"
+          "read": "Thence he marched on through Arabia, keeping the Euphrates on the right, five desert stages--thirty-five parasangs",
+          "span": [
+            28,
+            30
+          ]
         }
       ],
       "refs": [
@@ -927,6 +1096,10 @@
       ],
       "halt_days": 0,
       "clues": [
+        {
+          "text": "through Arabia with the Euphrates on the right, over a level plain like the sea, full of wormwood",
+          "ref": "1.5.1"
+        },
         {
           "text": "five desert stages, thirty-five parasangs, with the Euphrates on the right, to the Mascas, a hundred feet broad",
           "ref": "1.5.1"
@@ -950,20 +1123,33 @@
           "max_km": 20,
           "clue": 0,
           "ref": "1.5.1"
+        },
+        {
+          "kind": "bank",
+          "river": "euphrates",
+          "side": "right",
+          "clue": 1,
+          "ref": "1.5.1"
+        },
+        {
+          "kind": "corridor",
+          "river": "euphrates",
+          "max_km": 20,
+          "clue": 1,
+          "ref": "1.5.1"
         }
       ],
       "attested": 0,
-      "notes": [],
-      "covers": [
-        28,
-        30
-      ]
+      "notes": []
     },
     {
-      "n": 30,
+      "n": 25,
       "from": "mascas_river",
       "to": "corsote",
+      "from_seq": 30,
+      "to_seq": 31,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -986,10 +1172,13 @@
       "halt_ref": "1.5.3"
     },
     {
-      "n": 31,
+      "n": 26,
       "from": "corsote",
       "to": "pylae",
+      "from_seq": 31,
+      "to_seq": 32,
       "mode": "march",
+      "through": [],
       "stathmoi": 13,
       "parasangs": 90,
       "figures": [
@@ -997,7 +1186,11 @@
           "stathmoi": 13,
           "parasangs": 90,
           "ref": "1.5.3",
-          "read": "Thence they continued their march thirteen desert stages--ninety parasangs--with the Euphrates still on their right, until they reached the Gates"
+          "read": "Thence they continued their march thirteen desert stages--ninety parasangs--with the Euphrates still on their right, until they reached the Gates",
+          "span": [
+            31,
+            32
+          ]
         }
       ],
       "refs": [
@@ -1041,64 +1234,58 @@
       ]
     },
     {
-      "n": 32,
+      "n": 27,
       "from": "pylae",
-      "to": "babylonia",
+      "to": "kings_ditch",
+      "from_seq": 32,
+      "to_seq": 34,
       "mode": "march",
-      "stathmoi": 3,
-      "parasangs": 12,
+      "through": [
+        {
+          "id": "babylonia",
+          "seq": 33,
+          "extent": {
+            "kind": "polygon",
+            "confidence": "conventional",
+            "source": "data/areas.json"
+          },
+          "note": "The satrapy map's Babylon (data/areas.json); Pylae lies 35 km outside it and the King's Ditch inside, so the path enters it on this leg, as the text has the army enter Babylonia after the Gates."
+        }
+      ],
+      "stathmoi": 4,
+      "parasangs": 15,
       "figures": [
         {
           "stathmoi": 3,
           "parasangs": 12,
           "ref": "1.7.1",
-          "read": "From this place Cyrus marched through Babylonia three stages--twelve parasangs"
+          "read": "From this place Cyrus marched through Babylonia three stages--twelve parasangs",
+          "span": [
+            32,
+            33
+          ]
+        },
+        {
+          "stathmoi": 1,
+          "parasangs": 3,
+          "ref": "1.7.9",
+          "read": "From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops",
+          "span": [
+            33,
+            34
+          ]
         }
       ],
       "refs": [
-        "1.7.1"
+        "1.7.1",
+        "1.7.9"
       ],
       "halt_days": 0,
       "clues": [
         {
           "text": "through Babylonia three stages, twelve parasangs; the midnight review on the third stage",
           "ref": "1.7.1"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "bank",
-          "river": "euphrates",
-          "side": "right",
-          "clue": 0,
-          "ref": "1.7.1"
-        }
-      ],
-      "attested": null,
-      "notes": [
-        "The stage is Babylonia's representative centroid, which lies south of the battlefield; the path to it and back north is the stage sequence's. The Euphrates stays on the right: the army fought with the river on its right wing (1.8)."
-      ]
-    },
-    {
-      "n": 33,
-      "from": "babylonia",
-      "to": "kings_ditch",
-      "mode": "march",
-      "stathmoi": 1,
-      "parasangs": 3,
-      "figures": [
-        {
-          "stathmoi": 1,
-          "parasangs": 3,
-          "ref": "1.7.9",
-          "read": "From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops"
-        }
-      ],
-      "refs": [
-        "1.7.9"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media",
           "ref": "1.7.9"
@@ -1113,18 +1300,28 @@
           "kind": "bank",
           "river": "euphrates",
           "side": "right",
-          "clue": 1,
+          "clue": 0,
+          "ref": "1.7.1"
+        },
+        {
+          "kind": "bank",
+          "river": "euphrates",
+          "side": "right",
+          "clue": 2,
           "ref": "1.7.9"
         }
       ],
-      "attested": 1,
+      "attested": 2,
       "notes": []
     },
     {
-      "n": 34,
+      "n": 28,
       "from": "kings_ditch",
       "to": "cunaxa",
+      "from_seq": 34,
+      "to_seq": 35,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": null,
       "figures": [
@@ -1132,7 +1329,11 @@
           "stathmoi": 2,
           "parasangs": null,
           "ref": "1.7.15",
-          "read": "On the third day he was conducting the march, seated in his carriage"
+          "read": "On the third day he was conducting the march, seated in his carriage",
+          "span": [
+            34,
+            35
+          ]
         }
       ],
       "refs": [
@@ -1167,10 +1368,13 @@
       "halt_ref": "2.4.1"
     },
     {
-      "n": 35,
+      "n": 29,
       "from": "cunaxa",
       "to": "wall_of_media",
+      "from_seq": 35,
+      "to_seq": 36,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": null,
       "figures": [
@@ -1178,7 +1382,11 @@
           "stathmoi": 3,
           "parasangs": null,
           "ref": "2.4.7",
-          "read": "Three stages they had accomplished ere they reached the wall of Media, as it is called, and passed within it"
+          "read": "Three stages they had accomplished ere they reached the wall of Media, as it is called, and passed within it",
+          "span": [
+            35,
+            36
+          ]
         }
       ],
       "refs": [
@@ -1208,10 +1416,13 @@
       ]
     },
     {
-      "n": 36,
+      "n": 30,
       "from": "wall_of_media",
       "to": "tigris",
+      "from_seq": 36,
+      "to_seq": 37,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": 8,
       "figures": [
@@ -1219,7 +1430,11 @@
           "stathmoi": 2,
           "parasangs": 8,
           "ref": "2.4.7",
-          "read": "From this point they marched two stages--eight parasangs--and crossed two canals, the first by a regular bridge, the other spanned by a bridge of seven boats"
+          "read": "From this point they marched two stages--eight parasangs--and crossed two canals, the first by a regular bridge, the other spanned by a bridge of seven boats",
+          "span": [
+            36,
+            37
+          ]
         }
       ],
       "refs": [
@@ -1242,10 +1457,13 @@
       "notes": []
     },
     {
-      "n": 37,
+      "n": 31,
       "from": "tigris",
       "to": "sittace",
+      "from_seq": 37,
+      "to_seq": 38,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -1266,10 +1484,13 @@
       ]
     },
     {
-      "n": 38,
+      "n": 32,
       "from": "sittace",
       "to": "physcus_river",
+      "from_seq": 38,
+      "to_seq": 39,
       "mode": "march",
+      "through": [],
       "stathmoi": 4,
       "parasangs": 20,
       "figures": [
@@ -1277,7 +1498,11 @@
           "stathmoi": 4,
           "parasangs": 20,
           "ref": "2.4.21",
-          "read": "From the river Tigris they advanced four stages--twenty parasangs--to the river Physcus"
+          "read": "From the river Tigris they advanced four stages--twenty parasangs--to the river Physcus",
+          "span": [
+            37,
+            39
+          ]
         }
       ],
       "refs": [
@@ -1292,17 +1517,16 @@
       ],
       "constraints": [],
       "attested": null,
-      "notes": [],
-      "covers": [
-        37,
-        39
-      ]
+      "notes": []
     },
     {
-      "n": 39,
+      "n": 33,
       "from": "physcus_river",
       "to": "opis",
+      "from_seq": 39,
+      "to_seq": 40,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -1323,13 +1547,52 @@
       ]
     },
     {
-      "n": 40,
+      "n": 34,
       "from": "opis",
-      "to": "media",
+      "to": "villages_of_parysatis",
+      "from_seq": 40,
+      "to_seq": 42,
       "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
+      "through": [
+        {
+          "id": "media",
+          "seq": 41,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "river": "tigris",
+            "max_km": 20,
+            "between": [
+              "opis",
+              "villages_of_parysatis"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: six desert stages through Media from Opis, on the Tigris, to the villages of Parysatis, and on from them with the Tigris on the left, Caenae across the river: the Media the army saw is the left bank of the Tigris"
+            ],
+            "why_not_polygon": "Jacobs' satrapy of Media (data/areas.json) lies east of the Zagros foothills, 150 km from the river; the army never left the Tigris",
+            "refs": [
+              "2.4.27",
+              "2.4.27"
+            ]
+          },
+          "note": "The polygon in data/areas.json is not used: the army marched through Media along the Tigris, which the polygon does not reach. The extent is the left-bank corridor from Opis to the villages of Parysatis, within 20 km of the river."
+        }
+      ],
+      "stathmoi": 6,
+      "parasangs": 30,
+      "figures": [
+        {
+          "stathmoi": 6,
+          "parasangs": 30,
+          "ref": "2.4.27",
+          "read": "From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis",
+          "span": [
+            40,
+            42
+          ]
+        }
+      ],
       "refs": [
         "2.4.27"
       ],
@@ -1338,34 +1601,7 @@
         {
           "text": "through Media, six desert stages, thirty parasangs, to the villages of Parysatis",
           "ref": "2.4.27"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Media's representative centroid, 260 km east of the Tigris in the Zagros; the text's 'through Media' is the region's edge along the river. The path out to the centroid and back is the stage sequence's, not the text's, and the figure is on the next leg with covers [40, 42]."
-      ]
-    },
-    {
-      "n": 41,
-      "from": "media",
-      "to": "villages_of_parysatis",
-      "mode": "march",
-      "stathmoi": 6,
-      "parasangs": 30,
-      "figures": [
-        {
-          "stathmoi": 6,
-          "parasangs": 30,
-          "ref": "2.4.27",
-          "read": "From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis"
-        }
-      ],
-      "refs": [
-        "2.4.27"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "six desert stages, thirty parasangs, through Media to the villages of Parysatis, given up to plunder",
           "ref": "2.4.27"
@@ -1373,17 +1609,16 @@
       ],
       "constraints": [],
       "attested": null,
-      "notes": [],
-      "covers": [
-        40,
-        42
-      ]
+      "notes": []
     },
     {
-      "n": 42,
+      "n": 35,
       "from": "villages_of_parysatis",
       "to": "caenae",
+      "from_seq": 42,
+      "to_seq": 43,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": null,
       "figures": [
@@ -1391,7 +1626,11 @@
           "stathmoi": 1,
           "parasangs": null,
           "ref": "2.4.27",
-          "read": "From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left"
+          "read": "From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left",
+          "span": [
+            42,
+            43
+          ]
         }
       ],
       "refs": [
@@ -1430,10 +1669,13 @@
       ]
     },
     {
-      "n": 43,
+      "n": 36,
       "from": "caenae",
       "to": "zapatas_river",
+      "from_seq": 43,
+      "to_seq": 44,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 20,
       "figures": [
@@ -1441,7 +1683,11 @@
           "stathmoi": 3,
           "parasangs": 20,
           "ref": "2.5.1",
-          "read": "After this they reached the river Zapatas (1), which is four hundred feet broad, and here they halted three days"
+          "read": "After this they reached the river Zapatas (1), which is four hundred feet broad, and here they halted three days",
+          "span": [
+            42,
+            44
+          ]
         }
       ],
       "refs": [
@@ -1472,17 +1718,16 @@
       ],
       "attested": 0,
       "notes": [],
-      "covers": [
-        42,
-        44
-      ],
       "halt_ref": "2.5.1"
     },
     {
-      "n": 44,
+      "n": 37,
       "from": "zapatas_river",
       "to": "larisa",
+      "from_seq": 44,
+      "to_seq": 45,
       "mode": "march",
+      "through": [],
       "stathmoi": 2,
       "parasangs": null,
       "figures": [
@@ -1490,7 +1735,11 @@
           "stathmoi": 2,
           "parasangs": null,
           "ref": "3.4.3",
-          "read": "but the Hellenes, continuing their march in safety for the rest of that day, reached the river Tigris"
+          "read": "but the Hellenes, continuing their march in safety for the rest of that day, reached the river Tigris",
+          "span": [
+            44,
+            45
+          ]
         }
       ],
       "refs": [
@@ -1523,10 +1772,13 @@
       ]
     },
     {
-      "n": 45,
+      "n": 38,
       "from": "larisa",
       "to": "mespila",
+      "from_seq": 45,
+      "to_seq": 46,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": 6,
       "figures": [
@@ -1534,7 +1786,11 @@
           "stathmoi": 1,
           "parasangs": 6,
           "ref": "3.4.3",
-          "read": "From this place they marched one stage of six parasangs to a great deserted fortress"
+          "read": "From this place they marched one stage of six parasangs to a great deserted fortress",
+          "span": [
+            45,
+            46
+          ]
         }
       ],
       "refs": [
@@ -1560,24 +1816,56 @@
       "notes": []
     },
     {
-      "n": 46,
+      "n": 39,
       "from": "mespila",
-      "to": "carduchia",
+      "to": "centrites_river",
+      "from_seq": 46,
+      "to_seq": 48,
       "mode": "march",
-      "stathmoi": 5,
+      "through": [
+        {
+          "id": "carduchia",
+          "seq": 47,
+          "extent": {
+            "kind": "polygon",
+            "confidence": "argued",
+            "source": "data/areas.json"
+          },
+          "note": "The argued polygon of data/areas.json (Wave 5): the mountains between the Tigris and the Centrites, which is its north side."
+        }
+      ],
+      "stathmoi": 12,
       "parasangs": null,
       "figures": [
         {
           "stathmoi": 1,
           "parasangs": 4,
           "ref": "3.4.10",
-          "read": "From this place they marched one stage--four parasangs"
+          "read": "From this place they marched one stage--four parasangs",
+          "span": [
+            46,
+            47
+          ]
         },
         {
           "stathmoi": 4,
           "parasangs": null,
           "ref": "3.4.21",
-          "read": "In this way they advanced four stages, but ere the fifth was completed"
+          "read": "In this way they advanced four stages, but ere the fifth was completed",
+          "span": [
+            46,
+            47
+          ]
+        },
+        {
+          "stathmoi": 7,
+          "parasangs": null,
+          "ref": "4.3.1",
+          "read": "seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle",
+          "span": [
+            47,
+            48
+          ]
         }
       ],
       "refs": [
@@ -1585,9 +1873,12 @@
         "3.4.21",
         "3.4.34",
         "3.5.12",
-        "4.1.1"
+        "4.1.1",
+        "4.3.1",
+        "4.3.6",
+        "4.3.10"
       ],
-      "halt_days": 0,
+      "halt_days": 1,
       "clues": [
         {
           "text": "one stage, four parasangs; Tissaphernes appears and skirmishes",
@@ -1608,45 +1899,7 @@
         {
           "text": "the valley crossed in the last watch of the night, the mountains reached at daybreak, the pass taken unseen",
           "ref": "4.1.1"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "corridor",
-          "river": "tigris",
-          "max_km": 30,
-          "clue": 1,
-          "ref": "3.4.21"
-        }
-      ],
-      "attested": null,
-      "notes": [
-        "The stage is the Carduchi's representative centroid at Hakkari, 100 km east of where the army left the Tigris; the path through it is the stage sequence's. The text has about ten marching days from Mespila to the mountains, only the first with a parasang count; no total is recorded."
-      ],
-      "parasangs_partial": 4
-    },
-    {
-      "n": 47,
-      "from": "carduchia",
-      "to": "centrites_river",
-      "mode": "march",
-      "stathmoi": 7,
-      "parasangs": null,
-      "figures": [
-        {
-          "stathmoi": 7,
-          "parasangs": null,
-          "ref": "4.3.1",
-          "read": "seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle"
-        }
-      ],
-      "refs": [
-        "4.3.1",
-        "4.3.6",
-        "4.3.10"
-      ],
-      "halt_days": 1,
-      "clues": [
+        },
         {
           "text": "seven days through the Carduchian mountains, one continuous battle, by the single road the guides knew and the col taken by a night circuit",
           "ref": "4.3.1"
@@ -1660,70 +1913,118 @@
           "ref": "4.3.10"
         }
       ],
-      "constraints": [],
-      "attested": 2,
-      "notes": [
-        "The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); the dataset's Carduchi stage is the region's centroid, so the count is recorded here."
+      "constraints": [
+        {
+          "kind": "corridor",
+          "river": "tigris",
+          "max_km": 30,
+          "clue": 1,
+          "until": "carduchia",
+          "ref": "3.4.21"
+        }
       ],
-      "halt_ref": "4.3.6"
+      "attested": 7,
+      "notes": [
+        "The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."
+      ],
+      "halt_ref": "4.3.6",
+      "parasangs_partial": 4
     },
     {
-      "n": 48,
+      "n": 40,
       "from": "centrites_river",
-      "to": "armenia",
+      "to": "teleboas_river",
+      "from_seq": 48,
+      "to_seq": 50,
       "mode": "march",
-      "stathmoi": 1,
-      "parasangs": 5,
+      "through": [
+        {
+          "id": "armenia",
+          "seq": 49,
+          "extent": {
+            "kind": "argued",
+            "shape": "polygon",
+            "confidence": "argued",
+            "ring": [
+              [
+                40.8,
+                37.6
+              ],
+              [
+                43.5,
+                37.6
+              ],
+              [
+                43.5,
+                39.0
+              ],
+              [
+                40.8,
+                39.0
+              ],
+              [
+                40.8,
+                37.6
+              ]
+            ],
+            "sources": [
+              "Xenophon: the Centrites is the frontier between Armenia and the Carduchi, and the march from its ford over the plain to the satrap's village, past the sources of the Tigris to the Teleboas, is in Western Armenia, Tiribazus' district",
+              "the satrapy map's Armenia (data/areas.json) is the country north of this rectangle; the two together are Jacobs' western Armenia down to the Centrites"
+            ],
+            "why_not_polygon": "the satrapy map's labelled piece starts 15 km north of the Teleboas and 110 km north of the Centrites; the text has the army in Armenia from the ford",
+            "refs": [
+              "4.3.1",
+              "4.4.1",
+              "4.4.1"
+            ]
+          },
+          "note": "The polygon in data/areas.json is not used: it begins north of the Teleboas, where the text has the army in Armenia from the Centrites ford. The extent is the country from the Centrites north to the Teleboas and the Murat, a rectangle 40.8-43.5 E, 37.6-39.0 N."
+        }
+      ],
+      "stathmoi": 6,
+      "parasangs": 30,
       "figures": [
         {
           "stathmoi": 1,
           "parasangs": 5,
           "ref": "4.4.1",
-          "read": "The passage effected, they fell into line about mid-day, and marched through Armenian territory, one long plain with smooth rolling hillocks, not less than five parasangs in distance"
+          "read": "The passage effected, they fell into line about mid-day, and marched through Armenian territory, one long plain with smooth rolling hillocks, not less than five parasangs in distance",
+          "span": [
+            48,
+            50
+          ]
+        },
+        {
+          "stathmoi": 2,
+          "parasangs": 10,
+          "ref": "4.4.1",
+          "read": "From this village they marched two stages--ten parasangs--until they had surmounted the sources of the river Tigris",
+          "span": [
+            48,
+            50
+          ]
+        },
+        {
+          "stathmoi": 3,
+          "parasangs": 15,
+          "ref": "4.4.1",
+          "read": "and from this point they marched three stages--fifteen parasangs--to the river Teleboas",
+          "span": [
+            48,
+            50
+          ]
         }
       ],
       "refs": [
-        "4.4.1"
+        "4.4.1",
+        "4.3.1"
       ],
       "halt_days": 0,
       "clues": [
         {
           "text": "from the ford, a half-day's march of not less than five parasangs over a plain of rolling hillocks to a large village with the satrap's palace; no villages near the river because of the wars with the Carduchi",
           "ref": "4.4.1"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is Armenia's representative centroid near Erzurum, far north of the Teleboas, which is the next stage; the path out to it and back is the stage sequence's, not the text's. The half-day of five parasangs is counted as one stage."
-      ]
-    },
-    {
-      "n": 49,
-      "from": "armenia",
-      "to": "teleboas_river",
-      "mode": "march",
-      "stathmoi": 5,
-      "parasangs": 25,
-      "figures": [
-        {
-          "stathmoi": 2,
-          "parasangs": 10,
-          "ref": "4.4.1",
-          "read": "From this village they marched two stages--ten parasangs--until they had surmounted the sources of the river Tigris"
         },
-        {
-          "stathmoi": 3,
-          "parasangs": 15,
-          "ref": "4.4.1",
-          "read": "and from this point they marched three stages--fifteen parasangs--to the river Teleboas"
-        }
-      ],
-      "refs": [
-        "4.4.1"
-      ],
-      "halt_days": 0,
-      "clues": [
         {
           "text": "two stages, ten parasangs, past the sources of the Tigris; three stages, fifteen parasangs, to the Teleboas, a fine stream with many villages; Western Armenia, Tiribazus' district",
           "ref": "4.4.1"
@@ -1732,14 +2033,17 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "Both figures run from the village with the palace, reached from the Centrites, to the Teleboas; the dataset's Armenia stage between them is a centroid, so the five stages are recorded here. Which Tigris source and which stream the Teleboas is are disputed (docs/DECISIONS.md)."
+        "The three figures from the ford to the Teleboas (the half-day of five parasangs, then two stages of ten and three of fifteen) are measured together over the whole leg, since the village with the palace that divides them is not a stage of the dataset. Which Tigris source and which stream the Teleboas is are disputed (docs/DECISIONS.md)."
       ]
     },
     {
-      "n": 50,
+      "n": 41,
       "from": "teleboas_river",
       "to": "euphrates_sources",
+      "from_seq": 50,
+      "to_seq": 51,
       "mode": "march",
+      "through": [],
       "stathmoi": 6,
       "parasangs": 30,
       "figures": [
@@ -1747,13 +2051,21 @@
           "stathmoi": 3,
           "parasangs": 15,
           "ref": "4.4.5",
-          "read": "From this place they marched three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind"
+          "read": "From this place they marched three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind",
+          "span": [
+            50,
+            51
+          ]
         },
         {
           "stathmoi": 3,
           "parasangs": 15,
           "ref": "4.5.1",
-          "read": "From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist"
+          "read": "From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist",
+          "span": [
+            50,
+            51
+          ]
         }
       ],
       "refs": [
@@ -1782,10 +2094,13 @@
       ]
     },
     {
-      "n": 51,
+      "n": 42,
       "from": "euphrates_sources",
       "to": "armenian_snow_plain",
+      "from_seq": 51,
+      "to_seq": 52,
       "mode": "march",
+      "through": [],
       "stathmoi": 3,
       "parasangs": 15,
       "figures": [
@@ -1793,7 +2108,11 @@
           "stathmoi": 3,
           "parasangs": 15,
           "ref": "4.5.1",
-          "read": "From this place they marched through deep snow over a flat country three stages--fifteen parasangs (1)"
+          "read": "From this place they marched through deep snow over a flat country three stages--fifteen parasangs (1)",
+          "span": [
+            51,
+            52
+          ]
         }
       ],
       "refs": [
@@ -1811,10 +2130,13 @@
       "notes": []
     },
     {
-      "n": 52,
+      "n": 43,
       "from": "armenian_snow_plain",
       "to": "armenian_villages",
+      "from_seq": 52,
+      "to_seq": 53,
       "mode": "march",
+      "through": [],
       "stathmoi": 1,
       "parasangs": null,
       "figures": [
@@ -1822,7 +2144,11 @@
           "stathmoi": 1,
           "parasangs": null,
           "ref": "4.5.5",
-          "read": "Leaving these quarters, they marched the whole of the next day over snow, and many of the men were afflicted"
+          "read": "Leaving these quarters, they marched the whole of the next day over snow, and many of the men were afflicted",
+          "span": [
+            52,
+            53
+          ]
         }
       ],
       "refs": [
@@ -1847,10 +2173,13 @@
       "halt_ref": "4.6.1"
     },
     {
-      "n": 53,
+      "n": 44,
       "from": "armenian_villages",
       "to": "phasis_river_armenia",
+      "from_seq": 53,
+      "to_seq": 54,
       "mode": "march",
+      "through": [],
       "stathmoi": 10,
       "parasangs": null,
       "figures": [
@@ -1858,13 +2187,21 @@
           "stathmoi": 3,
           "parasangs": null,
           "ref": "4.6.2",
-          "read": "When they had reached the third stage Cheirisophus flew into a rage with him"
+          "read": "When they had reached the third stage Cheirisophus flew into a rage with him",
+          "span": [
+            53,
+            54
+          ]
         },
         {
           "stathmoi": 7,
           "parasangs": 35,
           "ref": "4.6.2",
           "read": "After this they marched seven stages at the rate of five parasangs a day, to the banks of the river Phasis",
+          "span": [
+            53,
+            54
+          ],
           "how": "7 stages at 5 parasangs a day"
         }
       ],
@@ -1890,23 +2227,104 @@
       "parasangs_partial": 35
     },
     {
-      "n": 54,
+      "n": 45,
       "from": "phasis_river_armenia",
-      "to": "phasiani",
+      "to": "harpasus_river",
+      "from_seq": 54,
+      "to_seq": 58,
       "mode": "march",
-      "stathmoi": 2,
-      "parasangs": 10,
+      "through": [
+        {
+          "id": "phasiani",
+          "seq": 55,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 25,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: two stages beyond the Phasis to the pass held by Chalybes, Taochi and Phasiani; the Phasiani are the people of the upper Aras (Phasis) valley, where the label stands"
+            ],
+            "refs": [
+              "4.6.2"
+            ]
+          },
+          "note": "No polygon exists. A disc of 25 km about the label in the Pasinler plain, two stages beyond the Phasis crossing."
+        },
+        {
+          "id": "taochi",
+          "seq": 56,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 30,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: five stages, thirty parasangs, into the Taochi, whose strongholds are on crags; the label stands in the Tortum-Yusufeli gorges north of the Aras"
+            ],
+            "refs": [
+              "4.7.1"
+            ]
+          },
+          "note": "No polygon exists. A disc of 30 km about the label: five stages of march, so the region is at least that wide."
+        },
+        {
+          "id": "chalybes",
+          "seq": 57,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 30,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gumushane uplands, west of the dataset's Harpasus"
+            ],
+            "refs": [
+              "4.7.13"
+            ]
+          },
+          "note": "No polygon exists. A disc of 30 km about the label. The dataset places the Chalybes west of the Harpasus it then reaches, so the path loops west and back; the parasang diagnostic records what that costs."
+        }
+      ],
+      "stathmoi": 14,
+      "parasangs": 90,
       "figures": [
         {
           "stathmoi": 2,
           "parasangs": 10,
           "ref": "4.6.2",
-          "read": "and thence they marched another couple of stages, ten parasangs; but at the pass leading down into the plain"
+          "read": "and thence they marched another couple of stages, ten parasangs; but at the pass leading down into the plain",
+          "span": [
+            54,
+            55
+          ]
+        },
+        {
+          "stathmoi": 5,
+          "parasangs": 30,
+          "ref": "4.7.1",
+          "read": "After this they marched into the country of the Taochians five stages--thirty parasangs--and provisions failed",
+          "span": [
+            55,
+            56
+          ]
+        },
+        {
+          "stathmoi": 7,
+          "parasangs": 50,
+          "ref": "4.7.13",
+          "read": "From this place they marched through the Chalybes (1) seven stages, fifty parasangs",
+          "span": [
+            56,
+            57
+          ]
         }
       ],
       "refs": [
         "4.6.2",
-        "4.6.17"
+        "4.6.17",
+        "4.7.1",
+        "4.7.13"
       ],
       "halt_days": 0,
       "clues": [
@@ -1917,152 +2335,93 @@
         {
           "text": "the mountain seized by night with captured guides; the pass taken at dawn; villages in the plain beyond",
           "ref": "4.6.17"
-        }
-      ],
-      "constraints": [],
-      "attested": 1,
-      "notes": [
-        "The stage is the Phasiani's representative centroid."
-      ]
-    },
-    {
-      "n": 55,
-      "from": "phasiani",
-      "to": "taochi",
-      "mode": "march",
-      "stathmoi": 5,
-      "parasangs": 30,
-      "figures": [
-        {
-          "stathmoi": 5,
-          "parasangs": 30,
-          "ref": "4.7.1",
-          "read": "After this they marched into the country of the Taochians five stages--thirty parasangs--and provisions failed"
-        }
-      ],
-      "refs": [
-        "4.7.1"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "five stages, thirty parasangs, into the Taochi; provisions fail; the stronghold on the crag ringed by a river stormed",
           "ref": "4.7.1"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is the Taochi's representative centroid."
-      ]
-    },
-    {
-      "n": 56,
-      "from": "taochi",
-      "to": "chalybes",
-      "mode": "march",
-      "stathmoi": 7,
-      "parasangs": 50,
-      "figures": [
-        {
-          "stathmoi": 7,
-          "parasangs": 50,
-          "ref": "4.7.13",
-          "read": "From this place they marched through the Chalybes (1) seven stages, fifty parasangs"
-        }
-      ],
-      "refs": [
-        "4.7.13"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "seven stages, fifty parasangs, through the Chalybes, the bravest people met, fighting at close quarters and following the column",
           "ref": "4.7.13"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is the Chalybes' representative centroid, which the dataset places west of the Harpasus that follows."
-      ]
-    },
-    {
-      "n": 57,
-      "from": "chalybes",
-      "to": "harpasus_river",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "4.7.13"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "the Harpasus, four hundred feet broad",
           "ref": "4.7.13"
         }
       ],
       "constraints": [],
-      "attested": null,
+      "attested": 1,
       "notes": [
         "No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md)."
       ]
     },
     {
-      "n": 58,
+      "n": 46,
       "from": "harpasus_river",
-      "to": "scythini",
+      "to": "gymnias",
+      "from_seq": 58,
+      "to_seq": 60,
       "mode": "march",
-      "stathmoi": 4,
-      "parasangs": 20,
+      "through": [
+        {
+          "id": "scythini",
+          "seq": 59,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 25,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: four stages, twenty parasangs, through the Scythini over level country to villages, then four more to Gymnias; the label stands 7 km from the dataset's Gymnias"
+            ],
+            "refs": [
+              "4.7.13"
+            ]
+          },
+          "note": "No polygon exists. A disc of 25 km about the label, which the path to Gymnias crosses in any case."
+        }
+      ],
+      "stathmoi": 8,
+      "parasangs": 40,
       "figures": [
         {
           "stathmoi": 4,
           "parasangs": 20,
           "ref": "4.7.13",
-          "read": "Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages"
-        }
-      ],
-      "refs": [
-        "4.7.13"
-      ],
-      "halt_days": 3,
-      "clues": [
-        {
-          "text": "four stages, twenty parasangs, through the Scythini over a long level country to villages; three days' halt",
-          "ref": "4.7.13"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is the Scythini's representative centroid."
-      ],
-      "halt_ref": "4.7.13"
-    },
-    {
-      "n": 59,
-      "from": "scythini",
-      "to": "gymnias",
-      "mode": "march",
-      "stathmoi": 4,
-      "parasangs": 20,
-      "figures": [
+          "read": "Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages",
+          "span": [
+            58,
+            59
+          ]
+        },
         {
           "stathmoi": 4,
           "parasangs": 20,
           "ref": "4.7.19",
-          "read": "Passing on from thence in four stages of twenty parasangs, they reached a large and prosperous well-populated city, which went by the name of Gymnias"
+          "read": "Passing on from thence in four stages of twenty parasangs, they reached a large and prosperous well-populated city, which went by the name of Gymnias",
+          "span": [
+            59,
+            60
+          ]
         }
       ],
       "refs": [
+        "4.7.13",
         "4.7.19"
       ],
       "halt_days": 0,
+      "halts_within": [
+        {
+          "stage": "scythini",
+          "days": 3,
+          "ref": "4.7.13"
+        }
+      ],
       "clues": [
+        {
+          "text": "four stages, twenty parasangs, through the Scythini over a long level country to villages; three days' halt",
+          "ref": "4.7.13"
+        },
         {
           "text": "four stages, twenty parasangs, to Gymnias, a large and prosperous city",
           "ref": "4.7.19"
@@ -2073,10 +2432,13 @@
       "notes": []
     },
     {
-      "n": 60,
+      "n": 47,
       "from": "gymnias",
       "to": "theches",
+      "from_seq": 60,
+      "to_seq": 61,
       "mode": "march",
+      "through": [],
       "stathmoi": 5,
       "parasangs": null,
       "figures": [
@@ -2084,7 +2446,11 @@
           "stathmoi": 5,
           "parasangs": null,
           "ref": "4.7.19",
-          "read": "On the fifth day they reached the mountain, the name of which was Theches"
+          "read": "On the fifth day they reached the mountain, the name of which was Theches",
+          "span": [
+            60,
+            61
+          ]
         }
       ],
       "refs": [
@@ -2108,126 +2474,136 @@
       ]
     },
     {
-      "n": 61,
+      "n": 48,
       "from": "theches",
-      "to": "macrones",
+      "to": "trapezus",
+      "from_seq": 61,
+      "to_seq": 64,
       "mode": "march",
-      "stathmoi": 3,
-      "parasangs": 10,
+      "through": [
+        {
+          "id": "macrones",
+          "seq": 62,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 20,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: three stages, ten parasangs, through the Macrones from Theches, the frontier river on the first day; the label stands in the hinterland of Trapezus between Theches and the coast"
+            ],
+            "refs": [
+              "4.8.1"
+            ]
+          },
+          "note": "No polygon exists. A disc of 20 km about the label, on the way down from Theches."
+        },
+        {
+          "id": "colchis",
+          "seq": 63,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 20,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: the Macrones conduct the army three days to the Colchian border; the Colchians hold the mountain above Trapezus and their villages are where the army halts; the label stands above the coast between the Macrones and Trapezus"
+            ],
+            "refs": [
+              "4.8.5",
+              "4.8.22"
+            ]
+          },
+          "note": "No polygon exists (the satrapy map's Colchis is the Rioni vassal, 200 km away). A disc of 20 km about the label, the last two stages before the sea."
+        }
+      ],
+      "stathmoi": 8,
+      "parasangs": null,
       "figures": [
         {
           "stathmoi": 3,
           "parasangs": 10,
           "ref": "4.8.1",
-          "read": "From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river"
-        }
-      ],
-      "refs": [
-        "4.8.1"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees",
-          "ref": "4.8.1"
-        }
-      ],
-      "constraints": [],
-      "attested": 0,
-      "notes": [
-        "The stage is the Macrones' representative centroid."
-      ]
-    },
-    {
-      "n": 62,
-      "from": "macrones",
-      "to": "colchis",
-      "mode": "march",
-      "stathmoi": 3,
-      "parasangs": null,
-      "figures": [
+          "read": "From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river",
+          "span": [
+            61,
+            62
+          ]
+        },
         {
           "stathmoi": 3,
           "parasangs": null,
           "ref": "4.8.5",
-          "read": "and for three days conducted them on their march, until they had brought them safely to the confines of the Colchians"
-        }
-      ],
-      "refs": [
-        "4.8.5"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "the Macrones conduct them three days to the Colchian border; the Colchians drawn up on a great accessible mountain chain, carried in columns",
-          "ref": "4.8.5"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "The stage is the Colchians' representative centroid; the three days overlap the Macrones' three stages, which Xenophon counts from Theches."
-      ]
-    },
-    {
-      "n": 63,
-      "from": "colchis",
-      "to": "trapezus",
-      "mode": "march",
-      "stathmoi": 2,
-      "parasangs": 7,
-      "figures": [
+          "read": "and for three days conducted them on their march, until they had brought them safely to the confines of the Colchians",
+          "span": [
+            62,
+            63
+          ]
+        },
         {
           "stathmoi": 2,
           "parasangs": 7,
           "ref": "4.8.22",
-          "read": "From this place they marched on two stages--seven parasangs--and reached the sea at Trapezus"
+          "read": "From this place they marched on two stages--seven parasangs--and reached the sea at Trapezus",
+          "span": [
+            63,
+            64
+          ]
         }
       ],
       "refs": [
+        "4.8.1",
+        "4.8.5",
         "4.8.22"
       ],
       "halt_days": 30,
       "clues": [
+        {
+          "text": "three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees",
+          "ref": "4.8.1"
+        },
+        {
+          "text": "the Macrones conduct them three days to the Colchian border; the Colchians drawn up on a great accessible mountain chain, carried in columns",
+          "ref": "4.8.5"
+        },
         {
           "text": "two stages, seven parasangs, from the villages over the mountain to the sea at Trapezus",
           "ref": "4.8.22"
         }
       ],
       "constraints": [],
-      "attested": null,
+      "attested": 0,
       "notes": [],
-      "halt_ref": "4.8.22"
+      "halt_ref": "4.8.22",
+      "parasangs_partial": 17
     },
     {
-      "n": 64,
+      "n": 49,
       "from": "trapezus",
-      "to": "drilae",
+      "to": "cerasus",
+      "from_seq": 64,
+      "to_seq": 66,
       "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "5.2.1"
-      ],
-      "halt_days": 0,
-      "clues": [
+      "through": [
         {
-          "text": "half the army led by Trapezuntine guides up into the mountains against the Drilae, the most warlike people of the Pontus; their stronghold burnt; the descent to Trapezus precipitous and narrow",
-          "ref": "5.2.1"
+          "id": "drilae",
+          "seq": 65,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 25,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: half the army led by Trapezuntine guides into the mountains against the Drilae, whose stronghold was taken and burnt, and back to Trapezus; a sortie of a few days from the city"
+            ],
+            "refs": [
+              "5.2.1"
+            ]
+          },
+          "note": "A sortie from Trapezus and back (5.2), not a stage of the march: the Drilae constrain nothing, and their marker is the point of the line nearest their label. The disc of 25 km about the label says how far the raid went.",
+          "excursion": true
         }
       ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "A raid and return: the army came back to Trapezus (5.2.32) and left from there. The stage is the Drilae's representative centroid."
-      ]
-    },
-    {
-      "n": 65,
-      "from": "drilae",
-      "to": "cerasus",
-      "mode": "mixed",
       "stathmoi": 3,
       "parasangs": null,
       "figures": [
@@ -2235,14 +2611,23 @@
           "stathmoi": 3,
           "parasangs": null,
           "ref": "5.3.1",
-          "read": "Continuing their march that day and the next, on the third they reached Cerasus"
+          "read": "Continuing their march that day and the next, on the third they reached Cerasus",
+          "span": [
+            64,
+            66
+          ]
         }
       ],
       "refs": [
+        "5.2.1",
         "5.3.1"
       ],
       "halt_days": 10,
       "clues": [
+        {
+          "text": "half the army led by Trapezuntine guides up into the mountains against the Drilae, the most warlike people of the Pontus; their stronghold burnt; the descent to Trapezus precipitous and narrow",
+          "ref": "5.2.1"
+        },
         {
           "text": "the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build",
           "ref": "5.3.1"
@@ -2257,29 +2642,114 @@
           "kind": "corridor",
           "coast": true,
           "max_km": 15,
-          "clue": 0,
+          "clue": 1,
           "ref": "5.3.1"
         }
       ],
-      "attested": 0,
+      "attested": 1,
       "notes": [
-        "The sea part of this leg left from Trapezus, not from the Drilae stage the dataset puts before Cerasus."
+        "A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing.",
+        "The three days are counted from Trapezus, where the ships also left; the Drilae were a sortie from the city and back."
       ],
-      "halt_ref": "5.3.1"
+      "halt_ref": "5.3.1",
+      "also_by_sea": {
+        "who": "the sick, those over forty, the women and children and the baggage, under Philesius and Sophaenetus",
+        "ref": "5.3.1"
+      }
     },
     {
-      "n": 66,
+      "n": 50,
       "from": "cerasus",
-      "to": "mossynoeci",
-      "mode": "mixed",
-      "stathmoi": null,
+      "to": "cotyora",
+      "from_seq": 66,
+      "to_seq": 69,
+      "mode": "march",
+      "through": [
+        {
+          "id": "mossynoeci",
+          "seq": 67,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "coast": true,
+            "max_km": 15,
+            "between": [
+              "cerasus",
+              [
+                37.95,
+                41.0
+              ]
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: from Cerasus the march reaches the Mossynoeci's frontier, crosses their country in eight stages to the Pontic Chalybes and the Tibareni, and Cotyora lies in the Tibareni's land; so the Mossynoeci hold the coast from near Cerasus to short of Cotyora",
+              "the dataset's label lies 23 km west of Cotyora, beyond the leg's end; the extent follows the text's order instead"
+            ],
+            "refs": [
+              "5.4.1",
+              "5.5.1"
+            ]
+          },
+          "note": "No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the dataset's label stands west of Cotyora, where the text puts the Tibareni."
+        },
+        {
+          "id": "tibareni",
+          "seq": 68,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "coast": true,
+            "max_km": 15,
+            "between": [
+              [
+                37.95,
+                41.0
+              ],
+              "cotyora"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: the Tibareni's country is flatter, their forts lie on the shore, and two days through it bring the army to Cotyora, a colony of Sinope in the land of the Tibareni",
+              "the dataset's label lies 57 km west of Cotyora, beyond the leg's end; the extent follows the text, which puts Cotyora in their country"
+            ],
+            "refs": [
+              "5.5.2"
+            ]
+          },
+          "note": "No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the dataset's label near Unye stands beyond the leg's end and is not the extent."
+        }
+      ],
+      "stathmoi": 10,
       "parasangs": null,
-      "figures": [],
+      "figures": [
+        {
+          "stathmoi": 8,
+          "parasangs": null,
+          "ref": "5.5.1",
+          "read": "Through this country, friendly or hostile as the chance might be, the Hellenes marched, eight stages in all, and reached the Chalybes",
+          "span": [
+            66,
+            68
+          ]
+        },
+        {
+          "stathmoi": 2,
+          "parasangs": null,
+          "ref": "5.5.2",
+          "read": "and marching through what was now recognised as a friendly country, in two days reached Cotyora",
+          "span": [
+            68,
+            69
+          ]
+        }
+      ],
       "refs": [
         "5.4.1",
-        "5.4.10"
+        "5.4.10",
+        "5.5.1",
+        "5.5.2"
       ],
-      "halt_days": 0,
+      "halt_days": 45,
       "clues": [
         {
           "text": "from Cerasus the same part of the army by sea as before, the rest by land, to the frontier of the Mossynoeci",
@@ -2288,85 +2758,11 @@
         {
           "text": "the Mossynoeci's strongholds taken with the help of the western Mossynoeci, by land and by their boats",
           "ref": "5.4.10"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 15,
-          "clue": 0,
-          "ref": "5.4.1"
-        }
-      ],
-      "attested": null,
-      "notes": [
-        "The stage is the Mossynoeci's representative centroid."
-      ]
-    },
-    {
-      "n": 67,
-      "from": "mossynoeci",
-      "to": "tibareni",
-      "mode": "mixed",
-      "stathmoi": 8,
-      "parasangs": null,
-      "figures": [
-        {
-          "stathmoi": 8,
-          "parasangs": null,
-          "ref": "5.5.1",
-          "read": "Through this country, friendly or hostile as the chance might be, the Hellenes marched, eight stages in all, and reached the Chalybes"
-        }
-      ],
-      "refs": [
-        "5.5.1"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "eight stages through the Mossynoeci to the (Pontic) Chalybes, few and subject to the Mossynoeci, then to the Tibareni, whose country is flatter and whose forts lie on the shore",
           "ref": "5.5.1"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 15,
-          "clue": 0,
-          "ref": "5.5.1"
-        }
-      ],
-      "attested": null,
-      "notes": [
-        "The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1). The stage is the Tibareni's representative centroid."
-      ],
-      "covers": [
-        66,
-        68
-      ]
-    },
-    {
-      "n": 68,
-      "from": "tibareni",
-      "to": "cotyora",
-      "mode": "mixed",
-      "stathmoi": 2,
-      "parasangs": null,
-      "figures": [
-        {
-          "stathmoi": 2,
-          "parasangs": null,
-          "ref": "5.5.2",
-          "read": "and marching through what was now recognised as a friendly country, in two days reached Cotyora"
-        }
-      ],
-      "refs": [
-        "5.5.2"
-      ],
-      "halt_days": 45,
-      "clues": [
+        },
         {
           "text": "two days through friendly country to Cotyora, a colony of Sinope in the land of the Tibareni",
           "ref": "5.5.2"
@@ -2378,18 +2774,41 @@
           "coast": true,
           "max_km": 15,
           "clue": 0,
+          "ref": "5.4.1"
+        },
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 15,
+          "clue": 2,
+          "ref": "5.5.1"
+        },
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 15,
+          "clue": 3,
           "ref": "5.5.2"
         }
       ],
       "attested": null,
-      "notes": [],
-      "halt_ref": "5.5.2"
+      "notes": [
+        "The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."
+      ],
+      "halt_ref": "5.5.2",
+      "also_by_sea": {
+        "who": "the same part of the army as before, by ship from Cerasus",
+        "ref": "5.4.1"
+      }
     },
     {
-      "n": 69,
+      "n": 51,
       "from": "cotyora",
       "to": "sinope",
+      "from_seq": 69,
+      "to_seq": 70,
       "mode": "sail",
+      "through": [],
       "stathmoi": 1,
       "parasangs": null,
       "figures": [
@@ -2397,7 +2816,11 @@
           "stathmoi": 1,
           "parasangs": null,
           "ref": "6.1.11",
-          "read": "went on board ship, and voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left"
+          "read": "went on board ship, and voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left",
+          "span": [
+            69,
+            70
+          ]
         }
       ],
       "refs": [
@@ -2425,13 +2848,20 @@
         }
       ],
       "attested": 0,
-      "notes": []
+      "notes": [],
+      "sail": {
+        "why": "cited",
+        "ref": "6.1.11"
+      }
     },
     {
-      "n": 70,
+      "n": 52,
       "from": "sinope",
       "to": "harmene",
+      "from_seq": 70,
+      "to_seq": 71,
       "mode": "sail",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2451,13 +2881,20 @@
       "notes": [
         "Harmene is Sinope's harbour: the ships came to Harmene, and the two stages are 2 km apart."
       ],
-      "halt_ref": "6.1.17"
+      "halt_ref": "6.1.17",
+      "sail": {
+        "why": "cited",
+        "ref": "6.1.11"
+      }
     },
     {
-      "n": 71,
+      "n": 53,
       "from": "harmene",
       "to": "heraclea_pontica",
+      "from_seq": 71,
+      "to_seq": 72,
       "mode": "sail",
+      "through": [],
       "stathmoi": 2,
       "parasangs": null,
       "figures": [
@@ -2465,7 +2902,11 @@
           "stathmoi": 2,
           "parasangs": null,
           "ref": "6.2.1",
-          "read": "The next day they weighed anchor and set sail from Harmene with a fair breeze, two days' voyage along the coast"
+          "read": "The next day they weighed anchor and set sail from Harmene with a fair breeze, two days' voyage along the coast",
+          "span": [
+            71,
+            72
+          ]
         }
       ],
       "refs": [
@@ -2488,13 +2929,20 @@
         }
       ],
       "attested": 0,
-      "notes": []
+      "notes": [],
+      "sail": {
+        "why": "cited",
+        "ref": "6.2.1"
+      }
     },
     {
-      "n": 72,
+      "n": 54,
       "from": "heraclea_pontica",
       "to": "acherusian_chersonese",
+      "from_seq": 72,
+      "to_seq": 73,
       "mode": "sail",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2512,19 +2960,50 @@
       "attested": null,
       "notes": [
         "The anchorage is Heraclea's own headland, 1 km from the city in the dataset."
-      ]
+      ],
+      "sail": {
+        "why": "cited",
+        "ref": "6.2.1"
+      }
     },
     {
-      "n": 73,
+      "n": 55,
       "from": "acherusian_chersonese",
-      "to": "bithynian_thrace",
-      "mode": "mixed",
+      "to": "calpe",
+      "from_seq": 73,
+      "to_seq": 75,
+      "mode": "march",
+      "through": [
+        {
+          "id": "bithynian_thrace",
+          "seq": 74,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "coast": true,
+            "max_km": 30,
+            "between": [
+              "acherusian_chersonese",
+              "calpe"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in, and Cheirisophus marched through it along the seaboard to Calpe"
+            ],
+            "refs": [
+              "6.4.1"
+            ]
+          },
+          "note": "No polygon exists (the Hellespontine satrapy is not the people). The coast corridor from Heraclea to Calpe, within 30 km of the sea, which is the Thrace the text describes."
+        }
+      ],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
       "refs": [
         "6.2.16",
-        "6.4.1"
+        "6.4.1",
+        "6.3.10"
       ],
       "halt_days": 0,
       "clues": [
@@ -2535,35 +3014,7 @@
         {
           "text": "Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in; a long day's voyage for a trireme from Byzantium to Heraclea, with no friendly city between",
           "ref": "6.4.1"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 30,
-          "clue": 0,
-          "ref": "6.2.16"
-        }
-      ],
-      "attested": null,
-      "notes": [
-        "The stage is Bithynian Thrace's representative centroid, inland of Calpe. The three divisions took three routes; the march path drawn is the land route and the sail path the sea route."
-      ]
-    },
-    {
-      "n": 74,
-      "from": "bithynian_thrace",
-      "to": "calpe",
-      "mode": "mixed",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "6.3.10"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe",
           "ref": "6.3.10"
@@ -2573,19 +3024,33 @@
         {
           "kind": "corridor",
           "coast": true,
-          "max_km": 25,
+          "max_km": 30,
           "clue": 0,
+          "ref": "6.2.16"
+        },
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 25,
+          "clue": 2,
           "ref": "6.3.10"
         }
       ],
-      "attested": 0,
-      "notes": []
+      "attested": 2,
+      "notes": [],
+      "also_by_sea": {
+        "who": "the Arcadians and Achaeans, by ship from Heraclea straight to Calpe Haven; Xenophon's own division by ship to the border of Thrace and the Heracleotid, then overland",
+        "ref": "6.2.16"
+      }
     },
     {
-      "n": 75,
+      "n": 56,
       "from": "calpe",
       "to": "chrysopolis",
+      "from_seq": 75,
+      "to_seq": 76,
       "mode": "march",
+      "through": [],
       "stathmoi": 6,
       "parasangs": null,
       "figures": [
@@ -2593,7 +3058,11 @@
           "stathmoi": 6,
           "parasangs": null,
           "ref": "6.6.35",
-          "read": "and on the sixth day reached Chrysopolis in Chalcedonia"
+          "read": "and on the sixth day reached Chrysopolis in Chalcedonia",
+          "span": [
+            75,
+            76
+          ]
         }
       ],
       "refs": [
@@ -2617,10 +3086,13 @@
       "halt_ref": "6.6.35"
     },
     {
-      "n": 76,
+      "n": 57,
       "from": "chrysopolis",
       "to": "byzantium",
+      "from_seq": 76,
+      "to_seq": 77,
       "mode": "sail",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2636,13 +3108,20 @@
       ],
       "constraints": [],
       "attested": 0,
-      "notes": []
+      "notes": [],
+      "sail": {
+        "why": "cited",
+        "ref": "7.1.6"
+      }
     },
     {
-      "n": 77,
+      "n": 58,
       "from": "byzantium",
       "to": "thracian_villages_byzantium",
+      "from_seq": 77,
+      "to_seq": 78,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2666,10 +3145,13 @@
       "notes": []
     },
     {
-      "n": 78,
+      "n": 59,
       "from": "thracian_villages_byzantium",
       "to": "perinthus",
+      "from_seq": 78,
+      "to_seq": 79,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2688,41 +3170,76 @@
       "notes": []
     },
     {
-      "n": 79,
+      "n": 60,
       "from": "perinthus",
-      "to": "selymbria",
+      "to": "salmydessus",
+      "from_seq": 79,
+      "to_seq": 83,
       "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.5.14"
-      ],
-      "halt_days": 0,
-      "clues": [
+      "through": [
         {
-          "text": "Xenophon's visit to Seuthes at Selybria; later the army quartered on the flat country above Selybria, three miles from the sea",
-          "ref": "7.5.14"
+          "id": "thynians",
+          "seq": 80,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 30,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: the Thynians hold the country inland of Perinthus where Seuthes campaigns, a night's march over the mountains in snow from his camp; the label stands in that inland country"
+            ],
+            "refs": [
+              "7.2.21",
+              "7.4.1"
+            ]
+          },
+          "note": "No polygon exists. A disc of 30 km about the label in inland Thrace, north of Perinthus and Selymbria, where the night march with Seuthes ended."
+        },
+        {
+          "id": "delta_of_thrace",
+          "seq": 81,
+          "extent": {
+            "kind": "unknown",
+            "note": "Dakyns' note at 7.1.33 says the exact locality of the Delta is not known; the dataset's point is indicative, and no extent can be argued, so the region constrains nothing"
+          },
+          "note": "Unknown: the Delta constrains nothing; its marker is placed midway along the line between the Thynian and the Melinophagi markers."
+        },
+        {
+          "id": "melinophagi",
+          "seq": 82,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "coast": true,
+            "max_km": 15,
+            "between": [
+              [
+                28.25,
+                41.5
+              ],
+              "salmydessus"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Black Sea coast south of Salmydessus, where the label stands"
+            ],
+            "refs": [
+              "7.5.8"
+            ]
+          },
+          "note": "No polygon exists. The Black Sea coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."
         }
       ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "In the text the army reaches Selybria after Salmydessus (7.5.15), at the end of Seuthes' campaign; the dataset's sequence puts it before the Thynians. The leg is drawn in the dataset's order and noted."
-      ]
-    },
-    {
-      "n": 80,
-      "from": "selymbria",
-      "to": "thynians",
-      "mode": "march",
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
       "refs": [
         "7.2.15",
         "7.3.40",
-        "7.4.1"
+        "7.4.1",
+        "7.2.21",
+        "7.5.1",
+        "7.5.8"
       ],
       "halt_days": 0,
       "clues": [
@@ -2737,83 +3254,15 @@
         {
           "text": "the army encamped in the lowland of the Thynians, who fled to the hills",
           "ref": "7.4.1"
-        }
-      ],
-      "constraints": [],
-      "attested": 1,
-      "notes": [
-        "The stage is the Thynians' representative centroid."
-      ]
-    },
-    {
-      "n": 81,
-      "from": "thynians",
-      "to": "delta_of_thrace",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.5.1"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "crossing over towards the Thracians above Byzantium, they reached the Delta, in Teres' Odrysian country",
           "ref": "7.5.1"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "Dakyns' note at 7.1.33 says the Delta's locality is not known; the dataset's point is indicative."
-      ]
-    },
-    {
-      "n": 82,
-      "from": "delta_of_thrace",
-      "to": "melinophagi",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.5.8"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "with the Pontus on the right, through the millet-eating Thracians to Salmydessus",
           "ref": "7.5.8"
-        }
-      ],
-      "constraints": [
-        {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 25,
-          "clue": 0,
-          "ref": "7.5.8"
-        }
-      ],
-      "attested": 0,
-      "notes": [
-        "The figure-less march from the Delta to Salmydessus; the Melinophagi stage is a representative point between them."
-      ]
-    },
-    {
-      "n": 83,
-      "from": "melinophagi",
-      "to": "salmydessus",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.5.8"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "Salmydessus, where ships bound for the Black Sea run aground on the shoal that runs far out to sea",
           "ref": "7.5.8"
@@ -2824,42 +3273,110 @@
           "kind": "corridor",
           "coast": true,
           "max_km": 25,
-          "clue": 0,
+          "clue": 4,
+          "after": "melinophagi",
+          "ref": "7.5.8"
+        },
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 25,
+          "clue": 5,
           "ref": "7.5.8"
         }
       ],
-      "attested": 0,
-      "notes": []
+      "attested": 1,
+      "notes": [
+        "Dakyns' note at 7.1.33 says the Delta's locality is not known; the dataset's point is indicative.",
+        "The figure-less march from the Delta to Salmydessus; the Melinophagi stage is a representative point between them."
+      ]
     },
     {
-      "n": 84,
+      "n": 61,
       "from": "salmydessus",
-      "to": "lampsacus",
-      "mode": "sail",
+      "to": "selymbria",
+      "from_seq": 83,
+      "to_seq": 84,
+      "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
       "refs": [
+        "7.5.14"
+      ],
+      "halt_days": 0,
+      "clues": [
+        {
+          "text": "having reduced the district of Salmydessus, they turned round and went back",
+          "ref": "7.5.14"
+        },
+        {
+          "text": "the army quartered on the flat country above Selybria, three miles from the sea",
+          "ref": "7.5.14"
+        }
+      ],
+      "constraints": [],
+      "attested": null,
+      "notes": [
+        "The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier visit to Seuthes at Selybria (7.2.28) was his own, not the army's."
+      ]
+    },
+    {
+      "n": 62,
+      "from": "selymbria",
+      "to": "lampsacus",
+      "from_seq": 84,
+      "to_seq": 85,
+      "mode": "sail",
+      "through": [],
+      "stathmoi": null,
+      "parasangs": null,
+      "figures": [],
+      "refs": [
+        "7.7.1",
         "7.8.1"
       ],
       "halt_days": 0,
       "clues": [
         {
-          "text": "the Hellenes in villages on the road to the sea near Selybria; then they sailed across to Lampsacus",
+          "text": "the Hellenes in villages on the road to the sea, Medosades' villages, after Seuthes moved his camp away",
+          "ref": "7.7.1"
+        },
+        {
+          "text": "from there they sailed across to Lampsacus",
           "ref": "7.8.1"
         }
       ],
       "constraints": [],
       "attested": null,
       "notes": [
-        "The text's departure point is the Propontis shore by Selybria (7.7.1, 7.8.1); the dataset's sequence sails from Salmydessus on the Black Sea, so the sea path drawn runs through the Bosporus. The dataset's order is kept and noted."
-      ]
+        "The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Black Sea because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."
+      ],
+      "sail": {
+        "why": "cited",
+        "ref": "7.8.1"
+      }
     },
     {
-      "n": 85,
+      "n": 63,
       "from": "lampsacus",
-      "to": "troad",
+      "to": "mount_ida",
+      "from_seq": 85,
+      "to_seq": 87,
       "mode": "march",
+      "through": [
+        {
+          "id": "troad",
+          "seq": 86,
+          "extent": {
+            "kind": "polygon",
+            "confidence": "conventional",
+            "source": "data/areas.json"
+          },
+          "note": "The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Lampsacus lies in Dardania and Mount Ida on the polygon's edge, so the path crosses it between them."
+        }
+      ],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2871,27 +3388,7 @@
         {
           "text": "from Lampsacus through the Troad",
           "ref": "7.8.1"
-        }
-      ],
-      "constraints": [],
-      "attested": 0,
-      "notes": [
-        "The stage is the Troad's representative centroid."
-      ]
-    },
-    {
-      "n": 86,
-      "from": "troad",
-      "to": "mount_ida",
-      "mode": "march",
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.8.1"
-      ],
-      "halt_days": 0,
-      "clues": [
+        },
         {
           "text": "crossing Mount Ida",
           "ref": "7.8.1"
@@ -2902,10 +3399,13 @@
       "notes": []
     },
     {
-      "n": 87,
+      "n": 64,
       "from": "mount_ida",
       "to": "antandrus",
+      "from_seq": 87,
+      "to_seq": 88,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2924,10 +3424,13 @@
       "notes": []
     },
     {
-      "n": 88,
+      "n": 65,
       "from": "antandrus",
       "to": "thebe_plain",
+      "from_seq": 88,
+      "to_seq": 89,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2954,10 +3457,13 @@
       "notes": []
     },
     {
-      "n": 89,
+      "n": 66,
       "from": "thebe_plain",
       "to": "adramyttium",
+      "from_seq": 89,
+      "to_seq": 90,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -2976,10 +3482,13 @@
       "notes": []
     },
     {
-      "n": 90,
+      "n": 67,
       "from": "adramyttium",
       "to": "certonus",
+      "from_seq": 90,
+      "to_seq": 91,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3000,10 +3509,13 @@
       ]
     },
     {
-      "n": 91,
+      "n": 68,
       "from": "certonus",
       "to": "caicus_plain",
+      "from_seq": 91,
+      "to_seq": 92,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3022,10 +3534,13 @@
       "notes": []
     },
     {
-      "n": 92,
+      "n": 69,
       "from": "caicus_plain",
       "to": "pergamum",
+      "from_seq": 92,
+      "to_seq": 93,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3044,10 +3559,13 @@
       "notes": []
     },
     {
-      "n": 93,
+      "n": 70,
       "from": "pergamum",
       "to": "asidates_tower",
+      "from_seq": 93,
+      "to_seq": 94,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3073,10 +3591,13 @@
       ]
     },
     {
-      "n": 94,
+      "n": 71,
       "from": "asidates_tower",
       "to": "halisarna",
+      "from_seq": 94,
+      "to_seq": 95,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3097,10 +3618,13 @@
       ]
     },
     {
-      "n": 95,
+      "n": 72,
       "from": "halisarna",
       "to": "parthenium",
+      "from_seq": 95,
+      "to_seq": 96,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],
@@ -3119,10 +3643,13 @@
       "notes": []
     },
     {
-      "n": 96,
+      "n": 73,
       "from": "parthenium",
       "to": "apollonia_mysia",
+      "from_seq": 96,
+      "to_seq": 97,
       "mode": "march",
+      "through": [],
       "stathmoi": null,
       "parasangs": null,
       "figures": [],

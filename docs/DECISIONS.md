@@ -424,147 +424,275 @@ the file's `meta`, with the package versions):
   replaced, the exact stage coordinates at both ends. The whole run takes about a
   minute and a half on four cores.
 
-**Confidence is the roadmap's vocabulary, with one addition.** `attested` where the
-text names the road, pass, valley or crossing the path follows (the Cilician Gates, the
-coast road to the Syrian Gates and Myriandus, the Euphrates bank, the Tigris bank, the
-Centrites ford, the Macrones' road, the coasting voyages, the seaboard of Mysia);
-`inferred` where the least-cost path meets no contradiction; `uncertain` where an
-endpoint's `coord_confidence` is `low`, or the implied kilometres per parasang fall
-outside 2.5–8, or no path was found. The addition: an endpoint that is a region's
-representative centroid (`coord_confidence: region`) makes the leg uncertain too. The
-roadmap names only `low`, but its own definition of `region` is "not a settlement", and
-a centroid is not a point the army is known to have reached; several lie far off the
-line (Media's 260 km east of the Tigris, Armenia's near Erzurum, the Carduchi's at
-Hakkari, the Scythini's 7 km from Gymnias), and the path the stage sequence forces
-through them is an artefact that a solid line would dignify. Uncertain legs are drawn
-dashed and the counts say what that costs: 77 of 96 legs are uncertain, 9 attested,
-10 inferred. Precedence: uncertain, then attested, then inferred.
+**Stages are points or regions, and the line runs between the points (Wave 9).** Wave 8
+drew the line through the representative centroids of 23 region stages, and 77 of its 96
+legs came out uncertain for it: Media's centroid pulled the march 260 km east of the
+Tigris, Armenia's to Erzurum, the Carduchi's to Hakkari. The owner's decision
+(2026-10-01): a stage is a point or a region, derived from the feature type
+(`common.stage_kind`); a leg runs between consecutive point stages (73 between 74
+points) and the regions between them are constraints the path must enter, in order,
+never places it visits. A region's coordinates stay its label's position and are never
+an endpoint, a via point or a snapped point. The search chains the regions by dynamic
+programming: a first Dijkstra from the start gives the cost to every cell; the cells of
+the first region, each at that cost, are joined to a virtual source and a second search
+from it gives the cost of reaching every cell through the region; and so to the end, so
+that the best entry cell of every region is chosen jointly. Via points from the text
+stay hard and take their place in the order (every waypoint ordered along the leg's
+chord). Every stage then gets a marker on the line (`route.json` `stages[]`): a point
+stage its own coordinate; a region stage the midpoint of the path's run inside its
+extent after the previous marker, the entry point when the run is the whole leg; an
+excursion the point of the line nearest its label; an unknown extent the midpoint
+between its neighbours. Xenophon's figures are measured between the markers their span
+names, and figures that share a span are summed first (two figures of fifteen parasangs
+over one stretch are thirty, not two rates), a group in which a figure has stages but no
+count being partial and getting no rate.
 
-**What the diagnostics found, and left alone.** The inference moved no point; these are
-the numbers for a human. The Roman-road attractor moved 38 of the 88 land paths by more
-than a kilometre, all of them in Anatolia, Syria, Thrace, Mysia and along the Pontic
-coast, and none of the Mesopotamian, Armenian or Carduchian ones, where Itiner-e has
-no road near the line or the river corridor decides the path: the largest moves are
-Lycaonia to Cappadocia (25 km), Tyriaeum to Iconium (23 km, the path swinging onto the
-Roman road), Myriandus to the Chalus (22 km), Colossae to Celaenae (15 km) and Calpe to
-Chrysopolis (11 km). The parasang diagnostic flags 28 of the 40 counts: the figures
-that sit in 4.5–6.5 km are the Lydian and Phrygian stages of Book I (4.5–5.4),
-Myriandus to the Chalus (5.9), Issus to the Gates (6.0), the Syrian stretch (6.3),
-Babylonia to the Ditch (6.0), the Tigris to the Physcus (5.2), Caenae to the Zab (6.2)
-and Larisa to Mespila (5.6); the desert stages come to 3.1 km a parasang from Corsote
-to Pylae and 4.5 through Arabia, which is Paradeisopoulos' pattern; the Armenian and
-Pontic counts run at 1.8–2.2 km a parasang (the Teleboas to the Euphrates 2.0, the
-Taochi 2.1, the Chalybes 1.8, the Macrones 2.0), which says either that the points are
-too close together or that the parasang there was an hour's march, and the map says
-neither. The absurd values are the stage
-sequence's: 41 km a parasang from the Centrites to the Armenia centroid, 20 through
-Media, 11 from Lycaonia to Dana through the Cappadocia centroid, 17 from the Psarus to
-Issus through the Pyramus, where Dakyns' text has lost a stage and fifteen parasangs,
-and 0.3 from the Scythini to Gymnias, whose points are 7 km apart over four stages.
-The Arabia centroid lies on the far bank of the Euphrates from the army. All of it is
-in `data/route.json` and on the provenance page, and the per-leg table follows.
+**The extent used for every region stage, and why.** A region's extent is the
+`areas.json` polygon where one exists and the text does not contradict it; else an
+argued disc, corridor or polygon with its sources (`seed_legs.py`'s `REGIONS` table,
+`legs.json` `through`); else unknown. All 23:
+
+- **Lycaonia** (leg 10, Iconium to Dana): argued, a disc of 40 km about the label on the
+  Konya plateau; no map bounds it. Xenophon has Iconium as the last city of Phrygia and
+  five stages through Lycaonia beyond it (1.2.19); Rennell (p. 32–33) ends the thirty
+  parasangs opposite Ereğli. The direct road from Iconium to Dana crosses the disc.
+- **Cappadocia** (leg 10): argued, a rectangle 34.0–35.4 E, 37.5–38.7 N, the plain of
+  Tyana between the Lycaonian steppe and the Taurus. The satrapy map's labelled piece
+  (Jacobs' Cappadocia) stops 90 km north of Dana, which the text puts inside Cappadocia
+  (1.2.20, "through Cappadocia four stages to Dana"; Dana is Tyana at Kemerhisar in
+  Rennell, Ainsworth and Pleiades), so the polygon is not used and the file says why.
+- **Cilicia** (leg 12, the Gates to Tarsus): the satrapy map's polygon; the Gates and
+  Tarsus both lie inside it, so the marker is at the Gates, the leg's start.
+- **Syria** (leg 23, Thapsacus to the Araxes): argued, the Euphrates corridor within
+  25 km of the river between the two; the satrapy map's Eber-Nari stops 40 km west of
+  Thapsacus and 180 km west of the Araxes, while the nine stages "through Syria"
+  (1.4.19) run along the river to the Khabur mouth. Rennell's definition agrees
+  (p. 100–102: the fertile Mesopotamia north of the Khabour). Marker at Thapsacus.
+- **Arabia** (leg 24, the Araxes to the Mascas): argued, the Euphrates corridor within
+  20 km, the bank the army kept (1.5.1); no map has Xenophon's Arabia (the satrapy map's
+  is 500 km away). Rennell agrees (the desert between the Araxes and the Pylae).
+- **Babylonia** (leg 27, Pylae to the Ditch): the satrapy map's Babylon polygon; Pylae
+  lies 35 km outside it and the Ditch inside, so the path enters it on the leg, as the
+  text has the army enter Babylonia after the Gates (1.7.1). Marker 80 km from Pylae.
+- **Media** (leg 34, Opis to the villages of Parysatis): argued, the left-bank corridor
+  of the Tigris within 20 km between the two; Jacobs' Media lies east of the Zagros
+  foothills, 150 km from the river the army never left (2.4.25, 2.4.27–28: Caenae
+  across the river). Rennell reads Xenophon's Media the same way (p. 122–125).
+- **The Carduchi** (leg 39, Mespila to the Centrites): the Wave 5 argued polygon, the
+  mountains between the Tigris and the Centrites, its north side. Marker 129 km from
+  Mespila, where the path enters the mountains.
+- **Armenia** (leg 40, the Centrites to the Teleboas): argued, a rectangle 40.8–43.5 E,
+  37.6–39.0 N, the country from the Centrites north to the Teleboas and the Murat. The
+  satrapy map's labelled piece begins 15 km north of the Teleboas and 110 km north of
+  the Centrites, where the text has the army in Armenia from the ford (4.3.1, 4.4.1–4);
+  the two together are Jacobs' western Armenia down to the river. Marker 85 km from
+  the ford, the midpoint of a run that is nearly the whole leg.
+- **The Phasiani, Taochi, Chalybes** (leg 45, the Phasis to the Harpasus): argued discs
+  of 25, 30 and 30 km about the labels (4.6.5, 4.7.1, 4.7.15). The dataset places the
+  Chalybes west of the Harpasus it then reaches, so the path loops west and back; the
+  three counts come to 1.1, 1.8 and 0.6 km a parasang, which is what the labels cost and
+  is recorded, not corrected.
+- **The Scythini** (leg 46): a disc of 25 km, 7 km from Gymnias (4.7.18).
+- **The Macrones and Colchians** (leg 48, Theches to Trapezus): discs of 20 km on the
+  way down to the sea (4.8.1, 4.8.8–22); their markers 21 km apart.
+- **The Drilae** (leg 49, Trapezus to Cerasus): an excursion (5.2), a sortie from the
+  city and back; constrains nothing; a disc of 25 km records how far the raid went, and
+  the marker is the point of the line nearest the label, which is Trapezus itself.
+- **The Mossynoeci and Tibareni** (leg 50, Cerasus to Cotyora): argued coast corridors
+  within 15 km of the sea, the Mossynoeci from Cerasus to a point 15 km short of Cotyora
+  (5.4.2, 5.5.1), the Tibareni from there to Cotyora, which the text puts in their land
+  (5.5.3). The dataset's labels lie 23 and 57 km west of Cotyora, beyond the leg's end;
+  the extents follow the text's order and the notes say so.
+- **Bithynian Thrace** (leg 55, Heraclea to Calpe): argued, the coast corridor within
+  30 km from Heraclea to Calpe, the Thrace of 6.4.1 that Cheirisophus marched along the
+  seaboard; marker at the leg's start.
+- **The Thynians** (leg 60, Perinthus to Salmydessus): a disc of 30 km about the label in
+  inland Thrace (7.2.21, 7.4.1); Rennell puts them on the coastal plains towards
+  Thynias (İğneada), 45 km north, which is a waypoint, not the extent.
+- **The Delta of Thrace** (leg 60): unknown. Dakyns' note at 7.1.33 says the locality is
+  not known; Rennell (p. 268) reads it as the triangle between the Euxine, the Propontis
+  and the Bosporus, one view, recorded as a note. The region constrains nothing and its
+  marker is placed midway along the line between the Thynian and Melinophagi markers.
+- **The Melinophagi** (leg 60): argued, the Black Sea coast within 15 km from the
+  latitude of the Delta's indicative point north to Salmydessus (7.5.12, "the Pontus on
+  the right"); the leg's coast corridor applies only after their coast is reached.
+- **The Troad** (leg 63, Lampsacus to Mount Ida): the Greek map's polygon, the coastal
+  face west of Dardania, which the path crosses between Lampsacus (in Dardania) and Ida
+  (on its edge).
+
+The two constraints Wave 8 applied to a whole leg and Wave 9 limits: the Tigris corridor
+of the Carduchi leg applies `until` the mountains are entered (the text's four stages up
+the plain), the Pontic coast corridor of the Melinophagi `after` their coast is reached.
+
+**The sea rule.** `mode` is `march` or `sail`; Wave 8's `mixed` is gone. A leg is by sea
+only where the text says the body whose line is drawn went by ship, cited, or where no
+land path joins its ends. The six: Cotyora to Sinope (6.1.14, a day and a night with a
+fair wind), Sinope to Harmene (6.1.15, the moorings), Harmene to Heraclea (6.2.1, two
+days along the coast), Heraclea to the Acherusian Chersonese (6.2.2, the anchorage),
+Chrysopolis to Byzantium (7.1.7, the whole body crossed) and Selymbria to Lampsacus
+(7.8.1, "sailed across"). Every one is `cited`; none needed `must have been`, though the
+two straits would have qualified. Where the army split, the line is the main body's:
+Trapezus to Cerasus and Cerasus to Cotyora are marches with the sick and the baggage
+by ship (5.3.1, 5.4.1); Heraclea to Calpe is Cheirisophus' march along the seaboard
+with the Arcadians, and Xenophon's own division as far as the Thracian border, by ship
+(6.2.17–19). The detachment's voyage is `also_by_sea`, drawn thin on the interactive map.
+A march path never touches a water cell: the fetch script samples every 100 m and fails
+on two consecutive samples on water (none in the run; two corners grazed by a diagonal
+step, on legs 49 and 60, counted). Five stages lie in the sea on the mask and are routed
+from the nearest land cell, the distance recorded: the Carsus 2.8 km, Perinthus 0.9,
+Selymbria 0.8, Salmydessus 0.6, Antandrus 4.5. No leg was unroutable.
+
+**The Thracian order, corrected.** The dataset had the army at Selymbria before the
+Thynians, so Wave 8 sailed to Lampsacus from Salmydessus on the Black Sea through the
+Bosporus. The text has Selybria after Salmydessus: from Perinthus (7.2.10) the army
+marched with Seuthes by night to the Thynian lowland (7.3.40, 7.4.1), crossed towards
+the Thracians above Byzantium to the Delta (7.5.1), passed with the Pontus on its right
+through the Melinophagi to Salmydessus (7.5.12), turned back and quartered on the flat
+country above Selybria three miles from the sea (7.5.15), stayed in Medosades' villages
+on the road to the sea (7.7.1) and sailed from there to Lampsacus (7.8.1). Xenophon's
+earlier visit to Seuthes at Selybria (7.2.28) was his own, not the army's.
+`route_sequence` now runs Byzantium 77, the Thracian villages 78, Perinthus 79, the
+Thynians 80, the Delta 81, the Melinophagi 82, Salmydessus 83, Selymbria 84, Lampsacus
+85: a data correction, the only edit to `places.json` in Wave 9, no coordinate moved.
+
+**The reconstructions: what was read, and what was followed.** `data/reconstructions.json`
+holds 114 waypoints and 88 notes from Ainsworth 1844 (51 and 29), Rennell 1816 (41 and
+44) and Paradeisopoulos 2013 and 2014 (22 and 15), each with its page, a paraphrase of
+at most a sentence, and a coordinate from the author's own figures (20: Ainsworth's
+observed positions, Rennell's and Paradeisopoulos' distances and bearings, points on a
+river) or a gazetteer (94: Pleiades and Natural Earth populated places, three
+confluences off HydroRIVERS). A waypoint attracts and never forces: cells within 3 km of
+one multiply the time by 0.8 per agreeing source, never below 0.5, and every leg is run
+with and without. Of the 114, 142 waypoint-leg pairings fell within a leg's window and
+53 of the 65 land legs had one in reach; the reconstructions moved 11 of those paths by
+more than a kilometre, the largest moves Dana to the Gates (7.0 km, towards Ainsworth's
+and Rennell's Tyana road), Pylae to the Ditch (3.1 km, towards Ainsworth's Nahr Malik),
+Issus to the Gates (2.2 km, the shore at the Merkez-su), the Centrites to the Teleboas
+(2.1 km, Siirt), and seven more by one to two kilometres (Corsote to Pylae, Celaenae to
+Peltae, Iconium to Dana, the Zab to Larisa, the Maeander to Colossae, Sittace to the
+Physcus and the Physcus to Opis); the roads moved 26 of 65. Where the sources disagree with the dataset the disagreement is
+recorded (`km_from_our_point`, the provenance page) and nothing follows it: Thapsacus
+(Ainsworth at Sura 25 km upstream, Rennell at Deir ez-Zor 160 km downstream), Cunaxa
+(Rennell below Anbar, 50 km), Sittace (Ainsworth at Ukbara, 75 km), Caenae (both at
+al-Sinn, 90 km), the Zab (both the Great Zab near its mouth, 80 km north of the
+dataset's point), the Euphrates sources (Ainsworth at Malazgirt, 110 km), Gymnias
+(Ainsworth at Erzurum, Paradeisopoulos at Gyumri), the whole Harpasus–Theches stretch
+(all three far to the east of the dataset's Çoruh and Pontic points), Cerasus
+(Ainsworth 70 km east of Giresun), Cotyora (Ainsworth at Perşembe). Waypoints beyond a
+leg's window attract nothing and are listed as considered. Identifications that the two
+allowed gazetteers cannot coordinate (Hınıs, Pasinler, Kağızman, Aydıntepe, Sandıklı,
+Kop Dağı, the Çaldıran plain) are notes with the reason, never guessed points.
+
+**Confidence is the roadmap's vocabulary, and the line is solid.** `attested` where the
+text names the road, pass, valley or crossing the path follows; `inferred` where the
+least-cost path meets no contradiction; `uncertain` where an endpoint's
+`coord_confidence` is `low`, or a figure's implied kilometres per parasang fall outside
+2.5–8, or no path was found. Wave 8's addition, that a region centroid as endpoint makes
+a leg uncertain, is moot: regions are no longer endpoints. The counts: Wave 8 had 9
+attested, 10 inferred, 77 uncertain of 96; Wave 9 has 14 attested, 11 inferred, 48
+uncertain of 73, the uncertain ones almost all for a `low` endpoint (45 of 48) and
+eleven of them for a parasang count, eight for both. Both maps draw every march leg solid whatever
+its confidence (the owner's decision: the most likely route is a reader's aid, not a
+survey), the sail legs in the sea dash, and say the uncertainty in words: `route.json`
+carries `why_uncertain` and one `sentence` per leg, the sidebar shows it for the stage,
+the provenance page for the leg; the interactive map's "show uncertainty" toggle dashes
+the uncertain legs, off by default; the SVG, which cannot toggle, is solid.
+
+**What the diagnostics found, and left alone.** The inference moved no point. The
+parasang diagnostic flags 26 of 39 counts: the Lydian and Phrygian stages of Book I sit
+at 4.5–5.4 km a parasang, Myriandus to the Chalus at 5.9, Issus to the Gates at 6.2, the
+Syrian stretch at 4.1, the Tigris to the Physcus at 5.2, Caenae to the Zab at 6.2, Larisa
+to Mespila at 5.5, and the whole Armenian leg from the Centrites to the Teleboas, thirty
+parasangs over 158 km, at 5.3; the desert stages at 3.1 (Corsote to Pylae) and 3.0
+(Arabia), Paradeisopoulos' pattern; the Armenian and Pontic counts beyond the Teleboas at
+0.6–3.2, which say either that the dataset's points stand too close together or that the
+parasang there was an hour's march, and the map says neither. The absurd values are gone
+with the centroids: the worst now are the Psarus to Issus (16.8, where Dakyns' text has
+lost a stage) and the Chalybes (0.6, the label west of the river). The Roman-road
+attractor moved 26 of the 65 land paths, all in Anatolia, Syria, Thrace, Mysia and along
+the Pontic coast, the largest Iconium to Dana (36 km, the path swinging onto the Roman
+road through Lycaonia), Tyriaeum to Iconium (23), Myriandus to the Chalus (22), Colossae
+to Celaenae (15) and Calpe to Chrysopolis (11); none in Mesopotamia, Armenia or the
+Carduchian mountains. The per-leg table follows.
 
 <!-- route-table-start -->
-The per-leg table, from `data/route.json` (run 2026-10-01, 89 s): path and chord in km; Xenophon's stages and parasangs, with the span a figure covers where it is wider than the leg; the implied km per parasang over that span (⚑ outside 4.5–6.5); how far the Roman-road attractor moved the path; the share of the path within a kilometre of a road. Totals: 6,842 km of path against 6,179 km of chords; 38 of 88 land paths moved by more than 1 km; 28 of 40 counts flagged.
+The per-leg table, from `data/route.json` (run 2026-10-01, 126 s): the regions passed (`through`); path and chord in km; Xenophon's stages and parasangs with the span of stage numbers a figure covers (a region's marker counts as a stage) and the implied km per parasang over that span (⚑ outside 4.5–6.5; "part" where a count covers only some of the stages); how far the Roman-road attractor moved the path and how far the reconstructions did (the larger of the two one-way nearest-vertex distances; – where no waypoint lay within the leg's window); the share of the path within a kilometre of a road. Totals: 5,190 km of path against 4,733 km of chords; the roads moved 26 of 65 land paths by more than 1 km, the reconstructions 11 of the 53 with a waypoint in reach; 26 of 39 counts flagged; 14 legs attested, 11 inferred, 48 uncertain, all drawn solid.
 
-| leg | from → to | mode | confidence | path km | chord km | stages | parasangs | km/parasang | roads moved (km) | on road |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Sardis → River Maeander | march | uncertain | 99 | 93 | 3 | 22 | 4.5 | 7.5 | 95% |
-| 2 | River Maeander → Colossae | march | uncertain | 43 | 40 | 1 | 8 | 5.3 | 4.5 | 75% |
-| 3 | Colossae → Celaenae | march | inferred | 90 | 85 | 3 | 20 | 4.5 | 15.1 | 100% |
-| 4 | Celaenae → Peltae | march | uncertain | 48 | 46 | 2 | 10 | 4.8 | 4.7 | 93% |
-| 5 | Peltae → Ceramon Agora | march | uncertain | 52 | 50 | 2 | 12 | 4.3 ⚑ | 4.1 | 38% |
-| 6 | Ceramon Agora → Plain of the Cayster | march | uncertain | 55 | 53 | 3 | 30 | 1.8 ⚑ | 2.8 | 11% |
-| 7 | Plain of the Cayster → Thymbrium | march | uncertain | 86 | 77 | 2 | 10 | 8.6 ⚑ | 9.0 | 94% |
-| 8 | Thymbrium → Tyriaeum | march | uncertain | 45 | 44 | 2 | 10 | 4.5 | 2.8 | 100% |
-| 9 | Tyriaeum → Iconium | march | inferred | 86 | 68 | 3 | 20 | 4.3 ⚑ | 23.1 | 99% |
-| 10 | Iconium → Lycaonia | march | uncertain | 80 | 74 | 5 | 30 | 2.7 ⚑ | 5.6 | 40% |
-| 11 | Lycaonia → Cappadocia | march | uncertain | 179 | 165 |  |  |  | 25.1 | 74% |
-| 12 | Cappadocia → Dana | march | uncertain | 94 | 88 | 4 | 25 [11–13] | 10.9 ⚑ | 7.7 | 91% |
-| 13 | Dana → Cilician Gates | march | attested | 69 | 62 |  |  |  | 1.9 | 76% |
-| 14 | Cilician Gates → Cilicia | march | uncertain | 59 | 56 |  |  |  | 3.0 | 53% |
-| 15 | Cilicia → Tarsus | march | uncertain | 38 | 37 | 4 | 25 [14–16] | 3.9 ⚑ | 2.0 | 100% |
-| 16 | Tarsus → River Psarus | march | inferred | 40 | 39 | 2 | 10 | 4.0 ⚑ | 1.8 | 100% |
-| 17 | River Psarus → River Pyramus | march | inferred | 28 | 28 |  |  |  | 0.9 | 99% |
-| 18 | River Pyramus → Issus | march | uncertain | 56 | 52 | 1 | 5 [17–19] | 16.8 ⚑ | 5.7 | 90% |
-| 19 | Issus → Gates of Cilicia and Syria | march | uncertain | 30 | 30 | 1 | 5 | 6.0 | 0.5 | 79% |
-| 20 | Gates of Cilicia and Syria → River Carsus | march | uncertain | 5 | 4 |  |  |  | 0.5 | 50% |
-| 21 | River Carsus → Myriandus | march | uncertain | 9 | 8 | 1 | 5 | 1.7 ⚑ | 0.0 | 88% |
-| 22 | Myriandus → River Chalus | march | uncertain | 117 | 98 | 4 | 20 | 5.8 | 22.3 | 88% |
-| 23 | River Chalus → River Dardas | march | uncertain | 104 | 100 | 5 | 30 | 3.5 ⚑ | 3.3 | 72% |
-| 24 | River Dardas → Thapsacus | march | uncertain | 106 | 76 | 3 | 15 | 7.1 ⚑ | 4.2 | 88% |
-| 25 | Thapsacus → River Euphrates | march | uncertain | 0 | 0 |  |  |  |  |  |
-| 26 | River Euphrates → Syria | march | uncertain | 66 | 65 |  |  |  | 0.9 | 3% |
-| 27 | Syria → River Araxes (Syrian) | march | uncertain | 247 | 224 | 9 | 50 [26–28] | 6.3 | 8.0 | 44% |
-| 28 | River Araxes (Syrian) → Arabia | march | uncertain | 128 | 119 |  |  |  | 2.7 | 41% |
-| 29 | Arabia → River Mascas | march | uncertain | 29 | 29 | 5 | 35 [28–30] | 4.5 ⚑ | 0.0 | 0% |
-| 30 | River Mascas → Corsote | march | uncertain | 0 | 0 |  |  |  |  |  |
-| 31 | Corsote → Pylae | march | uncertain | 276 | 252 | 13 | 90 | 3.1 ⚑ | 0.0 | 0% |
-| 32 | Pylae → Babylonia | march | uncertain | 117 | 114 | 3 | 12 | 9.8 ⚑ | 0.0 | 0% |
-| 33 | Babylonia → The King's Ditch | march | uncertain | 18 | 18 | 1 | 3 | 6.0 | 0.0 | 0% |
-| 34 | The King's Ditch → Battlefield (Cunaxa) | march | uncertain | 18 | 17 | 2 |  |  | 0.0 | 0% |
-| 35 | Battlefield (Cunaxa) → Wall of Media | march | uncertain | 30 | 29 | 3 |  |  | 0.0 | 0% |
-| 36 | Wall of Media → River Tigris | march | uncertain | 14 | 12 | 2 | 8 | 1.8 ⚑ | 0.0 | 0% |
-| 37 | River Tigris → Sittace | march | uncertain | 24 | 24 |  |  |  | 0.0 | 0% |
-| 38 | Sittace → River Physcus | march | uncertain | 80 | 78 | 4 | 20 [37–39] | 5.2 | 0.0 | 0% |
-| 39 | River Physcus → Opis | march | uncertain | 27 | 27 |  |  |  | 0.0 | 0% |
-| 40 | Opis → Media | march | uncertain | 293 | 271 |  |  |  | 0.0 | 0% |
-| 41 | Media → Villages of Parysatis | march | uncertain | 302 | 289 | 6 | 30 [40–42] | 19.8 ⚑ | 0.0 | 0% |
-| 42 | Villages of Parysatis → Caenae | march | uncertain | 35 | 35 | 1 |  |  | 0.0 | 0% |
-| 43 | Caenae → River Zapatas | march | uncertain | 88 | 87 | 3 | 20 [42–44] | 6.2 | 0.0 | 0% |
-| 44 | River Zapatas → Larisa (Assyrian) | march | inferred | 100 | 98 | 2 |  |  | 0.0 | 0% |
-| 45 | Larisa (Assyrian) → Mespila | march | inferred | 33 | 33 | 1 | 6 | 5.5 | 0.0 | 0% |
-| 46 | Mespila → Country of the Carduchi | march | uncertain | 111 | 107 | 5 | 4 (part) |  | 0.0 | 0% |
-| 47 | Country of the Carduchi → River Centrites | march | uncertain | 113 | 108 | 7 |  |  | 0.0 | 0% |
-| 48 | River Centrites → Armenia | march | uncertain | 205 | 194 | 1 | 5 | 41.1 ⚑ | 0.0 | 0% |
-| 49 | Armenia → River Teleboas | march | uncertain | 54 | 52 | 5 | 25 | 2.2 ⚑ | 0.0 | 0% |
-| 50 | River Teleboas → Sources of the Euphrates | march | uncertain | 59 | 55 | 6 | 30 | 2.0 ⚑ | 0.0 | 0% |
-| 51 | Sources of the Euphrates → The snow plain of Armenia | march | uncertain | 67 | 66 | 3 | 15 | 4.5 ⚑ | 0.0 | 0% |
-| 52 | The snow plain of Armenia → Armenian underground villages | march | uncertain | 31 | 31 | 1 |  |  | 0.0 | 0% |
-| 53 | Armenian underground villages → River Phasis (Armenian) | march | uncertain | 27 | 26 | 10 | 35 (part) |  | 0.0 | 0% |
-| 54 | River Phasis (Armenian) → Country of the Phasiani | march | uncertain | 19 | 19 | 2 | 10 | 1.9 ⚑ | 0.0 | 0% |
-| 55 | Country of the Phasiani → Country of the Taochi | march | uncertain | 64 | 61 | 5 | 30 | 2.1 ⚑ | 0.0 | 0% |
-| 56 | Country of the Taochi → Country of the Chalybes | march | uncertain | 90 | 83 | 7 | 50 | 1.8 ⚑ | 0.0 | 0% |
-| 57 | Country of the Chalybes → River Harpasus | march | uncertain | 46 | 43 |  |  |  | 0.0 | 0% |
-| 58 | River Harpasus → Country of the Scythini | march | uncertain | 75 | 70 | 4 | 20 | 3.8 ⚑ | 0.0 | 0% |
-| 59 | Country of the Scythini → Gymnias | march | uncertain | 7 | 7 | 4 | 20 | 0.3 ⚑ | 0.0 | 0% |
-| 60 | Gymnias → Mount Theches | march | uncertain | 40 | 39 | 5 |  |  | 0.0 | 0% |
-| 61 | Mount Theches → Country of the Macrones | march | uncertain | 20 | 19 | 3 | 10 | 2.0 ⚑ | 0.0 | 0% |
-| 62 | Country of the Macrones → Country of the Colchians | march | uncertain | 20 | 19 | 3 |  |  | 0.0 | 0% |
-| 63 | Country of the Colchians → Trapezus | march | uncertain | 21 | 19 | 2 | 7 | 3.0 ⚑ | 1.8 | 80% |
-| 64 | Trapezus → Country of the Drilae | march | uncertain | 25 | 23 |  |  |  | 1.7 | 61% |
-| 65 | Country of the Drilae → Cerasus | mixed | uncertain | 150 + 152 by sea | 127 | 3 |  |  | 5.2 | 90% |
-| 66 | Cerasus → Country of the Mossynoeci | mixed | uncertain | 73 + 87 by sea | 67 |  |  |  | 4.1 | 91% |
-| 67 | Country of the Mossynoeci → Country of the Tibareni | mixed | uncertain | 39 + 40 by sea | 37 | 8 |  [66–68] |  | 0.6 | 88% |
-| 68 | Country of the Tibareni → Cotyora | mixed | uncertain | 64 + 70 by sea | 60 | 2 |  |  | 3.4 | 95% |
-| 69 | Cotyora → Sinope | sail | attested | 283 | 254 | 1 |  |  |  |  |
-| 70 | Sinope → Harmene | sail | inferred | 21 | 6 |  |  |  |  |  |
-| 71 | Harmene → Heraclea | sail | attested | 353 | 315 | 2 |  |  |  |  |
-| 72 | Heraclea → Acherusian Chersonese | sail | inferred | 1 | 1 |  |  |  |  |  |
-| 73 | Acherusian Chersonese → Bithynian Thrace | mixed | uncertain | 114 + 129 by sea | 99 |  |  |  | 1.4 | 81% |
-| 74 | Bithynian Thrace → Calpe Harbour | mixed | uncertain | 16 + 28 by sea | 16 |  |  |  | 0.0 | 0% |
-| 75 | Calpe Harbour → Chrysopolis | march | attested | 107 | 103 | 6 |  |  | 10.5 | 64% |
-| 76 | Chrysopolis → Byzantium | sail | attested | 4 | 4 |  |  |  |  |  |
-| 77 | Byzantium → Thracian villages above Byzantium | march | uncertain | 62 | 58 |  |  |  | 8.8 | 62% |
-| 78 | Thracian villages above Byzantium → Perinthus | march | uncertain | 54 | 52 |  |  |  | 1.7 | 64% |
-| 79 | Perinthus → Selymbria | march | inferred | 32 | 27 |  |  |  | 0.5 | 60% |
-| 80 | Selymbria → Country of the Thynians | march | uncertain | 62 | 60 |  |  |  | 4.0 | 15% |
-| 81 | Country of the Thynians → The Delta of Thrace | march | uncertain | 54 | 50 |  |  |  | 8.3 | 52% |
-| 82 | The Delta of Thrace → Country of the Melinophagi | march | uncertain | 39 | 37 |  |  |  | 1.6 | 60% |
-| 83 | Country of the Melinophagi → Salmydessus | march | uncertain | 10 | 9 |  |  |  | 0.9 | 89% |
-| 84 | Salmydessus → Lampsacus | sail | inferred | 366 | 186 |  |  |  |  |  |
-| 85 | Lampsacus → The Troad | march | uncertain | 59 | 57 |  |  |  | 7.5 | 35% |
-| 86 | The Troad → Mount Ida | march | uncertain | 39 | 38 |  |  |  | 3.2 | 28% |
-| 87 | Mount Ida → Antandrus | march | attested | 21 | 19 |  |  |  | 0.6 | 13% |
-| 88 | Antandrus → Plain of Thebe | march | attested | 17 | 6 |  |  |  | 0.0 | 57% |
-| 89 | Plain of Thebe → Adramyttium | march | attested | 8 | 8 |  |  |  | 0.9 | 75% |
-| 90 | Adramyttium → Certonus | march | uncertain | 31 | 31 |  |  |  | 0.5 | 9% |
-| 91 | Certonus → Plain of the Caicus | march | uncertain | 31 | 29 |  |  |  | 2.6 | 26% |
-| 92 | Plain of the Caicus → Pergamum | march | attested | 11 | 11 |  |  |  | 0.5 | 96% |
-| 93 | Pergamum → Tower of Asidates | march | uncertain | 18 | 17 |  |  |  | 1.8 | 84% |
-| 94 | Tower of Asidates → Halisarna | march | uncertain | 17 | 17 |  |  |  | 0.4 | 25% |
-| 95 | Halisarna → Parthenium | march | uncertain | 20 | 18 |  |  |  | 0.0 | 16% |
-| 96 | Parthenium → Apollonia (Mysian) | march | uncertain | 29 | 28 |  |  |  | 0.5 | 15% |
+| leg | from → to | through | mode | confidence | path km | chord km | Xenophon (span) | km/parasang | roads moved (km) | reconstructions moved (km) | on road |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Sardis → River Maeander |  | march | uncertain | 99 | 93 | 3 st 22 p [1–2] | 4.5 | 7.5 | 0.0 | 95% |
+| 2 | River Maeander → Colossae |  | march | uncertain | 43 | 40 | 1 st 8 p [2–3] | 5.3 | 2.6 | 1.2 | 75% |
+| 3 | Colossae → Celaenae |  | march | inferred | 90 | 85 | 3 st 20 p [3–4] | 4.5 | 15.1 | 0.6 | 100% |
+| 4 | Celaenae → Peltae |  | march | uncertain | 48 | 46 | 2 st 10 p [4–5] | 4.8 | 4.7 | 1.6 | 92% |
+| 5 | Peltae → Ceramon Agora |  | march | uncertain | 52 | 50 | 2 st 12 p [5–6] | 4.3 ⚑ | 4.1 | – | 38% |
+| 6 | Ceramon Agora → Plain of the Cayster |  | march | uncertain | 55 | 53 | 3 st 30 p [6–7] | 1.8 ⚑ | 2.8 | 0.0 | 11% |
+| 7 | Plain of the Cayster → Thymbrium |  | march | uncertain | 86 | 77 | 2 st 10 p [7–8] | 8.6 ⚑ | 9.0 | 0.0 | 94% |
+| 8 | Thymbrium → Tyriaeum |  | march | uncertain | 45 | 44 | 2 st 10 p [8–9] | 4.5 | 2.8 | 0.5 | 100% |
+| 9 | Tyriaeum → Iconium |  | march | inferred | 86 | 68 | 3 st 20 p [9–10] | 4.3 ⚑ | 23.1 | 0.5 | 99% |
+| 10 | Iconium → Dana | Lycaonia, Cappadocia | march | uncertain | 218 | 186 | 5 st 30 p [10–11]; 4 st 25 p [11–13] | 2.4 ⚑; 5.8 | 35.7 | 1.4 | 96% |
+| 11 | Dana → Cilician Gates |  | march | attested | 74 | 62 |  |  | 7.0 | 7.0 | 88% |
+| 12 | Cilician Gates → Tarsus | Cilicia | march | uncertain | 43 | 42 | 4 st 25 p [14–16] | 1.7 ⚑ | 0.9 | 0.5 | 53% |
+| 13 | Tarsus → River Psarus |  | march | inferred | 40 | 39 | 2 st 10 p [16–17] | 4.0 ⚑ | 1.8 | 0.0 | 100% |
+| 14 | River Psarus → River Pyramus |  | march | inferred | 28 | 28 |  |  | 0.4 | 0.5 | 99% |
+| 15 | River Pyramus → Issus |  | march | uncertain | 56 | 52 | 1 st 5 p [17–19] | 16.8 ⚑ | 5.7 | 0.5 | 90% |
+| 16 | Issus → Gates of Cilicia and Syria |  | march | uncertain | 31 | 30 | 1 st 5 p [19–20] | 6.2 | 0.7 | 2.2 | 88% |
+| 17 | Gates of Cilicia and Syria → River Carsus |  | march | uncertain | 5 | 4 |  |  | 0.5 | 0.0 | 50% |
+| 18 | River Carsus → Myriandus |  | march | uncertain | 9 | 8 | 1 st 5 p [21–22] | 1.7 ⚑ | 0.0 | 0.0 | 88% |
+| 19 | Myriandus → River Chalus |  | march | uncertain | 117 | 98 | 4 st 20 p [22–23] | 5.8 | 22.3 | 0.0 | 88% |
+| 20 | River Chalus → River Dardas |  | march | uncertain | 104 | 100 | 5 st 30 p [23–24] | 3.5 ⚑ | 3.3 | 0.0 | 72% |
+| 21 | River Dardas → Thapsacus |  | march | uncertain | 106 | 76 | 3 st 15 p [24–25] | 7.1 ⚑ | 4.2 | 0.0 | 88% |
+| 22 | Thapsacus → River Euphrates |  | march | uncertain | 0 | 0 |  |  |  |  |  |
+| 23 | River Euphrates → River Araxes (Syrian) | Syria | march | uncertain | 207 | 188 | 9 st 50 p [26–28] | 4.2 ⚑ | 0.6 | 0.5 | 1% |
+| 24 | River Araxes (Syrian) → River Mascas | Arabia | march | uncertain | 106 | 91 | 5 st 35 p [28–30] | 3.0 ⚑ | 1.5 | 0.6 | 21% |
+| 25 | River Mascas → Corsote |  | march | uncertain | 0 | 0 |  |  |  |  |  |
+| 26 | Corsote → Pylae |  | march | uncertain | 276 | 252 | 13 st 90 p [31–32] | 3.1 ⚑ | 0.0 | 1.6 | 0% |
+| 27 | Pylae → The King's Ditch | Babylonia | march | uncertain | 99 | 97 | 3 st 12 p [32–33]; 1 st 3 p [33–34] | 6.7 ⚑; 6.3 | 0.0 | 3.1 | 0% |
+| 28 | The King's Ditch → Battlefield (Cunaxa) |  | march | uncertain | 18 | 17 | 2 st [34–35] |  | 0.0 | – | 0% |
+| 29 | Battlefield (Cunaxa) → Wall of Media |  | march | uncertain | 30 | 29 | 3 st [35–36] |  | 0.0 | – | 0% |
+| 30 | Wall of Media → River Tigris |  | march | uncertain | 14 | 12 | 2 st 8 p [36–37] | 1.8 ⚑ | 0.0 | – | 0% |
+| 31 | River Tigris → Sittace |  | march | uncertain | 24 | 24 |  |  | 0.0 | – | 0% |
+| 32 | Sittace → River Physcus |  | march | uncertain | 80 | 78 | 4 st 20 p [37–39] | 5.2 | 0.0 | 1.1 | 0% |
+| 33 | River Physcus → Opis |  | march | uncertain | 27 | 27 |  |  | 0.0 | 1.1 | 0% |
+| 34 | Opis → Villages of Parysatis | Media | march | uncertain | 84 | 77 | 6 st 30 p [40–42] | 2.8 ⚑ | 0.0 | 0.5 | 0% |
+| 35 | Villages of Parysatis → Caenae |  | march | uncertain | 35 | 35 | 1 st [42–43] |  | 0.0 | – | 0% |
+| 36 | Caenae → River Zapatas |  | march | uncertain | 88 | 87 | 3 st 20 p [42–44] | 6.2 | 0.0 | 0.0 | 0% |
+| 37 | River Zapatas → Larisa (Assyrian) |  | march | inferred | 100 | 98 | 2 st [44–45] |  | 0.0 | 1.2 | 0% |
+| 38 | Larisa (Assyrian) → Mespila |  | march | inferred | 33 | 33 | 1 st 6 p [45–46] | 5.5 | 0.0 | 0.6 | 0% |
+| 39 | Mespila → River Centrites | Carduchi | march | attested | 159 | 156 | 5 st 4 p (part) [46–47]; 7 st [47–48] |  | 0.0 | 0.5 | 0% |
+| 40 | River Centrites → River Teleboas | Armenia | march | uncertain | 158 | 146 | 6 st 30 p [48–50] | 5.3 | 0.0 | 2.0 | 0% |
+| 41 | River Teleboas → Sources of the Euphrates |  | march | uncertain | 59 | 55 | 6 st 30 p [50–51] | 2.0 ⚑ | 0.0 | 0.5 | 0% |
+| 42 | Sources of the Euphrates → The snow plain of Armenia |  | march | uncertain | 67 | 66 | 3 st 15 p [51–52] | 4.5 ⚑ | 0.0 | 0.0 | 0% |
+| 43 | The snow plain of Armenia → Armenian underground villages |  | march | uncertain | 31 | 31 | 1 st [52–53] |  | 0.0 | 0.9 | 0% |
+| 44 | Armenian underground villages → River Phasis (Armenian) |  | march | uncertain | 27 | 26 | 10 st 35 p (part) [53–54] |  | 0.0 | 0.0 | 0% |
+| 45 | River Phasis (Armenian) → River Harpasus | Phasiani, Taochi, Chalybes | march | uncertain | 107 | 68 | 2 st 10 p [54–55]; 5 st 30 p [55–56]; 7 st 50 p [56–57] | 1.1 ⚑; 1.8 ⚑; 0.6 ⚑ | 0.0 | 0.0 | 0% |
+| 46 | River Harpasus → Gymnias | Scythini | march | uncertain | 77 | 67 | 4 st 20 p [58–59]; 4 st 20 p [59–60] | 3.2 ⚑; 0.7 ⚑ | 0.0 | 0.0 | 0% |
+| 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | – | 0% |
+| 48 | Mount Theches → Trapezus | Macrones, Colchians | march | uncertain | 63 | 55 | 3 st 10 p [61–62]; 3 st [62–63]; 2 st 7 p [63–64] | 2.1 ⚑; 3.0 ⚑ | 0.4 | 0.9 | 35% |
+| 49 | Trapezus → Cerasus | Drilae | march | attested | 123 | 112 | 3 st [64–66] |  | 5.2 | 0.5 | 94% |
+| 50 | Cerasus → Cotyora | Mossynoeci, Tibareni | march | inferred | 46 | 44 | 8 st [66–68]; 2 st [68–69] |  | 0.5 | 0.4 | 99% |
+| 51 | Cotyora → Sinope |  | sail | attested | 283 | 254 | 1 st [69–70] |  |  |  |  |
+| 52 | Sinope → Harmene |  | sail | inferred | 21 | 6 |  |  |  |  |  |
+| 53 | Harmene → Heraclea |  | sail | attested | 353 | 315 | 2 st [71–72] |  |  |  |  |
+| 54 | Heraclea → Acherusian Chersonese |  | sail | inferred | 1 | 1 |  |  |  |  |  |
+| 55 | Acherusian Chersonese → Calpe Harbour | Bithynian Thrace | march | attested | 116 | 101 |  |  | 1.9 | 0.0 | 80% |
+| 56 | Calpe Harbour → Chrysopolis |  | march | attested | 107 | 103 | 6 st [75–76] |  | 10.5 | 0.4 | 64% |
+| 57 | Chrysopolis → Byzantium |  | sail | attested | 4 | 4 |  |  |  |  |  |
+| 58 | Byzantium → Thracian villages above Byzantium |  | march | uncertain | 62 | 58 |  |  | 8.8 | – | 62% |
+| 59 | Thracian villages above Byzantium → Perinthus |  | march | uncertain | 54 | 52 |  |  | 1.7 | 0.5 | 64% |
+| 60 | Perinthus → Salmydessus | Thynians, Delta of Thrace, Melinophagi | march | attested | 76 | 75 |  |  | 1.2 | 0.5 | 21% |
+| 61 | Salmydessus → Selymbria |  | march | inferred | 65 | 63 |  |  | 4.8 | 0.0 | 32% |
+| 62 | Selymbria → Lampsacus |  | sail | inferred | 159 | 154 |  |  |  |  |  |
+| 63 | Lampsacus → Mount Ida | Troad | march | attested | 74 | 74 |  |  | 0.0 | 0.0 | 2% |
+| 64 | Mount Ida → Antandrus |  | march | attested | 21 | 19 |  |  | 0.6 | 0.0 | 13% |
+| 65 | Antandrus → Plain of Thebe |  | march | attested | 17 | 6 |  |  | 0.0 | 0.0 | 57% |
+| 66 | Plain of Thebe → Adramyttium |  | march | attested | 8 | 8 |  |  | 0.9 | 0.0 | 75% |
+| 67 | Adramyttium → Certonus |  | march | uncertain | 31 | 31 |  |  | 0.5 | 0.0 | 9% |
+| 68 | Certonus → Plain of the Caicus |  | march | uncertain | 31 | 29 |  |  | 2.6 | – | 26% |
+| 69 | Plain of the Caicus → Pergamum |  | march | attested | 11 | 11 |  |  | 0.5 | 0.5 | 96% |
+| 70 | Pergamum → Tower of Asidates |  | march | uncertain | 18 | 17 |  |  | 1.8 | 0.5 | 84% |
+| 71 | Tower of Asidates → Halisarna |  | march | uncertain | 17 | 17 |  |  | 0.4 | – | 25% |
+| 72 | Halisarna → Parthenium |  | march | uncertain | 20 | 18 |  |  | 0.0 | – | 16% |
+| 73 | Parthenium → Apollonia (Mysian) |  | march | uncertain | 29 | 28 |  |  | 0.5 | – | 15% |
 <!-- route-table-end -->
 
 ## Shaky, and knowingly so
@@ -621,10 +749,20 @@ either onto a line would be lending a guess the authority of the basemap.
 unhelpful in a list.
 
 **Stage granularity is uneven.** Some `route_sequence` entries are a single named city,
-others a whole region crossed over many days (Lycaonia, the Carduchian mountains). The
-sequence is an ordering, not a measure of distance or time. Xenophon's own
-stage-and-parasang figures are now carried per leg in `data/legs.json`, which would let
-the slider move in days rather than in names; it does not yet.
+others a whole region crossed over many days (Lycaonia, the Carduchian mountains). Since
+Wave 9 the regions are passed through rather than visited, each with a marker on the
+line where the path enters its extent, so the sequence is an ordering of points and
+regions, not a measure of distance or time. Xenophon's own stage-and-parasang figures
+are carried per leg in `data/legs.json`, each with the span of markers it is measured
+between, which would let the slider move in days rather than in names; it does not yet.
+
+**The Pontic labels and the Zab.** The dataset's labels for the Chalybes, the Mossynoeci
+and the Tibareni stand beyond the legs that pass them (west of the Harpasus; 23 and
+57 km west of Cotyora), and its Zapatas point, with the stem drawn for it in Wave 7,
+lies on the Lesser Zab, 80 km south of the Great Zab that Rennell and Ainsworth read
+and HydroRIVERS' discharges confirm. The extents follow the text's order, the
+reconstructions record the Great Zab's mouth, and nothing is moved: these are the
+owner's calls.
 
 ## Open questions worth a future session
 
@@ -635,8 +773,10 @@ the slider move in days rather than in names; it does not yet.
 - Alternative locations beyond Pleiades: the disputed points (Theches, the Armenian
   rivers, Certonus, Corsote) have candidates in the commentaries that could go into
   `alternatives` once each has a citable coordinate.
-- Whether the region stages (Media, Armenia, the Carduchi above all) should stay
-  stages, now that the inferred line shows what passing through their centroids costs.
+- Whether to admit a gazetteer for the eastern Anatolian villages the reconstructions
+  name (Hınıs, Pasinler, Kağızman, Aydıntepe), which Natural Earth and Pleiades lack,
+  so that their identifications can become waypoints; and whether to move the Zapatas
+  point to the Great Zab and the Pontic labels into the legs that pass them.
 - Whether the slider should move in Xenophon's stages, which `data/legs.json` now
   carries.
 - Whether `referenced` mentions should record the speaker, since many occur inside

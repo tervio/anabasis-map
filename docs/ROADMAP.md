@@ -695,6 +695,17 @@ rules:
   (stages are points or regions; the line is the most likely route and solid; no sea
   without a citation; `reconstructions.json` is curated and never seeded over).
 
+Wave 9 was completed on 2026-10-01 (PR tervio/anabasis-map#6); `docs/STATUS.md` has
+the record and `docs/DECISIONS.md` the extents, the sea legs, the Thracian order, the
+reconstructions followed and the per-leg table. 74 point stages and 23 region stages;
+73 legs, 14 attested, 11 inferred, 48 uncertain, all drawn solid; the extents 4 polygons,
+18 argued (9 discs, 7 corridors, 2 polygons) and 1 unknown; 114 waypoints and 88 notes
+from four sources; the reconstructions moved 11 of 53 land paths, the roads 26 of 65;
+6 sail legs, every one cited; 5 stages snapped for the search; no march path on water.
+One decision beyond the specification: figures that share a span are summed before the
+parasang diagnostic is taken, and a group in which a figure has stages but no count is
+partial and gets no rate.
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no

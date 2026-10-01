@@ -27,6 +27,12 @@ def build(ctx):
     # peoples and nations: prominence, the map label and the argued extent are derived
     # here, in the build, so the page derives nothing
     for p in doc["places"]:
+        # Wave 9: a stage is a point or a region; the page gets the kind and, for a
+        # region, the sidebar's wording ("through Lycaonia")
+        if p.get("route_sequence"):
+            p["stage_kind"] = common.stage_kind(p)
+            if p["stage_kind"] == "region":
+                p["through_label"] = through_label(p["name"])
         if common.is_people(p):
             p["people"] = True
             p["prominence"] = common.prominence(p)
@@ -50,8 +56,10 @@ def build(ctx):
     terrain_raw = json.dumps(terrain_payload(ctx), ensure_ascii=False, separators=(",", ":"))
     # the line of march (Wave 8): the legs of data/route.json, or the chords with --chords;
     # the page draws them and derives nothing
-    legs, legend = common.route_for_drawing(ctx)
-    route_raw = json.dumps({"legend": legend, "chords": bool(ctx.chords), "legs": legs}, ensure_ascii=False, separators=(",", ":"))
+    legs, marks, legend = common.route_for_drawing(ctx)
+    for l in legs:
+        l["sentence"] = next((r.get("sentence") for r in (ctx.route["legs"] if ctx.route and not ctx.chords else []) if r["n"] == l["n"]), None)
+    route_raw = json.dumps({"legend": legend, "chords": bool(ctx.chords), "legs": legs, "stages": marks}, ensure_ascii=False, separators=(",", ":"))
 
     tpl = common.TEMPLATE.read_text(encoding="utf-8")
     for slot in ("__DATA__", "__GEO__", "__TERRAIN__", "__ROUTE__"):
@@ -62,6 +70,17 @@ def build(ctx):
             raise ValueError(f"{name} contains a </script sequence and cannot be inlined safely")
     return (tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw).replace("__TERRAIN__", terrain_raw)
             .replace("__ROUTE__", route_raw))
+
+
+def through_label(name):
+    """The sidebar's wording for a region stage: 'through Lycaonia', 'through the
+    Carduchi', 'through the Delta of Thrace'."""
+    for pre in ("Country of the ", "Territory of the "):
+        if name.startswith(pre):
+            return "through the " + name[len(pre):]
+    if name.startswith("The "):
+        return "through the " + name[4:]
+    return "through " + name
 
 
 def terrain_payload(ctx):

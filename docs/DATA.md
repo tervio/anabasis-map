@@ -1,11 +1,11 @@
 # The dataset
 
-Ten data files and three images. `data/places.json` is the substance and is edited
-by hand, and so is `data/areas.json`; `data/anabasis_dakyns.json` is the text,
-generated; `data/provenance.json`, `data/name_index.json`, `data/paleo.json` and `data/legs.json`
-are seeded by script and then curated by hand; `data/geo.json` is the basemap, generated and
-never touched, and so are `data/terrain.json` and the relief and mask images beside it,
-and `data/route.json`, the inferred line of march.
+Eleven data files and three images. `data/places.json` is the substance and is edited
+by hand, and so are `data/areas.json` and `data/reconstructions.json`; `data/anabasis_dakyns.json`
+is the text, generated; `data/provenance.json`, `data/name_index.json`, `data/paleo.json` and
+`data/legs.json` are seeded by script and then curated by hand; `data/geo.json` is the basemap,
+generated and never touched, and so are `data/terrain.json` and the relief and mask images
+beside it, and `data/route.json`, the inferred line of march.
 This file describes all of them; the basemap and the terrain also describe themselves
 in their `meta` blocks.
 
@@ -35,7 +35,7 @@ in their `meta` blocks.
 | `modern` | yes | modern place and country, or an honest "uncertain, <area>" |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
-| `route_sequence` | yes | integer 1–97, or `null` for places never reached |
+| `route_sequence` | yes | integer 1–97, or `null` for places never reached. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
 | `mentions` | yes | at least one, unless the place is a context object (then exactly none) |
 | `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
 | `note` | context objects only | why the place is here and where the text alludes to it |
@@ -305,52 +305,92 @@ centroid and the Delta of Thrace.
 
 ## legs.json
 
-The 96 legs between the 97 stages (Wave 8), one per consecutive pair of
-`route_sequence` places: what Xenophon says about each, cited. Seeded by
+The 73 legs between the 74 point stages (Waves 8–9), one per consecutive pair of point
+stages, with the 23 region stages between them as `through`: what Xenophon says about
+each, cited, and the extent each region's path must enter. Seeded by
 `scripts/seed_legs.py`; hand edits survive only until it is re-run, so every lasting
-decision goes into the script's `LEGS` table. `{meta, legs[]}`.
+decision goes into the script's `LEGS` and `REGIONS` tables. `{meta, legs[]}`.
 
 | field | what |
 | --- | --- |
-| `n`, `from`, `to` | the from stage's `route_sequence` and the two place ids |
-| `mode` | `march`, `sail` (the army went by ship) or `mixed` (part sailed, part marched) |
-| `figures[]` | every sentence of Dakyns with a stage or parasang count for the leg: `{stathmoi, parasangs, ref, read}`, the numbers parsed from his number words ("two-and-twenty", "a single stage, of eight parasangs", "seven stages at the rate of five parasangs a day") and `read` the verbatim phrase the seeder found |
-| `stathmoi`, `parasangs` | the totals of the figures, or `null`; `parasangs_partial` holds a count that covers only some of the leg's stages (the leg to the Phasis: thirty-five over the last seven of ten) |
-| `covers` | `[first, last]` stage numbers when the figure spans more legs than this one (Xenophon counts from the Cilician Gates to Tarsus; the dataset has a Cilicia stage between): recorded on the leg ending where the figure ends, measured over the span |
+| `n` | 1 to 73, the leg's number |
+| `from`, `to`, `from_seq`, `to_seq` | the two point stages' ids and `route_sequence` numbers |
+| `through[]` | the region stages between the ends, in march order: `{id, seq, extent, note, excursion?}`. `extent.kind` is `polygon` (the region's `areas.json` polygon, `source: "data/areas.json"`), `argued` (`shape` `disc` with `radius_km` about the label, `corridor` with `river` or `coast: true`, `max_km` and `between` two points given as stage ids or `[lon, lat]`, or `polygon` with a closed `ring`; `confidence: argued`, `sources[]`, `refs[]` resolving, and `why_not_polygon` where an `areas.json` polygon exists and is not used) or `unknown` (a `note`; constrains nothing). `excursion: true` marks a sortie from the stage before and back (the Drilae), which constrains nothing |
+| `mode` | `march` (the path never touches water) or `sail` (the body whose line is drawn went by ship, or no land path exists) |
+| `sail` | on a `sail` leg: `{why, ref}`, `why` being `cited` (the passage says so) or `must have been` (no land path joins the stages) |
+| `also_by_sea` | `{who, ref}`: a detachment that went by ship while the line drawn marched (the sick from Trapezus, the Arcadians to Calpe) |
+| `figures[]` | every sentence of Dakyns with a stage or parasang count for the leg: `{stathmoi, parasangs, ref, read, span}`, the numbers parsed from his number words, `read` the verbatim phrase the seeder found, `span` the two stage numbers the figure is measured between (a region's marker counts as a stage; by default the stage before the one named and that stage, wider where Xenophon counts across several of the dataset's stages) |
+| `stathmoi`, `parasangs` | the totals of the figures, or `null`; `parasangs_partial` holds a count that covers only some of the leg's stages |
 | `refs` | every citation the leg rests on, resolving in the text |
-| `halt_days`, `halt_ref` | days spent at the leg's end, cited |
+| `halt_days`, `halt_ref` | days spent at the leg's end, cited; `halts_within[]` days spent at a region inside the leg |
 | `clues[]` | `{text, ref}`: a short paraphrase of what the text says about the way, cited; never a quotation at length, never a commentator |
-| `constraints[]` | derived from clues, each with `kind`, `clue` (the index of the clue it rests on) and `ref`: `bank` (`river`, a named river id, and `side`, where the river was from the marchers), `corridor` (`river` or `coast: true`, and `max_km`), `via` (`points`: place ids or `[lon, lat]`), `avoid` (`polygon` or `area`) |
+| `constraints[]` | derived from clues, each with `kind`, `clue` (the index of the clue it rests on) and `ref`: `bank` (`river`, a named river id, and `side`), `corridor` (`river` or `coast: true`, and `max_km`), `via` (`points`), `avoid` (`polygon` or `area`); `until` or `after` names a region of `through` and limits the constraint to the part of the leg before or after that region is entered |
 | `attested` | the index of the clue that names the road, pass, valley or crossing the path follows, or `null` |
-| `notes[]` | everything that is not Xenophon: a commentator's view with its citation, what a region stage is, where the dataset's order and the text's differ |
+| `notes[]` | everything that is not Xenophon: a commentator's view with its citation, what was dropped or changed |
 | `zero_length` | the two stages are one point (Thapsacus and its crossing, the Mascas and Corsote) |
 
-`meta` has the vocabularies, the rule, the parasang note and the counts. Invariants
-the build enforces (`common.validate_legs`): one leg per consecutive pair in order,
-`n` the from stage's number, a known mode, positive integer or null counts, every
-citation resolving, every constraint and `attested` naming one of the leg's clues,
-`covers` ending at the leg's stage.
+`meta` has the vocabularies, the rule, the sea rule, the extent kinds, the parasang note,
+what Wave 9 changed from Wave 8 (`changes_from_wave8`) and the counts. Invariants the
+build enforces (`common.validate_legs`): one leg per consecutive pair of point stages in
+order, `n` and the sequence numbers right, `through` equal to the region stages between,
+every extent of a known kind and complete (a polygon in `areas.json`, an argued extent
+with its shape, sources and `confidence: argued`, an unknown one with a note), the first
+and last stages points, a known mode, a `sail` leg cited or `must have been`, every
+citation resolving, every constraint and `attested` naming one of the leg's clues, every
+figure's span ending at or before the leg's `to` stage; a warning where a region with an
+`areas.json` polygon uses another extent without `why_not_polygon`.
 
 ## route.json
 
-The line of march inferred from the terrain (Wave 8), written by
-`scripts/infer_route.py` and never edited: `{meta, legs[]}`, one entry per leg of
-`legs.json`, in order. `meta` records the method in a paragraph, every parameter, the
-DEM, the mask, the sources, the run date and duration, the package versions, the
-confidence vocabulary, the counts, and the water check (every march path sampled every
-300 m against the mask).
+The line of march inferred from the text, the terrain and the reconstructions (Waves
+8–9), written by `scripts/infer_route.py` and never edited: `{meta, stages[], legs[]}`.
+`meta` records the method in a paragraph, every parameter, the DEM, the mask, the
+sources, the run date and duration, the package versions, the confidence vocabulary, the
+markers' rule, the counts, and the water check (every march path sampled every 100 m
+against the mask; two consecutive samples on water fail the run; a single one is a
+grazed corner, counted).
+
+`stages[]`, one per stage in route order: `sequence`, `id`, `kind` (`point` or
+`region`), `point` (`[lon, lat]`: a point stage's own coordinate; a region stage's
+marker on the line, the midpoint of the path's run inside its extent after the previous
+marker, the entry point when the run is the whole leg, a vertex of its leg's `points`),
+`leg` and `vertex` (which leg's path and which vertex of it), `km_along` and
+`km_from_previous` (along the drawn line), `note` (how an excursion's or an unknown
+extent's marker was placed). Nothing is written back to `places.json`.
+
+`legs[]`, one per leg of `legs.json`, in order:
 
 | field | what |
 | --- | --- |
-| `n`, `from`, `to`, `mode` | as in `legs.json` |
-| `confidence` | `attested`, `inferred` or `uncertain` (`meta.confidence` defines them); `why_uncertain` or `attested_by` says why |
-| `points` | the path as `[lon, lat]` simplified to 0.003°, the exact stage coordinates at both ends; for a `sail` leg the water path |
-| `sail_points` | a `mixed` leg's water path beside its march path |
-| `diagnostics` | `path_km`, `path_km_no_roads`, `chord_km`, `detour` (path over chord), `hours` and `hours_no_roads` (Tobler time), `road_share` of the path within a kilometre of a road, `moved_max_km` and `moved_mean_km` between the paths with and without roads and `moved` (above 1 km), `window_cells`, `resolution_arcsec`, `neighbours`, `constraints_applied`, `constraints_dropped`, `endpoint_snapped_km` (a stage on a water cell routed from the nearest land), `harbour_snapped_km`, `sail_km`, `stathmoi`, `parasangs`, `covers`, `span_km` (the path over the figure's span), `km_per_parasang` and `parasang_flag` (outside 4.5–6.5), `km_per_stathmos`, `covered_by`, `unreachable`, `zero_length`, `seconds` |
+| `n`, `from`, `to`, `from_seq`, `to_seq`, `mode`, `through` | as in `legs.json` (`through` as ids) |
+| `confidence` | `attested`, `inferred` or `uncertain` (`meta.confidence` defines them); `why_uncertain` or `attested_by` says why; `sentence` is the one sentence the sidebar and the provenance page show |
+| `points` | the path as `[lon, lat]` simplified to 0.003°, the exact stage coordinates at both ends, the region markers inserted as vertices; for a `sail` leg the water path; for an unroutable march leg the chord |
+| `also_by_sea_points` | the detachment's water path, where `legs.json` has `also_by_sea` |
+| `diagnostics` | `path_km`, `chord_km`, `detour`, `hours` (Tobler time), `road_share`, `reconstruction_share`; `runs` (`no_roads`, `no_reconstructions`, `neither`: each run's `path_km`, `hours`, `moved_max_km`, `moved_mean_km`, `moved` above 1 km) with `moved_by_roads` and `moved_by_reconstructions`; `reconstruction_waypoints` (every waypoint of the leg, its endpoints and its regions, with `in_window` and the distances) and `reconstruction_waypoints_used`; `window_cells`, `resolution_arcsec`, `neighbours`, `constraints_applied`, `constraints_dropped`, `endpoint_snapped_km` (a stage on a water cell routed from the nearest land), `harbour_snapped_km`, `why_sail`, `sail_constraints`, `also_by_sea_km`; `figures[]` (Xenophon's counts grouped by `span`, with `span_km`, `km_per_parasang` and `parasang_flag` outside 4.5–6.5, `parasangs_partial` where a group has stages without a count, `km_per_stathmos`); `unroutable`, `zero_length`, `log`, `seconds` |
 
 Invariants the build enforces (`common.validate_route`): one leg per consecutive pair
-of stages in order; the mode as `legs.json` has it; a known confidence; the first and
-last point of `points` (and of `sail_points` on a mixed leg) within 1 km of the stages'
-coordinates; every point inside the map box. The fetch script, not the build, checks
-that no march path crosses a water cell and lists the legs where a sample lands on
-water (a stage that itself lies in the sea).
+of point stages in order; the mode as `legs.json` has it; a known confidence; the first
+and last point of `points` within 1 km of the stages' coordinates; every point inside the
+map box; `stages[]` one per stage in order with its kind, a point stage's marker its
+coordinate, a region stage's marker a vertex of its leg's `points` and inside the
+region's extent (a polygon or disc exactly, a corridor within its width plus 3 km and
+between its ends), an unknown extent's marker with a note. The fetch script, not the
+build, checks that no march path crosses a water cell, and fails if one does.
+
+## reconstructions.json
+
+What researchers have argued about the places the army passed (Wave 9), curated by
+hand from sources that can be read and never seeded over: `{meta, sources[],
+waypoints[], notes[]}`.
+
+| field | what |
+| --- | --- |
+| `sources[]` | `id`, `citation`, `licence`, the committed `file` under `data/raw/`, how it was `read`, a `note` on the author |
+| `waypoints[]` | `source`; `stage` (the stage identified, a region stage for a people) or `leg` (`[from, to]` when the point lies between stages); `what` (what is identified) and `identification` (the author's words); `lat`, `lon`; `coord_method` `{method, detail}`, the method `author` (the author's own figures: a coordinate, a distance and bearing from a named place, a point on a river he names), `gazetteer` (a name he gives looked up in Natural Earth 10m populated places or Pleiades, or a confluence read off HydroRIVERS) or `georeferenced` (a public-domain map, with residuals; none yet); `page` (or `map`); `paraphrase` of at most a sentence; `km_from_our_point` for a stage waypoint, recorded and never acted on; `note` |
+| `notes[]` | identifications read on the page that could not be given a coordinate under the rule, with `why_no_waypoint`: they enter the record and the provenance page, never the cost surface |
+
+Invariants the build enforces (`common.validate_reconstructions`): every waypoint has a
+source among `sources[]`, a stage that is a stage or a leg that is a leg, a coordinate
+inside the map box, a `coord_method` from the vocabulary with its detail, a page or map,
+a paraphrase of at most a sentence; every source has id, citation and licence, and its
+file exists; nothing marked `unverified` is a waypoint.

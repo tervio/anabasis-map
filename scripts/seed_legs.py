@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
-"""Seed data/legs.json (Wave 8): the 96 legs between the 97 stages of the march, with
-what Xenophon says about each, read from the text and cited.
+"""Seed data/legs.json (Waves 8-9): the legs of the march between consecutive point
+stages, with what Xenophon says about each, read from the text and cited, and the
+regions each leg passes through with the extent the path must enter.
 
     python3 scripts/seed_legs.py            # write data/legs.json
     python3 scripts/seed_legs.py --report   # print the figures and the clues, write nothing
 
-Standard library only; reads data/places.json and data/anabasis_dakyns.json.
+Standard library only; reads data/places.json, data/anabasis_dakyns.json and
+data/areas.json.
 
-One leg per consecutive pair of stages (route_sequence n to n+1). The seeder does two
-things by machine and the rest from the curated table LEGS below, so that a re-run
-reproduces every hand decision:
+A stage is a point or a region (common.stage_kind): a people, region or district is a
+region, its coordinates are its label's position and never an endpoint of the search.
+One leg runs between consecutive point stages (73 today), and the region stages
+between them are its `through`, in march order, each with an `extent` the path must
+enter: the data/areas.json polygon where one exists and the text does not contradict
+it, else an argued disc, corridor or polygon with its sources (the REGIONS table), else
+`unknown`, which constrains nothing. A region the text gives as a sortie from a point
+and back is `excursion: true` and constrains nothing either.
+
+The seeder does two things by machine and the rest from the curated tables LEGS and
+REGIONS below, so that a re-run reproduces every hand decision:
 
   - Every sentence that carries a stage or parasang figure is found through the
     `find` phrase the table gives for it (a verbatim fragment of Dakyns), the numbers
@@ -17,21 +27,29 @@ reproduces every hand decision:
     parasangs--", "two-and-twenty", "a single stage, of eight parasangs", "seven
     stages at the rate of five parasangs a day"), and the citation is the section mark
     in force where the sentence stands, computed from the text, never typed in.
-  - Every clue, halt and note with a `find` phrase is cited the same way.
+  - Every clue, halt, sail citation, detachment's voyage, extent and note with a
+    `find` phrase is cited the same way.
 
 A clue is a short paraphrase of something the text says about the leg, with its
 citation. Constraints are derived from clues and name the clue they rest on: `bank`
 (a named river and the side the army kept it on), `corridor` (a river or the coast the
 march followed, and how far from it), `via` (a place the path must pass), `avoid` (a
-polygon or an area id). Nothing from the commentaries goes into clues; a commentator's
-view goes into `notes` with its citation. A figure that spans several legs of the
-dataset (Xenophon counts from the Cilician Gates to Tarsus, the dataset has a Cilicia
-stage between) is recorded once, on the leg that ends where the figure ends, with
-`covers` naming the first and last stage it spans; the diagnostics in
-scripts/infer_route.py measure it over the whole span.
+polygon or an area id); `until` or `after` names a region of `through` and limits the
+constraint to the part of the leg before or after that region is entered. Nothing from
+the commentaries goes into clues; a commentator's view goes into `notes` with its
+citation. Every figure carries a `span`, the two stage numbers it is measured between
+(a region's marker counts as a stage): by default the stage before the one named and
+that stage, wider where Xenophon counts across several of the dataset's stages.
+
+The sea rule (Wave 9): `mode` is `march` or `sail`. A leg is `sail` only where the text
+says the body whose line we draw went by ship (`sail.why: cited`, with the citation) or
+where no land path joins its ends (`must have been`). The line is the main body's,
+Xenophon's own where the army split; a detachment's voyage is `also_by_sea` with who
+and the citation.
 
 Hand edits to data/legs.json survive only until the script is re-run: lasting
-decisions go into LEGS.
+decisions go into LEGS and REGIONS. What Wave 9 dropped from Wave 8 is in DROPPED and
+written to the file's meta.
 """
 
 import argparse
@@ -44,14 +62,18 @@ import common
 
 OUT = common.DATA_DIR / "legs.json"
 
-MODES = {"march": "the army marched between the two stages",
-         "sail": "the army went by ship; the path is over water",
-         "mixed": "part of the army sailed and part marched; both paths are drawn"}
+MODES = {"march": "the body whose line is drawn marched between the two stages; the path never touches water",
+         "sail": "that body went by ship (sail.why cited, with the passage) or no land path joins the stages (sail.why 'must have been'); the path is over water"}
 CONSTRAINT_KINDS = {
     "bank": "the river named (a river place id of data/geo.json's named rivers) stayed on the given side of the marchers",
     "corridor": "the march followed the river named, or the coast, within max_km of it",
     "via": "the path passes the place id or [lon, lat] given",
     "avoid": "the path keeps out of the polygon or the area id given",
+}
+EXTENT_KINDS = {
+    "polygon": "the region's polygon in data/areas.json, where one exists and the text does not contradict it",
+    "argued": "an extent argued from the text and the reconstructions where no polygon exists or the text contradicts it: a disc of stated radius around the label, a corridor along a river or the coast between two points, or a polygon drawn from the text; confidence argued, with its sources",
+    "unknown": "no extent can be argued; the region constrains nothing and the marker is placed midway between its neighbours",
 }
 
 NUMBERS = {"a": 1, "an": 1, "one": 1, "single": 1, "couple": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -161,18 +183,22 @@ class Text:
 
 
 # ---- the curated table ----------------------------------------------------------------
-# Keyed by the leg's `to` stage id. Fields:
-#   mode        march | sail | mixed (default march)
+# Keyed by the stage id a leg or a region ends at. Fields:
+#   mode        march | sail (default march); a sail leg gives sail=(why, find phrase)
+#   also_by_sea (who, find phrase): a detachment that went by ship while the line drawn marched
 #   figures     [(find phrase, {overrides})]: each a sentence with a stage or parasang
-#               figure; parsed, cited; overrides fix what the parser cannot read
-#   covers      [first stage number, last stage number] the figures span, when wider
-#               than this leg; also used for a figure that reaches only this far
-#   halt        (find phrase, days): days spent at the `to` stage, cited
+#               figure; parsed, cited; overrides fix what the parser cannot read and may
+#               give a span as two stage ids or numbers
+#   span        [first, last] stage numbers every figure of the entry spans, when wider
+#               than the pair of stages it belongs to
+#   halt        (find phrase, days): days spent at the stage, cited
 #   clues       [(paraphrase, find phrase)] cited from the text
-#   constraints [dict with kind, ... and `clue` (index into clues)]
+#   constraints [dict with kind, ... and `clue` (index into this entry's clues); until or
+#               after names a region of the leg]
 #   attested    index of the clue naming the road, valley, pass or crossing the path
 #               follows, or None
 #   notes       [text]: everything that is not Xenophon, with its citation
+# An entry keyed by a region stage is merged into the leg that passes through it.
 B = lambda text: text   # a note that cites a commentary, kept as plain text
 
 LEGS = {
@@ -215,13 +241,13 @@ LEGS = {
     "lycaonia": dict(
         figures=[("Thence he marched through Lycaonia five stages--thirty parasangs", {})],
         clues=[("through Lycaonia, five stages, thirty parasangs; the country given up to plunder", "Thence he marched through Lycaonia five stages--thirty parasangs")],
-        notes=["The stage is Lycaonia's representative centroid, not a point the text names; the five stages are the crossing of the region."]),
+        notes=[]),
     "cappadocia": dict(
         clues=[("Cyrus sent Menon's division by the shorter road into Cilicia with Epyaxa; the rest marched on through Cappadocia", "With the rest of the troops he continued his march through Cappadocia")],
-        notes=["The stage is Cappadocia's representative centroid. Xenophon's figure for the stretch, four stages and twenty-five parasangs, runs from Lycaonia to Dana and is recorded on the next leg with covers [11, 13]."]),
+        notes=[]),
     "dana": dict(
         figures=[("With the rest of the troops he continued his march through Cappadocia four stages--twenty-five parasangs--to Dana", {})],
-        covers=[11, 13],
+        span=[11, 13],
         halt=("Here they halted three days, within which interval Cyrus put to death", 3),
         clues=[("through Cappadocia, four stages, twenty-five parasangs, to Dana", "through Cappadocia four stages--twenty-five parasangs--to Dana")]),
     "cilician_gates": dict(
@@ -232,10 +258,10 @@ LEGS = {
         notes=["The halt is the day in the plain below the pass, before the ascent."]),
     "cilicia": dict(
         clues=[("descended from the pass into the Cilician plain, well watered and shut in by mountains from sea to sea", "From that point he descended gradually into a large and beautiful plain country")],
-        notes=["The stage is Cilicia's representative centroid, which lies east of Tarsus; the path to it and back is the stage sequence's, not the text's. Xenophon's four stages and twenty-five parasangs run from the pass to Tarsus and are on the next leg with covers [14, 16]."]),
+        notes=[]),
     "tarsus": dict(
         figures=[("Descending through this plain country, he advanced four stages--twenty-five parasangs--to Tarsus", {})],
-        covers=[14, 16],
+        span=[14, 16],
         halt=("At Tarsus Cyrus and his army halted for twenty days", 20),
         clues=[("down through the plain, four stages, twenty-five parasangs, to Tarsus; the Cydnus through the city", "four stages--twenty-five parasangs--to Tarsus"),
                ("two companies of Menon's division lost crossing the mountains into the plain", "During their passage over the mountains into the plain, two companies")]),
@@ -247,7 +273,7 @@ LEGS = {
         notes=["Dakyns omits the Pyramus (the dataset's mention says so): the Greek has one stage of five parasangs from the Sarus to the Pyramus and one of fifteen from the Pyramus to Issus. Only what Dakyns' text gives is recorded: his single stage of five parasangs from the Psarus to Issi is on the next leg with covers [17, 19]."]),
     "issus": dict(
         figures=[("and from the Psarus he marched a single stage--five parasangs--to Issi", {})],
-        covers=[17, 19],
+        span=[17, 19],
         halt=("Here they halted three days, and here Cyrus was joined by his fleet", 3),
         clues=[("from the Psarus one stage, five parasangs, to Issus, the last city of Cilicia; the fleet joins", "a single stage--five parasangs--to Issi, the last city in Cilicia")]),
     "syrian_gates": dict(
@@ -282,10 +308,10 @@ LEGS = {
         notes=["Thapsacus and the crossing are the same point in the dataset: a zero-length leg that records the ford."]),
     "syria": dict(
         clues=[("from the crossing, through Syria along the Euphrates", "From this place he continued his march through Syria nine stages")],
-        notes=["The stage is Syria's representative centroid. Xenophon's nine stages and fifty parasangs run from the crossing to the Araxes and are on the next leg with covers [26, 28]."]),
+        notes=[]),
     "araxes_river_syria": dict(
         figures=[("From this place he continued his march through Syria nine stages--fifty parasangs--and they reached the river Araxes", {})],
-        covers=[26, 28],
+        span=[26, 28],
         halt=("in which they halted three days, and provisioned the army", 3),
         clues=[("nine stages, fifty parasangs, through Syria to the Araxes; villages full of corn and wine", "nine stages--fifty parasangs--and they reached the river Araxes")],
         constraints=[dict(kind="corridor", river="euphrates", max_km=25, clue=0)],
@@ -294,10 +320,10 @@ LEGS = {
         clues=[("through Arabia with the Euphrates on the right, over a level plain like the sea, full of wormwood", "Thence he marched on through Arabia, keeping the Euphrates on the right")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=0), dict(kind="corridor", river="euphrates", max_km=20, clue=0)],
         attested=0,
-        notes=["The stage is Arabia's representative centroid on the Euphrates. Xenophon's five desert stages and thirty-five parasangs run from the Araxes to the Mascas and Corsote and are on the next leg with covers [28, 30]."]),
+        notes=[]),
     "mascas_river": dict(
         figures=[("Thence he marched on through Arabia, keeping the Euphrates on the right, five desert stages--thirty-five parasangs", {})],
-        covers=[28, 30],
+        span=[28, 30],
         clues=[("five desert stages, thirty-five parasangs, with the Euphrates on the right, to the Mascas, a hundred feet broad", "five desert stages--thirty-five parasangs"),
                ("the Mascas flows round Corsote in a circle", "almost literally environed by the stream, which flows round it in a circle")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=0), dict(kind="corridor", river="euphrates", max_km=20, clue=0)],
@@ -318,7 +344,7 @@ LEGS = {
         figures=[("From this place Cyrus marched through Babylonia three stages--twelve parasangs", {})],
         clues=[("through Babylonia three stages, twelve parasangs; the midnight review on the third stage", "From this place Cyrus marched through Babylonia three stages--twelve parasangs")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=0)],
-        notes=["The stage is Babylonia's representative centroid, which lies south of the battlefield; the path to it and back north is the stage sequence's. The Euphrates stays on the right: the army fought with the river on its right wing (1.8)."]),
+        notes=[]),
     "kings_ditch": dict(
         figures=[("From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops", {})],
         clues=[("one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media", "a deep sunk trench was reached, thirty feet broad, and eighteen feet deep"),
@@ -349,17 +375,17 @@ LEGS = {
         notes=["In the text the army camped by Sittace before crossing the Tigris and crossed next morning; the dataset puts the crossing one stage before the city, so this leg is the short step from the bridge to the city."]),
     "physcus_river": dict(
         figures=[("From the river Tigris they advanced four stages--twenty parasangs--to the river Physcus", {})],
-        covers=[37, 39],
+        span=[37, 39],
         clues=[("from the Tigris four stages, twenty parasangs, to the Physcus, a hundred feet broad and bridged; Opis beside it", "four stages--twenty parasangs--to the river Physcus")]),
     "opis": dict(
         clues=[("Opis, a large city by the Physcus, where the king's bastard brother's army met them", "At this point there was a large and thickly populated city named Sittace")],
         notes=["The Physcus crossing and Opis are 10 km apart in the dataset; the text puts the city at the river. The clue's citation is the paragraph in which Dakyns names Opis (2.4.25)."]),
     "media": dict(
         clues=[("through Media, six desert stages, thirty parasangs, to the villages of Parysatis", "From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis")],
-        notes=["The stage is Media's representative centroid, 260 km east of the Tigris in the Zagros; the text's 'through Media' is the region's edge along the river. The path out to the centroid and back is the stage sequence's, not the text's, and the figure is on the next leg with covers [40, 42]."]),
+        notes=[]),
     "villages_of_parysatis": dict(
         figures=[("From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis", {})],
-        covers=[40, 42],
+        span=[40, 42],
         clues=[("six desert stages, thirty parasangs, through Media to the villages of Parysatis, given up to plunder", "six desert stages--thirty parasangs--to the villages of Parysatis")]),
     "caenae": dict(
         figures=[("From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left", {"stathmoi": 1, "parasangs": None})],
@@ -370,7 +396,7 @@ LEGS = {
         notes=["Caenae lay opposite the first of the four stages, so one stage is counted here and the remaining three on the leg to the Zapatas, with the twenty parasangs over all four (covers [42, 44] on that leg). The dataset's Caenae point is on the army's side of the river."]),
     "zapatas_river": dict(
         figures=[("After this they reached the river Zapatas (1), which is four hundred feet broad, and here they halted three days", {"stathmoi": 3, "parasangs": 20})],
-        covers=[42, 44],
+        span=[42, 44],
         halt=("which is four hundred feet broad, and here they halted three days", 3),
         clues=[("the remaining three of the four desert stages with the Tigris on the left, to the Zapatas, four hundred feet broad", "After this they reached the river Zapatas")],
         constraints=[dict(kind="bank", river="tigris", side="left", clue=0), dict(kind="corridor", river="tigris", max_km=15, clue=0)],
@@ -393,8 +419,8 @@ LEGS = {
                ("three days in the hill villages for the wounded; the descent to the plain; the mountain spur above the plain taken by the peak", "It was a narrow mountain spur (9) overhanging the descent into the plain"),
                ("the plain of the Tigris with villages; the river too deep to sound; the roads: east to Susa and Ecbatana, west across the river to Lydia, north through the mountains to the Carduchians", "the road east led to Susa and Ecbatana, where the king is said to spend summer and spring"),
                ("the valley crossed in the last watch of the night, the mountains reached at daybreak, the pass taken unseen", "enough of the night remained to allow them to cross the valley under cover of darkness")],
-        constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=1)],
-        notes=["The stage is the Carduchi's representative centroid at Hakkari, 100 km east of where the army left the Tigris; the path through it is the stage sequence's. The text has about ten marching days from Mespila to the mountains, only the first with a parasang count; no total is recorded."]),
+        constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=1, until="carduchia")],
+        notes=[]),
     "centrites_river": dict(
         figures=[("seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle", {})],
         halt=("Thus for this day and night they halted, sunk in perplexity", 1),
@@ -402,16 +428,18 @@ LEGS = {
                ("the villages above the plain of the Centrites, the river six or seven furlongs from the mountains", "for the river was but six or seven furlongs distant from the mountains of the Carduchians"),
                ("the first attempt to cross failed, more than breast-deep over slippery stones; the ford found four furlongs upstream, crossed to the fork", "It was about four furlongs' march to the crossing")],
         attested=2,
-        notes=["The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); the dataset's Carduchi stage is the region's centroid, so the count is recorded here."]),
+        notes=["The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."]),
     "armenia": dict(
+        span=["centrites_river", "teleboas_river"],
         figures=[("The passage effected, they fell into line about mid-day, and marched through Armenian territory, one long plain with smooth rolling hillocks, not less than five parasangs in distance", {"stathmoi": 1})],
         clues=[("from the ford, a half-day's march of not less than five parasangs over a plain of rolling hillocks to a large village with the satrap's palace; no villages near the river because of the wars with the Carduchi", "marched through Armenian territory, one long plain with smooth rolling hillocks")],
-        notes=["The stage is Armenia's representative centroid near Erzurum, far north of the Teleboas, which is the next stage; the path out to it and back is the stage sequence's, not the text's. The half-day of five parasangs is counted as one stage."]),
+        notes=[]),
     "teleboas_river": dict(
+        span=["centrites_river", "teleboas_river"],
         figures=[("From this village they marched two stages--ten parasangs--until they had surmounted the sources of the river Tigris", {}),
                  ("and from this point they marched three stages--fifteen parasangs--to the river Teleboas", {})],
         clues=[("two stages, ten parasangs, past the sources of the Tigris; three stages, fifteen parasangs, to the Teleboas, a fine stream with many villages; Western Armenia, Tiribazus' district", "three stages--fifteen parasangs--to the river Teleboas")],
-        notes=["Both figures run from the village with the palace, reached from the Centrites, to the Teleboas; the dataset's Armenia stage between them is a centroid, so the five stages are recorded here. Which Tigris source and which stream the Teleboas is are disputed (docs/DECISIONS.md)."]),
+        notes=["The three figures from the ford to the Teleboas (the half-day of five parasangs, then two stages of ten and three of fifteen) are measured together over the whole leg, since the village with the palace that divides them is not a stage of the dataset. Which Tigris source and which stream the Teleboas is are disputed (docs/DECISIONS.md)."]),
     "euphrates_sources": dict(
         figures=[("From this place they marched three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind", {}),
                  ("From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist", {})],
@@ -439,15 +467,15 @@ LEGS = {
         clues=[("two stages, ten parasangs; the pass down into the plain held by Chalybes, Taochi and Phasiani", "another couple of stages, ten parasangs; but at the pass leading down into the plain"),
                ("the mountain seized by night with captured guides; the pass taken at dawn; villages in the plain beyond", "the party under orders set off and occupied the mountain")],
         attested=1,
-        notes=["The stage is the Phasiani's representative centroid."]),
+        notes=[]),
     "taochi": dict(
         figures=[("After this they marched into the country of the Taochians five stages--thirty parasangs--and provisions failed", {})],
         clues=[("five stages, thirty parasangs, into the Taochi; provisions fail; the stronghold on the crag ringed by a river stormed", "into the country of the Taochians five stages--thirty parasangs")],
-        notes=["The stage is the Taochi's representative centroid."]),
+        notes=[]),
     "chalybes": dict(
         figures=[("From this place they marched through the Chalybes (1) seven stages, fifty parasangs", {})],
         clues=[("seven stages, fifty parasangs, through the Chalybes, the bravest people met, fighting at close quarters and following the column", "through the Chalybes (1) seven stages, fifty parasangs")],
-        notes=["The stage is the Chalybes' representative centroid, which the dataset places west of the Harpasus that follows."]),
+        notes=[]),
     "harpasus_river": dict(
         clues=[("the Harpasus, four hundred feet broad", "After this the Hellenes reached the river Harpasus")],
         notes=["No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md)."]),
@@ -455,7 +483,7 @@ LEGS = {
         figures=[("Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages", {})],
         halt=("through a long level country to more villages, among which they halted three days", 3),
         clues=[("four stages, twenty parasangs, through the Scythini over a long level country to villages; three days' halt", "through the Scythenians four stages--twenty parasangs")],
-        notes=["The stage is the Scythini's representative centroid."]),
+        notes=[]),
     "gymnias": dict(
         figures=[("Passing on from thence in four stages of twenty parasangs, they reached a large and prosperous well-populated city, which went by the name of Gymnias", {})],
         clues=[("four stages, twenty parasangs, to Gymnias, a large and prosperous city", "in four stages of twenty parasangs, they reached a large and prosperous well-populated city")]),
@@ -468,76 +496,73 @@ LEGS = {
         figures=[("From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river", {})],
         clues=[("three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees", "through the country of the Macrones three stages--ten parasangs")],
         attested=0,
-        notes=["The stage is the Macrones' representative centroid."]),
+        notes=[]),
     "colchis": dict(
         figures=[("and for three days conducted them on their march, until they had brought them safely to the confines of the Colchians", {"stathmoi": 3})],
         clues=[("the Macrones conduct them three days to the Colchian border; the Colchians drawn up on a great accessible mountain chain, carried in columns", "for three days conducted them on their march, until they had brought them safely to the confines of the Colchians")],
-        notes=["The stage is the Colchians' representative centroid; the three days overlap the Macrones' three stages, which Xenophon counts from Theches."]),
+        notes=[]),
     "trapezus": dict(
         figures=[("From this place they marched on two stages--seven parasangs--and reached the sea at Trapezus", {})],
         halt=("Here they halted about thirty days in the villages of the Colchians", 30),
         clues=[("two stages, seven parasangs, from the villages over the mountain to the sea at Trapezus", "two stages--seven parasangs--and reached the sea at Trapezus")]),
     "drilae": dict(
         clues=[("half the army led by Trapezuntine guides up into the mountains against the Drilae, the most warlike people of the Pontus; their stronghold burnt; the descent to Trapezus precipitous and narrow", "Xenophon took some guides from the Trapezuntines and led half the army out against the Drilae")],
-        notes=["A raid and return: the army came back to Trapezus (5.2.32) and left from there. The stage is the Drilae's representative centroid."]),
+        notes=["A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing."]),
     "cerasus": dict(
-        mode="mixed",
-        figures=[("Continuing their march that day and the next, on the third they reached Cerasus", {"stathmoi": 3})],
+        also_by_sea=("the sick, those over forty, the women and children and the baggage, under Philesius and Sophaenetus", "On board the vessels they embarked the sick, and those above forty years of age"),
+        figures=[("Continuing their march that day and the next, on the third they reached Cerasus", {"stathmoi": 3, "span": ["trapezus", "cerasus"]})],
         halt=("Here they halted ten days, and there was a review and numbering of the troops", 10),
         clues=[("the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build", "On board the vessels they embarked the sick, and those above forty years of age"),
                ("three days' march to Cerasus, a colony of Sinope on the sea in Colchian territory", "Continuing their march that day and the next, on the third they reached Cerasus")],
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
         attested=0,
-        notes=["The sea part of this leg left from Trapezus, not from the Drilae stage the dataset puts before Cerasus."]),
+        notes=["The three days are counted from Trapezus, where the ships also left; the Drilae were a sortie from the city and back."]),
     "mossynoeci": dict(
-        mode="mixed",
         clues=[("from Cerasus the same part of the army by sea as before, the rest by land, to the frontier of the Mossynoeci", "From Cerasus they continued the march, the same portion of the troops being conveyed by sea as before"),
                ("the Mossynoeci's strongholds taken with the help of the western Mossynoeci, by land and by their boats", "There were three men in each, two of whom disembarked and fell into rank")],
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
-        notes=["The stage is the Mossynoeci's representative centroid."]),
+        notes=[]),
     "tibareni": dict(
-        mode="mixed",
         figures=[("Through this country, friendly or hostile as the chance might be, the Hellenes marched, eight stages in all, and reached the Chalybes", {})],
-        covers=[66, 68],
+        span=[66, 68],
         clues=[("eight stages through the Mossynoeci to the (Pontic) Chalybes, few and subject to the Mossynoeci, then to the Tibareni, whose country is flatter and whose forts lie on the shore", "eight stages in all, and reached the Chalybes")],
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
-        notes=["The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1). The stage is the Tibareni's representative centroid."]),
+        notes=["The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."]),
     "cotyora": dict(
-        mode="mixed",
+        also_by_sea=("the same part of the army as before, by ship from Cerasus", "the same portion of the troops being conveyed by sea as before"),
         figures=[("and marching through what was now recognised as a friendly country, in two days reached Cotyora", {})],
         halt=("Here they halted forty-five days, during which they first of all sacrificed to the gods", 45),
         clues=[("two days through friendly country to Cotyora, a colony of Sinope in the land of the Tibareni", "in two days reached Cotyora")],
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)]),
     "sinope": dict(
-        mode="sail",
+        mode="sail", sail=("cited", "voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left"),
         figures=[("went on board ship, and voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left", {"stathmoi": 1})],
         clues=[("by ship a day and a night with a fair wind, keeping Paphlagonia on the left, to Sinope", "voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left"),
                ("Hecatonymus' argument for going by sea: the pass, the plain and its cavalry, the Thermodon, Iris, Halys and Parthenius uncrossable without boats", "Whereas if you go by sea, you can coast along from here to Sinope")],
         constraints=[dict(kind="corridor", coast=True, max_km=30, clue=0)],
         attested=0),
     "harmene": dict(
-        mode="sail",
+        mode="sail", sail=("cited", "they came to moorings in the harbour of Harmene, near Sinope"),
         halt=("At Harmene the army halted five days", 5),
         clues=[("moored in the harbour of Harmene near Sinope; Cheirisophus rejoins with one warship", "they came to moorings in the harbour of Harmene, near Sinope")],
         notes=["Harmene is Sinope's harbour: the ships came to Harmene, and the two stages are 2 km apart."]),
     "heraclea_pontica": dict(
-        mode="sail",
+        mode="sail", sail=("cited", "two days' voyage along the coast"),
         figures=[("The next day they weighed anchor and set sail from Harmene with a fair breeze, two days' voyage along the coast", {})],
         clues=[("from Harmene with a fair wind, two days' voyage along the coast, past Jason's beach and the mouths of the Thermodon, Iris, Halys and Parthenius, to Heraclea", "two days' voyage along the coast")],
         constraints=[dict(kind="corridor", coast=True, max_km=30, clue=0)],
         attested=0),
     "acherusian_chersonese": dict(
-        mode="sail",
+        mode="sail", sail=("cited", "So they came to anchorage off the Acherusian Chersonese"),
         clues=[("the ships anchored off the Acherusian Chersonese, where Heracles went down for Cerberus", "So they came to anchorage off the Acherusian Chersonese")],
         notes=["The anchorage is Heraclea's own headland, 1 km from the city in the dataset."]),
     "bithynian_thrace": dict(
-        mode="mixed",
         clues=[("the army splits at Heraclea: the Arcadians and Achaeans sail first; Cheirisophus marches by land; Xenophon takes ship to the border of Thrace and the Heracleotid and marches inland", "Cheirisophus setting off straight from Heraclea, commenced a land march through the country"),
                ("Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in; a long day's voyage for a trireme from Byzantium to Heraclea, with no friendly city between", "a region extending from the mouth of the Euxine all the way to Heraclea")],
         constraints=[dict(kind="corridor", coast=True, max_km=30, clue=0)],
-        notes=["The stage is Bithynian Thrace's representative centroid, inland of Calpe. The three divisions took three routes; the march path drawn is the land route and the sail path the sea route."]),
+        notes=[]),
     "calpe": dict(
-        mode="mixed",
+        also_by_sea=("the Arcadians and Achaeans, by ship from Heraclea straight to Calpe Haven; Xenophon's own division by ship to the border of Thrace and the Heracleotid, then overland", "With that object they disembarked at Calpe Haven"),
         clues=[("the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe", "As to Cheirisophus, that general prosecuted his march along the seaboard, and without check reached Calpe Haven")],
         constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
         attested=0),
@@ -548,7 +573,7 @@ LEGS = {
                ("the gully with its bridge crossed before the battle with Pharnabazus' cavalry near Calpe", "if they defiled along (1) the bridge which spanned the gully")],
         attested=0),
     "byzantium": dict(
-        mode="sail",
+        mode="sail", sail=("cited", "After this the whole body of troops crossed to Byzantium"),
         clues=[("the whole army ferried across the strait to Byzantium by Anaxibius", "After this the whole body of troops crossed to Byzantium")],
         attested=0),
     "thracian_villages_byzantium": dict(
@@ -557,20 +582,21 @@ LEGS = {
     "perinthus": dict(
         clues=[("the Hellenes go on to Perinthus and camp under its walls; Aristarchus shuts the gates and forbids the crossing to Asia", "and the Hellenes proceeded to Perinthus")]),
     "selymbria": dict(
-        clues=[("Xenophon's visit to Seuthes at Selybria; later the army quartered on the flat country above Selybria, three miles from the sea", "They got into quarters on the flat country above Selybria at about three miles")],
-        notes=["In the text the army reaches Selybria after Salmydessus (7.5.15), at the end of Seuthes' campaign; the dataset's sequence puts it before the Thynians. The leg is drawn in the dataset's order and noted."]),
+        clues=[("having reduced the district of Salmydessus, they turned round and went back", "Having reduced this district, they turned round and went back again"),
+               ("the army quartered on the flat country above Selybria, three miles from the sea", "They got into quarters on the flat country above Selybria at about three miles")],
+        notes=["The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier visit to Seuthes at Selybria (7.2.28) was his own, not the army's."]),
     "thynians": dict(
         clues=[("from Perinthus by night to Seuthes' camp, through the deserted watch-fires", "As they approached, they came upon some deserted watch-fires"),
                ("the night march with Seuthes' guides over the mountains in deep snow by an untrodden road to the villages beyond; the Thynians' lowland", "As soon as he had reached deep snow, he looked to see whether there were footprints"),
                ("the army encamped in the lowland of the Thynians, who fled to the hills", "he encamped with the Hellenes in the lowland country of the Thynians")],
         attested=1,
-        notes=["The stage is the Thynians' representative centroid."]),
+        notes=[]),
     "delta_of_thrace": dict(
         clues=[("crossing over towards the Thracians above Byzantium, they reached the Delta, in Teres' Odrysian country", "Crossing over in the direction of the Thracians above Byzantium, they reached the Delta, as it is called")],
         notes=["Dakyns' note at 7.1.33 says the Delta's locality is not known; the dataset's point is indicative."]),
     "melinophagi": dict(
         clues=[("with the Pontus on the right, through the millet-eating Thracians to Salmydessus", "Keeping the Pontus on their right, they passed through the millet-eating (3) Thracians")],
-        constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
+        constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0, after="melinophagi")],
         attested=0,
         notes=["The figure-less march from the Delta to Salmydessus; the Melinophagi stage is a representative point between them."]),
     "salmydessus": dict(
@@ -578,13 +604,14 @@ LEGS = {
         constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
         attested=0),
     "lampsacus": dict(
-        mode="sail",
-        clues=[("the Hellenes in villages on the road to the sea near Selybria; then they sailed across to Lampsacus", "From this place they sailed across to Lampsacus")],
-        notes=["The text's departure point is the Propontis shore by Selybria (7.7.1, 7.8.1); the dataset's sequence sails from Salmydessus on the Black Sea, so the sea path drawn runs through the Bosporus. The dataset's order is kept and noted."]),
+        mode="sail", sail=("cited", "From this place they sailed across to Lampsacus"),
+        clues=[("the Hellenes in villages on the road to the sea, Medosades' villages, after Seuthes moved his camp away", "the Hellenes took up their quarters in some villages, selecting those in which they could best supply their commissariat, on the road to the sea"),
+               ("from there they sailed across to Lampsacus", "From this place they sailed across to Lampsacus")],
+        notes=["The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Black Sea because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."]),
     "troad": dict(
         clues=[("from Lampsacus through the Troad", "From that place they marched through the Troad")],
         attested=0,
-        notes=["The stage is the Troad's representative centroid."]),
+        notes=[]),
     "mount_ida": dict(
         clues=[("crossing Mount Ida", "and, crossing Mount Ida, arrived at Antandrus")],
         attested=0),
@@ -623,86 +650,278 @@ LEGS = {
 }
 
 
+# ---- the regions the march passed through -------------------------------------------
+# Keyed by the region stage's id. `extent` is what the path must enter (common.
+# EXTENT_KINDS); `finds` are verbatim phrases of Dakyns the extent rests on, cited by
+# the seeder; `sources` is everything else citable; `why_not_polygon` says why a
+# data/areas.json polygon is not used where one exists. A `corridor` runs along the
+# named river or the coast within max_km of it, between two points given as stage ids
+# or [lon, lat]; a `disc` is centred on the label; a `polygon` is a closed ring.
+REGIONS = {
+    "lycaonia": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=40, confidence="argued",
+                    sources=["Xenophon: Iconium is the last city of Phrygia and the five stages beyond it are through Lycaonia, so the region begins east of Konya and is crossed on the way to Cappadocia and Dana (Tyana)",
+                             "the Anatolia map's LYCAONIA label lies 80 km from the dataset's label (data/areas.json meta.fits.anatolia); no open-licence map bounds the region"]),
+        finds=["Thence he marched through Lycaonia five stages--thirty parasangs", "to Iconium, the last city of Phrygia"],
+        note="No polygon exists; the extent is a disc of 40 km about the label on the Konya plateau, which the direct road from Iconium to Dana crosses."),
+    "cappadocia": dict(
+        extent=dict(kind="argued", shape="polygon", confidence="argued",
+                    ring=[[34.0, 37.5], [35.4, 37.5], [35.4, 38.7], [34.0, 38.7], [34.0, 37.5]],
+                    sources=["Xenophon: four stages through Cappadocia to Dana, a populous city, so Dana lies in the Cappadocia the army crossed",
+                             "Dana is Tyana at Kemerhisar (data/places.json, Rennell 1816, Ainsworth 1844; data/reconstructions.json)"],
+                    why_not_polygon="the satrapy map's labelled piece (Jacobs' Cappadocia) stops 90 km north of Dana, which the text puts inside Cappadocia; the map's unnamed piece along the Taurus is where Dana lies"),
+        finds=["With the rest of the troops he continued his march through Cappadocia four stages--twenty-five parasangs--to Dana"],
+        note="The polygon in data/areas.json is not used: it excludes Dana, which the text puts in Cappadocia. The extent is the plain of Tyana between the Lycaonian steppe and the Taurus, a rectangle 34.0-35.4 E, 37.5-38.7 N drawn from the text and the identification of Dana."),
+    "cilicia": dict(
+        extent=dict(kind="polygon", confidence="conventional"),
+        note="The satrapy map's Cilicia (data/areas.json), from the Taurus to the Amanus; the Gates and Tarsus both lie inside it."),
+    "syria": dict(
+        extent=dict(kind="argued", shape="corridor", river="euphrates", max_km=25, between=["euphrates", "araxes_river_syria"], confidence="argued",
+                    sources=["Xenophon: nine stages through Syria from the crossing at Thapsacus to the Araxes (Khabur), so his Syria runs along the Euphrates to the Khabur mouth"],
+                    why_not_polygon="the satrapy map's Eber-Nari stops 40 km west of Thapsacus and 180 km west of the Araxes; the Syria the army marched through is the Euphrates valley east of it"),
+        finds=["From this place he continued his march through Syria nine stages--fifty parasangs--and they reached the river Araxes"],
+        note="The polygon in data/areas.json is not used: the march 'through Syria' from Thapsacus to the Araxes lies outside Eber-Nari. The extent is the Euphrates corridor between the two, within 25 km of the river."),
+    "arabia": dict(
+        extent=dict(kind="argued", shape="corridor", river="euphrates", max_km=20, between=["araxes_river_syria", "mascas_river"], confidence="argued",
+                    sources=["Xenophon: through Arabia with the Euphrates on the right, five desert stages from the Araxes to the Mascas; his Arabia is the steppe along the left bank"]),
+        finds=["Thence he marched on through Arabia, keeping the Euphrates on the right"],
+        note="No polygon exists (the satrapy map's Arabia is 500 km away). The extent is the Euphrates corridor from the Araxes to the Mascas, within 20 km of the river, the bank the army kept."),
+    "babylonia": dict(
+        extent=dict(kind="polygon", confidence="conventional"),
+        note="The satrapy map's Babylon (data/areas.json); Pylae lies 35 km outside it and the King's Ditch inside, so the path enters it on this leg, as the text has the army enter Babylonia after the Gates."),
+    "media": dict(
+        extent=dict(kind="argued", shape="corridor", river="tigris", max_km=20, between=["opis", "villages_of_parysatis"], confidence="argued",
+                    sources=["Xenophon: six desert stages through Media from Opis, on the Tigris, to the villages of Parysatis, and on from them with the Tigris on the left, Caenae across the river: the Media the army saw is the left bank of the Tigris"],
+                    why_not_polygon="Jacobs' satrapy of Media (data/areas.json) lies east of the Zagros foothills, 150 km from the river; the army never left the Tigris"),
+        finds=["From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis", "four desert stages--twenty parasangs--keeping the Tigris on the left"],
+        note="The polygon in data/areas.json is not used: the army marched through Media along the Tigris, which the polygon does not reach. The extent is the left-bank corridor from Opis to the villages of Parysatis, within 20 km of the river."),
+    "carduchia": dict(
+        extent=dict(kind="polygon", confidence="argued"),
+        note="The argued polygon of data/areas.json (Wave 5): the mountains between the Tigris and the Centrites, which is its north side."),
+    "armenia": dict(
+        extent=dict(kind="argued", shape="polygon", confidence="argued",
+                    ring=[[40.8, 37.6], [43.5, 37.6], [43.5, 39.0], [40.8, 39.0], [40.8, 37.6]],
+                    sources=["Xenophon: the Centrites is the frontier between Armenia and the Carduchi, and the march from its ford over the plain to the satrap's village, past the sources of the Tigris to the Teleboas, is in Western Armenia, Tiribazus' district",
+                             "the satrapy map's Armenia (data/areas.json) is the country north of this rectangle; the two together are Jacobs' western Armenia down to the Centrites"],
+                    why_not_polygon="the satrapy map's labelled piece starts 15 km north of the Teleboas and 110 km north of the Centrites; the text has the army in Armenia from the ford"),
+        finds=["the frontier river between Armenia and the country of the Carduchians", "marched through Armenian territory, one long plain with smooth rolling hillocks", "The district was named Western Armenia"],
+        note="The polygon in data/areas.json is not used: it begins north of the Teleboas, where the text has the army in Armenia from the Centrites ford. The extent is the country from the Centrites north to the Teleboas and the Murat, a rectangle 40.8-43.5 E, 37.6-39.0 N."),
+    "phasiani": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=25, confidence="argued",
+                    sources=["Xenophon: two stages beyond the Phasis to the pass held by Chalybes, Taochi and Phasiani; the Phasiani are the people of the upper Aras (Phasis) valley, where the label stands"]),
+        finds=["another couple of stages, ten parasangs; but at the pass leading down into the plain"],
+        note="No polygon exists. A disc of 25 km about the label in the Pasinler plain, two stages beyond the Phasis crossing."),
+    "taochi": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=30, confidence="argued",
+                    sources=["Xenophon: five stages, thirty parasangs, into the Taochi, whose strongholds are on crags; the label stands in the Tortum-Yusufeli gorges north of the Aras"]),
+        finds=["After this they marched into the country of the Taochians five stages--thirty parasangs"],
+        note="No polygon exists. A disc of 30 km about the label: five stages of march, so the region is at least that wide."),
+    "chalybes": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=30, confidence="argued",
+                    sources=["Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gumushane uplands, west of the dataset's Harpasus"]),
+        finds=["From this place they marched through the Chalybes (1) seven stages, fifty parasangs"],
+        note="No polygon exists. A disc of 30 km about the label. The dataset places the Chalybes west of the Harpasus it then reaches, so the path loops west and back; the parasang diagnostic records what that costs."),
+    "scythini": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=25, confidence="argued",
+                    sources=["Xenophon: four stages, twenty parasangs, through the Scythini over level country to villages, then four more to Gymnias; the label stands 7 km from the dataset's Gymnias"]),
+        finds=["Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages"],
+        note="No polygon exists. A disc of 25 km about the label, which the path to Gymnias crosses in any case."),
+    "macrones": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=20, confidence="argued",
+                    sources=["Xenophon: three stages, ten parasangs, through the Macrones from Theches, the frontier river on the first day; the label stands in the hinterland of Trapezus between Theches and the coast"]),
+        finds=["From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs"],
+        note="No polygon exists. A disc of 20 km about the label, on the way down from Theches."),
+    "colchis": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=20, confidence="argued",
+                    sources=["Xenophon: the Macrones conduct the army three days to the Colchian border; the Colchians hold the mountain above Trapezus and their villages are where the army halts; the label stands above the coast between the Macrones and Trapezus"]),
+        finds=["until they had brought them safely to the confines of the Colchians", "two stages--seven parasangs--and reached the sea at Trapezus"],
+        note="No polygon exists (the satrapy map's Colchis is the Rioni vassal, 200 km away). A disc of 20 km about the label, the last two stages before the sea."),
+    "drilae": dict(
+        excursion=True,
+        extent=dict(kind="argued", shape="disc", radius_km=25, confidence="argued",
+                    sources=["Xenophon: half the army led by Trapezuntine guides into the mountains against the Drilae, whose stronghold was taken and burnt, and back to Trapezus; a sortie of a few days from the city"]),
+        finds=["Xenophon took some guides from the Trapezuntines"],
+        note="A sortie from Trapezus and back (5.2), not a stage of the march: the Drilae constrain nothing, and their marker is the point of the line nearest their label. The disc of 25 km about the label says how far the raid went."),
+    "mossynoeci": dict(
+        extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=["cerasus", [37.95, 41.0]], confidence="argued",
+                    sources=["Xenophon: from Cerasus the march reaches the Mossynoeci's frontier, crosses their country in eight stages to the Pontic Chalybes and the Tibareni, and Cotyora lies in the Tibareni's land; so the Mossynoeci hold the coast from near Cerasus to short of Cotyora",
+                             "the dataset's label lies 23 km west of Cotyora, beyond the leg's end; the extent follows the text's order instead"]),
+        finds=["When they had reached the frontiers of the Mossynoecians", "eight stages in all, and reached the Chalybes"],
+        note="No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the dataset's label stands west of Cotyora, where the text puts the Tibareni."),
+    "tibareni": dict(
+        extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=[[37.95, 41.0], "cotyora"], confidence="argued",
+                    sources=["Xenophon: the Tibareni's country is flatter, their forts lie on the shore, and two days through it bring the army to Cotyora, a colony of Sinope in the land of the Tibareni",
+                             "the dataset's label lies 57 km west of Cotyora, beyond the leg's end; the extent follows the text, which puts Cotyora in their country"]),
+        finds=["in two days reached Cotyora"],
+        note="No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the dataset's label near Unye stands beyond the leg's end and is not the extent."),
+    "bithynian_thrace": dict(
+        extent=dict(kind="argued", shape="corridor", coast=True, max_km=30, between=["acherusian_chersonese", "calpe"], confidence="argued",
+                    sources=["Xenophon: Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in, and Cheirisophus marched through it along the seaboard to Calpe"]),
+        finds=["a region extending from the mouth of the Euxine all the way to Heraclea"],
+        note="No polygon exists (the Hellespontine satrapy is not the people). The coast corridor from Heraclea to Calpe, within 30 km of the sea, which is the Thrace the text describes."),
+    "thynians": dict(
+        extent=dict(kind="argued", shape="disc", radius_km=30, confidence="argued",
+                    sources=["Xenophon: the Thynians hold the country inland of Perinthus where Seuthes campaigns, a night's march over the mountains in snow from his camp; the label stands in that inland country"]),
+        finds=["The inhabitants of the country are Thynians", "he encamped with the Hellenes in the lowland country of the Thynians"],
+        note="No polygon exists. A disc of 30 km about the label in inland Thrace, north of Perinthus and Selymbria, where the night march with Seuthes ended."),
+    "delta_of_thrace": dict(
+        extent=dict(kind="unknown", note="Dakyns' note at 7.1.33 says the exact locality of the Delta is not known; the dataset's point is indicative, and no extent can be argued, so the region constrains nothing"),
+        note="Unknown: the Delta constrains nothing; its marker is placed midway along the line between the Thynian and the Melinophagi markers."),
+    "melinophagi": dict(
+        extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=[[28.25, 41.5], "salmydessus"], confidence="argued",
+                    sources=["Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Black Sea coast south of Salmydessus, where the label stands"]),
+        finds=["Keeping the Pontus on their right, they passed through the millet-eating (3) Thracians"],
+        note="No polygon exists. The Black Sea coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."),
+    "troad": dict(
+        extent=dict(kind="polygon", confidence="conventional"),
+        note="The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Lampsacus lies in Dardania and Mount Ida on the polygon's edge, so the path crosses it between them."),
+}
+
+# What Wave 9 dropped or changed from the Wave 8 file, written to meta.changes_from_wave8
+# so the record is in the data and not only in git.
+DROPPED = [
+    "The 23 region stages are no longer leg endpoints: 96 legs between 97 stages become 73 legs between the 74 point stages, each with `through` listing the regions between its ends and the extent the path must enter (REGIONS). The 23 Wave 8 notes saying 'the stage is X's representative centroid; the path to it and back is the stage sequence's' are dropped with the problem they described.",
+    "mode `mixed` is gone: the six legs that had it (Trapezus to Cotyora in four legs, Heraclea to Calpe in two) are `march` with the detachment's voyage in `also_by_sea`, cited; the three legs Drilae-Cerasus, Cerasus-Mossynoeci-Tibareni-Cotyora collapse into Trapezus-Cerasus and Cerasus-Cotyora.",
+    "The Thracian order corrected in data/places.json: Selymbria follows Salmydessus (7.5.15), so the leg Selymbria-Thynians and the sea leg Salmydessus-Lampsacus through the Bosporus are gone; the voyage to Lampsacus leaves Selymbria (7.8.1) and a march Salmydessus-Selymbria is added. The Wave 8 notes recording the dataset's wrong order are dropped.",
+    "`covers` becomes `span` on every figure, measured between stage markers; the three-day figure to Cerasus now spans Trapezus-Cerasus, the Drilae being a sortie.",
+    "The Tigris corridor of the Carduchi leg applies `until` the Carduchian mountains are entered, not to the whole leg Mespila-Centrites; the Pontic coast corridor of the Melinophagi applies `after` their coast is reached, not to the inland march from Perinthus to the Thynians.",
+    "Every sail leg says why (`sail.why`, cited); the Wave 8 sail legs are kept except Salmydessus-Lampsacus.",
+]
+
+
+def _cite_list(text, finds):
+    refs = []
+    for f in finds:
+        cite, _ = text.locate(f)
+        refs.append(cite)
+    return refs
+
+
 def build(ctx, text):
-    stages = common.route_of(ctx.places["places"])
-    by_seq = {p["route_sequence"]: p for p in stages}
+    places = ctx.places["places"]
+    stages = common.route_of(places)
+    seq_of = {p["id"]: p["route_sequence"] for p in stages}
     legs = []
-    for a, b in zip(stages, stages[1:]):
-        spec = LEGS.get(b["id"])
-        if spec is None:
+    for n, (a, b, regions) in enumerate(common.legs_between(places), start=1):
+        if b["id"] not in LEGS:
             raise SystemExit(f"LEGS has no entry for the leg to {b['id']}")
-        leg = {"n": a["route_sequence"], "from": a["id"], "to": b["id"], "mode": spec.get("mode", "march"),
-               "stathmoi": None, "parasangs": None, "figures": [], "refs": [], "halt_days": 0, "clues": [],
-               "constraints": [], "attested": None, "notes": list(spec.get("notes", []))}
+        leg = {"n": n, "from": a["id"], "to": b["id"], "from_seq": a["route_sequence"], "to_seq": b["route_sequence"],
+               "mode": LEGS[b["id"]].get("mode", "march"), "through": [],
+               "stathmoi": None, "parasangs": None, "figures": [], "refs": [], "halt_days": 0, "halts_within": [],
+               "clues": [], "constraints": [], "attested": None, "notes": []}
         if a["id"] == b["id"] or (a["lat"], a["lon"]) == (b["lat"], b["lon"]):
             leg["zero_length"] = True
         refs = []
         total_st = total_pa = 0
         have_st = have_pa = False
         partial = False
-        for find, over in spec.get("figures", []):
-            cite, sentence = text.locate(find)
-            st, pa, how = parse_figure(sentence)
-            if "stathmoi" in over:
-                st = over["stathmoi"]
-            if "parasangs" in over:
-                pa = over["parasangs"]
-            fig = {"stathmoi": st, "parasangs": pa, "ref": cite, "read": find}
-            if how != "parsed":
-                fig["how"] = how
-            leg["figures"].append(fig)
+        parts = [(r, LEGS.get(r["id"], {})) for r in regions] + [(b, LEGS[b["id"]])]
+        for stage, spec in parts:
+            base = len(leg["clues"])
+            for find, over in spec.get("figures", []):
+                cite, sentence = text.locate(find)
+                st, pa, how = parse_figure(sentence)
+                if "stathmoi" in over:
+                    st = over["stathmoi"]
+                if "parasangs" in over:
+                    pa = over["parasangs"]
+                span = over.get("span") or spec.get("span") or [stage["route_sequence"] - 1, stage["route_sequence"]]
+                span = [seq_of[x] if isinstance(x, str) else x for x in span]
+                if not (1 <= span[0] < span[1] <= b["route_sequence"] and span[1] > a["route_sequence"]):
+                    raise SystemExit(f"{b['id']}: figure span {span} does not fit the leg {a['route_sequence']}-{b['route_sequence']}")
+                fig = {"stathmoi": st, "parasangs": pa, "ref": cite, "read": find, "span": span}
+                if how != "parsed":
+                    fig["how"] = how
+                leg["figures"].append(fig)
+                refs.append(cite)
+                if st is not None:
+                    total_st += st
+                    have_st = True
+                if pa is not None:
+                    total_pa += pa
+                    have_pa = True
+                elif st is not None:
+                    partial = True
+            if spec.get("halt"):
+                find, days = spec["halt"]
+                cite, _ = text.locate(find)
+                if stage is b:
+                    leg["halt_days"] = days
+                    leg["halt_ref"] = cite
+                else:
+                    leg["halts_within"].append({"stage": stage["id"], "days": days, "ref": cite})
+                refs.append(cite)
+            for paraphrase, find in spec.get("clues", []):
+                cite, _ = text.locate(find)
+                leg["clues"].append({"text": paraphrase, "ref": cite})
+                refs.append(cite)
+            for c in spec.get("constraints", []):
+                c = dict(c)
+                if c["kind"] not in CONSTRAINT_KINDS:
+                    raise SystemExit(f"{b['id']}: unknown constraint kind {c['kind']}")
+                if not 0 <= c["clue"] < len(spec.get("clues", [])):
+                    raise SystemExit(f"{b['id']}: constraint cites clue {c['clue']} which does not exist")
+                c["clue"] += base
+                c["ref"] = leg["clues"][c["clue"]]["ref"]
+                for k in ("until", "after"):
+                    if k in c and c[k] not in {r["id"] for r in regions}:
+                        raise SystemExit(f"{b['id']}: constraint {k}={c[k]} names no region of this leg")
+                leg["constraints"].append(c)
+            if spec.get("attested") is not None and leg["attested"] is None:
+                if not 0 <= spec["attested"] < len(spec.get("clues", [])):
+                    raise SystemExit(f"{b['id']}: attested cites clue {spec['attested']} which does not exist")
+                leg["attested"] = base + spec["attested"]
+            leg["notes"].extend(spec.get("notes", []))
+            if stage is not b:
+                rspec = REGIONS.get(stage["id"])
+                if rspec is None:
+                    raise SystemExit(f"REGIONS has no entry for {stage['id']}")
+                ext = dict(rspec["extent"])
+                if ext["kind"] == "polygon":
+                    if not (ctx.areas and stage["id"] in ctx.areas["areas"]):
+                        raise SystemExit(f"{stage['id']}: extent says polygon but data/areas.json has none")
+                    ext["source"] = "data/areas.json"
+                if rspec.get("finds"):
+                    ext["refs"] = _cite_list(text, rspec["finds"])
+                    refs.extend(ext["refs"])
+                t = {"id": stage["id"], "seq": stage["route_sequence"], "extent": ext, "note": rspec["note"]}
+                if rspec.get("excursion"):
+                    t["excursion"] = True
+                leg["through"].append(t)
+        spec = LEGS[b["id"]]
+        if leg["mode"] == "sail":
+            why, find = spec["sail"]
+            cite, _ = text.locate(find)
+            leg["sail"] = {"why": why, "ref": cite}
             refs.append(cite)
-            if st is not None:
-                total_st += st
-                have_st = True
-            if pa is not None:
-                total_pa += pa
-                have_pa = True
-            elif st is not None:
-                partial = True
+        elif "sail" in spec:
+            raise SystemExit(f"{b['id']}: sail given on a march leg")
+        if spec.get("also_by_sea"):
+            who, find = spec["also_by_sea"]
+            cite, _ = text.locate(find)
+            leg["also_by_sea"] = {"who": who, "ref": cite}
+            refs.append(cite)
         if have_st:
             leg["stathmoi"] = total_st
         if have_pa:
-            # a count that covers only some of the leg's stages is not a total: the
-            # figures keep it, the leg's own field stays empty and says why
             if partial:
                 leg["parasangs_partial"] = total_pa
             else:
                 leg["parasangs"] = total_pa
-        if spec.get("covers"):
-            c0, c1 = spec["covers"]
-            if c1 != b["route_sequence"] or not 1 <= c0 < c1:
-                raise SystemExit(f"{b['id']}: covers {spec['covers']} must end at this stage ({b['route_sequence']})")
-            leg["covers"] = [c0, c1]
-        if spec.get("halt"):
-            find, days = spec["halt"]
-            cite, sentence = text.locate(find)
-            leg["halt_days"] = days
-            leg["halt_ref"] = cite
-            refs.append(cite)
-        for paraphrase, find in spec.get("clues", []):
-            cite, _ = text.locate(find)
-            leg["clues"].append({"text": paraphrase, "ref": cite})
-            refs.append(cite)
-        for c in spec.get("constraints", []):
-            c = dict(c)
-            if c["kind"] not in CONSTRAINT_KINDS:
-                raise SystemExit(f"{b['id']}: unknown constraint kind {c['kind']}")
-            if not 0 <= c["clue"] < len(leg["clues"]):
-                raise SystemExit(f"{b['id']}: constraint cites clue {c['clue']} which does not exist")
-            c["ref"] = leg["clues"][c["clue"]]["ref"]
-            leg["constraints"].append(c)
-        if spec.get("attested") is not None:
-            leg["attested"] = spec["attested"]
-            if not 0 <= spec["attested"] < len(leg["clues"]):
-                raise SystemExit(f"{b['id']}: attested cites clue {spec['attested']} which does not exist")
+        if not leg["halts_within"]:
+            del leg["halts_within"]
         seen = set()
         leg["refs"] = [r for r in refs if not (r in seen or seen.add(r))]
         legs.append(leg)
-    extra = set(LEGS) - {l["to"] for l in legs}
+    point_ids = {b["id"] for _, b, _ in common.legs_between(places)}
+    region_ids = {r["id"] for r in common.region_stages(places)}
+    extra = set(LEGS) - point_ids - region_ids
     if extra:
-        raise SystemExit(f"LEGS has entries for stages that are not a leg's end: {sorted(extra)}")
-    return legs, by_seq
+        raise SystemExit(f"LEGS has entries for stages that are not a leg's end or a region: {sorted(extra)}")
+    extra = set(REGIONS) - region_ids
+    if extra:
+        raise SystemExit(f"REGIONS has entries that are not region stages: {sorted(extra)}")
+    return legs
 
 
 def main():
@@ -711,7 +930,7 @@ def main():
     args = ap.parse_args()
     ctx = common.load_context()
     text = Text(ctx)
-    legs, by_seq = build(ctx, text)
+    legs = build(ctx, text)
     if text.errors:
         for e in text.errors:
             print(e, file=sys.stderr)
@@ -719,33 +938,48 @@ def main():
     n_fig = sum(len(l["figures"]) for l in legs)
     n_par = sum(1 for l in legs if l["parasangs"] is not None)
     n_st = sum(1 for l in legs if l["stathmoi"] is not None)
+    through = [t for l in legs for t in l["through"]]
+    by_kind = {k: sum(1 for t in through if t["extent"]["kind"] == k) for k in EXTENT_KINDS}
+    by_shape = {k: sum(1 for t in through if t["extent"].get("shape") == k) for k in ("disc", "corridor", "polygon")}
     if args.report:
         for l in legs:
-            cov = f" covers {l['covers']}" if l.get("covers") else ""
-            print(f"{l['n']:2d} {l['from']} -> {l['to']} [{l['mode']}] stathmoi {l['stathmoi']} parasangs {l['parasangs']}{cov} halt {l['halt_days']} refs {l['refs']}")
+            thr = (" through " + ", ".join(f"{t['id']} [{t['extent']['kind']}{'/' + t['extent']['shape'] if t['extent'].get('shape') else ''}{', excursion' if t.get('excursion') else ''}]" for t in l["through"])) if l["through"] else ""
+            print(f"{l['n']:2d} {l['from']}({l['from_seq']}) -> {l['to']}({l['to_seq']}) [{l['mode']}]{thr} stathmoi {l['stathmoi']} parasangs {l['parasangs']} halt {l['halt_days']}")
             for f in l["figures"]:
-                print(f"      figure: {f['stathmoi']} stages, {f['parasangs']} parasangs ({f['ref']}) <- {f['read'][:70]}")
+                print(f"      figure: {f['stathmoi']} stages, {f['parasangs']} parasangs span {f['span']} ({f['ref']}) <- {f['read'][:70]}")
             for c in l["clues"]:
                 print(f"      clue ({c['ref']}): {c['text']}")
             for c in l["constraints"]:
                 print(f"      constraint: {c}")
+            if l.get("sail"):
+                print(f"      sail: {l['sail']}")
+            if l.get("also_by_sea"):
+                print(f"      also by sea: {l['also_by_sea']}")
         print(f"{len(legs)} legs, {n_fig} figures, {n_st} with a stage count, {n_par} with parasangs, "
-              f"{sum(1 for l in legs if l['mode'] == 'sail')} sail, {sum(1 for l in legs if l['mode'] == 'mixed')} mixed, "
-              f"{sum(1 for l in legs if l.get('zero_length'))} zero-length")
+              f"{sum(1 for l in legs if l['mode'] == 'sail')} sail, {sum(1 for l in legs if l.get('also_by_sea'))} with a detachment by sea, "
+              f"{sum(1 for l in legs if l.get('zero_length'))} zero-length; {len(through)} regions passed: {by_kind}, shapes {by_shape}")
         return 0
     doc = {
         "meta": {
-            "title": "The legs of the march: what Xenophon says between each pair of stages",
+            "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
             "seeded_by": "scripts/seed_legs.py",
             "seeded": datetime.date.today().isoformat(),
             "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
-            "rule": "one leg per consecutive pair of route_sequence stages; a figure spanning several legs is recorded on the leg ending where it ends, with covers [first, last]; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows",
+            "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
             "modes": MODES,
+            "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a detachment's voyage is also_by_sea; a march path never touches water",
             "constraints": CONSTRAINT_KINDS,
+            "extents": EXTENT_KINDS,
             "parasang": "a diagnostic, not a target: Herodotus' parasang is 30 stadia, about 5.3 km; Paradeisopoulos (GRBS 54, 2014) reads Xenophon's as also an hour's march of about 3 km on rough ground",
-            "counts": {"legs": len(legs), "figures": n_fig, "with_stathmoi": n_st, "with_parasangs": n_par,
+            "changes_from_wave8": DROPPED,
+            "counts": {"legs": len(legs), "point_stages": len(common.point_stages(ctx.places["places"])), "region_stages": len(common.region_stages(ctx.places["places"])),
+                       "regions_passed": len(through), "extents_by_kind": by_kind, "argued_extents_by_shape": by_shape,
+                       "excursions": sum(1 for t in through if t.get("excursion")),
+                       "figures": n_fig, "with_stathmoi": n_st, "with_parasangs": n_par,
                        "stathmoi_total": sum(l["stathmoi"] or 0 for l in legs), "parasangs_total": sum(l["parasangs"] or 0 for l in legs),
                        "modes": {m: sum(1 for l in legs if l["mode"] == m) for m in MODES},
+                       "sail_why": {w: sum(1 for l in legs if l.get("sail", {}).get("why") == w) for w in ("cited", "must have been")},
+                       "also_by_sea": sum(1 for l in legs if l.get("also_by_sea")),
                        "zero_length": sum(1 for l in legs if l.get("zero_length")),
                        "clues": sum(len(l["clues"]) for l in legs), "constraints": sum(len(l["constraints"]) for l in legs),
                        "attested": sum(1 for l in legs if l["attested"] is not None)},
@@ -754,9 +988,9 @@ def main():
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     c = doc["meta"]["counts"]
-    print(f"wrote {OUT.relative_to(common.ROOT)}: {c['legs']} legs, {c['figures']} figures, {c['with_parasangs']} legs with parasangs "
-          f"({c['parasangs_total']} in all), {c['with_stathmoi']} with a stage count, {c['clues']} clues, {c['constraints']} constraints, "
-          f"modes {c['modes']}, {c['zero_length']} zero-length")
+    print(f"wrote {OUT.relative_to(common.ROOT)}: {c['legs']} legs between {c['point_stages']} point stages, {c['regions_passed']} regions passed "
+          f"({c['extents_by_kind']}), {c['figures']} figures, {c['with_parasangs']} legs with parasangs ({c['parasangs_total']} in all), "
+          f"{c['clues']} clues, {c['constraints']} constraints, modes {c['modes']}, {c['also_by_sea']} with a detachment by sea, {c['zero_length']} zero-length")
     return 0
 
 

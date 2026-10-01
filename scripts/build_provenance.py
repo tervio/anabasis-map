@@ -12,6 +12,7 @@ Importable (build(ctx) returns the page) and runnable on its own:
 """
 
 import collections
+import re
 import sys
 
 import build_svg
@@ -138,6 +139,24 @@ def build(ctx):
         f'<li><span class="off">·</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
         for p in places if p.get("context"))
 
+    route_marks = {m["id"]: m for m in ctx.route["stages"]} if ctx.route else {}
+    seq_of = {q["id"]: q["route_sequence"] for q in places if q.get("route_sequence")}
+    leg_reaching = {}
+    through_of = {}
+    if ctx.route:
+        for lg in ctx.route["legs"]:
+            for sq in range(seq_of[lg["from"]] + 1, seq_of[lg["to"]] + 1):
+                leg_reaching[sq] = lg
+    if ctx.legs:
+        for lg in ctx.legs["legs"]:
+            for t in lg.get("through", []):
+                through_of[t["id"]] = t
+    recon_by_stage = {}
+    src_names = source_names(ctx)
+    if ctx.reconstructions:
+        for w in ctx.reconstructions["waypoints"] + ctx.reconstructions.get("notes", []):
+            if w.get("stage"):
+                recon_by_stage.setdefault(w["stage"], []).append(w)
     body = []
     first_ctx = True
     for p in places:
@@ -159,6 +178,28 @@ def build(ctx):
         h.append(f'<p class="sub">{esc(sub)}</p>')
         h.append('<div class="cols"><dl>')
         h.append(f'<dt>Our point</dt><dd>{fmt_coord(p["lat"], p["lon"])} · {CONF[p["coord_confidence"]]} ({p["coord_confidence"]})</dd>')
+        if p.get("route_sequence") and ctx.route:
+            mk = route_marks.get(p["id"])
+            if common.stage_kind(p) == "region":
+                where = f' · marker on the line at {fmt_coord(mk["point"][1], mk["point"][0])}' if mk and mk.get("point") else ""
+                note = f' {esc(mk["note"])}.' if mk and mk.get("note") else ""
+                thr = through_of.get(p["id"])
+                ext = f' Extent used: {extent_words(thr["extent"])}. {esc(thr["note"])}' if thr else ""
+                h.append(f'<dt>Stage</dt><dd>a region the march passed through, not a point it reached: the line enters its extent on leg {mk.get("leg")}{where}.{note}{ext} '
+                         "The coordinates above are the label's position and never an endpoint of the inference.</dd>")
+            lg = leg_reaching.get(p["route_sequence"])
+            if lg:
+                h.append(f'<dt>The line</dt><dd>leg {lg["n"]} <a href="#leg-{lg["n"]}">{esc(lg["from"].replace("_", " "))} → {esc(lg["to"].replace("_", " "))}</a> ({lg["mode"]}, {lg["confidence"]}): {esc(lg.get("sentence", ""))}</dd>')
+        rw = recon_by_stage.get(p["id"], [])
+        if rw:
+            items = []
+            for w in rw:
+                if "lat" in w:
+                    items.append(f'{esc(src_names.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["what"])}, {esc(w.get("identification") or "")} '
+                                 f'({fmt_coord(w["lat"], w["lon"])}, {w.get("km_from_our_point", 0):.0f} km from our point). {esc(w["paraphrase"])}')
+                else:
+                    items.append(f'{esc(src_names.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["paraphrase"])} (no coordinate: {esc(w["why_no_waypoint"])})')
+            h.append('<dt>Reconstructions</dt><dd>' + "<br>".join(items) + '</dd>')
         if common.is_people(p):
             prom = common.prominence(p)
             h.append(f'<dt>Prominence</dt><dd>{"met on the march, on its own ground" if prom == "encountered" else "only mentioned"}'
@@ -359,8 +400,9 @@ if __name__ == "__main__":
 
 
 def march_section(ctx):
-    """The line of march (Wave 8): per leg, the numbers and a sentence of reasoning,
-    linking the passages, from data/route.json and data/legs.json."""
+    """The line of march (Waves 8-9): per leg, the numbers and a sentence of reasoning,
+    the regions passed and their markers, the reconstructions considered, linking the
+    passages, from data/route.json, data/legs.json and data/reconstructions.json."""
     if not ctx.route or not ctx.legs:
         return ""
     cross = getattr(ctx, "cross_links", False)
@@ -368,19 +410,25 @@ def march_section(ctx):
     c = meta["counts"]
     by_n = {l["n"]: l for l in ctx.legs["legs"]}
     by_id = ctx.by_id
-    conf_word = {"attested": "attested", "inferred": "inferred", "uncertain": "uncertain"}
+    marks = {m["id"]: m for m in ctx.route["stages"]}
+    recon_meta = ctx.reconstructions["meta"]["counts"] if ctx.reconstructions else {}
+    src_name = source_names(ctx)
     h = ['<h2 class="grp" id="march">The line of march</h2>',
-         f'<p class="grp">The brass line on both maps is no longer a chord between the stages but a path inferred leg by '
-         f'leg: {esc(meta["method"])}. Run {esc(meta["run"][:10])} in {meta["seconds"]} s; the parameters and the package '
+         f'<p class="grp">The brass line on both maps is the most likely route, inferred leg by leg between the point stages and drawn '
+         f'solid whatever its confidence; the uncertainty is said here and in each stage\'s entry, not in the line. '
+         f'The method: {esc(meta["method"])}. Run {esc(meta["run"][:10])} in {meta["seconds"]} s; the parameters and the package '
          f'versions are in <code>data/route.json</code>, the cost model and the per-leg table in <code>docs/DECISIONS.md</code>, '
-         f'and what the text says about each leg, cited, in <code>data/legs.json</code>. Nothing here moves a point: '
-         f'where the inference argues against one, that is a number below, not a change.</p>',
+         f'what the text says about each leg, cited, in <code>data/legs.json</code>, and what the researchers identify, cited, in '
+         f'<code>data/reconstructions.json</code>. Nothing here moves a point: where the inference or a researcher argues against one, '
+         f'that is a number below, not a change.</p>',
          '<div class="summary">',
-         f'<span><b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
-         f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain</span>',
-         f'<span><b>{c["by_mode"]["sail"]}</b> by sea, <b>{c["by_mode"]["mixed"]}</b> partly by sea</span>',
-         f'<span>the Roman-road attractor moved <b>{c["moved_by_roads"]}</b> of {c["compared_with_and_without_roads"]} paths by more than {meta["parameters"]["moved_km"]} km</span>',
-         f'<span><b>{c["parasang_flagged"]}</b> of {c["with_parasang_diagnostic"]} parasang counts outside {meta["parameters"]["parasang_flag_range_km"][0]}–{meta["parameters"]["parasang_flag_range_km"][1]} km a parasang</span>',
+         f'<span><b>{c["stages_by_kind"]["point"]}</b> point stages and <b>{c["stages_by_kind"]["region"]}</b> regions passed through; <b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
+         f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain, all drawn solid</span>',
+         f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea, each cited; <b>{c["with_detachment_by_sea"]}</b> marches with a detachment by sea</span>',
+         f'<span>the Roman-road attractor moved <b>{c["moved_by_roads"]}</b> of {c["land_legs_compared"]} land paths by more than {meta["parameters"]["moved_km"]} km; '
+         f'the reconstructions moved <b>{c["moved_by_reconstructions"]}</b> of the {c["land_legs_with_waypoints"]} with a waypoint in reach</span>',
+         f'<span><b>{recon_meta.get("waypoints", 0)}</b> cited waypoints from {recon_meta.get("sources", 0)} sources, {c["waypoints_in_a_window"]} of them within a leg\'s window</span>',
+         f'<span><b>{c["parasang_figures_flagged"]}</b> of {c["parasang_figures"]} parasang counts outside {meta["parameters"]["parasang_flag_range_km"][0]}–{meta["parameters"]["parasang_flag_range_km"][1]} km a parasang</span>',
          '</div>',
          '<ul class="legs">']
     for l in ctx.route["legs"]:
@@ -388,49 +436,73 @@ def march_section(ctx):
         d = l["diagnostics"]
         a, b = by_id[l["from"]], by_id[l["to"]]
         link = (lambda p: f'<a href="#{p["id"]}">{esc(p["name"])}</a>')
+        through = ""
+        if leg["through"]:
+            parts = []
+            for t in leg["through"]:
+                r = by_id[t["id"]]
+                m = marks.get(t["id"], {})
+                mk = f', marker at {fmt_coord(m["point"][1], m["point"][0])}' if m.get("point") else ""
+                parts.append(f'{link(r)} ({"excursion; " if t.get("excursion") else ""}{extent_words(t["extent"])}{mk})')
+            through = ' <span class="c">through ' + "; ".join(parts) + "</span>"
         nums = []
         if d.get("zero_length"):
             nums.append("the two stages are one point")
         else:
             nums.append(f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km' + (f' (×{d["detour"]})' if d.get("detour") else ""))
-        if l["mode"] == "mixed" and d.get("sail_km") is not None:
-            nums.append(f'by sea {d["sail_km"]:.0f} km')
-        if leg["stathmoi"] or leg["parasangs"] or leg.get("parasangs_partial"):
+        if d.get("also_by_sea_km") is not None:
+            nums.append(f'the detachment by sea {d["also_by_sea_km"]:.0f} km')
+        for f in d.get("figures", []):
             fig = []
-            if leg["stathmoi"]:
-                fig.append(f'{leg["stathmoi"]} stage{"s" if leg["stathmoi"] != 1 else ""}')
-            if leg["parasangs"]:
-                fig.append(f'{leg["parasangs"]} parasangs')
-            elif leg.get("parasangs_partial"):
-                fig.append(f'{leg["parasangs_partial"]} parasangs over part of them')
-            if leg.get("covers"):
-                fig.append(f'over stages {leg["covers"][0]}–{leg["covers"][1]}')
-            nums.append("Xenophon: " + ", ".join(fig))
-        if d.get("km_per_parasang") is not None:
-            flag = ' <span class="flag">outside 4.5–6.5</span>' if d.get("parasang_flag") else ""
-            nums.append(f'{d["km_per_parasang"]:.1f} km a parasang{flag}')
-        elif d.get("km_per_stathmos") is not None and leg["stathmoi"]:
-            nums.append(f'{d["km_per_stathmos"]:.0f} km a stage')
-        if d.get("moved_max_km") is not None:
-            nums.append(f'roads moved the path by up to {d["moved_max_km"]:.1f} km' if d.get("moved") else "roads did not move the path")
+            if f.get("stathmoi"):
+                fig.append(f'{f["stathmoi"]} stage{"s" if f["stathmoi"] != 1 else ""}')
+            if f.get("parasangs"):
+                fig.append(f'{f["parasangs"]} parasangs' + (" over part of them" if f.get("parasangs_partial") else ""))
+            span = f'stages {f["span"][0]}–{f["span"][1]}' if f["span"] != [leg["from_seq"], leg["to_seq"]] else "this leg"
+            txt = "Xenophon: " + ", ".join(fig) + f" over {span} ({f['span_km']:.0f} km)"
+            if f.get("km_per_parasang") is not None:
+                txt += f': {f["km_per_parasang"]:.1f} km a parasang' + (' <span class="flag">outside 4.5–6.5</span>' if f.get("parasang_flag") else "")
+            elif f.get("km_per_stathmos") is not None:
+                txt += f': {f["km_per_stathmos"]:.0f} km a stage'
+            nums.append(txt)
+        runs = d.get("runs", {})
+        if runs.get("no_roads"):
+            nr = runs["no_roads"]
+            nums.append(f'roads moved the path by up to {nr["moved_max_km"]:.1f} km' if nr.get("moved") else "roads did not move the path")
             nums.append(f'{d["road_share"] * 100:.0f}% on a road')
+        if d.get("reconstruction_waypoints_used"):
+            nrc = runs.get("no_reconstructions", {})
+            nums.append(f'the reconstructions moved the path by up to {nrc["moved_max_km"]:.1f} km' if nrc.get("moved") else "the reconstructions did not move the path")
         if leg["halt_days"]:
             nums.append(f'{leg["halt_days"]} day{"s" if leg["halt_days"] != 1 else ""} halted at {esc(b["name"])}')
-        why = []
-        if l["confidence"] == "attested":
-            why.append(f'The text gives the way: {esc(l["attested_by"]["text"])} ({l["attested_by"]["ref"]}).')
-        elif l["confidence"] == "uncertain":
-            why.append(f'Uncertain because {esc(l["why_uncertain"])}.')
-        else:
-            why.append("The least-cost path meets no contradiction in the text.")
+        for hw in leg.get("halts_within", []):
+            nums.append(f'{hw["days"]} days halted among the {esc(by_id[hw["stage"]]["name"])}')
+        why = [esc(l.get("sentence", ""))]
+        if l["mode"] == "sail":
+            sw = leg["sail"]
+            why.append("By sea because " + ("the text says so" if sw["why"] == "cited" else "no land path joins the stages: it must have been") + f' ({sw["ref"]}).')
+        if leg.get("also_by_sea"):
+            why.append(f'Also by sea: {esc(leg["also_by_sea"]["who"])} ({leg["also_by_sea"]["ref"]}).')
         if d.get("constraints_applied"):
             why.append("Constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]) + ".")
         if d.get("constraints_dropped"):
             why.append("Dropped: " + "; ".join(esc(x) for x in d["constraints_dropped"]) + ".")
-        if d.get("unreachable") or d.get("sail_unreachable"):
-            why.append(esc(d.get("note") or d.get("sail_note")) + ".")
+        if d.get("endpoint_snapped_km"):
+            why.append("A stage in the sea on the mask, routed from the nearest land cell: " + "; ".join(f'{esc((a if k == "from" else b)["name"])} {v} km' for k, v in d["endpoint_snapped_km"].items()) + "; the point is not moved.")
+        if d.get("unroutable") or d.get("sail_unroutable"):
+            why.append(esc(d.get("note")) + ".")
+        wps = d.get("reconstruction_waypoints", [])
+        if wps:
+            items = []
+            for w in wps:
+                where = "" if w["in_window"] else f', {w["km_from_nearest_endpoint"]:.0f} km from the leg and out of reach'
+                ours = f', {w["km_from_our_point"]:.0f} km from our point' if w.get("km_from_our_point") is not None and w.get("stage") else ""
+                items.append(f'{esc(src_name.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["what"])}, {esc(w.get("identification") or "")}{ours}{where}')
+            why.append(f'Reconstructions considered ({d.get("reconstruction_waypoints_used", 0)} within the window, attracting): ' + "; ".join(items) + ".")
         for n in leg.get("notes", []):
             why.append(esc(n))
+        for t in leg["through"]:
+            why.append(f'{esc(by_id[t["id"]]["name"])}: {esc(t["note"])}')
         refs = ""
         if leg["refs"]:
             if cross:
@@ -439,14 +511,38 @@ def march_section(ctx):
                 refs = " · ".join(esc(r) for r in leg["refs"])
         clues = "; ".join(esc(x["text"]) for x in leg["clues"])
         h.append(f'<li id="leg-{l["n"]}"><p class="hd"><span class="n">{l["n"]}</span><b>{link(a)} → {link(b)}</b>'
-                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{l["mode"]}, {conf_word[l["confidence"]]}</span></p>'
+                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{l["mode"]}, {l["confidence"]}</span>{through}</p>'
                  f'<p class="nums">{" · ".join(nums)}</p>'
                  f'<p class="why">{" ".join(why)}</p>'
                  + (f'<p class="refs">In the text: {refs}. {clues}.</p>' if refs else ""))
         h.append("</li>")
     h.append("</ul>")
-    h.append('<p class="grp">Marsh, desert going, season and snow are not modelled, and nothing from a commentary enters the '
-             'inference; the roads are those of c. AD 150, five centuries after the march, which is why every leg is run with '
-             'and without them. Parasangs are a diagnostic, not a target: Herodotus\' parasang is 30 stadia, about 5.3 km, and '
+    h.append('<p class="grp">Marsh, desert going, season and snow are not modelled; the roads are those of c. AD 150, five centuries '
+             'after the march, and the reconstructions are what their authors could read and walk, which is why every leg is run with '
+             'and without each. A march never crosses water; a leg is by sea only where the text says so or no land path exists. '
+             'Parasangs are a diagnostic, not a target: Herodotus\' parasang is 30 stadia, about 5.3 km, and '
              'a low figure may be an hour\'s march on rough ground (Paradeisopoulos 2014) rather than an error.</p>')
     return "\n".join(h)
+
+
+def extent_words(ext):
+    """One phrase for a region's extent (data/legs.json through[].extent)."""
+    if ext["kind"] == "polygon":
+        return "the areas.json polygon"
+    if ext["kind"] == "unknown":
+        return "extent unknown, constrains nothing"
+    if ext.get("shape") == "disc":
+        return f"an argued disc of {ext['radius_km']} km about the label"
+    if ext.get("shape") == "corridor":
+        return f"an argued corridor within {ext['max_km']} km of {'the coast' if ext.get('coast') else 'the ' + ext.get('river', '').replace('_river', '').replace('_', ' ')}"
+    return "an argued polygon"
+
+
+def source_names(ctx):
+    """'Ainsworth 1844' from a source's citation."""
+    out = {}
+    for s in (ctx.reconstructions or {}).get("sources", []):
+        author = s["citation"].split(",")[0]
+        year = re.search(r"\((\d{4})\)", s["citation"])
+        out[s["id"]] = f"{author} {year.group(1) if year else ''}".strip()
+    return out

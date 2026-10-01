@@ -1,0 +1,2623 @@
+{
+  "meta": {
+    "title": "What researchers have argued about the places the army passed: cited waypoints, used as attractors by the inference",
+    "compiled": "2026-10-01",
+    "edited_by": "hand, from the sources listed, each of which can be read from data/raw/; never seeded over",
+    "rule": "a waypoint is an author's identification that can be given a coordinate from the author's own figures (coord_method author), a modern or ancient name looked up in Natural Earth populated places or Pleiades (gazetteer), or a public-domain map georeferenced as in Wave 6 (georeferenced); an identification without a coordinate is a note; an author's drawn line on a copyrighted map is never traced; a recollection without a page is never a waypoint. In the inference a waypoint attracts and never forces: the text constrains, the scholars attract, the terrain decides",
+    "coord_methods": {
+      "author": "the author's own figures: a coordinate, or a distance and direction from a named place, or a point on a river he names",
+      "gazetteer": "a name the author gives looked up in Natural Earth 10m populated places (v5.1.2) or Pleiades (representative point), or a confluence read off HydroRIVERS",
+      "georeferenced": "a public-domain map georeferenced with its residuals (none yet)"
+    },
+    "pages": "a page like '22-28' means the OCR lost the running head between those pages and the passage lies within the range",
+    "fields": {
+      "stage": "the stage the author identifies (a region stage for a people or country)",
+      "leg": "[from, to] when the waypoint lies between stages",
+      "what": "what is identified",
+      "identification": "the author's identification in his words or spelling",
+      "paraphrase": "at most a sentence",
+      "km_from_our_point": "distance from the dataset's coordinate for a stage waypoint; recorded, never acted on",
+      "note": "disagreements and how the coordinate was chosen"
+    },
+    "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
+    "counts": {
+      "sources": 4,
+      "waypoints": 114,
+      "notes": 88,
+      "waypoints_by_source": {
+        "ainsworth1844": 51,
+        "rennell1816": 41,
+        "paradeisopoulos2013": 22,
+        "paradeisopoulos2014": 0
+      },
+      "notes_by_source": {
+        "ainsworth1844": 29,
+        "rennell1816": 44,
+        "paradeisopoulos2013": 10,
+        "paradeisopoulos2014": 5
+      },
+      "by_coord_method": {
+        "author": 20,
+        "gazetteer": 94,
+        "georeferenced": 0
+      },
+      "stage_waypoints": 99,
+      "leg_waypoints": 15,
+      "stages_with_a_waypoint": 62,
+      "within_15_km_of_our_point": 58,
+      "beyond_50_km_of_our_point": 24
+    }
+  },
+  "sources": [
+    {
+      "id": "ainsworth1844",
+      "citation": "W. F. Ainsworth, Travels in the Track of the Ten Thousand Greeks (London 1844)",
+      "licence": "public domain",
+      "file": "data/raw/ainsworth_1844_travels_archive_ocr.txt",
+      "read": "the archive.org OCR text of the Google scan (travelsintrackt00ainsgoog); pages from the running heads, checked by hand where the OCR lost them; a page range means the head between was lost",
+      "note": "walked the route himself from Cilicia to Trebizond with the Euphrates Expedition and after it; depends on Hamilton for western Asia Minor and the Pontus"
+    },
+    {
+      "id": "rennell1816",
+      "citation": "J. Rennell, Illustrations (chiefly geographical) of the History of the Expedition of Cyrus (London 1816)",
+      "licence": "public domain",
+      "file": "data/raw/rennell_1816_illustrations_archive_ocr.txt",
+      "read": "the archive.org OCR text of the Bayerische Staatsbibliothek scan (10216448bsb); pages from the running heads; a page range means the head between was lost",
+      "note": "the first reconstruction, from travellers' itineraries and distances in geographical miles (60 to a degree); his own positions are given as distances and bearings, rarely as coordinates"
+    },
+    {
+      "id": "paradeisopoulos2013",
+      "citation": "I. K. Paradeisopoulos, 'A Chronology Model for Xenophon's Anabasis', GRBS 53 (2013) 645-686",
+      "licence": "CC BY 3.0",
+      "file": "data/raw/paradeisopoulos_2013_grbs.pdf",
+      "read": "the PDF, pages as printed",
+      "note": "argues from Diodorus for an eastward loop along the Araxes to Gyumri; gives kilometres between his identifications"
+    },
+    {
+      "id": "paradeisopoulos2014",
+      "citation": "I. K. Paradeisopoulos, 'Route and Parasangs in Xenophon's Anabasis', GRBS 54 (2014) 220-254",
+      "licence": "CC BY 3.0",
+      "file": "data/raw/paradeisopoulos_2014_grbs.pdf",
+      "read": "the PDF, pages as printed",
+      "note": "the retreat's Euphrates as the Karasu, the Chalybes as the Khaldians north of the Araxes, three alternative lines to the Harpasus"
+    }
+  ],
+  "waypoints": [
+    {
+      "source": "ainsworth1844",
+      "what": "the crossing of the Maeander",
+      "stage": "maeander_river",
+      "identification": "the Maeander above the Lycus junction, below Tripolis (Yenice)",
+      "lat": 38.0505,
+      "lon": 28.9609,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 639152 Tripolis ad Maeandrum/Apollonia ad Maeandrum/Antoniopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "13",
+      "paraphrase": "The Maeander was crossed above the junction of the Lycus, immediately below Tripolis.",
+      "km_from_our_point": 1.0
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Colossae",
+      "stage": "colossae",
+      "identification": "Chonos (Honaz)",
+      "lat": 37.7868,
+      "lon": 29.2599,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 638811 Colossae, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "15",
+      "paraphrase": "Colossae is the ruins at the junction of three streams by Chonos (Honaz).",
+      "km_from_our_point": 0.5
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Celaenae",
+      "stage": "celaenae",
+      "identification": "Deenair (Dinar)",
+      "lat": 38.0701,
+      "lon": 30.1716,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 638751 Apamea/Kelainai/Kibotos, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "22",
+      "paraphrase": "Celaenae lay beside Deenair (Apamea Cibotus), at the sources of the Maeander and the Marsyas.",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the plain of the Cayster",
+      "stage": "caystru_pedion",
+      "identification": "the plain of Surmeneh near Docimium (Iscehisar)",
+      "lat": 38.8624,
+      "lon": 30.7522,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 609366 Dokimeion, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "27",
+      "paraphrase": "The Cayster plain is the high arid upland of Surmeneh near Docimium and the Synnada quarries.",
+      "note": "the coordinate is Pleiades' Dokimeion, the one named point of the plain in a gazetteer",
+      "km_from_our_point": 32.0
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Iconium",
+      "stage": "iconium",
+      "identification": "Koniyah (Konya)",
+      "lat": 37.8725,
+      "lon": 32.4923,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648647 Iconium/Claudiconium, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "27",
+      "paraphrase": "Iconium is Koniyah.",
+      "km_from_our_point": 0.2
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Dana",
+      "stage": "dana",
+      "identification": "Kiz Hisar (Kemerhisar), Tyana",
+      "lat": 37.8232,
+      "lon": 34.5722,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648801 Tyana/Col. Aurelia Antoniniana, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "43",
+      "paraphrase": "Dana is Kiz Hisar, a village on a low mound in the plain, the site of Tyana.",
+      "km_from_our_point": 3.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Cilician Gates",
+      "stage": "cilician_gates",
+      "identification": "the Golek Boghaz (Gulek Bogazi)",
+      "lat": 37.2851,
+      "lon": 34.7862,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648670 Kilikiai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "44",
+      "paraphrase": "The Cilician Gates are the Golek Boghaz.",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the crossing of the Psarus (Sarus)",
+      "stage": "psarus_river",
+      "identification": "the Seihun at Adanah (Adana)",
+      "lat": 36.995,
+      "lon": 35.3325,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648548 Adana/Antiochia ad Sarum, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "51",
+      "paraphrase": "The Sarus (Seihun) was crossed at the bridge of Adanah, where he measured it at 325 feet.",
+      "km_from_our_point": 1.2
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the crossing of the Pyramus",
+      "stage": "pyramus_river",
+      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karatas)",
+      "lat": 36.545,
+      "lon": 35.3455,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648701 Magarsa/Antiochia ad Pyramum, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "53",
+      "paraphrase": "The Pyramus (Jeihun) was crossed not at Misis but in its lower, more fordable reaches when its mouth was at Kara-tash.",
+      "note": "disagrees with the dataset's Misis crossing; the coordinate is Pleiades' Magarsa on the Karatas peninsula",
+      "km_from_our_point": 51.7
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Issus",
+      "stage": "issus",
+      "identification": "north of the Deli Cay, near Dortyol",
+      "lat": 36.8537,
+      "lon": 36.157,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658490 Issus/Nikopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "53",
+      "paraphrase": "Issus lay fifteen geographical miles north of Merkez, a little north of the Pinarus (Deli-chai).",
+      "km_from_our_point": 4.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Gates of Cilicia and Syria",
+      "stage": "syrian_gates",
+      "identification": "the walls at the Merkez-su (Jonah's Pillars, Sariseki)",
+      "lat": 36.6583,
+      "lon": 36.2279,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658508 Kilikiai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "59",
+      "paraphrase": "The two walls of the Gates stand on the shore at the Merkez-su, 600 yards apart, Xenophon's three stadia.",
+      "note": "agrees with Rennell against the Belen reading; the coordinate is Pleiades' coastal Kilikiai Pylai",
+      "km_from_our_point": 6.9
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Carsus",
+      "stage": "carsus_river",
+      "identification": "the Merkez-su at the walls",
+      "lat": 36.6583,
+      "lon": 36.2279,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658508 Kilikiai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "58",
+      "paraphrase": "The Carsus is the Merkez-su, Pliny's Andricus, kept in one stream by the ancients between the two walls.",
+      "km_from_our_point": 7.4
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the crossing of the Amanus",
+      "leg": [
+        "myriandus",
+        "chalus_river"
+      ],
+      "identification": "the Beilan (Belen) pass",
+      "lat": 36.4795,
+      "lon": 36.232,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658608 Syriai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "60-61",
+      "paraphrase": "The Amanus was crossed by the narrow pass of Beilan, Pliny's Bomitae, descending by Pagrae."
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Dardas and the palace of Belesys",
+      "stage": "dardas_river",
+      "identification": "Ba'lis (Barbalissus)",
+      "lat": 36.0225,
+      "lon": 38.1194,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth's table of positions, p. 237: Ba'lis 36 1 21 N, 38 7 10 E (Murphy)"
+      },
+      "page": "66",
+      "paraphrase": "The Dardas is an ancient canal taken from the Euphrates at Ba'lis, about a hundred feet wide, and Belesys' palace is Ba'lis (Barbalissus).",
+      "note": "disagrees with the dataset's Dardas 55 km to the north-east",
+      "km_from_our_point": 53.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Thapsacus",
+      "stage": "thapsacus",
+      "identification": "the ford of the Bedwins at Suriyeh (Sura)",
+      "lat": 35.8974,
+      "lon": 38.7795,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 668376 Soura, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "69",
+      "paraphrase": "Thapsacus is the ford of the Anezeh or Bedwins, forty-five miles below Balis, 800 yards wide with a paved causeway on both banks, at Suriyeh (Sura); Deir is rejected.",
+      "note": "disagrees with the dataset's Dibsi Faraj, 25 km upstream",
+      "km_from_our_point": 20.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Araxes",
+      "stage": "araxes_river_syria",
+      "identification": "the Khabur at its mouth",
+      "lat": 35.1566,
+      "lon": 40.43,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893974 Circesium/Qarquza/Habora/Phaliga?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "74",
+      "paraphrase": "The Araxes is the Khabur, 150 miles from Thapsacus by the Euphrates Expedition's survey.",
+      "km_from_our_point": 1.7
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Corsote",
+      "stage": "corsote",
+      "identification": "Irzah (Irzi) or Werdi",
+      "lat": 34.4844,
+      "lon": 40.9875,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth's table of positions, p. 237: Werdi or Irzah 34 29 4 N, 40 59 15 E (Murphy)"
+      },
+      "page": "78",
+      "paraphrase": "Corsote is Irzah or Werdi, ruin-bearing cliffs 110 miles by river below the Khabur.",
+      "km_from_our_point": 7.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Mascas",
+      "stage": "mascas_river",
+      "identification": "a channel of the Euphrates at Irzah",
+      "lat": 34.4844,
+      "lon": 40.9875,
+      "coord_method": {
+        "method": "author",
+        "detail": "as for Corsote: Ainsworth's position of Werdi or Irzah, p. 237"
+      },
+      "page": "78",
+      "paraphrase": "The Mascas is a channel of the Euphrates drawn off at a northerly point and returning by three mouths, which rings Irzah.",
+      "km_from_our_point": 7.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Charmande",
+      "leg": [
+        "corsote",
+        "pylae"
+      ],
+      "identification": "Hit",
+      "lat": 33.6356,
+      "lon": 42.8708,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth's table of positions, p. 237: Hit 33 38 8 N, 42 52 15 E (Murphy)"
+      },
+      "page": "84",
+      "paraphrase": "Charmande, across the river, is the modern Hit.",
+      "note": "on the right bank; the army marched the left"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Pylae",
+      "stage": "pylae",
+      "identification": "fourteen miles above Felujah (Falluja)",
+      "lat": 33.394,
+      "lon": 43.5985,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth: fourteen miles north of Felujah, Felujah being 33 21 9 N, 43 48 22 E in his table (p. 237) (placed 22.5 km along the HydroRIVERS euphrates stem of data/geo.json)"
+      },
+      "page": "81",
+      "paraphrase": "The Pylae are fourteen miles north of Felujah, where the hilly country ceases and the alluvial plain of Babylonia begins.",
+      "note": "disagrees with Rennell and Paradeisopoulos, who put them below Hit, 50 km upstream",
+      "km_from_our_point": 21.9
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Sittace",
+      "stage": "sittace",
+      "identification": "near Akbara (Ukbara)",
+      "lat": 33.8728,
+      "lon": 44.508,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893968 [Buzurg Shapur]/[Ukbara], the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "111",
+      "paraphrase": "The Greeks reached the Tigris near Akbara on its old bed; Sittace lay there.",
+      "note": "disagrees with the dataset's Sittace 75 km to the south",
+      "km_from_our_point": 75.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Opis",
+      "stage": "opis",
+      "identification": "the Adhem (Adhaim) confluence",
+      "lat": 34.002,
+      "lon": 44.294,
+      "coord_method": {
+        "method": "author",
+        "detail": "the confluence of the Adhaim with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz) (the 44 m3/s reach joining the 1108 m3/s Tigris)"
+      },
+      "page": "115",
+      "paraphrase": "Opis is the ruins at the confluence of the Tigris and the Adhem, after Ross and Lynch.",
+      "note": "disagrees with the dataset's Opis 45 km to the south",
+      "km_from_our_point": 43.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Caenae",
+      "stage": "caenae",
+      "identification": "Senn (al-Sinn)",
+      "lat": 35.2252,
+      "lon": 43.4194,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 894088 Shjara/[al-Sinn?], the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "118",
+      "paraphrase": "Caenae is the mounds and ruins called Senn, with the canal Nahr Senn, opposite the Greeks.",
+      "note": "disagrees with the dataset's Caenae 90 km to the south; Senn stands at the Lesser Zab mouth",
+      "km_from_our_point": 91.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the ford of the Zapatas",
+      "stage": "zapatas_river",
+      "identification": "the Great Zab, forded above its mouth",
+      "lat": 35.99,
+      "lon": 43.344,
+      "coord_method": {
+        "method": "author",
+        "detail": "the confluence of the Great Zab with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz), where the Tigris' discharge steps from 822 to 981 m3/s"
+      },
+      "page": "119",
+      "paraphrase": "The Zapatas is the Great Zab; the ford is sought some forty miles up from the junction, probably at Kelek.",
+      "note": "the coordinate is the Great Zab's mouth, the ford itself (Kelek) being in no gazetteer; the dataset's Zapatas point and its drawn stem lie on the Lesser Zab, 80 km to the south",
+      "km_from_our_point": 86.2
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Larisa",
+      "stage": "larisa",
+      "identification": "Nimrud",
+      "lat": 36.1,
+      "lon": 43.3315,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 894019 Nimrud, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "137",
+      "paraphrase": "Larisa is the Assyrian ruins of Nimrud, Bochart's Resen; the pyramid is the ruined mound there.",
+      "km_from_our_point": 0.4
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Mespila",
+      "stage": "mespila",
+      "identification": "Nineveh",
+      "lat": 36.3608,
+      "lon": 43.1599,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 874621 Nineveh/Ninos, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "140",
+      "paraphrase": "Mespila is Nineveh opposite Mosul; the great uninhabited castle is the mound at the Turkoman village of Yarimja.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the halts up the Tigris to the mountains",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "Tel Keif, Zakhu (Zakho), Jezireh",
+      "lat": 37.1445,
+      "lon": 42.6872,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Zakho' (Iraq); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "148",
+      "paraphrase": "The marches ran by Tel Keif, the white hills of Cha Spi, Zakhu and the Chaldean villages to Jezireh.",
+      "note": "Zakho is the one of these in a gazetteer"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the entry into the Carduchian mountains",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "the pass above Fenik (Finik), where the Jebel Judi meets the Tigris",
+      "lat": 37.456,
+      "lon": 41.86,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth's table of positions, p. 237: Fe'nik 37 27 35 N (Ainsworth), no longitude printed (placed on the HydroRIVERS tigris stem of data/geo.json at that latitude)"
+      },
+      "page": "151-153",
+      "paraphrase": "The Greeks entered Kurdistan where the Jebel Judi comes down to the Tigris, by the pass above the castles of Fenik."
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the first Armenian village with the satrap's palace",
+      "stage": "armenia",
+      "identification": "Se'rt (Siirt)",
+      "lat": 37.944,
+      "lon": 41.933,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Siirt' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "171",
+      "paraphrase": "The first Armenian village with the palace, fifteen miles from the ford, corresponds to Se'rt.",
+      "km_from_our_point": 144.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Teleboas",
+      "stage": "teleboas_river",
+      "identification": "the Kara-su of Mush",
+      "lat": 38.749,
+      "lon": 41.4969,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Muş' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "172",
+      "paraphrase": "The Teleboas is the Kara-su, the great river of the plain and district of Mush.",
+      "km_from_our_point": 2.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Euphrates crossed near its sources",
+      "stage": "euphrates_sources",
+      "identification": "the Murad-su at Malazgirt",
+      "lat": 39.1461,
+      "lon": 42.5409,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 733857263 Malazgirt, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "176",
+      "paraphrase": "The Euphrates of Xenophon is the Murad-su, forded at or near Melasgerd (Malazgirt).",
+      "note": "disagrees with the dataset's point 110 km to the west; the coordinate is Pleiades' Malazgirt",
+      "km_from_our_point": 107.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "Erz-Rum (Erzurum)",
+      "lat": 39.9204,
+      "lon": 41.29,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Erzurum' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "186",
+      "paraphrase": "Gymnias is Erz-Rum, reached in four marches from the river of Kars; Gumri is rejected.",
+      "note": "disagrees with the dataset's Gymnias 90 km to the north-west",
+      "km_from_our_point": 98.5
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Macrones",
+      "stage": "macrones",
+      "identification": "the Coruh valley about Baiburt (Bayburt)",
+      "lat": 40.2569,
+      "lon": 40.2285,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857322 Sinoria/Baiberdon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "189",
+      "paraphrase": "The Macrones' boundary river is a minor stream from the Kop Tagh east of Baiburt into the Coruh.",
+      "note": "the coordinate is Pleiades' Baiberdon (Bayburt); 60 km from the dataset's label",
+      "km_from_our_point": 58.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Colchian mountain",
+      "stage": "colchis",
+      "identification": "the Kolat Tagh (Zigana range)",
+      "lat": 40.5981,
+      "lon": 39.3687,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857386 Zigana, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "190",
+      "paraphrase": "The mountains of the Colchians are the maritime chain, the Kara Kapan or Kolat Tagh, above Trebizond.",
+      "note": "the coordinate is Pleiades' Zigana, the pass of that chain",
+      "km_from_our_point": 55.9
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Trapezus",
+      "stage": "trapezus",
+      "identification": "Trebizond (Trabzon)",
+      "lat": 41.0043,
+      "lon": 39.7233,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857359 Trapezus, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "191",
+      "paraphrase": "Trapezus is Trebizond; an Eski Tarabuzun to the east is reported and not adopted.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Mossynoeci",
+      "stage": "mossynoeci",
+      "identification": "the coast from Coralla (Gorele) to Kerasun",
+      "lat": 41.0751,
+      "lon": 39.1654,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857196 Koralla, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "202",
+      "paraphrase": "The Mossynoeci hold a maritime tract of 80 to 90 miles from cape Kerelli (Coralla) to the district of Kerasun.",
+      "note": "the coordinate is Pleiades' Koralla, the eastern end of his tract; the dataset's label lies 130 km to the west",
+      "km_from_our_point": 131.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Cotyora",
+      "stage": "cotyora",
+      "identification": "Pershembah (Persembe, Vona)",
+      "lat": 41.0571,
+      "lon": 37.7766,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857067 Boon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "204",
+      "paraphrase": "Cotyora is Pershembah, adopted over Hamilton's Ordu for its sheltered bay.",
+      "note": "the coordinate is Pleiades' Boon on the Persembe peninsula; disagrees with the dataset's Ordu by 12 km",
+      "km_from_our_point": 11.7
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Sinope",
+      "stage": "sinope",
+      "identification": "Sinope (Sinop)",
+      "lat": 42.0258,
+      "lon": 35.143,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857321 Sinope, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "212",
+      "paraphrase": "Sinope is the town of the same name on its peninsula.",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Heraclea",
+      "stage": "heraclea_pontica",
+      "identification": "Eregli (Karadeniz Eregli)",
+      "lat": 41.2833,
+      "lon": 31.4174,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 844944 Heraclea, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "214",
+      "paraphrase": "The present town occupies the south-west corner of the ancient city.",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Acherusian Chersonese",
+      "stage": "acherusian_chersonese",
+      "identification": "the peninsula north of Eregli (Baba Burnu)",
+      "lat": 41.2982,
+      "lon": 31.385,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 844849 Acherousias Pr., the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "215",
+      "paraphrase": "The Chersonese is the peninsula north of the town, its neck at the valley of the Jawur Irmak brook.",
+      "km_from_our_point": 3.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Calpe Haven",
+      "stage": "calpe",
+      "identification": "Kirpe (Kerpe)",
+      "lat": 41.1435,
+      "lon": 30.1965,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511285 Kalpe, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "218",
+      "paraphrase": "Calpe is the promontory now called Kirpe, or Kefken Adasi.",
+      "km_from_our_point": 3.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Chrysopolis",
+      "stage": "chrysopolis",
+      "identification": "Uskudar",
+      "lat": 41.0206,
+      "lon": 29.0129,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 520995 Chrysopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "222",
+      "paraphrase": "Chrysopolis is Uskudar or Scutari.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Perinthus",
+      "stage": "perinthus",
+      "identification": "Eregli (Marmara Ereglisi)",
+      "lat": 40.971,
+      "lon": 27.953,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511357 Perinthus/Heraclea, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "227",
+      "paraphrase": "Perinthus is Harakli or Eregli on the sea of Marmora.",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Selymbria",
+      "stage": "selymbria",
+      "identification": "Silivri",
+      "lat": 41.0785,
+      "lon": 28.2477,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511414 Sely(m)bria/Eudoxiopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "227",
+      "paraphrase": "Selymbria is Silivri.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Melinophagi",
+      "stage": "melinophagi",
+      "identification": "the eastern Istranca hills, the district of Visa (Vize)",
+      "lat": 41.5727,
+      "lon": 27.7653,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511190 Bizye, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "228",
+      "paraphrase": "The millet-eating Thracians hold the eastern part of the Kutchuk Balkan, in the sanjak of Visa, with the Euxine on their right.",
+      "note": "the coordinate is Pleiades' Bizye, the district's seat, 30 km inland of the coast the march followed",
+      "km_from_our_point": 19.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Salmydessus",
+      "stage": "salmydessus",
+      "identification": "Midiyah (Kiyikoy)",
+      "lat": 41.6348,
+      "lon": 28.0957,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511404 Salmydessos (settlement), the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "228",
+      "paraphrase": "Salmydessus is Midiyah on the Euxine, a district as well as a town.",
+      "km_from_our_point": 0.4
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Lampsacus",
+      "stage": "lampsacus",
+      "identification": "Lamsaki (Lapseki)",
+      "lat": 40.3467,
+      "lon": 26.6992,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 501570 Pityoussa/Lampsacus, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "229",
+      "paraphrase": "Lampsacus is Lamsaki.",
+      "km_from_our_point": 1.1
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Antandrus",
+      "stage": "antandrus",
+      "identification": "Antandro (Altinoluk)",
+      "lat": 39.5716,
+      "lon": 26.7863,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 550433 Antandros, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "230",
+      "paraphrase": "Antandrus is a site on the shore west of Adramytti still called Antandro on most maps.",
+      "km_from_our_point": 9.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Adramyttium",
+      "stage": "adramyttium",
+      "identification": "Adramytti (Edremit)",
+      "lat": 39.4986,
+      "lon": 26.9361,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 550403 Adramyttium, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "230",
+      "paraphrase": "Adramyttium is Adramytti.",
+      "note": "the coordinate is Pleiades' Adramyttium at Oren, 8 km from modern Edremit",
+      "km_from_our_point": 12.8
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Certonus",
+      "stage": "certonus",
+      "identification": "Karene",
+      "lat": 39.179,
+      "lon": 26.8423,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 550621 Karene?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "230",
+      "paraphrase": "Certonus (Kertonium) is Karene of Herodotus, Carene of Pliny, represented by the ruins in Kelles liman.",
+      "note": "the coordinate is Pleiades' Karene?, 35 km west of the dataset's Certonus",
+      "km_from_our_point": 36.2
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Pergamum",
+      "stage": "pergamum",
+      "identification": "Bergma (Bergama)",
+      "lat": 39.1325,
+      "lon": 27.1842,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 550812 Pergamum, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "230",
+      "paraphrase": "Pergamum is Bergma, eighteen miles from the gulf and a mile from the Caicus.",
+      "km_from_our_point": 0.0
+    },
+    {
+      "source": "rennell1816",
+      "what": "the crossing of the Maeander",
+      "stage": "maeander_river",
+      "identification": "near Laodicea ad Lycum",
+      "lat": 37.8359,
+      "lon": 29.1074,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 638955 Laodicea ad Lycum/Diospolis/Roas, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "21",
+      "paraphrase": "The Maeander was crossed near the site of Laodicea ad Lycum, near the conflux of the Lycus, 22 parasangs from Sardis.",
+      "note": "25 km from the dataset's crossing",
+      "km_from_our_point": 27.5
+    },
+    {
+      "source": "rennell1816",
+      "what": "Colossae",
+      "stage": "colossae",
+      "identification": "Konous (Honaz)",
+      "lat": 37.7868,
+      "lon": 29.2599,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 638811 Colossae, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "22-28",
+      "paraphrase": "Colossae is Konous (Chonae), three hours east of Degnislu on a branch of the Lycus.",
+      "km_from_our_point": 0.5
+    },
+    {
+      "source": "rennell1816",
+      "what": "Ceramon Agora",
+      "stage": "ceramon_agora",
+      "identification": "Kutahiah (Kutahya)",
+      "lat": 39.4181,
+      "lon": 29.9845,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 609444 Kotiaeion, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "22-28",
+      "paraphrase": "Ceramon Agora is Kutahiah (Cotyaeum), the name Kermian of the province echoing it.",
+      "note": "disagrees with the dataset's point 80 km to the south",
+      "km_from_our_point": 79.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "Tyriaeum",
+      "stage": "tyriaeum",
+      "identification": "east of Ilgoun (Ilgin)",
+      "lat": 38.2826,
+      "lon": 31.9043,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 609564 Tyr(i)aion?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "22-28",
+      "paraphrase": "Tyriaeum lies about six miles east of Philomelium (Ilgoun).",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "Iconium",
+      "stage": "iconium",
+      "identification": "Kuniyah (Konya)",
+      "lat": 37.8725,
+      "lon": 32.4923,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648647 Iconium/Claudiconium, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "22-28",
+      "paraphrase": "Iconium is Kuniyah.",
+      "km_from_our_point": 0.2
+    },
+    {
+      "source": "rennell1816",
+      "what": "the end of the march through Lycaonia",
+      "stage": "lycaonia",
+      "identification": "the Lycaonian valley to Erekli (Eregli)",
+      "lat": 37.5063,
+      "lon": 34.0517,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Ereğli' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "32-33",
+      "paraphrase": "Lycaonia is the valley now called Kuniyah; thirty parasangs from Iconium bring Cyrus to a point nearly opposite the present Erekli, where the roads fork and Cappadocia begins.",
+      "km_from_our_point": 69.6
+    },
+    {
+      "source": "rennell1816",
+      "what": "Dana",
+      "stage": "dana",
+      "identification": "Tyana",
+      "lat": 37.8232,
+      "lon": 34.5722,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648801 Tyana/Col. Aurelia Antoniniana, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "44-46",
+      "paraphrase": "Dana is Tyana, the position fixed from the itineraries, 75 Roman miles north of Tarsus.",
+      "km_from_our_point": 3.8
+    },
+    {
+      "source": "rennell1816",
+      "what": "the crossing of the Pyramus",
+      "stage": "pyramus_river",
+      "identification": "the Jeihan at Messis (Misis)",
+      "lat": 36.958,
+      "lon": 35.6224,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658538 Mopsou(h)estia/Seleukeia pros to Pyramo, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "48-49",
+      "paraphrase": "The Pyramus is the Jeihan, crossed near Messis (Mopsuestia).",
+      "note": "agrees with the dataset and disagrees with Ainsworth",
+      "km_from_our_point": 1.1
+    },
+    {
+      "source": "rennell1816",
+      "what": "Issus",
+      "stage": "issus",
+      "identification": "Oseler, north of Payas",
+      "lat": 36.8537,
+      "lon": 36.157,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658490 Issus/Nikopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "48-49",
+      "paraphrase": "Issus is the village of Oseler of Niebuhr's map, six or seven Roman miles short of Bayas.",
+      "km_from_our_point": 4.1
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Carsus",
+      "stage": "carsus_river",
+      "identification": "the Mahersy (Merkez-su)",
+      "lat": 36.6583,
+      "lon": 36.2279,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658508 Kilikiai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "51-52",
+      "paraphrase": "The Carsus is the river Mahersy, issuing from a cleft in the high land with the castle Merkes above it, three-quarters of a mile of swampy land between the hills and the sea.",
+      "km_from_our_point": 7.4
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Gates of Cilicia and Syria",
+      "stage": "syrian_gates",
+      "identification": "the maritime pass at the Mahersy",
+      "lat": 36.6583,
+      "lon": 36.2279,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658508 Kilikiai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "54",
+      "paraphrase": "The Gates are the maritime pass on the shore between Bayas and Scanderoone at the river Mahersy, seven and a half miles south of Bayas, not the Belen pass.",
+      "km_from_our_point": 6.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "Myriandus",
+      "stage": "myriandus",
+      "identification": "near Jacob's Well, south of Iskenderun",
+      "lat": 36.5658,
+      "lon": 36.1104,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658541 Myriand(r)os, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "57",
+      "paraphrase": "Myriandus is the ruins near Jacob's Well, about four and a half Roman miles south of Alexandretta.",
+      "km_from_our_point": 3.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "the crossing of the Amanus",
+      "leg": [
+        "myriandus",
+        "chalus_river"
+      ],
+      "identification": "the Bylan (Belen) pass",
+      "lat": 36.4795,
+      "lon": 36.232,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658608 Syriai Pylai, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "41",
+      "paraphrase": "The lower pass of Amanus, Strabo's Amanides Pylae, the Bylan, was crossed after Myriandrus."
+    },
+    {
+      "source": "rennell1816",
+      "what": "Thapsacus",
+      "stage": "thapsacus",
+      "identification": "El Dar (Deir ez-Zor)",
+      "lat": 35.3304,
+      "lon": 40.13,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Dayr az Zawr' (Syria); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "58-60",
+      "paraphrase": "Thapsacus is El Dar on the Euphrates, about two and a half marches above the Khabour.",
+      "note": "disagrees with the dataset's Dibsi Faraj, 160 km upstream, and with Ainsworth's Sura",
+      "km_from_our_point": 155.4
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Araxes",
+      "stage": "araxes_river_syria",
+      "identification": "the Khabour at Circesium",
+      "lat": 35.1566,
+      "lon": 40.43,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893974 Circesium/Qarquza/Habora/Phaliga?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "70-71",
+      "paraphrase": "The Araxes is the Khabour, the Chaboras of the Romans, with Circesium at its conflux.",
+      "km_from_our_point": 1.7
+    },
+    {
+      "source": "rennell1816",
+      "what": "Corsote",
+      "stage": "corsote",
+      "identification": "the ruins of Erzi (Irzah)",
+      "lat": 34.4844,
+      "lon": 40.9875,
+      "coord_method": {
+        "method": "author",
+        "detail": "the ruins of Erzi (Irzah, Werdi) at the position Ainsworth 1844 p. 237 gives for them, 34 29 4 N, 40 59 15 E; Rennell names the same ruins and gives no coordinate"
+      },
+      "page": "100-102",
+      "paraphrase": "Corsote is the ruins of Erzi or Irsah, at the great southern bend of the Euphrates, five marches from the Khabour.",
+      "km_from_our_point": 7.3
+    },
+    {
+      "source": "rennell1816",
+      "what": "Charmande",
+      "leg": [
+        "corsote",
+        "pylae"
+      ],
+      "identification": "Hit",
+      "lat": 33.6436,
+      "lon": 42.8215,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 894008 Idu/Diacira/Hit, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "107",
+      "paraphrase": "Carmande is Hit, on the Arabian side."
+    },
+    {
+      "source": "rennell1816",
+      "what": "Pylae",
+      "stage": "pylae",
+      "identification": "20 geographical miles below Hit",
+      "lat": 33.5264,
+      "lon": 43.0895,
+      "coord_method": {
+        "method": "author",
+        "detail": "Rennell: 20 geographical miles (37 km) below Hit (placed 37.0 km along the HydroRIVERS euphrates stem of data/geo.json)"
+      },
+      "page": "85",
+      "paraphrase": "The Pylae are where the hilly tract ends at the river bank, about 20 geographical miles below Hit and 87 above Sitace.",
+      "km_from_our_point": 28.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "the battlefield",
+      "stage": "cunaxa",
+      "identification": "a few miles below Falluja, below Anbar",
+      "lat": 33.3786,
+      "lon": 43.7158,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 894043 Misiche/Peroz-Shapur/Anbar/Pumbedita/Pallughtha, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "93",
+      "paraphrase": "The battle was fought a few miles below Feluja, the port of Baghdad, not far below Anbar, about 30 geographical miles west of Baghdad.",
+      "note": "the coordinate is Pleiades' Anbar, which he names; 50 km from the dataset's point",
+      "km_from_our_point": 51.7
+    },
+    {
+      "source": "rennell1816",
+      "what": "Opis",
+      "stage": "opis",
+      "identification": "near Akbara (Ukbara)",
+      "lat": 33.8728,
+      "lon": 44.508,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893968 [Buzurg Shapur]/[Ukbara], the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "126-127",
+      "paraphrase": "Opis lay about 34 geographical miles above Baghdad on the eastern bank, near the site of Akbara.",
+      "note": "24 km from the dataset's Opis",
+      "km_from_our_point": 23.7
+    },
+    {
+      "source": "rennell1816",
+      "what": "Caenae",
+      "stage": "caenae",
+      "identification": "Senn (al-Sinn)",
+      "lat": 35.2252,
+      "lon": 43.4194,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 894088 Shjara/[al-Sinn?], the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "129-131",
+      "paraphrase": "Caenae is the Senn of the oriental geographers, on the west bank opposite the conflux of the lesser Zab.",
+      "note": "disagrees with the dataset's Caenae 90 km to the south",
+      "km_from_our_point": 91.8
+    },
+    {
+      "source": "rennell1816",
+      "what": "the crossing of the Zapatas",
+      "stage": "zapatas_river",
+      "identification": "the Great Zab near its mouth",
+      "lat": 35.99,
+      "lon": 43.344,
+      "coord_method": {
+        "method": "author",
+        "detail": "the confluence of the Great Zab with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz), where the Tigris' discharge steps from 822 to 981 m3/s"
+      },
+      "page": "126-127",
+      "paraphrase": "The Zapatas is the greater Zab, not the lesser, crossed by a ford near its conflux, about 42 geographical miles below Mosul.",
+      "note": "the dataset's Zapatas point and its drawn stem lie on the Lesser Zab, 80 km to the south",
+      "km_from_our_point": 86.2
+    },
+    {
+      "source": "rennell1816",
+      "what": "Mespila",
+      "stage": "mespila",
+      "identification": "Nineveh",
+      "lat": 36.3608,
+      "lon": 43.1599,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 874621 Nineveh/Ninos, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "147",
+      "paraphrase": "Mespila may possibly represent Nineveh, the ruins opposite Mosul.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "rennell1816",
+      "what": "the hills of the tenth march",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "the ridge above Zaco (Zakho)",
+      "lat": 37.1445,
+      "lon": 42.6872,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Zakho' (Iraq); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": "158-160",
+      "paraphrase": "The hills of the tenth march are the ridge above Zaco, about 41 geographical miles from Mosul."
+    },
+    {
+      "source": "rennell1816",
+      "what": "the ascent into the Carduchian mountains",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "11 geographical miles above Jezirah (Cizre)",
+      "lat": 37.4216,
+      "lon": 42.032,
+      "coord_method": {
+        "method": "author",
+        "detail": "Rennell: 11 geographical miles (20 km) north-west of Jezirah, which he puts in latitude 37 12 30 (placed 20.4 km along the HydroRIVERS tigris stem of data/geo.json)"
+      },
+      "page": "298-305",
+      "paraphrase": "The overhanging cliffs where the Tigris route ended and the ascent began lie 11 geographical miles north-west of Jezirah."
+    },
+    {
+      "source": "rennell1816",
+      "what": "the descent from the mountains",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "midway between Siirt and Bitlis",
+      "lat": 38.169,
+      "lon": 42.028,
+      "coord_method": {
+        "method": "author",
+        "detail": "Rennell: about midway between Seert and Bedlis; the two towns' Natural Earth positions averaged"
+      },
+      "page": "195",
+      "paraphrase": "The descent from the mountains to the Centrites was about midway between Seert and Bedlis.",
+      "note": "60 km north-east of the dataset's Centrites crossing"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the underground villages",
+      "stage": "armenian_villages",
+      "identification": "between Khanoos (Hinis) and Deli Baba",
+      "lat": 39.5447,
+      "lon": 42.4728,
+      "coord_method": {
+        "method": "author",
+        "detail": "Rennell: nearly E.S.E., 59 geographical miles (109 km) from Erzerum, about midway between Khanoos and Deli-baba (from Natural Earth's Erzurum)"
+      },
+      "page": "217",
+      "paraphrase": "The villages of underground houses lie about midway between Khanoos and Deli-baba, nearly east-south-east 59 geographical miles from Erzerum.",
+      "note": "100 km from the dataset's villages",
+      "km_from_our_point": 107.8
+    },
+    {
+      "source": "rennell1816",
+      "what": "where the guide deserted",
+      "leg": [
+        "armenian_villages",
+        "phasis_river_armenia"
+      ],
+      "identification": "east of Erzurum near Koprukoy",
+      "lat": 39.9204,
+      "lon": 42.0713,
+      "coord_method": {
+        "method": "author",
+        "detail": "Rennell: about 36 geographical miles (67 km) east of Erzerum, 8 south-east of the bridge of Kobankupri (from Natural Earth's Erzurum)"
+      },
+      "page": "225",
+      "paraphrase": "The guide deserted about 36 geographical miles east of Erzerum, eight south-east of the bridge of Kobankupri, if he was leading towards Trebisonde."
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Phasiani",
+      "stage": "phasiani",
+      "identification": "Passin (Pasinler)",
+      "lat": 39.928,
+      "lon": 41.7622,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 874643 Phasiane/Bassiane, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "227-229",
+      "paraphrase": "The Phasiani are the district of Passin immediately east of Erzerum, containing Hassan-kala.",
+      "km_from_our_point": 19.8
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Scythini",
+      "stage": "scythini",
+      "identification": "the province of Kars",
+      "lat": 40.6013,
+      "lon": 43.104,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 692712721 Kars, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "243-244",
+      "paraphrase": "The Scythini are perhaps the province of Kars.",
+      "note": "230 km east of the dataset's label; hedged by the author",
+      "km_from_our_point": 249.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Macrones",
+      "stage": "macrones",
+      "identification": "the Baibort (Bayburt) valley",
+      "lat": 40.2569,
+      "lon": 40.2285,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857322 Sinoria/Baiberdon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "245",
+      "paraphrase": "The Macrones hold the valley of Baibort, watered by the heads of the Shorak.",
+      "km_from_our_point": 58.1
+    },
+    {
+      "source": "rennell1816",
+      "what": "Trapezus",
+      "stage": "trapezus",
+      "identification": "Trebisonde (Trabzon)",
+      "lat": 41.0043,
+      "lon": 39.7233,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857359 Trapezus, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "254",
+      "paraphrase": "Trapezus is Trebisonde.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "rennell1816",
+      "what": "Cerasus",
+      "stage": "cerasus",
+      "identification": "Kirason (Giresun)",
+      "lat": 40.9191,
+      "lon": 38.3979,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857185 Kerasous/Pharnakeia, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "258",
+      "paraphrase": "Cerasus is Kirason, also Pharnacia, at least 60 geographical miles from Trebisonde.",
+      "km_from_our_point": 1.0
+    },
+    {
+      "source": "rennell1816",
+      "what": "Cotyora",
+      "stage": "cotyora",
+      "identification": "13 geographical miles south-east of Cape Jason",
+      "lat": 40.9984,
+      "lon": 37.8704,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857200 Kotyora, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "308-313",
+      "paraphrase": "No traces of Cotyora, but by Arrian's stades it lay about 13 geographical miles south-east of Cape Jason, where Ordu is.",
+      "note": "the coordinate is Pleiades' Kotyora at Ordu, which his distance reaches",
+      "km_from_our_point": 1.7
+    },
+    {
+      "source": "rennell1816",
+      "what": "Harmene",
+      "stage": "harmene",
+      "identification": "Ak-Liman (Akliman)",
+      "lat": 42.0492,
+      "lon": 35.0419,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 844865 Armene, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "260-265",
+      "paraphrase": "Harmene is Ak-Liman, the white port, four or five miles north of Sinope.",
+      "km_from_our_point": 4.5
+    },
+    {
+      "source": "rennell1816",
+      "what": "Sinope",
+      "stage": "sinope",
+      "identification": "Sinub (Sinop)",
+      "lat": 42.0258,
+      "lon": 35.143,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857321 Sinope, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "260-265",
+      "paraphrase": "Sinope is Sinub, on the isthmus of a peninsula about 20 miles south-east of cape Indje.",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "rennell1816",
+      "what": "Heraclea",
+      "stage": "heraclea_pontica",
+      "identification": "Arakali (Karadeniz Eregli)",
+      "lat": 41.2833,
+      "lon": 31.4174,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 844944 Heraclea, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "260-265",
+      "paraphrase": "Heraclea is Arakali, also Pendarachy.",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "rennell1816",
+      "what": "Calpe Haven",
+      "stage": "calpe",
+      "identification": "Kirpe (Kerpe)",
+      "lat": 41.1435,
+      "lon": 30.1965,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511285 Kalpe, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "260-265",
+      "paraphrase": "Calpe is the present port of Kirpe or Garpah, midway between Heraclea and Byzantium.",
+      "km_from_our_point": 3.3
+    },
+    {
+      "source": "rennell1816",
+      "what": "Chrysopolis",
+      "stage": "chrysopolis",
+      "identification": "opposite Byzantium (Uskudar)",
+      "lat": 41.0206,
+      "lon": 29.0129,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 520995 Chrysopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "260-265",
+      "paraphrase": "Chrysopolis lies opposite Byzantium, six days from Calpe at 13 or 14 British miles a day.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Thynians",
+      "stage": "thynians",
+      "identification": "the plains towards Thynias (Igneada)",
+      "lat": 41.8841,
+      "lon": 27.9858,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511443 Thynias, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "268",
+      "paraphrase": "The Thynians hold the plains between the mountain ridge and the Euxine, the coastal town Thynias near them.",
+      "note": "the coordinate is Pleiades' Thynias; 45 km north of the dataset's label",
+      "km_from_our_point": 45.4
+    },
+    {
+      "source": "rennell1816",
+      "what": "Salmydessus",
+      "stage": "salmydessus",
+      "identification": "Mydia (Kiyikoy)",
+      "lat": 41.6348,
+      "lon": 28.0957,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 511404 Salmydessos (settlement), the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "269-272",
+      "paraphrase": "Salmydessus is now Mydia.",
+      "km_from_our_point": 0.4
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Araxes",
+      "stage": "araxes_river_syria",
+      "identification": "the Khabour at al-Busayrah (Circesium)",
+      "lat": 35.1566,
+      "lon": 40.43,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893974 Circesium/Qarquza/Habora/Phaliga?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 664,
+      "paraphrase": "The Araxes of 1.4.19 is the Khabour, met at al-Busayrah.",
+      "km_from_our_point": 1.7
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Corsote",
+      "stage": "corsote",
+      "identification": "near al-Bukamal (Abu Kamal)",
+      "lat": 34.4504,
+      "lon": 40.9186,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Abu Kamal' (Syria); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 664,
+      "paraphrase": "Corsote is near modern al-Bukamal in Syria, 95 km from the Khabour for Xenophon's 35 parasangs.",
+      "km_from_our_point": 0.1
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Pylae",
+      "stage": "pylae",
+      "identification": "22 km below Hit",
+      "lat": 33.527,
+      "lon": 42.9956,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: 22 km to the south of present-day Hit (placed 22.0 km along the HydroRIVERS euphrates stem of data/geo.json)"
+      },
+      "page": 664,
+      "paraphrase": "Pylae lie 22 km south of present-day Hit; the 125 parasangs from the Khabour come to 379 km, about 3 km each.",
+      "note": "agrees with Rennell's reach of the river against Ainsworth's",
+      "km_from_our_point": 37.6
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the crossing of the Centrites",
+      "stage": "centrites_river",
+      "identification": "2 km north of Cattepe (Tille), at the Botan mouth",
+      "lat": 37.745,
+      "lon": 41.777,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: 2 km north of Cattepe, which stands at the Botan's confluence with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz)"
+      },
+      "page": 655,
+      "paraphrase": "The Centrites is the Bohtan; the crossing was 2 km north of Cattepe, after Schachner and Saglamtimur, 31 km from Siirt.",
+      "note": "45 km north-west of the dataset's crossing point, which stands in the mountains",
+      "km_from_our_point": 44.6
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the village with the palace",
+      "leg": [
+        "centrites_river",
+        "teleboas_river"
+      ],
+      "identification": "Siirt",
+      "lat": 37.944,
+      "lon": 41.933,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Siirt' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 683,
+      "paraphrase": "The large village with a palace five parasangs north of the Centrites is Siirt."
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the sources of the Tigris",
+      "leg": [
+        "centrites_river",
+        "teleboas_river"
+      ],
+      "identification": "Bitlis",
+      "lat": 38.394,
+      "lon": 42.123,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Bitlis' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 655,
+      "paraphrase": "The sources of the East Tigris passed after ten parasangs are at Bitlis, though Siirt to Bitlis is 99 km."
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Teleboas",
+      "stage": "teleboas_river",
+      "identification": "the Murat at Mus",
+      "lat": 38.749,
+      "lon": 41.4969,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Muş' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 655,
+      "paraphrase": "The Teleboas is the East Euphrates, the Murat, reached in the area of Mus.",
+      "note": "the river differs from the dataset's Karasu but the place is the same plain",
+      "km_from_our_point": 2.1
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the hot spring",
+      "leg": [
+        "armenian_snow_plain",
+        "armenian_villages"
+      ],
+      "identification": "Ilica (Aziziye)",
+      "lat": 39.9204,
+      "lon": 41.1143,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: Ilica (Aziziye), 15 km west of Erzurum (from Natural Earth's Erzurum)"
+      },
+      "page": 658,
+      "paraphrase": "The hot spring where soldiers sat down is at Ilica, 15 km west of Erzurum."
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the snow plain",
+      "stage": "armenian_snow_plain",
+      "identification": "the plain of Erzurum",
+      "lat": 39.9204,
+      "lon": 41.29,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Erzurum' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 659,
+      "paraphrase": "The plain marched over in deep snow is the plain of Erzurum.",
+      "note": "the coordinate is Erzurum itself",
+      "km_from_our_point": 31.2
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the underground villages",
+      "stage": "armenian_villages",
+      "identification": "the Karasu valley between Erzurum and Askale",
+      "lat": 39.9204,
+      "lon": 40.9386,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: the centre of the cluster 15 km west of the Ilica spring, which is 15 km west of Erzurum (from Natural Earth's Erzurum)"
+      },
+      "page": 658,
+      "paraphrase": "The Armenian villages with subterranean houses lie in the Karasu valley between Erzurum and Askale, their centre about the middle of the 54 km between them.",
+      "km_from_our_point": 30.9
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Phasis reached",
+      "stage": "phasis_river_armenia",
+      "identification": "the Aras west of Pasinler",
+      "lat": 39.9204,
+      "lon": 41.7585,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: the guide escaped about 15 km east of Erzurum and the army met the Araxes about 10 km west of Pasinler, which is 40 km east of Erzurum; the point 40 km east of Erzurum, where he has the river met (from Natural Earth's Erzurum)"
+      },
+      "page": 662,
+      "paraphrase": "The Phasis is the Araxes, met about 10 km west of Pasinler after the guide escaped 15 km east of Erzurum; followed east along its north bank.",
+      "km_from_our_point": 13.9
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Phasiani",
+      "stage": "phasiani",
+      "identification": "Pasinler (Hasankale), Phasiane",
+      "lat": 39.928,
+      "lon": 41.7622,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 874643 Phasiane/Bassiane, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 661,
+      "paraphrase": "Phasiane, the land of the Phasians, is the Araxes valley from its sources near Erzurum east; Pasinler is 40 km east of Erzurum.",
+      "km_from_our_point": 19.8
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "identification": "the Oltu, Narman and Tortum valleys",
+      "lat": 40.5785,
+      "lon": 41.6692,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857343 Taochoi, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 662,
+      "paraphrase": "The land of the Taochians comprised the valleys of the Oltu, Narman and Tortum.",
+      "note": "the coordinate is Pleiades' Taochoi, in the Oltu valley",
+      "km_from_our_point": 22.9
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Scythini",
+      "stage": "scythini",
+      "identification": "the plain about Yerevan",
+      "lat": 40.1831,
+      "lon": 44.5116,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Yerevan' (Armenia); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 664,
+      "paraphrase": "The land of the Scytheni is the plain of present-day Armenia, Ptolemy's Sakasene, the villages near Yerevan.",
+      "note": "300 km east of the dataset's label",
+      "km_from_our_point": 366.2
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "Gyumri",
+      "lat": 40.7894,
+      "lon": 43.8475,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Gyumri' (Armenia); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 665,
+      "paraphrase": "Gymnias is Gyumri in north-western Armenia, reached in four days from the Yerevan villages.",
+      "note": "250 km east of the dataset's Gymnias",
+      "km_from_our_point": 312.2
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the fifteen days from Gymnias",
+      "leg": [
+        "gymnias",
+        "theches"
+      ],
+      "identification": "Gyumri to Theches by Gole, Yusufeli and Ispir",
+      "lat": 40.5519,
+      "lon": 41.0482,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857341 Syspiritis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 667,
+      "paraphrase": "Diodorus' fifteen days from Gyumri to Theches run by Akhurik, Gole, Yusufeli and Ispir, 442 km.",
+      "note": "the coordinate is Pleiades' Syspiritis (Ispir), the one named point of the itinerary in a gazetteer"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Macrones",
+      "stage": "macrones",
+      "identification": "the Coruh about Bayburt",
+      "lat": 40.2569,
+      "lon": 40.2285,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857322 Sinoria/Baiberdon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 667,
+      "paraphrase": "The Macronians lived south of the Pontic Alps in the Coruh valley around Bayburt, at the Coruh-Gokcedere confluence.",
+      "km_from_our_point": 58.1
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the road to the sea",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "the Bayburt-Gumushane-Trabzon road",
+      "lat": 40.464,
+      "lon": 39.484,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Natural Earth populated place 'Gümüşhane' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
+      },
+      "page": 667,
+      "paraphrase": "From Theches the army took the old caravan route, more or less the present Bayburt-Gumushane-Trabzon road."
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Colchian mountain",
+      "stage": "colchis",
+      "identification": "the Zigana Pass",
+      "lat": 40.5981,
+      "lon": 39.3687,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857386 Zigana, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 667,
+      "paraphrase": "The great mountain where the Colchians were drawn up is the Zigana Pass, 2030 m.",
+      "km_from_our_point": 55.9
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Trapezus",
+      "stage": "trapezus",
+      "identification": "Trabzon",
+      "lat": 41.0043,
+      "lon": 39.7233,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857359 Trapezus, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 675,
+      "paraphrase": "Trapezus is Trabzon, reached along the old caravan route.",
+      "km_from_our_point": 0.6
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Cerasus",
+      "stage": "cerasus",
+      "identification": "Giresun",
+      "lat": 40.9191,
+      "lon": 38.3979,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857185 Kerasous/Pharnakeia, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 668,
+      "paraphrase": "Cerasus is Giresun, 134 km from Trapezus, covered in three days.",
+      "km_from_our_point": 1.0
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Cotyora",
+      "stage": "cotyora",
+      "identification": "Ordu",
+      "lat": 40.9984,
+      "lon": 37.8704,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 857200 Kotyora, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": 679,
+      "paraphrase": "Cotyora is Ordu.",
+      "km_from_our_point": 1.7
+    }
+  ],
+  "notes": [
+    {
+      "source": "ainsworth1844",
+      "what": "Peltae",
+      "stage": "peltae",
+      "page": "25",
+      "paraphrase": "Peltae is sought in the Baklan Ovah, Hamilton's Campus Peltenus, thirty geographical miles from Dinar.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; the Baklan plain lies north-west of Dinar"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Ceramon Agora",
+      "stage": "ceramon_agora",
+      "page": "26",
+      "paraphrase": "Ceramon Agora is the one town of Book I he leaves undetermined, to be sought where a line of 66 miles from Celaenae meets the road.",
+      "why_no_waypoint": "the author does not identify it"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Thymbrium",
+      "stage": "thymbrium",
+      "page": "29",
+      "paraphrase": "Thymbrium is Ishakli at the foot of the Sultan Dagh, its sacred fountain the spring of Midas.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; Ishakli (Sultandagi) is 10 km west of our Thymbrium"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Tyriaeum",
+      "stage": "tyriaeum",
+      "page": "33",
+      "paraphrase": "Tyriaeum is Arkut Khan, a small town with a khan of ancient hewn stone; Hamilton's Ilgin is rejected.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; Arkut Han (Argithani) lies 20 km west of our Tyriaeum at Ilgin"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the end of the Lycaonian march",
+      "stage": "lycaonia",
+      "page": "40",
+      "paraphrase": "The thirty parasangs through Lycaonia end at the entrance of the central Taurus pass.",
+      "why_no_waypoint": "a stretch of road, not a point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Amanian Gates",
+      "leg": [
+        "issus",
+        "syrian_gates"
+      ],
+      "page": "54",
+      "paraphrase": "The Amanian Gates of Strabo are a Cyclopean basalt archway at the pass from the Kurk Kulak hills to the shore at the west end of the plain of Issus, which he thinks later than Cyrus.",
+      "why_no_waypoint": "a gate on the way, placed by him at the plain's edge without a modern name a gazetteer has"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Myriandus",
+      "stage": "myriandus",
+      "page": "59",
+      "paraphrase": "Myriandus is not positively determined; fifteen miles from Merkez would put it half way between Iskenderun and Arsus.",
+      "why_no_waypoint": "the author does not fix it"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Chalus",
+      "stage": "chalus_river",
+      "page": "62",
+      "paraphrase": "The Chalus is the Chalib or Koweik, the river of Aleppo.",
+      "why_no_waypoint": "agrees with the dataset; a river, not a point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the wall of Media",
+      "stage": "wall_of_media",
+      "page": "81",
+      "paraphrase": "The wall of Media is the Khalu or Sidd Nimrud, whose south-western end is four miles below the Pylae.",
+      "why_no_waypoint": "his table gives Sidd Nimrud a latitude (34 3 30 N) but no longitude"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the King's trench",
+      "stage": "kings_ditch",
+      "page": "88",
+      "paraphrase": "The trench was reached at the position of the Nahr Melik, the royal canal.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the battlefield",
+      "stage": "cunaxa",
+      "page": "81",
+      "paraphrase": "No site is named: by his distances the battle was 72 geographical miles below the Pylae and 36 above Babylon.",
+      "why_no_waypoint": "distances only, and they contradict each other with the Pylae he adopts"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Physcus",
+      "stage": "physcus_river",
+      "page": "111",
+      "paraphrase": "The Physcus is the Adhem, at whose confluence with the Tigris Opis is supposed to lie.",
+      "why_no_waypoint": "agrees with one reading of the dataset; a river, not a point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the villages of Parysatis",
+      "stage": "villages_of_parysatis",
+      "page": "117",
+      "paraphrase": "The villages are the position marked Tel Kunus in Lynch's map and Tel Geloos in Rich's, ninety miles from the Adhem.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the ford of the Centrites",
+      "stage": "centrites_river",
+      "page": "169",
+      "paraphrase": "The Centrites is the Buhtan-chai east of Se'rt, and the ford is where the river is first hemmed in by the hills, at Janiminiyah.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; the river identification agrees with the dataset"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the road from Se'rt to the Teleboas",
+      "leg": [
+        "centrites_river",
+        "teleboas_river"
+      ],
+      "page": "172",
+      "paraphrase": "Not by the Se'rt-Betlis road along the Bakiyeh river but north across the Niphates.",
+      "why_no_waypoint": "a direction, not a point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the palace and villages of the first snow",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "page": "173",
+      "paraphrase": "The palace where the first snow fell is in the district of Perak or Lis north of the Teleboas, towards Nazik Golu.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the snow plain",
+      "stage": "armenian_snow_plain",
+      "page": "177",
+      "paraphrase": "The plain of deep snow is the four marches between Malasgherd and Khanus.",
+      "why_no_waypoint": "a stretch between two towns, Khanus (Hinis) being in no gazetteer"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the underground villages",
+      "stage": "armenian_villages",
+      "page": "177",
+      "paraphrase": "The palace is Khanus Kal'eh-si on the Kal'eh-su, a branch of the Bingol-su, and the villages lie about it.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Hinis)"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Phasis",
+      "stage": "phasis_river_armenia",
+      "page": "179",
+      "paraphrase": "The Phasis is the Aras, reached after seven marches over the barren uplands.",
+      "why_no_waypoint": "agrees with the dataset; a river, not a point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the pass held by the Chalybes, Taochi and Phasiani",
+      "stage": "phasiani",
+      "page": "181",
+      "paraphrase": "The pass is over the Kapan Tagh, Pliny's Coraxii.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "page": "182",
+      "paraphrase": "The Taochi are Taochir, a district of Georgia between the Aras and the Kur; the fort is in Tzalka.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 250 km east of the dataset's Taochi"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Chalybes",
+      "stage": "chalybes",
+      "page": "184",
+      "paraphrase": "The Chalybes hold the part of Georgia immediately east of the Harpasus (Arpa-chai).",
+      "why_no_waypoint": "a district east of the Akhurian, 250 km from the dataset's Chalybes; no point"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "page": "184",
+      "paraphrase": "The Harpasus is the Arpa-chai, crossed low in its course below the junction of the river of Kars.",
+      "why_no_waypoint": "the Akhurian is in no gazetteer; 230 km from the dataset's Harpasus (the Coruh)"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Scythini",
+      "stage": "scythini",
+      "page": "185",
+      "paraphrase": "The Scythini are west of the Harpasus, at the head-waters of the river of Kars under the Soganli Dagh.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Mount Theches",
+      "stage": "theches",
+      "page": "188",
+      "paraphrase": "Theches is the Kop Tagh, the inland chain between the Kara-su vale and the Coruh.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Kop Dagi)"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Drilae",
+      "stage": "drilae",
+      "page": "198",
+      "paraphrase": "No site: the Drilae are probably the Sanni, the same people as the Macrones, after Arrian.",
+      "why_no_waypoint": "the author gives no place"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Cerasus",
+      "stage": "cerasus",
+      "page": "199",
+      "paraphrase": "Cerasus is Hamilton's valley of the Kerasun Dereh-su, about twenty miles by air from Trebizond, not Kerasun (Giresun).",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 70 km east of the dataset's Cerasus"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Tibareni",
+      "stage": "tibareni",
+      "page": "184",
+      "paraphrase": "The Tibareni occupied the district of Cotyora.",
+      "why_no_waypoint": "a district; the dataset's label stands 57 km west of Cotyora"
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Xenophon's own division's inland road to Calpe",
+      "leg": [
+        "acherusian_chersonese",
+        "calpe"
+      ],
+      "page": "217",
+      "paraphrase": "Xenophon landed at the river of Alabli (Elaeus), crossed the Yailah Tagh and the Duzce plain, and came down to Calpe.",
+      "why_no_waypoint": "the route of Xenophon's detachment, not of the main body whose line is drawn; the detachment's voyage is recorded in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Celaenae",
+      "stage": "celaenae",
+      "page": "22-28",
+      "paraphrase": "Celaenae is Sandukly (Sandikli), on one of the heads of the Maeander, Apamea Cibotus being a distinct place.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; disagrees with the dataset's Dinar, 45 km to the south-west"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Peltae",
+      "stage": "peltae",
+      "page": "29-31",
+      "paraphrase": "Peltae is probably the Peloti of Edrisi, two marches north of Sandukly towards Kutahiah.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the plain of the Cayster",
+      "stage": "caystru_pedion",
+      "page": "29-31",
+      "paraphrase": "The Cayster plain is the plain between Afium Karahissar and Ladik, Strabo's Phrygia Paroreia; thirty parasangs from the Kramians fall near Sakli.",
+      "why_no_waypoint": "a plain, no point a gazetteer has"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Thymbrium",
+      "stage": "thymbrium",
+      "page": "34-35",
+      "paraphrase": "Thymbrium is at or near the Karatape of Niebuhr's map, midway between Akshaher and Alguid, eight miles short of Ilgoun.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the beginning of Cappadocia",
+      "stage": "cappadocia",
+      "page": "36",
+      "paraphrase": "Cappadocia begins at the eastern end of the Lycaonian valley near Erekli.",
+      "why_no_waypoint": "a boundary, recorded in the extent's note"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the pass of Cilicia",
+      "stage": "cilician_gates",
+      "page": "44-46",
+      "paraphrase": "Cyrus's pass of Cilicia lies a few miles south of Tyana, ascending the northern face of Taurus, about 75 Roman miles north of Tarsus; the Gulek pass he gives to Menon.",
+      "why_no_waypoint": "a pass without a gazetteer point; disagrees with the dataset's Gulek Bogazi"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Chalus",
+      "stage": "chalus_river",
+      "page": "63-65",
+      "paraphrase": "The Chalus is the Koik, the river of Aleppo, ending in a lake near Chalcis.",
+      "why_no_waypoint": "agrees with the dataset; a river"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Dardas",
+      "stage": "dardas_river",
+      "page": "67",
+      "paraphrase": "The Dardas is the fountain and river of Fay, 92 geographical miles from Myriandrus.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the bank kept through Arabia",
+      "stage": "arabia",
+      "page": "70-71",
+      "paraphrase": "The army kept the left, Mesopotamian bank, the river on its right hand.",
+      "why_no_waypoint": "a constraint the leg already carries"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Xenophon's Syria",
+      "stage": "syria",
+      "page": "100-102",
+      "paraphrase": "Xenophon's Syria is the fertile part of Mesopotamia north of the Araxes (Khabour).",
+      "why_no_waypoint": "a region: it supports the argued extent in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Xenophon's Arabia",
+      "stage": "arabia",
+      "page": "100-102",
+      "paraphrase": "Xenophon's Arabia is the desert between the Araxes and the Pylae.",
+      "why_no_waypoint": "a region: it supports the argued extent in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Xenophon's Babylonia",
+      "stage": "babylonia",
+      "page": "100-102",
+      "paraphrase": "Xenophon's Babylonia is the tract between the Pylae and the Tigris.",
+      "why_no_waypoint": "a region"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Mascas",
+      "stage": "mascas_river",
+      "page": "100-102",
+      "paraphrase": "The Mascas is Ptolemy's Saocoras, an ancient separate channel of the Hermas.",
+      "why_no_waypoint": "a channel without a point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the King's trench",
+      "stage": "kings_ditch",
+      "page": "94-95",
+      "paraphrase": "The trench was met in the fourth march from the Pylae, 12 to 15 parasangs below the beginning of the plain.",
+      "why_no_waypoint": "distances only"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the wall of Media",
+      "stage": "wall_of_media",
+      "page": "96",
+      "paraphrase": "The wall ran across the narrow isthmus, ending on the Tigris a little above Baghdad, about 24 British miles long, eight parasangs short of Sitace.",
+      "why_no_waypoint": "no point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Sittace",
+      "stage": "sittace",
+      "page": "82",
+      "paraphrase": "Sitace lay 11 geographical miles below Baghdad, nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris.",
+      "why_no_waypoint": "distances from Baghdad; the Diyala mouth is in no gazetteer"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the crossing of the Tigris",
+      "stage": "tigris",
+      "page": "98-99",
+      "paraphrase": "The Tigris was crossed at Sitace by the permanent bridge of 37 pontoons.",
+      "why_no_waypoint": "as the text; no modern point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Physcus",
+      "stage": "physcus_river",
+      "page": "126-127",
+      "paraphrase": "The Physcus is not identified, perhaps the river crossed six hours short of Samarra.",
+      "why_no_waypoint": "left open by the author"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Xenophon's Media",
+      "stage": "media",
+      "page": "122-125",
+      "paraphrase": "Xenophon's Media is the east bank of the Tigris between Opis and the Zab.",
+      "why_no_waypoint": "a region: it supports the argued extent in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the road from Opis",
+      "leg": [
+        "opis",
+        "villages_of_parysatis"
+      ],
+      "page": "129-131",
+      "paraphrase": "The six marches from Opis probably crossed the Hamrun ridge opposite Samarra.",
+      "why_no_waypoint": "a direction"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the bank of the retreat",
+      "leg": [
+        "zapatas_river",
+        "mespila"
+      ],
+      "page": "141",
+      "paraphrase": "The retreat kept near the eastern bank of the Tigris.",
+      "why_no_waypoint": "a constraint the legs already carry"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Larisa",
+      "stage": "larisa",
+      "page": "145",
+      "paraphrase": "Larisa lay near the camp at the end of the second march, somewhat beyond the weir across the Tigris; no modern name.",
+      "why_no_waypoint": "not identified by the author"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Carduchi",
+      "stage": "carduchia",
+      "page": "169-170",
+      "paraphrase": "The Carduchians are the ancestors of the Kurds, in the mountains of Jeudi and Kour; the line from the Tigris station to the Centrites is not more than 28 geographical miles.",
+      "why_no_waypoint": "a region; the polygon of data/areas.json holds it"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Centrites",
+      "stage": "centrites_river",
+      "page": "201",
+      "paraphrase": "The Centrites is the river of Bedlis, passing Kala Zerke one caravan stage east of Seert.",
+      "why_no_waypoint": "agrees with the dataset's Botan; a river"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Armenia entered",
+      "stage": "armenia",
+      "page": "204-205",
+      "paraphrase": "Western Armenia was entered on crossing the Centrites, towards the plains of Moosh.",
+      "why_no_waypoint": "a region; it supports the argued extent"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Teleboas",
+      "stage": "teleboas_river",
+      "page": "207",
+      "paraphrase": "The Teleboas is the Aksou of Delisle's map, a northerly tributary of the Murad.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; disagrees with the dataset's Karasu"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Euphrates",
+      "stage": "euphrates_sources",
+      "page": "210",
+      "paraphrase": "Xenophon's Euphrates is the Murad, the eastern branch, forded upwards of 60 miles south-east by east of Erzerum near Khanoos.",
+      "why_no_waypoint": "a bearing and a loose distance; Khanoos (Hinis) is in no gazetteer"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the snow plain",
+      "stage": "armenian_snow_plain",
+      "page": "204-205",
+      "paraphrase": "The plains covered with snow are three marches north of the Murad.",
+      "why_no_waypoint": "no point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Phasis",
+      "stage": "phasis_river_armenia",
+      "page": "204-205",
+      "paraphrase": "The Phasis is the upper Arash (Araxes), named from the Phasiani, a hundred feet wide at the crossing.",
+      "why_no_waypoint": "agrees with the dataset; a river"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "page": "231",
+      "paraphrase": "The Taochi are the Tahoskari of a Byzantine author, adjoining the Phasiani.",
+      "why_no_waypoint": "no point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the road beyond the Phasis",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "page": "232",
+      "paraphrase": "After the Phasis the Greeks fell into the great road from Erzerum to Iberia.",
+      "why_no_waypoint": "a direction"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Chalybes",
+      "stage": "chalybes",
+      "page": "234",
+      "paraphrase": "The Chalybes are read as Chaldaeans, in the plain of Chalderan between the Arash and the Kur.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 250 km east of the dataset's Chalybes"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "page": "225",
+      "paraphrase": "The Harpasus is the Harpa-sou (Arpacay), the northern branch of the Arash, 400 feet broad.",
+      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Coruh"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "page": "236",
+      "paraphrase": "Gymnias is Comasour on the north bank of the Arash, about 35 miles below the Harpasus.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Mount Theches",
+      "stage": "theches",
+      "page": "238-239",
+      "paraphrase": "Theches is the castle and ridge of Teke in the district of Tekman, not less than 45 geographical miles from the shore.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Colchian mountain",
+      "stage": "colchis",
+      "page": "246-247",
+      "paraphrase": "The Colchian mountains are the Mesjidi ridge first ascended by Tournefort, 38 British miles from Trebisonde.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Drilae",
+      "stage": "drilae",
+      "page": "260-265",
+      "paraphrase": "The Drilae are the mountaineers three marches from Trebisonde; no modern name.",
+      "why_no_waypoint": "no point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Mossynoeci",
+      "stage": "mossynoeci",
+      "page": "259",
+      "paraphrase": "The Mossynoeci lie between Cerasus and Cotyora, about 30 geographical miles apart, in deep hollow valleys.",
+      "why_no_waypoint": "agrees with the extent in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Tibareni",
+      "stage": "tibareni",
+      "page": "257",
+      "paraphrase": "The Tibareni are the district in which Cotyora stood.",
+      "why_no_waypoint": "agrees with the extent in data/legs.json"
+    },
+    {
+      "source": "rennell1816",
+      "what": "Asiatic Thrace",
+      "stage": "bithynian_thrace",
+      "page": "260-265",
+      "paraphrase": "Asiatic Thrace is Bithynia, the country of the Asiatic Thynians under Pharnabazus.",
+      "why_no_waypoint": "a region; agrees with the extent"
+    },
+    {
+      "source": "rennell1816",
+      "what": "where Xenophon's division landed",
+      "leg": [
+        "acherusian_chersonese",
+        "calpe"
+      ],
+      "page": "260-265",
+      "paraphrase": "Xenophon's division landed on the common frontier of Heraclea and Thrace, supposedly at the Sakarya mouth.",
+      "why_no_waypoint": "the detachment's route, not the main body's"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the mountain Thracians",
+      "leg": [
+        "perinthus",
+        "salmydessus"
+      ],
+      "page": "268",
+      "paraphrase": "The mountain Thracians hold the ridge north of Perinthus running between the Euxine and the Propontis.",
+      "why_no_waypoint": "the Istranca ridge; no point"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the Delta",
+      "stage": "delta_of_thrace",
+      "page": "268",
+      "paraphrase": "The Delta is the triangle between the Euxine, the Propontis and the Bosphorus, with Byzantium at its apex.",
+      "why_no_waypoint": "a region whose extent the dataset leaves unknown (Dakyns' note at 7.1.33); Rennell's reading is recorded in the extent's note"
+    },
+    {
+      "source": "rennell1816",
+      "what": "the embarkation for Asia",
+      "leg": [
+        "selymbria",
+        "lampsacus"
+      ],
+      "page": "269-272",
+      "paraphrase": "The embarkation for Asia was probably at Perinthus, the port Anaxibius first intended.",
+      "why_no_waypoint": "the text has the army quartered above Selybria before sailing (7.5.15, 7.7.1); the dataset follows the text"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the parasang",
+      "stage": "sardis",
+      "page": 655,
+      "paraphrase": "The working value of the parasang is 5.768 km, thirty Olympic stadia.",
+      "why_no_waypoint": "a unit, not a place; the diagnostics use 4.5 to 6.5 km"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the battlefield",
+      "stage": "cunaxa",
+      "page": 684,
+      "paraphrase": "The battle at Cunaxa is dated 19 November 401; no site is given.",
+      "why_no_waypoint": "a date, not a place"
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "the ford of the Murat",
+      "stage": "teleboas_river",
+      "page": 228,
+      "paraphrase": "The Murad was forded north of Mus, west of its confluence with the small Karasu of Mus, below the Sulukh bridge.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (the Sulukh bridge)"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the palace of the first snow",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "page": 657,
+      "paraphrase": "The palace with many villages where snow is first mentioned is in the area of Hinis, 97 km from Mus.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Hinis)"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the pass after Tiribazus' camp",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "page": 658,
+      "paraphrase": "The mountain pass crossed after the attack on Tiribazus lies 20 km north of Hinis.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the river crossed near its sources",
+      "stage": "euphrates_sources",
+      "page": 657,
+      "paraphrase": "The river crossed near its sources after fifteen parasangs was probably the Araxes at Koprukoy.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Koprukoy); the 2014 paper makes it the Karasu instead"
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "Xenophon's Euphrates",
+      "stage": "euphrates_sources",
+      "page": 254,
+      "paraphrase": "Xenophon's Euphrates in the retreat is the Karasu, the West Euphrates, not the Murad.",
+      "why_no_waypoint": "a river identification; the Karasu's course is on the basemap"
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "the bank of the villages",
+      "stage": "armenian_villages",
+      "page": 230,
+      "paraphrase": "The villages were in the Karasu valley between Ilica and Askale, on the south bank if the Araxes was forded near its sources, else on the north.",
+      "why_no_waypoint": "a refinement of the waypoint above"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the turn east",
+      "leg": [
+        "armenian_villages",
+        "phasis_river_armenia"
+      ],
+      "page": 660,
+      "paraphrase": "From the villages the army turned east, following the Araxes in the belief that it was the Phasis of Colchis.",
+      "why_no_waypoint": "a direction the dataset's stages do not follow"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the turn at Kagizman",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "page": 662,
+      "paraphrase": "Seven days along the Araxes bring the army to Kagizman, where it left the river; the pass of the Khaldians, Taochians and Phasians lies 25 km on.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Kagizman); the dataset's stages run north, not east"
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "the Chalybes",
+      "stage": "chalybes",
+      "page": 239,
+      "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Koroglu and Kecivan north of the Aras.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 150 km east of the dataset's Chalybes"
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "three alternative lines",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "page": 241,
+      "paraphrase": "Three lines from the Araxes to the Harpasus are offered, by Kagizman, by Sarikamis and by Tortum, Narman and Oltu, and declared equally probable.",
+      "why_no_waypoint": "alternatives the author does not choose between"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "page": 664,
+      "paraphrase": "The Harpasos is the Arpa cay (Akhurian), a tributary of the Araxes, not the Coruh.",
+      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Coruh"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Mount Theches",
+      "stage": "theches",
+      "page": 667,
+      "paraphrase": "Mt Theches is approximately 8 km north of present-day Hart (Aydintepe).",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Aydintepe); his point lies within about 25 km of the dataset's Theches"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the mad honey",
+      "leg": [
+        "colchis",
+        "trapezus"
+      ],
+      "page": 668,
+      "paraphrase": "The mad-honey episode happened south of Macka, in the villages above the Zigana Pass.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Macka)"
+    }
+  ]
+}

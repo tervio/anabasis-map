@@ -266,7 +266,41 @@ NCGIA Technical Report 93-1, 1993) for the walking time.
 **Paradeisopoulos**, "Route and Parasangs in Xenophon's Anabasis", *GRBS* 54 (2014)
 220–254, CC BY 3.0, frames the parasang diagnostic: Herodotus' parasang of 30 stadia
 (about 5.3 km) fits the highways, and a figure near 3 km an hour's march on rough
-ground. It enters `data/legs.json` only as a note on the leg to Pylae, never as a clue.
+ground. It enters `data/legs.json` only as a note on the leg to Pylae, never as a clue;
+his identifications enter `data/reconstructions.json` (below).
+
+## The reconstructions (Wave 9)
+
+`data/reconstructions.json` records what researchers identify about the places the
+army passed, as cited waypoints the inference uses as attractors (a factor of 0.8 per
+agreeing source on cells within 3 km of a waypoint, never below 0.5, run with and
+without) and as notes where no coordinate can be had. Only sources that can be read
+from `data/raw/` are cited, with the page; an author's drawn line on a copyrighted map
+is never traced; a recollection without a page is never a waypoint.
+
+- **W. F. Ainsworth**, *Travels in the Track of the Ten Thousand Greeks* (London 1844);
+  public domain; the archive.org OCR text (`travelsintrackt00ainsgoog`) committed as
+  `data/raw/ainsworth_1844_travels_archive_ocr.txt`, pages from its running heads. He
+  walked the route from Cilicia to Trebizond. 51 waypoints, 29 notes.
+- **J. Rennell**, *Illustrations (chiefly geographical) of the History of the Expedition
+  of Cyrus* (London 1816); public domain; the archive.org OCR text (`10216448bsb`) as
+  `data/raw/rennell_1816_illustrations_archive_ocr.txt`. The first reconstruction, in
+  geographical miles and bearings. 41 waypoints, 44 notes.
+- **I. K. Paradeisopoulos**, "A Chronology Model for Xenophon's Anabasis", *GRBS* 53
+  (2013) 645–686, and "Route and Parasangs in Xenophon's Anabasis", *GRBS* 54 (2014)
+  220–254; CC BY 3.0; the PDFs as `data/raw/paradeisopoulos_2013_grbs.pdf` and
+  `_2014_grbs.pdf`. 22 waypoints from the 2013 paper, 15 notes from both.
+
+The coordinates of the waypoints come from three places, each named in the waypoint's
+`coord_method`: the author's own figures (a distance and bearing from a town, a point on
+a river he names, Ainsworth's table of observed positions, p. 237); **Natural Earth 10m
+populated places** (v5.1.2, the GitHub mirror, public domain) for modern towns;
+**Pleiades** (the `places.csv` of the isawnyu/pleiades-datasets mirror, CC BY) for
+ancient sites and the modern places their records name; and three confluences read off
+**HydroRIVERS**. Where none of these reaches a place the author names (Hınıs, Pasinler,
+Kağızman, Aydıntepe, Sandıklı and the like), the identification is a note with the
+reason, never a guessed coordinate. Lendle, Manfredi, Mitford, Brennan, the Landmark
+edition and Reade remain uncited: in copyright and unreachable from the session.
 
 **Xenophon's text**, through `data/legs.json`: every stage and parasang figure
 (44 parasang counts in 60 figures), every halt and every clue is cited to the section
@@ -287,4 +321,10 @@ verbatim phrase.
 - **Geyer and Sauvage 2020** in the original, for the extent of the Chaldaean lake and
   the marshes, which the digitised file has only as a point.
 - Commentaries on the *Anabasis* for the route arguments, particularly the Carduchian
-  passage, the location of Theches, and the crossing points on the upper Euphrates.
+  passage, the location of Theches, and the crossing points on the upper Euphrates:
+  Lendle 1995, Manfredi 1986, Brennan 2005 and the Landmark edition would add their
+  identifications to `data/reconstructions.json` once a session can read them, with
+  the page; Koch 1850 and Kiepert's maps are public domain and on archive.org.
+- A gazetteer for the modern villages of eastern Anatolia (Hınıs, Pasinler, Kağızman,
+  Aydıntepe) that the two allowed ones lack, so that the reconstructions' notes without
+  a coordinate can become waypoints.
