@@ -11,6 +11,7 @@ import json
 import math
 import pathlib
 import re
+import sys
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -211,20 +212,42 @@ def validate_areas(areas, places_doc, geo, text_index=None):
                 problems.append(f"{pid}: malformed citation '{r}'")
             elif text_index is not None and text_index.resolve(r) is None:
                 problems.append(f"{pid}: citation {r} does not resolve")
-        ring = a.get("polygon")
-        if not isinstance(ring, list) or len(ring) < 5:
-            problems.append(f"{pid}: polygon needs at least four vertices plus the closing one")
-            continue
-        if ring[0] != ring[-1]:
-            problems.append(f"{pid}: ring is not closed")
-        for x, y in ring:
-            if not (x0 <= x <= x1 and y0 <= y <= y1):
-                problems.append(f"{pid}: vertex ({x}, {y}) outside the map box")
-                break
-        if not point_in_ring(p["lon"], p["lat"], ring):
-            d = km_to_ring(p["lon"], p["lat"], ring)
-            if d > tol:
-                problems.append(f"{pid}: centroid is {d:.0f} km outside its polygon (tolerance {tol} km)")
+        # a sourced polygon (Wave 6) names its map and licence and records its fit's residuals;
+        # a median above 25 km is a warning, not a failure, as the roadmap asks
+        if a.get("map"):
+            fit = a.get("fit") or {}
+            if not a.get("licence"):
+                problems.append(f"{pid}: sourced from a map but no licence recorded")
+            if not isinstance(fit.get("median_km"), (int, float)) or not isinstance(fit.get("p90_km"), (int, float)):
+                problems.append(f"{pid}: sourced from a map but the fit residual (median_km, p90_km) is not recorded")
+            elif fit["median_km"] > 25:
+                print(f"warning: {pid}: the {a['map']} map's fit has a median residual of {fit['median_km']} km, above 25 km", file=sys.stderr)
+        rings = [("polygon", a.get("polygon"))]
+        for i, alt in enumerate(a.get("alternatives", [])):
+            if not alt.get("source"):
+                problems.append(f"{pid}: alternative {i} has no source")
+            if alt.get("confidence") not in AREA_CONFIDENCE:
+                problems.append(f"{pid}: alternative {i} has bad confidence '{alt.get('confidence')}'")
+            for r in alt.get("refs", []):
+                if not parse_citation(r):
+                    problems.append(f"{pid}: alternative {i}: malformed citation '{r}'")
+                elif text_index is not None and text_index.resolve(r) is None:
+                    problems.append(f"{pid}: alternative {i}: citation {r} does not resolve")
+            rings.append((f"alternative {i}", alt.get("polygon")))
+        for what, ring in rings:
+            if not isinstance(ring, list) or len(ring) < 5:
+                problems.append(f"{pid}: {what} needs at least four vertices plus the closing one")
+                continue
+            if ring[0] != ring[-1]:
+                problems.append(f"{pid}: {what} ring is not closed")
+            for x, y in ring:
+                if not (x0 <= x <= x1 and y0 <= y <= y1):
+                    problems.append(f"{pid}: {what} vertex ({x}, {y}) outside the map box")
+                    break
+            if not point_in_ring(p["lon"], p["lat"], ring):
+                d = km_to_ring(p["lon"], p["lat"], ring)
+                if d > tol:
+                    problems.append(f"{pid}: centroid is {d:.0f} km outside its {what} (tolerance {tol} km)")
     return problems
 
 

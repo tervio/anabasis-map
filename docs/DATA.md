@@ -67,7 +67,8 @@ the Carduchi, Taochi, Chalybes, Macrones, Colchians, Cilicia, Armenia and so on)
 Encountered peoples are labelled at full weight and always shown; mentioned ones are
 smaller and muted and governed by the "show places he only mentions" toggle. Where
 `data/areas.json` has a polygon for the place, an encountered people gets a soft dashed
-area under its label; a mentioned one shows its outline only when hovered or selected.
+area under its label; a mentioned one shows its outline only when hovered or selected;
+an alternative outline is drawn dotted while the place is lit.
 
 #### mentions[]
 
@@ -217,24 +218,35 @@ basemap passes the same range check as the modern one.
 
 ## areas.json
 
-Territories of peoples and nations, present only for a place whose extent can be argued
-from a citable source; every other people or nation is a label alone, which is the
-honest rendering. Hand-digitised: the sea sides are the basemap's own coast, the inland
-sides are traced by hand and the note says so. `{meta, areas{}}`, keyed by place id.
+Territories of peoples and nations: a polygon where an open-licence map draws the region
+(Wave 6, 22 entries, written by `scripts/fetch_regions.py`) or where the text lets an
+extent be argued (Wave 5, hand-digitised: the Carduchi); every other people or nation is
+a label alone, which is the honest rendering. `{meta, areas{}}`, keyed by place id. The
+sea sides of every polygon are the Natural Earth coast.
 
 | key | what |
 | --- | --- |
-| `meta.confidence` | the three levels, defined: `conventional` (a region with agreed bounds: a peninsula), `argued` (inferred from the narrative, the named boundary features and the commentaries), `vague` (only a general direction is known) |
+| `meta.confidence` | the three levels, defined: `conventional` (a region with agreed bounds: a peninsula, a province, a region as a cited map draws it), `argued` (inferred from the narrative, the named boundary features and the commentaries), `vague` (only a general direction is known) |
 | `meta.centroid_tolerance_km` | how far the place's centroid may lie outside its polygon |
-| `meta.rule`, `meta.notes` | why most peoples have no polygon |
-| `areas.<id>.polygon` | one closed `[lon, lat]` ring, first vertex repeated, at least four vertices |
+| `meta.fits` | per source map: the georeferencing method and its residuals (`greek`, `satrapies`), and the Anatolia map's label cross-check (`anatolia`) |
+| `meta.satrapy_raster` | what the satrapy raster gave: pieces, the labels that share a piece, and for each written region its neighbours and the width of the line between them (the map's rank of that border) |
+| `meta.unmapped` | every region a map names but that got no polygon, with why |
+| `meta.licences`, `meta.rule`, `meta.notes` | the licence per map, and why most peoples have no polygon |
+| `areas.<id>.polygon` | one closed `[lon, lat]` ring, first vertex repeated, at least four vertices, three decimals |
 | `areas.<id>.confidence` | one of the three |
-| `areas.<id>.source` | what the extent is argued from, citable |
-| `areas.<id>.refs` | citations in the text that the argument rests on, each resolving |
-| `areas.<id>.note` | the argument in a few sentences: which side rests on what, and which side is a convention |
+| `areas.<id>.source` | the map (title, author, licence, URL) or what the extent is argued from, citable |
+| `areas.<id>.map`, `.licence`, `.map_label` | sourced entries only: `greek` or `satrapies`, the licence the polygon inherits (`CC BY 4.0` or `CC BY-SA 4.0`), and the map's own label(s) for the region |
+| `areas.<id>.fit` | sourced entries only: `method`, `median_km`, `p90_km` of the map's georeferencing residual |
+| `areas.<id>.checks` | sourced entries, where a check exists: `pleiades_hull` (member places of the Pleiades region inside the polygon, the farthest outside, the hull's overlap) and `awmc_arc` (vertices of the Barrington label arc inside, the farthest outside); consulted, never copied |
+| `areas.<id>.refs` | hand entries: citations in the text that the argument rests on, each resolving |
+| `areas.<id>.note` | what the polygon is: which piece of which map, what the map draws beside it, where Xenophon's people and the map's unit differ; for a hand entry, the argument |
+| `areas.<id>.alternatives[]` | an earlier or rival outline, each with `confidence`, `source`, `note`, `polygon` (and `refs`): the Wave 5 argued rings of Cilicia and the Peloponnese, drawn dotted when the place is lit |
 
 Invariants the build enforces (`common.validate_areas`): every key is a people, region
 or district that exists; `source`, `confidence` and `note` present; rings closed, with at
-least four vertices, inside the map box; every citation resolves; the place's centroid
-inside its polygon or within `centroid_tolerance_km` of it. `docs/DECISIONS.md` gives
-each polygon's argument in a line.
+least four vertices, inside the map box, alternatives included; every citation resolves;
+the place's centroid inside its polygon (and each alternative) or within
+`centroid_tolerance_km` of it; a sourced entry records its licence and its fit's
+`median_km` and `p90_km`, and the build warns when a median is above 25 km.
+`docs/DECISIONS.md` gives each polygon's provenance in a line and the cross-check
+disagreements.

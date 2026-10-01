@@ -16,7 +16,7 @@ data/provenance.json        per-place sourcing: Pleiades match, distance, method
 data/name_index.json        surface forms of place names in the text -> place ids (seeded by script, hand-curated)
 data/geo.json               the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
 data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
-data/areas.json             territories of peoples and nations, a polygon only where a citable source lets an extent be argued (hand)
+data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
 src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
@@ -28,6 +28,7 @@ scripts/build_provenance.py dist/provenance.html     the provenance page
 scripts/build_svg.py        dist/anabasis_map.svg    the static map, CSS only, no script
 scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.json (offline; --download to refetch)
 scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
+scripts/fetch_regions.py    georeferences the two Commons region maps and writes the sourced polygons of data/areas.json (network)
 scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth (network)
 scripts/seed_paleo.py       seeds data/paleo.json from the committed Gulf reconstruction (offline)
@@ -133,9 +134,13 @@ highlight a place.
   are labels in spaced capitals, not points: at full weight where the army met them on
   their own ground (24, derived from their mentions), smaller and muted where they are
   only mentioned (26, under the same checkbox). They have their own section in the
-  list. Three of them (Cilicia, the Carduchi, the Peloponnese) carry an argued extent,
-  drawn as a soft dashed area; the rest are labels alone, because no citable source
-  bounds them.
+  list. 23 of them carry an extent, drawn as a soft dashed area: 22 as two open-licence
+  maps on Wikimedia Commons draw the region (a map of the Greek regions, CC BY 4.0, and
+  a map of the Achaemenid satrapies after Jacobs, CC BY-SA 4.0), georeferenced by
+  `scripts/fetch_regions.py` with the fit's residual recorded on each, and the Carduchi
+  argued from the text; the rest are labels alone, because no citable source bounds
+  them. Cilicia and the Peloponnese keep their earlier argued outlines as alternatives,
+  dotted while the place is lit.
 - Places Xenophon never names (Marathon, the Taurus, Gambrium and four more) are
   background labels, like the coastlines of regions the army never saw: drawn for
   context, never listed or selected, with their explanation as a tooltip.

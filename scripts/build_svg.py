@@ -75,6 +75,8 @@ text{font-family:FONT;fill:var(--ink)}
 .area{fill:var(--ink);fill-opacity:.05;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
 .mk.people.men .area{fill-opacity:0;opacity:0}
 .mk.people:hover .area,.mk.people:focus .area,.mk.people:focus-within .area,.mk.people:target .area{fill-opacity:.12;opacity:1;stroke:var(--sel)}
+.altarea{fill:none;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:1.5 3;stroke-linejoin:round;opacity:0;vector-effect:non-scaling-stroke}
+.mk.people:hover .altarea,.mk.people:focus .altarea,.mk.people:focus-within .altarea,.mk.people:target .altarea{opacity:.9}
 .ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
 .alt{display:none}
 .mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
@@ -330,6 +332,9 @@ def build(ctx):
             if a:
                 d = " ".join(("L" if i else "M") + f"{X(q[0]) - x - dx:.1f} {Y(q[1]) - y - dy:.1f}" for i, q in enumerate(a["polygon"]))
                 out.append(f'<path class="area" d="{d}Z"/>')
+                for alt in a.get("alternatives", []):
+                    d = " ".join(("L" if i else "M") + f"{X(q[0]) - x - dx:.1f} {Y(q[1]) - y - dy:.1f}" for i, q in enumerate(alt["polygon"]))
+                    out.append(f'<path class="altarea" d="{d}Z"/>')
             out.append(f'<rect class="ring" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}" rx="2"/>')
             out.append(f'<text class="plab" x="0" y="0">{esc(common.people_label(p["name"]))}</text>')
             out.append(f'<rect class="hit" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}"/>')
@@ -337,7 +342,11 @@ def build(ctx):
             if a:
                 extra.append(("k", f"Extent, {a['confidence']}"))
                 extra += [("", t) for t in textwrap.wrap(a["note"], TIP_CHARS)]
-                extra += [("dim", t) for t in textwrap.wrap("Source: " + a["source"], TIP_CHARS)]
+                extra += [("dim", t) for t in textwrap.wrap("Source: " + a["source"] + (f" ({a['licence']})" if a.get("licence") else ""), TIP_CHARS)]
+                if a.get("fit"):
+                    extra += [("dim", t) for t in textwrap.wrap(f"Fit residual: median {a['fit']['median_km']} km, p90 {a['fit']['p90_km']} km", TIP_CHARS)]
+                for alt in a.get("alternatives", []):
+                    extra += [("dim", t) for t in textwrap.wrap(f"Alternative outline, dotted ({alt['confidence']}): {alt['note']}", TIP_CHARS)]
             out.append(tooltip(p, x + dx, y + dy, vb_w, vb_h, mention_lines(ctx, p), cross, extra))
             out.append("</g>")
             continue
@@ -375,7 +384,7 @@ def build(ctx):
     out.append('<text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>')
     out.append('<text x="12" y="119" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="119">People or nation met on the march</text>')
     out.append('<text x="13" y="134" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="134">People or nation only mentioned</text>')
-    out.append('<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, where one can be argued</text>')
+    out.append('<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, from a cited map or argued</text>')
     if paleo:
         # the same legend line as the interactive map, wrapped to the box
         out.append('<line x1="12" y1="163" x2="26" y2="163" class="modern"/>')

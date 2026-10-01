@@ -56,6 +56,8 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 .area{fill:var(--ink);fill-opacity:.05;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
 .mk.people.men .area{fill-opacity:0;opacity:0}
 .mk.people:hover .area,.mk.people:focus .area,.mk.people:focus-within .area,.mk.people:target .area{fill-opacity:.12;opacity:1;stroke:var(--sel)}
+.altarea{fill:none;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:1.5 3;stroke-linejoin:round;opacity:0;vector-effect:non-scaling-stroke}
+.mk.people:hover .altarea,.mk.people:focus .altarea,.mk.people:focus-within .altarea,.mk.people:target .altarea{opacity:.9}
 .ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
 .alt{display:none}
 .mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
@@ -511,21 +513,42 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="cappadocia" class="mk people enc on" transform="translate(632.0,375.6)" tabindex="0">
 <title>Cappadocia</title>
+<path class="area" d="M2.5 -3.8 L-4.0 -6.1 L-12.0 -6.6 L-18.8 -10.5 L-28.6 -19.3 L-40.0 -21.8 L-41.8 -23.1 L-42.5 -22.2 L-49.5 -30.3 L-55.6 -34.2 L-56.2 -38.0 L-58.1 -40.9 L-58.8 -45.5 L-57.8 -49.5 L-55.4 -49.8 L-55.4 -47.1 L-55.3 -49.1 L-52.0 -53.5 L-52.7 -58.8 L-53.5 -58.7 L-53.1 -52.9 L-55.5 -56.1 L-55.6 -62.3 L-57.8 -66.7 L-57.0 -72.3 L-55.3 -74.5 L-53.5 -73.1 L-48.3 -78.9 L-48.2 -80.9 L-50.1 -77.5 L-54.3 -75.8 L-49.5 -81.9 L-46.2 -89.7 L-44.5 -89.2 L-35.2 -91.2 L-29.6 -97.4 L-21.6 -97.6 L-14.8 -101.6 L-17.5 -97.4 L-20.2 -96.6 L-17.4 -96.5 L-13.9 -100.9 L-12.0 -101.5 L-14.1 -102.4 L-5.7 -105.8 L-0.5 -112.3 L-0.3 -117.0 L-10.3 -122.4 L-11.9 -122.2 L-16.0 -125.2 L-16.2 -126.7 L-13.0 -130.6 L-6.5 -130.6 L-4.0 -129.4 L-1.0 -131.3 L4.4 -139.7 L10.6 -142.7 L13.9 -142.3 L16.4 -138.4 L20.3 -136.1 L24.2 -138.1 L28.2 -138.6 L31.1 -141.2 L36.7 -141.8 L39.2 -144.8 L38.9 -147.1 L41.6 -151.3 L42.7 -156.1 L45.3 -158.9 L46.0 -158.4 L45.2 -157.8 L44.6 -154.6 L46.9 -158.8 L50.0 -157.3 L53.4 -152.2 L53.0 -144.8 L56.2 -142.4 L55.8 -141.2 L61.3 -138.2 L63.0 -135.0 L66.1 -133.3 L69.2 -134.5 L72.4 -138.3 L72.8 -140.9 L75.1 -139.7 L78.3 -140.4 L78.4 -139.3 L81.5 -139.6 L87.2 -136.9 L88.7 -135.5 L89.6 -131.1 L92.4 -129.0 L99.2 -129.2 L98.2 -128.1 L99.7 -129.0 L101.6 -126.9 L103.8 -127.3 L106.7 -124.2 L106.3 -125.5 L111.2 -123.7 L115.6 -128.9 L116.6 -127.7 L119.4 -128.1 L116.5 -127.1 L119.4 -126.2 L119.6 -124.7 L118.3 -124.9 L124.4 -120.9 L121.6 -116.7 L119.2 -108.0 L112.8 -99.6 L114.1 -95.0 L118.9 -91.2 L124.8 -88.7 L127.8 -85.4 L130.0 -71.7 L128.8 -67.7 L122.6 -57.8 L123.0 -53.9 L128.4 -47.4 L127.4 -45.3 L125.4 -44.8 L125.9 -43.7 L124.3 -44.3 L123.7 -41.9 L120.8 -40.1 L116.8 -39.7 L111.2 -40.7 L109.9 -41.7 L111.4 -42.7 L105.8 -47.2 L100.7 -46.3 L105.9 -46.4 L108.0 -44.7 L107.8 -43.5 L106.0 -44.9 L92.7 -43.6 L97.7 -45.2 L91.8 -45.0 L87.6 -46.9 L86.1 -46.0 L86.4 -47.2 L75.6 -55.0 L76.6 -52.8 L66.8 -47.9 L60.7 -39.4 L54.8 -35.6 L43.4 -24.2 L38.2 -21.3 L35.0 -21.7 L32.8 -20.7 L28.5 -17.1 L23.8 -16.5 L18.2 -10.4 L15.3 -8.4 L11.4 -8.0 L6.4 -4.2 L2.5 -3.8Z"/>
 <rect class="ring" x="-45.3" y="-9.1" width="90.6" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">CAPPADOCIA</text>
 <rect class="hit" x="-45.3" y="-9.1" width="90.6" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="395" rx="2"/>
 <a href="provenance.html#cappadocia"><text x="10" y="15" class="name">Cappadocia</text></a>
 <text x="10" y="32" class="dim">region · Nevsehir/Nigde region, Turkiye</text>
 <text x="10" y="45" class="dim">38.600, 34.800 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#1.2.15"><text x="10" y="71" class="k">I · The army passed here · 1.2.15</text></a>
-<text x="10" y="84">4 stages / 25 parasangs to Dana.</text>
-<a href="anabasis.html#1.2.15"><text x="10" y="97" class="k">I · Mentioned only · 1.2.15, 1.9.5</text></a>
-<text x="10" y="110">Part of the command Cyrus receives; Epyaxa is</text>
-<text x="10" y="123">escorted home through it.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The piece labelled Cappadocia on the satrapy</text>
+<text x="10" y="97">map after Jacobs: from Phrygia to the</text>
+<text x="10" y="110">Euphrates and the Black Sea, with the minor</text>
+<text x="10" y="123">satrapies Paphlagonia and Pontus inside it,</text>
+<text x="10" y="136">their dotted borders being too sparse to</text>
+<text x="10" y="149">recover from the raster; the unnamed piece the</text>
+<text x="10" y="162">map draws along the Taurus south of it,</text>
+<text x="10" y="175">between Cappadocia, Cilicia and the Euphrates,</text>
+<text x="10" y="188">is not included. Xenophon&#x27;s Cappadocia is the</text>
+<text x="10" y="201">country of Dana (1.2.20), inside.</text>
+<text x="10" y="214">Administrative, not ethnic.</text>
+<text x="10" y="227" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="240" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="253" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="266" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="279" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="292" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="305" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="318" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="331" class="k">I · The army passed here · 1.2.15</text></a>
+<text x="10" y="344">4 stages / 25 parasangs to Dana.</text>
+<a href="anabasis.html#1.2.15"><text x="10" y="357" class="k">I · Mentioned only · 1.2.15, 1.9.5</text></a>
+<text x="10" y="370">Part of the command Cyrus receives; Epyaxa is</text>
+<text x="10" y="383">escorted home through it.</text>
 </g>
 </g>
 <g id="dana" class="mk on" transform="translate(624.6,415.1)" tabindex="0">
@@ -566,44 +589,55 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="cilicia" class="mk people enc on" transform="translate(652.0,443.8)" tabindex="0">
 <title>Cilicia</title>
-<path class="area" d="M-41.0 34.0 L-29.8 24.8 L-21.2 22.3 L1.8 36.3 L5.8 33.5 L9.2 34.2 L7.6 32.6 L13.0 33.2 L15.8 27.9 L12.4 30.9 L12.9 29.2 L16.4 27.2 L11.2 29.0 L12.3 26.2 L20.2 24.4 L27.4 17.3 L30.4 17.2 L36.0 23.9 L36.0 32.2 L36.0 33.3 L40.8 20.6 L40.0 7.9 L32.0 -7.3 L18.0 -12.4 L2.0 -5.3 L-10.0 0.3 L-20.7 -1.4 L-27.2 12.0 L-34.0 23.2 L-41.0 34.0Z"/>
+<path class="area" d="M-105.2 61.4 L-107.8 59.0 L-111.5 58.5 L-117.8 54.2 L-118.4 52.3 L-120.0 51.7 L-119.3 50.9 L-120.5 51.3 L-120.3 49.4 L-122.2 46.6 L-123.8 46.0 L-123.2 45.1 L-124.3 45.6 L-126.2 40.9 L-133.3 34.1 L-125.8 30.2 L-124.2 28.0 L-124.9 23.4 L-129.4 18.5 L-130.5 11.6 L-127.6 4.9 L-123.3 -0.1 L-113.1 -4.8 L-106.5 -12.9 L-101.6 -16.7 L-78.6 -19.2 L-75.0 -21.3 L-64.2 -22.0 L-64.0 -20.5 L-62.6 -21.5 L-54.3 -15.1 L-51.2 -9.2 L-49.1 -7.6 L-46.6 -6.3 L-40.4 -6.3 L-28.6 -11.0 L-12.6 -13.8 L-10.2 -16.1 L-9.4 -22.4 L-6.0 -26.8 L3.5 -34.6 L27.9 -39.8 L48.4 -29.6 L52.7 -26.1 L55.1 -25.6 L56.1 -23.3 L57.2 -23.9 L57.4 -22.3 L52.6 -16.3 L54.7 -4.1 L52.4 4.1 L47.1 11.7 L43.1 24.7 L41.4 26.8 L37.0 28.9 L36.5 31.3 L35.0 20.9 L29.5 16.4 L27.2 16.7 L20.7 24.0 L14.4 25.2 L12.6 27.2 L12.3 26.2 L11.2 29.0 L12.8 27.6 L13.4 28.3 L13.9 26.6 L14.6 27.6 L16.4 27.2 L12.9 29.2 L12.4 30.9 L13.8 30.6 L13.0 33.2 L10.3 34.0 L8.2 32.4 L7.2 33.4 L8.4 33.8 L5.8 33.5 L2.5 35.3 L1.0 35.4 L-12.7 27.2 L-16.0 27.2 L-15.7 26.2 L-19.2 23.4 L-19.0 22.3 L-19.7 23.2 L-21.4 21.8 L-24.4 22.2 L-28.2 23.5 L-43.4 36.5 L-45.2 40.0 L-48.9 42.7 L-49.4 47.1 L-52.0 48.4 L-53.6 52.9 L-53.6 50.0 L-57.3 47.8 L-64.1 55.6 L-66.1 54.0 L-68.6 54.8 L-69.9 57.3 L-73.9 55.6 L-76.6 56.8 L-79.2 55.6 L-79.7 57.1 L-84.0 57.5 L-86.7 56.7 L-88.5 59.5 L-88.8 58.5 L-94.4 58.5 L-100.9 62.3 L-105.2 61.4Z"/>
+<path class="altarea" d="M-41.0 34.0 L-29.8 24.8 L-21.2 22.3 L1.8 36.3 L5.8 33.5 L9.2 34.2 L7.6 32.6 L13.0 33.2 L15.8 27.9 L12.4 30.9 L12.9 29.2 L16.4 27.2 L11.2 29.0 L12.3 26.2 L20.2 24.4 L27.4 17.3 L30.4 17.2 L36.0 23.9 L36.0 32.2 L36.0 33.3 L40.8 20.6 L40.0 7.9 L32.0 -7.3 L18.0 -12.4 L2.0 -5.3 L-10.0 0.3 L-20.7 -1.4 L-27.2 12.0 L-34.0 23.2 L-41.0 34.0Z"/>
 <rect class="ring" x="-32.3" y="-9.1" width="64.7" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">CILICIA</text>
 <rect class="hit" x="-32.3" y="-9.1" width="64.7" height="13.5"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="421" rx="2"/>
+<g class="tip" transform="translate(12,-139.84655742612836)">
+<rect class="bridge" x="-24" y="127.84655742612836" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="551" rx="2"/>
 <a href="provenance.html#cilicia"><text x="10" y="15" class="name">Cilicia</text></a>
 <text x="10" y="32" class="dim">region · Cukurova, Turkiye</text>
 <text x="10" y="45" class="dim">37.000, 35.300 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<text x="10" y="71" class="k">Extent, argued</text>
-<text x="10" y="84">The Cilicia Xenophon crossed is the plain he</text>
-<text x="10" y="97">describes: the Cukurova, closed by the Taurus</text>
-<text x="10" y="110">to the north and west, the Amanus to the east</text>
-<text x="10" y="123">and the sea to the south, entered by the</text>
-<text x="10" y="136">Cilician Gates and left by the Gates of</text>
-<text x="10" y="149">Cilicia and Syria, both places in the dataset</text>
-<text x="10" y="162">and vertices of this ring. The mountain front</text>
-<text x="10" y="175">between the two Gates is traced by hand along</text>
-<text x="10" y="188">the foot of the ranges; Rough Cilicia west of</text>
-<text x="10" y="201">the Lamos is not included because the text</text>
-<text x="10" y="214">never goes there.</text>
-<text x="10" y="227" class="dim">Source: Xenophon, Anabasis 1.2.22 (the plain</text>
-<text x="10" y="240" class="dim">shut in on all sides by a lofty wall of</text>
-<text x="10" y="253" class="dim">mountains from sea to sea), 1.2.21 (the</text>
-<text x="10" y="266" class="dim">Cilician Gates), 1.4.4 (the Gates of Cilicia</text>
-<text x="10" y="279" class="dim">and Syria); the sea side is the basemap coast</text>
-<a href="anabasis.html#1.2.21"><text x="10" y="292" class="k">I · The army passed here · 1.2.21</text></a>
-<text x="10" y="305">Great fertile plain with sesame, millet, wheat</text>
-<text x="10" y="318">and barley, ringed by mountains.</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="331" class="k">I · Home of Syennesis · 1.2.10</text></a>
-<text x="10" y="344">King of Cilicia.</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="357" class="k">I · Home of Epyaxa · 1.2.10</text></a>
-<text x="10" y="370">Queen, wife of Syennesis.</text>
-<a href="anabasis.html#1.4"><text x="10" y="383" class="k">I · Troops from here · 1.4</text></a>
-<text x="10" y="396">Cilician warships under Syennesis join the</text>
-<text x="10" y="409">fleet at Issus.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">Cilicia as the satrapy map draws it after</text>
+<text x="10" y="97">Jacobs: a vassal kingdom (Syennesis&#x27;, 1.2.12)</text>
+<text x="10" y="110">from the Taurus to the Amanus and the sea,</text>
+<text x="10" y="123">Rough Cilicia included. The Wave 5 argument</text>
+<text x="10" y="136">from the text drew only the plain; it is kept</text>
+<text x="10" y="149">as the alternative.</text>
+<text x="10" y="162" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="175" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="188" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="201" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="214" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="227" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="240" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="253" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<text x="10" y="266" class="dim">Alternative outline, dotted (argued): The</text>
+<text x="10" y="279" class="dim">Cilicia Xenophon crossed is the plain he</text>
+<text x="10" y="292" class="dim">describes: the Cukurova, closed by the Taurus</text>
+<text x="10" y="305" class="dim">to the north and west, the Amanus to the east</text>
+<text x="10" y="318" class="dim">and the sea to the south, entered by the</text>
+<text x="10" y="331" class="dim">Cilician Gates and left by the Gates of</text>
+<text x="10" y="344" class="dim">Cilicia and Syria, both places in the dataset</text>
+<text x="10" y="357" class="dim">and vertices of this ring. The mountain front</text>
+<text x="10" y="370" class="dim">between the two Gates is traced by hand along</text>
+<text x="10" y="383" class="dim">the foot of the ranges; Rough Cilicia west of</text>
+<text x="10" y="396" class="dim">the Lamos is not included because the text</text>
+<text x="10" y="409" class="dim">never goes there.</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="422" class="k">I · The army passed here · 1.2.21</text></a>
+<text x="10" y="435">Great fertile plain with sesame, millet, wheat</text>
+<text x="10" y="448">and barley, ringed by mountains.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="461" class="k">I · Home of Syennesis · 1.2.10</text></a>
+<text x="10" y="474">King of Cilicia.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="487" class="k">I · Home of Epyaxa · 1.2.10</text></a>
+<text x="10" y="500">Queen, wife of Syennesis.</text>
+<a href="anabasis.html#1.4"><text x="10" y="513" class="k">I · Troops from here · 1.4</text></a>
+<text x="10" y="526">Cilician warships under Syennesis join the</text>
+<text x="10" y="539">fleet at Issus.</text>
 </g>
 </g>
 <g id="tarsus" class="mk on anchor" transform="translate(635.7,461.0)" tabindex="0">
@@ -802,21 +836,37 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="syria" class="mk people enc on" transform="translate(760.0,533.0)" tabindex="0">
 <title>Syria</title>
+<path class="area" d="M-104.9 248.2 L-119.1 243.0 L-126.0 239.2 L-150.2 235.5 L-166.6 237.1 L-179.4 243.7 L-193.8 243.5 L-202.0 241.6 L-215.2 231.5 L-212.9 225.8 L-209.2 226.1 L-204.3 223.3 L-203.3 224.2 L-202.4 223.7 L-202.9 222.7 L-201.2 224.1 L-201.6 225.1 L-199.6 225.6 L-199.6 224.1 L-197.7 223.3 L-197.4 221.6 L-198.8 223.3 L-201.8 223.0 L-195.6 218.5 L-194.7 226.1 L-191.1 225.7 L-192.2 224.7 L-190.8 224.1 L-187.8 224.4 L-187.3 223.3 L-188.9 223.0 L-184.6 222.6 L-183.8 220.6 L-181.6 221.2 L-182.0 222.8 L-180.7 221.8 L-174.8 223.2 L-168.4 222.3 L-170.3 221.4 L-165.6 221.1 L-166.0 220.1 L-163.6 220.0 L-158.8 217.1 L-157.4 217.6 L-158.2 216.8 L-156.0 215.3 L-156.1 216.6 L-153.9 213.8 L-150.1 211.8 L-148.3 208.4 L-147.6 209.1 L-144.2 203.5 L-141.0 200.7 L-138.8 195.4 L-138.2 195.9 L-136.7 193.8 L-138.6 195.0 L-134.4 188.7 L-135.0 188.2 L-132.7 184.6 L-130.3 174.7 L-129.4 174.7 L-126.8 166.4 L-123.0 148.6 L-122.2 138.6 L-121.1 136.1 L-119.5 136.7 L-120.0 135.5 L-118.2 135.0 L-118.1 136.5 L-117.1 135.2 L-117.9 134.6 L-116.6 133.6 L-116.9 127.0 L-116.1 128.4 L-116.5 125.9 L-115.4 124.7 L-116.0 121.8 L-114.4 120.7 L-113.5 117.9 L-112.4 118.1 L-112.7 119.3 L-111.7 118.0 L-111.2 116.3 L-112.5 112.7 L-110.2 111.5 L-110.1 106.7 L-109.6 107.9 L-108.0 104.9 L-109.4 105.2 L-109.2 103.7 L-106.5 101.3 L-107.1 103.6 L-105.5 101.4 L-105.5 98.7 L-103.8 96.5 L-104.2 93.9 L-100.9 89.0 L-102.2 89.4 L-101.2 86.8 L-100.4 87.4 L-100.1 83.5 L-101.2 81.1 L-96.3 80.2 L-96.6 78.6 L-93.5 75.5 L-94.1 73.7 L-94.4 75.8 L-94.9 75.1 L-93.4 70.0 L-94.9 65.9 L-93.8 66.1 L-93.4 60.4 L-92.5 59.5 L-91.0 60.7 L-90.3 57.1 L-87.0 54.1 L-87.6 52.6 L-83.0 52.6 L-80.4 48.1 L-83.2 32.6 L-84.0 32.8 L-84.3 29.6 L-85.3 29.2 L-85.0 26.4 L-83.4 24.8 L-84.5 19.8 L-81.4 15.1 L-82.9 11.8 L-83.2 4.2 L-87.3 -0.5 L-89.1 -0.2 L-88.9 -2.1 L-90.2 -3.5 L-88.9 -5.2 L-89.2 -8.5 L-85.9 -11.8 L-86.3 -15.7 L-87.8 -17.4 L-84.0 -18.7 L-84.6 -19.6 L-82.4 -21.7 L-80.7 -26.6 L-88.4 -41.6 L-83.2 -48.1 L-80.5 -49.0 L-77.4 -53.0 L-73.5 -55.5 L-72.0 -55.4 L-71.1 -57.5 L-71.9 -61.7 L-71.2 -59.1 L-70.0 -58.8 L-70.2 -60.4 L-68.6 -59.7 L-68.8 -61.3 L-65.2 -64.1 L-64.1 -63.8 L-65.0 -65.3 L-60.9 -77.5 L-55.6 -85.1 L-53.3 -93.2 L-55.4 -105.5 L-50.6 -111.5 L-50.4 -113.5 L-46.6 -113.9 L-40.0 -109.8 L-30.7 -110.0 L-25.1 -108.3 L-15.8 -100.6 L-6.6 -97.2 L-8.7 -86.8 L-8.4 -82.9 L-7.4 -80.7 L-2.5 -78.0 L-2.8 -72.5 L-0.1 -68.9 L-0.2 -61.8 L7.2 -55.5 L9.3 -49.4 L5.9 -45.2 L5.6 -40.5 L2.1 -36.2 L2.0 -29.1 L6.4 -22.5 L1.2 -12.6 L1.5 -1.7 L4.1 2.7 L10.8 9.2 L17.4 25.0 L26.7 37.5 L29.8 56.8 L35.2 68.8 L42.2 90.2 L38.4 94.1 L26.4 100.7 L17.5 109.3 L10.6 113.9 L-8.5 135.1 L-9.0 137.5 L-14.9 145.2 L-16.7 150.0 L-19.9 154.4 L-25.0 169.8 L-27.2 178.7 L-26.2 181.0 L-27.2 193.6 L-29.1 200.5 L-31.1 198.0 L-31.0 196.0 L-31.5 197.6 L-33.3 198.2 L-31.1 198.8 L-31.2 200.8 L-47.4 205.7 L-52.9 208.7 L-64.8 219.5 L-82.1 240.5 L-88.6 246.1 L-104.9 248.2Z"/>
 <rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">SYRIA</text>
 <rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="330" rx="2"/>
 <a href="provenance.html#syria"><text x="10" y="15" class="name">Syria</text></a>
 <text x="10" y="32" class="dim">region · northern Syria</text>
 <text x="10" y="45" class="dim">35.500, 38.000 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#1.4.16"><text x="10" y="71" class="k">I · The army passed here · 1.4.16</text></a>
-<text x="10" y="84">9 stages / 50 parasangs through it to the</text>
-<text x="10" y="97">Araxes.</text>
-<a href="anabasis.html#1.4.8"><text x="10" y="110" class="k">I · Home of Belesys · 1.4.8</text></a>
-<text x="10" y="123">Governor of Syria.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The satrapy Eber-Nari (&quot;across the river&quot;)</text>
+<text x="10" y="97">after Jacobs: the Levant from the Euphrates</text>
+<text x="10" y="110">bend to the Sinai, Phoenicia included.</text>
+<text x="10" y="123">Administrative: Xenophon&#x27;s Syria is the</text>
+<text x="10" y="136">country between the Syrian Gates and Thapsacus</text>
+<text x="10" y="149">(1.4.4-11), its northern part.</text>
+<text x="10" y="162" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="175" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="188" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="201" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="214" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="227" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="240" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="253" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.4.16"><text x="10" y="266" class="k">I · The army passed here · 1.4.16</text></a>
+<text x="10" y="279">9 stages / 50 parasangs through it to the</text>
+<text x="10" y="292">Araxes.</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="305" class="k">I · Home of Belesys · 1.4.8</text></a>
+<text x="10" y="318">Governor of Syria.</text>
 </g>
 </g>
 <g id="araxes_river_syria" class="mk on recon" transform="translate(857.6,549.7)" tabindex="0">
@@ -911,19 +961,34 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="babylonia" class="mk people enc on" transform="translate(1016.0,639.0)" tabindex="0">
 <title>Babylonia</title>
+<path class="area" d="M133.0 181.2 L126.7 182.0 L119.6 180.5 L115.4 181.3 L106.9 179.9 L106.2 180.6 L94.2 179.2 L93.5 180.0 L82.9 179.3 L80.0 174.7 L78.6 174.7 L77.2 172.4 L75.7 172.4 L65.7 163.3 L65.0 164.1 L63.5 161.7 L62.1 161.8 L52.0 152.6 L51.3 153.4 L47.0 148.8 L39.8 149.0 L34.7 142.9 L31.1 141.5 L23.8 134.6 L20.2 133.2 L-2.2 111.7 L-6.0 105.6 L-10.4 101.8 L-18.7 91.2 L-37.3 59.1 L-44.4 44.6 L-60.8 19.6 L-62.5 15.0 L-61.4 13.8 L-48.6 12.8 L-58.6 12.9 L-58.6 12.1 L-46.9 11.5 L-39.5 13.5 L-37.3 12.6 L-34.3 14.8 L-29.1 15.4 L-25.4 17.6 L-21.0 17.4 L-19.2 16.2 L-17.3 9.0 L-15.8 9.8 L-19.6 4.4 L-18.6 3.2 L-17.8 4.0 L-15.4 1.1 L-17.8 3.2 L-18.2 2.0 L-15.8 -0.8 L-13.2 -0.5 L-15.4 -1.2 L-14.4 -2.4 L-7.8 -3.5 L-7.8 -1.9 L-4.4 -0.9 L-1.1 9.2 L9.9 21.7 L16.5 24.6 L20.3 28.4 L24.7 29.8 L40.4 44.2 L46.9 45.6 L48.4 47.2 L58.6 47.7 L65.8 42.1 L70.9 42.0 L75.3 46.6 L89.2 48.7 L93.9 53.0 L92.5 56.1 L92.9 58.8 L93.9 54.5 L95.7 52.5 L96.8 53.7 L95.4 58.4 L96.2 63.1 L101.3 68.5 L102.1 71.6 L104.6 74.4 L108.2 74.3 L112.2 77.8 L112.3 83.3 L114.5 90.3 L123.9 103.5 L123.2 110.6 L124.6 112.1 L123.2 112.9 L124.0 114.5 L121.8 116.0 L121.8 123.1 L122.9 116.4 L127.6 127.7 L136.2 136.3 L137.6 141.8 L140.8 145.3 L147.9 146.9 L155.0 153.1 L157.2 150.0 L160.4 152.7 L158.9 155.8 L152.2 163.3 L145.4 167.6 L146.1 171.2 L142.8 173.0 L142.1 168.7 L141.4 167.8 L143.4 180.5 L138.7 182.8 L133.0 181.2Z"/>
 <rect class="ring" x="-41.0" y="-9.1" width="82.0" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">BABYLONIA</text>
 <rect class="hit" x="-41.0" y="-9.1" width="82.0" height="13.5"/>
-<g class="tip" transform="translate(-262,-14)">
-<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<g class="tip" transform="translate(-262,-74.96554469803118)">
+<rect class="bridge" x="248" y="62.96554469803118" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="291" rx="2"/>
 <a href="provenance.html#babylonia"><text x="10" y="15" class="name">Babylonia</text></a>
 <text x="10" y="32" class="dim">region · central Iraq</text>
 <text x="10" y="45" class="dim">32.900, 44.400 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#1.7.1"><text x="10" y="71" class="k">I · The army passed here · 1.7.1</text></a>
-<text x="10" y="84">Entered after 3 stages / 12 parasangs; the</text>
-<text x="10" y="97">midnight review of the army.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The satrapy Babylon after Jacobs: lower</text>
+<text x="10" y="97">Mesopotamia from above Sittace to the marshes.</text>
+<text x="10" y="110">Xenophon&#x27;s Babylonia begins at the Wall of</text>
+<text x="10" y="123">Media (2.4.12) and holds Cunaxa and Sittace;</text>
+<text x="10" y="136">both lie inside.</text>
+<text x="10" y="149" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="162" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="175" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="188" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="201" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="214" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="227" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="240" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.7.1"><text x="10" y="253" class="k">I · The army passed here · 1.7.1</text></a>
+<text x="10" y="266">Entered after 3 stages / 12 parasangs; the</text>
+<text x="10" y="279">midnight review of the army.</text>
 </g>
 </g>
 <g id="kings_ditch" class="mk on recon" transform="translate(1010.0,659.9)" tabindex="0">
@@ -1071,24 +1136,43 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="media" class="mk people enc on" transform="translate(1120.0,558.4)" tabindex="0">
 <title>Media</title>
+<path class="area" d="M77.9 75.2 L57.4 53.2 L50.7 53.1 L45.6 49.2 L36.7 46.1 L29.3 45.3 L21.2 49.3 L17.1 53.6 L17.1 58.3 L14.6 61.0 L3.5 62.7 L-5.3 69.8 L-13.5 61.3 L-28.0 52.5 L-29.6 44.8 L-40.2 30.9 L-44.1 19.2 L-44.2 13.8 L-42.1 5.9 L-39.2 1.2 L-35.6 -2.0 L-34.9 -7.5 L-33.4 -9.1 L-32.7 -12.2 L-35.1 -17.6 L-35.1 -21.5 L-30.0 -32.5 L-30.1 -37.2 L-36.3 -44.2 L-37.1 -48.0 L-42.2 -55.3 L-54.3 -58.2 L-61.9 -57.3 L-66.2 -61.4 L-72.5 -72.9 L-76.7 -86.1 L-83.1 -96.8 L-84.0 -100.7 L-83.7 -104.2 L-75.2 -104.5 L-74.1 -105.6 L-84.1 -105.4 L-82.2 -106.6 L-76.1 -106.7 L-70.8 -110.0 L-63.2 -111.8 L-65.2 -116.8 L-63.3 -118.0 L-61.0 -115.7 L-53.8 -124.1 L-57.9 -132.5 L-60.6 -132.8 L-67.3 -139.3 L-69.0 -143.9 L-68.3 -149.4 L-69.2 -152.5 L-67.0 -155.6 L-67.0 -158.8 L-63.6 -162.3 L-60.4 -159.3 L-58.9 -159.3 L-54.3 -163.3 L-43.6 -168.2 L-30.3 -167.7 L-24.2 -171.7 L-17.2 -171.8 L0.9 -154.1 L6.3 -151.8 L12.6 -146.4 L24.2 -142.6 L30.4 -141.8 L35.0 -139.5 L43.5 -130.2 L52.7 -127.1 L56.1 -119.6 L65.7 -110.6 L70.3 -107.5 L77.2 -106.6 L80.0 -104.5 L79.7 75.6 L77.9 75.2Z"/>
 <rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">MEDIA</text>
 <rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
-<g class="tip" transform="translate(-262,-14)">
-<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<g class="tip" transform="translate(-262,-111.36801463193456)">
+<rect class="bridge" x="248" y="99.36801463193456" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="408" rx="2"/>
 <a href="provenance.html#media"><text x="10" y="15" class="name">Media</text></a>
 <text x="10" y="32" class="dim">region · northwestern Iran / eastern Iraq</text>
 <text x="10" y="45" class="dim">35.000, 47.000 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#2.4.27"><text x="10" y="71" class="k">II · The army passed here · 2.4.27</text></a>
-<text x="10" y="84">6 stages / 30 parasangs through deserted</text>
-<text x="10" y="97">country to the villages of Parysatis,</text>
-<text x="10" y="110">plundered by the Greeks at Tissaphernes&#x27;</text>
-<text x="10" y="123">invitation.</text>
-<a href="anabasis.html#3.4.3"><text x="10" y="136" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
-<text x="10" y="149">The Medes as former rulers, dispossessed by</text>
-<text x="10" y="162">the Persians; Medea their queen at Mespila.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The piece labelled Media on the satrapy map</text>
+<text x="10" y="97">after Jacobs, clipped at the map box&#x27;s eastern</text>
+<text x="10" y="110">edge (49E), which cuts off about two fifths of</text>
+<text x="10" y="123">it; Sittakene, a minor satrapy drawn with dots</text>
+<text x="10" y="136">alone, lies inside, and Lesser Media and</text>
+<text x="10" y="149">Arbelitis are separate pieces not included.</text>
+<text x="10" y="162">Xenophon&#x27;s Media is the land east of the</text>
+<text x="10" y="175">Tigris the army marched through (2.4.27).</text>
+<text x="10" y="188">Administrative, not ethnic.</text>
+<text x="10" y="201" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="214" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="227" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="240" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="253" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="266" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="279" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="292" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#2.4.27"><text x="10" y="305" class="k">II · The army passed here · 2.4.27</text></a>
+<text x="10" y="318">6 stages / 30 parasangs through deserted</text>
+<text x="10" y="331">country to the villages of Parysatis,</text>
+<text x="10" y="344">plundered by the Greeks at Tissaphernes&#x27;</text>
+<text x="10" y="357">invitation.</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="370" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
+<text x="10" y="383">The Medes as former rulers, dispossessed by</text>
+<text x="10" y="396">the Persians; Medea their queen at Mespila.</text>
 </g>
 </g>
 <g id="villages_of_parysatis" class="mk on recon" transform="translate(1000.0,599.0)" tabindex="0">
@@ -1257,21 +1341,43 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="armenia" class="mk people enc on" transform="translate(900.0,345.2)" tabindex="0">
 <title>Armenia</title>
+<path class="area" d="M36.1 31.0 L39.1 28.5 L38.2 27.0 L30.6 23.9 L24.4 23.5 L15.9 26.2 L9.5 23.5 L2.8 16.9 L0.4 16.3 L-3.4 17.3 L-8.2 16.0 L-11.2 17.0 L-13.4 19.5 L-15.8 19.6 L-19.7 14.1 L-22.6 12.3 L-28.5 16.6 L-31.6 16.8 L-40.7 22.1 L-48.6 21.1 L-57.2 21.7 L-60.2 23.5 L-64.8 23.9 L-67.8 26.4 L-70.9 26.6 L-73.4 25.3 L-77.2 26.4 L-82.4 19.8 L-97.9 13.2 L-102.6 12.9 L-106.2 16.3 L-111.0 15.9 L-113.9 5.7 L-125.9 -5.0 L-126.9 -7.2 L-138.7 -15.5 L-135.6 -15.7 L-143.6 -25.1 L-140.0 -32.8 L-144.4 -25.0 L-138.2 -17.9 L-139.2 -15.8 L-145.0 -23.5 L-144.8 -28.9 L-138.6 -38.8 L-138.8 -48.9 L-141.1 -56.4 L-153.9 -64.6 L-155.2 -69.1 L-148.8 -77.5 L-145.8 -87.9 L-142.8 -90.5 L-145.6 -82.1 L-141.6 -91.0 L-140.4 -90.7 L-140.7 -89.5 L-139.2 -90.4 L-135.0 -88.5 L-128.5 -88.7 L-127.4 -87.8 L-128.4 -86.7 L-122.8 -87.2 L-125.9 -86.1 L-117.9 -86.9 L-115.8 -89.7 L-114.0 -90.1 L-114.5 -89.1 L-112.4 -88.1 L-112.7 -88.8 L-109.3 -90.7 L-105.4 -91.0 L-102.9 -93.6 L-102.3 -92.8 L-96.0 -94.1 L-100.3 -92.6 L-95.8 -92.5 L-93.2 -94.7 L-93.7 -95.3 L-91.2 -95.1 L-90.3 -93.8 L-86.3 -94.1 L-87.2 -94.8 L-81.5 -96.8 L-73.9 -90.4 L-72.0 -90.9 L-74.2 -91.7 L-70.8 -92.2 L-64.2 -89.1 L-60.0 -90.5 L-59.0 -89.5 L-59.7 -88.7 L-58.6 -89.1 L-55.9 -87.1 L-47.2 -89.2 L-42.2 -93.5 L-39.4 -92.1 L-37.4 -92.6 L-39.8 -93.3 L-35.5 -93.1 L-36.7 -94.2 L-32.0 -96.4 L-30.8 -95.8 L-29.0 -97.8 L-30.6 -98.3 L-26.9 -101.4 L-24.1 -100.9 L-16.8 -102.8 L-15.7 -104.1 L-17.7 -103.6 L-15.2 -105.9 L-14.2 -105.7 L-14.5 -104.6 L-8.0 -109.5 L-3.6 -110.6 L-1.0 -113.5 L-2.9 -112.2 L-2.5 -114.3 L1.0 -117.7 L2.0 -117.5 L1.2 -118.2 L3.1 -120.3 L6.4 -118.2 L9.6 -119.1 L12.2 -117.7 L21.1 -117.4 L31.0 -113.3 L43.1 -114.7 L51.2 -112.7 L56.8 -115.3 L57.7 -113.0 L58.9 -113.5 L60.7 -108.9 L58.6 -110.8 L58.3 -109.6 L70.0 -100.9 L68.8 -100.4 L62.5 -105.2 L68.8 -99.6 L71.3 -99.0 L70.0 -100.1 L72.0 -100.6 L74.1 -99.5 L72.5 -98.6 L75.0 -97.2 L75.8 -87.6 L75.8 -97.3 L76.6 -97.3 L77.9 -85.7 L76.7 -86.9 L76.3 -85.7 L78.5 -82.3 L79.6 -83.5 L78.9 -81.1 L79.8 -78.1 L84.8 -73.7 L85.0 -70.6 L80.4 -65.0 L83.0 -61.2 L83.2 -57.3 L85.7 -52.8 L85.1 -49.6 L86.1 -44.3 L79.6 -29.3 L81.4 -23.1 L84.7 -21.0 L87.2 -16.4 L87.1 -1.7 L86.4 2.2 L82.8 9.4 L79.7 10.3 L86.1 12.3 L81.2 16.0 L74.2 17.1 L66.0 26.0 L62.9 27.7 L46.4 26.2 L41.8 28.0 L36.6 32.9 L36.1 31.0Z"/>
 <rect class="ring" x="-32.3" y="-9.1" width="64.7" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">ARMENIA</text>
 <rect class="hit" x="-32.3" y="-9.1" width="64.7" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="135" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="408" rx="2"/>
 <a href="provenance.html#armenia"><text x="10" y="15" class="name">Armenia</text></a>
 <text x="10" y="32" class="dim">region · eastern Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">39.200, 41.500 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#4.3.1"><text x="10" y="71" class="k">IV · The army passed here · 4.3.1, 4.4.1, 4.5.1</text></a>
-<text x="10" y="84">Crossed in deep snow and north wind; the</text>
-<text x="10" y="97">satrap Orontas and the truce with Tiribazus.</text>
-<a href="anabasis.html#4.5.5"><text x="10" y="110" class="k">IV · Home of the village chief (comarch) · 4.5.5</text></a>
-<text x="10" y="123">Armenian headman taken as guide.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The piece of the satrapy map that carries the</text>
+<text x="10" y="97">label Armenia: from the upper Euphrates east</text>
+<text x="10" y="110">to the Erebuni-Tushpa line, between</text>
+<text x="10" y="123">Cappadocia, Assyria and the unnamed piece the</text>
+<text x="10" y="136">map draws east of it. The map separates that</text>
+<text x="10" y="149">eastern piece (the Araxes valley and Lake Van,</text>
+<text x="10" y="162">up to Lesser Media) by a thinner line and</text>
+<text x="10" y="175">gives it no name, so it is not included; the</text>
+<text x="10" y="188">polygon is the western Armenia of Tiribazus</text>
+<text x="10" y="201">(4.4.4), the one the army crossed, and the</text>
+<text x="10" y="214">eastern half is only inferred. Administrative,</text>
+<text x="10" y="227">after Jacobs, not ethnic.</text>
+<text x="10" y="240" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="253" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="266" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="279" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="292" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="305" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="318" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="331" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#4.3.1"><text x="10" y="344" class="k">IV · The army passed here · 4.3.1, 4.4.1, 4.5.1</text></a>
+<text x="10" y="357">Crossed in deep snow and north wind; the</text>
+<text x="10" y="370">satrap Orontas and the truce with Tiribazus.</text>
+<a href="anabasis.html#4.5.5"><text x="10" y="383" class="k">IV · Home of the village chief (comarch) · 4.5.5</text></a>
+<text x="10" y="396">Armenian headman taken as guide.</text>
 </g>
 </g>
 <g id="teleboas_river" class="mk on recon" transform="translate(900.0,369.0)" tabindex="0">
@@ -1943,18 +2049,31 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="troad" class="mk people enc on" transform="translate(300.0,312.2)" tabindex="0">
 <title>The Troad</title>
+<path class="area" d="M-1.7 16.7 L-10.0 19.5 L-17.0 19.0 L-15.6 12.8 L-13.7 10.2 L-14.6 0.6 L-12.4 -7.7 L-8.0 -8.3 L-5.4 -11.3 L1.7 -7.2 L8.2 -7.9 L11.8 -2.1 L16.4 1.4 L14.6 14.1 L-1.7 16.7Z"/>
 <rect class="ring" x="-23.7" y="-9.1" width="47.4" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">TROAD</text>
 <rect class="hit" x="-23.7" y="-9.1" width="47.4" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="252" rx="2"/>
 <a href="provenance.html#troad"><text x="10" y="15" class="name">The Troad</text></a>
 <text x="10" y="32" class="dim">region · Biga peninsula, Turkiye</text>
 <text x="10" y="45" class="dim">39.850, 26.500 · regional centre</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#7.8.1"><text x="10" y="71" class="k">VII · The army passed here · 7.8.1</text></a>
-<text x="10" y="84">Crossed on the way south toward Pergamum.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Troias: the peninsula west of Ida,</text>
+<text x="10" y="97">its sea sides the Natural Earth coast; the</text>
+<text x="10" y="110">map&#x27;s Dardania along the Hellespont is a</text>
+<text x="10" y="123">separate face and is not included.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#7.8.1"><text x="10" y="227" class="k">VII · The army passed here · 7.8.1</text></a>
+<text x="10" y="240">Crossed on the way south toward Pergamum.</text>
 </g>
 </g>
 <g id="mount_ida" class="mk on" transform="translate(316.0,319.8)" tabindex="0">
@@ -2155,62 +2274,99 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="acarnania" class="mk people men off" transform="translate(88.0,370.6)" tabindex="0">
 <title>Acarnania</title>
+<path class="area" d="M-3.8 11.1 L-4.8 10.8 L-4.2 8.5 L-6.8 9.6 L-7.0 4.7 L-8.8 1.4 L-11.4 0.7 L-13.1 -4.8 L-17.1 -3.1 L-18.8 -5.3 L-18.0 -8.0 L-15.8 -8.5 L-17.8 -10.5 L-17.2 -13.1 L-15.3 -11.2 L-13.6 -13.2 L-13.3 -11.5 L-11.2 -12.9 L-6.9 -11.8 L-7.0 -10.1 L-4.6 -8.3 L-3.9 -10.7 L-0.9 -8.9 L-2.1 -12.9 L1.3 -10.6 L4.6 -3.2 L3.4 -0.1 L0.3 1.1 L-1.0 8.9 L-0.3 10.5 L-3.6 13.0 L-3.8 11.1Z"/>
 <rect class="ring" x="-34.1" y="-8.0" width="68.2" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">ACARNANIA</text>
 <rect class="hit" x="-34.1" y="-8.0" width="68.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="252" rx="2"/>
 <a href="provenance.html#acarnania"><text x="10" y="15" class="name">Acarnania</text></a>
 <text x="10" y="32" class="dim">Arcarnanian</text>
 <text x="10" y="45" class="dim">region · Aetolia-Acarnania, Greece</text>
 <text x="10" y="58" class="dim">38.700, 21.200 · regional centre</text>
 <text x="10" y="71" class="k">Only mentioned</text>
-<a href="anabasis.html#4.3.17"><text x="10" y="84" class="k">IV · Home of Aeschines · 4.3.17, 4.8.16</text></a>
-<text x="10" y="97">Acarnanian commander of peltasts.</text>
+<text x="10" y="84" class="k">Extent, conventional</text>
+<text x="10" y="97">The map&#x27;s Akarnania west of the Acheloos,</text>
+<text x="10" y="110">between Epeiros and Aitolia, its sea side the</text>
+<text x="10" y="123">Natural Earth coast.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#4.3.17"><text x="10" y="227" class="k">IV · Home of Aeschines · 4.3.17, 4.8.16</text></a>
+<text x="10" y="240">Acarnanian commander of peltasts.</text>
 </g>
 </g>
 <g id="achaea" class="mk people men off" transform="translate(116.0,401.0)" tabindex="0">
 <title>Achaea</title>
+<path class="area" d="M-20.0 -5.8 L-11.1 -2.8 L-8.0 -5.3 L-5.4 -9.9 L-2.0 -12.2 L2.2 -12.0 L6.0 -8.9 L8.6 -8.5 L12.8 -4.5 L24.4 -1.5 L32.1 2.3 L27.6 7.0 L23.6 5.6 L18.8 7.0 L19.6 1.3 L15.4 2.7 L11.0 1.5 L2.8 5.5 L-5.0 1.6 L-11.8 1.9 L-18.5 -0.9 L-20.0 -5.8Z"/>
 <rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">ACHAEA</text>
 <rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="187" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="343" rx="2"/>
 <a href="provenance.html#achaea"><text x="10" y="15" class="name">Achaea</text></a>
 <text x="10" y="32" class="dim">region · Achaea, Greece</text>
 <text x="10" y="45" class="dim">38.100, 21.900 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Socrates · 1.1.9</text></a>
-<text x="10" y="84">Achaean general.</text>
-<a href="anabasis.html#6.2.1"><text x="10" y="97" class="k">VI · Home of Lycon · 6.2.1, 6.2.4</text></a>
-<text x="10" y="110">Achaean, urges demanding money from Heraclea.</text>
-<a href="anabasis.html#7.2.1"><text x="10" y="123" class="k">VII · Home of Phryniscus · 7.2.1</text></a>
-<text x="10" y="136">Achaean general under Seuthes.</text>
-<a href="anabasis.html#6.2.4"><text x="10" y="149" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
-<text x="10" y="162">Arcadians and Achaeans form the largest</text>
-<text x="10" y="175">faction and split off as a separate army.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Achaia, the strip along the south</text>
+<text x="10" y="97">shore of the Corinthian Gulf between Elis and</text>
+<text x="10" y="110">Korinthia; this is the Peloponnesian Achaea</text>
+<text x="10" y="123">the text&#x27;s Achaeans come from.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="227" class="k">I · Home of Socrates · 1.1.9</text></a>
+<text x="10" y="240">Achaean general.</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="253" class="k">VI · Home of Lycon · 6.2.1, 6.2.4</text></a>
+<text x="10" y="266">Achaean, urges demanding money from Heraclea.</text>
+<a href="anabasis.html#7.2.1"><text x="10" y="279" class="k">VII · Home of Phryniscus · 7.2.1</text></a>
+<text x="10" y="292">Achaean general under Seuthes.</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="305" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
+<text x="10" y="318">Arcadians and Achaeans form the largest</text>
+<text x="10" y="331">faction and split off as a separate army.</text>
 </g>
 </g>
 <g id="aenis" class="mk people men off" transform="translate(128.0,360.4)" tabindex="0">
 <title>Aenis</title>
+<path class="area" d="M-9.9 -11.3 L-7.0 -7.6 L-1.3 -8.6 L4.3 -6.6 L9.3 -6.6 L8.8 -2.1 L3.9 3.9 L2.3 3.5 L-1.2 5.4 L-8.6 4.6 L-10.0 3.2 L-12.1 -4.0 L-9.9 -11.3Z"/>
 <rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">AENIS</text>
 <rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="291" rx="2"/>
 <a href="provenance.html#aenis"><text x="10" y="15" class="name">Aenis</text></a>
 <text x="10" y="32" class="dim">Aeniania, Aenianes, Aenianians</text>
 <text x="10" y="45" class="dim">region · Spercheios valley, Greece</text>
 <text x="10" y="58" class="dim">38.900, 22.200 · regional centre</text>
 <text x="10" y="71" class="k">Only mentioned</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Troops from here · 1.2.6</text></a>
-<text x="10" y="97">Aenianians among Menon&#x27;s troops.</text>
-<a href="anabasis.html#6.1.6"><text x="10" y="110" class="k">VI · Troops from here · 6.1.6</text></a>
-<text x="10" y="123">Aenianians and Magnesians dance the carpaea at</text>
-<text x="10" y="136">the feast for the Paphlagonians.</text>
+<text x="10" y="84" class="k">Extent, conventional</text>
+<text x="10" y="97">The map&#x27;s Ainis in the upper Spercheios</text>
+<text x="10" y="110">valley; the map draws Ainis and Oitaia as one</text>
+<text x="10" y="123">face, so Oitaia is inside.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="227" class="k">I · Troops from here · 1.2.6</text></a>
+<text x="10" y="240">Aenianians among Menon&#x27;s troops.</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="253" class="k">VI · Troops from here · 6.1.6</text></a>
+<text x="10" y="266">Aenianians and Magnesians dance the carpaea at</text>
+<text x="10" y="279">the feast for the Paphlagonians.</text>
 </g>
 </g>
 <g id="ambracia" class="mk off" transform="translate(79.6,347.2)" tabindex="0">
@@ -2248,28 +2404,40 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="arcadia" class="mk people men off" transform="translate(128.0,426.4)" tabindex="0">
 <title>Arcadia</title>
+<path class="area" d="M-16.7 -15.7 L-14.7 -22.8 L-8.8 -19.8 L-1.0 -23.9 L3.4 -22.6 L7.6 -24.1 L6.8 -18.4 L11.6 -19.7 L15.6 -18.4 L10.8 -7.4 L12.2 10.4 L1.9 7.9 L-1.9 16.7 L-3.1 17.2 L-11.0 9.8 L-16.5 9.4 L-16.4 1.2 L-19.8 -0.8 L-17.2 -2.7 L-15.9 -8.8 L-16.7 -15.7Z"/>
 <rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">ARCADIA</text>
 <rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="369" rx="2"/>
 <a href="provenance.html#arcadia"><text x="10" y="15" class="name">Arcadia</text></a>
 <text x="10" y="32" class="dim">region · Arcadia, Greece</text>
 <text x="10" y="45" class="dim">37.600, 22.200 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.2.1"><text x="10" y="71" class="k">I · Home of Xenias · 1.2.1</text></a>
-<text x="10" y="84">Arcadian of Parrhasia, commander of the</text>
-<text x="10" y="97">garrison troops.</text>
-<a href="anabasis.html#2.5.24"><text x="10" y="110" class="k">II · Home of Nicarchus, Agias · 2.5.24, 2.5.32</text></a>
-<text x="10" y="123">Arcadian officers.</text>
-<a href="anabasis.html#4.1.13"><text x="10" y="136" class="k">IV · Home of Basias · 4.1.13</text></a>
-<text x="10" y="149">Arcadian killed in the Carduchian fighting.</text>
-<a href="anabasis.html#7.3.21"><text x="10" y="162" class="k">VII · Home of Arystas · 7.3.21</text></a>
-<text x="10" y="175">Arcadian known for his appetite.</text>
-<a href="anabasis.html#6.2.4"><text x="10" y="188" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
-<text x="10" y="201">More than half the army is Arcadian or</text>
-<text x="10" y="214">Achaean.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Arkadia, bounded by its borders with</text>
+<text x="10" y="97">Elis, Achaia, Argolis, Lakonia and Messenia:</text>
+<text x="10" y="110">the landlocked heart of the Peloponnese.</text>
+<text x="10" y="123" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="136" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="149" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="162" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="175" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="188" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="201" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="214" class="k">I · Home of Xenias · 1.2.1</text></a>
+<text x="10" y="227">Arcadian of Parrhasia, commander of the</text>
+<text x="10" y="240">garrison troops.</text>
+<a href="anabasis.html#2.5.24"><text x="10" y="253" class="k">II · Home of Nicarchus, Agias · 2.5.24, 2.5.32</text></a>
+<text x="10" y="266">Arcadian officers.</text>
+<a href="anabasis.html#4.1.13"><text x="10" y="279" class="k">IV · Home of Basias · 4.1.13</text></a>
+<text x="10" y="292">Arcadian killed in the Carduchian fighting.</text>
+<a href="anabasis.html#7.3.21"><text x="10" y="305" class="k">VII · Home of Arystas · 7.3.21</text></a>
+<text x="10" y="318">Arcadian known for his appetite.</text>
+<a href="anabasis.html#6.2.4"><text x="10" y="331" class="k">VI · Troops from here · 6.2.4, 6.2.10</text></a>
+<text x="10" y="344">More than half the army is Arcadian or</text>
+<text x="10" y="357">Achaean.</text>
 </g>
 </g>
 <g id="asine" class="mk off recon" transform="translate(114.0,466.2)" tabindex="0">
@@ -2291,22 +2459,39 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="assyria" class="mk people men off" transform="translate(968.0,479.4)" tabindex="0">
 <title>Assyria</title>
+<path class="area" d="M148.4 212.5 L150.2 211.3 L144.4 212.9 L144.4 211.4 L147.0 210.9 L144.4 210.6 L143.0 212.1 L140.8 209.9 L141.2 211.0 L140.1 211.4 L135.7 207.6 L128.4 207.7 L123.3 206.2 L118.9 201.6 L113.8 201.7 L106.6 207.3 L96.4 206.8 L92.7 204.5 L89.8 204.6 L85.4 201.6 L78.6 193.9 L75.0 192.5 L72.7 189.4 L68.3 188.0 L64.5 184.2 L57.9 181.3 L46.9 168.8 L42.8 157.2 L40.2 156.1 L33.6 157.2 L29.8 161.6 L28.4 164.8 L30.8 169.4 L28.8 175.7 L27.0 177.0 L22.6 177.2 L18.9 175.0 L13.7 174.4 L10.7 172.2 L8.5 173.1 L1.1 171.1 L-10.6 171.7 L-14.9 174.2 L-30.2 159.4 L-44.8 148.5 L-56.1 143.7 L-60.0 140.8 L-66.0 139.6 L-74.3 135.5 L-90.1 131.9 L-109.5 130.2 L-125.6 132.2 L-126.4 131.4 L-137.3 134.7 L-138.1 134.0 L-149.0 137.2 L-158.2 141.9 L-163.0 137.7 L-165.9 137.9 L-166.8 136.4 L-167.4 138.0 L-169.6 133.9 L-169.2 129.2 L-170.6 130.1 L-170.2 126.1 L-171.2 128.2 L-172.5 125.5 L-173.0 118.5 L-174.5 119.4 L-178.2 110.4 L-180.2 94.9 L-182.1 90.4 L-181.8 89.2 L-180.7 89.4 L-183.2 85.8 L-185.6 85.2 L-184.9 83.6 L-187.2 83.0 L-186.6 81.4 L-188.9 80.8 L-189.2 77.7 L-190.6 78.6 L-190.2 74.7 L-191.2 76.7 L-196.4 64.3 L-194.3 66.0 L-194.1 64.8 L-198.1 62.1 L-197.4 61.2 L-204.9 53.4 L-205.1 51.0 L-206.5 51.9 L-206.8 41.0 L-202.7 35.9 L-203.6 34.4 L-202.4 34.7 L-200.1 30.9 L-201.6 31.1 L-206.0 24.5 L-205.9 17.4 L-202.4 13.2 L-202.1 8.4 L-198.7 4.2 L-200.8 -1.9 L-208.2 -8.2 L-208.1 -15.3 L-210.8 -18.9 L-211.0 -21.3 L-208.9 -23.8 L-212.7 -27.7 L-214.1 -26.0 L-216.4 -29.3 L-215.2 -41.2 L-213.3 -41.8 L-212.0 -40.7 L-214.6 -43.6 L-208.4 -47.7 L-201.5 -47.6 L-197.1 -50.3 L-189.3 -50.2 L-183.6 -55.5 L-179.8 -56.6 L-173.2 -61.1 L-162.0 -55.8 L-153.5 -56.5 L-145.2 -58.7 L-136.4 -65.6 L-124.1 -66.6 L-119.4 -65.4 L-115.7 -68.0 L-113.4 -68.2 L-101.0 -68.3 L-96.2 -66.2 L-89.2 -66.7 L-82.8 -63.2 L-75.7 -61.4 L-70.3 -61.7 L-66.6 -63.5 L-59.5 -62.4 L-53.0 -69.0 L-43.9 -74.2 L-41.6 -74.3 L-38.4 -72.9 L-32.7 -67.8 L-22.5 -63.6 L-11.5 -61.1 L-6.9 -53.9 L-5.7 -44.6 L0.2 -41.4 L10.4 -37.1 L16.5 -38.2 L23.4 -37.7 L32.5 -40.3 L37.1 -40.6 L45.0 -36.1 L45.0 -35.4 L41.5 -35.6 L44.6 -34.2 L43.3 -28.7 L45.1 -21.0 L42.0 -12.6 L42.5 -18.9 L41.4 -16.9 L40.2 -7.5 L36.1 -4.7 L31.6 -4.5 L28.6 -2.0 L22.4 4.9 L21.0 9.6 L17.0 11.7 L10.2 22.5 L3.6 28.3 L1.9 41.7 L-0.2 44.9 L0.4 58.1 L4.4 65.0 L6.2 71.1 L10.1 75.6 L10.6 86.6 L16.9 94.9 L17.9 101.9 L21.1 107.2 L22.2 118.1 L25.4 123.5 L31.9 129.0 L42.4 131.8 L46.7 130.1 L48.2 131.6 L47.4 129.2 L45.6 128.9 L48.4 123.4 L54.1 118.5 L53.2 112.2 L55.9 104.3 L53.5 97.4 L46.6 90.6 L46.5 88.3 L48.6 85.0 L49.2 78.8 L53.1 73.6 L68.8 71.5 L71.3 68.7 L71.6 65.9 L74.6 65.9 L75.7 64.7 L75.6 60.8 L79.6 57.2 L88.8 60.8 L95.7 69.2 L104.0 74.5 L107.8 75.2 L113.5 79.4 L109.9 84.9 L107.8 92.8 L107.9 98.2 L111.8 109.9 L122.4 123.8 L124.0 131.5 L141.5 142.6 L146.4 148.4 L145.6 150.8 L152.7 155.0 L157.1 160.4 L158.6 160.4 L164.5 165.8 L169.6 168.1 L179.2 176.7 L190.2 182.1 L192.7 185.7 L193.5 188.8 L187.3 195.4 L180.7 197.8 L174.9 204.1 L169.8 204.9 L159.7 212.7 L148.4 212.5Z"/>
 <rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">ASSYRIA</text>
 <rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="356" rx="2"/>
 <a href="provenance.html#assyria"><text x="10" y="15" class="name">Assyria</text></a>
 <text x="10" y="32" class="dim">region · northern Iraq</text>
 <text x="10" y="45" class="dim">36.300, 43.200 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#3.4.3"><text x="10" y="71" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
-<text x="10" y="84">Larisa and Mespila described as cities of the</text>
-<text x="10" y="97">former Assyrian and Median empire.</text>
-<a href="anabasis.html#7.8.14"><text x="10" y="110" class="k">VII · Troops from here · 7.8.14</text></a>
-<text x="10" y="123">Assyrian hoplites among the forces defending</text>
-<text x="10" y="136">Asidates.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The piece labelled Assyria on the satrapy map</text>
+<text x="10" y="97">after Jacobs: upper Mesopotamia from the</text>
+<text x="10" y="110">Euphrates to the Zagros foothills, with</text>
+<text x="10" y="123">Arbelitis, Susiana and Babylon drawn as</text>
+<text x="10" y="136">separate pieces. Xenophon&#x27;s Assyria is the</text>
+<text x="10" y="149">land of Larissa and Mespila on the Tigris</text>
+<text x="10" y="162">(3.4), inside. Administrative, not ethnic.</text>
+<text x="10" y="175" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="188" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="201" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="214" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="227" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="240" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="253" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="266" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="279" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
+<text x="10" y="292">Larisa and Mespila described as cities of the</text>
+<text x="10" y="305">former Assyrian and Median empire.</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="318" class="k">VII · Troops from here · 7.8.14</text></a>
+<text x="10" y="331">Assyrian hoplites among the forces defending</text>
+<text x="10" y="344">Asidates.</text>
 </g>
 </g>
 <g id="athens" class="mk off" transform="translate(189.4,407.3)" tabindex="0">
@@ -2358,22 +2543,35 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="boeotia" class="mk people men off" transform="translate(168.0,385.8)" tabindex="0">
 <title>Boeotia</title>
+<path class="area" d="M5.2 -5.5 L14.7 -5.1 L16.0 -3.8 L14.9 -3.1 L15.8 -1.3 L21.1 3.2 L19.8 6.6 L12.9 9.0 L3.2 9.3 L-0.8 10.9 L-3.6 9.6 L-6.7 10.9 L-5.9 10.5 L-7.0 9.3 L-9.9 8.9 L-11.1 9.8 L-9.2 10.5 L-11.6 10.5 L-12.2 8.1 L-12.8 8.8 L-13.2 7.9 L-13.4 2.1 L-15.4 -1.2 L-14.6 -8.0 L-7.9 -10.8 L6.8 -6.4 L5.2 -5.5Z"/>
 <rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">BOEOTIA</text>
 <rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="304" rx="2"/>
 <a href="provenance.html#boeotia"><text x="10" y="15" class="name">Boeotia</text></a>
 <text x="10" y="32" class="dim">region · Boeotia, Greece</text>
 <text x="10" y="45" class="dim">38.400, 23.200 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Proxenus · 1.1.9</text></a>
-<text x="10" y="84">Boeotian general, Xenophon&#x27;s guest-friend.</text>
-<a href="anabasis.html#5.6.15"><text x="10" y="97" class="k">V · Home of Thorax · 5.6.15</text></a>
-<text x="10" y="110">Boeotian general.</text>
-<a href="anabasis.html#3.1.21"><text x="10" y="123" class="k">III · Mentioned only · 3.1.21, 3.1.27</text></a>
-<text x="10" y="136">Apollonides speaks with a Boeotian accent.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Boiotia between Attika, Megaris,</text>
+<text x="10" y="97">Phokis and the Opuntian Lokris, its sea sides</text>
+<text x="10" y="110">the Natural Earth coast on the Euripos and the</text>
+<text x="10" y="123">Corinthian Gulf; Kopais is inside.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="227" class="k">I · Home of Proxenus · 1.1.9</text></a>
+<text x="10" y="240">Boeotian general, Xenophon&#x27;s guest-friend.</text>
+<a href="anabasis.html#5.6.15"><text x="10" y="253" class="k">V · Home of Thorax · 5.6.15</text></a>
+<text x="10" y="266">Boeotian general.</text>
+<a href="anabasis.html#3.1.21"><text x="10" y="279" class="k">III · Mentioned only · 3.1.21, 3.1.27</text></a>
+<text x="10" y="292">Apollonides speaks with a Boeotian accent.</text>
 </g>
 </g>
 <g id="chalcedon" class="mk off" transform="translate(401.2,254.8)" tabindex="0">
@@ -2535,20 +2733,32 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="dolopia" class="mk people men off" transform="translate(108.0,350.2)" tabindex="0">
 <title>Dolopia</title>
+<path class="area" d="M7.9 6.1 L5.6 5.1 L0.2 1.0 L-6.0 0.3 L-4.9 -0.8 L-4.2 -7.2 L-0.7 -9.8 L-0.4 -12.2 L5.1 -11.5 L6.4 -6.9 L9.9 -4.3 L14.6 -4.6 L17.4 -3.1 L19.0 1.7 L13.0 2.6 L10.1 -1.2 L7.9 6.1Z"/>
 <rect class="ring" x="-27.1" y="-8.0" width="54.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">DOLOPIA</text>
 <rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="265" rx="2"/>
 <a href="provenance.html#dolopia"><text x="10" y="15" class="name">Dolopia</text></a>
 <text x="10" y="32" class="dim">Dolopes</text>
 <text x="10" y="45" class="dim">region · Dolopia, central Greece</text>
 <text x="10" y="58" class="dim">39.100, 21.700 · regional centre</text>
 <text x="10" y="71" class="k">Only mentioned</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Troops from here · 1.2.6</text></a>
-<text x="10" y="97">Dolopians among the troops formerly led by</text>
-<text x="10" y="110">Menon and Aristippus.</text>
+<text x="10" y="84" class="k">Extent, conventional</text>
+<text x="10" y="97">The map&#x27;s Dolopia (written LOLOPIA on the map,</text>
+<text x="10" y="110">a typo) in the Pindos between Thessaly and</text>
+<text x="10" y="123">Aitolia.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="227" class="k">I · Troops from here · 1.2.6</text></a>
+<text x="10" y="240">Dolopians among the troops formerly led by</text>
+<text x="10" y="253">Menon and Aristippus.</text>
 </g>
 </g>
 <g id="ecbatana" class="mk off" transform="translate(1180.6,568.7)" tabindex="0">
@@ -2622,40 +2832,70 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="greater_phrygia" class="mk people men off" transform="translate(460.0,365.5)" tabindex="0">
 <title>Greater Phrygia</title>
+<path class="area" d="M53.5 111.3 L52.7 112.2 L36.6 101.4 L39.4 104.8 L30.9 99.9 L19.9 98.6 L11.0 99.0 L7.5 96.9 L3.0 101.8 L1.7 108.3 L2.8 115.3 L1.4 115.5 L0.0 119.2 L-2.3 116.9 L-3.8 107.7 L-5.8 104.8 L-9.9 101.2 L-21.9 96.5 L-22.8 91.2 L-31.4 81.6 L-32.4 75.5 L-41.4 69.2 L-42.8 65.5 L-48.1 59.7 L-53.5 59.9 L-57.3 58.6 L-59.5 55.1 L-66.0 49.1 L-65.7 46.7 L-59.6 43.6 L-58.2 37.9 L-52.4 35.2 L-49.0 32.2 L-45.4 32.8 L-41.6 38.8 L-38.5 38.3 L-35.8 35.4 L-28.4 33.3 L-25.3 26.1 L-25.2 22.1 L-21.6 15.2 L-23.4 4.5 L-21.6 -2.9 L-23.9 -11.9 L-28.4 -15.1 L-30.8 -19.4 L-29.2 -21.7 L-15.0 -27.2 L-14.2 -29.3 L-15.9 -34.6 L-13.6 -37.7 L-10.1 -40.6 L-1.7 -42.8 L2.1 -48.9 L14.8 -49.4 L27.1 -42.7 L39.9 -43.1 L43.4 -46.0 L47.0 -43.4 L56.1 -41.6 L59.8 -43.0 L61.5 -45.2 L59.9 -50.4 L62.4 -52.7 L66.2 -53.3 L72.2 -51.1 L76.2 -50.9 L79.1 -52.8 L84.5 -59.8 L93.8 -62.0 L101.2 -60.7 L103.4 -61.7 L105.9 -61.3 L109.6 -63.3 L113.7 -63.1 L115.0 -62.1 L114.2 -56.5 L116.4 -52.2 L116.1 -49.0 L117.4 -45.3 L113.7 -37.7 L113.9 -30.7 L115.8 -27.9 L116.4 -24.0 L122.5 -20.2 L129.1 -12.4 L119.3 -3.2 L122.9 0.2 L121.2 2.3 L112.5 -3.5 L109.6 -1.5 L109.0 2.1 L110.7 3.4 L112.0 7.2 L110.4 9.3 L106.3 0.1 L109.2 -7.4 L105.7 -7.3 L103.4 -4.2 L102.4 0.7 L105.9 8.0 L104.9 9.3 L99.5 10.1 L98.7 12.9 L102.2 15.6 L102.2 21.1 L104.5 23.5 L107.6 23.0 L111.9 25.6 L118.0 24.7 L123.5 30.3 L129.2 26.3 L132.5 30.2 L142.8 36.7 L144.3 42.8 L142.1 46.6 L132.3 49.5 L127.8 56.3 L117.0 57.1 L113.4 59.1 L90.4 61.6 L85.5 65.5 L78.9 73.6 L67.3 79.2 L61.5 89.9 L62.6 96.9 L67.1 101.7 L67.8 106.3 L66.2 108.5 L57.9 112.6 L53.5 111.3Z"/>
 <rect class="ring" x="-55.3" y="-8.0" width="110.6" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">GREATER PHRYGIA</text>
 <rect class="hit" x="-55.3" y="-8.0" width="110.6" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="369" rx="2"/>
 <a href="provenance.html#greater_phrygia"><text x="10" y="15" class="name">Greater Phrygia</text></a>
 <text x="10" y="32" class="dim">Great Phrygia</text>
 <text x="10" y="45" class="dim">region · west-central Anatolia, Turkiye</text>
 <text x="10" y="58" class="dim">38.800, 30.500 · regional centre</text>
 <text x="10" y="71" class="k">Only mentioned</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="84" class="k">I · Mentioned only · 1.2.6, 1.2.15, 1.9.5</text></a>
-<text x="10" y="97">Part of Cyrus&#x27;s command; Colossae, Celaenae</text>
-<text x="10" y="110">and Iconium lie within it.</text>
-<a href="anabasis.html#6.4.22"><text x="10" y="123" class="k">VI · Mentioned only · 6.4.22</text></a>
-<text x="10" y="136">The satrapy of Pharnabazus, whose cavalry</text>
-<text x="10" y="149">fights the Greeks near Calpe.</text>
+<text x="10" y="84" class="k">Extent, conventional</text>
+<text x="10" y="97">The satrapy Phrygia after Jacobs, the inland</text>
+<text x="10" y="110">plateau from the Sangarios to Lycaonia,</text>
+<text x="10" y="123">Hellespontine Phrygia drawn apart.</text>
+<text x="10" y="136">Administrative, and the map is of the empire</text>
+<text x="10" y="149">at its greatest extent; Xenophon&#x27;s Great</text>
+<text x="10" y="162">Phrygia of Colossae, Celaenae and Peltae</text>
+<text x="10" y="175">(1.2.6-10) lies inside.</text>
+<text x="10" y="188" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="201" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="214" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="227" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="240" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="253" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="266" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="279" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="292" class="k">I · Mentioned only · 1.2.6, 1.2.15, 1.9.5</text></a>
+<text x="10" y="305">Part of Cyrus&#x27;s command; Colossae, Celaenae</text>
+<text x="10" y="318">and Iconium lie within it.</text>
+<a href="anabasis.html#6.4.22"><text x="10" y="331" class="k">VI · Mentioned only · 6.4.22</text></a>
+<text x="10" y="344">The satrapy of Pharnabazus, whose cavalry</text>
+<text x="10" y="357">fights the Greeks near Calpe.</text>
 </g>
 </g>
 <g id="ionia" class="mk people men off" transform="translate(328.0,395.9)" tabindex="0">
 <title>Ionia</title>
+<path class="area" d="M15.8 46.5 L12.6 49.3 L12.4 47.3 L10.6 48.1 L11.6 44.3 L10.9 43.5 L9.8 45.4 L7.9 44.5 L7.9 42.3 L9.5 41.1 L8.3 39.9 L4.9 42.1 L5.2 43.0 L1.8 43.9 L-0.4 42.8 L1.0 40.4 L0.9 36.7 L-0.9 37.2 L0.4 30.6 L-7.6 27.1 L-7.2 26.1 L0.5 24.7 L2.0 23.1 L1.6 17.1 L3.0 13.8 L1.6 10.8 L-2.4 10.9 L-5.8 7.8 L-9.0 6.9 L-13.1 8.4 L-14.6 3.5 L-17.0 1.8 L-17.6 -0.9 L-22.6 -0.2 L-24.2 4.9 L-25.3 2.8 L-25.7 4.0 L-27.0 2.7 L-27.2 1.0 L-31.3 -1.1 L-31.3 0.0 L-32.4 -3.1 L-33.8 -1.4 L-38.6 -3.8 L-35.7 -6.2 L-36.2 -8.6 L-35.2 -9.0 L-35.4 -7.0 L-32.6 -6.0 L-32.7 -7.3 L-29.0 -8.5 L-29.9 -11.5 L-28.4 -10.5 L-27.5 -11.8 L-30.4 -13.9 L-32.5 -12.9 L-31.8 -14.6 L-33.2 -17.0 L-33.8 -23.5 L-29.4 -24.0 L-26.4 -21.5 L-22.6 -15.6 L-22.3 -13.6 L-24.5 -13.2 L-24.5 -11.1 L-23.1 -10.4 L-21.1 -5.4 L-20.0 -6.4 L-21.0 -10.3 L-19.2 -11.8 L-16.2 -8.1 L-7.5 -10.8 L-4.4 -10.3 L-0.5 -12.6 L5.9 -11.2 L8.0 -9.2 L13.4 -9.3 L15.4 -7.7 L19.4 5.5 L17.2 17.7 L19.5 32.3 L17.8 40.5 L22.6 44.4 L22.9 49.8 L16.5 48.0 L15.8 46.5Z"/>
 <rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">IONIA</text>
 <rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="265" rx="2"/>
 <a href="provenance.html#ionia"><text x="10" y="15" class="name">Ionia</text></a>
 <text x="10" y="32" class="dim">region · Aegean coast, Turkiye</text>
 <text x="10" y="45" class="dim">38.200, 27.200 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1.5"><text x="10" y="71" class="k">I · Mentioned only · 1.1.5</text></a>
-<text x="10" y="84">Its cities revolt from Tissaphernes to Cyrus,</text>
-<text x="10" y="97">giving the pretext for raising the army.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Ionia, the coastal strip from the</text>
+<text x="10" y="97">Hermos to the Maiandros, its inland limit the</text>
+<text x="10" y="110">map&#x27;s border and its sea side the Natural</text>
+<text x="10" y="123">Earth coast; Chios and Samos are not included.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="149" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="162" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="175" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="188" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="201" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="214" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="227" class="k">I · Mentioned only · 1.1.5</text></a>
+<text x="10" y="240">Its cities revolt from Tissaphernes to Cyrus,</text>
+<text x="10" y="253">giving the pretext for raising the army.</text>
 </g>
 </g>
 <g id="lacedaemon" class="mk off" transform="translate(137.0,453.0)" tabindex="0">
@@ -2711,39 +2951,65 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="lydia" class="mk people men off" transform="translate(360.0,367.7)" tabindex="0">
 <title>Lydia</title>
+<path class="area" d="M33.8 44.2 L29.6 42.5 L30.6 41.2 L22.0 35.3 L20.2 36.0 L22.1 36.0 L23.2 37.4 L17.6 36.9 L0.2 41.0 L-1.9 40.2 L-1.0 38.8 L-7.6 37.0 L-17.2 40.4 L-21.4 43.6 L-25.3 39.6 L-25.8 41.3 L-29.1 41.6 L-30.3 39.2 L-26.2 39.0 L-27.2 37.6 L-31.4 39.3 L-34.2 39.1 L-38.8 35.1 L-42.1 34.2 L-45.3 36.5 L-46.1 32.2 L-49.6 27.4 L-54.6 28.0 L-56.4 32.9 L-59.2 29.2 L-63.9 27.6 L-64.4 25.1 L-65.5 26.7 L-70.6 24.5 L-67.7 22.0 L-67.9 20.5 L-65.8 22.3 L-62.9 21.8 L-61.0 19.8 L-61.9 16.8 L-60.4 17.8 L-59.5 16.4 L-62.4 14.4 L-64.5 15.3 L-63.5 12.8 L-63.8 11.3 L-64.8 11.8 L-65.2 11.2 L-65.7 4.8 L-62.2 4.0 L-58.4 6.7 L-54.6 12.6 L-54.3 14.6 L-55.0 13.8 L-56.5 15.0 L-56.5 17.1 L-55.1 17.8 L-53.1 22.8 L-52.0 21.8 L-53.2 18.8 L-51.9 16.6 L-50.5 16.9 L-50.2 19.6 L-48.8 20.5 L-48.5 19.5 L-42.0 19.1 L-39.5 17.4 L-36.4 18.0 L-33.4 15.7 L-39.1 14.9 L-42.6 16.3 L-44.4 12.2 L-46.6 10.5 L-46.0 8.1 L-48.2 8.1 L-47.7 6.8 L-49.9 7.0 L-51.2 1.8 L-50.0 1.3 L-50.1 2.5 L-46.1 0.5 L-44.0 1.3 L-42.6 -0.7 L-42.8 -2.5 L-44.1 -3.1 L-42.5 -3.8 L-41.6 -2.5 L-41.6 -4.5 L-38.2 -5.4 L-37.2 -6.7 L-38.3 -9.3 L-36.6 -9.6 L-33.4 -13.4 L-22.9 -17.1 L-20.9 -19.0 L-14.6 -19.5 L-0.9 -22.8 L14.8 -16.3 L28.4 -15.6 L35.5 -16.1 L42.4 -22.1 L46.9 -23.7 L51.5 -24.5 L60.0 -22.0 L67.8 -22.6 L69.2 -19.7 L70.1 -21.0 L70.5 -18.7 L69.0 -18.5 L70.0 -17.1 L73.7 -16.5 L76.1 -14.2 L78.4 -5.1 L76.4 -9.9 L77.0 -4.1 L74.2 2.7 L75.4 6.8 L75.0 2.5 L76.4 1.5 L78.4 13.0 L76.9 16.0 L75.7 15.8 L76.8 17.2 L75.5 17.0 L72.7 21.1 L73.3 24.9 L72.2 27.5 L69.4 29.5 L71.4 29.6 L72.6 27.8 L73.2 28.9 L71.6 31.1 L64.2 33.2 L61.5 36.0 L59.2 36.5 L63.1 31.8 L67.2 30.7 L63.0 31.0 L57.6 35.9 L57.6 34.0 L56.0 34.2 L54.2 30.2 L51.0 30.0 L47.8 31.8 L49.8 27.9 L51.3 27.6 L53.6 27.2 L56.9 30.2 L53.5 26.4 L49.7 27.1 L47.3 31.5 L45.4 32.2 L47.6 33.0 L41.8 35.6 L40.7 40.9 L36.9 43.6 L33.8 44.2Z"/>
 <rect class="ring" x="-20.0" y="-8.0" width="40.0" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">LYDIA</text>
 <rect class="hit" x="-20.0" y="-8.0" width="40.0" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="148" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="317" rx="2"/>
 <a href="provenance.html#lydia"><text x="10" y="15" class="name">Lydia</text></a>
 <text x="10" y="32" class="dim">region · western Anatolia, Turkiye</text>
 <text x="10" y="45" class="dim">38.500, 28.000 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.9.5"><text x="10" y="71" class="k">I · Mentioned only · 1.9.5</text></a>
-<text x="10" y="84">Part of Cyrus&#x27;s satrapy, with Greater Phrygia</text>
-<text x="10" y="97">and Cappadocia.</text>
-<a href="anabasis.html#3.1.27"><text x="10" y="110" class="k">III · Home of Apollonides · 3.1.27</text></a>
-<text x="10" y="123">Exposed as a Lydian with pierced ears despite</text>
-<text x="10" y="136">his Boeotian speech.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The satrapy Sparda (Lydia) after Jacobs, the</text>
+<text x="10" y="97">Hermos and Kaystros basins around Sardis,</text>
+<text x="10" y="110">Ionia&#x27;s coast drawn apart. Administrative, not</text>
+<text x="10" y="123">the Lydian people&#x27;s land; Sardis lies inside.</text>
+<text x="10" y="136" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="149" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="162" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="175" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="188" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="201" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="214" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="227" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.9.5"><text x="10" y="240" class="k">I · Mentioned only · 1.9.5</text></a>
+<text x="10" y="253">Part of Cyrus&#x27;s satrapy, with Greater Phrygia</text>
+<text x="10" y="266">and Cappadocia.</text>
+<a href="anabasis.html#3.1.27"><text x="10" y="279" class="k">III · Home of Apollonides · 3.1.27</text></a>
+<text x="10" y="292">Exposed as a Lydian with pierced ears despite</text>
+<text x="10" y="305">his Boeotian speech.</text>
 </g>
 </g>
 <g id="magnesia" class="mk people men off" transform="translate(164.0,335.0)" tabindex="0">
 <title>Magnesia</title>
+<path class="area" d="M-10.0 -19.8 L-6.4 -9.2 L-0.2 -5.3 L6.8 3.9 L9.8 11.2 L4.4 13.6 L5.2 14.3 L4.2 15.0 L-1.9 15.3 L-0.8 12.8 L0.6 12.2 L0.0 15.0 L4.2 12.3 L2.8 6.6 L0.6 4.7 L-3.2 4.2 L-8.0 -2.7 L-14.7 -9.2 L-22.2 -22.3 L-15.4 -26.3 L-10.0 -19.8Z"/>
 <rect class="ring" x="-30.6" y="-8.0" width="61.2" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">MAGNESIA</text>
 <rect class="hit" x="-30.6" y="-8.0" width="61.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="252" rx="2"/>
 <a href="provenance.html#magnesia"><text x="10" y="15" class="name">Magnesia</text></a>
 <text x="10" y="32" class="dim">region · Magnesia, Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.400, 23.100 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#6.1.6"><text x="10" y="71" class="k">VI · Troops from here · 6.1.6</text></a>
-<text x="10" y="84">Magnesians dance the carpaea with the</text>
-<text x="10" y="97">Aenianians at the feast.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s Magnesia, the peninsula of Pelion</text>
+<text x="10" y="97">and Ossa east of the Thessalian plain, its sea</text>
+<text x="10" y="110">sides the Natural Earth coast.</text>
+<text x="10" y="123" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="136" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="149" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="162" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="175" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="188" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="201" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#6.1.6"><text x="10" y="214" class="k">VI · Troops from here · 6.1.6</text></a>
+<text x="10" y="227">Magnesians dance the carpaea with the</text>
+<text x="10" y="240">Aenianians at the feast.</text>
 </g>
 </g>
 <g id="mantinea" class="mk off" transform="translate(135.7,425.5)" tabindex="0">
@@ -3231,23 +3497,36 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="aeolis" class="mk people men off" transform="translate(316.0,368.3)" tabindex="0">
 <title>The Aeolis</title>
+<path class="area" d="M4.9 14.3 L1.4 15.7 L-0.1 12.6 L-2.0 11.8 L-3.4 10.2 L-0.4 12.0 L-2.6 9.9 L-2.0 7.5 L-4.2 7.5 L-7.2 4.6 L-5.9 4.0 L-7.2 1.2 L-3.3 -0.6 L0.1 0.5 L1.4 -1.3 L-0.1 -3.7 L1.5 -4.4 L2.4 -3.2 L2.4 -5.1 L6.5 -7.3 L5.6 -10.0 L3.3 -8.9 L1.0 -10.0 L-1.4 -8.6 L-3.8 -10.5 L-3.4 -14.1 L-4.2 -14.1 L-1.1 -16.2 L-1.0 -17.6 L-6.5 -23.0 L-7.2 -26.4 L-11.6 -27.0 L-10.2 -29.1 L-10.6 -28.1 L-9.2 -27.4 L-9.2 -28.5 L-3.4 -33.3 L-3.9 -34.8 L1.2 -30.4 L12.0 -10.9 L12.0 -6.5 L8.6 -2.3 L8.3 -0.2 L15.3 7.6 L17.9 16.4 L4.9 14.3Z"/>
 <rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">AEOLIS</text>
 <rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="161" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="317" rx="2"/>
 <a href="provenance.html#aeolis"><text x="10" y="15" class="name">The Aeolis</text></a>
 <text x="10" y="32" class="dim">Aeolid</text>
 <text x="10" y="45" class="dim">region · north Aegean coast, Turkiye</text>
 <text x="10" y="58" class="dim">39.000, 26.900 · regional centre</text>
 <text x="10" y="71" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1"><text x="10" y="84" class="k">I · Mentioned only · 1.1</text></a>
-<text x="10" y="97">Among the territories from which Cyrus draws</text>
-<text x="10" y="110">troops.</text>
-<a href="anabasis.html#7.8"><text x="10" y="123" class="k">VII · Mentioned only · 7.8</text></a>
-<text x="10" y="136">The region of Gongylus&#x27;s and Procles&#x27;</text>
-<text x="10" y="149">holdings.</text>
+<text x="10" y="84" class="k">Extent, conventional</text>
+<text x="10" y="97">The map&#x27;s Aiolis, the coastal strip from the</text>
+<text x="10" y="110">Troad to the Hermos, its inland limit the</text>
+<text x="10" y="123">map&#x27;s border and its sea side the Natural</text>
+<text x="10" y="136">Earth coast; Lesbos is not included.</text>
+<text x="10" y="149" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="162" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="175" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="188" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="201" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="214" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="227" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.1"><text x="10" y="240" class="k">I · Mentioned only · 1.1</text></a>
+<text x="10" y="253">Among the territories from which Cyrus draws</text>
+<text x="10" y="266">troops.</text>
+<a href="anabasis.html#7.8"><text x="10" y="279" class="k">VII · Mentioned only · 7.8</text></a>
+<text x="10" y="292">The region of Gongylus&#x27;s and Procles&#x27;</text>
+<text x="10" y="305">holdings.</text>
 </g>
 </g>
 <g id="chersonese" class="mk off recon" transform="translate(300.0,289.3)" tabindex="0">
@@ -3315,29 +3594,41 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="peloponnese" class="mk people men off" transform="translate(132.0,457.5)" tabindex="0">
 <title>The Peloponnese</title>
-<path class="area" d="M28.5 -43.7 L35.3 -41.7 L32.8 -38.2 L35.0 -37.2 L34.8 -31.8 L41.5 -27.8 L40.5 -31.9 L44.0 -33.0 L43.8 -26.8 L49.0 -24.0 L38.5 -21.0 L37.2 -19.7 L39.1 -18.4 L34.8 -15.8 L30.9 -18.6 L33.3 -23.4 L29.8 -25.3 L28.2 -24.0 L24.9 -28.0 L22.2 -26.8 L19.1 -30.9 L17.0 -29.4 L18.3 -20.8 L24.3 -10.5 L24.1 -6.8 L27.3 -4.8 L32.6 10.5 L29.2 13.3 L29.4 17.2 L35.8 28.2 L26.9 23.7 L23.4 16.9 L20.6 16.1 L19.5 9.9 L15.4 9.1 L11.1 10.4 L10.1 17.1 L7.4 19.3 L7.6 30.3 L2.2 24.2 L3.5 14.3 L-3.1 4.6 L-6.5 3.6 L-5.9 -1.7 L-14.3 -0.3 L-15.1 6.3 L-13.2 9.8 L-16.7 13.2 L-19.1 9.1 L-23.7 8.6 L-23.6 2.3 L-29.2 -6.5 L-29.0 -10.4 L-24.2 -16.7 L-25.0 -20.7 L-30.0 -29.1 L-35.9 -33.9 L-39.5 -33.0 L-40.6 -40.5 L-47.5 -43.4 L-46.6 -48.6 L-39.0 -52.4 L-40.6 -52.1 L-37.0 -62.6 L-27.1 -59.2 L-18.0 -68.7 L15.2 -54.8 L22.7 -48.3 L25.8 -48.6 L28.5 -43.7Z"/>
+<path class="area" d="M23.8 -7.4 L26.2 -6.9 L28.5 2.5 L31.7 8.6 L31.2 10.1 L32.6 10.5 L31.6 12.9 L30.1 12.2 L29.2 13.3 L29.3 15.0 L30.4 15.0 L29.4 17.2 L31.2 20.8 L34.2 22.7 L33.4 24.4 L36.2 27.0 L35.8 28.2 L31.8 27.7 L30.0 23.6 L26.9 23.7 L25.2 19.9 L23.0 18.1 L23.4 16.9 L21.5 15.3 L20.6 16.1 L19.5 9.9 L15.4 9.1 L11.1 10.4 L11.2 12.6 L9.0 15.4 L10.1 17.1 L8.7 16.3 L9.0 19.1 L7.4 19.3 L8.4 26.4 L7.6 30.3 L6.8 27.2 L2.2 24.2 L3.5 21.9 L3.5 19.5 L2.7 19.5 L3.5 14.3 L2.4 14.5 L-3.1 4.6 L-5.0 4.9 L-6.5 3.6 L-5.9 -1.7 L-10.1 -2.4 L-14.3 -0.3 L-15.1 6.3 L-14.8 8.4 L-13.2 9.8 L-16.7 13.2 L-19.1 9.1 L-21.4 9.8 L-23.7 8.6 L-24.5 4.9 L-23.6 2.3 L-25.3 1.5 L-24.7 0.8 L-25.5 1.5 L-29.2 -6.5 L-29.0 -10.4 L-24.2 -16.7 L-25.0 -20.7 L-30.0 -29.1 L-35.9 -33.9 L-38.3 -34.6 L-39.5 -33.0 L-40.6 -40.5 L-47.5 -43.4 L-46.6 -48.6 L-45.4 -47.8 L-43.7 -48.6 L-39.0 -52.4 L-40.6 -52.1 L-37.3 -57.5 L-37.0 -62.3 L-35.6 -60.8 L-36.0 -62.3 L-27.1 -59.2 L-24.0 -61.8 L-21.4 -66.4 L-18.0 -68.7 L-11.2 -67.3 L-10.0 -65.3 L-7.4 -65.0 L-3.2 -60.9 L1.2 -60.5 L15.2 -54.8 L22.7 -48.3 L25.8 -48.6 L26.9 -50.1 L22.2 -53.2 L25.7 -55.6 L31.5 -54.5 L36.8 -51.9 L38.5 -50.2 L31.8 -46.9 L28.6 -47.6 L28.0 -44.4 L32.6 -43.8 L35.3 -41.7 L35.3 -39.9 L32.8 -38.2 L35.0 -37.2 L34.8 -31.8 L41.5 -27.8 L42.4 -29.8 L40.5 -31.9 L44.0 -33.0 L43.0 -28.8 L44.9 -27.4 L43.8 -26.8 L47.2 -25.5 L49.0 -22.9 L38.5 -21.0 L37.2 -19.7 L39.1 -18.4 L35.4 -17.9 L36.2 -16.0 L34.8 -15.8 L33.6 -16.4 L34.5 -17.0 L30.9 -18.6 L30.9 -21.0 L31.8 -20.4 L32.6 -22.2 L33.6 -21.5 L33.3 -23.4 L29.8 -24.0 L29.8 -25.3 L28.2 -24.0 L27.2 -26.5 L24.9 -28.0 L22.2 -26.8 L19.1 -30.9 L18.3 -30.6 L16.9 -28.1 L18.3 -20.8 L20.8 -18.1 L23.9 -11.0 L23.8 -7.4Z"/>
+<path class="altarea" d="M28.5 -43.7 L35.3 -41.7 L32.8 -38.2 L35.0 -37.2 L34.8 -31.8 L41.5 -27.8 L40.5 -31.9 L44.0 -33.0 L43.8 -26.8 L49.0 -24.0 L38.5 -21.0 L37.2 -19.7 L39.1 -18.4 L34.8 -15.8 L30.9 -18.6 L33.3 -23.4 L29.8 -25.3 L28.2 -24.0 L24.9 -28.0 L22.2 -26.8 L19.1 -30.9 L17.0 -29.4 L18.3 -20.8 L24.3 -10.5 L24.1 -6.8 L27.3 -4.8 L32.6 10.5 L29.2 13.3 L29.4 17.2 L35.8 28.2 L26.9 23.7 L23.4 16.9 L20.6 16.1 L19.5 9.9 L15.4 9.1 L11.1 10.4 L10.1 17.1 L7.4 19.3 L7.6 30.3 L2.2 24.2 L3.5 14.3 L-3.1 4.6 L-6.5 3.6 L-5.9 -1.7 L-14.3 -0.3 L-15.1 6.3 L-13.2 9.8 L-16.7 13.2 L-19.1 9.1 L-23.7 8.6 L-23.6 2.3 L-29.2 -6.5 L-29.0 -10.4 L-24.2 -16.7 L-25.0 -20.7 L-30.0 -29.1 L-35.9 -33.9 L-39.5 -33.0 L-40.6 -40.5 L-47.5 -43.4 L-46.6 -48.6 L-39.0 -52.4 L-40.6 -52.1 L-37.0 -62.6 L-27.1 -59.2 L-18.0 -68.7 L15.2 -54.8 L22.7 -48.3 L25.8 -48.6 L28.5 -43.7Z"/>
 <rect class="ring" x="-41.2" y="-8.0" width="82.4" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">PELOPONNESE</text>
 <rect class="hit" x="-41.2" y="-8.0" width="82.4" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="369" rx="2"/>
 <a href="provenance.html#peloponnese"><text x="10" y="15" class="name">The Peloponnese</text></a>
 <text x="10" y="32" class="dim">region · southern Greece</text>
 <text x="10" y="45" class="dim">37.500, 22.300 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
 <text x="10" y="71" class="k">Extent, conventional</text>
-<text x="10" y="84">The peninsula south of the Isthmus, its coast</text>
-<text x="10" y="97">taken from the basemap and simplified at 0.03</text>
-<text x="10" y="110">degrees, closed by a straight line across the</text>
-<text x="10" y="123">Isthmus between the Saronic and Corinthian</text>
-<text x="10" y="136">gulfs.</text>
-<text x="10" y="149" class="dim">Source: the basemap coast (Natural Earth</text>
-<text x="10" y="162" class="dim">1:10m), closed across the Isthmus of Corinth;</text>
-<text x="10" y="175" class="dim">a peninsula&#x27;s extent is its coast</text>
-<a href="anabasis.html#1.1.5"><text x="10" y="188" class="k">I · Troops from here · 1.1.5, 1.4.1</text></a>
-<text x="10" y="201">Most of the mercenaries are Peloponnesian;</text>
-<text x="10" y="214">thirty-five ships come from there to Issus.</text>
+<text x="10" y="84">The union of the map&#x27;s nine Peloponnesian</text>
+<text x="10" y="97">regions (Elis, Triphylia, Achaia, Korinthia,</text>
+<text x="10" y="110">Argolis, Arkadia, Lakonia, Messenia,</text>
+<text x="10" y="123">Kynouria), the sea sides the Natural Earth</text>
+<text x="10" y="136">coast; Korinthia&#x27;s face carries the map&#x27;s</text>
+<text x="10" y="149">limit at the Isthmus with Megaris.</text>
+<text x="10" y="162" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="175" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="188" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="201" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="214" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="227" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="240" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<text x="10" y="253" class="dim">Alternative outline, dotted (conventional):</text>
+<text x="10" y="266" class="dim">The peninsula south of the Isthmus, its coast</text>
+<text x="10" y="279" class="dim">taken from the basemap and simplified at 0.03</text>
+<text x="10" y="292" class="dim">degrees, closed by a straight line across the</text>
+<text x="10" y="305" class="dim">Isthmus between the Saronic and Corinthian</text>
+<text x="10" y="318" class="dim">gulfs.</text>
+<a href="anabasis.html#1.1.5"><text x="10" y="331" class="k">I · Troops from here · 1.1.5, 1.4.1</text></a>
+<text x="10" y="344">Most of the mercenaries are Peloponnesian;</text>
+<text x="10" y="357">thirty-five ships come from there to Issus.</text>
 </g>
 </g>
 <g id="thebes" class="mk off" transform="translate(172.7,389.8)" tabindex="0">
@@ -3361,46 +3652,76 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 <g id="thessaly" class="mk people men off" transform="translate(136.0,316.9)" tabindex="0">
 <title>Thessaly</title>
+<path class="area" d="M12.3 -10.4 L12.6 -8.2 L5.8 -4.3 L13.3 8.8 L23.6 20.1 L21.4 20.1 L21.7 23.0 L17.0 24.6 L18.2 30.3 L19.1 28.7 L20.1 29.2 L20.8 32.0 L22.4 32.3 L23.9 34.8 L22.6 37.9 L26.9 36.2 L23.4 40.7 L19.9 42.4 L17.9 42.1 L17.2 43.9 L17.2 39.0 L14.8 35.3 L11.4 34.3 L9.0 36.5 L-2.2 37.0 L-6.7 36.0 L-9.0 35.0 L-11.3 29.5 L-18.1 29.0 L-21.6 26.4 L-22.9 21.8 L-28.4 21.1 L-32.1 15.7 L-30.2 11.8 L-31.5 1.8 L-33.0 -1.8 L-37.5 -6.9 L-28.8 -8.1 L-21.2 -6.1 L-23.0 -10.4 L-19.7 -10.7 L-16.6 -12.7 L-17.2 -14.7 L-14.3 -19.4 L-8.5 -21.1 L-6.8 -20.1 L-4.2 -14.9 L-1.9 -14.0 L-2.6 -9.3 L10.6 -11.1 L12.3 -10.4Z"/>
 <rect class="ring" x="-30.6" y="-8.0" width="61.2" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">THESSALY</text>
 <rect class="hit" x="-30.6" y="-8.0" width="61.2" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="343" rx="2"/>
 <a href="provenance.html#thessaly"><text x="10" y="15" class="name">Thessaly</text></a>
 <text x="10" y="32" class="dim">region · Thessaly, Greece</text>
 <text x="10" y="45" class="dim">39.500, 22.400 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Home of Aristippus · 1.1.9</text></a>
-<text x="10" y="84">Thessalian, given money for mercenaries in his</text>
-<text x="10" y="97">faction war.</text>
-<a href="anabasis.html#1.2.6"><text x="10" y="110" class="k">I · Home of Menon · 1.2.6</text></a>
-<text x="10" y="123">Thessalian general, of Pharsalus, friend of</text>
-<text x="10" y="136">Aristippus.</text>
-<a href="anabasis.html#5.8.21"><text x="10" y="149" class="k">V · Home of Boiscus · 5.8.21</text></a>
-<text x="10" y="162">Thessalian boxer.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The map&#x27;s THESSALIA face: the four tetrads</text>
+<text x="10" y="97">(Hestiaiotis, Pelasgiotis, Thessaliotis,</text>
+<text x="10" y="110">Phthiotis) with Perrhaibia, which the map does</text>
+<text x="10" y="123">not separate; Magnesia, Dolopia, Ainis and</text>
+<text x="10" y="136">Malis are drawn apart and are not included.</text>
+<text x="10" y="149" class="dim">Source: Wikimedia Commons, Ancient Regions</text>
+<text x="10" y="162" class="dim">Greece and Asia-en.svg, by</text>
+<text x="10" y="175" class="dim">UndercoverClassicist, CC BY 4.0, https://commo</text>
+<text x="10" y="188" class="dim">ns.wikimedia.org/wiki/File:Ancient_Regions_Gre</text>
+<text x="10" y="201" class="dim">ece_and_Asia-en.svg; the sea sides are the</text>
+<text x="10" y="214" class="dim">Natural Earth 1:10m coast (CC BY 4.0)</text>
+<text x="10" y="227" class="dim">Fit residual: median 2.3 km, p90 11.1 km</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="240" class="k">I · Home of Aristippus · 1.1.9</text></a>
+<text x="10" y="253">Thessalian, given money for mercenaries in his</text>
+<text x="10" y="266">faction war.</text>
+<a href="anabasis.html#1.2.6"><text x="10" y="279" class="k">I · Home of Menon · 1.2.6</text></a>
+<text x="10" y="292">Thessalian general, of Pharsalus, friend of</text>
+<text x="10" y="305">Aristippus.</text>
+<a href="anabasis.html#5.8.21"><text x="10" y="318" class="k">V · Home of Boiscus · 5.8.21</text></a>
+<text x="10" y="331">Thessalian boxer.</text>
 </g>
 </g>
 <g id="thrace" class="mk people men off" transform="translate(292.0,218.3)" tabindex="0">
 <title>Thrace</title>
+<path class="area" d="M-3.6 79.4 L-0.9 75.4 L-3.2 69.5 L-2.3 70.6 L-2.7 69.0 L1.3 68.3 L1.7 66.6 L2.7 67.3 L2.2 66.3 L4.6 64.6 L6.2 64.9 L5.3 64.0 L8.4 63.7 L10.4 61.1 L15.9 60.7 L16.2 59.0 L18.1 59.4 L16.7 58.5 L17.3 57.7 L21.1 58.1 L22.0 56.7 L20.8 54.6 L21.4 53.7 L20.0 52.8 L15.1 53.9 L14.3 53.1 L8.2 55.9 L5.8 54.9 L-8.4 55.6 L-11.8 45.5 L-9.8 44.1 L-12.1 43.7 L-12.1 44.8 L-15.2 43.0 L-30.5 42.1 L-38.9 37.8 L-41.3 38.3 L-41.4 39.2 L-43.0 37.9 L-44.8 38.4 L-46.0 36.0 L-45.2 35.7 L-47.8 34.9 L-50.4 35.2 L-52.9 38.5 L-59.0 39.7 L-57.2 40.2 L-59.9 43.0 L-63.6 43.0 L-65.5 41.6 L-66.8 42.7 L-69.3 38.0 L-71.8 37.5 L-76.3 38.8 L-79.5 41.6 L-80.0 45.0 L-87.6 49.3 L-93.1 48.7 L-98.6 45.9 L-103.6 48.8 L-104.5 50.8 L-102.8 54.4 L-101.0 54.7 L-100.7 56.3 L-96.8 58.6 L-99.4 61.6 L-98.7 64.6 L-92.7 67.6 L-91.6 67.0 L-92.4 63.6 L-91.6 63.5 L-88.9 68.0 L-82.5 70.4 L-80.0 74.7 L-77.0 76.9 L-76.6 78.8 L-80.0 79.8 L-87.0 71.1 L-90.7 70.8 L-95.1 67.6 L-102.8 68.1 L-104.6 70.7 L-102.2 74.2 L-103.7 74.5 L-102.6 75.8 L-92.6 79.9 L-92.5 84.2 L-91.4 85.2 L-93.0 88.7 L-95.2 88.5 L-95.1 87.6 L-99.6 84.7 L-100.6 80.9 L-105.0 75.2 L-114.5 72.1 L-117.1 72.8 L-117.1 71.6 L-118.5 75.7 L-117.4 78.7 L-115.6 79.5 L-112.7 84.5 L-108.4 87.1 L-105.2 87.0 L-103.2 90.3 L-116.8 87.8 L-116.8 84.6 L-119.4 80.5 L-120.0 74.4 L-130.8 69.8 L-130.5 68.7 L-133.4 67.1 L-136.5 66.7 L-136.6 63.8 L-138.6 61.8 L-132.7 58.2 L-134.3 56.5 L-134.6 54.3 L-133.2 54.2 L-134.7 53.3 L-137.8 53.9 L-138.0 56.2 L-141.6 57.5 L-142.5 60.2 L-145.0 59.5 L-145.8 62.1 L-146.9 60.2 L-146.9 61.8 L-148.8 62.5 L-147.4 66.3 L-145.9 67.0 L-150.0 78.8 L-147.9 85.9 L-152.5 83.8 L-153.0 84.8 L-155.8 83.8 L-156.9 82.5 L-158.4 82.8 L-163.4 79.3 L-168.6 78.1 L-172.7 81.5 L-174.4 81.1 L-180.6 92.2 L-184.6 92.4 L-188.0 94.9 L-192.7 92.8 L-193.2 93.8 L-195.9 92.8 L-197.1 91.5 L-204.0 96.4 L-205.9 95.3 L-208.0 96.6 L-209.9 95.5 L-211.2 96.7 L-218.3 90.1 L-218.0 88.4 L-221.3 85.2 L-220.9 83.6 L-224.2 80.4 L-222.9 76.0 L-221.0 74.0 L-222.0 73.4 L-220.1 71.3 L-220.5 69.8 L-219.2 68.7 L-219.8 66.4 L-218.4 65.3 L-219.4 64.8 L-218.2 62.9 L-219.2 62.3 L-217.2 54.6 L-218.1 54.1 L-218.0 51.6 L-216.6 50.5 L-217.6 49.9 L-217.1 45.8 L-214.6 47.2 L-213.0 42.4 L-215.2 37.4 L-213.0 34.8 L-211.0 34.7 L-212.4 33.9 L-215.8 35.1 L-215.1 31.7 L-216.0 31.2 L-214.5 27.6 L-215.2 26.6 L-212.7 26.8 L-210.6 25.4 L-207.0 26.1 L-206.4 25.2 L-199.8 28.3 L-199.2 27.4 L-196.3 29.1 L-195.7 28.1 L-194.5 29.4 L-177.0 33.1 L-172.3 28.8 L-165.8 24.9 L-164.8 25.5 L-164.5 23.8 L-160.9 21.4 L-160.0 21.9 L-158.8 20.1 L-153.5 18.0 L-144.9 16.0 L-139.2 18.7 L-138.6 17.8 L-126.3 20.5 L-120.4 17.6 L-114.8 17.1 L-114.3 15.4 L-106.3 9.2 L-108.6 6.6 L-108.6 3.4 L-111.3 2.4 L-110.7 1.5 L-117.7 -3.2 L-117.0 -7.4 L-118.8 -10.9 L-112.6 -18.2 L-111.7 -17.7 L-106.7 -21.1 L-105.7 -20.6 L-101.5 -23.9 L-99.8 -27.4 L-98.9 -26.8 L-97.2 -30.3 L-93.6 -32.7 L-91.5 -35.9 L-92.4 -36.4 L-91.1 -39.5 L-88.3 -41.7 L-84.9 -41.6 L-81.9 -43.0 L-76.1 -50.6 L-66.4 -51.9 L-65.7 -52.8 L-57.6 -50.5 L-57.0 -51.4 L-55.8 -50.1 L-55.2 -51.0 L-40.6 -53.2 L-37.1 -52.4 L-33.2 -53.9 L-30.5 -52.9 L-26.6 -54.5 L-23.9 -53.5 L-20.0 -55.0 L-17.3 -54.0 L-15.2 -55.9 L-13.4 -55.5 L-11.4 -57.5 L-9.6 -57.1 L-8.3 -58.9 L-5.7 -58.6 L-4.4 -60.4 L-2.7 -59.9 L-2.2 -61.6 L-1.2 -61.0 L2.8 -65.7 L3.8 -65.1 L6.6 -73.1 L5.6 -73.7 L6.9 -75.5 L5.9 -76.1 L7.2 -77.9 L6.2 -78.5 L7.5 -80.3 L6.6 -80.9 L7.8 -84.7 L15.8 -90.9 L16.8 -90.3 L18.0 -92.1 L19.0 -91.5 L20.3 -93.3 L21.3 -92.7 L22.6 -94.5 L23.6 -93.9 L29.4 -98.1 L30.4 -97.5 L41.8 -113.2 L41.5 -114.7 L45.0 -118.5 L44.6 -119.9 L47.0 -123.1 L48.0 -122.5 L51.4 -126.2 L55.0 -125.3 L58.8 -127.5 L59.8 -126.9 L61.8 -129.6 L63.6 -129.1 L66.7 -130.5 L68.5 -131.9 L67.6 -132.5 L69.0 -135.5 L70.7 -135.8 L73.0 -138.9 L72.0 -139.5 L73.6 -140.6 L69.5 -143.8 L69.7 -146.9 L68.7 -147.5 L70.0 -149.3 L62.0 -154.9 L63.2 -157.4 L61.9 -159.5 L65.2 -167.9 L63.6 -171.4 L65.6 -174.1 L64.6 -174.7 L65.7 -178.0 L69.7 -183.3 L68.7 -183.9 L70.1 -185.7 L69.1 -186.3 L70.0 -188.4 L71.8 -187.9 L77.3 -190.4 L78.4 -189.0 L80.6 -189.0 L80.1 -187.4 L86.2 -181.1 L94.4 -178.6 L95.1 -179.4 L97.8 -179.1 L101.7 -176.7 L103.2 -177.7 L105.2 -176.4 L106.7 -177.5 L109.5 -176.4 L115.4 -177.4 L128.6 -175.6 L133.5 -177.1 L135.0 -174.8 L132.1 -159.6 L115.1 -157.2 L109.7 -154.0 L108.0 -151.7 L107.0 -154.6 L113.6 -157.6 L113.6 -159.3 L111.8 -161.2 L112.2 -159.4 L110.4 -159.0 L109.8 -160.7 L110.1 -164.7 L112.4 -166.0 L107.3 -168.1 L102.8 -164.6 L102.6 -161.6 L106.1 -158.7 L105.0 -158.0 L105.8 -155.6 L102.8 -155.0 L99.6 -152.6 L100.3 -152.1 L99.4 -149.7 L102.4 -150.2 L101.0 -148.4 L98.3 -148.6 L99.5 -146.5 L97.3 -145.6 L99.0 -144.8 L98.0 -140.5 L105.0 -148.3 L104.7 -147.3 L101.8 -141.8 L98.2 -138.9 L95.7 -134.3 L94.7 -135.2 L92.5 -131.4 L94.9 -125.3 L94.0 -125.8 L93.2 -124.6 L94.9 -116.6 L92.2 -111.9 L92.9 -111.5 L90.8 -106.2 L90.1 -96.8 L92.2 -93.3 L89.9 -89.7 L90.6 -89.3 L86.9 -85.7 L80.9 -87.7 L71.8 -85.4 L69.0 -80.7 L69.4 -79.0 L64.1 -75.9 L65.5 -73.1 L63.4 -67.6 L63.8 -52.0 L57.3 -51.5 L56.7 -49.5 L57.6 -48.8 L55.0 -48.8 L53.1 -47.2 L53.4 -44.6 L48.4 -43.3 L45.9 -38.2 L46.6 -37.0 L46.9 -38.6 L49.1 -36.9 L53.7 -38.4 L54.1 -36.5 L56.8 -36.3 L55.9 -35.5 L57.0 -32.4 L58.6 -31.5 L59.2 -32.4 L57.9 -28.6 L66.3 -20.0 L68.8 -15.6 L69.8 -10.3 L67.1 -9.5 L66.9 -6.2 L73.0 5.5 L76.2 8.8 L86.8 15.1 L87.4 14.5 L92.0 16.3 L102.1 21.9 L111.8 23.0 L112.0 24.9 L109.6 27.2 L110.8 28.9 L109.7 32.2 L107.5 35.4 L106.1 34.5 L100.9 37.0 L98.2 35.9 L92.7 36.9 L90.9 32.2 L89.1 31.2 L90.5 34.2 L88.5 35.9 L85.4 33.3 L74.6 31.2 L68.5 33.5 L65.6 37.0 L58.7 34.4 L49.0 36.1 L46.9 38.5 L45.0 44.1 L42.3 46.1 L39.5 50.6 L34.5 54.4 L29.9 55.2 L27.8 57.6 L21.4 59.6 L15.3 63.2 L11.4 68.3 L12.1 68.7 L8.9 69.9 L5.1 74.6 L3.3 74.2 L0.2 80.9 L-4.1 83.2 L-3.6 79.4Z"/>
 <rect class="ring" x="-23.5" y="-8.0" width="47.1" height="12.0" rx="2"/>
 <text class="plab" x="0" y="0">THRACE</text>
 <rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="369" rx="2"/>
 <a href="provenance.html#thrace"><text x="10" y="15" class="name">Thrace</text></a>
 <text x="10" y="32" class="dim">region · Balkan Thrace and European Turkiye</text>
 <text x="10" y="45" class="dim">41.700, 26.300 · regional centre</text>
 <text x="10" y="58" class="k">Only mentioned</text>
-<a href="anabasis.html#1.1.9"><text x="10" y="71" class="k">I · Mentioned only · 1.1.9, 1.3.1</text></a>
-<text x="10" y="84">Clearchus&#x27;s earlier war against the Thracians</text>
-<text x="10" y="97">above the Hellespont.</text>
-<a href="anabasis.html#2.2.3"><text x="10" y="110" class="k">II · Home of Miltocythes · 2.2.3</text></a>
-<text x="10" y="123">Thracian who deserts to the King with forty</text>
-<text x="10" y="136">horsemen.</text>
-<a href="anabasis.html#7.1.1"><text x="10" y="149" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades · 7.1.1, 7.2.28</text></a>
-<text x="10" y="162">Odrysian Thracian dynasts.</text>
+<text x="10" y="71" class="k">Extent, conventional</text>
+<text x="10" y="84">The satrapy Skudra after Jacobs: Thrace and</text>
+<text x="10" y="97">the Macedonian coast as the empire held them,</text>
+<text x="10" y="110">from the Danube to the Aegean. Administrative,</text>
+<text x="10" y="123">and of the empire&#x27;s greatest extent in the</text>
+<text x="10" y="136">fifth century; Xenophon&#x27;s Thrace of Seuthes is</text>
+<text x="10" y="149">its south-eastern corner.</text>
+<text x="10" y="162" class="dim">Source: Wikimedia Commons, Achaemenid-</text>
+<text x="10" y="175" class="dim">satrapies.svg, by Cattette, CC BY-SA 4.0,</text>
+<text x="10" y="188" class="dim">after B. Jacobs, &quot;Achaemenid Satrapies&quot;,</text>
+<text x="10" y="201" class="dim">Encyclopaedia Iranica 2006, https://commons.wi</text>
+<text x="10" y="214" class="dim">kimedia.org/wiki/File:Achaemenid-</text>
+<text x="10" y="227" class="dim">satrapies.svg; the sea sides are the Natural</text>
+<text x="10" y="240" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
+<text x="10" y="253" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
+<a href="anabasis.html#1.1.9"><text x="10" y="266" class="k">I · Mentioned only · 1.1.9, 1.3.1</text></a>
+<text x="10" y="279">Clearchus&#x27;s earlier war against the Thracians</text>
+<text x="10" y="292">above the Hellespont.</text>
+<a href="anabasis.html#2.2.3"><text x="10" y="305" class="k">II · Home of Miltocythes · 2.2.3</text></a>
+<text x="10" y="318">Thracian who deserts to the King with forty</text>
+<text x="10" y="331">horsemen.</text>
+<a href="anabasis.html#7.1.1"><text x="10" y="344" class="k">VII · Home of Seuthes, Maesades, Teres, Medosades · 7.1.1, 7.2.28</text></a>
+<text x="10" y="357">Odrysian Thracian dynasts.</text>
 </g>
 </g>
 </g>
@@ -3414,7 +3735,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>
 <text x="12" y="119" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="119">People or nation met on the march</text>
 <text x="13" y="134" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="134">People or nation only mentioned</text>
-<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, where one can be argued</text>
+<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, from a cited map or argued</text>
 <line x1="12" y1="163" x2="26" y2="163" class="modern"/>
 <text x="34" y="167">Persian Gulf head c. 400 BC after Geyer</text>
 <text x="34" y="180">and Sauvage 2020; dotted: modern</text>

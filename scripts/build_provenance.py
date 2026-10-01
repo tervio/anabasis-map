@@ -154,7 +154,15 @@ def build(ctx):
                      f' · drawn as a label, <span class="plab">{esc(common.people_label(p["name"]))}</span></dd>')
             a = areas.get(p["id"])
             if a:
-                h.append(f'<dt>Extent</dt><dd class="reason">{esc(a["confidence"])}: {esc(a["note"])} <span class="src">Source: {esc(a["source"])}.</span></dd>')
+                src = esc(a["source"]) + (f" ({esc(a['licence'])})" if a.get("licence") else "")
+                fit = ""
+                if a.get("fit"):
+                    fit = (f' <span class="src">Georeferenced: {esc(a["fit"]["method"])}; residual median {a["fit"]["median_km"]} km, '
+                           f'90th percentile {a["fit"]["p90_km"]} km.</span>')
+                h.append(f'<dt>Extent</dt><dd class="reason">{esc(a["confidence"])}: {esc(a["note"])} <span class="src">Source: {src}.</span>{fit}</dd>')
+                for alt in a.get("alternatives", []):
+                    h.append(f'<dt>Alternative outline</dt><dd class="reason">{esc(alt["confidence"])}: {esc(alt["note"])} '
+                             f'<span class="src">Source: {esc(alt["source"])}.</span></dd>')
             else:
                 h.append('<dt>Extent</dt><dd>none drawn: no citable source lets one be argued, so the label stands alone</dd>')
         h.append(f'<dt>Method</dt><dd class="method">{METHOD[e["method"]]}</dd>')
@@ -239,7 +247,7 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <span><b>{len(matched)}</b> of {n} matched to Pleiades</span>
 <span><b>{sum(1 for p in places if p.get("alternatives"))}</b> with an alternative location</span>
 <span><b>{sum(1 for p in places if p.get("context"))}</b> context only</span>
-<span><b>{len(ppl)}</b> peoples and nations, {n_enc} met on the march, {len(areas)} with an argued extent</span>
+<span><b>{len(ppl)}</b> peoples and nations, {n_enc} met on the march, {len(areas)} with an extent ({sum(1 for a in areas.values() if a.get("map"))} from a cited map, {sum(1 for a in areas.values() if not a.get("map"))} argued from the text)</span>
 <span><b>{within5}</b> within 5 km</span>
 <span>median distance <b>{median:.1f} km</b></span>
 {"".join(f'<span><b>{by_method[k]}</b> {METHOD[k]}</span>' for k in METHOD if by_method.get(k))}

@@ -157,32 +157,64 @@ read those papers; it followed the owner's decision and the digitised file.
 
 ## Territories of peoples and nations
 
-`data/areas.json` holds a polygon only where an extent can be argued from a citable
-source (three today); the sources are the ones already in this file:
+`data/areas.json` holds 23 polygons: 22 from two open-licence maps on Wikimedia Commons
+(Wave 6, written by `scripts/fetch_regions.py`), and the Carduchi argued from the text
+(Wave 5). The maps are committed under `data/raw/` with their licences in
+`data/raw/README.md`; `docs/SOURCE_REVIEW.md` records why these and not others.
 
-- **Xenophon's text**, cited by section and resolving in `dist/anabasis.html`: the
-  Cilician plain "shut in on all sides by a steep and lofty wall of mountains from sea
-  to sea" (1.2.22) with its two Gates (1.2.21, 1.4.4); the Carduchian mountains entered
-  from the Tigris (4.1.2–3) and bounded by the Centrites, "the frontier river between
-  Armenia and the country of the Carduchians" (4.3.1), seven days across (4.3.2).
-- **The basemap** (Natural Earth, above) for every sea side and for the Tigris: the
-  Peloponnese ring is the basemap coast closed across the Isthmus.
-- The places in the dataset themselves (the two Gates, the Centrites crossing) as
-  vertices, so the polygons agree with the points.
+- **Ancient Regions Greece and Asia-en.svg**, by UndercoverClassicist, Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:Ancient_Regions_Greece_and_Asia-en.svg,
+  **CC BY 4.0**. Twelve polygons: Arcadia, Boeotia, Achaea, Acarnania, Thessaly,
+  Magnesia, Aenis, Dolopia, the Troad, the Aeolis, Ionia and the Peloponnese. Each is
+  the map's border polygonised with the Natural Earth coast; the georeferencing is an
+  affine on Pleiades control points refined by iterative closest point against the
+  Natural Earth coastline (median 2.3 km, p90 11.1 km). These polygons are CC BY 4.0,
+  attribution as above.
+- **Achaemenid-satrapies.svg**, by Cattette, Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:Achaemenid-satrapies.svg, **CC BY-SA 4.0**,
+  after Bruno Jacobs, "Achaemenid Satrapies", *Encyclopaedia Iranica* (2006). Ten
+  polygons: Armenia, Media, Cappadocia, Assyria, Babylonia, Syria, Greater Phrygia,
+  Lydia, Cilicia and Thrace, each the piece of the map's raster that carries the
+  satrapy's label, traced and inverse-projected through a conic fitted on the map's
+  graticule (median 0.6 km, p90 1.1 km), the sea sides Natural Earth's. **These ten
+  polygons are derived from a CC BY-SA 4.0 work and are themselves CC BY-SA 4.0**: anyone
+  redistributing `data/areas.json`, or a map built from it, carries the share-alike
+  condition for them, with attribution to Cattette and to Jacobs. The map embeds AWMC
+  coastlines and Pleiades names as rasters; none of that geometry enters the data (the
+  sea sides are Natural Earth), so nothing inherits ODbL from it.
+- **Map Anatolia ancient regions-en.svg**, by FrozenCourgette, Wikimedia Commons,
+  **CC BY-SA 3.0**: sources nothing, because it holds no region geometry; used only to
+  check that its region labels sit within reach of our centroids
+  (`data/areas.json` `meta.fits.anatolia`). Nothing derives from it.
+- **Natural Earth** (above) for every sea side, and its admin-0 countries for the land
+  the Greek borders are polygonised against.
+- **Pleiades** (above): control points for both fits, and the member-place hulls used
+  only as a cross-check (`checks.pleiades_hull`).
+- **AWMC regional-name linework** (`data/raw/awmc_regional_names_linework.geojson`,
+  ODbL 1.0): the Barrington Atlas label arcs, consulted as a cross-check
+  (`checks.awmc_arc`) and never copied; nothing in `data/areas.json` derives from it.
+- **Xenophon's text**, cited by section and resolving in `dist/anabasis.html`, for the
+  Carduchi: the Carduchian mountains entered from the Tigris (4.1.2–3) and bounded by
+  the Centrites, "the frontier river between Armenia and the country of the
+  Carduchians" (4.3.1), seven days across (4.3.2); and, as the kept alternatives of
+  Cilicia and the Peloponnese, the Cilician plain "shut in on all sides by a steep and
+  lofty wall of mountains from sea to sea" (1.2.22) with its two Gates, and the basemap
+  coast closed across the Isthmus.
 
-Not consulted, because unreachable from this session: the Barrington Atlas, which
-would give conventional bounds for the provinces and the Greek regions, and the
-commentaries on the Pontic peoples. Those stay labels alone until someone can cite a
-map; `docs/DECISIONS.md` lists them.
+The peoples the text alone describes (the Pontic and Armenian peoples, the Thracian
+tribes, Parrhasia, Teuthrania) and the regions no usable map bounds (Mysia, Lycaonia,
+Pisidia, Paphlagonia, Bithynian Thrace, Phoenicia, Egypt, Persia, Hyrcania, Arabia, the
+Delta) stay labels alone; `docs/DECISIONS.md` lists them with the reason each.
 
 ## Worth consulting for the next pass
 
 - **Pleiades** — now consulted (above); the next pass is a human reading of the
   entries with a large `distance_km`, and of the places Pleiades has no entry for.
 - **The Barrington Atlas of the Greek and Roman World** — the standard cartographic
-  reference, including for the disputed Armenian and Pontic stretches, and the source
-  a conventional polygon for Lydia, Phrygia, Cappadocia, Lycaonia, Pisidia or the Greek
-  regions would cite in `data/areas.json`.
+  reference, including for the disputed Armenian and Pontic stretches; the AWMC label
+  arcs derived from it are now consulted as a cross-check, and its plates would be the
+  source for the regions still without a polygon (Mysia, Lycaonia, Pisidia, Paphlagonia,
+  Bithynia) and for the eastern half of Armenia.
 - **Natural Earth** — already the basemap; its `ne_10m_ocean` and land polygons would
   allow a filled sea, and later releases may add rivers this box lacks.
 - **Geyer and Sauvage 2020** in the original, for the extent of the Chaldaean lake and

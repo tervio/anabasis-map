@@ -1,2 +1,8 @@
-# Only scripts/fetch_geo.py needs this. scripts/build.py runs on the standard library.
-shapely>=2.0
+# Only the scripts/fetch_*.py scripts need these. scripts/build.py and everything it
+# imports run on the standard library.
+shapely>=2.0          # fetch_geo.py, fetch_regions.py
+numpy>=1.24           # fetch_regions.py
+scipy>=1.10           # fetch_regions.py: least-squares projection fits
+pyproj>=3.5           # fetch_regions.py: the conic projection of the satrapy map
+pillow>=10            # fetch_regions.py: the satrapy map's embedded rasters
+scikit-image>=0.21    # fetch_regions.py: contours of the raster regions

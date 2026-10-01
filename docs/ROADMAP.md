@@ -368,6 +368,13 @@ under `data/raw/` so this wave needs no network.
   and the build warns above 25 km median. Docs: `docs/DATA.md`, `docs/DECISIONS.md`,
   `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md` (verdicts updated), `README.md`, `CLAUDE.md`.
 
+Wave 6 was completed on 2026-10-01 as PR tervio/anabasis-map#4; `docs/STATUS.md` has
+the record. Two of its premises did not survive contact with the files: the Anatolia
+map holds no region geometry (labels over modern country outlines), and the satrapy
+map's borders are raster, not paths. The Greek map bounds the Troad, the Aeolis and
+Ionia as well as the Greek regions, the satrapy map bounds ten satrapies traced from
+its raster, and Mysia, Lycaonia, Pisidia, Paphlagonia and Bithynian Thrace stay labels.
+
 ### Wave 7: relief under the lines, and detail that grows with the zoom
 
 The basemap is a line drawing simplified at 0.015°, and it looks like one. The map

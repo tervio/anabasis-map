@@ -4,7 +4,8 @@ Recovery point for the roadmap session (`docs/ROADMAP.md`). Updated at every ste
 finishes, skips or blocks something.
 
 Waves 1 to 3: branch `claude/loving-dijkstra-961un9`, PR tervio/anabasis-map#2, merged.
-Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR (number filled in once opened) against `master`.
+Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR tervio/anabasis-map#3, merged.
+Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4 against `master`.
 
 ## Done
 
@@ -179,9 +180,72 @@ Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR (number filled in once
     could not be consulted (see Blockers); the Delta of Thrace's locality is unknown
     (Dakyns' note at 7.1.33). Each can gain a polygon once a map can be cited.
 
+- Wave 6: sourced polygons for the peoples and nations (2026-10-01). `scripts/fetch_regions.py`
+  reads the three Commons maps under `data/raw/`, fetches Natural Earth (coastline and
+  countries, the GitHub mirror) and the Pleiades CSVs (the GitHub mirror), and writes
+  `data/areas.json`; `--cache DIR` keeps the downloads, `--report` prints the check table.
+  - **What the maps hold** differed from the roadmap's premises. The Anatolia map
+    (CC BY-SA 3.0) has no region geometry: every path is a modern country outline or the
+    inset, the regions are text; it sources nothing. The satrapy map (CC BY-SA 4.0) holds
+    its borders only in three embedded PNGs (3390 × 1913 px, about 1.7 km a pixel); its
+    81 paths are settlement markers and the frame. The Greek map (CC BY 4.0) is vector,
+    and bounds the Troad, the Aiolis and Ionia as well as the Greek regions.
+  - **Greek map fit**: an affine on twelve Pleiades control points (mountains, capes;
+    median 4.9 km), then iterative closest point of the map's own sea polygon against
+    the Natural Earth 10 m coastline: median 2.3 km, p90 11.1 km, p95 16.8 km over 9,247
+    coast vertices. A conic was fitted for the record (median 2.0, p90 8.5 km) and not
+    used, the roadmap's rule being a conic only above 25 km at p90. Borders snapped to
+    the Natural Earth land and to each other where they stop short (all within 13 km),
+    polygonised into 125 faces, labelled by the map's text. Written: Arcadia, Boeotia,
+    Achaea, Acarnania, Thessaly, Magnesia, Aenis, Dolopia, the Troad, the Aeolis, Ionia,
+    and the Peloponnese as the union of nine (12).
+  - **Satrapy map fit**: a Lambert conformal conic with the map's vertical 50E meridian
+    plus a similarity, seeded from the fourteen city labels the roadmap names (matched
+    to Pleiades by id; median 59 km, enough to assign graticule lines) and refined by
+    iterative closest point on the graticule raster: median 0.62 km, p90 1.12 km, max
+    1.55 km over 23,183 pixels (lat_1 14.4, lat_2 49.6, lat_0 35.5, 1,628 m per unit,
+    rotation 1.08°). Independent check: 40 city markers matched to Pleiades by name
+    near the prediction, median 3.0 km, p90 7.6 km (worst Guzana 13 km). Regions: the
+    empire fill split by the pink border pixels (dots on a line filled in; the dots-only
+    minor borders, about 15 px apart, not recoverable), 981 pieces, 44 labelled by the
+    map's own text, each border pixel given to the nearest piece; a satrapy's polygon is
+    the piece that carries its label and nothing else, with Natural Earth sea sides;
+    the width of every boundary a written region shares is in `meta.satrapy_raster`
+    for a reader (the map ranks lines by width). Written: Armenia (the labelled western
+    piece; an unnamed piece lies east of it), Media (clipped at 49E, two fifths cut),
+    Cappadocia (Paphlagonia and Pontus inside), Assyria, Babylonia, Syria (Eber-Nari),
+    Greater Phrygia, Lydia (Sparda), Cilicia (a vassal on the map), Thrace (Skudra) (10).
+  - **Replaced**: Cilicia and the Peloponnese now carry the map's outline, with the
+    Wave 5 ring as `alternatives[0]`, drawn dotted while the place is lit on both maps
+    and listed in the panel, the SVG tooltip and the provenance page. The Carduchi stay
+    argued. `data/areas.json`: 23 entries, 22 sourced, every sourced one with map,
+    licence, fit residual and, where one exists, the cross-checks.
+  - **Did not map** (`meta.unmapped`, 14 lines): Mysia (no inland border on the Greek
+    map; the Hellespontine satrapy is not the people), Bithynian Thrace (same),
+    Lycaonia and Pisidia (on no usable map), Paphlagonia (minor-satrapy dots),
+    Phoenicia (inside Eber-Nari), Egypt, Persia and Hyrcania (outside the map box, as are
+    their centroids), Arabia (the map's is 500 km from Xenophon's), Colchis (a vassal on
+    the Rioni, 200 km from the Colchians, and label-only by rule).
+  - **Cross-checks** (`checks` on each entry; `docs/DECISIONS.md` has the reading):
+    Pleiades member hulls for 12 regions, AWMC arcs for 20; agreement where expected,
+    disagreement for Armenia and Media (the whole region against the map's piece), the
+    Troad (Pleiades' Troas reaches to Lampsacus), Ionia and Aeolis (islands), Cappadocia
+    (the Barrington arc runs along the Taurus, in the map's unnamed southern piece).
+  - **Anatolia map**: Turkey outline fitted to Natural Earth by ICP, median 2.7 km, p90
+    10.9 km; its thirteen region labels lie 6 to 139 km from our centroids, within each
+    region's size: a sanity check only (`meta.fits.anatolia`).
+  - **Licence**: the ten satrapy polygons are CC BY-SA 4.0 (`docs/SOURCES.md` says so);
+    the twelve Greek ones CC BY 4.0; nothing derives from the AWMC linework (ODbL).
+  - Validation: a sourced entry must record its licence and fit residual (warning above
+    25 km median); alternatives are validated like polygons. Build layout: `build_map.py`
+    inlines `area.alternatives`, `licence`, `fit`; the template draws the alternative
+    dotted; `build_svg.py` and `build_provenance.py` show source, licence, residual and
+    alternative. Docs: DATA, DECISIONS, SOURCES, SOURCE_REVIEW (verdicts revised), README,
+    CLAUDE.md, `data/raw/README.md`, the roadmap's completion note.
+
 ## In progress
 
-Nothing. Waves 4 and 5 are complete.
+Nothing. Wave 6 is complete.
 
 ## To do (not blockers)
 
@@ -196,14 +260,31 @@ Nothing. Waves 4 and 5 are complete.
 
 ## Blockers
 
-- **Wave 5, sources for conventional extents.** The Barrington Atlas is not online and
-  the session's network reaches only raw.githubusercontent.com (pleiades.stoa.org and
-  the GitHub API were refused, as in Wave 1b). Tried: the Pleiades region entries via
-  the mirror already used (representative points only, no polygons) and the AWMC
-  geodata repository (no classical-period regional polygons known there). Result: the
-  provinces and Greek regions are labels alone; polygons were drawn only where the text
-  and the basemap argue an extent. Not a blocker for the wave, which the roadmap
-  designed for exactly this, but the reason `data/areas.json` has three entries.
+- **Wave 6, the Anatolia map.** `commons_Map_Anatolia_ancient_regions-en.svg` holds no
+  region geometry: every path is a modern country outline (ISO-coded) or the inset, and
+  the regions are text labels. The roadmap assigned it Mysia, the Troad, the Aeolis,
+  Lydia, Ionia, Greater Phrygia, Lycaonia, Pisidia, Cilicia, Cappadocia, Paphlagonia
+  and Bithynian Thrace. Tried: every path and clip path parsed with cumulative
+  transforms and bounded; the file rendered. Outcome: the Greek map bounds the Troad,
+  the Aeolis and Ionia, the satrapy map bounds Greater Phrygia, Lydia, Cilicia and
+  Cappadocia as satrapies, and Mysia, Lycaonia, Pisidia, Paphlagonia and Bithynian
+  Thrace stay labels. The map's labels were used for the sanity check the roadmap's
+  Turkey-outline affine allows.
+- **Wave 6, the satrapy map's minor borders.** The borders are raster; the great- and
+  main-satrapy lines (pink, 6 to 8 px wide) are recovered, the minor-satrapy lines are
+  black dots about 15 px apart with no pink and cannot be joined into a line (tried:
+  dilation of the dots by 4, 7 and 9 px, which either leaves gaps or begins to swallow
+  the roads). Paphlagonia, Pontus and Sittakene therefore lie inside Cappadocia and
+  Media, said so in their notes, and Paphlagonia has no polygon.
+- **Wave 6, unnamed pieces on the satrapy map.** The map draws pieces it does not name
+  (east of Armenia between the Araxes and Lesser Media; along the Taurus between
+  Cappadocia, Cilicia and the Euphrates). A polygon is only ever the labelled piece, so
+  Armenia is its western half. Resolving this needs a reading of Jacobs' article, which
+  the session could not reach (encyclopaedia copyright; no network beyond the mirrors).
+- **Wave 5, sources for conventional extents** (closed by Wave 6 for 22 regions): the
+  Barrington Atlas is not online and the session's network reaches only
+  raw.githubusercontent.com. What remains without a source is listed under Wave 6's
+  "did not map".
 
 None otherwise. Two things were refused by the network policy in Waves 1 to 3 but did not block: pleiades.stoa.org
 and atlantides.org (the GitHub mirror of the Pleiades dump served instead, see Wave 1b),

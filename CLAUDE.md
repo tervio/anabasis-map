@@ -53,7 +53,8 @@ runtime fetch, no local storage. The only external request is the Google Fonts
 stylesheet. The SVG has no script element at all.
 
 **Dependencies.** The pages have none. Python packages that are free and pip-installable
-are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`); keep
+are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`: shapely,
+numpy, scipy, pyproj, pillow, scikit-image today); keep
 `scripts/build.py` and everything it imports (`common.py`, every `build_*.py`) on the
 standard library so a plain rebuild needs only `python3`.
 The rule is that the map stays replicable with free software.
@@ -72,9 +73,23 @@ type `people/territory`, `region` or `district` is drawn as a label in spaced ca
 both maps, never as a ring; `common.prominence()` reads whether the army met it on its
 own ground off its mentions (`route` or `route_nearby`), and `common.people_label()` makes
 the label. Don't add a prominence flag to the data. `data/areas.json` carries a polygon
-only where a citable source lets an extent be argued (three today), each with its
-argument in `docs/DECISIONS.md`; everywhere else the label alone is the honest
+only where a cited open-licence map draws the region or a citable source lets an extent
+be argued (23 today: 22 from the two Commons maps, the Carduchi argued), each with its
+provenance in `docs/DECISIONS.md`; everywhere else the label alone is the honest
 rendering. Never draw a boundary nobody has argued for.
+
+**`data/areas.json` is seeded, then curated, like provenance.** `scripts/fetch_regions.py`
+writes every entry that has a `map` field and overwrites them on re-run (it needs the
+network for Natural Earth and the Pleiades mirror, and the packages in
+`requirements.txt`); entries without a `map` are hand-digitised and are kept. Lasting
+decisions go into the script's tables (`REGIONS`, `SATRAPIES`, `SATRAPY_NOT_USED`,
+`NOTES`, `CONTROL`, `SEED`, `HULLS`, `ARCS`), never into the file. The three source
+maps and the AWMC linework under `data/raw/` are never edited. What each map turned
+out to hold is in the script's docstring: the Anatolia map has no region geometry, the
+satrapy map's borders are rasters, the Greek map is vector. A satrapy polygon is the
+map's labelled piece and nothing else; the Pleiades hulls and the AWMC arcs are
+consulted for the `checks`, and the AWMC geometry (ODbL) is never copied. Polygons from
+the satrapy map are CC BY-SA 4.0 and `docs/SOURCES.md` says so.
 
 **Don't quote the translations at length.** The `detail` strings are short paraphrases
 on purpose, and should stay that way. The one place the translation appears in full is
@@ -133,6 +148,9 @@ enforcing copy.
 - `common.is_people()`, `prominence()`, `people_label()`, `peoples_in_list_order()` and
   `validate_areas()` are the peoples-and-nations rules; `build_map.py` inlines the
   derived `people`, `prominence`, `label` and `area` fields so the page derives nothing.
+- `scripts/fetch_regions.py` — authoring time, network: georeferences the two usable
+  Commons maps, polygonises or traces their regions, cross-checks and writes
+  `data/areas.json`; `build_map.py` inlines `area.alternatives`, `licence` and `fit`.
 - `scripts/build_<output>.py` — one per output, each importable and runnable alone.
   They render HTML by string building with `common.esc`; there is no template engine.
 

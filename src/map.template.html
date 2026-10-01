@@ -173,7 +173,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="9" fill="var(--sea-label)" font-style="italic">Ab</text></svg></span> Context only, never named</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><text x="0" y="11" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text></svg></span> People or nation met on the march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text></svg></span> People or nation only mentioned</div>
-      <div class="row"><span class="sw"><svg width="14" height="14"><rect x="1.5" y="2.5" width="11" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/></svg></span> Extent, where one can be argued</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><rect x="1.5" y="2.5" width="11" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/></svg></span> Extent, from a cited map or argued from the text</div>
       <div class="row" id="paleoLegend" hidden><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--coast)" stroke-width="1" stroke-dasharray="1.2 2.6" stroke-linecap="round"/></svg></span> <span></span></div>
       <p class="note">Coasts, rivers and lakes are Natural Earth, simplified for orientation. Hollow rings mark places whose position is reconstructed from Xenophon's day-counts and may be out by a good deal.</p>
     </div>
@@ -295,6 +295,13 @@ function peopleNode(p){
                        "stroke-width":1,"stroke-dasharray":"4 3","stroke-linejoin":"round","vector-effect":"non-scaling-stroke",
                        opacity:enc?0.8:0});
     gAreas.appendChild(a); o.area=a;
+    /* the earlier argued outline, kept as an alternative: a finer dotted line, lit with the place */
+    o.altAreas=[];
+    (p.area.alternatives||[]).forEach(function(alt){
+      var b = el("path",{d:path(alt.polygon)+"Z",fill:"none",stroke:"var(--ink-dim)","stroke-width":1,"stroke-dasharray":"1.5 3",
+                         "stroke-linejoin":"round","vector-effect":"non-scaling-stroke",opacity:0});
+      gAreas.appendChild(b); o.altAreas.push(b);
+    });
   }
   g.addEventListener("click",function(e){e.stopPropagation();select(p.id,false);});
   g.addEventListener("mouseenter",function(){hovered=p.id;draw();});
@@ -423,7 +430,7 @@ function draw(){
   });
   order.forEach(function(n){
     var must = n.p.id===selected || n.p.id===hovered;
-    if(!n.vis){ n.g.style.display="none"; if(n.area){n.area.style.display="none";} return; }
+    if(!n.vis){ n.g.style.display="none"; if(n.area){n.area.style.display="none"; (n.altAreas||[]).forEach(function(b){b.style.display="none";});} return; }
     var box=null, dx=0, dy=0;
     for(var i=0;i<OFFSETS.length;i++){
       var ox=OFFSETS[i][0], oy=OFFSETS[i][1];
@@ -443,6 +450,7 @@ function draw(){
       n.area.setAttribute("opacity", lit ? 1 : (n.enc ? 0.8 : 0));
       n.area.setAttribute("fill-opacity", lit ? 0.12 : (n.enc ? 0.05 : 0));
       n.area.setAttribute("stroke", lit ? "var(--sel)" : "var(--ink-dim)");
+      (n.altAreas||[]).forEach(function(b){ b.style.display=""; b.setAttribute("opacity", lit ? 0.9 : 0); });
     }
   });
   seaNodes.forEach(function(t){
@@ -625,7 +633,10 @@ function renderDetail(p){
     h+='</div>';
   }
   if(p.area){
-    h+='<div class="alts"><b>Extent</b>, '+p.area.confidence+': <span class="areanote"></span><br><span class="areasrc"></span></div>';
+    h+='<div class="alts"><b>Extent</b>, '+p.area.confidence+': <span class="areanote"></span><br><span class="areasrc"></span>';
+    if(p.area.fit) h+='<br><span class="areafit"></span>';
+    (p.area.alternatives||[]).forEach(function(a,i){ h+='<p class="areaalt" data-i="'+i+'"></p>'; });
+    h+='</div>';
   }
   h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a>'+
      (SVG_OUTSIDE[p.id] ? '' : ' · <a href="anabasis_map.svg#'+p.id+'">On the SVG map</a>')+'</p>';
@@ -634,7 +645,13 @@ function renderDetail(p){
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
   var txts=detail.querySelectorAll(".txt");
   p.mentions.forEach(function(m,i){ txts[i].textContent=m.detail; });
-  if(p.area){ detail.querySelector(".areanote").textContent=p.area.note; detail.querySelector(".areasrc").textContent="Source: "+p.area.source; }
+  if(p.area){
+    detail.querySelector(".areanote").textContent=p.area.note;
+    detail.querySelector(".areasrc").textContent="Source: "+p.area.source+(p.area.licence?" ("+p.area.licence+")":"");
+    if(p.area.fit) detail.querySelector(".areafit").textContent="Georeferenced: "+p.area.fit.method+"; residual median "+p.area.fit.median_km+" km, 90th percentile "+p.area.fit.p90_km+" km.";
+    var altEls=detail.querySelectorAll(".areaalt");
+    (p.area.alternatives||[]).forEach(function(a,i){ altEls[i].textContent="Alternative outline, dotted on the map ("+a.confidence+"): "+a.note+" Source: "+a.source; });
+  }
   detail.hidden=false;
   detail.querySelector(".close").addEventListener("click",function(){
     detail.hidden=true;

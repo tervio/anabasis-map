@@ -33,6 +33,14 @@ def build(ctx):
             a = ctx.areas["areas"].get(p["id"]) if ctx.areas else None
             if a:
                 p["area"] = {"polygon": a["polygon"], "confidence": a["confidence"], "source": a["source"], "note": a["note"]}
+                # Wave 6: a sourced polygon says which map, under what licence, how well it fits,
+                # and keeps the earlier argued outline as an alternative, lit with the place
+                for k in ("map", "licence", "fit"):
+                    if a.get(k):
+                        p["area"][k] = a[k]
+                if a.get("alternatives"):
+                    p["area"]["alternatives"] = [{"polygon": x["polygon"], "confidence": x["confidence"], "source": x["source"], "note": x["note"]}
+                                                 for x in a["alternatives"]]
     drawn = build_svg.drawn_ids(ctx)
     doc["meta"]["svg_outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
     raw = json.dumps(doc, ensure_ascii=False, indent=2)

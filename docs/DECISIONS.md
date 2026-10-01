@@ -189,17 +189,61 @@ and the hovered are always shown); the SVG is placed once by the build with the 
 offsets. The sidebar lists them in their own section, encountered ones in route order
 and then the mentioned ones by name, with the same keyboard path as the rest.
 
-**A territory is drawn only where an extent can be argued from a citable source.**
-`data/areas.json` has three polygons and could easily have had fifty. It does not,
-because a boundary nobody has argued for is an invention, and the roadmap's rule is
-that the label alone is the honest rendering everywhere else. The arguments, one each:
+**A territory is drawn only where a cited map draws it or an extent can be argued from
+a citable source.** `data/areas.json` has 23 polygons and could easily have had fifty. It
+does not, because a boundary nobody has argued for is an invention, and the roadmap's
+rule is that the label alone is the honest rendering everywhere else. Wave 5 drew three
+from the text; Wave 6 replaced two of them with the outline of an open-licence map and
+added twenty more, each the region as that map draws it, every one with its map, licence
+and fit residual in the file. The provenance, one line each:
 
-- **Cilicia** (`argued`): the Cilicia Xenophon crossed is the plain he describes at
-  1.2.22, "shut in on all sides by a steep and lofty wall of mountains from sea to
-  sea", entered by the Cilician Gates (1.2.21) and left by the Gates of Cilicia and
-  Syria (1.4.4), both places in the dataset and vertices of the ring; the sea side is
-  the basemap coast and the mountain front between the two Gates is traced by hand.
-  Rough Cilicia west of the Lamos is left out because the text never goes there.
+From the Greek regions map (Commons, UndercoverClassicist, CC BY 4.0; fit: an affine on
+twelve Pleiades control points, then iterative closest point of the map's own coast
+against Natural Earth, median 2.3 km, p90 11.1 km over 9,247 coast vertices; a conic
+was tested and gains nothing the map's drawing error does not swallow): the map's
+borders snapped to the Natural Earth coast and polygonised, a region being the face or
+faces that hold its label, the sea sides Natural Earth's.
+
+- **Arcadia**, **Boeotia**, **Achaea**, **Acarnania**, **Magnesia**: the map's face.
+- **Thessaly**: the map's THESSALIA face, the four tetrads with Perrhaebia, which the
+  map does not separate; Magnesia, Dolopia, Ainis and Malis are drawn apart.
+- **Aenis**: the map draws Ainis and Oitaia as one face; both are inside.
+- **Dolopia**: the map writes LOLOPIA, a typo in the source; the face is Dolopia's.
+- **The Troad**, **the Aeolis**, **Ionia**: the map's coastal faces, their inland limit
+  the map's border; the map's Dardania along the Hellespont is a separate face, left out.
+- **The Peloponnese** (`conventional`, replacing the Wave 5 ring): the union of the map's
+  nine Peloponnesian regions; Korinthia's face carries the map's limit at the Isthmus
+  with Megaris. The Wave 5 ring, the basemap coast closed across the Isthmus, is kept as
+  the alternative.
+
+From the satrapy map (Commons, Cattette, CC BY-SA 4.0, after Jacobs 2006; fit: a Lambert
+conformal conic with the map's vertical 50E meridian, seeded from fourteen city labels
+and refined on the graticule raster, median 0.6 km, p90 1.1 km, max 1.6 km over 23,183
+graticule pixels, and 40 city markers matched to Pleiades check it at median 3.0 km, p90
+7.6 km): the borders are raster, so the empire fill is split by the pink border pixels,
+each piece labelled by the map's own text, and a satrapy's polygon is the piece that
+holds its label and nothing else; the sea sides are Natural Earth's. The map is
+administrative and of the empire at its greatest extent, not ethnic; each note says
+where Xenophon's people and the satrapy differ.
+
+- **Armenia**: the labelled piece, western Armenia from the upper Euphrates to the
+  Erebuni-Tushpa line (Tiribazus' half, 4.4.4). The map draws an unnamed piece east of
+  it, the Araxes valley and Lake Van up to Lesser Media, behind a thinner line (4.5 px
+  against 8 px on the Cappadocia side); not included, because the map does not name it.
+- **Media**: the labelled piece, clipped at the map box's eastern edge (49E), which cuts
+  off two fifths of it; Sittakene, a minor satrapy drawn with dots alone, is inside.
+- **Cappadocia**: the labelled piece with the minor satrapies Paphlagonia and Pontus
+  inside, their dotted borders being too sparse to recover; the unnamed piece along the
+  Taurus south of it is left out.
+- **Assyria**, **Babylonia** (Babylon), **Syria** (Eber-Nari, Phoenicia inside it),
+  **Greater Phrygia** (Phrygia, Hellespontine Phrygia apart), **Lydia** (Sparda, Ionia's
+  coast apart), **Thrace** (Skudra, with the Macedonian coast): the labelled piece.
+- **Cilicia** (`conventional`, replacing the Wave 5 ring): the map draws it as a vassal
+  kingdom from the Taurus to the Amanus, Rough Cilicia included. The Wave 5 argument from
+  the text, the plain between the two Gates, is kept as the alternative.
+
+Argued from the text (Wave 5, unchanged):
+
 - **The Carduchi** (`argued`): the mountain block between the Tigris, which the army
   left below the mountains near Cizre (4.1.2–3), and the Centrites, "the frontier river
   between Armenia and the country of the Carduchians" (4.3.1), seven days of marching
@@ -207,20 +251,51 @@ that the label alone is the honest rendering everywhere else. The arguments, one
   dataset's Centrites crossing and up the Botan valley, the south side is the mountain
   front above the plain. The east side is not in the text and is closed at the upper
   Great Zab, the conventional limit of Gordyene, and the note says that side is a
-  convention. The dataset's centroid at Hakkari lies inside.
-- **The Peloponnese** (`conventional`): a peninsula's extent is its coast; the ring is
-  the basemap coast from the Saronic side of the Isthmus round to the Corinthian side,
-  simplified at 0.03°, closed across the Isthmus.
+  convention. The dataset's centroid at Hakkari lies inside. No map in the source
+  review bounds the Carduchi.
+
+**The cross-checks, and where they disagree.** Each sourced polygon was compared with
+the convex hull of the places Pleiades connects to the region and with the Barrington
+Atlas label arc from the AWMC linework (consulted; its geometry is ODbL and is not
+copied); the numbers are on each entry under `checks`. They agree where one would hope:
+Boeotia holds 10 of 14 Pleiades members and 98% of their hull, Thessaly 30 of 33 and
+94%, the Peloponnese 6 of 7, Achaea 4 of 5; the AWMC arcs of Acarnania, Achaea, Ainis,
+Arcadia, Magnesia, Babylonia, Cilicia and Thracia lie wholly inside, those of Boeotia,
+Ionia, the Troad, Aeolis and Phrygia within 10 km. The disagreements, all explicable:
+- The Troad holds 27 of 41 Pleiades members and only 34% of their hull, because
+  Pleiades' Troas reaches east along the Hellespont to Lampsacus and beyond, which the
+  map gives to Dardania; the AWMC arc agrees with the map (6 of 7 vertices inside).
+- Ionia holds 3 of 7 members, 63% of the hull: Pleiades counts the islands (Chios,
+  Samos) and inland Magnesia, which the map's coastal strip does not; Aeolis likewise
+  (Lesbos). Magnesia holds 9 of 13, 62%: Pleiades' members stray north of Pelion.
+- Armenia holds none of the six Pleiades members and 20% of their hull, and the AWMC
+  arc runs 290 km past it to the east: both describe the whole Armenia, the map's
+  labelled piece is its western half. Media likewise (hull 28%, arc 260 km beyond the
+  map box's edge). Assyria's Pleiades members include Nineveh's far neighbours 450 km
+  off; its AWMC arc fits (8 of 9 vertices inside, 21 km).
+- Cappadocia's AWMC arc lies wholly outside, 130 km to the south: the Barrington
+  Cappadocia reaches the Taurus, where the map draws its unnamed southern piece.
+- The Anatolia map, which could source nothing, puts its region labels within the size
+  of each region from our centroids (Cilicia 6 km, Ionia 20, Aeolis 25, Paphlagonia 40,
+  Troad 44, Pisidia 69, Mysia 78, Lycaonia 80, Thrace 93, Cappadocia 111, Lydia 117,
+  Phrygia 139); a label is placed where it fits, so this is a sanity check, not a fit.
 
 What is deliberately not drawn: the peoples of the Pontus and Armenia (Macrones,
 Colchians, Drilae, Mossynoeci, Tibareni, Chalybes, Scythini, Taochi, Phasiani) and the
 Thracians of Books VI and VII, for whom the text gives an extent along the route (so
 many stages, from this river to that mountain, "from the mouth of the Euxine all the
-way to Heraclea" for Asiatic Thrace at 6.4.1) and nothing across it, so a polygon would
-invent the missing side; the provinces and Greek regions, whose conventional bounds are
-in the Barrington Atlas, which this session could not consult; and the Delta of Thrace,
-of which Dakyns' note at 7.1.33 says the exact locality is not known. Each of these can
-gain a polygon the day someone can cite a map for it.
+way to Heraclea" for Asiatic Thrace at 6.4.1) and nothing across it, and no map in the
+source review bounds; the map's Colchis is the Achaemenid vassal on the Rioni, 200 km
+from Xenophon's Colchians. Mysia, Lydia, Phrygia, Karia, Bithynia and Thrace have no
+inland border on the Greek map (open to its edge), and Lydia, Phrygia and Thrace are
+taken from the satrapy map instead; Mysia and Bithynia are covered there by the
+Hellespontine satrapy, which is not the people, so they stay labels. Lycaonia and
+Pisidia are on no usable map. Paphlagonia is a minor satrapy whose dotted border the
+raster does not give. Phoenicia lies inside Eber-Nari, which is Syria's polygon. Egypt,
+Persia and Hyrcania lie outside the map box, as do their centroids. Xenophon's Arabia,
+the steppe along the Euphrates, is 500 km from the map's Arabia. The Delta of Thrace is
+a label alone: Dakyns' note at 7.1.33 says the exact locality is not known. Each of
+these can gain a polygon the day someone can cite a map for it.
 
 ## Shaky, and knowingly so
 
