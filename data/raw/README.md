@@ -21,7 +21,3 @@ maps do the same for Wave 6, and the relief, rivers and roads for Waves 7 and 8.
 comparison of all candidate reconstructions, with the papers behind them, is in
 `refs/paleo/` on the author's machine (git-ignored) and summarised in
 `docs/ROADMAP.md`.
- of `docs/ROADMAP.md` needs no network. The
-comparison of all candidate reconstructions, with the papers behind them, is in
-`refs/paleo/` on the author's machine (git-ignored) and summarised in
-`docs/ROADMAP.md`.
