@@ -480,6 +480,15 @@ Nothing. Wave 9 is complete.
   non-places into `ignore` in `data/name_index.json` and any place into `forms`.
 - Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,
   Certonus), once each candidate has a citable coordinate.
+- A scale bar on both maps (asked 2026-10-01) in kilometres and in the book's units:
+  parasangs and stadia (Dakyns' "furlongs"). The conventional parasang of 30 stadia,
+  about 5.3 km, is the one to draw, with the stadion as its subdivision; the bar must
+  say that Xenophon's own parasang is sometimes shorter (`docs/DECISIONS.md`, the
+  parasang diagnostic) rather than pretend a fixed length. The projection is
+  equirectangular with the standard parallel at 38°N, so the bar is true there and
+  says so; on the interactive map it follows the zoom, on the SVG it is fixed. Plethra,
+  fathoms and cubits appear in the text for widths and depths only and do not belong
+  on it.
 
 ## Skipped
 
