@@ -5,7 +5,8 @@ finishes, skips or blocks something.
 
 Waves 1 to 3: branch `claude/loving-dijkstra-961un9`, PR tervio/anabasis-map#2, merged.
 Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR tervio/anabasis-map#3, merged.
-Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4 against `master`.
+Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4, merged.
+Waves 7 and 8: branch `claude/festive-feynman-x7ybgi`, one draft PR against `master`.
 
 ## Done
 
@@ -243,9 +244,144 @@ Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4 against `
     alternative. Docs: DATA, DECISIONS, SOURCES, SOURCE_REVIEW (verdicts revised), README,
     CLAUDE.md, `data/raw/README.md`, the roadmap's completion note.
 
+- Wave 7: relief under the lines, and detail that grows with the zoom (2026-10-01).
+  - **Relief.** `scripts/fetch_terrain.py` reads the committed ETOPO 2022 DEM
+    (`data/raw/etopo2022_15s_box.tif`, 7200 × 4080 cells at 15 arc-seconds) with
+    tifffile, no GDAL, and writes `data/terrain.json`, `data/relief.webp` (the HTML map,
+    2.0 MB), `data/relief.jpg` (the SVG, 2.8 MB) and `data/terrain_mask.png` (65 KB).
+    The DEM's own resolution fits the budget, so no drop to 30 arc-seconds: the
+    interactive map is 3.5 MB on disk (budget 8), the SVG 4.1 MB (budget 6); the sizes
+    at 15" and the rule are in `terrain.json` `meta.budget`. One greyscale hillshade
+    (azimuth 315°, altitude 45°, vertical exaggeration 2, a slope shade), water flat
+    at mid-grey, placed by the projection under the water on both pages and blended
+    with `mix-blend-mode: hard-light` at an opacity per theme (`--relief-blend`,
+    `--relief-opacity`); no hypsometric tint.
+  - **The water mask comes from vectors.** Natural Earth 10m land polygons (fetched
+    from the GitHub mirror, the Caspian a hole in them), minus the ancient water of the
+    Gulf head (the coast replace box split by the coast the build draws there into
+    three faces: the bay, 37% modern sea, taken as water as the face holding most of
+    the sea; the land face, 2%; a sliver at the frame's edge, 72%, water), minus the
+    lakes the basemap draws at its fine level. 20.2 M land cells, 9.2 M water.
+  - **Fine layers.** `scripts/fetch_geo.py` now writes `geo.json` with `fine` coasts
+    (7,375 vertices, 102 pieces) and lakes (975 vertices) at 0.003° from the same
+    Natural Earth layers, and `fine.rivers` from HydroRIVERS reaches of at least
+    10 m³/s (19,556 vertices, 728 lines, merged at the junctions); the interactive map
+    switches to them above zoom 3.5, the SVG draws the fine coasts and lakes with the
+    coarse rivers. `common.substitute_paleo` applies the reconstruction to both levels
+    and cuts the named rivers at the box. `geo.json` is 586 KB.
+  - **The rivers Xenophon names.** `NAMED_RIVERS` in `fetch_geo.py` anchors 15 river
+    places to a HydroRIVERS reach by hand and traces the main stem through it (4,016
+    vertices): Maeander, Cydnus, Sarus, Pyramus, Chalus, Euphrates, Araxes (Khabur),
+    Tigris, Zapatas, Centrites, Teleboas, sources of the Euphrates, Armenian Phasis,
+    Harpasus, Colchian Phasis; four conventional (Teleboas, Harpasus, Armenian Phasis,
+    the Euphrates sources). Five get no line and say why: Marsyas, Carsus, Dardas,
+    Mascas, Physcus. The build warns for a place more than 5 km from its line
+    (Centrites 40 km, Armenian Phasis 20 km, Zapatas 8 km, Colchian Phasis 6 km) and
+    for the five without one; no point moved.
+  - **Validation.** `common.validate_terrain`: bbox equal to the basemap's, image and
+    mask dimensions and byte counts as the file says, every named non-water place on a
+    land cell within one cell. Six are not and are warnings (Perinthus and Selymbria
+    0.9 and 0.8 km off the 1:10m coast, the Delta of Thrace 0.9 km, the Carsus 2.8 km,
+    Phoenicia's centroid 3.8 km, Antandrus 4.5 km); a `high` point more than three
+    cells from land would fail, and none does. The build warns above either size
+    budget. `validate_geo` covers the fine layers and the named rivers.
+  - **Pages.** The template gains a `__TERRAIN__` slot, a ground rect for the image to
+    blend against, two water groups toggled in `draw()`, a group for the named rivers
+    (their identification as a tooltip) and the credit line "Relief: ETOPO 2022 (NOAA
+    NCEI); rivers: HydroRIVERS (Lehner and Grill 2013)"; the SVG the same picture, the
+    JPEG inlined; `index.html` credits both. Screenshots in both themes at the march's
+    scale and at zoom (Cilicia, the Carduchian mountains, the Troad, the Gulf head)
+    checked the blend, the switch and the named rivers.
+  - **For a human.** The Centrites point (`medium`, "Botan Su") lies 40 km south of
+    the Botan's course in HydroRIVERS, inside the Carduchian mountains. The Armenian
+    Phasis point lies 20 km west of the Aras stem. Six places sit in the sea on the land
+    mask (above). All recorded, nothing moved.
+  - Docs: README, DATA (geo.json and terrain.json sections), DECISIONS (the blend and
+    the resolution, the mask, the six places in the sea, the two levels, each river
+    identification; the "rivers Natural Earth does not have" weak point rewritten),
+    SOURCES, SOURCE_REVIEW (verdicts confirmed, two revisions), CLAUDE.md, the
+    roadmap's completion note; `requirements.txt` gains tifffile.
+
+- Wave 8: the line of march as a path, not a chord (2026-10-01).
+  - **The legs.** `scripts/seed_legs.py` writes `data/legs.json`: 96 legs, one per
+    consecutive pair of stages; 60 figures of stages or parasangs found in Dakyns'
+    text through verbatim phrases in the script's `LEGS` table, their numbers parsed
+    from his number words and their citations computed from the text (44 parasang
+    counts in all, as the roadmap's 51 mentions less the seven that are not legs: the
+    trench, the wall, the two city circuits, the canals, the satrap's village, the
+    flight after the battle); 56 legs with a stage count, 40 with a full parasang
+    count (808 parasangs) and one partial (the Phasis: 35 over the last seven of ten);
+    132 clues, 30 constraints (bank 7, corridor 23), 34 legs with an attested way;
+    modes: 84 march, 6 sail (Cotyora to Sinope and Harmene, Harmene to Heraclea and
+    its headland, Chrysopolis to Byzantium, Salmydessus to Lampsacus), 6 mixed (the
+    sick by ship from Trapezus to Cotyora: 4 legs; Heraclea to Calpe: 2); 2 zero-length
+    (Thapsacus and its crossing, the Mascas and Corsote). A figure that spans more legs
+    than one (the Gates to Tarsus, Lycaonia to Dana, the Psarus to Issus, the crossing
+    to the Araxes, the Araxes to Corsote, the Tigris to the Physcus, Opis to the
+    villages of Parysatis, the villages to the Zab, Cerasus to the Tibareni) sits on the
+    leg where it ends with `covers`. Nothing from a commentary is a clue; the one
+    commentator (Paradeisopoulos) is a note.
+  - **The inference.** `scripts/infer_route.py` writes `data/route.json` in about a
+    minute and a half: per leg, Dijkstra on a 16-neighbour directed graph over a
+    padded window of the 15-arc-second DEM, the cost being Tobler walking time on the
+    signed slope, water impassable from the Wave 7 mask, HydroRIVERS reaches as
+    barriers priced by discharge (free under 10 m³/s, 1 h + Q/100 h to enter above it,
+    uncrossable at 300 m³/s except within 3 km of a via point or a river-place
+    endpoint), Itiner-e roads as a factor of 0.6–0.95 within 1 km, run with and
+    without; the constraints of `legs.json` as masks (bank, avoid), penalties
+    (corridor) and chaining (via). Sea legs are the shortest water path, coasting
+    where the text says so; the Salmydessus-to-Lampsacus leg runs through the
+    Bosporus. No window needed coarsening; no leg was unreachable. Parameters,
+    sources and package versions are in `meta`; `docs/DECISIONS.md` describes the
+    method for a reader who wants to reproduce it, with the per-leg table.
+  - **The numbers.** 9 legs attested, 10 inferred, 77 uncertain (an endpoint `low` or
+    a region's centroid, or the parasangs disagreeing); the roads moved 38 of the 88
+    land paths by more than a kilometre, none of them in Mesopotamia, Armenia or the
+    Carduchian mountains; 28 of the 40 parasang counts fall outside 4.5–6.5 km a
+    parasang (the desert at 3.1 and 4.5, the Armenian and Pontic legs at 1.8–2.2, the
+    region centroids at 11, 20 and 41); 6,787 km of path against 6,179 km of chords.
+    The bank constraint was dropped on three legs whose endpoints lie on the other
+    side of the HydroRIVERS Euphrates (the Arabia centroid, the King's Ditch and
+    Cunaxa), and the file says so. A stage that sits on a blocking river (Thapsacus,
+    Corsote) is a crossing like a river place; without that rule two legs had no path.
+  - **The drawing.** Both maps draw `route.json` and nothing else: attested and
+    inferred legs in the route token, uncertain dashed, sail legs dotted over the
+    water, a mixed leg both; the legend says "Line of march, inferred from the terrain;
+    dashed where uncertain" with a row for the sea. The stage slider shows the legs up
+    to the stage; the intro draws one solid overlay path along the whole polyline and
+    hands over to the legs. `build.py --chords` draws the chords instead and the legend
+    says so. The provenance page gets "The line of march": per leg the numbers, one
+    sentence of reasoning, the constraints applied and dropped, the notes, and links
+    to the passages and the places.
+  - **Validation.** `common.validate_legs` (one leg per pair in order, modes, every
+    citation resolving, constraints and `attested` naming a clue, `covers` sane) and
+    `common.validate_route` (one leg per pair, mode as `legs.json`, confidence from the
+    vocabulary, first and last point within 1 km of the stages, every point in the
+    box) run in the build; the fetch script samples every march path every 300 m
+    against the mask and lists the legs where a sample lands on water, which are the
+    legs whose stage itself lies in the sea (the Carsus, Perinthus, Selymbria, the
+    Delta, Antandrus).
+  - **For a human.** (1) The region stages: the inferred line has to pass through the
+    centroids of Media (260 km east of the Tigris), Armenia (near Erzurum, north of the
+    Teleboas), the Carduchi (Hakkari), Cilicia (east of Tarsus) and Babylonia (south of
+    the battlefield), and makes excursions the army did not; the legs are dashed and the
+    parasang diagnostics record it. (2) The Arabia centroid lies on the far bank of
+    the Euphrates from the army. (3) The Scythini centroid is 7 km from Gymnias over
+    four stages and twenty parasangs. (4) Dakyns' text has no Pyramus stage: his one
+    stage of five parasangs from the Psarus to Issus covers 84 km. (5) The dataset
+    puts Selymbria before the Thynians and sails to Lampsacus from Salmydessus, where
+    the text has the army at Selybria after Salmydessus and sailing from the Propontis
+    shore; the legs follow the dataset's order and say so. (6) Halisarna and Apollonia
+    are stages the text has only as the home of rescuers; the legs are drawn and noted.
+    Nothing was moved.
+  - Docs: README (the line of march), DATA (legs.json, route.json), DECISIONS (the
+    method, confidence, the findings, the per-leg table), SOURCES (roads, Tobler,
+    Paradeisopoulos), SOURCE_REVIEW (verdicts), CLAUDE.md, the roadmap's completion
+    note; `requirements.txt` says what infer_route.py uses.
+
 ## In progress
 
-Nothing. Wave 6 is complete.
+Nothing. Waves 7 and 8 are complete.
 
 ## To do (not blockers)
 
@@ -259,6 +395,9 @@ Nothing. Wave 6 is complete.
 (nothing yet)
 
 ## Blockers
+
+None in Waves 7 and 8: the data was in `data/raw/`, the Natural Earth mirror answered,
+and nothing else needed the network.
 
 - **Wave 6, the Anatolia map.** `commons_Map_Anatolia_ancient_regions-en.svg` holds no
   region geometry: every path is a modern country outline (ISO-coded) or the inset, and

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build dist/anabasis_map.html: data/places.json and data/geo.json inlined into
-src/map.template.html.
+"""Build dist/anabasis_map.html: data/places.json, data/geo.json, the relief of
+data/terrain.json (as a data URI) and the line of march of data/route.json inlined
+into src/map.template.html.
 
 The page is deliberately a single self-contained file: no bundler, no runtime fetch,
 no network at view time (the only external request is the Google Fonts stylesheet).
@@ -46,15 +47,37 @@ def build(ctx):
     raw = json.dumps(doc, ensure_ascii=False, indent=2)
     # the basemap is inlined compactly: it is bulk, not something anyone reads in the page
     geo_raw = json.dumps(ctx.geo, ensure_ascii=False, separators=(",", ":"))
+    terrain_raw = json.dumps(terrain_payload(ctx), ensure_ascii=False, separators=(",", ":"))
+    # the line of march (Wave 8): the legs of data/route.json, or the chords with --chords;
+    # the page draws them and derives nothing
+    legs, legend = common.route_for_drawing(ctx)
+    route_raw = json.dumps({"legend": legend, "chords": bool(ctx.chords), "legs": legs}, ensure_ascii=False, separators=(",", ":"))
 
     tpl = common.TEMPLATE.read_text(encoding="utf-8")
-    for slot in ("__DATA__", "__GEO__"):
+    for slot in ("__DATA__", "__GEO__", "__TERRAIN__", "__ROUTE__"):
         if tpl.count(slot) != 1:
             raise ValueError(f"template must contain exactly one {slot} placeholder")
-    for name, text in ((common.PLACES.name, raw), (common.GEO.name, geo_raw)):
+    for name, text in ((common.PLACES.name, raw), (common.GEO.name, geo_raw), (common.TERRAIN.name, terrain_raw), (common.ROUTE.name, route_raw)):
         if "</script" in text.lower():
             raise ValueError(f"{name} contains a </script sequence and cannot be inlined safely")
-    return tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw)
+    return (tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw).replace("__TERRAIN__", terrain_raw)
+            .replace("__ROUTE__", route_raw))
+
+
+def terrain_payload(ctx):
+    """What the page needs of data/terrain.json (Wave 7): the relief image as a data
+    URI, placed by the bbox, and the credit line. Nothing else is inlined."""
+    if not ctx.terrain:
+        return {}
+    t = ctx.terrain
+    img = t["images"]["html"]
+    return {
+        "bbox": t["meta"]["bbox"],
+        "image": common.data_uri(common.DATA_DIR / img["file"]),
+        "width": img["width"], "height": img["height"], "arcsec": img["arcsec"], "flat": t["images"]["flat"],
+        "source": t["meta"]["dem"]["source"],
+        "credit": t["credit"],
+    }
 
 
 def main():

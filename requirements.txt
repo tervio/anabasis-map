@@ -6,3 +6,6 @@ scipy>=1.10           # fetch_regions.py: least-squares projection fits
 pyproj>=3.5           # fetch_regions.py: the conic projection of the satrapy map
 pillow>=10            # fetch_regions.py: the satrapy map's embedded rasters
 scikit-image>=0.21    # fetch_regions.py: contours of the raster regions
+tifffile>=2023        # fetch_terrain.py, infer_route.py: the ETOPO GeoTIFF (deflate), no GDAL needed
+# infer_route.py also uses numpy, scipy (sparse Dijkstra, distance transforms), Pillow
+# (rasterising rivers and roads onto the window) and shapely (simplifying the paths).

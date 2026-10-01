@@ -85,6 +85,17 @@ h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:24px;margin:
 p.grp{color:var(--ink-dim);max-width:78ch;margin:0 0 18px}
 section.context h2{font-style:italic;color:var(--ink-dim)}
 .plab{font-size:11px;letter-spacing:.14em;font-weight:600}
+.legs{margin:0;padding:0;list-style:none}
+.legs li{border-top:1px dashed var(--edge);padding:9px 0 8px;font-size:13.5px}
+.legs .hd{margin:0 0 2px}
+.legs .hd b{font-weight:600}
+.legs .hd .n{color:var(--route);font-variant-numeric:tabular-nums;display:inline-block;width:2.4em}
+.legs .hd .c{color:var(--ink-dim);margin-left:8px}
+.legs .hd .c.unc{color:var(--route)}
+.legs .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin:0 0 2px;font-size:12.5px}
+.legs .why{font-family:Spectral,Georgia,serif;font-size:14px;line-height:1.45;margin:0}
+.legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
+.legs .flag{color:var(--route)}
 dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px}
 @media (max-width:760px){
   .page{padding:20px 16px 80px}
@@ -264,9 +275,11 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <h2><a href="#context">Context only, never named</a></h2>
 <ol>{idx_ctx}</ol>
 {'<h2><a href="#basemap">The basemap at the head of the Gulf</a></h2>' if ctx.paleo else ''}
+{'<h2><a href="#march">The line of march</a></h2>' if ctx.route else ''}
 </nav>
 """
     body.append(basemap_section(ctx))
+    body.append(march_section(ctx))
     tail = """
 <a class="top" href="#">Top</a>
 </div>
@@ -343,3 +356,97 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def march_section(ctx):
+    """The line of march (Wave 8): per leg, the numbers and a sentence of reasoning,
+    linking the passages, from data/route.json and data/legs.json."""
+    if not ctx.route or not ctx.legs:
+        return ""
+    cross = getattr(ctx, "cross_links", False)
+    meta = ctx.route["meta"]
+    c = meta["counts"]
+    by_n = {l["n"]: l for l in ctx.legs["legs"]}
+    by_id = ctx.by_id
+    conf_word = {"attested": "attested", "inferred": "inferred", "uncertain": "uncertain"}
+    h = ['<h2 class="grp" id="march">The line of march</h2>',
+         f'<p class="grp">The brass line on both maps is no longer a chord between the stages but a path inferred leg by '
+         f'leg: {esc(meta["method"])}. Run {esc(meta["run"][:10])} in {meta["seconds"]} s; the parameters and the package '
+         f'versions are in <code>data/route.json</code>, the cost model and the per-leg table in <code>docs/DECISIONS.md</code>, '
+         f'and what the text says about each leg, cited, in <code>data/legs.json</code>. Nothing here moves a point: '
+         f'where the inference argues against one, that is a number below, not a change.</p>',
+         '<div class="summary">',
+         f'<span><b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
+         f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain</span>',
+         f'<span><b>{c["by_mode"]["sail"]}</b> by sea, <b>{c["by_mode"]["mixed"]}</b> partly by sea</span>',
+         f'<span>the Roman-road attractor moved <b>{c["moved_by_roads"]}</b> of {c["compared_with_and_without_roads"]} paths by more than {meta["parameters"]["moved_km"]} km</span>',
+         f'<span><b>{c["parasang_flagged"]}</b> of {c["with_parasang_diagnostic"]} parasang counts outside {meta["parameters"]["parasang_flag_range_km"][0]}–{meta["parameters"]["parasang_flag_range_km"][1]} km a parasang</span>',
+         '</div>',
+         '<ul class="legs">']
+    for l in ctx.route["legs"]:
+        leg = by_n[l["n"]]
+        d = l["diagnostics"]
+        a, b = by_id[l["from"]], by_id[l["to"]]
+        link = (lambda p: f'<a href="#{p["id"]}">{esc(p["name"])}</a>')
+        nums = []
+        if d.get("zero_length"):
+            nums.append("the two stages are one point")
+        else:
+            nums.append(f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km' + (f' (×{d["detour"]})' if d.get("detour") else ""))
+        if l["mode"] == "mixed" and d.get("sail_km") is not None:
+            nums.append(f'by sea {d["sail_km"]:.0f} km')
+        if leg["stathmoi"] or leg["parasangs"] or leg.get("parasangs_partial"):
+            fig = []
+            if leg["stathmoi"]:
+                fig.append(f'{leg["stathmoi"]} stage{"s" if leg["stathmoi"] != 1 else ""}')
+            if leg["parasangs"]:
+                fig.append(f'{leg["parasangs"]} parasangs')
+            elif leg.get("parasangs_partial"):
+                fig.append(f'{leg["parasangs_partial"]} parasangs over part of them')
+            if leg.get("covers"):
+                fig.append(f'over stages {leg["covers"][0]}–{leg["covers"][1]}')
+            nums.append("Xenophon: " + ", ".join(fig))
+        if d.get("km_per_parasang") is not None:
+            flag = ' <span class="flag">outside 4.5–6.5</span>' if d.get("parasang_flag") else ""
+            nums.append(f'{d["km_per_parasang"]:.1f} km a parasang{flag}')
+        elif d.get("km_per_stathmos") is not None and leg["stathmoi"]:
+            nums.append(f'{d["km_per_stathmos"]:.0f} km a stage')
+        if d.get("moved_max_km") is not None:
+            nums.append(f'roads moved the path by up to {d["moved_max_km"]:.1f} km' if d.get("moved") else "roads did not move the path")
+            nums.append(f'{d["road_share"] * 100:.0f}% on a road')
+        if leg["halt_days"]:
+            nums.append(f'{leg["halt_days"]} day{"s" if leg["halt_days"] != 1 else ""} halted at {esc(b["name"])}')
+        why = []
+        if l["confidence"] == "attested":
+            why.append(f'The text gives the way: {esc(l["attested_by"]["text"])} ({l["attested_by"]["ref"]}).')
+        elif l["confidence"] == "uncertain":
+            why.append(f'Uncertain because {esc(l["why_uncertain"])}.')
+        else:
+            why.append("The least-cost path meets no contradiction in the text.")
+        if d.get("constraints_applied"):
+            why.append("Constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]) + ".")
+        if d.get("constraints_dropped"):
+            why.append("Dropped: " + "; ".join(esc(x) for x in d["constraints_dropped"]) + ".")
+        if d.get("unreachable") or d.get("sail_unreachable"):
+            why.append(esc(d.get("note") or d.get("sail_note")) + ".")
+        for n in leg.get("notes", []):
+            why.append(esc(n))
+        refs = ""
+        if leg["refs"]:
+            if cross:
+                refs = " · ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in leg["refs"])
+            else:
+                refs = " · ".join(esc(r) for r in leg["refs"])
+        clues = "; ".join(esc(x["text"]) for x in leg["clues"])
+        h.append(f'<li id="leg-{l["n"]}"><p class="hd"><span class="n">{l["n"]}</span><b>{link(a)} → {link(b)}</b>'
+                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{l["mode"]}, {conf_word[l["confidence"]]}</span></p>'
+                 f'<p class="nums">{" · ".join(nums)}</p>'
+                 f'<p class="why">{" ".join(why)}</p>'
+                 + (f'<p class="refs">In the text: {refs}. {clues}.</p>' if refs else ""))
+        h.append("</li>")
+    h.append("</ul>")
+    h.append('<p class="grp">Marsh, desert going, season and snow are not modelled, and nothing from a commentary enters the '
+             'inference; the roads are those of c. AD 150, five centuries after the march, which is why every leg is run with '
+             'and without them. Parasangs are a diagnostic, not a target: Herodotus\' parasang is 30 stadia, about 5.3 km, and '
+             'a low figure may be an hour\'s march on rough ground (Paradeisopoulos 2014) rather than an error.</p>')
+    return "\n".join(h)

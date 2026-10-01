@@ -47,12 +47,15 @@ SEAS = [("BLACK SEA", 34.2, 42.9, 15, "middle"), ("AEGEAN", 25.2, 38.4, 12, "mid
 
 CSS = """
 .bg{fill:var(--ground)}
+.relief{mix-blend-mode:var(--relief-blend);opacity:var(--relief-opacity)}
 .grid{stroke:var(--grid);stroke-width:.6;fill:none;vector-effect:non-scaling-stroke}
 .river{stroke:var(--river);stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .lake{fill:var(--lake);stroke:var(--coast);stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .coast{stroke:var(--coast);stroke-width:1.3;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route.unc{stroke-dasharray:7 5}
+.route.sail{stroke-width:2.4;stroke-dasharray:1 5}
 .sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:FONT}
 text{font-family:FONT;fill:var(--ink)}
 .mk{cursor:pointer;outline:none}
@@ -266,6 +269,12 @@ def build(ctx):
     out.append(f'<desc id="desc">{esc(desc)}</desc>')
     out.append("<style>\n" + common.theme_css() + "\n" + CSS.strip() + "\n</style>")
     out.append(f'<rect class="bg" x="0" y="0" width="{vb_w}" height="{vb_h}"/>')
+    # the relief (Wave 7): one greyscale JPEG over the box, blended onto the ground
+    # colour; water cells are flat mid-grey, which the blend leaves as the ground
+    if ctx.terrain:
+        img = ctx.terrain["images"]["svg"]
+        out.append(f'<image class="relief" x="0" y="0" width="{vb_w}" height="{vb_h}" preserveAspectRatio="none" '
+                   f'href="{common.data_uri(common.DATA_DIR / img["file"])}"/>')
 
     # grid, in the same 2-degree steps as the interactive map
     out.append('<g class="grid">')
@@ -276,18 +285,37 @@ def build(ctx):
     out.append("</g>")
 
     out.append("<g>")
-    # the modern shoreline where the reconstruction of c. 400 BC replaced it: thin, dotted, underneath
-    dropped = geo.get("dropped", {"coasts": [], "lakes": []})
+    # the SVG cannot switch levels with the zoom: it draws the fine coasts and lakes
+    # (Wave 7) with the coarse rivers, and the rivers Xenophon names under them all;
+    # the modern shoreline where the reconstruction of c. 400 BC replaced it is thin
+    # and dotted, underneath
+    shore = geo.get("fine") or geo
+    dropped = shore.get("dropped", {"coasts": [], "lakes": []})
     for c in dropped["coasts"] + dropped["lakes"]:
         out.append(f'<path class="modern" d="{path_d(c, k, tx, ty)}"/>')
+    for r in geo.get("named_rivers", []):
+        out.append(f'<path class="river" d="{path_d(r["pts"], k, tx, ty)}"><title>{esc(r["name"])} — {esc(r["note"])}</title></path>')
     for r in geo["rivers"]:
         out.append(f'<path class="river" d="{path_d(r["pts"], k, tx, ty)}"/>')
-    for l in geo["lakes"]:
+    for l in shore["lakes"]:
         out.append(f'<path class="lake" d="{path_d(l["pts"], k, tx, ty)}Z"/>')
-    for c in geo["coasts"]:
+    for c in shore["coasts"]:
         out.append(f'<path class="coast" d="{path_d(c, k, tx, ty)}"/>')
     out.append("</g>")
-    out.append(f'<path class="route" d="{path_d([(p["lon"], p["lat"]) for p in route], k, tx, ty)}"/>')
+    # the line of march (Wave 8): one path per leg of data/route.json, attested and
+    # inferred at full weight, uncertain dashed, by sea in its own dash; never the chord
+    # (build.py --chords draws that instead, and the legend says so)
+    legs, route_legend = common.route_for_drawing(ctx)
+    out.append('<g class="march">')
+    for l in legs:
+        parts = [(l["points"], l["mode"] == "sail")]
+        if l["mode"] == "mixed" and l.get("sail_points"):
+            parts.append((l["sail_points"], True))
+        for pts, sail in parts:
+            cls = "route" + (" sail" if sail else "") + (" unc" if l["confidence"] == "uncertain" and not sail else "")
+            out.append(f'<path class="{cls}" d="{path_d(pts, k, tx, ty)}"><title>Leg {l["n"]}: {esc(l["from"].replace("_", " "))} to '
+                       f'{esc(l["to"].replace("_", " "))} ({l["mode"]}, {l["confidence"]})</title></path>')
+    out.append('</g>')
 
     for t, lon, lat, size, anchor in SEAS:
         out.append(f'<text class="sea" x="{X(lon):.1f}" y="{Y(lat):.1f}" font-size="{size}" text-anchor="{anchor}">{esc(t)}</text>')
@@ -372,24 +400,34 @@ def build(ctx):
     # legend
     paleo = geo["meta"].get("paleo")
     paleo_lines = textwrap.wrap(paleo["legend"], 40) if paleo else []
-    lh = 114 + 45 + (13 * len(paleo_lines) + 6 if paleo else 0)
+    credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
+    credit_lines = textwrap.wrap(credit, 42)
+    route_lines = textwrap.wrap(route_legend, 40)
+    lh = 114 + 45 + (13 * len(paleo_lines) + 6 if paleo else 0) + 12 * len(credit_lines) + 6 + 13 * (len(route_lines) - 1) + 15
     lx, ly = 14, vb_h - lh - 14
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
     out.append(f'<rect class="box" x="0" y="0" width="236" height="{lh}" rx="2"/>')
     out.append('<text class="t" x="12" y="22">The march of the Ten Thousand</text>')
-    out.append('<line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/><text x="34" y="43">Line of march</text>')
-    out.append('<circle cx="19" cy="55" r="4" fill="var(--pt-route)"/><text x="34" y="59">Stage of the march</text>')
-    out.append('<circle cx="19" cy="70" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="74">Named, not visited · hollow: reconstructed</text>')
-    out.append('<circle cx="19" cy="85" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="89">Alternative location, on hover</text>')
-    out.append('<text class="ctx" x="19" y="104">Ab</text><text x="34" y="104">Context only, never named</text>')
-    out.append('<text x="12" y="119" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="119">People or nation met on the march</text>')
-    out.append('<text x="13" y="134" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="134">People or nation only mentioned</text>')
-    out.append('<rect x="13" y="141" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="149">Extent, from a cited map or argued</text>')
+    out.append('<line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/>')
+    for i, t in enumerate(route_lines):
+        out.append(f'<text x="34" y="{43 + 13 * i}">{esc(t)}</text>')
+    dy = 13 * (len(route_lines) - 1) + 15
+    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="34" y="{43 + dy}">By sea</text>')
+    out.append(f'<circle cx="19" cy="{55 + dy}" r="4" fill="var(--pt-route)"/><text x="34" y="{59 + dy}">Stage of the march</text>')
+    out.append(f'<circle cx="19" cy="{70 + dy}" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="{74 + dy}">Named, not visited · hollow: reconstructed</text>')
+    out.append(f'<circle cx="19" cy="{85 + dy}" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="{89 + dy}">Alternative location, on hover</text>')
+    out.append(f'<text class="ctx" x="19" y="{104 + dy}">Ab</text><text x="34" y="{104 + dy}">Context only, never named</text>')
+    out.append(f'<text x="12" y="{119 + dy}" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="{119 + dy}">People or nation met on the march</text>')
+    out.append(f'<text x="13" y="{134 + dy}" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="{134 + dy}">People or nation only mentioned</text>')
+    out.append(f'<rect x="13" y="{141 + dy}" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="{149 + dy}">Extent, from a cited map or argued</text>')
     if paleo:
         # the same legend line as the interactive map, wrapped to the box
-        out.append('<line x1="12" y1="163" x2="26" y2="163" class="modern"/>')
+        out.append(f'<line x1="12" y1="{163 + dy}" x2="26" y2="{163 + dy}" class="modern"/>')
         for i, t in enumerate(paleo_lines):
-            out.append(f'<text x="34" y="{167 + 13 * i}">{esc(t)}</text>')
+            out.append(f'<text x="34" y="{167 + dy + 13 * i}">{esc(t)}</text>')
+    cy = (167 + 13 * len(paleo_lines) + 4 if paleo else 163) + dy
+    for i, t in enumerate(credit_lines):
+        out.append(f'<text x="12" y="{cy + 12 * i}" font-size="10">{esc(t)}</text>')
     out.append("</g>")
     out.append("</svg>")
     doc = "\n".join(out) + "\n"

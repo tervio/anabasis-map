@@ -16,9 +16,9 @@ them before changing anything structural.
 
 **Never hand-edit anything in `dist/`.** It is all generated. Edit `src/map.template.html`,
 the `scripts/build_*.py` that renders the page, or the data, and run
-`python3 scripts/build.py`. The template holds exactly one `__DATA__` placeholder and
-exactly one `__GEO__` placeholder, each inside its own `<script type="application/json">`
-tag.
+`python3 scripts/build.py`. The template holds exactly one `__DATA__` placeholder, one
+`__GEO__` placeholder and one `__TERRAIN__` placeholder, each inside its own
+`<script type="application/json">` tag.
 
 **Never hand-edit `data/anabasis_dakyns.json`.** It is `scripts/fetch_text.py`'s parse of
 the committed Gutenberg file, `data/raw/pg1170.txt`, which is never edited either. Fix
@@ -33,8 +33,26 @@ edit it.
 
 **Never hand-edit `data/geo.json` either.** It is the Natural Earth basemap, produced by
 `python3 scripts/fetch_geo.py` (network, shapely) and committed so that the build stays
-offline. To change the box, tolerance or exclusions, change the constants at the top of
-that script and re-run it; the file's `meta` block records what it was made with.
+offline, at two levels: the coarse layers (0.015°) and `fine` (0.003°, with rivers from
+HydroRIVERS) that the interactive map switches to above its zoom threshold; plus
+`named_rivers`, one HydroRIVERS stem per river place, drawn at every zoom. To change
+the box, tolerances or exclusions, change the constants at the top of that script and
+re-run it; the river identifications live in its `NAMED_RIVERS` table (anchor reach,
+`secure`, `conventional` or `none` with the reason); the file's `meta` block records
+what it was made with. The build warns for a river place more than 5 km from its line
+and for one with no line; the point is never moved to meet the line.
+
+**`data/terrain.json`, `data/relief.webp`, `data/relief.jpg` and `data/terrain_mask.png`
+are generated** by `python3 scripts/fetch_terrain.py` (network for the Natural Earth
+land polygons; numpy, tifffile, Pillow, shapely) from the committed ETOPO DEM and never
+hand-edited. The water mask is derived from vectors, never from elevation: Natural Earth
+land, minus the ancient water inside each `paleo.json` coast box (the box split by the
+reconstructed coast, the modern sea's side taken), minus the lakes the basemap draws.
+The relief is one greyscale image, water flat at mid-grey, that both pages blend onto
+the ground colour with `mix-blend-mode` (tokens `--relief-blend`, `--relief-opacity`
+per theme); the build inlines it as a data URI and checks the dimensions, the bbox and
+that places lie on land. Keep the interactive map under 8 MB and the SVG under 6 MB;
+the build warns above either.
 
 **`data/paleo.json` is seeded, then curated, like provenance.** `scripts/seed_paleo.py`
 writes it from the committed Gulf reconstruction in `data/raw/` and overwrites it on
@@ -43,6 +61,22 @@ its `LINES`, `BOXES` and `NOT_DRAWN` tables. The substitution of the modern base
 happens in `common.substitute_paleo`, once, when the build loads the data; every output
 draws `ctx.geo` (substituted) and never `ctx.geo_modern`. Don't draw the reconstruction
 as an overlay: it is the coast.
+
+**`data/legs.json` is seeded, then curated, like provenance.** `scripts/seed_legs.py`
+writes it from the text and overwrites it on re-run; every lasting decision (mode,
+figures, halts, clues, constraints, notes) lives in the script's `LEGS` table, each
+clue with a verbatim `find` phrase from Dakyns that the seeder cites from the text.
+Nothing from a commentary goes into `clues`; a commentator's view goes into `notes`
+with its citation.
+
+**Never hand-edit `data/route.json`.** It is the line of march inferred by
+`python3 scripts/infer_route.py` (numpy, scipy, tifffile, Pillow, shapely; about two
+minutes) from the DEM, the mask, the rivers, the roads and `legs.json`; the parameters
+and package versions are in its `meta`. To change the line, change `legs.json` (through
+`seed_legs.py`) or the script's parameters and re-run. The stage coordinates never
+move: where the inference argues against a point, that is a diagnostic in the file
+and on the provenance page. Both maps draw the route from this file and nothing else;
+`python3 scripts/build.py --chords` draws the straight chords instead, for comparison.
 
 **Run the build before saying you're done.** It validates as well as builds, checks
 every link in every output, and rewrites `meta.counts` so the numbers in the file can't
@@ -162,9 +196,17 @@ order:
 - **Projection** — equirectangular, standard parallel 38°N. `px(lon)`, `py(lat)`.
 - **`GEO`** — the inlined basemap: `coasts` (polylines), `rivers` and `lakes` (named,
   with `pts`), all `[lon, lat]`, with the Gulf head already substituted, and `dropped`
-  (the modern coast and lake outlines the reconstruction replaced). Drawn into `scene`
-  as the dropped modern shore dotted, then rivers, then lakes, then coasts. The legend
-  line for the reconstruction comes from `GEO.meta.paleo.legend`.
+  (the modern coast and lake outlines the reconstruction replaced); `fine`, the same
+  layers at 0.003° with HydroRIVERS rivers, shown above `FINE_ZOOM` instead of the
+  coarse ones; `named_rivers`, the rivers Xenophon names, drawn at every zoom. Drawn
+  into `scene` as the dropped modern shore dotted, then rivers, then lakes, then
+  coasts. The legend line for the reconstruction comes from `GEO.meta.paleo.legend`.
+- **`TERRAIN`** — the relief image as a data URI, placed by the bbox over a
+  ground-coloured rect and blended (`--relief-blend`, `--relief-opacity`).
+- **`ROUTE`** — the legs of the line of march from `data/route.json`: one path per
+  leg in `gRoute`, attested and inferred solid, uncertain dashed, sail legs dotted,
+  a mixed leg both; the stage slider shows the legs up to the stage, the intro draws
+  one solid overlay path and then hands over to the legs. The page infers nothing.
 - **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
 - **`ANCHORS`** — ids whose labels show at every zoom.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
@@ -197,20 +239,38 @@ silently drifting.
 
 ## Known weak points
 
-- The desert leg (Corsote → Pylae → Wall of Media) and the Armenian rivers are the least
-  certain parts of the route. Don't tidy them into false precision.
-- The basemap is Natural Earth 1:10m simplified at 0.015°: good to orient by, not to
-  measure against. It is also modern geography. Miletus and Ephesus sit inland of the
-  drawn coast because their gulfs have silted; that is correct, not a data error.
+- The desert leg (Corsote → Pylae → Wall of Media), the Armenian legs and Gymnias to
+  Theches are the least certain parts of the route, and the inferred line draws them
+  dashed. Don't tidy them into false precision.
+- Several stages are a region's representative centroid (Lycaonia, Cappadocia, Cilicia,
+  Syria, Arabia, Babylonia, Media, the Carduchi, Armenia, the Pontic peoples), and the
+  inferred line has to pass through them: Media's centroid is 260 km east of the Tigris,
+  Armenia's near Erzurum, the Carduchi's at Hakkari, so the line makes excursions the
+  army did not. Every leg to or from one is `uncertain` and says so; the parasang
+  diagnostics (20 and 40 km a parasang) record it. Moving a stage is the owner's call.
+- The Arabia centroid lies on the far (right) bank of the Euphrates from the army, so
+  the "Euphrates on the right" constraint is dropped on the two legs that touch it, and
+  the file says so.
+- The basemap is Natural Earth 1:10m simplified at 0.015° (0.003° at the fine level),
+  with ETOPO 2022 relief under it: good to orient by, not to measure against. It is
+  also modern geography. Miletus and Ephesus sit inland of the drawn coast because their
+  gulfs have silted; that is correct, not a data error. Six places lie in the sea on the
+  land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, the Carsus,
+  Antandrus, Phoenicia's centroid and the Delta of Thrace further): the build lists
+  them as warnings and nothing is moved.
 - The coast at the head of the Persian Gulf is a reconstruction, not Natural Earth:
   Geyer and Sauvage 2020, the 700–300 BC line, an atlas-scale synthesis that other
   reconstructions disagree with (`docs/DECISIONS.md`). The Euphrates below Nasiriyah
   there is the source's 3000 BC course carried forward, at `low` confidence. Don't tidy
   either into the modern line, and don't move places to meet them.
-- Natural Earth has no line for several rivers Xenophon names (Cydnus, Sarus, Chalus,
-  Zab, Centrites, Teleboas, Harpasus, Colchian Phasis). Their river places stand with no
-  river under them. Don't move the places to the nearest line; it is a different river.
-  `docs/DECISIONS.md` lists the offsets.
+- The rivers Xenophon names are drawn from HydroRIVERS where Natural Earth has none
+  (Cydnus, Sarus, Chalus, Zab, Centrites, Teleboas, Harpasus, both Phasis rivers and
+  the rest of `NAMED_RIVERS` in `fetch_geo.py`), but four river places still stand on no
+  line (Marsyas, Carsus, Dardas, Mascas: too small for the data or not a separate
+  river) and the Physcus is left undrawn because its identification is open. Several
+  stand off their line (the Centrites 40 km from the Botan, the Armenian Phasis 20 km
+  from the Aras, the Zab 8 km). Don't move the places to the line; `docs/DECISIONS.md`
+  lists the offsets and the build warns about them.
 - Modern reservoirs and canals are filtered out in `fetch_geo.py`. If a new Natural Earth
   release adds more, extend the exclusion lists there rather than editing `geo.json`.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset

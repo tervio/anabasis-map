@@ -47,6 +47,7 @@ def report(name, problems):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="validate and build in memory, write nothing")
+    ap.add_argument("--chords", action="store_true", help="draw the straight chords between the stages instead of the inferred line of march, for comparison")
     args = ap.parse_args()
 
     ctx = common.load_context()
@@ -59,10 +60,27 @@ def main():
     else:
         ok &= report(common.PALEO.name, common.validate_paleo(ctx.paleo, ctx.geo_modern))
         ok &= report(common.GEO.name + " with the reconstruction", common.validate_geo(ctx.geo))
+    for w in common.check_named_rivers(ctx.geo, ctx.places):
+        print("warning:", w, file=sys.stderr)
     if ctx.areas is None:
         ok = report(common.AREAS.name, ["missing"])
     else:
         ok &= report(common.AREAS.name, common.validate_areas(ctx.areas, ctx.places, ctx.geo_modern, ctx.text_index))
+    if ctx.legs is None:
+        ok = report(common.LEGS.name, ["missing; run scripts/seed_legs.py"])
+    else:
+        ok &= report(common.LEGS.name, common.validate_legs(ctx.legs, ctx.places, ctx.text_index))
+    if ctx.route is None:
+        ok = report(common.ROUTE.name, ["missing; run scripts/infer_route.py"])
+    else:
+        ok &= report(common.ROUTE.name, common.validate_route(ctx.route, ctx.legs, ctx.places, ctx.geo))
+    if ctx.terrain is None:
+        ok = report(common.TERRAIN.name, ["missing; run scripts/fetch_terrain.py"])
+    else:
+        problems, warnings = common.validate_terrain(ctx.terrain, ctx.geo, ctx.places, ctx.mask)
+        for w in warnings:
+            print("warning:", w, file=sys.stderr)
+        ok &= report(common.TERRAIN.name, problems)
     if ctx.provenance is None:
         ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])
     else:
@@ -79,6 +97,9 @@ def main():
     common.PLACES.write_text(json.dumps(ctx.places, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ctx.cross_links = True
+    ctx.chords = args.chords
+    if args.chords:
+        print("drawing the chords between the stages instead of the inferred line of march (--chords)", file=sys.stderr)
     outputs = {
         common.OUTPUTS["map"]: build_map.build(ctx),
         common.OUTPUTS["text"]: build_text.build(ctx),
@@ -100,13 +121,21 @@ def main():
 
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
+    rc = ctx.route["meta"]["counts"]
     print(f"data ok: {c['places_total']} places, {c['on_route']} on route, {c['mentions_total']} mentions, "
           f"{c['peoples']['encountered']} peoples encountered and {c['peoples']['mentioned']} mentioned, "
           f"{len(ctx.areas['areas'])} with an extent; "
-          f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes")
+          f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes; "
+          f"route {rc['legs']} legs, {rc['by_confidence']['attested']} attested, {rc['by_confidence']['inferred']} inferred, "
+          f"{rc['by_confidence']['uncertain']} uncertain")
     a = ctx.annotator
     print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
           f"{len(a.unresolved)} ambiguous left unlinked, {names['unmatched']} capitalised words unmatched")
+    # the size budgets (docs/ROADMAP.md, Wave 7): a warning, not a failure
+    for key, limit in common.BUDGETS.items():
+        size = len(outputs[common.OUTPUTS[key]].encode("utf-8"))
+        if size > limit:
+            print(f"warning: {common.OUTPUTS[key]} is {size / 1048576:.2f} MB, over its budget of {limit / 1048576:.0f} MB", file=sys.stderr)
     if args.check:
         print("check ok:", ", ".join(f"{n} {len(d.encode('utf-8')) // 1024} KB" for n, d in outputs.items()))
         return 0
@@ -182,6 +211,7 @@ def build_index(ctx):
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
     pm = ctx.provenance["meta"]["counts"]
+    rc = ctx.route["meta"]["counts"]
     o = common.OUTPUTS
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -216,12 +246,12 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage; every place opens its record with its mentions, each linked to the passage. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is inferred from the terrain leg by leg ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain and dashed). The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
 <li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
-<li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit.</p></li>
+<li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit. And one entry per leg of the march: the numbers behind the inferred line.</p></li>
 </ul>
-<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain; the head of the Persian Gulf c. 400 BC after Geyer and Sauvage 2020, digitised by <a href="https://www.ancientportsantiques.com/">A. de Graauw</a>, CC BY 4.0. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain; relief: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022</a> (NOAA NCEI), public domain; rivers: <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> (Lehner and Grill 2013), with attribution; the head of the Persian Gulf c. 400 BC after Geyer and Sauvage 2020, digitised by <a href="https://www.ancientportsantiques.com/">A. de Graauw</a>, CC BY 4.0. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
 </div>
 </body>
 </html>

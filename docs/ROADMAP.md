@@ -443,6 +443,14 @@ the relief must agree with it.
   and the fine layers are generated, the mask is vector-derived, and the "rivers
   Natural Earth does not have" weak point is rewritten).
 
+Wave 7 was completed on 2026-10-01 (PR tervio/anabasis-map#5); `docs/STATUS.md` has
+the record. The DEM's own 15 arc-seconds fit the budget (the map 3.5 MB, the SVG
+4.1 MB); the fine level is Natural Earth at 0.003° with HydroRIVERS rivers of at least
+10 m³/s; fifteen of the twenty river places stand on a named stem, five are deliberately
+without a line. Two premises shifted: the reach nearest a river place is often a side
+stream, so the table anchors each river by hand, and `MAIN_RIV` is the outlet of the
+whole system, so the stem is traced through the network.
+
 ### Wave 8: the line of march as a path, not a chord
 
 Today the route is 96 straight chords between the 97 stage points. Armies follow
@@ -539,6 +547,14 @@ below fixes the inputs, the outputs and the rules, not the cost function.
   `docs/DATA.md` (legs, route), `docs/DECISIONS.md` (cost model, the per-leg table),
   `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md`, `README.md`, `CLAUDE.md` (the line is
   inferred; never hand-edit `route.json`; change `legs.json` or the script and re-run).
+
+Wave 8 was completed on 2026-10-01 (PR tervio/anabasis-map#5); `docs/STATUS.md` has
+the record and `docs/DECISIONS.md` the method and the per-leg table. 96 legs, 44
+parasang counts parsed and cited; 9 legs attested, 10 inferred, 77 uncertain; the road
+attractor moved 38 of 88 land paths; 28 of 40 parasang counts flagged. One decision
+beyond the specification: an endpoint that is a region's representative centroid makes
+a leg uncertain, as a low-confidence point does, because the path through a centroid is
+the stage sequence's, not the army's.
 
 ### Done means
 

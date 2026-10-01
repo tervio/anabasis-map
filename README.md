@@ -14,11 +14,15 @@ data/places.json            the dataset — the real work lives here
 data/anabasis_dakyns.json   the text, structured (generated from data/raw/pg1170.txt)
 data/provenance.json        per-place sourcing: Pleiades match, distance, method, reasoning
 data/name_index.json        surface forms of place names in the text -> place ids (seeded by script, hand-curated)
-data/geo.json               the basemap: Natural Earth coasts, rivers and lakes, clipped and simplified
+data/geo.json               the basemap: Natural Earth coasts, rivers and lakes at two levels of detail, HydroRIVERS rivers at the fine level, and the rivers Xenophon names
+data/terrain.json           the relief under the map: resolution, method, blend, sizes; with relief.webp (the HTML map), relief.jpg (the SVG) and terrain_mask.png (the vector-derived water mask) beside it
 data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
+data/legs.json              the 96 legs between the stages: Xenophon's stages and parasangs, clues and constraints, cited (seeded by scripts/seed_legs.py, curated in its table)
+data/route.json             the line of march inferred leg by leg from the terrain, with diagnostics (scripts/infer_route.py; never hand-edited)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
+data/raw/etopo2022_15s_box.tif, hydrorivers_v10_box.geojson.gz, itinere_roads_2024_box.geojson.gz   the DEM, the rivers and the Roman roads, cut to the map box
 src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
 scripts/build.py            validates everything, builds every output and index.html, checks every link, writes docs/NAME_REPORT.md
 scripts/common.py           what the outputs share: projection, loading, validation, citations, link checking
@@ -30,9 +34,12 @@ scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.
 scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
 scripts/fetch_regions.py    georeferences the two Commons region maps and writes the sourced polygons of data/areas.json (network)
 scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
-scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth (network)
+scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth and HydroRIVERS (network)
+scripts/fetch_terrain.py    makes the relief image, the water mask and data/terrain.json from the ETOPO DEM (network for the land polygons)
+scripts/seed_legs.py        seeds data/legs.json from the text and its curated table (offline)
+scripts/infer_route.py      infers data/route.json: a least-cost path per leg over the DEM, rivers as barriers, roads as a tested attractor (offline, about two minutes)
 scripts/seed_paleo.py       seeds data/paleo.json from the committed Gulf reconstruction (offline)
-requirements.txt            what fetch_geo.py needs (shapely); everything else needs nothing
+requirements.txt            what the fetch_*.py scripts need (shapely, numpy, tifffile, Pillow...); the build needs nothing
 dist/                       the built outputs (committed, so the repo is usable without running anything)
 docs/DATA.md                field-by-field description of the data files
 docs/DECISIONS.md           why things are the way they are, and what is known to be shaky
@@ -48,6 +55,7 @@ CLAUDE.md                   context for Claude Code
 ```bash
 python3 scripts/build.py           # validate data/, rebuild every output in dist/, check links
 python3 scripts/build.py --check   # the same, writing nothing
+python3 scripts/build.py --chords  # draw the straight chords between the stages instead of the inferred line, for comparison
 python3 scripts/build_text.py      # any one output on its own
 ```
 
@@ -61,8 +69,16 @@ in any output whose target does not exist. Running it twice produces no diff.
 
 The coasts, rivers and lakes come from Natural Earth (public domain), fetched at
 authoring time and committed as `data/geo.json`, so a plain rebuild never touches the
-network. To regenerate it, for a new Natural Earth release or a different box or
-tolerance:
+network. They come at two levels: the coarse layers (simplified at 0.015°) that the
+interactive map shows at the zooms of a whole march, and a fine level (0.003°, with
+rivers from HydroRIVERS of at least 10 m³/s) that it switches to above a zoom
+threshold; the SVG, which cannot switch, draws the fine coasts and lakes with the
+coarse rivers. The rivers Xenophon names, most of which Natural Earth lacks (the
+Cydnus, Sarus, Chalus, Great Zab, Centrites, Teleboas, Harpasus, both Phasis rivers),
+are drawn at every zoom as one HydroRIVERS stem each, from a curated table in
+`scripts/fetch_geo.py` that says which identification is secure and which is the
+conventional one among several. To regenerate it, for a new Natural Earth release or a
+different box or tolerance:
 
 ```bash
 pip install -r requirements.txt    # shapely, for the clipping and simplification
@@ -70,8 +86,23 @@ python3 scripts/fetch_geo.py       # downloads ~22 MB of GeoJSON, writes data/ge
 python3 scripts/build.py
 ```
 
-Everything that can be made from free software, is: `fetch_geo.py` pins a release tag of
-the Natural Earth GitHub mirror and depends on nothing but Python and shapely.
+Under the lines lies the relief: ETOPO 2022 (NOAA NCEI, public domain) at its own 15
+arc-seconds, cut to the map box and committed under `data/raw/`, rendered by
+`scripts/fetch_terrain.py` as one greyscale hillshade that both pages blend onto the
+theme's ground colour, so that one image serves the dark and the light theme and the
+water keeps its colour. The water is cut out with a mask made from vectors (Natural
+Earth land, the reconstructed Gulf head, the lakes), never from elevation, because the
+Caspian and the Dead Sea lie below sea level. The image is inlined as a data URI (WebP
+in the HTML map, JPEG in the SVG); the interactive map is about 3.5 MB on disk and the
+SVG about 4.1 MB, under the budgets of 8 and 6 MB that `docs/ROADMAP.md` sets.
+
+```bash
+python3 scripts/fetch_terrain.py   # downloads the land polygons, writes terrain.json, relief.webp, relief.jpg, terrain_mask.png
+```
+
+Everything that can be made from free software, is: `fetch_geo.py` and
+`fetch_terrain.py` pin a release tag of the Natural Earth GitHub mirror and depend on
+nothing but Python and the packages in `requirements.txt`; the build depends on nothing.
 
 At the head of the Persian Gulf the modern shoreline is not the ancient one, and the
 map draws the coast of about 400 BC there instead: Geyer and Sauvage's 700–300 BC
@@ -83,6 +114,34 @@ Euphrates at a separate mouth near Teredon, and draws the modern shoreline it re
 (the Shatt al-Arab, Faw, Bubiyan, Lake Hammar) as a thin dotted line underneath. Both
 maps get the same result. Why this reconstruction and not another is in
 `docs/DECISIONS.md`.
+
+## The line of march
+
+The brass line is inferred, not drawn by hand: `scripts/infer_route.py` finds, for each
+of the 96 legs between the 97 stages, the least-cost path over the ETOPO DEM, walking
+time by Tobler's hiking function on the slope in the direction of travel, the water
+impassable from the vector-derived mask, every HydroRIVERS reach a barrier priced by
+its discharge (free under 10 m³/s, a time penalty above, uncrossable above 300 m³/s
+except where a stage is a river place or the text names a crossing), and the Roman
+roads of Itiner-e (c. AD 150) as an attractor that every leg is run with and without,
+so that the file says whether and how far the roads moved the path. What Xenophon says
+about each leg is in `data/legs.json`, seeded from the text by `scripts/seed_legs.py`
+and curated in its table: his stages and parasangs, parsed from Dakyns' number words
+and cited; the clues ("keeping the Euphrates on the right", "the ford four furlongs
+upstream"); the constraints derived from them. Parasangs are a diagnostic, not a
+target: the file records the implied kilometres per parasang for every count and
+flags the ones outside 4.5 to 6.5 km. A leg is `attested` where the text names the
+way, `inferred` where the path meets no contradiction, and `uncertain`, drawn dashed,
+where an endpoint is a reconstructed point or a region's centroid or the diagnostics
+disagree with the text. Sea legs are the shortest water path, kept near the coast where
+the text implies coasting. The provenance page has the numbers per leg; the method and
+the table are in `docs/DECISIONS.md`. The stage coordinates never move.
+
+```bash
+python3 scripts/seed_legs.py       # re-seed data/legs.json from the text and the script's table
+python3 scripts/infer_route.py     # re-infer data/route.json (about two minutes, deterministic)
+python3 scripts/build.py
+```
 
 ## Text and provenance
 
@@ -117,7 +176,9 @@ highlight a place.
 
 ## What the map does
 
-- The brass line follows `route_sequence` 1 → 97 in order.
+- The brass line follows `route_sequence` 1 → 97 in order, as a path inferred from the
+  terrain leg by leg (`data/route.json`): solid where attested or inferred, dashed where
+  uncertain, dotted over the water where the army sailed.
 - The slider walks the march stage by stage, hiding everything not yet reached.
 - Clicking a place opens its record: position, certainty, and every mention Xenophon
   attaches to it, tagged by kind and book.
@@ -152,10 +213,12 @@ sites. 30 are approximate. 53 are regional centroids standing in for peoples and
 territories rather than settlements, and are drawn as labels rather than points. The
 remaining 53 are reconstructed from Xenophon's own stage-and-parasang counts and are
 drawn as hollow rings on the map because they may be out by a great deal — Gymnias, Mount Theches, Corsote, Pylae and Charmande worst of
-all. The line between Corsote and the Wall of Media is a confident-looking guess.
+all. The line between Corsote and the Wall of Media is drawn dashed for that reason, as
+is every leg that starts or ends at such a point or at a region's centroid.
 
 The coastlines, rivers and lakes are Natural Earth 1:10m data, simplified for a map
-that is read at the scale of a whole march. They are the modern shoreline and the modern
-river courses, which are not everywhere the ancient ones, except at the head of the
-Persian Gulf, where the coast is a reconstruction of about 400 BC and its Euphrates the
-least certain line on the map. See `docs/DECISIONS.md`.
+that is read at the scale of a whole march, with a finer level for the zooms at which a
+single leg is read, and the relief under them is a modern DEM. They are the modern
+shoreline and the modern river courses, which are not everywhere the ancient ones,
+except at the head of the Persian Gulf, where the coast is a reconstruction of about
+400 BC and its Euphrates the least certain line on the map. See `docs/DECISIONS.md`.

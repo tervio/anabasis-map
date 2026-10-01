@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "title": "The relief under the map and the water mask it was cut with",
+    "made_by": "scripts/fetch_terrain.py",
+    "made": "2026-10-01",
+    "bbox": [
+      19.0,
+      29.0,
+      49.0,
+      46.0
+    ],
+    "coordinate_system": "WGS84, equirectangular in lon/lat: the image is one <image> placed by the page's projection, behind the water",
+    "dem": {
+      "file": "data/raw/etopo2022_15s_box.tif",
+      "source": "ETOPO 2022 15 Arc-Second Global Relief Model, NOAA National Centers for Environmental Information, doi:10.25921/fd45-gt74; land heights from the Copernicus GLO-30 DEM",
+      "licence": "public domain (US government work)",
+      "cells": [
+        7200,
+        4080
+      ],
+      "cell_deg": 0.004166666666666667,
+      "cell_arcsec": 15.0,
+      "min_m": -5126,
+      "max_m": 5583
+    },
+    "land_source": {
+      "what": "Natural Earth 10m land polygons",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+      "licence": "public domain"
+    },
+    "method": {
+      "mask": "water from vectors, never from elevation: Natural Earth land, minus the water of c. 400 BC (each paleo coast replace_box split by the coast the build draws there, the side the modern sea is on taken as water), minus the lakes the basemap draws (its fine level)",
+      "relief": "hillshade, azimuth 315.0, altitude 45.0, vertical exaggeration 2.0, in grey levels 128 + 150.0 x (hillshade - flat hillshade), with 45.0 levels taken off at a true slope of 35.0 degrees or more; every water cell 128",
+      "resolution": "the DEM's own resolution, which fits the budget",
+      "hypsometric_tint": "none: a tint would need a second colour channel or a second image, and one greyscale image serves both themes"
+    },
+    "blend": {
+      "css": "mix-blend-mode",
+      "rule": "128 is neutral: the pages blend the image onto the theme's ground colour so that flat land and all water keep that colour; each theme sets the blend mode and the opacity in its tokens (--relief-blend, --relief-opacity)"
+    },
+    "budget": {
+      "page_bytes": {
+        "html": 8388608,
+        "svg": 6291456
+      },
+      "image_base64_bytes": {
+        "html": 4718592.0,
+        "svg": 4718592.0
+      },
+      "tried": {
+        "15": {
+          "width": 7200,
+          "height": 4080,
+          "webp_bytes": 2014340,
+          "jpeg_bytes": 2842390,
+          "webp_base64": 2685788,
+          "jpeg_base64": 3789856,
+          "fits_budget": true
+        }
+      }
+    }
+  },
+  "images": {
+    "html": {
+      "file": "relief.webp",
+      "format": "webp",
+      "quality": 80,
+      "width": 7200,
+      "height": 4080,
+      "bytes": 2014340,
+      "base64_bytes": 2685788,
+      "arcsec": 15
+    },
+    "svg": {
+      "file": "relief.jpg",
+      "format": "jpeg",
+      "quality": 78,
+      "width": 7200,
+      "height": 4080,
+      "bytes": 2842390,
+      "base64_bytes": 3789856,
+      "arcsec": 15
+    },
+    "flat": 128,
+    "land_cells": 20169307,
+    "water_cells": 9206693
+  },
+  "mask": {
+    "file": "terrain_mask.png",
+    "width": 7200,
+    "height": 4080,
+    "arcsec": 15.0,
+    "bits": 1,
+    "encoding": "PNG, 1-bit greyscale, filter type 0 on every row, 1 = land",
+    "land_cells": 20169307,
+    "water_cells": 9206693,
+    "bytes": 67490,
+    "land_polygons": 145,
+    "lakes": 18,
+    "ancient_water": [
+      {
+        "layer": "coast",
+        "replace_box": [
+          47.55,
+          29.58,
+          49.0,
+          31.0
+        ],
+        "coast_lines": 3,
+        "faces": [
+          {
+            "area_deg2": 0.9508,
+            "modern_sea_share": 0.368,
+            "centroid": [
+              48.43,
+              30.099
+            ],
+            "water": true
+          },
+          {
+            "area_deg2": 1.1067,
+            "modern_sea_share": 0.019,
+            "centroid": [
+              48.141,
+              30.454
+            ],
+            "water": false
+          },
+          {
+            "area_deg2": 0.0015,
+            "modern_sea_share": 0.725,
+            "centroid": [
+              48.979,
+              30.477
+            ],
+            "water": true
+          }
+        ],
+        "rule": "the face holding most of the modern sea is water, as is any face more than half modern sea; the rest is land"
+      }
+    ]
+  },
+  "credit": "Relief: ETOPO 2022 (NOAA NCEI); rivers: HydroRIVERS (Lehner and Grill 2013)"
+}

@@ -24,6 +24,9 @@ PROVENANCE = DATA_DIR / "provenance.json"
 NAME_INDEX = DATA_DIR / "name_index.json"
 PALEO = DATA_DIR / "paleo.json"
 AREAS = DATA_DIR / "areas.json"
+TERRAIN = DATA_DIR / "terrain.json"
+LEGS = DATA_DIR / "legs.json"
+ROUTE = DATA_DIR / "route.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
@@ -35,6 +38,9 @@ OUTPUTS = {
     "provenance": "provenance.html",
     "index": "index.html",
 }
+
+# size budgets on disk (docs/ROADMAP.md, Wave 7): the build warns above them
+BUDGETS = {"map": 8 * 1024 * 1024, "svg": 6 * 1024 * 1024}
 
 VALID_KINDS = {"route", "route_nearby", "person_origin", "contingent_origin", "referenced"}
 VALID_CONFIDENCE = {"high", "medium", "low", "region"}
@@ -91,6 +97,18 @@ def load_paleo():
 
 def load_areas():
     return load_json(AREAS)
+
+
+def load_terrain():
+    return load_json(TERRAIN)
+
+
+def load_legs():
+    return load_json(LEGS)
+
+
+def load_route():
+    return load_json(ROUTE)
 
 
 def route_of(places):
@@ -432,35 +450,86 @@ def validate_places(doc, text_index=None, refs_required=False):
     return problems
 
 
+GEO_LAYERS = (("coasts", lambda c: c), ("rivers", lambda r: r["pts"]), ("lakes", lambda l: l["pts"]))
+RIVER_IDENTIFICATION = {"secure", "conventional"}
+NAMED_RIVER_WARN_KM = 5
+
+
+def _validate_layers(geo, bbox, prefix=""):
+    problems = []
+    x0, y0, x1, y1 = bbox
+    for key, pts_of in GEO_LAYERS:
+        items = geo.get(key)
+        if not isinstance(items, list) or not items:
+            problems.append(f"{prefix}{key}: missing or empty")
+            continue
+        for i, item in enumerate(items):
+            try:
+                pts = pts_of(item)
+            except (KeyError, TypeError):
+                problems.append(f"{prefix}{key}[{i}]: malformed entry")
+                continue
+            if len(pts) < (3 if key == "lakes" else 2):
+                problems.append(f"{prefix}{key}[{i}]: too few vertices ({len(pts)})")
+            for lon, lat in pts:
+                if not (x0 - 1e-9 <= lon <= x1 + 1e-9 and y0 - 1e-9 <= lat <= y1 + 1e-9):
+                    problems.append(f"{prefix}{key}[{i}]: vertex outside bbox ({lon}, {lat})")
+                    break
+    return problems
+
+
 def validate_geo(geo):
     """Return a list of problems with data/geo.json. Structure and range only: the
-    geometry itself comes from Natural Earth and is not second-guessed here."""
+    geometry itself comes from Natural Earth and HydroRIVERS and is not second-guessed
+    here. The fine layers (Wave 7) and the named rivers are checked the same way."""
     problems = []
     meta = geo.get("meta", {})
     bbox = meta.get("bbox")
     if not (isinstance(bbox, list) and len(bbox) == 4):
         problems.append("meta.bbox missing or malformed")
         bbox = [-180, -90, 180, 90]
+    problems += _validate_layers(geo, bbox)
+    if "fine" in geo:
+        problems += _validate_layers(geo["fine"], bbox, "fine.")
     x0, y0, x1, y1 = bbox
-    layers = (("coasts", lambda c: c), ("rivers", lambda r: r["pts"]), ("lakes", lambda l: l["pts"]))
-    for key, pts_of in layers:
-        items = geo.get(key)
-        if not isinstance(items, list) or not items:
-            problems.append(f"{key}: missing or empty")
-            continue
-        for i, item in enumerate(items):
-            try:
-                pts = pts_of(item)
-            except (KeyError, TypeError):
-                problems.append(f"{key}[{i}]: malformed entry")
-                continue
-            if len(pts) < (3 if key == "lakes" else 2):
-                problems.append(f"{key}[{i}]: too few vertices ({len(pts)})")
-            for lon, lat in pts:
-                if not (x0 - 1e-9 <= lon <= x1 + 1e-9 and y0 - 1e-9 <= lat <= y1 + 1e-9):
-                    problems.append(f"{key}[{i}]: vertex outside bbox ({lon}, {lat})")
-                    break
+    for i, r in enumerate(geo.get("named_rivers", [])):
+        for field in ("id", "name", "reach", "identification", "distance_km", "note", "pts"):
+            if field not in r:
+                problems.append(f"named_rivers[{i}]: missing '{field}'")
+        if r.get("identification") not in RIVER_IDENTIFICATION:
+            problems.append(f"named_rivers[{i}] {r.get('id')}: bad identification '{r.get('identification')}'")
+        pts = r.get("pts") or []
+        if len(pts) < 2:
+            problems.append(f"named_rivers[{i}] {r.get('id')}: too few vertices")
+        for lon, lat in pts:
+            if not (x0 - 1e-9 <= lon <= x1 + 1e-9 and y0 - 1e-9 <= lat <= y1 + 1e-9):
+                problems.append(f"named_rivers[{i}] {r.get('id')}: vertex outside bbox ({lon}, {lat})")
+                break
     return problems
+
+
+def check_named_rivers(geo, places_doc):
+    """Warnings, not failures: every named river must be a river place; a river place
+    whose line (named or not) is more than NAMED_RIVER_WARN_KM away, or that has no
+    line at all, is reported, since the point is never moved to meet the line."""
+    warnings = []
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    lines = {}
+    for r in geo.get("named_rivers", []):
+        p = by_id.get(r["id"])
+        if p is None or "river" not in p.get("feature_type", ""):
+            warnings.append(f"named river {r['id']} is not a river place")
+            continue
+        lines[r["id"]] = min(lines.get(r["id"], 1e9), r["distance_km"])
+    not_drawn = {n["id"]: n for n in geo.get("meta", {}).get("named_rivers", {}).get("not_drawn", [])}
+    for pid, d in sorted(lines.items()):
+        if d > NAMED_RIVER_WARN_KM:
+            warnings.append(f"{pid} stands {d} km from its river line (recorded, not corrected)")
+    for p in named(places_doc["places"]):
+        if "river" in p.get("feature_type", "") and p["id"] not in lines:
+            why = not_drawn.get(p["id"], {}).get("why", "not in the river table")
+            warnings.append(f"{p['id']} has no river line: {why}")
+    return warnings
 
 
 def validate_text(doc):
@@ -650,20 +719,13 @@ def _box_intersection(a, b):
     return [max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])]
 
 
-def substitute_paleo(geo, paleo):
-    """Return (geo with the reconstruction drawn in, problems). geo is not modified.
-
-    Per layer: modern pieces inside the replace_box are dropped and the reconstructed
-    lines drawn instead. A reconstructed line whose end lies on the replace_box edge
-    (but not on the map's own edge, where every line simply stops) is joined to the
-    nearest cut end of a dropped modern line on that edge, within
-    meta.join_tolerance_deg; a coast that cannot be joined is a problem. The dropped
-    modern coast pieces and lake rings go into geo["dropped"] to be drawn dotted."""
+def _substitute_layers(src, paleo, bbox, tol, with_lines=True):
+    """The substitution on one set of layers (the coarse basemap, or its fine level):
+    returns (layers, dropped, summary, problems). with_lines=False only drops and cuts,
+    for layers that get no reconstruction drawn into them."""
     problems = []
-    out = {"meta": dict(geo["meta"]), "coasts": list(geo["coasts"]), "rivers": list(geo["rivers"]),
-           "lakes": list(geo["lakes"]), "dropped": {"coasts": [], "lakes": []}}
-    bbox = geo["meta"]["bbox"]
-    tol = paleo["meta"].get("join_tolerance_deg", 0.03)
+    out = {"coasts": list(src.get("coasts", [])), "rivers": list(src.get("rivers", [])), "lakes": list(src.get("lakes", []))}
+    dropped_all = {"coasts": [], "lakes": []}
     summary = {}
     for layer, spec in paleo["layers"].items():
         key = PALEO_LAYERS.get(layer)
@@ -688,13 +750,13 @@ def substitute_paleo(geo, paleo):
                     continue
                 dropped.extend(inside)
                 for piece in outside:
-                    kept.append(piece if key == "coasts" else {"name": item["name"], "pts": piece})
+                    kept.append(piece if key == "coasts" else dict(item, pts=piece))
                     for end in (piece[0], piece[-1]):
                         if _on_edge(end, box):
                             cuts.append(end)
         joins = 0
         drawn = []
-        for line in spec["lines"]:
+        for line in (spec["lines"] if with_lines else []):
             pieces, _ = split_by_box(line["pts"], bbox)
             for pts in pieces:
                 pts = list(pts)
@@ -727,10 +789,38 @@ def substitute_paleo(geo, paleo):
                     drawn.append({"name": line["name"], "pts": pts[:-1] if pts[0] == pts[-1] else pts})
         out[key] = kept + drawn
         if key in ("coasts", "lakes"):
-            out["dropped"][key].extend(dropped)
+            dropped_all[key].extend(dropped)
         summary[layer] = {"replace_box": spec["replace_box"], "lines": len(drawn),
                           "vertices": sum(len(d if key == "coasts" else d["pts"]) for d in drawn),
                           "modern_dropped": len(dropped), "joins": joins}
+    return out, dropped_all, summary, problems
+
+
+def substitute_paleo(geo, paleo):
+    """Return (geo with the reconstruction drawn in, problems). geo is not modified.
+
+    Per layer: modern pieces inside the replace_box are dropped and the reconstructed
+    lines drawn instead. A reconstructed line whose end lies on the replace_box edge
+    (but not on the map's own edge, where every line simply stops) is joined to the
+    nearest cut end of a dropped modern line on that edge, within
+    meta.join_tolerance_deg; a coast that cannot be joined is a problem. The dropped
+    modern coast pieces and lake rings go into geo["dropped"] to be drawn dotted.
+    The fine level (Wave 7) gets exactly the same treatment, with its own dropped
+    pieces under geo["fine"]["dropped"]; the named rivers are cut at the box and get
+    nothing drawn into them, since the reconstruction is already in the river layers."""
+    bbox = geo["meta"]["bbox"]
+    tol = paleo["meta"].get("join_tolerance_deg", 0.03)
+    layers, dropped, summary, problems = _substitute_layers(geo, paleo, bbox, tol)
+    out = {"meta": dict(geo["meta"]), **layers, "dropped": dropped}
+    if geo.get("named_rivers") is not None:
+        cut, _, _, more = _substitute_layers({"rivers": geo["named_rivers"]}, paleo, bbox, tol, with_lines=False)
+        out["named_rivers"] = cut["rivers"]
+        problems += more
+    if geo.get("fine"):
+        fl, fd, fs, more = _substitute_layers(geo["fine"], paleo, bbox, tol)
+        out["fine"] = {"meta": geo["fine"].get("meta", {}), **fl, "dropped": fd}
+        summary = {k: dict(v, fine=fs.get(k)) for k, v in summary.items()}
+        problems += more
     out["meta"]["paleo"] = {"source": paleo["meta"]["source"], "licence": paleo["meta"]["licence"],
                             "legend": paleo["meta"]["legend"], "layers": summary}
     return out, problems
@@ -782,6 +872,289 @@ def validate_paleo(paleo, geo):
     if not problems:
         problems += substitute_paleo(geo, paleo)[1]
     return problems
+
+
+# ---- the relief and the water mask (Wave 7) ------------------------------------------
+# data/terrain.json describes the greyscale relief image beside it, which the pages
+# inline as a data URI and blend onto the land colour, and the water mask the image was
+# cut with: a 1-bit PNG written by scripts/fetch_terrain.py with no row filtering, so
+# that it can be read here with zlib alone.
+
+import base64
+import zlib
+
+WATER_TYPES = ("sea", "harbour", "coast", "strait")
+
+
+def read_mask_png(path):
+    """A 1-bit greyscale PNG with filter type 0 on every row -> (width, height, rows),
+    rows being a list of bytes objects, bits packed MSB first, 1 = land. Refuses
+    anything else, since this is not a general PNG reader."""
+    data = pathlib.Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError(f"{path}: not a PNG")
+    pos, idat, width = 8, [], None
+    while pos < len(data):
+        n = int.from_bytes(data[pos:pos + 4], "big")
+        kind = data[pos + 4:pos + 8]
+        body = data[pos + 8:pos + 8 + n]
+        if kind == b"IHDR":
+            width, height, depth, ctype = int.from_bytes(body[:4], "big"), int.from_bytes(body[4:8], "big"), body[8], body[9]
+            if depth != 1 or ctype != 0 or body[12] != 0:
+                raise ValueError(f"{path}: expected a 1-bit greyscale PNG without interlacing")
+        elif kind == b"IDAT":
+            idat.append(body)
+        pos += 12 + n
+    if width is None:
+        raise ValueError(f"{path}: no IHDR")
+    raw = zlib.decompress(b"".join(idat))
+    stride = (width + 7) // 8 + 1
+    if len(raw) != stride * height:
+        raise ValueError(f"{path}: {len(raw)} bytes of image data, expected {stride * height}")
+    rows = []
+    for y in range(height):
+        row = raw[y * stride:(y + 1) * stride]
+        if row[0] != 0:
+            raise ValueError(f"{path}: row {y} uses PNG filter {row[0]}; the mask must be written unfiltered")
+        rows.append(row[1:])
+    return width, height, rows
+
+
+def mask_cell(mask, bbox, lon, lat):
+    """(col, row) of the mask cell holding a point, or None outside the bbox."""
+    width, height, _ = mask
+    x0, y0, x1, y1 = bbox
+    if not (x0 <= lon <= x1 and y0 <= lat <= y1):
+        return None
+    col = min(int((lon - x0) / (x1 - x0) * width), width - 1)
+    row = min(int((y1 - lat) / (y1 - y0) * height), height - 1)
+    return col, row
+
+
+def mask_land(mask, col, row):
+    _, _, rows = mask
+    return (rows[row][col >> 3] >> (7 - (col & 7))) & 1 == 1
+
+
+def image_size(data):
+    """(width, height) from the header of a PNG, JPEG or WebP, standard library only."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:2] == b"\xff\xd8":
+        pos = 2
+        while pos < len(data):
+            if data[pos] != 0xFF:
+                raise ValueError("malformed JPEG")
+            marker = data[pos + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                pos += 2
+                continue
+            n = int.from_bytes(data[pos + 2:pos + 4], "big")
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                return int.from_bytes(data[pos + 7:pos + 9], "big"), int.from_bytes(data[pos + 5:pos + 7], "big")
+            pos += 2 + n
+        raise ValueError("JPEG without a frame header")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if kind == b"VP8L":
+            b = data[21:25]
+            return 1 + (b[0] | ((b[1] & 0x3F) << 8)), 1 + ((b[1] >> 6) | (b[2] << 2) | ((b[3] & 0x0F) << 10))
+        if kind == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+    raise ValueError("not a PNG, JPEG or WebP")
+
+
+def data_uri(path):
+    data = pathlib.Path(path).read_bytes()
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}[pathlib.Path(path).suffix[1:].lower()]
+    return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
+
+
+MASK_TOLERANCE_CELLS = 3     # the Natural Earth coast is 1:10m, good to about a kilometre
+
+
+def validate_terrain(terrain, geo, places_doc, mask):
+    """terrain.json's bbox equals geo.json's; each image's dimensions and size match
+    what the file says; the mask's too; every named place whose feature type is not a
+    sea, harbour, coast or strait lies on a land cell of the mask. Returns (problems,
+    warnings): a place within one cell of land passes; one further off is a warning,
+    listed for a human since the point is never moved, and a problem only when it is a
+    high-confidence point more than MASK_TOLERANCE_CELLS from any land."""
+    problems, warnings = [], []
+    meta = terrain.get("meta", {})
+    if meta.get("bbox") != geo["meta"]["bbox"]:
+        problems.append(f"bbox {meta.get('bbox')} differs from geo.json's {geo['meta']['bbox']}")
+    for key in ("html", "svg"):
+        img = terrain.get("images", {}).get(key)
+        if not img:
+            problems.append(f"images.{key} missing")
+            continue
+        path = DATA_DIR / img["file"]
+        if not path.exists():
+            problems.append(f"images.{key}: {img['file']} missing")
+            continue
+        data = path.read_bytes()
+        w, h = image_size(data)
+        if (w, h) != (img.get("width"), img.get("height")):
+            problems.append(f"images.{key}: {img['file']} is {w}x{h}, terrain.json says {img.get('width')}x{img.get('height')}")
+        if len(data) != img.get("bytes"):
+            problems.append(f"images.{key}: {img['file']} is {len(data)} bytes, terrain.json says {img.get('bytes')}")
+    m = terrain.get("mask", {})
+    if mask is None:
+        problems.append("mask missing")
+        return problems, warnings
+    width, height, _ = mask
+    if (width, height) != (m.get("width"), m.get("height")):
+        problems.append(f"mask is {width}x{height}, terrain.json says {m.get('width')}x{m.get('height')}")
+    bbox = geo["meta"]["bbox"]
+    cell_km = (bbox[3] - bbox[1]) / height * 111.0
+    for p in named(places_doc["places"]):
+        if any(t in p["feature_type"] for t in WATER_TYPES):
+            continue
+        cell = mask_cell(mask, bbox, p["lon"], p["lat"])
+        if cell is None:
+            continue
+        col, row = cell
+        def land_within(n):
+            return any(mask_land(mask, c, r) for c in range(max(col - n, 0), min(col + n + 1, width))
+                       for r in range(max(row - n, 0), min(row + n + 1, height)))
+        if land_within(1):
+            continue
+        far = not land_within(MASK_TOLERANCE_CELLS)
+        msg = (f"{p['id']} ({p['feature_type']}, {p['coord_confidence']}) lies on a water cell of the mask, "
+               f"{'more' if far else 'less'} than {MASK_TOLERANCE_CELLS * cell_km:.1f} km from land (recorded, not moved)")
+        if far and p["coord_confidence"] == "high":
+            problems.append(msg)
+        else:
+            warnings.append(msg)
+    return problems, warnings
+
+
+# ---- the legs and the inferred line of march (Wave 8) ----------------------------------
+
+LEG_MODES = {"march", "sail", "mixed"}
+ROUTE_CONFIDENCE = {"attested", "inferred", "uncertain"}
+CONSTRAINT_KINDS = {"bank", "corridor", "via", "avoid"}
+ROUTE_END_KM = 1.0
+
+
+def haversine_km(lon1, lat1, lon2, lat2):
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(a))
+
+
+def validate_legs(legs, places_doc, text_index=None):
+    """Exactly one leg per consecutive pair of stages, in order; modes and constraint
+    kinds from the vocabularies; every citation resolves; clues and figures cited."""
+    problems = []
+    stages = route_of(places_doc["places"])
+    entries = legs.get("legs")
+    if not isinstance(entries, list):
+        return ["legs missing or not a list"]
+    expected = [(a["id"], b["id"]) for a, b in zip(stages, stages[1:])]
+    got = [(l.get("from"), l.get("to")) for l in entries]
+    if got != expected:
+        problems.append(f"legs are not one per consecutive pair of stages in order ({len(got)} legs, {len(expected)} pairs)")
+    for l in entries:
+        where = f"leg {l.get('n')} {l.get('from')} -> {l.get('to')}"
+        if l.get("n") != stages[0]["route_sequence"] + entries.index(l):
+            problems.append(f"{where}: n is not the from stage's route_sequence")
+        if l.get("mode") not in LEG_MODES:
+            problems.append(f"{where}: bad mode '{l.get('mode')}'")
+        for key in ("stathmoi", "parasangs"):
+            if l.get(key) is not None and not (isinstance(l[key], int) and l[key] > 0):
+                problems.append(f"{where}: {key} must be a positive integer or null")
+        cites = list(l.get("refs", [])) + [f.get("ref") for f in l.get("figures", [])] + [c.get("ref") for c in l.get("clues", [])]
+        if l.get("halt_ref"):
+            cites.append(l["halt_ref"])
+        for r in cites:
+            if not parse_citation(r):
+                problems.append(f"{where}: malformed citation '{r}'")
+            elif text_index is not None and text_index.resolve(r) is None:
+                problems.append(f"{where}: citation {r} does not resolve")
+        for c in l.get("clues", []):
+            if not c.get("text"):
+                problems.append(f"{where}: a clue without text")
+        for c in l.get("constraints", []):
+            if c.get("kind") not in CONSTRAINT_KINDS:
+                problems.append(f"{where}: bad constraint kind '{c.get('kind')}'")
+            if not isinstance(c.get("clue"), int) or not 0 <= c["clue"] < len(l.get("clues", [])):
+                problems.append(f"{where}: constraint does not cite one of the leg's clues")
+        if l.get("attested") is not None and not (isinstance(l["attested"], int) and 0 <= l["attested"] < len(l.get("clues", []))):
+            problems.append(f"{where}: attested does not name one of the leg's clues")
+        if l.get("covers") is not None:
+            c = l["covers"]
+            if not (isinstance(c, list) and len(c) == 2 and c[0] < c[1] == l.get("n", -1) + 1):
+                problems.append(f"{where}: covers {c} must end at this leg's to stage")
+    return problems
+
+
+def validate_route(route, legs, places_doc, geo):
+    """Exactly one leg per consecutive pair of route_sequence places, in order; each
+    leg's first and last point within ROUTE_END_KM of its stages' coordinates; every
+    point inside the map box; mode and confidence from the vocabularies; the mode as
+    data/legs.json has it; a mixed leg carries both paths."""
+    problems = []
+    stages = route_of(places_doc["places"])
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    entries = route.get("legs")
+    if not isinstance(entries, list):
+        return ["legs missing or not a list"]
+    expected = [(a["id"], b["id"]) for a, b in zip(stages, stages[1:])]
+    if [(l.get("from"), l.get("to")) for l in entries] != expected:
+        problems.append(f"route legs are not one per consecutive pair of stages in order ({len(entries)} legs, {len(expected)} pairs)")
+        return problems
+    leg_modes = {l["n"]: l["mode"] for l in legs.get("legs", [])} if legs else {}
+    x0, y0, x1, y1 = geo["meta"]["bbox"]
+    for l in entries:
+        where = f"route leg {l.get('n')} {l['from']} -> {l['to']}"
+        if l.get("mode") not in LEG_MODES:
+            problems.append(f"{where}: bad mode '{l.get('mode')}'")
+        if leg_modes and leg_modes.get(l.get("n")) != l.get("mode"):
+            problems.append(f"{where}: mode '{l.get('mode')}' differs from legs.json's '{leg_modes.get(l.get('n'))}'")
+        if l.get("confidence") not in ROUTE_CONFIDENCE:
+            problems.append(f"{where}: bad confidence '{l.get('confidence')}'")
+        keys = ["points"] + (["sail_points"] if l.get("mode") == "mixed" else [])
+        for key in keys:
+            pts = l.get(key)
+            if not isinstance(pts, list) or len(pts) < 2:
+                problems.append(f"{where}: {key} needs at least two points")
+                continue
+            a, b = by_id[l["from"]], by_id[l["to"]]
+            for what, pt, p in (("first", pts[0], a), ("last", pts[-1], b)):
+                d = haversine_km(pt[0], pt[1], p["lon"], p["lat"])
+                if d > ROUTE_END_KM:
+                    problems.append(f"{where}: {key} {what} point is {d:.2f} km from {p['id']}")
+            for x, y in pts:
+                if not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9):
+                    problems.append(f"{where}: {key} vertex ({x}, {y}) outside the map box")
+                    break
+    return problems
+
+
+def route_for_drawing(ctx):
+    """The legs both maps draw: data/route.json's, or, with build.py --chords, the
+    straight chords between the stages in the same shape, for comparison. Each leg:
+    n, from, to, mode, confidence, points, and sail_points for a mixed leg."""
+    stages = route_of(ctx.places["places"])
+    if ctx.chords or ctx.route is None:
+        modes = {l["n"]: l["mode"] for l in ctx.legs["legs"]} if ctx.legs else {}
+        out = []
+        for a, b in zip(stages, stages[1:]):
+            n = a["route_sequence"]
+            leg = {"n": n, "from": a["id"], "to": b["id"], "mode": modes.get(n, "march"), "confidence": "inferred",
+                   "points": [[a["lon"], a["lat"]], [b["lon"], b["lat"]]]}
+            if leg["mode"] == "mixed":
+                leg["sail_points"] = list(leg["points"])
+            out.append(leg)
+        return out, "the straight chords between the stages (a comparison build, not the inferred line)"
+    legs = [{k: l[k] for k in ("n", "from", "to", "mode", "confidence", "points") } | ({"sail_points": l["sail_points"]} if l.get("sail_points") else {})
+            for l in ctx.route["legs"]]
+    return legs, "Line of march, inferred from the terrain; dashed where uncertain"
 
 
 # ---- HTML helpers ----------------------------------------------------------------
@@ -876,6 +1249,11 @@ class Context:
         self.text = load_text()
         self.text_index = TextIndex(self.text)
         self.areas = load_areas() if AREAS.exists() else None
+        self.terrain = load_terrain() if TERRAIN.exists() else None
+        self.mask = read_mask_png(DATA_DIR / self.terrain["mask"]["file"]) if self.terrain else None
+        self.legs = load_legs() if LEGS.exists() else None
+        self.route = load_route() if ROUTE.exists() else None
+        self.chords = False   # build.py --chords: draw the chords instead of the inferred line
         self.provenance = load_provenance() if PROVENANCE.exists() else None
         self.name_index = load_name_index() if NAME_INDEX.exists() else None
 

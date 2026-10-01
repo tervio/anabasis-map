@@ -108,11 +108,45 @@ places no restriction on use or attribution (naturalearthdata.com/about/terms-of
 - Result: `data/geo.json`, whose `meta` block repeats all of the above so the file
   describes its own provenance. About 4,500 vertices in all.
 
+- Wave 7 adds a fine level from the same layers at 0.003° (pieces down to 0.012°), and
+  the `ne_10m_land` polygons, fetched from the same mirror by `scripts/fetch_terrain.py`,
+  as the start of the water mask.
+
 The basemap is the modern shoreline and modern river courses. Where those differ from
 the geography of 401 BC (the silted gulfs of the Maeander and Cayster, the Cilician
 deltas), `docs/DECISIONS.md` says so. Not suitable for measurement: a coast simplified
 at 1.5 km is an orientation aid. The one place the modern basemap is replaced is the
 head of the Persian Gulf, next.
+
+## Relief and rivers
+
+**ETOPO 2022**, NOAA National Centers for Environmental Information, 15 Arc-Second
+Global Relief Model, doi:10.25921/fd45-gt74, public domain (US government work); its
+land heights come from the Copernicus GLO-30 DEM. Nine 15° tiles were cut to the map
+box with `gdal_translate` (the command is in `data/raw/README.md`) and committed as
+`data/raw/etopo2022_15s_box.tif`, 7200 × 4080 cells, Int16 metres. `scripts/fetch_terrain.py`
+renders it as one greyscale hillshade (azimuth 315°, altitude 45°, vertical
+exaggeration 2, a slope shade blended in) at the DEM's own resolution, which fits the
+size budget, with every water cell flat; `data/terrain.json` records the parameters
+and the sizes. Cite: NOAA National Centers for Environmental Information (2022), ETOPO
+2022 15 Arc-Second Global Relief Model.
+
+**HydroRIVERS v1.0**, Lehner, B. and Grill, G. (2013), "Global river hydrography and
+network routing: baseline data and new approaches to study the world's large river
+systems", *Hydrological Processes* 27(15): 2171–2186; https://www.hydrosheds.org.
+Licence: the HydroSHEDS licence, free for non-commercial and commercial use with
+attribution and the citation. The Europe and Middle East shapefile was clipped to the
+box and cut to reaches of mean discharge of at least 1 m³/s (`ORD_FLOW` ≤ 6, 33,940
+reaches) as `data/raw/hydrorivers_v10_box.geojson.gz`. `scripts/fetch_geo.py` draws the
+reaches of at least 10 m³/s at the fine level (geometry only) and, from its
+`NAMED_RIVERS` table, one main stem per river place Xenophon names, identified by hand
+against the discharge and the modern course; the route inference (Wave 8) prices the
+same reaches as barriers. The identifications that are the conventional one among
+several (the Teleboas as the Karasu of Muş, the Harpasus as the Çoruh, Book IV's
+Phasis as the upper Aras, the sources of the Euphrates as the Murat headwaters nearest
+the point) are marked so in the file; the Physcus is left undrawn because the Adhaim and
+the Diyala are both read for it, and the Marsyas, Carsus, Dardas and Mascas are too
+small for the data or not separate rivers.
 
 ## The head of the Persian Gulf, c. 400 BC
 
@@ -205,6 +239,39 @@ The peoples the text alone describes (the Pontic and Armenian peoples, the Thrac
 tribes, Parrhasia, Teuthrania) and the regions no usable map bounds (Mysia, Lycaonia,
 Pisidia, Paphlagonia, Bithynian Thrace, Phoenicia, Egypt, Persia, Hyrcania, Arabia, the
 Delta) stay labels alone; `docs/DECISIONS.md` lists them with the reason each.
+
+## Roads and the line of march
+
+**Itiner-e**, static version 2024 (v1.3): P. de Soto, A. Pažout, T. Brughmans et al.
+(2025), "Itiner-e: a high-resolution dataset of roads of the Roman Empire", *Scientific
+Data*; Zenodo, https://doi.org/10.5281/zenodo.17122148; CC BY 4.0. The 4,971 segments in
+the map box, reprojected and simplified to 50 m, are committed as
+`data/raw/itinere_roads_2024_box.geojson.gz` with `Type` (main or secondary) and
+`Segment_s` (Certain, Conjectured, Hypothetical). `scripts/infer_route.py` uses them as
+an attractor on the cost surface (a factor of 0.6 to 0.95 on cells within 1 km of a
+segment, Certain main roads lowest) and runs every leg with and without them: the
+network is that of c. AD 150, five centuries after the march, so its relevance is
+tested per leg and recorded, never assumed. No dataset of Achaemenid or earlier roads
+exists (`docs/SOURCE_REVIEW.md`); the Royal Road is known from Herodotus 5.52–53 as
+stations and distances and nothing is drawn for it.
+
+**HydroRIVERS** (above) enters the inference a second time, as linear barriers: every
+reach of at least 10 m³/s costs a crossing, and every reach of 300 m³/s or more cannot
+be crossed except at a stage that is a river place or a via point.
+
+**ETOPO 2022** (above) is the surface the paths are walked on, with **Tobler's hiking
+function** (W. Tobler, "Three presentations on geographical analysis and modeling",
+NCGIA Technical Report 93-1, 1993) for the walking time.
+
+**Paradeisopoulos**, "Route and Parasangs in Xenophon's Anabasis", *GRBS* 54 (2014)
+220–254, CC BY 3.0, frames the parasang diagnostic: Herodotus' parasang of 30 stadia
+(about 5.3 km) fits the highways, and a figure near 3 km an hour's march on rough
+ground. It enters `data/legs.json` only as a note on the leg to Pylae, never as a clue.
+
+**Xenophon's text**, through `data/legs.json`: every stage and parasang figure
+(44 parasang counts in 60 figures), every halt and every clue is cited to the section
+mark in force where Dakyns' sentence stands, computed by `scripts/seed_legs.py` from a
+verbatim phrase.
 
 ## Worth consulting for the next pass
 

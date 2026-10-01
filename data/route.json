@@ -1,0 +1,9122 @@
+{
+ "meta": {
+  "title": "The line of march inferred from the terrain, leg by leg",
+  "made_by": "scripts/infer_route.py",
+  "run": "2026-10-01T09:45:33Z",
+  "seconds": 89,
+  "method": "a least-cost path over the DEM per leg: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads as a multiplicative attractor run with and without, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; sea legs the shortest water path, kept near the coast where the text implies coasting; parasangs a diagnostic, never a target; the stage coordinates never moved",
+  "parameters": {
+   "window": {
+    "pad_fraction": 0.4,
+    "pad_min_km": 30.0,
+    "sail_pad_fraction": 1.0,
+    "sail_pad_min_km": 60.0,
+    "max_cells_before_coarsening": 1500000,
+    "neighbours": 16,
+    "neighbours_above_600k_cells": 8
+   },
+   "tobler": {
+    "a_kmh": 6.0,
+    "b": 3.5,
+    "c": 0.05,
+    "formula": "v = a exp(-b |s + c|)"
+   },
+   "rivers": {
+    "free_below_m3s": 10.0,
+    "impassable_at_m3s": 300.0,
+    "penalty_hours": 1.0,
+    "penalty_hours_per_m3s": 0.01,
+    "crossing_radius_km": 3.0,
+    "crossings": "via points, endpoints that are river places, and endpoints within the crossing radius of a blocking reach"
+   },
+   "roads": {
+    "buffer_km": 1.0,
+    "factors": {
+     "Main Road / Certain": 0.6,
+     "Secondary Road / Certain": 0.7,
+     "Main Road / Conjectured": 0.8,
+     "Secondary Road / Conjectured": 0.85,
+     "Main Road / Hypothetical": 0.95,
+     "Secondary Road / Hypothetical": 0.95
+    },
+    "note": "Itiner-e shows the network of c. AD 150, five centuries after the march; the with/without comparison is the test"
+   },
+   "corridor_slope": 4.0,
+   "bank_exempt_km": 2.0,
+   "snap_km": 6.0,
+   "sea_snap_km": 25.0,
+   "simplify_deg": 0.003,
+   "parasang_flag_range_km": [
+    4.5,
+    6.5
+   ],
+   "parasang_disagree_range_km": [
+    2.5,
+    8.0
+   ],
+   "moved_km": 1.0,
+   "uncertain_endpoint_confidence": [
+    "low",
+    "region"
+   ]
+  },
+  "dem": {
+   "file": "data/raw/etopo2022_15s_box.tif",
+   "source": "ETOPO 2022 15 Arc-Second Global Relief Model, NOAA NCEI, doi:10.25921/fd45-gt74",
+   "cells": [
+    7200,
+    4080
+   ],
+   "cell_arcsec": 15.0
+  },
+  "mask": "data/terrain_mask.png (scripts/fetch_terrain.py): water from vectors",
+  "sources": {
+   "rivers": "HydroRIVERS v1.0 (Lehner and Grill 2013), data/raw/hydrorivers_v10_box.geojson.gz, reaches of at least 1 m3/s; HydroSHEDS licence, attribution required",
+   "roads": "Itiner-e, static version 2024 (de Soto, Pazout, Brughmans et al. 2025), data/raw/itinere_roads_2024_box.geojson.gz, CC BY 4.0",
+   "legs": "data/legs.json (scripts/seed_legs.py): Xenophon's stages, parasangs and clues, cited",
+   "stages": "data/places.json, coordinates unchanged"
+  },
+  "not_modelled": [
+   "marsh",
+   "desert going and water",
+   "season and snow",
+   "the baggage train and the pace of an army",
+   "anything a commentary says"
+  ],
+  "confidence": {
+   "attested": "the text names the road, pass, valley or crossing (data/legs.json attested) and the path follows it",
+   "inferred": "the least-cost path meets no contradiction",
+   "uncertain": "an endpoint is a low-confidence point or a region's representative centroid, or the implied kilometres per parasang disagree with the text, or no path was found"
+  },
+  "versions": {
+   "python": "3.11.15",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "tifffile": "2026.3.3",
+   "shapely": "2.1.2",
+   "pillow": "12.3.0"
+  },
+  "counts": {
+   "legs": 96,
+   "by_confidence": {
+    "attested": 9,
+    "inferred": 10,
+    "uncertain": 77
+   },
+   "by_mode": {
+    "march": 84,
+    "sail": 6,
+    "mixed": 6
+   },
+   "compared_with_and_without_roads": 88,
+   "moved_by_roads": 38,
+   "with_parasang_diagnostic": 40,
+   "parasang_flagged": 28,
+   "unreachable": [],
+   "path_km_total": 6841.6,
+   "chord_km_total": 6179.4
+  },
+  "water_check": {
+   "rule": "every 300 m along every march path sampled against the mask; a sample on water is listed",
+   "legs_with_water_samples": [
+    {
+     "leg": 20,
+     "water_samples": 10,
+     "endpoint_snapped": {
+      "to": 2.76
+     }
+    },
+    {
+     "leg": 21,
+     "water_samples": 10,
+     "endpoint_snapped": {
+      "from": 2.76
+     }
+    },
+    {
+     "leg": 78,
+     "water_samples": 4,
+     "endpoint_snapped": {
+      "to": 0.93
+     }
+    },
+    {
+     "leg": 79,
+     "water_samples": 7,
+     "endpoint_snapped": {
+      "from": 0.93,
+      "to": 0.84
+     }
+    },
+    {
+     "leg": 80,
+     "water_samples": 3,
+     "endpoint_snapped": {
+      "from": 0.84
+     }
+    },
+    {
+     "leg": 81,
+     "water_samples": 3,
+     "endpoint_snapped": {
+      "to": 0.93
+     }
+    },
+    {
+     "leg": 82,
+     "water_samples": 3,
+     "endpoint_snapped": {
+      "from": 0.46
+     }
+    },
+    {
+     "leg": 83,
+     "water_samples": 2,
+     "endpoint_snapped": {
+      "to": 0.58
+     }
+    },
+    {
+     "leg": 87,
+     "water_samples": 15,
+     "endpoint_snapped": {
+      "to": 4.48
+     }
+    },
+    {
+     "leg": 88,
+     "water_samples": 15,
+     "endpoint_snapped": {
+      "from": 4.48
+     }
+    }
+   ]
+  }
+ },
+ "legs": [
+  {
+   "n": 1,
+   "from": "sardis",
+   "to": "maeander_river",
+   "mode": "march",
+   "points": [
+    [
+     28.0403,
+     38.4886
+    ],
+    [
+     28.0812,
+     38.4771
+    ],
+    [
+     28.2146,
+     38.4771
+    ],
+    [
+     28.2229,
+     38.4729
+    ],
+    [
+     28.2521,
+     38.4729
+    ],
+    [
+     28.2812,
+     38.4604
+    ],
+    [
+     28.2979,
+     38.4604
+    ],
+    [
+     28.3188,
+     38.4521
+    ],
+    [
+     28.5771,
+     38.3229
+    ],
+    [
+     28.6354,
+     38.2729
+    ],
+    [
+     28.8229,
+     38.1812
+    ],
+    [
+     28.8438,
+     38.1354
+    ],
+    [
+     28.8438,
+     38.1104
+    ],
+    [
+     28.8521,
+     38.0938
+    ],
+    [
+     28.8688,
+     38.0771
+    ],
+    [
+     28.9271,
+     38.0479
+    ],
+    [
+     28.95,
+     38.05
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 93.2,
+    "stathmoi": 3,
+    "parasangs": 22,
+    "window_cells": [
+     394,
+     235
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 99.3,
+    "path_km_no_roads": 97.2,
+    "detour": 1.07,
+    "hours": 16.2,
+    "hours_no_roads": 19.6,
+    "road_share": 0.95,
+    "road_share_no_roads": 0.3,
+    "moved_max_km": 7.45,
+    "moved_mean_km": 2.02,
+    "moved": true,
+    "seconds": 0.9,
+    "span_km": 99.3,
+    "km_per_parasang": 4.51,
+    "parasang_flag": false,
+    "km_per_stathmos": 33.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 2,
+   "from": "maeander_river",
+   "to": "colossae",
+   "mode": "march",
+   "points": [
+    [
+     28.95,
+     38.05
+    ],
+    [
+     28.9604,
+     38.0021
+    ],
+    [
+     29.0396,
+     37.9229
+    ],
+    [
+     29.0521,
+     37.8979
+    ],
+    [
+     29.0812,
+     37.8812
+    ],
+    [
+     29.1021,
+     37.8604
+    ],
+    [
+     29.1104,
+     37.8438
+    ],
+    [
+     29.2062,
+     37.7979
+    ],
+    [
+     29.2188,
+     37.7979
+    ],
+    [
+     29.2625,
+     37.7833
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 40.4,
+    "stathmoi": 1,
+    "parasangs": 8,
+    "window_cells": [
+     239,
+     194
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 42.8,
+    "path_km_no_roads": 40.5,
+    "detour": 1.06,
+    "hours": 8.3,
+    "hours_no_roads": 9.3,
+    "road_share": 0.75,
+    "road_share_no_roads": 0.18,
+    "moved_max_km": 4.51,
+    "moved_mean_km": 2.69,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 42.8,
+    "km_per_parasang": 5.35,
+    "parasang_flag": false,
+    "km_per_stathmos": 42.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 3,
+   "from": "colossae",
+   "to": "celaenae",
+   "mode": "march",
+   "points": [
+    [
+     29.2625,
+     37.7833
+    ],
+    [
+     29.2979,
+     37.7854
+    ],
+    [
+     29.3146,
+     37.7937
+    ],
+    [
+     29.3271,
+     37.7937
+    ],
+    [
+     29.4021,
+     37.8271
+    ],
+    [
+     29.4729,
+     37.8438
+    ],
+    [
+     29.5104,
+     37.8438
+    ],
+    [
+     29.5604,
+     37.8271
+    ],
+    [
+     29.7438,
+     37.8271
+    ],
+    [
+     29.7604,
+     37.8354
+    ],
+    [
+     29.7938,
+     37.8688
+    ],
+    [
+     30.0104,
+     37.9771
+    ],
+    [
+     30.0396,
+     38.0021
+    ],
+    [
+     30.1653,
+     38.0642
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 85.1,
+    "stathmoi": 3,
+    "parasangs": 20,
+    "window_cells": [
+     391,
+     198
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 89.9,
+    "path_km_no_roads": 87.6,
+    "detour": 1.06,
+    "hours": 14.4,
+    "hours_no_roads": 18.0,
+    "road_share": 1.0,
+    "road_share_no_roads": 0.14,
+    "moved_max_km": 15.13,
+    "moved_mean_km": 6.98,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 89.9,
+    "km_per_parasang": 4.5,
+    "parasang_flag": false,
+    "km_per_stathmos": 30.0
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 4,
+   "from": "celaenae",
+   "to": "peltae",
+   "mode": "march",
+   "points": [
+    [
+     30.1653,
+     38.0642
+    ],
+    [
+     30.1271,
+     38.0854
+    ],
+    [
+     30.0938,
+     38.1188
+    ],
+    [
+     30.0688,
+     38.1312
+    ],
+    [
+     30.0396,
+     38.1354
+    ],
+    [
+     30.0062,
+     38.1521
+    ],
+    [
+     29.9479,
+     38.1604
+    ],
+    [
+     29.9146,
+     38.1771
+    ],
+    [
+     29.8771,
+     38.1896
+    ],
+    [
+     29.8562,
+     38.1896
+    ],
+    [
+     29.8312,
+     38.2021
+    ],
+    [
+     29.7729,
+     38.2396
+    ],
+    [
+     29.74,
+     38.3
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 45.5,
+    "stathmoi": 2,
+    "parasangs": 10,
+    "window_cells": [
+     267,
+     187
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 48.0,
+    "path_km_no_roads": 45.7,
+    "detour": 1.05,
+    "hours": 8.2,
+    "hours_no_roads": 9.0,
+    "road_share": 0.93,
+    "road_share_no_roads": 0.28,
+    "moved_max_km": 4.72,
+    "moved_mean_km": 2.14,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 48.0,
+    "km_per_parasang": 4.8,
+    "parasang_flag": false,
+    "km_per_stathmos": 24.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 5,
+   "from": "peltae",
+   "to": "ceramon_agora",
+   "mode": "march",
+   "points": [
+    [
+     29.74,
+     38.3
+    ],
+    [
+     29.7562,
+     38.3146
+    ],
+    [
+     29.8312,
+     38.3521
+    ],
+    [
+     29.8854,
+     38.4229
+    ],
+    [
+     29.8938,
+     38.4438
+    ],
+    [
+     29.8938,
+     38.4771
+    ],
+    [
+     30.0,
+     38.7
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 49.9,
+    "stathmoi": 2,
+    "parasangs": 12,
+    "window_cells": [
+     229,
+     226
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 51.7,
+    "path_km_no_roads": 50.2,
+    "detour": 1.04,
+    "hours": 10.3,
+    "hours_no_roads": 10.6,
+    "road_share": 0.38,
+    "road_share_no_roads": 0.14,
+    "moved_max_km": 4.1,
+    "moved_mean_km": 1.86,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 51.7,
+    "km_per_parasang": 4.31,
+    "parasang_flag": true,
+    "km_per_stathmos": 25.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 6,
+   "from": "ceramon_agora",
+   "to": "caystru_pedion",
+   "mode": "march",
+   "points": [
+    [
+     30.0,
+     38.7
+    ],
+    [
+     30.0271,
+     38.6979
+    ],
+    [
+     30.0562,
+     38.6854
+    ],
+    [
+     30.1021,
+     38.6854
+    ],
+    [
+     30.1396,
+     38.6687
+    ],
+    [
+     30.1646,
+     38.6646
+    ],
+    [
+     30.2062,
+     38.6438
+    ],
+    [
+     30.2312,
+     38.6396
+    ],
+    [
+     30.4146,
+     38.6396
+    ],
+    [
+     30.4354,
+     38.6354
+    ],
+    [
+     30.4604,
+     38.6229
+    ],
+    [
+     30.5062,
+     38.6188
+    ],
+    [
+     30.5521,
+     38.5979
+    ],
+    [
+     30.5646,
+     38.6021
+    ],
+    [
+     30.6,
+     38.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 53.3,
+    "stathmoi": 3,
+    "parasangs": 30,
+    "window_cells": [
+     310,
+     154
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 55.0,
+    "path_km_no_roads": 55.2,
+    "detour": 1.03,
+    "hours": 11.4,
+    "hours_no_roads": 11.5,
+    "road_share": 0.11,
+    "road_share_no_roads": 0.08,
+    "moved_max_km": 2.78,
+    "moved_mean_km": 0.85,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 55.0,
+    "km_per_parasang": 1.83,
+    "parasang_flag": true,
+    "km_per_stathmos": 18.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low; 1.83 km a parasang disagrees with the text"
+  },
+  {
+   "n": 7,
+   "from": "caystru_pedion",
+   "to": "thymbrium",
+   "mode": "march",
+   "points": [
+    [
+     30.6,
+     38.6
+    ],
+    [
+     30.6354,
+     38.6062
+    ],
+    [
+     30.7229,
+     38.6563
+    ],
+    [
+     30.7521,
+     38.6563
+    ],
+    [
+     30.7771,
+     38.6438
+    ],
+    [
+     30.8188,
+     38.6396
+    ],
+    [
+     30.8688,
+     38.6146
+    ],
+    [
+     30.9188,
+     38.5979
+    ],
+    [
+     30.9396,
+     38.5938
+    ],
+    [
+     31.0604,
+     38.5938
+    ],
+    [
+     31.0979,
+     38.5813
+    ],
+    [
+     31.1188,
+     38.5813
+    ],
+    [
+     31.1438,
+     38.5688
+    ],
+    [
+     31.1562,
+     38.5688
+    ],
+    [
+     31.2146,
+     38.5396
+    ],
+    [
+     31.2438,
+     38.5188
+    ],
+    [
+     31.42,
+     38.35
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 76.6,
+    "stathmoi": 2,
+    "parasangs": 10,
+    "window_cells": [
+     363,
+     190
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 86.3,
+    "path_km_no_roads": 83.2,
+    "detour": 1.13,
+    "hours": 14.1,
+    "hours_no_roads": 16.6,
+    "road_share": 0.94,
+    "road_share_no_roads": 0.51,
+    "moved_max_km": 8.97,
+    "moved_mean_km": 1.9,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 86.3,
+    "km_per_parasang": 8.63,
+    "parasang_flag": true,
+    "km_per_stathmos": 43.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low; 8.63 km a parasang disagrees with the text"
+  },
+  {
+   "n": 8,
+   "from": "thymbrium",
+   "to": "tyriaeum",
+   "mode": "march",
+   "points": [
+    [
+     31.42,
+     38.35
+    ],
+    [
+     31.5104,
+     38.3521
+    ],
+    [
+     31.5271,
+     38.3438
+    ],
+    [
+     31.5396,
+     38.3438
+    ],
+    [
+     31.6104,
+     38.3104
+    ],
+    [
+     31.6396,
+     38.3021
+    ],
+    [
+     31.6646,
+     38.3021
+    ],
+    [
+     31.6854,
+     38.2938
+    ],
+    [
+     31.7688,
+     38.2938
+    ],
+    [
+     31.7771,
+     38.2896
+    ],
+    [
+     31.8688,
+     38.2854
+    ],
+    [
+     31.8896,
+     38.2771
+    ],
+    [
+     31.9128,
+     38.2786
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 43.7,
+    "stathmoi": 2,
+    "parasangs": 10,
+    "window_cells": [
+     284,
+     147
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 45.1,
+    "path_km_no_roads": 44.9,
+    "detour": 1.03,
+    "hours": 7.3,
+    "hours_no_roads": 9.1,
+    "road_share": 1.0,
+    "road_share_no_roads": 0.53,
+    "moved_max_km": 2.78,
+    "moved_mean_km": 0.89,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 45.1,
+    "km_per_parasang": 4.51,
+    "parasang_flag": false,
+    "km_per_stathmos": 22.6
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 9,
+   "from": "tyriaeum",
+   "to": "iconium",
+   "mode": "march",
+   "points": [
+    [
+     31.9128,
+     38.2786
+    ],
+    [
+     31.9521,
+     38.2812
+    ],
+    [
+     31.9729,
+     38.2896
+    ],
+    [
+     32.0396,
+     38.2896
+    ],
+    [
+     32.1062,
+     38.2729
+    ],
+    [
+     32.1354,
+     38.2604
+    ],
+    [
+     32.1521,
+     38.2604
+    ],
+    [
+     32.2646,
+     38.2229
+    ],
+    [
+     32.2896,
+     38.2229
+    ],
+    [
+     32.3062,
+     38.2146
+    ],
+    [
+     32.3438,
+     38.2146
+    ],
+    [
+     32.3812,
+     38.2021
+    ],
+    [
+     32.4188,
+     38.1979
+    ],
+    [
+     32.4521,
+     38.1812
+    ],
+    [
+     32.4812,
+     38.1479
+    ],
+    [
+     32.4896,
+     38.1104
+    ],
+    [
+     32.5146,
+     38.0562
+    ],
+    [
+     32.5229,
+     37.9312
+    ],
+    [
+     32.4932,
+     37.8746
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 67.8,
+    "stathmoi": 3,
+    "parasangs": 20,
+    "window_cells": [
+     305,
+     227
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 85.8,
+    "path_km_no_roads": 68.9,
+    "detour": 1.27,
+    "hours": 12.2,
+    "hours_no_roads": 14.0,
+    "road_share": 0.99,
+    "road_share_no_roads": 0.05,
+    "moved_max_km": 23.11,
+    "moved_mean_km": 12.73,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 85.8,
+    "km_per_parasang": 4.29,
+    "parasang_flag": true,
+    "km_per_stathmos": 28.6
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 10,
+   "from": "iconium",
+   "to": "lycaonia",
+   "mode": "march",
+   "points": [
+    [
+     32.4932,
+     37.8746
+    ],
+    [
+     32.5062,
+     37.8646
+    ],
+    [
+     32.6479,
+     37.8646
+    ],
+    [
+     32.6562,
+     37.8604
+    ],
+    [
+     32.6854,
+     37.8604
+    ],
+    [
+     32.7854,
+     37.9104
+    ],
+    [
+     32.8354,
+     37.9104
+    ],
+    [
+     32.9604,
+     37.8479
+    ],
+    [
+     33.0062,
+     37.8479
+    ],
+    [
+     33.3,
+     37.7
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 73.5,
+    "stathmoi": 5,
+    "parasangs": 30,
+    "window_cells": [
+     358,
+     172
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 79.9,
+    "path_km_no_roads": 78.7,
+    "detour": 1.09,
+    "hours": 15.1,
+    "hours_no_roads": 15.6,
+    "road_share": 0.4,
+    "road_share_no_roads": 0.04,
+    "moved_max_km": 5.57,
+    "moved_mean_km": 1.97,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 79.9,
+    "km_per_parasang": 2.66,
+    "parasang_flag": true,
+    "km_per_stathmos": 16.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 11,
+   "from": "lycaonia",
+   "to": "cappadocia",
+   "mode": "march",
+   "points": [
+    [
+     33.3,
+     37.7
+    ],
+    [
+     33.3229,
+     37.7396
+    ],
+    [
+     33.3646,
+     37.7854
+    ],
+    [
+     33.4021,
+     37.8396
+    ],
+    [
+     33.5438,
+     38.1229
+    ],
+    [
+     33.5812,
+     38.1521
+    ],
+    [
+     33.6979,
+     38.2646
+    ],
+    [
+     33.7646,
+     38.2979
+    ],
+    [
+     33.8062,
+     38.3062
+    ],
+    [
+     33.8812,
+     38.3312
+    ],
+    [
+     33.9021,
+     38.3312
+    ],
+    [
+     33.9438,
+     38.3479
+    ],
+    [
+     33.9646,
+     38.3479
+    ],
+    [
+     34.0104,
+     38.3688
+    ],
+    [
+     34.0396,
+     38.3979
+    ],
+    [
+     34.0729,
+     38.4146
+    ],
+    [
+     34.1562,
+     38.4521
+    ],
+    [
+     34.1812,
+     38.4562
+    ],
+    [
+     34.3188,
+     38.5146
+    ],
+    [
+     34.3688,
+     38.5146
+    ],
+    [
+     34.4021,
+     38.5312
+    ],
+    [
+     34.4229,
+     38.5312
+    ],
+    [
+     34.4604,
+     38.5437
+    ],
+    [
+     34.4979,
+     38.5479
+    ],
+    [
+     34.5146,
+     38.5562
+    ],
+    [
+     34.6188,
+     38.5604
+    ],
+    [
+     34.6771,
+     38.5896
+    ],
+    [
+     34.7146,
+     38.5854
+    ],
+    [
+     34.7396,
+     38.5979
+    ],
+    [
+     34.7646,
+     38.6021
+    ],
+    [
+     34.8,
+     38.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 165.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     649,
+     390
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 178.9,
+    "path_km_no_roads": 166.4,
+    "detour": 1.08,
+    "hours": 29.5,
+    "hours_no_roads": 33.6,
+    "road_share": 0.74,
+    "road_share_no_roads": 0.09,
+    "moved_max_km": 25.07,
+    "moved_mean_km": 12.73,
+    "moved": true,
+    "seconds": 2.7,
+    "span_km": 178.9,
+    "covered_by": 12
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 12,
+   "from": "cappadocia",
+   "to": "dana",
+   "mode": "march",
+   "points": [
+    [
+     34.8,
+     38.6
+    ],
+    [
+     34.7521,
+     38.5146
+    ],
+    [
+     34.7438,
+     38.3562
+    ],
+    [
+     34.7729,
+     38.2854
+    ],
+    [
+     34.7688,
+     38.2229
+    ],
+    [
+     34.7938,
+     38.1729
+    ],
+    [
+     34.7938,
+     38.1312
+    ],
+    [
+     34.8104,
+     38.0813
+    ],
+    [
+     34.7729,
+     38.0396
+    ],
+    [
+     34.7646,
+     38.0229
+    ],
+    [
+     34.6938,
+     37.9604
+    ],
+    [
+     34.6438,
+     37.8938
+    ],
+    [
+     34.6188,
+     37.8438
+    ],
+    [
+     34.6156,
+     37.8225
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 87.9,
+    "stathmoi": 4,
+    "parasangs": 25,
+    "covers": [
+     11,
+     13
+    ],
+    "window_cells": [
+     210,
+     337
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 93.5,
+    "path_km_no_roads": 89.0,
+    "detour": 1.06,
+    "hours": 14.8,
+    "hours_no_roads": 17.6,
+    "road_share": 0.91,
+    "road_share_no_roads": 0.27,
+    "moved_max_km": 7.67,
+    "moved_mean_km": 2.44,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 272.4,
+    "km_per_parasang": 10.9,
+    "parasang_flag": true,
+    "km_per_stathmos": 68.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region; 10.9 km a parasang disagrees with the text"
+  },
+  {
+   "n": 13,
+   "from": "dana",
+   "to": "cilician_gates",
+   "mode": "march",
+   "points": [
+    [
+     34.6156,
+     37.8225
+    ],
+    [
+     34.6771,
+     37.7104
+    ],
+    [
+     34.7104,
+     37.6562
+    ],
+    [
+     34.7229,
+     37.6479
+    ],
+    [
+     34.7312,
+     37.6188
+    ],
+    [
+     34.7604,
+     37.5604
+    ],
+    [
+     34.8021,
+     37.5354
+    ],
+    [
+     34.8146,
+     37.5146
+    ],
+    [
+     34.8604,
+     37.4729
+    ],
+    [
+     34.8688,
+     37.4562
+    ],
+    [
+     34.8646,
+     37.4146
+    ],
+    [
+     34.8271,
+     37.3604
+    ],
+    [
+     34.8021,
+     37.3354
+    ],
+    [
+     34.7812,
+     37.2937
+    ],
+    [
+     34.7833,
+     37.2833
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 61.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     204,
+     260
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 68.6,
+    "path_km_no_roads": 67.6,
+    "detour": 1.11,
+    "hours": 11.2,
+    "hours_no_roads": 14.1,
+    "road_share": 0.76,
+    "road_share_no_roads": 0.56,
+    "moved_max_km": 1.89,
+    "moved_mean_km": 0.33,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 68.6
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "the entrance into Cilicia by an exceedingly steep cart-road, impracticable against resistance",
+    "ref": "1.2.21"
+   }
+  },
+  {
+   "n": 14,
+   "from": "cilician_gates",
+   "to": "cilicia",
+   "mode": "march",
+   "points": [
+    [
+     34.7833,
+     37.2833
+    ],
+    [
+     34.7979,
+     37.2354
+    ],
+    [
+     34.8187,
+     37.2146
+    ],
+    [
+     34.8437,
+     37.2021
+    ],
+    [
+     34.8729,
+     37.2062
+    ],
+    [
+     34.8938,
+     37.1979
+    ],
+    [
+     34.9437,
+     37.1646
+    ],
+    [
+     35.2562,
+     36.9979
+    ],
+    [
+     35.3,
+     37.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 55.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     288,
+     198
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 58.8,
+    "path_km_no_roads": 56.3,
+    "detour": 1.06,
+    "hours": 10.2,
+    "hours_no_roads": 11.2,
+    "road_share": 0.53,
+    "road_share_no_roads": 0.29,
+    "moved_max_km": 2.95,
+    "moved_mean_km": 0.99,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 58.8,
+    "covered_by": 15
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 15,
+   "from": "cilicia",
+   "to": "tarsus",
+   "mode": "march",
+   "points": [
+    [
+     35.3,
+     37.0
+    ],
+    [
+     35.2062,
+     36.9979
+    ],
+    [
+     35.1604,
+     36.9896
+    ],
+    [
+     35.1312,
+     36.9896
+    ],
+    [
+     35.0979,
+     36.9812
+    ],
+    [
+     35.0604,
+     36.9812
+    ],
+    [
+     34.9396,
+     36.9229
+    ],
+    [
+     34.9062,
+     36.9229
+    ],
+    [
+     34.8925,
+     36.9177
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 37.3,
+    "stathmoi": 4,
+    "parasangs": 25,
+    "covers": [
+     14,
+     16
+    ],
+    "window_cells": [
+     260,
+     150
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 38.4,
+    "path_km_no_roads": 38.8,
+    "detour": 1.03,
+    "hours": 7.0,
+    "hours_no_roads": 8.8,
+    "road_share": 1.0,
+    "road_share_no_roads": 0.32,
+    "moved_max_km": 1.99,
+    "moved_mean_km": 0.91,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 97.2,
+    "km_per_parasang": 3.89,
+    "parasang_flag": true,
+    "km_per_stathmos": 24.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 16,
+   "from": "tarsus",
+   "to": "psarus_river",
+   "mode": "march",
+   "points": [
+    [
+     34.8925,
+     36.9177
+    ],
+    [
+     34.9021,
+     36.9229
+    ],
+    [
+     34.9396,
+     36.9229
+    ],
+    [
+     35.0604,
+     36.9812
+    ],
+    [
+     35.0979,
+     36.9812
+    ],
+    [
+     35.1312,
+     36.9896
+    ],
+    [
+     35.32,
+     36.99
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 38.8,
+    "stathmoi": 2,
+    "parasangs": 10,
+    "window_cells": [
+     265,
+     148
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 40.1,
+    "path_km_no_roads": 40.2,
+    "detour": 1.03,
+    "hours": 7.3,
+    "hours_no_roads": 9.1,
+    "road_share": 1.0,
+    "road_share_no_roads": 0.56,
+    "moved_max_km": 1.77,
+    "moved_mean_km": 0.5,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 40.1,
+    "km_per_parasang": 4.01,
+    "parasang_flag": true,
+    "km_per_stathmos": 20.1
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 17,
+   "from": "psarus_river",
+   "to": "pyramus_river",
+   "mode": "march",
+   "points": [
+    [
+     35.32,
+     36.99
+    ],
+    [
+     35.3396,
+     36.9854
+    ],
+    [
+     35.4729,
+     36.9812
+    ],
+    [
+     35.4979,
+     36.9688
+    ],
+    [
+     35.5188,
+     36.9688
+    ],
+    [
+     35.5396,
+     36.9604
+    ],
+    [
+     35.6021,
+     36.9604
+    ],
+    [
+     35.63,
+     36.95
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 27.9,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     238,
+     140
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 28.5,
+    "path_km_no_roads": 28.6,
+    "detour": 1.02,
+    "hours": 9.3,
+    "hours_no_roads": 11.6,
+    "road_share": 0.99,
+    "road_share_no_roads": 0.62,
+    "moved_max_km": 0.93,
+    "moved_mean_km": 0.36,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 28.5,
+    "covered_by": 18
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 18,
+   "from": "pyramus_river",
+   "to": "issus",
+   "mode": "march",
+   "points": [
+    [
+     35.63,
+     36.95
+    ],
+    [
+     35.6521,
+     36.9521
+    ],
+    [
+     35.7104,
+     36.9854
+    ],
+    [
+     35.7271,
+     36.9854
+    ],
+    [
+     35.7521,
+     36.9729
+    ],
+    [
+     35.7646,
+     36.9729
+    ],
+    [
+     35.8229,
+     36.9438
+    ],
+    [
+     35.8479,
+     36.9438
+    ],
+    [
+     35.8854,
+     36.9271
+    ],
+    [
+     36.0479,
+     36.9271
+    ],
+    [
+     36.1521,
+     36.8729
+    ],
+    [
+     36.1896,
+     36.8729
+    ],
+    [
+     36.2,
+     36.8667
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 51.5,
+    "stathmoi": 1,
+    "parasangs": 5,
+    "covers": [
+     17,
+     19
+    ],
+    "window_cells": [
+     299,
+     150
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 55.7,
+    "path_km_no_roads": 53.0,
+    "detour": 1.08,
+    "hours": 8.5,
+    "hours_no_roads": 10.8,
+    "road_share": 0.9,
+    "road_share_no_roads": 0.58,
+    "moved_max_km": 5.67,
+    "moved_mean_km": 1.18,
+    "moved": true,
+    "seconds": 0.4,
+    "span_km": 84.2,
+    "km_per_parasang": 16.84,
+    "parasang_flag": true,
+    "km_per_stathmos": 84.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "16.84 km a parasang disagrees with the text"
+  },
+  {
+   "n": 19,
+   "from": "issus",
+   "to": "syrian_gates",
+   "mode": "march",
+   "points": [
+    [
+     36.2,
+     36.8667
+    ],
+    [
+     36.1979,
+     36.8021
+    ],
+    [
+     36.2062,
+     36.7854
+    ],
+    [
+     36.2062,
+     36.7063
+    ],
+    [
+     36.2146,
+     36.6813
+    ],
+    [
+     36.2146,
+     36.6521
+    ],
+    [
+     36.2104,
+     36.6438
+    ],
+    [
+     36.2104,
+     36.6396
+    ],
+    [
+     36.2062,
+     36.6312
+    ],
+    [
+     36.2021,
+     36.6229
+    ],
+    [
+     36.2,
+     36.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 29.7,
+    "stathmoi": 1,
+    "parasangs": 5,
+    "window_cells": [
+     162,
+     194
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 12 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 30.1,
+    "path_km_no_roads": 30.1,
+    "detour": 1.02,
+    "hours": 5.1,
+    "hours_no_roads": 6.0,
+    "road_share": 0.79,
+    "road_share_no_roads": 0.62,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.17,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 30.1,
+    "km_per_parasang": 6.02,
+    "parasang_flag": false,
+    "km_per_stathmos": 30.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 20,
+   "from": "syrian_gates",
+   "to": "carsus_river",
+   "mode": "march",
+   "points": [
+    [
+     36.2,
+     36.6
+    ],
+    [
+     36.1771,
+     36.5979
+    ],
+    [
+     36.16,
+     36.62
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 4.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     172,
+     135
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "to": 2.76
+    },
+    "path_km": 5.0,
+    "path_km_no_roads": 5.0,
+    "detour": 1.18,
+    "hours": 0.4,
+    "hours_no_roads": 0.5,
+    "road_share": 0.5,
+    "road_share_no_roads": 0.5,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.14,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 5.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 21,
+   "from": "carsus_river",
+   "to": "myriandus",
+   "mode": "march",
+   "points": [
+    [
+     36.16,
+     36.62
+    ],
+    [
+     36.1771,
+     36.5979
+    ],
+    [
+     36.15,
+     36.55
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 7.8,
+    "stathmoi": 1,
+    "parasangs": 5,
+    "window_cells": [
+     164,
+     147
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 12 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "from": 2.76
+    },
+    "path_km": 8.7,
+    "path_km_no_roads": 8.7,
+    "detour": 1.12,
+    "hours": 1.0,
+    "hours_no_roads": 1.3,
+    "road_share": 0.88,
+    "road_share_no_roads": 0.88,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 8.7,
+    "km_per_parasang": 1.74,
+    "parasang_flag": true,
+    "km_per_stathmos": 8.7
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low; 1.74 km a parasang disagrees with the text"
+  },
+  {
+   "n": 22,
+   "from": "myriandus",
+   "to": "chalus_river",
+   "mode": "march",
+   "points": [
+    [
+     36.15,
+     36.55
+    ],
+    [
+     36.1646,
+     36.5229
+    ],
+    [
+     36.1938,
+     36.4938
+    ],
+    [
+     36.2146,
+     36.4812
+    ],
+    [
+     36.2479,
+     36.4146
+    ],
+    [
+     36.2396,
+     36.3854
+    ],
+    [
+     36.2646,
+     36.3229
+    ],
+    [
+     36.3229,
+     36.2938
+    ],
+    [
+     36.3604,
+     36.2521
+    ],
+    [
+     36.3771,
+     36.2479
+    ],
+    [
+     36.5771,
+     36.2479
+    ],
+    [
+     36.5854,
+     36.2438
+    ],
+    [
+     36.6562,
+     36.2396
+    ],
+    [
+     36.6729,
+     36.2354
+    ],
+    [
+     36.7812,
+     36.1812
+    ],
+    [
+     36.8354,
+     36.1396
+    ],
+    [
+     36.8604,
+     36.1312
+    ],
+    [
+     36.9312,
+     36.1354
+    ],
+    [
+     36.9604,
+     36.1479
+    ],
+    [
+     36.9938,
+     36.1521
+    ],
+    [
+     37.0312,
+     36.1688
+    ],
+    [
+     37.0646,
+     36.1771
+    ],
+    [
+     37.0896,
+     36.1771
+    ],
+    [
+     37.1396,
+     36.2021
+    ],
+    [
+     37.15,
+     36.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 97.6,
+    "stathmoi": 4,
+    "parasangs": 20,
+    "window_cells": [
+     432,
+     214
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 117.0,
+    "path_km_no_roads": 101.7,
+    "detour": 1.2,
+    "hours": 20.7,
+    "hours_no_roads": 24.4,
+    "road_share": 0.88,
+    "road_share_no_roads": 0.18,
+    "moved_max_km": 22.33,
+    "moved_mean_km": 12.25,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 117.0,
+    "km_per_parasang": 5.85,
+    "parasang_flag": false,
+    "km_per_stathmos": 29.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 23,
+   "from": "chalus_river",
+   "to": "dardas_river",
+   "mode": "march",
+   "points": [
+    [
+     37.15,
+     36.2
+    ],
+    [
+     37.2646,
+     36.2604
+    ],
+    [
+     37.2979,
+     36.2812
+    ],
+    [
+     37.3146,
+     36.2979
+    ],
+    [
+     37.4563,
+     36.3688
+    ],
+    [
+     37.5062,
+     36.3812
+    ],
+    [
+     37.5396,
+     36.3979
+    ],
+    [
+     37.5813,
+     36.3979
+    ],
+    [
+     37.7562,
+     36.4812
+    ],
+    [
+     37.7688,
+     36.4812
+    ],
+    [
+     37.8229,
+     36.5021
+    ],
+    [
+     37.8896,
+     36.5146
+    ],
+    [
+     37.9563,
+     36.5188
+    ],
+    [
+     37.9812,
+     36.5021
+    ],
+    [
+     38.2,
+     36.5
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 99.8,
+    "stathmoi": 5,
+    "parasangs": 30,
+    "window_cells": [
+     454,
+     202
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 104.5,
+    "path_km_no_roads": 103.1,
+    "detour": 1.05,
+    "hours": 14.3,
+    "hours_no_roads": 20.6,
+    "road_share": 0.72,
+    "road_share_no_roads": 0.21,
+    "moved_max_km": 3.33,
+    "moved_mean_km": 1.18,
+    "moved": true,
+    "seconds": 0.8,
+    "span_km": 104.5,
+    "km_per_parasang": 3.48,
+    "parasang_flag": true,
+    "km_per_stathmos": 20.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 24,
+   "from": "dardas_river",
+   "to": "thapsacus",
+   "mode": "march",
+   "points": [
+    [
+     38.2,
+     36.5
+    ],
+    [
+     38.1854,
+     36.4062
+    ],
+    [
+     38.1687,
+     36.3562
+    ],
+    [
+     38.1729,
+     36.3229
+    ],
+    [
+     38.1479,
+     36.2812
+    ],
+    [
+     38.1188,
+     36.2521
+    ],
+    [
+     38.1062,
+     36.2271
+    ],
+    [
+     38.0854,
+     36.2063
+    ],
+    [
+     38.0521,
+     36.1396
+    ],
+    [
+     38.0521,
+     36.0813
+    ],
+    [
+     38.0687,
+     36.0479
+    ],
+    [
+     38.1479,
+     35.9688
+    ],
+    [
+     38.1604,
+     35.9438
+    ],
+    [
+     38.1937,
+     35.9271
+    ],
+    [
+     38.2438,
+     35.9229
+    ],
+    [
+     38.3854,
+     35.8646
+    ],
+    [
+     38.4229,
+     35.8604
+    ],
+    [
+     38.4396,
+     35.8521
+    ],
+    [
+     38.4521,
+     35.8521
+    ],
+    [
+     38.4854,
+     35.8688
+    ],
+    [
+     38.5146,
+     35.8688
+    ],
+    [
+     38.5396,
+     35.8812
+    ],
+    [
+     38.55,
+     35.88
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 75.8,
+    "stathmoi": 3,
+    "parasangs": 15,
+    "window_cells": [
+     246,
+     279
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 106.5,
+    "path_km_no_roads": 100.9,
+    "detour": 1.41,
+    "hours": 25.8,
+    "hours_no_roads": 28.5,
+    "road_share": 0.88,
+    "road_share_no_roads": 0.11,
+    "moved_max_km": 4.25,
+    "moved_mean_km": 1.84,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 106.5,
+    "km_per_parasang": 7.1,
+    "parasang_flag": true,
+    "km_per_stathmos": 35.5
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 25,
+   "from": "thapsacus",
+   "to": "euphrates",
+   "mode": "march",
+   "points": [
+    [
+     38.55,
+     35.88
+    ],
+    [
+     38.55,
+     35.88
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 0.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "path_km": 0.0,
+    "zero_length": true,
+    "seconds": 0.0,
+    "span_km": 0.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 26,
+   "from": "euphrates",
+   "to": "syria",
+   "mode": "march",
+   "points": [
+    [
+     38.55,
+     35.88
+    ],
+    [
+     38.5313,
+     35.8729
+    ],
+    [
+     38.4979,
+     35.8396
+    ],
+    [
+     38.1979,
+     35.6896
+    ],
+    [
+     38.0979,
+     35.6021
+    ],
+    [
+     38.0,
+     35.5
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 65.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     292,
+     221
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 66.1,
+    "path_km_no_roads": 66.0,
+    "detour": 1.01,
+    "hours": 21.4,
+    "hours_no_roads": 21.5,
+    "road_share": 0.03,
+    "road_share_no_roads": 0.02,
+    "moved_max_km": 0.87,
+    "moved_mean_km": 0.27,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 66.1,
+    "covered_by": 27
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 27,
+   "from": "syria",
+   "to": "araxes_river_syria",
+   "mode": "march",
+   "points": [
+    [
+     38.0,
+     35.5
+    ],
+    [
+     38.0354,
+     35.4979
+    ],
+    [
+     38.0771,
+     35.4771
+    ],
+    [
+     38.1229,
+     35.4771
+    ],
+    [
+     38.1562,
+     35.4896
+    ],
+    [
+     38.2771,
+     35.5521
+    ],
+    [
+     38.3521,
+     35.5521
+    ],
+    [
+     38.3771,
+     35.5646
+    ],
+    [
+     38.4812,
+     35.5729
+    ],
+    [
+     38.5604,
+     35.5979
+    ],
+    [
+     38.6062,
+     35.6021
+    ],
+    [
+     38.6562,
+     35.6271
+    ],
+    [
+     38.7312,
+     35.6271
+    ],
+    [
+     38.7646,
+     35.6438
+    ],
+    [
+     39.1187,
+     35.6438
+    ],
+    [
+     39.1438,
+     35.6521
+    ],
+    [
+     39.5604,
+     35.6479
+    ],
+    [
+     39.6021,
+     35.6312
+    ],
+    [
+     39.6354,
+     35.6312
+    ],
+    [
+     39.7271,
+     35.5854
+    ],
+    [
+     39.7396,
+     35.5854
+    ],
+    [
+     39.7979,
+     35.5563
+    ],
+    [
+     39.8104,
+     35.5563
+    ],
+    [
+     39.8437,
+     35.5438
+    ],
+    [
+     39.8771,
+     35.5271
+    ],
+    [
+     39.9021,
+     35.5021
+    ],
+    [
+     40.0562,
+     35.4188
+    ],
+    [
+     40.0854,
+     35.3938
+    ],
+    [
+     40.0979,
+     35.3729
+    ],
+    [
+     40.1271,
+     35.3438
+    ],
+    [
+     40.1521,
+     35.3313
+    ],
+    [
+     40.1854,
+     35.3021
+    ],
+    [
+     40.3146,
+     35.1729
+    ],
+    [
+     40.44,
+     35.17
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 224.3,
+    "stathmoi": 9,
+    "parasangs": 50,
+    "covers": [
+     26,
+     28
+    ],
+    "window_cells": [
+     1055,
+     209
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 25 km of euphrates"
+    ],
+    "constraints_dropped": [],
+    "path_km": 246.8,
+    "path_km_no_roads": 239.5,
+    "detour": 1.1,
+    "hours": 285.7,
+    "hours_no_roads": 322.0,
+    "road_share": 0.44,
+    "road_share_no_roads": 0.06,
+    "moved_max_km": 8.04,
+    "moved_mean_km": 3.64,
+    "moved": true,
+    "seconds": 2.3,
+    "span_km": 312.9,
+    "km_per_parasang": 6.26,
+    "parasang_flag": false,
+    "km_per_stathmos": 34.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 28,
+   "from": "araxes_river_syria",
+   "to": "arabia",
+   "mode": "march",
+   "points": [
+    [
+     40.44,
+     35.17
+    ],
+    [
+     40.4104,
+     35.1771
+    ],
+    [
+     40.4021,
+     35.1729
+    ],
+    [
+     40.4021,
+     35.1062
+    ],
+    [
+     40.4438,
+     35.0188
+    ],
+    [
+     40.4604,
+     34.9938
+    ],
+    [
+     40.5021,
+     34.9521
+    ],
+    [
+     40.5312,
+     34.8938
+    ],
+    [
+     40.5938,
+     34.8313
+    ],
+    [
+     40.6146,
+     34.7938
+    ],
+    [
+     40.6312,
+     34.7771
+    ],
+    [
+     40.7104,
+     34.7396
+    ],
+    [
+     40.7188,
+     34.7312
+    ],
+    [
+     40.8062,
+     34.5771
+    ],
+    [
+     40.9854,
+     34.2188
+    ],
+    [
+     41.0,
+     34.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 119.4,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     293,
+     420
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 20 km of euphrates"
+    ],
+    "constraints_dropped": [
+     "bank: euphrates on the right (an endpoint lies on the other side)"
+    ],
+    "path_km": 127.7,
+    "path_km_no_roads": 126.6,
+    "detour": 1.07,
+    "hours": 32.2,
+    "hours_no_roads": 34.0,
+    "road_share": 0.41,
+    "road_share_no_roads": 0.08,
+    "moved_max_km": 2.72,
+    "moved_mean_km": 0.74,
+    "moved": true,
+    "seconds": 3.0,
+    "span_km": 127.7,
+    "covered_by": 29
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 29,
+   "from": "arabia",
+   "to": "mascas_river",
+   "mode": "march",
+   "points": [
+    [
+     41.0,
+     34.2
+    ],
+    [
+     40.9854,
+     34.2688
+    ],
+    [
+     40.9854,
+     34.2979
+    ],
+    [
+     40.92,
+     34.45
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 28.8,
+    "stathmoi": 5,
+    "parasangs": 35,
+    "covers": [
+     28,
+     30
+    ],
+    "window_cells": [
+     177,
+     190
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "bank: euphrates on the right",
+     "corridor: within 20 km of euphrates"
+    ],
+    "constraints_dropped": [],
+    "path_km": 28.9,
+    "path_km_no_roads": 28.9,
+    "detour": 1.01,
+    "hours": 5.8,
+    "hours_no_roads": 5.8,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.9,
+    "span_km": 156.6,
+    "km_per_parasang": 4.47,
+    "parasang_flag": true,
+    "km_per_stathmos": 31.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 30,
+   "from": "mascas_river",
+   "to": "corsote",
+   "mode": "march",
+   "points": [
+    [
+     40.92,
+     34.45
+    ],
+    [
+     40.92,
+     34.45
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 0.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "path_km": 0.0,
+    "zero_length": true,
+    "seconds": 0.0,
+    "span_km": 0.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 31,
+   "from": "corsote",
+   "to": "pylae",
+   "mode": "march",
+   "points": [
+    [
+     40.92,
+     34.45
+    ],
+    [
+     40.9354,
+     34.4438
+    ],
+    [
+     41.0979,
+     34.5229
+    ],
+    [
+     41.5271,
+     34.5229
+    ],
+    [
+     41.5354,
+     34.5271
+    ],
+    [
+     41.5729,
+     34.5271
+    ],
+    [
+     41.5896,
+     34.5354
+    ],
+    [
+     41.8729,
+     34.5354
+    ],
+    [
+     41.9146,
+     34.5146
+    ],
+    [
+     41.9312,
+     34.5146
+    ],
+    [
+     41.9479,
+     34.5062
+    ],
+    [
+     42.0062,
+     34.5021
+    ],
+    [
+     42.1021,
+     34.4604
+    ],
+    [
+     42.2438,
+     34.3896
+    ],
+    [
+     42.3021,
+     34.3646
+    ],
+    [
+     42.3229,
+     34.3646
+    ],
+    [
+     42.4354,
+     34.3063
+    ],
+    [
+     42.4479,
+     34.2938
+    ],
+    [
+     42.4729,
+     34.2812
+    ],
+    [
+     42.9938,
+     33.7646
+    ],
+    [
+     43.0562,
+     33.7104
+    ],
+    [
+     43.3229,
+     33.5771
+    ],
+    [
+     43.4,
+     33.5
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 251.9,
+    "stathmoi": 13,
+    "parasangs": 90,
+    "window_cells": [
+     1073,
+     412
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "bank: euphrates on the right",
+     "corridor: within 20 km of euphrates"
+    ],
+    "constraints_dropped": [],
+    "path_km": 276.3,
+    "path_km_no_roads": 276.3,
+    "detour": 1.1,
+    "hours": 64.0,
+    "hours_no_roads": 64.0,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 14.2,
+    "span_km": 276.3,
+    "km_per_parasang": 3.07,
+    "parasang_flag": true,
+    "km_per_stathmos": 21.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 32,
+   "from": "pylae",
+   "to": "babylonia",
+   "mode": "march",
+   "points": [
+    [
+     43.4,
+     33.5
+    ],
+    [
+     43.4896,
+     33.4938
+    ],
+    [
+     44.1146,
+     33.1813
+    ],
+    [
+     44.4,
+     32.9
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 114.5,
+    "stathmoi": 3,
+    "parasangs": 12,
+    "window_cells": [
+     432,
+     274
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "bank: euphrates on the right"
+    ],
+    "constraints_dropped": [],
+    "path_km": 117.1,
+    "path_km_no_roads": 117.1,
+    "detour": 1.02,
+    "hours": 24.8,
+    "hours_no_roads": 24.8,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 2.7,
+    "span_km": 117.1,
+    "km_per_parasang": 9.76,
+    "parasang_flag": true,
+    "km_per_stathmos": 39.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 9.76 km a parasang disagrees with the text"
+  },
+  {
+   "n": 33,
+   "from": "babylonia",
+   "to": "kings_ditch",
+   "mode": "march",
+   "points": [
+    [
+     44.4,
+     32.9
+    ],
+    [
+     44.3521,
+     32.9479
+    ],
+    [
+     44.25,
+     33.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 17.9,
+    "stathmoi": 1,
+    "parasangs": 3,
+    "window_cells": [
+     192,
+     154
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [
+     "bank: euphrates on the right (an endpoint lies on the other side)"
+    ],
+    "path_km": 18.1,
+    "path_km_no_roads": 18.1,
+    "detour": 1.01,
+    "hours": 3.6,
+    "hours_no_roads": 3.6,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.9,
+    "span_km": 18.1,
+    "km_per_parasang": 6.03,
+    "parasang_flag": false,
+    "km_per_stathmos": 18.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 34,
+   "from": "kings_ditch",
+   "to": "cunaxa",
+   "mode": "march",
+   "points": [
+    [
+     44.25,
+     33.0
+    ],
+    [
+     44.2521,
+     33.0354
+    ],
+    [
+     44.2,
+     33.15
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 17.3,
+    "stathmoi": 2,
+    "parasangs": null,
+    "window_cells": [
+     168,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [
+     "bank: euphrates on the right (an endpoint lies on the other side)"
+    ],
+    "path_km": 17.6,
+    "path_km_no_roads": 17.6,
+    "detour": 1.01,
+    "hours": 3.5,
+    "hours_no_roads": 3.5,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.8,
+    "span_km": 17.6,
+    "km_per_stathmos": 8.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 35,
+   "from": "cunaxa",
+   "to": "wall_of_media",
+   "mode": "march",
+   "points": [
+    [
+     44.2,
+     33.15
+    ],
+    [
+     44.2021,
+     33.2063
+    ],
+    [
+     44.3,
+     33.4
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 29.3,
+    "stathmoi": 3,
+    "parasangs": null,
+    "window_cells": [
+     180,
+     190
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 29.6,
+    "path_km_no_roads": 29.6,
+    "detour": 1.01,
+    "hours": 5.9,
+    "hours_no_roads": 5.9,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 29.6,
+    "km_per_stathmos": 9.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 36,
+   "from": "wall_of_media",
+   "to": "tigris",
+   "mode": "march",
+   "points": [
+    [
+     44.3,
+     33.4
+    ],
+    [
+     44.3438,
+     33.3604
+    ],
+    [
+     44.3771,
+     33.3396
+    ],
+    [
+     44.4062,
+     33.3521
+    ],
+    [
+     44.42,
+     33.35
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 12.5,
+    "stathmoi": 2,
+    "parasangs": 8,
+    "window_cells": [
+     185,
+     142
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 14.2,
+    "path_km_no_roads": 14.2,
+    "detour": 1.14,
+    "hours": 15.3,
+    "hours_no_roads": 15.3,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 14.2,
+    "km_per_parasang": 1.77,
+    "parasang_flag": true,
+    "km_per_stathmos": 7.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low; 1.77 km a parasang disagrees with the text"
+  },
+  {
+   "n": 37,
+   "from": "tigris",
+   "to": "sittace",
+   "mode": "march",
+   "points": [
+    [
+     44.42,
+     33.35
+    ],
+    [
+     44.5312,
+     33.2438
+    ],
+    [
+     44.5812,
+     33.2188
+    ],
+    [
+     44.6,
+     33.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 23.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     199,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 23.8,
+    "path_km_no_roads": 23.8,
+    "detour": 1.01,
+    "hours": 8.6,
+    "hours_no_roads": 8.6,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 23.8,
+    "covered_by": 38
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 38,
+   "from": "sittace",
+   "to": "physcus_river",
+   "mode": "march",
+   "points": [
+    [
+     44.6,
+     33.2
+    ],
+    [
+     44.6021,
+     33.3562
+    ],
+    [
+     44.5604,
+     33.4396
+    ],
+    [
+     44.5604,
+     33.7771
+    ],
+    [
+     44.5,
+     33.9
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 78.4,
+    "stathmoi": 4,
+    "parasangs": 20,
+    "covers": [
+     37,
+     39
+    ],
+    "window_cells": [
+     180,
+     304
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 79.7,
+    "path_km_no_roads": 79.7,
+    "detour": 1.02,
+    "hours": 19.6,
+    "hours_no_roads": 19.6,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 103.5,
+    "km_per_parasang": 5.17,
+    "parasang_flag": false,
+    "km_per_stathmos": 25.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 39,
+   "from": "physcus_river",
+   "to": "opis",
+   "mode": "march",
+   "points": [
+    [
+     44.5,
+     33.9
+    ],
+    [
+     44.5271,
+     33.8479
+    ],
+    [
+     44.5312,
+     33.8146
+    ],
+    [
+     44.53,
+     33.66
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 26.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     164,
+     188
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 27.2,
+    "path_km_no_roads": 27.2,
+    "detour": 1.01,
+    "hours": 5.4,
+    "hours_no_roads": 5.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 27.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 40,
+   "from": "opis",
+   "to": "media",
+   "mode": "march",
+   "points": [
+    [
+     44.53,
+     33.66
+    ],
+    [
+     44.8479,
+     33.9771
+    ],
+    [
+     44.8812,
+     34.0021
+    ],
+    [
+     44.9229,
+     34.0438
+    ],
+    [
+     44.9313,
+     34.0479
+    ],
+    [
+     45.0146,
+     34.0479
+    ],
+    [
+     45.0313,
+     34.0562
+    ],
+    [
+     45.1938,
+     34.2188
+    ],
+    [
+     45.2146,
+     34.2229
+    ],
+    [
+     45.2396,
+     34.2479
+    ],
+    [
+     45.2521,
+     34.2479
+    ],
+    [
+     45.2604,
+     34.2562
+    ],
+    [
+     45.2854,
+     34.2604
+    ],
+    [
+     45.3021,
+     34.2729
+    ],
+    [
+     45.3354,
+     34.2729
+    ],
+    [
+     45.3521,
+     34.2812
+    ],
+    [
+     45.3729,
+     34.3021
+    ],
+    [
+     45.3896,
+     34.3062
+    ],
+    [
+     45.4646,
+     34.3062
+    ],
+    [
+     45.4729,
+     34.3146
+    ],
+    [
+     45.4896,
+     34.3146
+    ],
+    [
+     45.5104,
+     34.3354
+    ],
+    [
+     45.5188,
+     34.3354
+    ],
+    [
+     45.5438,
+     34.3562
+    ],
+    [
+     45.5813,
+     34.3604
+    ],
+    [
+     45.6938,
+     34.4646
+    ],
+    [
+     45.7562,
+     34.4646
+    ],
+    [
+     45.8896,
+     34.6021
+    ],
+    [
+     45.9979,
+     34.6021
+    ],
+    [
+     46.0271,
+     34.6188
+    ],
+    [
+     46.0354,
+     34.6188
+    ],
+    [
+     46.0563,
+     34.6354
+    ],
+    [
+     46.2438,
+     34.6396
+    ],
+    [
+     46.2604,
+     34.6521
+    ],
+    [
+     46.2896,
+     34.6562
+    ],
+    [
+     46.3313,
+     34.6938
+    ],
+    [
+     46.3688,
+     34.6938
+    ],
+    [
+     46.3938,
+     34.7146
+    ],
+    [
+     46.4479,
+     34.7188
+    ],
+    [
+     46.4688,
+     34.7312
+    ],
+    [
+     46.5979,
+     34.7354
+    ],
+    [
+     46.6062,
+     34.7438
+    ],
+    [
+     46.6396,
+     34.7438
+    ],
+    [
+     46.6521,
+     34.7562
+    ],
+    [
+     46.6646,
+     34.7562
+    ],
+    [
+     46.7438,
+     34.8271
+    ],
+    [
+     46.7813,
+     34.8479
+    ],
+    [
+     46.7938,
+     34.8604
+    ],
+    [
+     46.8146,
+     34.8646
+    ],
+    [
+     46.8271,
+     34.8729
+    ],
+    [
+     46.8812,
+     34.9188
+    ],
+    [
+     46.8896,
+     34.9188
+    ],
+    [
+     46.9063,
+     34.9312
+    ],
+    [
+     46.9563,
+     34.9354
+    ],
+    [
+     46.9938,
+     34.9729
+    ],
+    [
+     46.9938,
+     34.9812
+    ],
+    [
+     47.0021,
+     34.9896
+    ],
+    [
+     47.0,
+     35.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 271.4,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     1068,
+     580
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 8,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 293.0,
+    "path_km_no_roads": 293.0,
+    "detour": 1.08,
+    "hours": 68.4,
+    "hours_no_roads": 68.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 3.0,
+    "span_km": 293.0,
+    "covered_by": 41
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 41,
+   "from": "media",
+   "to": "villages_of_parysatis",
+   "mode": "march",
+   "points": [
+    [
+     47.0,
+     35.0
+    ],
+    [
+     46.9646,
+     34.9562
+    ],
+    [
+     46.8479,
+     34.9021
+    ],
+    [
+     46.8354,
+     34.9062
+    ],
+    [
+     46.8271,
+     34.9021
+    ],
+    [
+     46.7938,
+     34.9021
+    ],
+    [
+     46.7646,
+     34.8938
+    ],
+    [
+     46.6854,
+     34.8521
+    ],
+    [
+     46.6521,
+     34.8188
+    ],
+    [
+     46.6188,
+     34.8021
+    ],
+    [
+     46.6021,
+     34.8104
+    ],
+    [
+     46.5521,
+     34.8062
+    ],
+    [
+     46.5271,
+     34.7938
+    ],
+    [
+     46.4521,
+     34.7896
+    ],
+    [
+     46.4062,
+     34.7688
+    ],
+    [
+     46.3812,
+     34.7688
+    ],
+    [
+     46.3562,
+     34.7604
+    ],
+    [
+     46.3021,
+     34.7604
+    ],
+    [
+     46.2729,
+     34.7479
+    ],
+    [
+     46.2604,
+     34.7479
+    ],
+    [
+     46.2354,
+     34.7604
+    ],
+    [
+     46.2104,
+     34.7646
+    ],
+    [
+     46.2021,
+     34.7604
+    ],
+    [
+     46.1938,
+     34.7646
+    ],
+    [
+     46.1812,
+     34.7521
+    ],
+    [
+     46.1646,
+     34.7521
+    ],
+    [
+     46.0896,
+     34.7229
+    ],
+    [
+     46.0396,
+     34.7104
+    ],
+    [
+     46.0146,
+     34.6979
+    ],
+    [
+     45.9854,
+     34.6979
+    ],
+    [
+     45.9396,
+     34.6812
+    ],
+    [
+     45.9229,
+     34.6812
+    ],
+    [
+     45.8854,
+     34.6688
+    ],
+    [
+     45.8521,
+     34.6646
+    ],
+    [
+     45.6812,
+     34.5896
+    ],
+    [
+     45.0562,
+     34.5896
+    ],
+    [
+     45.0479,
+     34.5854
+    ],
+    [
+     44.8146,
+     34.5854
+    ],
+    [
+     44.7646,
+     34.5729
+    ],
+    [
+     44.7438,
+     34.5729
+    ],
+    [
+     44.0,
+     34.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 288.6,
+    "stathmoi": 6,
+    "parasangs": 30,
+    "covers": [
+     40,
+     42
+    ],
+    "window_cells": [
+     1298,
+     346
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 301.9,
+    "path_km_no_roads": 301.9,
+    "detour": 1.05,
+    "hours": 68.0,
+    "hours_no_roads": 68.0,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 2.9,
+    "span_km": 594.9,
+    "km_per_parasang": 19.83,
+    "parasang_flag": true,
+    "km_per_stathmos": 99.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 19.83 km a parasang disagrees with the text"
+  },
+  {
+   "n": 42,
+   "from": "villages_of_parysatis",
+   "to": "caenae",
+   "mode": "march",
+   "points": [
+    [
+     44.0,
+     34.2
+    ],
+    [
+     44.0021,
+     34.2812
+    ],
+    [
+     43.9,
+     34.5
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 34.6,
+    "stathmoi": 1,
+    "parasangs": null,
+    "window_cells": [
+     182,
+     202
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "bank: tigris on the left",
+     "corridor: within 15 km of tigris"
+    ],
+    "constraints_dropped": [],
+    "path_km": 35.1,
+    "path_km_no_roads": 35.1,
+    "detour": 1.01,
+    "hours": 6.9,
+    "hours_no_roads": 6.9,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.8,
+    "span_km": 35.1,
+    "km_per_stathmos": 35.1,
+    "covered_by": 43
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 43,
+   "from": "caenae",
+   "to": "zapatas_river",
+   "mode": "march",
+   "points": [
+    [
+     43.9,
+     34.5
+    ],
+    [
+     43.9021,
+     34.5104
+    ],
+    [
+     43.7062,
+     34.9104
+    ],
+    [
+     43.7062,
+     34.9896
+    ],
+    [
+     43.6687,
+     35.0646
+    ],
+    [
+     43.6687,
+     35.1104
+    ],
+    [
+     43.6229,
+     35.2062
+    ],
+    [
+     43.6229,
+     35.2354
+    ],
+    [
+     43.63,
+     35.25
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 87.0,
+    "stathmoi": 3,
+    "parasangs": 20,
+    "covers": [
+     42,
+     44
+    ],
+    "window_cells": [
+     223,
+     324
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "bank: tigris on the left",
+     "corridor: within 15 km of tigris"
+    ],
+    "constraints_dropped": [],
+    "path_km": 88.5,
+    "path_km_no_roads": 88.5,
+    "detour": 1.02,
+    "hours": 18.3,
+    "hours_no_roads": 18.3,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 1.3,
+    "span_km": 123.6,
+    "km_per_parasang": 6.18,
+    "parasang_flag": false,
+    "km_per_stathmos": 41.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 44,
+   "from": "zapatas_river",
+   "to": "larisa",
+   "mode": "march",
+   "points": [
+    [
+     43.63,
+     35.25
+    ],
+    [
+     43.5312,
+     35.4521
+    ],
+    [
+     43.4979,
+     35.4896
+    ],
+    [
+     43.4896,
+     35.5062
+    ],
+    [
+     43.4812,
+     35.5396
+    ],
+    [
+     43.4771,
+     35.7104
+    ],
+    [
+     43.4062,
+     35.8646
+    ],
+    [
+     43.4021,
+     35.8979
+    ],
+    [
+     43.3562,
+     36.0188
+    ],
+    [
+     43.3562,
+     36.0396
+    ],
+    [
+     43.3275,
+     36.0983
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 98.2,
+    "stathmoi": 2,
+    "parasangs": null,
+    "window_cells": [
+     233,
+     368
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 20 km of tigris"
+    ],
+    "constraints_dropped": [],
+    "path_km": 99.5,
+    "path_km_no_roads": 99.5,
+    "detour": 1.01,
+    "hours": 24.8,
+    "hours_no_roads": 24.8,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.8,
+    "span_km": 99.5,
+    "km_per_stathmos": 49.8
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 45,
+   "from": "larisa",
+   "to": "mespila",
+   "mode": "march",
+   "points": [
+    [
+     43.3275,
+     36.0983
+    ],
+    [
+     43.3104,
+     36.1396
+    ],
+    [
+     43.2604,
+     36.2271
+    ],
+    [
+     43.2271,
+     36.2646
+    ],
+    [
+     43.2062,
+     36.3021
+    ],
+    [
+     43.1528,
+     36.3597
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 33.0,
+    "stathmoi": 1,
+    "parasangs": 6,
+    "window_cells": [
+     203,
+     194
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 20 km of tigris"
+    ],
+    "constraints_dropped": [],
+    "path_km": 33.3,
+    "path_km_no_roads": 33.3,
+    "detour": 1.01,
+    "hours": 6.7,
+    "hours_no_roads": 6.7,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 33.3,
+    "km_per_parasang": 5.55,
+    "parasang_flag": false,
+    "km_per_stathmos": 33.3
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 46,
+   "from": "mespila",
+   "to": "carduchia",
+   "mode": "march",
+   "points": [
+    [
+     43.1528,
+     36.3597
+    ],
+    [
+     43.1479,
+     36.3812
+    ],
+    [
+     43.1479,
+     36.7396
+    ],
+    [
+     43.1396,
+     36.7604
+    ],
+    [
+     43.1438,
+     36.7688
+    ],
+    [
+     43.1396,
+     36.8021
+    ],
+    [
+     43.1271,
+     36.8312
+    ],
+    [
+     43.1354,
+     36.8562
+    ],
+    [
+     43.1312,
+     36.8688
+    ],
+    [
+     43.1562,
+     36.9312
+    ],
+    [
+     43.1729,
+     36.9938
+    ],
+    [
+     43.2188,
+     37.0729
+    ],
+    [
+     43.3188,
+     37.1729
+    ],
+    [
+     43.3354,
+     37.2062
+    ],
+    [
+     43.3688,
+     37.2438
+    ],
+    [
+     43.4,
+     37.3
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 106.8,
+    "stathmoi": 5,
+    "parasangs": null,
+    "parasangs_partial": 4,
+    "window_cells": [
+     222,
+     407
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 30 km of tigris"
+    ],
+    "constraints_dropped": [],
+    "path_km": 111.4,
+    "path_km_no_roads": 111.4,
+    "detour": 1.04,
+    "hours": 74.1,
+    "hours_no_roads": 74.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.8,
+    "span_km": 111.4,
+    "km_per_stathmos": 22.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 47,
+   "from": "carduchia",
+   "to": "centrites_river",
+   "mode": "march",
+   "points": [
+    [
+     43.4,
+     37.3
+    ],
+    [
+     43.3521,
+     37.3229
+    ],
+    [
+     43.3438,
+     37.3188
+    ],
+    [
+     43.3188,
+     37.3229
+    ],
+    [
+     43.3021,
+     37.3146
+    ],
+    [
+     43.2562,
+     37.3312
+    ],
+    [
+     43.2312,
+     37.3479
+    ],
+    [
+     43.2063,
+     37.3479
+    ],
+    [
+     43.1771,
+     37.3604
+    ],
+    [
+     43.1604,
+     37.3562
+    ],
+    [
+     43.1312,
+     37.3729
+    ],
+    [
+     43.1062,
+     37.3688
+    ],
+    [
+     43.0563,
+     37.3688
+    ],
+    [
+     43.0479,
+     37.3729
+    ],
+    [
+     43.0396,
+     37.3688
+    ],
+    [
+     43.0146,
+     37.3688
+    ],
+    [
+     42.9812,
+     37.3771
+    ],
+    [
+     42.9646,
+     37.3688
+    ],
+    [
+     42.9438,
+     37.3688
+    ],
+    [
+     42.8896,
+     37.3896
+    ],
+    [
+     42.8562,
+     37.3938
+    ],
+    [
+     42.7938,
+     37.4271
+    ],
+    [
+     42.7438,
+     37.4438
+    ],
+    [
+     42.7146,
+     37.4396
+    ],
+    [
+     42.6729,
+     37.4438
+    ],
+    [
+     42.6188,
+     37.4688
+    ],
+    [
+     42.5771,
+     37.4771
+    ],
+    [
+     42.5104,
+     37.4729
+    ],
+    [
+     42.4854,
+     37.4771
+    ],
+    [
+     42.4688,
+     37.4854
+    ],
+    [
+     42.3979,
+     37.4896
+    ],
+    [
+     42.3521,
+     37.4979
+    ],
+    [
+     42.2854,
+     37.5271
+    ],
+    [
+     42.2604,
+     37.5271
+    ],
+    [
+     42.22,
+     37.55
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 107.8,
+    "stathmoi": 7,
+    "parasangs": null,
+    "window_cells": [
+     511,
+     190
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 113.3,
+    "path_km_no_roads": 113.3,
+    "detour": 1.05,
+    "hours": 26.4,
+    "hours_no_roads": 26.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.9,
+    "span_km": 113.3,
+    "km_per_stathmos": 16.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 48,
+   "from": "centrites_river",
+   "to": "armenia",
+   "mode": "march",
+   "points": [
+    [
+     42.22,
+     37.55
+    ],
+    [
+     42.2229,
+     37.5771
+    ],
+    [
+     42.2688,
+     37.6521
+    ],
+    [
+     42.2521,
+     37.6771
+    ],
+    [
+     42.2562,
+     37.6979
+    ],
+    [
+     42.2479,
+     37.7146
+    ],
+    [
+     42.2521,
+     37.7271
+    ],
+    [
+     42.2438,
+     37.7521
+    ],
+    [
+     42.2562,
+     37.7771
+    ],
+    [
+     42.1896,
+     37.9062
+    ],
+    [
+     42.1938,
+     37.9146
+    ],
+    [
+     42.1812,
+     37.9312
+    ],
+    [
+     42.1312,
+     38.0396
+    ],
+    [
+     42.1354,
+     38.0479
+    ],
+    [
+     42.1312,
+     38.0687
+    ],
+    [
+     42.1438,
+     38.0938
+    ],
+    [
+     42.0896,
+     38.1979
+    ],
+    [
+     42.0938,
+     38.2104
+    ],
+    [
+     42.0896,
+     38.2312
+    ],
+    [
+     42.1146,
+     38.2562
+    ],
+    [
+     42.1021,
+     38.2979
+    ],
+    [
+     42.0771,
+     38.3271
+    ],
+    [
+     42.0396,
+     38.4021
+    ],
+    [
+     42.0146,
+     38.4271
+    ],
+    [
+     41.9854,
+     38.4688
+    ],
+    [
+     41.9646,
+     38.4771
+    ],
+    [
+     41.9521,
+     38.5104
+    ],
+    [
+     41.9563,
+     38.5312
+    ],
+    [
+     41.9396,
+     38.5771
+    ],
+    [
+     41.9438,
+     38.5938
+    ],
+    [
+     41.9271,
+     38.6271
+    ],
+    [
+     41.8188,
+     38.7396
+    ],
+    [
+     41.7396,
+     38.8979
+    ],
+    [
+     41.7312,
+     38.9021
+    ],
+    [
+     41.7021,
+     38.9521
+    ],
+    [
+     41.6688,
+     38.9854
+    ],
+    [
+     41.6229,
+     39.0146
+    ],
+    [
+     41.5854,
+     39.0521
+    ],
+    [
+     41.5521,
+     39.1188
+    ],
+    [
+     41.5229,
+     39.1646
+    ],
+    [
+     41.5062,
+     39.1812
+    ],
+    [
+     41.5,
+     39.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 193.9,
+    "stathmoi": 1,
+    "parasangs": 5,
+    "window_cells": [
+     339,
+     714
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 205.3,
+    "path_km_no_roads": 205.3,
+    "detour": 1.06,
+    "hours": 49.7,
+    "hours_no_roads": 49.7,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 2.9,
+    "span_km": 205.3,
+    "km_per_parasang": 41.06,
+    "parasang_flag": true,
+    "km_per_stathmos": 205.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region; 41.06 km a parasang disagrees with the text"
+  },
+  {
+   "n": 49,
+   "from": "armenia",
+   "to": "teleboas_river",
+   "mode": "march",
+   "points": [
+    [
+     41.5,
+     39.2
+    ],
+    [
+     41.4979,
+     39.1438
+    ],
+    [
+     41.5396,
+     39.0646
+    ],
+    [
+     41.5271,
+     39.0312
+    ],
+    [
+     41.5354,
+     39.0146
+    ],
+    [
+     41.5271,
+     38.9938
+    ],
+    [
+     41.5396,
+     38.9688
+    ],
+    [
+     41.5396,
+     38.8979
+    ],
+    [
+     41.5479,
+     38.8812
+    ],
+    [
+     41.5479,
+     38.8562
+    ],
+    [
+     41.5312,
+     38.8188
+    ],
+    [
+     41.5312,
+     38.7896
+    ],
+    [
+     41.5,
+     38.73
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 52.3,
+    "stathmoi": 5,
+    "parasangs": 25,
+    "window_cells": [
+     168,
+     243
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 54.5,
+    "path_km_no_roads": 54.5,
+    "detour": 1.04,
+    "hours": 14.1,
+    "hours_no_roads": 14.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.7,
+    "span_km": 54.5,
+    "km_per_parasang": 2.18,
+    "parasang_flag": true,
+    "km_per_stathmos": 10.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 2.18 km a parasang disagrees with the text"
+  },
+  {
+   "n": 50,
+   "from": "teleboas_river",
+   "to": "euphrates_sources",
+   "mode": "march",
+   "points": [
+    [
+     41.5,
+     38.73
+    ],
+    [
+     41.4771,
+     38.7854
+    ],
+    [
+     41.4479,
+     38.8146
+    ],
+    [
+     41.4396,
+     38.8312
+    ],
+    [
+     41.4396,
+     38.9187
+    ],
+    [
+     41.4188,
+     38.9729
+    ],
+    [
+     41.4188,
+     38.9979
+    ],
+    [
+     41.3771,
+     39.0854
+    ],
+    [
+     41.3479,
+     39.1229
+    ],
+    [
+     41.2938,
+     39.1562
+    ],
+    [
+     41.2729,
+     39.1771
+    ],
+    [
+     41.3,
+     39.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 55.0,
+    "stathmoi": 6,
+    "parasangs": 30,
+    "window_cells": [
+     216,
+     243
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 59.0,
+    "path_km_no_roads": 59.0,
+    "detour": 1.07,
+    "hours": 14.1,
+    "hours_no_roads": 14.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.7,
+    "span_km": 59.0,
+    "km_per_parasang": 1.97,
+    "parasang_flag": true,
+    "km_per_stathmos": 9.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low; 1.97 km a parasang disagrees with the text"
+  },
+  {
+   "n": 51,
+   "from": "euphrates_sources",
+   "to": "armenian_snow_plain",
+   "mode": "march",
+   "points": [
+    [
+     41.3,
+     39.2
+    ],
+    [
+     41.2271,
+     39.3271
+    ],
+    [
+     41.1188,
+     39.5729
+    ],
+    [
+     41.0854,
+     39.6062
+    ],
+    [
+     41.0562,
+     39.6562
+    ],
+    [
+     41.0312,
+     39.6813
+    ],
+    [
+     41.0021,
+     39.7312
+    ],
+    [
+     41.0062,
+     39.7396
+    ],
+    [
+     41.0,
+     39.75
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 66.4,
+    "stathmoi": 3,
+    "parasangs": 15,
+    "window_cells": [
+     240,
+     262
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 67.0,
+    "path_km_no_roads": 67.0,
+    "detour": 1.01,
+    "hours": 14.5,
+    "hours_no_roads": 14.5,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.8,
+    "span_km": 67.0,
+    "km_per_parasang": 4.47,
+    "parasang_flag": true,
+    "km_per_stathmos": 22.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 52,
+   "from": "armenian_snow_plain",
+   "to": "armenian_villages",
+   "mode": "march",
+   "points": [
+    [
+     41.0,
+     39.75
+    ],
+    [
+     41.0687,
+     39.7729
+    ],
+    [
+     41.3,
+     39.9
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 30.6,
+    "stathmoi": 1,
+    "parasangs": null,
+    "window_cells": [
+     242,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 30.7,
+    "path_km_no_roads": 30.7,
+    "detour": 1.0,
+    "hours": 6.0,
+    "hours_no_roads": 6.0,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 30.7,
+    "km_per_stathmos": 30.7
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 53,
+   "from": "armenian_villages",
+   "to": "phasis_river_armenia",
+   "mode": "march",
+   "points": [
+    [
+     41.3,
+     39.9
+    ],
+    [
+     41.3812,
+     39.9354
+    ],
+    [
+     41.4146,
+     39.9396
+    ],
+    [
+     41.4396,
+     39.9521
+    ],
+    [
+     41.6,
+     39.95
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 26.2,
+    "stathmoi": 10,
+    "parasangs": null,
+    "parasangs_partial": 35,
+    "window_cells": [
+     242,
+     142
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 27.1,
+    "path_km_no_roads": 27.1,
+    "detour": 1.03,
+    "hours": 5.4,
+    "hours_no_roads": 5.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 27.1,
+    "km_per_stathmos": 2.7
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 54,
+   "from": "phasis_river_armenia",
+   "to": "phasiani",
+   "mode": "march",
+   "points": [
+    [
+     41.6,
+     39.95
+    ],
+    [
+     41.6104,
+     39.9729
+    ],
+    [
+     41.6771,
+     40.0521
+    ],
+    [
+     41.6979,
+     40.0854
+    ],
+    [
+     41.7,
+     40.1
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 18.7,
+    "stathmoi": 2,
+    "parasangs": 10,
+    "window_cells": [
+     194,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 18.9,
+    "path_km_no_roads": 18.9,
+    "detour": 1.01,
+    "hours": 4.3,
+    "hours_no_roads": 4.3,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 18.9,
+    "km_per_parasang": 1.89,
+    "parasang_flag": true,
+    "km_per_stathmos": 9.4
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 1.89 km a parasang disagrees with the text"
+  },
+  {
+   "n": 55,
+   "from": "phasiani",
+   "to": "taochi",
+   "mode": "march",
+   "points": [
+    [
+     41.7,
+     40.1
+    ],
+    [
+     41.6688,
+     40.1396
+    ],
+    [
+     41.6354,
+     40.2063
+    ],
+    [
+     41.6146,
+     40.2188
+    ],
+    [
+     41.6021,
+     40.2354
+    ],
+    [
+     41.5854,
+     40.2438
+    ],
+    [
+     41.5729,
+     40.2646
+    ],
+    [
+     41.5771,
+     40.2729
+    ],
+    [
+     41.5688,
+     40.2854
+    ],
+    [
+     41.5396,
+     40.3063
+    ],
+    [
+     41.5312,
+     40.3229
+    ],
+    [
+     41.5146,
+     40.3313
+    ],
+    [
+     41.5104,
+     40.3396
+    ],
+    [
+     41.5146,
+     40.3521
+    ],
+    [
+     41.4896,
+     40.4021
+    ],
+    [
+     41.4896,
+     40.4229
+    ],
+    [
+     41.5021,
+     40.4604
+    ],
+    [
+     41.4646,
+     40.5229
+    ],
+    [
+     41.4,
+     40.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 61.1,
+    "stathmoi": 5,
+    "parasangs": 30,
+    "window_cells": [
+     242,
+     250
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 64.1,
+    "path_km_no_roads": 64.1,
+    "detour": 1.05,
+    "hours": 14.4,
+    "hours_no_roads": 14.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 64.1,
+    "km_per_parasang": 2.14,
+    "parasang_flag": true,
+    "km_per_stathmos": 12.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region; 2.14 km a parasang disagrees with the text"
+  },
+  {
+   "n": 56,
+   "from": "taochi",
+   "to": "chalybes",
+   "mode": "march",
+   "points": [
+    [
+     41.4,
+     40.6
+    ],
+    [
+     41.3979,
+     40.5938
+    ],
+    [
+     41.3896,
+     40.5896
+    ],
+    [
+     41.3812,
+     40.5938
+    ],
+    [
+     41.3646,
+     40.5813
+    ],
+    [
+     41.3313,
+     40.5938
+    ],
+    [
+     41.2854,
+     40.5604
+    ],
+    [
+     41.2562,
+     40.5479
+    ],
+    [
+     41.2438,
+     40.5521
+    ],
+    [
+     41.2271,
+     40.5438
+    ],
+    [
+     41.2188,
+     40.5479
+    ],
+    [
+     41.1979,
+     40.5438
+    ],
+    [
+     41.1896,
+     40.5479
+    ],
+    [
+     41.1479,
+     40.5479
+    ],
+    [
+     41.1271,
+     40.5354
+    ],
+    [
+     41.0979,
+     40.5271
+    ],
+    [
+     41.0771,
+     40.5021
+    ],
+    [
+     41.0563,
+     40.4938
+    ],
+    [
+     41.0396,
+     40.4938
+    ],
+    [
+     40.9729,
+     40.4563
+    ],
+    [
+     40.9438,
+     40.4521
+    ],
+    [
+     40.9062,
+     40.4354
+    ],
+    [
+     40.8979,
+     40.4396
+    ],
+    [
+     40.8688,
+     40.4354
+    ],
+    [
+     40.8562,
+     40.4396
+    ],
+    [
+     40.8396,
+     40.4313
+    ],
+    [
+     40.8104,
+     40.4313
+    ],
+    [
+     40.7063,
+     40.3812
+    ],
+    [
+     40.6688,
+     40.3729
+    ],
+    [
+     40.6021,
+     40.3396
+    ],
+    [
+     40.5521,
+     40.3229
+    ],
+    [
+     40.5396,
+     40.3229
+    ],
+    [
+     40.5229,
+     40.3146
+    ],
+    [
+     40.5146,
+     40.3021
+    ],
+    [
+     40.5,
+     40.3
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 83.1,
+    "stathmoi": 7,
+    "parasangs": 50,
+    "window_cells": [
+     390,
+     202
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 89.7,
+    "path_km_no_roads": 89.7,
+    "detour": 1.08,
+    "hours": 19.4,
+    "hours_no_roads": 19.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.9,
+    "span_km": 89.7,
+    "km_per_parasang": 1.79,
+    "parasang_flag": true,
+    "km_per_stathmos": 12.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region; 1.79 km a parasang disagrees with the text"
+  },
+  {
+   "n": 57,
+   "from": "chalybes",
+   "to": "harpasus_river",
+   "mode": "march",
+   "points": [
+    [
+     40.5,
+     40.3
+    ],
+    [
+     40.5146,
+     40.2896
+    ],
+    [
+     40.5396,
+     40.2854
+    ],
+    [
+     40.5562,
+     40.2771
+    ],
+    [
+     40.5729,
+     40.2854
+    ],
+    [
+     40.5812,
+     40.2813
+    ],
+    [
+     40.5937,
+     40.2896
+    ],
+    [
+     40.6188,
+     40.2813
+    ],
+    [
+     40.6812,
+     40.3021
+    ],
+    [
+     40.7146,
+     40.3188
+    ],
+    [
+     40.7312,
+     40.3188
+    ],
+    [
+     40.7604,
+     40.3313
+    ],
+    [
+     40.8271,
+     40.3354
+    ],
+    [
+     40.8437,
+     40.3271
+    ],
+    [
+     40.8646,
+     40.3313
+    ],
+    [
+     40.9396,
+     40.3313
+    ],
+    [
+     40.9479,
+     40.3354
+    ],
+    [
+     40.9729,
+     40.3354
+    ],
+    [
+     41.0,
+     40.35
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 42.7,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     290,
+     142
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 46.5,
+    "path_km_no_roads": 46.5,
+    "detour": 1.09,
+    "hours": 10.1,
+    "hours_no_roads": 10.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 46.5
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 58,
+   "from": "harpasus_river",
+   "to": "scythini",
+   "mode": "march",
+   "points": [
+    [
+     41.0,
+     40.35
+    ],
+    [
+     40.9729,
+     40.3354
+    ],
+    [
+     40.8646,
+     40.3313
+    ],
+    [
+     40.8396,
+     40.3188
+    ],
+    [
+     40.8021,
+     40.2854
+    ],
+    [
+     40.7479,
+     40.2562
+    ],
+    [
+     40.7188,
+     40.2562
+    ],
+    [
+     40.6562,
+     40.2312
+    ],
+    [
+     40.6229,
+     40.1979
+    ],
+    [
+     40.5396,
+     40.1979
+    ],
+    [
+     40.5188,
+     40.1896
+    ],
+    [
+     40.4562,
+     40.1896
+    ],
+    [
+     40.4229,
+     40.1813
+    ],
+    [
+     40.3521,
+     40.1771
+    ],
+    [
+     40.3021,
+     40.1979
+    ],
+    [
+     40.2,
+     40.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 69.9,
+    "stathmoi": 4,
+    "parasangs": 20,
+    "window_cells": [
+     362,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 75.1,
+    "path_km_no_roads": 75.1,
+    "detour": 1.07,
+    "hours": 15.1,
+    "hours_no_roads": 15.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.6,
+    "span_km": 75.1,
+    "km_per_parasang": 3.75,
+    "parasang_flag": true,
+    "km_per_stathmos": 18.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 59,
+   "from": "scythini",
+   "to": "gymnias",
+   "mode": "march",
+   "points": [
+    [
+     40.2,
+     40.2
+    ],
+    [
+     40.2062,
+     40.2312
+    ],
+    [
+     40.22,
+     40.26
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 6.9,
+    "stathmoi": 4,
+    "parasangs": 20,
+    "window_cells": [
+     175,
+     145
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 6.9,
+    "path_km_no_roads": 6.9,
+    "detour": 1.01,
+    "hours": 1.4,
+    "hours_no_roads": 1.4,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 6.9,
+    "km_per_parasang": 0.35,
+    "parasang_flag": true,
+    "km_per_stathmos": 1.7
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 0.35 km a parasang disagrees with the text"
+  },
+  {
+   "n": 60,
+   "from": "gymnias",
+   "to": "theches",
+   "mode": "march",
+   "points": [
+    [
+     40.22,
+     40.26
+    ],
+    [
+     40.1021,
+     40.5021
+    ],
+    [
+     40.0938,
+     40.5104
+    ],
+    [
+     40.1062,
+     40.5313
+    ],
+    [
+     40.1021,
+     40.5646
+    ],
+    [
+     40.1104,
+     40.5813
+    ],
+    [
+     40.1,
+     40.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 39.1,
+    "stathmoi": 5,
+    "parasangs": null,
+    "window_cells": [
+     199,
+     212
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 40.4,
+    "path_km_no_roads": 40.4,
+    "detour": 1.03,
+    "hours": 8.8,
+    "hours_no_roads": 8.8,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 40.4,
+    "km_per_stathmos": 8.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 61,
+   "from": "theches",
+   "to": "macrones",
+   "mode": "march",
+   "points": [
+    [
+     40.1,
+     40.6
+    ],
+    [
+     40.1062,
+     40.6021
+    ],
+    [
+     40.1021,
+     40.6146
+    ],
+    [
+     40.0688,
+     40.6813
+    ],
+    [
+     40.0479,
+     40.6896
+    ],
+    [
+     40.0312,
+     40.7063
+    ],
+    [
+     40.0021,
+     40.7229
+    ],
+    [
+     40.0,
+     40.75
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 18.7,
+    "stathmoi": 3,
+    "parasangs": 10,
+    "window_cells": [
+     196,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 20.3,
+    "path_km_no_roads": 20.3,
+    "detour": 1.09,
+    "hours": 4.1,
+    "hours_no_roads": 4.1,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 20.3,
+    "km_per_parasang": 2.03,
+    "parasang_flag": true,
+    "km_per_stathmos": 6.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region; 2.03 km a parasang disagrees with the text"
+  },
+  {
+   "n": 62,
+   "from": "macrones",
+   "to": "colchis",
+   "mode": "march",
+   "points": [
+    [
+     40.0,
+     40.75
+    ],
+    [
+     39.9938,
+     40.7562
+    ],
+    [
+     39.9979,
+     40.7812
+    ],
+    [
+     39.9854,
+     40.8146
+    ],
+    [
+     39.9771,
+     40.8188
+    ],
+    [
+     39.9729,
+     40.8313
+    ],
+    [
+     39.9146,
+     40.8729
+    ],
+    [
+     39.9,
+     40.9
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 18.7,
+    "stathmoi": 3,
+    "parasangs": null,
+    "window_cells": [
+     196,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 19.8,
+    "path_km_no_roads": 19.8,
+    "detour": 1.06,
+    "hours": 5.0,
+    "hours_no_roads": 5.0,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 19.8,
+    "km_per_stathmos": 6.6
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 63,
+   "from": "colchis",
+   "to": "trapezus",
+   "mode": "march",
+   "points": [
+    [
+     39.9,
+     40.9
+    ],
+    [
+     39.8896,
+     40.9104
+    ],
+    [
+     39.8938,
+     40.9187
+    ],
+    [
+     39.8854,
+     40.9354
+    ],
+    [
+     39.8271,
+     40.9729
+    ],
+    [
+     39.7688,
+     40.9979
+    ],
+    [
+     39.7178,
+     41.0015
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 19.0,
+    "stathmoi": 2,
+    "parasangs": 7,
+    "window_cells": [
+     216,
+     155
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 20.8,
+    "path_km_no_roads": 19.3,
+    "detour": 1.09,
+    "hours": 4.8,
+    "hours_no_roads": 5.0,
+    "road_share": 0.8,
+    "road_share_no_roads": 0.28,
+    "moved_max_km": 1.77,
+    "moved_mean_km": 1.03,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 20.8,
+    "km_per_parasang": 2.97,
+    "parasang_flag": true,
+    "km_per_stathmos": 10.4
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 64,
+   "from": "trapezus",
+   "to": "drilae",
+   "mode": "march",
+   "points": [
+    [
+     39.7178,
+     41.0015
+    ],
+    [
+     39.7438,
+     41.0062
+    ],
+    [
+     39.8271,
+     40.9729
+    ],
+    [
+     39.8604,
+     40.9271
+    ],
+    [
+     39.9,
+     40.85
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 22.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     216,
+     167
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 25.2,
+    "path_km_no_roads": 24.1,
+    "detour": 1.11,
+    "hours": 6.7,
+    "hours_no_roads": 7.0,
+    "road_share": 0.61,
+    "road_share_no_roads": 0.24,
+    "moved_max_km": 1.73,
+    "moved_mean_km": 0.72,
+    "moved": true,
+    "seconds": 0.4,
+    "span_km": 25.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 65,
+   "from": "drilae",
+   "to": "cerasus",
+   "mode": "mixed",
+   "points": [
+    [
+     39.9,
+     40.85
+    ],
+    [
+     39.9062,
+     40.8521
+    ],
+    [
+     39.8938,
+     40.8771
+    ],
+    [
+     39.8979,
+     40.8938
+    ],
+    [
+     39.8854,
+     40.9354
+    ],
+    [
+     39.8271,
+     40.9729
+    ],
+    [
+     39.7438,
+     41.0062
+    ],
+    [
+     39.6438,
+     41.0021
+    ],
+    [
+     39.5479,
+     41.0438
+    ],
+    [
+     39.5354,
+     41.0563
+    ],
+    [
+     39.4604,
+     41.0979
+    ],
+    [
+     39.4229,
+     41.1062
+    ],
+    [
+     39.3271,
+     41.0604
+    ],
+    [
+     39.3021,
+     41.0604
+    ],
+    [
+     39.2854,
+     41.0521
+    ],
+    [
+     39.2396,
+     41.0521
+    ],
+    [
+     39.2188,
+     41.0563
+    ],
+    [
+     39.1938,
+     41.0688
+    ],
+    [
+     39.1646,
+     41.0688
+    ],
+    [
+     39.1146,
+     41.0479
+    ],
+    [
+     39.0812,
+     41.0479
+    ],
+    [
+     39.0604,
+     41.0396
+    ],
+    [
+     38.9354,
+     41.0396
+    ],
+    [
+     38.8771,
+     41.0146
+    ],
+    [
+     38.8521,
+     41.0146
+    ],
+    [
+     38.8479,
+     41.0104
+    ],
+    [
+     38.8396,
+     41.0062
+    ],
+    [
+     38.8146,
+     41.0062
+    ],
+    [
+     38.7062,
+     40.9479
+    ],
+    [
+     38.6771,
+     40.9479
+    ],
+    [
+     38.6312,
+     40.9646
+    ],
+    [
+     38.5354,
+     40.9229
+    ],
+    [
+     38.4688,
+     40.9229
+    ],
+    [
+     38.4604,
+     40.9188
+    ],
+    [
+     38.4146,
+     40.9188
+    ],
+    [
+     38.3895,
+     40.9128
+    ]
+   ],
+   "sail_points": [
+    [
+     39.9,
+     40.85
+    ],
+    [
+     39.8979,
+     40.9604
+    ],
+    [
+     39.5896,
+     41.1146
+    ],
+    [
+     38.7562,
+     41.1146
+    ],
+    [
+     38.3896,
+     40.9312
+    ],
+    [
+     38.3854,
+     40.9271
+    ],
+    [
+     38.3895,
+     40.9128
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 127.2,
+    "stathmoi": 3,
+    "parasangs": null,
+    "window_cells": [
+     654,
+     145
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 15 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 149.9,
+    "path_km_no_roads": 145.3,
+    "detour": 1.18,
+    "hours": 26.4,
+    "hours_no_roads": 31.2,
+    "road_share": 0.9,
+    "road_share_no_roads": 0.64,
+    "moved_max_km": 5.22,
+    "moved_mean_km": 0.61,
+    "moved": true,
+    "sail_km": 152.2,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 12.06,
+     "to": 1.43
+    },
+    "seconds": 1.2,
+    "span_km": 149.9,
+    "km_per_stathmos": 50.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 66,
+   "from": "cerasus",
+   "to": "mossynoeci",
+   "mode": "mixed",
+   "points": [
+    [
+     38.3895,
+     40.9128
+    ],
+    [
+     38.3771,
+     40.9146
+    ],
+    [
+     38.3688,
+     40.9104
+    ],
+    [
+     38.3521,
+     40.9188
+    ],
+    [
+     38.3271,
+     40.9188
+    ],
+    [
+     38.2771,
+     40.9438
+    ],
+    [
+     38.2729,
+     40.9438
+    ],
+    [
+     38.2688,
+     40.9438
+    ],
+    [
+     38.2646,
+     40.9438
+    ],
+    [
+     38.2604,
+     40.9438
+    ],
+    [
+     38.2562,
+     40.9438
+    ],
+    [
+     38.2479,
+     40.9396
+    ],
+    [
+     38.2438,
+     40.9396
+    ],
+    [
+     38.2396,
+     40.9396
+    ],
+    [
+     38.2354,
+     40.9396
+    ],
+    [
+     38.2312,
+     40.9396
+    ],
+    [
+     38.2271,
+     40.9396
+    ],
+    [
+     38.2229,
+     40.9396
+    ],
+    [
+     38.2188,
+     40.9396
+    ],
+    [
+     38.2146,
+     40.9396
+    ],
+    [
+     38.2104,
+     40.9396
+    ],
+    [
+     38.2062,
+     40.9396
+    ],
+    [
+     38.2021,
+     40.9396
+    ],
+    [
+     38.1979,
+     40.9396
+    ],
+    [
+     38.1938,
+     40.9396
+    ],
+    [
+     38.1896,
+     40.9396
+    ],
+    [
+     38.1854,
+     40.9396
+    ],
+    [
+     38.1812,
+     40.9396
+    ],
+    [
+     38.1771,
+     40.9396
+    ],
+    [
+     38.1729,
+     40.9396
+    ],
+    [
+     38.1479,
+     40.9521
+    ],
+    [
+     38.1188,
+     40.9521
+    ],
+    [
+     38.0771,
+     40.9646
+    ],
+    [
+     38.0521,
+     40.9646
+    ],
+    [
+     38.0104,
+     40.9812
+    ],
+    [
+     37.9438,
+     40.9854
+    ],
+    [
+     37.9354,
+     40.9896
+    ],
+    [
+     37.9188,
+     40.9812
+    ],
+    [
+     37.8938,
+     40.9812
+    ],
+    [
+     37.8896,
+     40.9854
+    ],
+    [
+     37.8854,
+     40.9896
+    ],
+    [
+     37.8812,
+     40.9938
+    ],
+    [
+     37.8771,
+     41.0021
+    ],
+    [
+     37.8729,
+     41.0062
+    ],
+    [
+     37.8688,
+     41.0104
+    ],
+    [
+     37.8604,
+     41.0146
+    ],
+    [
+     37.8104,
+     41.0146
+    ],
+    [
+     37.7938,
+     41.0062
+    ],
+    [
+     37.7729,
+     41.0062
+    ],
+    [
+     37.7396,
+     40.9896
+    ],
+    [
+     37.7146,
+     40.9896
+    ],
+    [
+     37.6896,
+     41.0021
+    ],
+    [
+     37.6646,
+     41.0021
+    ],
+    [
+     37.6188,
+     40.9896
+    ],
+    [
+     37.6,
+     41.0
+    ]
+   ],
+   "sail_points": [
+    [
+     38.3895,
+     40.9128
+    ],
+    [
+     38.3854,
+     40.9271
+    ],
+    [
+     37.9938,
+     41.1229
+    ],
+    [
+     37.9771,
+     41.1229
+    ],
+    [
+     37.9354,
+     41.1438
+    ],
+    [
+     37.6896,
+     41.1438
+    ],
+    [
+     37.6646,
+     41.1312
+    ],
+    [
+     37.5854,
+     41.0521
+    ],
+    [
+     37.5813,
+     41.0396
+    ],
+    [
+     37.6,
+     41.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 67.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     362,
+     151
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 15 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 73.1,
+    "path_km_no_roads": 70.9,
+    "detour": 1.09,
+    "hours": 14.2,
+    "hours_no_roads": 15.9,
+    "road_share": 0.91,
+    "road_share_no_roads": 0.65,
+    "moved_max_km": 4.14,
+    "moved_mean_km": 0.6,
+    "moved": true,
+    "sail_km": 86.9,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 1.43,
+     "to": 4.4
+    },
+    "seconds": 0.6,
+    "span_km": 73.1,
+    "covered_by": 67
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 67,
+   "from": "mossynoeci",
+   "to": "tibareni",
+   "mode": "mixed",
+   "points": [
+    [
+     37.6,
+     41.0
+    ],
+    [
+     37.5938,
+     40.9979
+    ],
+    [
+     37.5104,
+     41.0312
+    ],
+    [
+     37.4938,
+     41.0396
+    ],
+    [
+     37.4771,
+     41.0562
+    ],
+    [
+     37.3729,
+     41.1062
+    ],
+    [
+     37.3062,
+     41.1229
+    ],
+    [
+     37.2646,
+     41.1438
+    ],
+    [
+     37.2104,
+     41.1438
+    ],
+    [
+     37.2,
+     41.15
+    ]
+   ],
+   "sail_points": [
+    [
+     37.6,
+     41.0
+    ],
+    [
+     37.5813,
+     41.0396
+    ],
+    [
+     37.3562,
+     41.1521
+    ],
+    [
+     37.2,
+     41.15
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 37.4,
+    "stathmoi": 8,
+    "parasangs": null,
+    "covers": [
+     66,
+     68
+    ],
+    "window_cells": [
+     268,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 15 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 38.6,
+    "path_km_no_roads": 38.6,
+    "detour": 1.03,
+    "hours": 6.0,
+    "hours_no_roads": 7.5,
+    "road_share": 0.88,
+    "road_share_no_roads": 0.74,
+    "moved_max_km": 0.59,
+    "moved_mean_km": 0.21,
+    "moved": false,
+    "sail_km": 40.4,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 4.53
+    },
+    "seconds": 0.6,
+    "span_km": 111.7,
+    "km_per_stathmos": 14.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 68,
+   "from": "tibareni",
+   "to": "cotyora",
+   "mode": "mixed",
+   "points": [
+    [
+     37.2,
+     41.15
+    ],
+    [
+     37.2104,
+     41.1438
+    ],
+    [
+     37.2646,
+     41.1438
+    ],
+    [
+     37.3396,
+     41.1104
+    ],
+    [
+     37.3646,
+     41.1021
+    ],
+    [
+     37.3812,
+     41.1021
+    ],
+    [
+     37.4771,
+     41.0562
+    ],
+    [
+     37.4938,
+     41.0396
+    ],
+    [
+     37.5271,
+     41.0271
+    ],
+    [
+     37.6229,
+     41.0354
+    ],
+    [
+     37.6812,
+     41.0062
+    ],
+    [
+     37.7104,
+     41.0021
+    ],
+    [
+     37.7271,
+     41.0062
+    ],
+    [
+     37.7562,
+     41.0021
+    ],
+    [
+     37.7729,
+     41.0104
+    ],
+    [
+     37.8021,
+     41.0146
+    ],
+    [
+     37.8521,
+     41.0146
+    ],
+    [
+     37.8688,
+     41.0021
+    ],
+    [
+     37.8764,
+     40.9839
+    ]
+   ],
+   "sail_points": [
+    [
+     37.2,
+     41.15
+    ],
+    [
+     37.7354,
+     41.1521
+    ],
+    [
+     37.7854,
+     41.1271
+    ],
+    [
+     37.8646,
+     41.0479
+    ],
+    [
+     37.8938,
+     40.9896
+    ],
+    [
+     37.8938,
+     40.9854
+    ],
+    [
+     37.8764,
+     40.9839
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 59.6,
+    "stathmoi": 2,
+    "parasangs": null,
+    "window_cells": [
+     335,
+     170
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 15 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 64.5,
+    "path_km_no_roads": 62.5,
+    "detour": 1.08,
+    "hours": 11.0,
+    "hours_no_roads": 13.1,
+    "road_share": 0.95,
+    "road_share_no_roads": 0.44,
+    "moved_max_km": 3.43,
+    "moved_mean_km": 1.19,
+    "moved": true,
+    "sail_km": 69.7,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "to": 1.4
+    },
+    "seconds": 0.6,
+    "span_km": 64.5,
+    "km_per_stathmos": 32.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 69,
+   "from": "cotyora",
+   "to": "sinope",
+   "mode": "sail",
+   "points": [
+    [
+     37.8764,
+     40.9839
+    ],
+    [
+     37.8937,
+     40.9854
+    ],
+    [
+     37.8938,
+     41.0188
+    ],
+    [
+     37.5479,
+     41.3646
+    ],
+    [
+     37.4979,
+     41.3646
+    ],
+    [
+     37.4312,
+     41.3896
+    ],
+    [
+     37.3646,
+     41.4062
+    ],
+    [
+     37.3479,
+     41.4062
+    ],
+    [
+     37.3438,
+     41.4104
+    ],
+    [
+     37.3229,
+     41.4104
+    ],
+    [
+     37.2688,
+     41.4646
+    ],
+    [
+     37.2062,
+     41.5062
+    ],
+    [
+     37.1646,
+     41.5271
+    ],
+    [
+     37.0812,
+     41.5604
+    ],
+    [
+     37.0604,
+     41.5646
+    ],
+    [
+     37.0062,
+     41.5896
+    ],
+    [
+     36.9354,
+     41.6104
+    ],
+    [
+     36.8646,
+     41.6188
+    ],
+    [
+     36.8354,
+     41.6271
+    ],
+    [
+     36.4938,
+     41.6271
+    ],
+    [
+     36.2021,
+     41.9188
+    ],
+    [
+     35.5896,
+     41.9188
+    ],
+    [
+     35.5604,
+     41.9312
+    ],
+    [
+     35.4771,
+     42.0146
+    ],
+    [
+     35.2146,
+     42.0146
+    ],
+    [
+     35.2104,
+     42.0188
+    ],
+    [
+     35.1521,
+     42.0187
+    ],
+    [
+     35.1531,
+     42.0231
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 254.5,
+    "stathmoi": 1,
+    "parasangs": null,
+    "sail_km": 283.2,
+    "sail_constraints": [
+     "coasting: within 30 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 1.4,
+     "to": 0.46
+    },
+    "path_km": 283.2,
+    "window_cells": [
+     1961,
+     749
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 3.3,
+    "span_km": 283.2,
+    "km_per_stathmos": 283.2
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "by ship a day and a night with a fair wind, keeping Paphlagonia on the left, to Sinope",
+    "ref": "6.1.11"
+   }
+  },
+  {
+   "n": 70,
+   "from": "sinope",
+   "to": "harmene",
+   "mode": "sail",
+   "points": [
+    [
+     35.1531,
+     42.0231
+    ],
+    [
+     35.1521,
+     42.0187
+    ],
+    [
+     35.2062,
+     42.0188
+    ],
+    [
+     35.2146,
+     42.0146
+    ],
+    [
+     35.2188,
+     42.0229
+    ],
+    [
+     35.2021,
+     42.0396
+    ],
+    [
+     35.1854,
+     42.0479
+    ],
+    [
+     35.1188,
+     42.0479
+    ],
+    [
+     35.0854,
+     42.0312
+    ],
+    [
+     35.08,
+     42.02
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 6.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "sail_km": 20.9,
+    "sail_constraints": [],
+    "harbour_snapped_km": {
+     "from": 0.46,
+     "to": 1.43
+    },
+    "path_km": 20.9,
+    "window_cells": [
+     366,
+     260
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 0.1,
+    "span_km": 20.9
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 71,
+   "from": "harmene",
+   "to": "heraclea_pontica",
+   "mode": "sail",
+   "points": [
+    [
+     35.08,
+     42.02
+    ],
+    [
+     35.0854,
+     42.0354
+    ],
+    [
+     35.0188,
+     42.1021
+    ],
+    [
+     32.5354,
+     42.1021
+    ],
+    [
+     32.5312,
+     42.0979
+    ],
+    [
+     32.5146,
+     42.0979
+    ],
+    [
+     32.3646,
+     42.0479
+    ],
+    [
+     32.2938,
+     42.0146
+    ],
+    [
+     32.2479,
+     42.0062
+    ],
+    [
+     32.1771,
+     41.9771
+    ],
+    [
+     32.1062,
+     41.9604
+    ],
+    [
+     32.0229,
+     41.9188
+    ],
+    [
+     31.9438,
+     41.8438
+    ],
+    [
+     31.9188,
+     41.8271
+    ],
+    [
+     31.9104,
+     41.8271
+    ],
+    [
+     31.3896,
+     41.3063
+    ],
+    [
+     31.3979,
+     41.2896
+    ],
+    [
+     31.4158,
+     41.2861
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 315.2,
+    "stathmoi": 2,
+    "parasangs": null,
+    "sail_km": 353.3,
+    "sail_constraints": [
+     "coasting: within 30 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 1.43,
+     "to": 0.35
+    },
+    "path_km": 353.3,
+    "window_cells": [
+     2639,
+     529
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 1.1,
+    "span_km": 353.3,
+    "km_per_stathmos": 176.7
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "from Harmene with a fair wind, two days' voyage along the coast, past Jason's beach and the mouths of the Thermodon, Iris, Halys and Parthenius, to Heraclea",
+    "ref": "6.2.1"
+   }
+  },
+  {
+   "n": 72,
+   "from": "heraclea_pontica",
+   "to": "acherusian_chersonese",
+   "mode": "sail",
+   "points": [
+    [
+     31.4158,
+     41.2861
+    ],
+    [
+     31.42,
+     41.29
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 0.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "sail_km": 0.6,
+    "sail_constraints": [],
+    "harbour_snapped_km": {
+     "from": 0.35,
+     "to": 0.84
+    },
+    "path_km": 0.6,
+    "window_cells": [
+     346,
+     260
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 0.1,
+    "span_km": 0.6
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 73,
+   "from": "acherusian_chersonese",
+   "to": "bithynian_thrace",
+   "mode": "mixed",
+   "points": [
+    [
+     31.42,
+     41.29
+    ],
+    [
+     31.4188,
+     41.2521
+    ],
+    [
+     31.4104,
+     41.2354
+    ],
+    [
+     31.4146,
+     41.2188
+    ],
+    [
+     31.3979,
+     41.1896
+    ],
+    [
+     31.3396,
+     41.1396
+    ],
+    [
+     31.2812,
+     41.1104
+    ],
+    [
+     31.2604,
+     41.1062
+    ],
+    [
+     31.2354,
+     41.0938
+    ],
+    [
+     31.1312,
+     41.0896
+    ],
+    [
+     31.1062,
+     41.0812
+    ],
+    [
+     31.0646,
+     41.0812
+    ],
+    [
+     31.0354,
+     41.0729
+    ],
+    [
+     30.9688,
+     41.0729
+    ],
+    [
+     30.9604,
+     41.0771
+    ],
+    [
+     30.9521,
+     41.0729
+    ],
+    [
+     30.8604,
+     41.0729
+    ],
+    [
+     30.8271,
+     41.0812
+    ],
+    [
+     30.7562,
+     41.0854
+    ],
+    [
+     30.6479,
+     41.1312
+    ],
+    [
+     30.6396,
+     41.1271
+    ],
+    [
+     30.5604,
+     41.1271
+    ],
+    [
+     30.3,
+     41.0
+    ]
+   ],
+   "sail_points": [
+    [
+     31.42,
+     41.29
+    ],
+    [
+     31.4104,
+     41.2854
+    ],
+    [
+     30.4146,
+     41.2854
+    ],
+    [
+     30.2062,
+     41.1812
+    ],
+    [
+     30.1771,
+     41.1521
+    ],
+    [
+     30.3,
+     41.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 99.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     485,
+     200
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 30 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 114.1,
+    "path_km_no_roads": 113.7,
+    "detour": 1.15,
+    "hours": 21.8,
+    "hours_no_roads": 24.1,
+    "road_share": 0.81,
+    "road_share_no_roads": 0.49,
+    "moved_max_km": 1.39,
+    "moved_mean_km": 0.43,
+    "moved": true,
+    "sail_km": 128.9,
+    "sail_constraints": [
+     "coasting: within 30 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 0.84,
+     "to": 19.73
+    },
+    "seconds": 0.9,
+    "span_km": 114.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 74,
+   "from": "bithynian_thrace",
+   "to": "calpe",
+   "mode": "mixed",
+   "points": [
+    [
+     30.3,
+     41.0
+    ],
+    [
+     30.2333,
+     41.1333
+    ]
+   ],
+   "sail_points": [
+    [
+     30.3,
+     41.0
+    ],
+    [
+     30.1771,
+     41.1521
+    ],
+    [
+     30.2021,
+     41.1687
+    ],
+    [
+     30.2146,
+     41.1687
+    ],
+    [
+     30.2333,
+     41.1333
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 15.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     188,
+     162
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 25 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "path_km": 15.8,
+    "path_km_no_roads": 15.8,
+    "detour": 1.0,
+    "hours": 3.2,
+    "hours_no_roads": 3.2,
+    "road_share": 0.0,
+    "road_share_no_roads": 0.0,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "sail_km": 27.9,
+    "sail_constraints": [
+     "coasting: within 25 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 19.73,
+     "to": 4.4
+    },
+    "seconds": 0.5,
+    "span_km": 15.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 75,
+   "from": "calpe",
+   "to": "chrysopolis",
+   "mode": "march",
+   "points": [
+    [
+     30.2333,
+     41.1333
+    ],
+    [
+     30.2271,
+     41.1312
+    ],
+    [
+     30.2104,
+     41.1396
+    ],
+    [
+     30.1688,
+     41.1396
+    ],
+    [
+     30.1604,
+     41.1354
+    ],
+    [
+     29.8646,
+     41.1354
+    ],
+    [
+     29.8562,
+     41.1396
+    ],
+    [
+     29.7896,
+     41.1438
+    ],
+    [
+     29.7729,
+     41.1521
+    ],
+    [
+     29.7354,
+     41.1521
+    ],
+    [
+     29.6979,
+     41.1646
+    ],
+    [
+     29.5396,
+     41.1646
+    ],
+    [
+     29.3562,
+     41.0771
+    ],
+    [
+     29.3104,
+     41.0729
+    ],
+    [
+     29.2562,
+     41.0521
+    ],
+    [
+     29.1438,
+     41.0479
+    ],
+    [
+     29.1354,
+     41.0438
+    ],
+    [
+     29.0604,
+     41.0438
+    ],
+    [
+     29.0153,
+     41.0256
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 102.8,
+    "stathmoi": 6,
+    "parasangs": null,
+    "window_cells": [
+     527,
+     156
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 107.3,
+    "path_km_no_roads": 104.7,
+    "detour": 1.04,
+    "hours": 19.8,
+    "hours_no_roads": 21.2,
+    "road_share": 0.64,
+    "road_share_no_roads": 0.31,
+    "moved_max_km": 10.52,
+    "moved_mean_km": 2.89,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 107.3,
+    "km_per_stathmos": 17.9
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "homeward through Bithynia, at first by the main road, then a sharp turn and a day and night in the opposite direction for booty; on the sixth day Chrysopolis in Chalcedonia",
+    "ref": "6.6.35"
+   }
+  },
+  {
+   "n": 76,
+   "from": "chrysopolis",
+   "to": "byzantium",
+   "mode": "sail",
+   "points": [
+    [
+     29.0153,
+     41.0256
+    ],
+    [
+     29.0062,
+     41.0271
+    ],
+    [
+     28.9755,
+     41.0131
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 3.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "sail_km": 3.8,
+    "sail_constraints": [],
+    "harbour_snapped_km": {
+     "from": 0.7,
+     "to": 1.47
+    },
+    "path_km": 3.8,
+    "window_cells": [
+     354,
+     263
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 0.1,
+    "span_km": 3.8
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "the whole army ferried across the strait to Byzantium by Anaxibius",
+    "ref": "7.1.6"
+   }
+  },
+  {
+   "n": 77,
+   "from": "byzantium",
+   "to": "thracian_villages_byzantium",
+   "mode": "march",
+   "points": [
+    [
+     28.9755,
+     41.0131
+    ],
+    [
+     28.9646,
+     41.0104
+    ],
+    [
+     28.9312,
+     41.0271
+    ],
+    [
+     28.9146,
+     41.0271
+    ],
+    [
+     28.8562,
+     41.0479
+    ],
+    [
+     28.7854,
+     41.0521
+    ],
+    [
+     28.7688,
+     41.0604
+    ],
+    [
+     28.7438,
+     41.0646
+    ],
+    [
+     28.6938,
+     41.0646
+    ],
+    [
+     28.6604,
+     41.0771
+    ],
+    [
+     28.6021,
+     41.1062
+    ],
+    [
+     28.4396,
+     41.2688
+    ],
+    [
+     28.4,
+     41.3
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 57.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     311,
+     199
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 61.5,
+    "path_km_no_roads": 57.8,
+    "detour": 1.06,
+    "hours": 11.3,
+    "hours_no_roads": 11.7,
+    "road_share": 0.62,
+    "road_share_no_roads": 0.06,
+    "moved_max_km": 8.81,
+    "moved_mean_km": 4.48,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 61.5
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 78,
+   "from": "thracian_villages_byzantium",
+   "to": "perinthus",
+   "mode": "march",
+   "points": [
+    [
+     28.4,
+     41.3
+    ],
+    [
+     28.3938,
+     41.2896
+    ],
+    [
+     28.3271,
+     41.2438
+    ],
+    [
+     28.2396,
+     41.1979
+    ],
+    [
+     28.1896,
+     41.1562
+    ],
+    [
+     28.1396,
+     41.1312
+    ],
+    [
+     28.1021,
+     41.0812
+    ],
+    [
+     28.0646,
+     41.0604
+    ],
+    [
+     28.0354,
+     41.0521
+    ],
+    [
+     27.9938,
+     41.0312
+    ],
+    [
+     27.9896,
+     41.0271
+    ],
+    [
+     27.9854,
+     41.0229
+    ],
+    [
+     27.9812,
+     41.0188
+    ],
+    [
+     27.9771,
+     41.0146
+    ],
+    [
+     27.9729,
+     41.0104
+    ],
+    [
+     27.9729,
+     41.0062
+    ],
+    [
+     27.9687,
+     41.0021
+    ],
+    [
+     27.9646,
+     40.9979
+    ],
+    [
+     27.9604,
+     40.9938
+    ],
+    [
+     27.9562,
+     40.9854
+    ],
+    [
+     27.9562,
+     40.9812
+    ],
+    [
+     27.9562,
+     40.9771
+    ],
+    [
+     27.9569,
+     40.9706
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 52.1,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     279,
+     209
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "to": 0.93
+    },
+    "path_km": 53.9,
+    "path_km_no_roads": 53.3,
+    "detour": 1.03,
+    "hours": 9.4,
+    "hours_no_roads": 10.4,
+    "road_share": 0.64,
+    "road_share_no_roads": 0.39,
+    "moved_max_km": 1.73,
+    "moved_mean_km": 0.37,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 53.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 79,
+   "from": "perinthus",
+   "to": "selymbria",
+   "mode": "march",
+   "points": [
+    [
+     27.9569,
+     40.9706
+    ],
+    [
+     27.9562,
+     40.9771
+    ],
+    [
+     27.9562,
+     40.9812
+    ],
+    [
+     27.9562,
+     40.9854
+    ],
+    [
+     27.9729,
+     41.0104
+    ],
+    [
+     27.9771,
+     41.0146
+    ],
+    [
+     27.9812,
+     41.0188
+    ],
+    [
+     27.9854,
+     41.0229
+    ],
+    [
+     27.9896,
+     41.0271
+    ],
+    [
+     27.9938,
+     41.0312
+    ],
+    [
+     28.0354,
+     41.0521
+    ],
+    [
+     28.0854,
+     41.0688
+    ],
+    [
+     28.1312,
+     41.0771
+    ],
+    [
+     28.1479,
+     41.0854
+    ],
+    [
+     28.1729,
+     41.0854
+    ],
+    [
+     28.1812,
+     41.0812
+    ],
+    [
+     28.2396,
+     41.0854
+    ],
+    [
+     28.2479,
+     41.0812
+    ],
+    [
+     28.2521,
+     41.0771
+    ],
+    [
+     28.2456,
+     41.0736
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 26.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     242,
+     155
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "from": 0.93,
+     "to": 0.84
+    },
+    "path_km": 32.0,
+    "path_km_no_roads": 31.9,
+    "detour": 1.19,
+    "hours": 5.5,
+    "hours_no_roads": 6.2,
+    "road_share": 0.6,
+    "road_share_no_roads": 0.35,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.13,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 32.0
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 80,
+   "from": "selymbria",
+   "to": "thynians",
+   "mode": "march",
+   "points": [
+    [
+     28.2456,
+     41.0736
+    ],
+    [
+     28.2521,
+     41.0771
+    ],
+    [
+     28.1896,
+     41.1438
+    ],
+    [
+     28.1354,
+     41.2188
+    ],
+    [
+     27.9854,
+     41.3729
+    ],
+    [
+     27.9562,
+     41.4146
+    ],
+    [
+     27.9104,
+     41.4438
+    ],
+    [
+     27.8,
+     41.5
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 60.3,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     281,
+     233
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "from": 0.84
+    },
+    "path_km": 61.8,
+    "path_km_no_roads": 61.1,
+    "detour": 1.03,
+    "hours": 12.0,
+    "hours_no_roads": 12.1,
+    "road_share": 0.15,
+    "road_share_no_roads": 0.04,
+    "moved_max_km": 4.02,
+    "moved_mean_km": 2.01,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 61.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 81,
+   "from": "thynians",
+   "to": "delta_of_thrace",
+   "mode": "march",
+   "points": [
+    [
+     27.8,
+     41.5
+    ],
+    [
+     27.8396,
+     41.4854
+    ],
+    [
+     27.9646,
+     41.4229
+    ],
+    [
+     27.9979,
+     41.4229
+    ],
+    [
+     28.0229,
+     41.4313
+    ],
+    [
+     28.0896,
+     41.4313
+    ],
+    [
+     28.1771,
+     41.4188
+    ],
+    [
+     28.2646,
+     41.4188
+    ],
+    [
+     28.3188,
+     41.4313
+    ],
+    [
+     28.3354,
+     41.4396
+    ],
+    [
+     28.3854,
+     41.4396
+    ],
+    [
+     28.3979,
+     41.4438
+    ],
+    [
+     28.4,
+     41.45
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 50.3,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     318,
+     142
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "to": 0.93
+    },
+    "path_km": 54.0,
+    "path_km_no_roads": 52.0,
+    "detour": 1.07,
+    "hours": 9.9,
+    "hours_no_roads": 10.3,
+    "road_share": 0.52,
+    "road_share_no_roads": 0.08,
+    "moved_max_km": 8.35,
+    "moved_mean_km": 5.07,
+    "moved": true,
+    "seconds": 0.6,
+    "span_km": 54.0
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low and region"
+  },
+  {
+   "n": 82,
+   "from": "delta_of_thrace",
+   "to": "melinophagi",
+   "mode": "march",
+   "points": [
+    [
+     28.4,
+     41.45
+    ],
+    [
+     28.3979,
+     41.4438
+    ],
+    [
+     28.3854,
+     41.4438
+    ],
+    [
+     28.3688,
+     41.4521
+    ],
+    [
+     28.3521,
+     41.4521
+    ],
+    [
+     28.2396,
+     41.5104
+    ],
+    [
+     28.1438,
+     41.5688
+    ],
+    [
+     28.1146,
+     41.5729
+    ],
+    [
+     28.0812,
+     41.5854
+    ],
+    [
+     28.0312,
+     41.5854
+    ],
+    [
+     28.0,
+     41.6
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 37.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     270,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 25 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "from": 0.46
+    },
+    "path_km": 39.3,
+    "path_km_no_roads": 38.6,
+    "detour": 1.05,
+    "hours": 7.0,
+    "hours_no_roads": 7.7,
+    "road_share": 0.6,
+    "road_share_no_roads": 0.29,
+    "moved_max_km": 1.57,
+    "moved_mean_km": 0.59,
+    "moved": true,
+    "seconds": 0.7,
+    "span_km": 39.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 83,
+   "from": "melinophagi",
+   "to": "salmydessus",
+   "mode": "march",
+   "points": [
+    [
+     28.0,
+     41.6
+    ],
+    [
+     28.0312,
+     41.6062
+    ],
+    [
+     28.0604,
+     41.6229
+    ],
+    [
+     28.0896,
+     41.6229
+    ],
+    [
+     28.0979,
+     41.6271
+    ],
+    [
+     28.1,
+     41.6333
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 9.1,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     198,
+     138
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 25 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "to": 0.58
+    },
+    "path_km": 9.7,
+    "path_km_no_roads": 9.8,
+    "detour": 1.07,
+    "hours": 1.5,
+    "hours_no_roads": 1.7,
+    "road_share": 0.89,
+    "road_share_no_roads": 0.29,
+    "moved_max_km": 0.93,
+    "moved_mean_km": 0.38,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 9.7
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 84,
+   "from": "salmydessus",
+   "to": "lampsacus",
+   "mode": "sail",
+   "points": [
+    [
+     28.1,
+     41.6333
+    ],
+    [
+     28.7188,
+     41.6312
+    ],
+    [
+     29.1146,
+     41.2354
+    ],
+    [
+     29.0938,
+     41.1979
+    ],
+    [
+     29.0646,
+     41.1646
+    ],
+    [
+     29.0646,
+     41.1521
+    ],
+    [
+     29.0729,
+     41.1438
+    ],
+    [
+     29.0729,
+     41.1229
+    ],
+    [
+     29.0646,
+     41.1146
+    ],
+    [
+     29.0646,
+     41.0979
+    ],
+    [
+     29.0479,
+     41.0646
+    ],
+    [
+     29.0312,
+     41.0479
+    ],
+    [
+     29.0146,
+     41.0437
+    ],
+    [
+     28.9979,
+     41.0271
+    ],
+    [
+     28.9938,
+     41.0021
+    ],
+    [
+     28.9854,
+     40.9979
+    ],
+    [
+     28.9354,
+     40.9979
+    ],
+    [
+     28.9271,
+     40.9896
+    ],
+    [
+     28.9104,
+     40.9896
+    ],
+    [
+     28.8979,
+     40.9812
+    ],
+    [
+     28.8479,
+     40.9729
+    ],
+    [
+     28.8354,
+     40.9604
+    ],
+    [
+     28.8229,
+     40.9562
+    ],
+    [
+     27.5521,
+     40.9562
+    ],
+    [
+     27.2896,
+     40.6979
+    ],
+    [
+     27.2021,
+     40.6521
+    ],
+    [
+     27.1771,
+     40.6271
+    ],
+    [
+     27.1479,
+     40.6271
+    ],
+    [
+     27.1146,
+     40.6104
+    ],
+    [
+     27.0521,
+     40.6104
+    ],
+    [
+     27.0021,
+     40.5646
+    ],
+    [
+     26.9146,
+     40.5521
+    ],
+    [
+     26.8562,
+     40.5229
+    ],
+    [
+     26.8396,
+     40.5062
+    ],
+    [
+     26.8146,
+     40.4979
+    ],
+    [
+     26.6687,
+     40.3521
+    ],
+    [
+     26.6861,
+     40.3453
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 186.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "sail_km": 365.6,
+    "sail_constraints": [],
+    "harbour_snapped_km": {
+     "to": 1.69
+    },
+    "path_km": 365.6,
+    "window_cells": [
+     1019,
+     929
+    ],
+    "resolution_arcsec": 15.0,
+    "seconds": 0.9,
+    "span_km": 365.6
+   },
+   "confidence": "inferred"
+  },
+  {
+   "n": 85,
+   "from": "lampsacus",
+   "to": "troad",
+   "mode": "march",
+   "points": [
+    [
+     26.6861,
+     40.3453
+    ],
+    [
+     26.6646,
+     40.3312
+    ],
+    [
+     26.6062,
+     40.2729
+    ],
+    [
+     26.5729,
+     40.2021
+    ],
+    [
+     26.5688,
+     40.1812
+    ],
+    [
+     26.5771,
+     40.1604
+    ],
+    [
+     26.5688,
+     40.1312
+    ],
+    [
+     26.5729,
+     40.1188
+    ],
+    [
+     26.5521,
+     40.0771
+    ],
+    [
+     26.5562,
+     40.0688
+    ],
+    [
+     26.5479,
+     40.0229
+    ],
+    [
+     26.5146,
+     39.9396
+    ],
+    [
+     26.5146,
+     39.8896
+    ],
+    [
+     26.5,
+     39.85
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 57.3,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     215,
+     249
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 59.4,
+    "path_km_no_roads": 58.4,
+    "detour": 1.04,
+    "hours": 11.2,
+    "hours_no_roads": 11.9,
+    "road_share": 0.35,
+    "road_share_no_roads": 0.05,
+    "moved_max_km": 7.48,
+    "moved_mean_km": 3.74,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 59.4
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 86,
+   "from": "troad",
+   "to": "mount_ida",
+   "mode": "march",
+   "points": [
+    [
+     26.5,
+     39.85
+    ],
+    [
+     26.5521,
+     39.8229
+    ],
+    [
+     26.5771,
+     39.8229
+    ],
+    [
+     26.6062,
+     39.8104
+    ],
+    [
+     26.6646,
+     39.8104
+    ],
+    [
+     26.8229,
+     39.7271
+    ],
+    [
+     26.8729,
+     39.7146
+    ],
+    [
+     26.9,
+     39.7
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 38.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     266,
+     166
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 39.1,
+    "path_km_no_roads": 38.7,
+    "detour": 1.03,
+    "hours": 8.7,
+    "hours_no_roads": 9.0,
+    "road_share": 0.28,
+    "road_share_no_roads": 0.06,
+    "moved_max_km": 3.25,
+    "moved_mean_km": 1.03,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 39.1
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is region"
+  },
+  {
+   "n": 87,
+   "from": "mount_ida",
+   "to": "antandrus",
+   "mode": "march",
+   "points": [
+    [
+     26.9,
+     39.7
+    ],
+    [
+     26.9062,
+     39.6854
+    ],
+    [
+     26.8979,
+     39.6812
+    ],
+    [
+     26.8812,
+     39.6521
+    ],
+    [
+     26.8521,
+     39.5729
+    ],
+    [
+     26.8521,
+     39.5646
+    ],
+    [
+     26.8833,
+     39.5333
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 18.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     172,
+     170
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "to": 4.48
+    },
+    "path_km": 20.6,
+    "path_km_no_roads": 20.6,
+    "detour": 1.11,
+    "hours": 3.1,
+    "hours_no_roads": 3.2,
+    "road_share": 0.13,
+    "road_share_no_roads": 0.17,
+    "moved_max_km": 0.59,
+    "moved_mean_km": 0.12,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 20.6
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "over Ida to Antandrus",
+    "ref": "7.8.1"
+   }
+  },
+  {
+   "n": 88,
+   "from": "antandrus",
+   "to": "thebe_plain",
+   "mode": "march",
+   "points": [
+    [
+     26.8833,
+     39.5333
+    ],
+    [
+     26.8521,
+     39.5646
+    ],
+    [
+     26.8562,
+     39.5688
+    ],
+    [
+     26.8604,
+     39.5729
+    ],
+    [
+     26.8646,
+     39.5771
+    ],
+    [
+     26.8729,
+     39.5812
+    ],
+    [
+     26.8812,
+     39.5854
+    ],
+    [
+     26.9188,
+     39.5854
+    ],
+    [
+     26.9354,
+     39.5771
+    ],
+    [
+     26.9396,
+     39.5729
+    ],
+    [
+     26.9438,
+     39.5646
+    ],
+    [
+     26.9479,
+     39.5562
+    ],
+    [
+     26.9521,
+     39.5479
+    ],
+    [
+     26.95,
+     39.55
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 6.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     184,
+     134
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 12 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "endpoint_snapped_km": {
+     "from": 4.48
+    },
+    "path_km": 16.6,
+    "path_km_no_roads": 16.6,
+    "detour": 2.76,
+    "hours": 2.2,
+    "hours_no_roads": 2.4,
+    "road_share": 0.57,
+    "road_share_no_roads": 0.57,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.4,
+    "span_km": 16.6
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "along the seaboard of Mysia to the plain of Thebe",
+    "ref": "7.8.1"
+   }
+  },
+  {
+   "n": 89,
+   "from": "thebe_plain",
+   "to": "adramyttium",
+   "mode": "march",
+   "points": [
+    [
+     26.95,
+     39.55
+    ],
+    [
+     26.9729,
+     39.5604
+    ],
+    [
+     26.9979,
+     39.5812
+    ],
+    [
+     27.0242,
+     39.5917
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 7.9,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     186,
+     140
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 8.0,
+    "path_km_no_roads": 8.0,
+    "detour": 1.01,
+    "hours": 1.4,
+    "hours_no_roads": 1.7,
+    "road_share": 0.75,
+    "road_share_no_roads": 0.5,
+    "moved_max_km": 0.87,
+    "moved_mean_km": 0.31,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 8.0
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "through Adramyttium",
+    "ref": "7.8.8"
+   }
+  },
+  {
+   "n": 90,
+   "from": "adramyttium",
+   "to": "certonus",
+   "mode": "march",
+   "points": [
+    [
+     27.0242,
+     39.5917
+    ],
+    [
+     27.0896,
+     39.5312
+    ],
+    [
+     27.1188,
+     39.4938
+    ],
+    [
+     27.1438,
+     39.4479
+    ],
+    [
+     27.1729,
+     39.4146
+    ],
+    [
+     27.1854,
+     39.3729
+    ],
+    [
+     27.2,
+     39.35
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 30.8,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     210,
+     188
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 31.2,
+    "path_km_no_roads": 31.2,
+    "detour": 1.01,
+    "hours": 7.1,
+    "hours_no_roads": 7.2,
+    "road_share": 0.09,
+    "road_share_no_roads": 0.09,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.02,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 31.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 91,
+   "from": "certonus",
+   "to": "caicus_plain",
+   "mode": "march",
+   "points": [
+    [
+     27.2,
+     39.35
+    ],
+    [
+     27.1979,
+     39.3438
+    ],
+    [
+     27.2062,
+     39.3313
+    ],
+    [
+     27.1938,
+     39.3021
+    ],
+    [
+     27.1979,
+     39.2771
+    ],
+    [
+     27.1938,
+     39.2604
+    ],
+    [
+     27.2479,
+     39.1729
+    ],
+    [
+     27.2562,
+     39.1479
+    ],
+    [
+     27.2812,
+     39.1146
+    ],
+    [
+     27.3,
+     39.1
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 29.1,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     192,
+     190
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 30.6,
+    "path_km_no_roads": 29.4,
+    "detour": 1.05,
+    "hours": 6.6,
+    "hours_no_roads": 6.8,
+    "road_share": 0.26,
+    "road_share_no_roads": 0.11,
+    "moved_max_km": 2.56,
+    "moved_mean_km": 1.37,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 30.6
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 92,
+   "from": "caicus_plain",
+   "to": "pergamum",
+   "mode": "march",
+   "points": [
+    [
+     27.3,
+     39.1
+    ],
+    [
+     27.2688,
+     39.1146
+    ],
+    [
+     27.2146,
+     39.1146
+    ],
+    [
+     27.1854,
+     39.1271
+    ],
+    [
+     27.1839,
+     39.1325
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 10.6,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     196,
+     138
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 11.3,
+    "path_km_no_roads": 11.0,
+    "detour": 1.06,
+    "hours": 3.2,
+    "hours_no_roads": 3.6,
+    "road_share": 0.96,
+    "road_share_no_roads": 0.9,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.12,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 11.3
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "and so to Pergamum in Mysia",
+    "ref": "7.8.8"
+   }
+  },
+  {
+   "n": 93,
+   "from": "pergamum",
+   "to": "asidates_tower",
+   "mode": "march",
+   "points": [
+    [
+     27.1839,
+     39.1325
+    ],
+    [
+     27.2146,
+     39.1146
+    ],
+    [
+     27.2604,
+     39.1146
+    ],
+    [
+     27.2854,
+     39.1021
+    ],
+    [
+     27.3188,
+     39.0688
+    ],
+    [
+     27.35,
+     39.05
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 17.0,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     208,
+     150
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 17.9,
+    "path_km_no_roads": 17.0,
+    "detour": 1.05,
+    "hours": 4.7,
+    "hours_no_roads": 5.2,
+    "road_share": 0.84,
+    "road_share_no_roads": 0.36,
+    "moved_max_km": 1.77,
+    "moved_mean_km": 0.75,
+    "moved": true,
+    "seconds": 0.5,
+    "span_km": 17.9
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 94,
+   "from": "asidates_tower",
+   "to": "halisarna",
+   "mode": "march",
+   "points": [
+    [
+     27.35,
+     39.05
+    ],
+    [
+     27.3021,
+     39.0229
+    ],
+    [
+     27.2771,
+     38.9979
+    ],
+    [
+     27.2271,
+     38.9729
+    ],
+    [
+     27.2,
+     38.95
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 17.1,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     204,
+     154
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 17.2,
+    "path_km_no_roads": 17.2,
+    "detour": 1.01,
+    "hours": 3.5,
+    "hours_no_roads": 3.6,
+    "road_share": 0.25,
+    "road_share_no_roads": 0.17,
+    "moved_max_km": 0.37,
+    "moved_mean_km": 0.03,
+    "moved": false,
+    "seconds": 0.6,
+    "span_km": 17.2
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 95,
+   "from": "halisarna",
+   "to": "parthenium",
+   "mode": "march",
+   "points": [
+    [
+     27.2,
+     38.95
+    ],
+    [
+     27.2479,
+     38.9521
+    ],
+    [
+     27.2938,
+     38.9438
+    ],
+    [
+     27.3104,
+     38.9479
+    ],
+    [
+     27.3896,
+     38.9896
+    ],
+    [
+     27.4,
+     39.0
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 18.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     216,
+     142
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 19.5,
+    "path_km_no_roads": 19.5,
+    "detour": 1.07,
+    "hours": 4.0,
+    "hours_no_roads": 4.1,
+    "road_share": 0.16,
+    "road_share_no_roads": 0.16,
+    "moved_max_km": 0.0,
+    "moved_mean_km": 0.0,
+    "moved": false,
+    "seconds": 0.5,
+    "span_km": 19.5
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  },
+  {
+   "n": 96,
+   "from": "parthenium",
+   "to": "apollonia_mysia",
+   "mode": "march",
+   "points": [
+    [
+     27.4,
+     39.0
+    ],
+    [
+     27.4438,
+     39.0437
+    ],
+    [
+     27.4938,
+     39.1271
+    ],
+    [
+     27.5062,
+     39.1396
+    ],
+    [
+     27.5271,
+     39.1521
+    ],
+    [
+     27.5562,
+     39.1812
+    ],
+    [
+     27.6,
+     39.2
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 28.2,
+    "stathmoi": null,
+    "parasangs": null,
+    "window_cells": [
+     216,
+     178
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [],
+    "constraints_dropped": [],
+    "path_km": 28.8,
+    "path_km_no_roads": 28.7,
+    "detour": 1.02,
+    "hours": 5.5,
+    "hours_no_roads": 5.7,
+    "road_share": 0.15,
+    "road_share_no_roads": 0.12,
+    "moved_max_km": 0.46,
+    "moved_mean_km": 0.06,
+    "moved": false,
+    "seconds": 0.6,
+    "span_km": 28.8
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "an endpoint is low"
+  }
+ ]
+}

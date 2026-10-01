@@ -1,11 +1,13 @@
 # The dataset
 
-Seven data files. `data/places.json` is the substance and is edited by hand, and so is
-`data/areas.json`; `data/anabasis_dakyns.json` is the text, generated;
-`data/provenance.json`, `data/name_index.json` and `data/paleo.json` are seeded by
-script and then curated by hand; `data/geo.json` is the basemap, generated and never
-touched. This file describes all but the basemap, which describes itself in its `meta`
-block.
+Ten data files and three images. `data/places.json` is the substance and is edited
+by hand, and so is `data/areas.json`; `data/anabasis_dakyns.json` is the text,
+generated; `data/provenance.json`, `data/name_index.json`, `data/paleo.json` and `data/legs.json`
+are seeded by script and then curated by hand; `data/geo.json` is the basemap, generated and
+never touched, and so are `data/terrain.json` and the relief and mask images beside it,
+and `data/route.json`, the inferred line of march.
+This file describes all of them; the basemap and the terrain also describe themselves
+in their `meta` blocks.
 
 ## places.json
 
@@ -250,3 +252,105 @@ the place's centroid inside its polygon (and each alternative) or within
 `median_km` and `p90_km`, and the build warns when a median is above 25 km.
 `docs/DECISIONS.md` gives each polygon's provenance in a line and the cross-check
 disagreements.
+
+## geo.json
+
+The basemap, written by `scripts/fetch_geo.py` and never edited: `{meta, coasts[],
+rivers[], lakes[], named_rivers[], fine{}}`, all coordinates `[lon, lat]` to three
+decimals within `meta.bbox` (19–49°E, 29–46°N). `meta` repeats the source, the
+release tag, the tolerances, the exclusions and the counts.
+
+| key | what |
+| --- | --- |
+| `coasts`, `rivers`, `lakes` | the coarse level: Natural Earth 10m coastline, river and lake-centreline and lake layers, clipped and simplified at 0.015°; a coast is a polyline, a river `{name, pts}`, a lake `{name, pts}` with the ring left open |
+| `fine.coasts`, `fine.lakes` | the same Natural Earth layers at 0.003°, pieces down to 0.012° kept (7,375 and 975 vertices) |
+| `fine.rivers` | HydroRIVERS reaches of `ORD_FLOW` ≤ 5 (mean discharge of at least 10 m³/s), the named stems left out, merged into lines at the junctions and simplified at 0.003° (19,556 vertices in 728 lines); geometry only, no names |
+| `named_rivers[]` | one line per river place with an anchor reach in the script's `NAMED_RIVERS` table: `{id, name, reach, main_riv, identification, distance_km, anchor_distance_km, reaches, mouth_discharge_m3s, note, pts}`; the stem runs upstream from the anchor along the greatest discharge and downstream to the junction with a larger river; `identification` is `secure` or `conventional`; `distance_km` is from the place to the line, warned about above 5 km and never corrected (15 rivers, 4,016 vertices) |
+| `meta.named_rivers.not_drawn` | the river places with no line and why (5: Marsyas, Carsus, Dardas, Mascas, Physcus) |
+
+The interactive map draws the coarse layers below zoom 3.5 and the fine ones above it,
+and the named rivers always; the SVG draws the fine coasts and lakes, the coarse rivers
+and the named rivers. `common.substitute_paleo` applies the Gulf-head reconstruction to
+every level the same way (`fine.dropped` holds the fine level's dropped modern shore),
+and cuts the named rivers at the box without drawing anything into them.
+
+## terrain.json
+
+The relief under the map (Wave 7), written by `scripts/fetch_terrain.py` and never
+edited, with three images beside it that the build inlines: `relief.webp` (the HTML
+map), `relief.jpg` (the SVG, so viewers beyond browsers render it) and
+`terrain_mask.png` (the water mask, 1-bit, every row unfiltered so the standard-library
+build can read it with zlib alone).
+
+| key | what |
+| --- | --- |
+| `meta.bbox` | equals `geo.json`'s; the build checks |
+| `meta.dem` | the ETOPO file, its cell count and size, its range in metres |
+| `meta.land_source` | the Natural Earth land polygons the mask starts from |
+| `meta.method` | the mask rule (vectors, never elevation), the hillshade parameters, why the resolution is what it is, and that there is no hypsometric tint |
+| `meta.blend` | that every water cell and flat land are the neutral grey `images.flat`, and that each theme sets `--relief-blend` and `--relief-opacity` |
+| `meta.budget` | the page budgets (8 MB and 6 MB), the share the image's base64 may take, and the sizes at every resolution tried |
+| `images.html`, `images.svg` | file, format, quality, width, height, bytes, base64 bytes, arc-seconds; the build checks the dimensions and the byte count against the file |
+| `mask` | file, width, height, arc-seconds, land and water cell counts, and `ancient_water`: for each paleo coast box, the faces the reconstructed coast cut it into, each with its share of modern sea and whether it was taken as water |
+| `credit` | the legend's credit line |
+
+Invariants the build enforces (`common.validate_terrain`): the bbox equals the
+basemap's; each image is the size the file says; the mask is the size the file says;
+every named place whose feature type is not a sea, harbour, coast or strait lies on a
+land cell of the mask within one cell. A place further off is a warning, listed for a
+human since the point is never moved, and a failure only when a `high`-confidence point
+is more than three cells (about 1.4 km) from any land. Today's warnings: Perinthus and
+Selymbria (within a kilometre of the 1:10m coast), the Carsus, Antandrus, Phoenicia's
+centroid and the Delta of Thrace.
+
+## legs.json
+
+The 96 legs between the 97 stages (Wave 8), one per consecutive pair of
+`route_sequence` places: what Xenophon says about each, cited. Seeded by
+`scripts/seed_legs.py`; hand edits survive only until it is re-run, so every lasting
+decision goes into the script's `LEGS` table. `{meta, legs[]}`.
+
+| field | what |
+| --- | --- |
+| `n`, `from`, `to` | the from stage's `route_sequence` and the two place ids |
+| `mode` | `march`, `sail` (the army went by ship) or `mixed` (part sailed, part marched) |
+| `figures[]` | every sentence of Dakyns with a stage or parasang count for the leg: `{stathmoi, parasangs, ref, read}`, the numbers parsed from his number words ("two-and-twenty", "a single stage, of eight parasangs", "seven stages at the rate of five parasangs a day") and `read` the verbatim phrase the seeder found |
+| `stathmoi`, `parasangs` | the totals of the figures, or `null`; `parasangs_partial` holds a count that covers only some of the leg's stages (the leg to the Phasis: thirty-five over the last seven of ten) |
+| `covers` | `[first, last]` stage numbers when the figure spans more legs than this one (Xenophon counts from the Cilician Gates to Tarsus; the dataset has a Cilicia stage between): recorded on the leg ending where the figure ends, measured over the span |
+| `refs` | every citation the leg rests on, resolving in the text |
+| `halt_days`, `halt_ref` | days spent at the leg's end, cited |
+| `clues[]` | `{text, ref}`: a short paraphrase of what the text says about the way, cited; never a quotation at length, never a commentator |
+| `constraints[]` | derived from clues, each with `kind`, `clue` (the index of the clue it rests on) and `ref`: `bank` (`river`, a named river id, and `side`, where the river was from the marchers), `corridor` (`river` or `coast: true`, and `max_km`), `via` (`points`: place ids or `[lon, lat]`), `avoid` (`polygon` or `area`) |
+| `attested` | the index of the clue that names the road, pass, valley or crossing the path follows, or `null` |
+| `notes[]` | everything that is not Xenophon: a commentator's view with its citation, what a region stage is, where the dataset's order and the text's differ |
+| `zero_length` | the two stages are one point (Thapsacus and its crossing, the Mascas and Corsote) |
+
+`meta` has the vocabularies, the rule, the parasang note and the counts. Invariants
+the build enforces (`common.validate_legs`): one leg per consecutive pair in order,
+`n` the from stage's number, a known mode, positive integer or null counts, every
+citation resolving, every constraint and `attested` naming one of the leg's clues,
+`covers` ending at the leg's stage.
+
+## route.json
+
+The line of march inferred from the terrain (Wave 8), written by
+`scripts/infer_route.py` and never edited: `{meta, legs[]}`, one entry per leg of
+`legs.json`, in order. `meta` records the method in a paragraph, every parameter, the
+DEM, the mask, the sources, the run date and duration, the package versions, the
+confidence vocabulary, the counts, and the water check (every march path sampled every
+300 m against the mask).
+
+| field | what |
+| --- | --- |
+| `n`, `from`, `to`, `mode` | as in `legs.json` |
+| `confidence` | `attested`, `inferred` or `uncertain` (`meta.confidence` defines them); `why_uncertain` or `attested_by` says why |
+| `points` | the path as `[lon, lat]` simplified to 0.003°, the exact stage coordinates at both ends; for a `sail` leg the water path |
+| `sail_points` | a `mixed` leg's water path beside its march path |
+| `diagnostics` | `path_km`, `path_km_no_roads`, `chord_km`, `detour` (path over chord), `hours` and `hours_no_roads` (Tobler time), `road_share` of the path within a kilometre of a road, `moved_max_km` and `moved_mean_km` between the paths with and without roads and `moved` (above 1 km), `window_cells`, `resolution_arcsec`, `neighbours`, `constraints_applied`, `constraints_dropped`, `endpoint_snapped_km` (a stage on a water cell routed from the nearest land), `harbour_snapped_km`, `sail_km`, `stathmoi`, `parasangs`, `covers`, `span_km` (the path over the figure's span), `km_per_parasang` and `parasang_flag` (outside 4.5–6.5), `km_per_stathmos`, `covered_by`, `unreachable`, `zero_length`, `seconds` |
+
+Invariants the build enforces (`common.validate_route`): one leg per consecutive pair
+of stages in order; the mode as `legs.json` has it; a known confidence; the first and
+last point of `points` (and of `sail_points` on a mixed leg) within 1 km of the stages'
+coordinates; every point inside the map box. The fetch script, not the build, checks
+that no march path crosses a water cell and lists the legs where a sample lands on
+water (a stage that itself lies in the sea).
