@@ -64,8 +64,12 @@ same projection, same basemap, same route, same markers.
 | `data/raw/hydrorivers_v10_box.geojson.gz` | HydroRIVERS reaches of at least 1 m³/s in the box, with discharge and network ids (Waves 7–8) | download, clipped | never |
 | `data/raw/itinere_roads_2024_box.geojson.gz` | Itiner-e roads of the Roman Empire in the box (Wave 8) | download, clipped and simplified to 50 m | never |
 | `data/terrain.json` and the relief image beside it | the greyscale relief the pages blend onto the land colour, water masked from vectors (Wave 7) | `scripts/fetch_terrain.py` | never |
-| `data/legs.json` | the 96 legs between stages: Xenophon's stages and parasangs, clues from the text, constraints on the path (Wave 8) | hand, seeded by `scripts/seed_legs.py` | yes |
-| `data/route.json` | the inferred line of march, one polyline per leg with confidence and diagnostics (Wave 8) | `scripts/infer_route.py` | never |
+| `data/legs.json` | the legs between consecutive point stages (96 in Wave 8, 73 after Wave 9): Xenophon's stages and parasangs, clues from the text, constraints on the path, the regions crossed in `through` with their extents (Waves 8–9) | hand, seeded by `scripts/seed_legs.py` | yes |
+| `data/route.json` | the inferred line of march, one polyline per leg with confidence and diagnostics, and a derived marker on the line for every stage (Waves 8–9) | `scripts/infer_route.py` | never |
+| `data/raw/ainsworth_1844_travels_archive_ocr.txt` | Ainsworth, *Travels in the Track of the Ten Thousand Greeks* (1844), the archive.org OCR text (Wave 9) | download | never |
+| `data/raw/rennell_1816_illustrations_archive_ocr.txt` | Rennell, *Illustrations (chiefly geographical) of the History of the Expedition of Cyrus* (1816), the archive.org OCR text (Wave 9) | download | never |
+| `data/raw/paradeisopoulos_2013_grbs.pdf`, `data/raw/paradeisopoulos_2014_grbs.pdf` | Paradeisopoulos, the chronology model and the parasang argument, *GRBS* 53 and 54, CC BY 3.0 (Wave 9) | download | never |
+| `data/reconstructions.json` | what researchers have argued about the places the army passed, as cited waypoints per leg, used as attractors by the inference (Wave 9) | hand, from sources that can be read | yes |
 
 **Mentions** gain one field, `refs`: a non-empty list of citation strings, each of
 which must resolve. Because anchors are paragraph-precise, cite the section printed at
@@ -556,6 +560,141 @@ beyond the specification: an endpoint that is a region's representative centroid
 a leg uncertain, as a low-confidence point does, because the path through a centroid is
 the stage sequence's, not the army's.
 
+### Wave 9: stages as points and regions, and the march as the most likely line
+
+Wave 8 showed the inference working, and showed what the data model forced on it. Of
+the 97 stages, 23 are regions or peoples whose `lat`/`lon` is a representative
+centroid, and the inference drew the line through those centroids: Media's pulled the
+march 260 km east of the Tigris, Armenia's to Erzurum, and 77 of the 96 legs came out
+`uncertain` and dashed. The owner's decisions (2026-10-01) replace three of Wave 8's
+rules:
+
+1. A stage is a **point** or a **region**. A leg runs between consecutive point
+   stages; the regions between them are constraints the path must pass through, not
+   places it must visit.
+2. The inference uses **external information** where there is any: what researchers
+   have argued, or at least speculated, about the places the army passed, with
+   citations.
+3. A march **never crosses the sea**. A sea path is drawn only where the text says
+   there was a voyage, or where there must have been one.
+4. The aim is a reader's aid, not a scientific map: the **most likely route is drawn
+   solid**, however uncertain, and the uncertainty is said in the data, the sidebar
+   and the provenance, not in the line.
+
+- **Two kinds of stage, derived.** `common.stage_kind(place)` is `region` when the
+  feature type is `people/territory`, `region` or `district`, and `point` otherwise;
+  nothing is stored. Today that is 23 region stages (Lycaonia, Cappadocia, Cilicia,
+  Syria, Arabia, Babylonia, Media, the Carduchi, Armenia, the Phasiani, Taochi,
+  Chalybes, Scythini, Macrones, Colchians, Drilae, Mossynoeci, Tibareni, Bithynian
+  Thrace, the Thynians, the Delta, the Melinophagi, the Troad) and 74 point stages. A
+  region stage keeps its `route_sequence`, its mentions, its prominence and its label;
+  it stops being a waypoint. Its coordinates are the label's position (standing rule:
+  never moved) and are never an endpoint, a `via` or a snapped point of the
+  inference. The first and last stages are points; the build fails if a region ever
+  becomes one.
+- **Legs between points: `data/legs.json` re-seeded.** One leg per consecutive pair
+  of point stages (73 today), each with `through`: the region stages between its
+  ends, in march order. Xenophon's figures to or through a region ("through Lycaonia
+  five stages, thirty parasangs") attach to the leg that crosses it, with the region
+  named in the figure. A region the text gives as a sortie from a point and back (the
+  Drilae, raided from Trapezus, V.2) is `excursion: true` in its leg and constrains
+  nothing; its note says so. The seeder keeps every clue, constraint, figure and note
+  of Wave 8 that still applies and reports what it dropped. Zero-length legs stay what
+  they are.
+- **Regions as constraints.** For every region in `through`, the path must enter the
+  region's extent. The extent is the `areas.json` polygon where one exists (eight
+  today: Cappadocia, Cilicia, Syria, Babylonia, Media, the Carduchi, Armenia, the
+  Troad) unless the text contradicts it: Jacobs' satrapy of Media lies east of the
+  Tigris, while the army marched "through Media" along the river's left bank from
+  Opis to the villages of Parysatis (II.4), so there the extent is argued from the
+  text and the polygon is not used. Where no polygon exists (fifteen regions),
+  `legs.json` carries an argued `extent` for the region: a corridor (a river reach, a
+  stretch of coast), a disc of stated radius around the label, or a polygon drawn
+  from the text and the reconstructions, each with its sources and
+  `confidence: argued`. An extent that cannot be argued (the Delta of Thrace, whose
+  locality is unknown) is `unknown`, and the region constrains nothing, which the
+  note says. `docs/DECISIONS.md` records the extent used for every region stage and
+  why. The search chains the regions: a least-cost path from the start to some cell
+  of the first region, from there to some cell of the next, and so to the end, found
+  by dynamic programming over the sequence with the best entry cell chosen per
+  region; `via` points from the text (Wave 8) stay hard and take their place in the
+  order.
+- **A marker for each region stage, derived.** The stage list, the slider, the intro
+  line-draw and the provenance need a position on the line for every stage.
+  `route.json` gains `stages[]`: `sequence`, `id`, `kind`, and for a region stage a
+  `point` on the inferred path, the midpoint of the path's run inside the extent (the
+  entry point when the run is the whole leg), with the kilometres from the previous
+  marker. The map's stage marker for a region sits on the line at that point and is
+  drawn as a small open mark, unlike a point stage; the label stays where it is; the
+  sidebar lists it as "through Lycaonia". Nothing is written back to `places.json`.
+  Parasang diagnostics run between consecutive markers, so a count given to a region
+  is measured to its marker.
+- **External information: `data/reconstructions.json`**, curated by hand from sources
+  that can be read, validated by the build. `sources[]`: id, citation, licence, the
+  committed file where there is one. `waypoints[]`: `source`, the `leg` or `stage`,
+  what the author identifies (the stage's modern place, a crossing, a pass),
+  `lat`/`lon`, `coord_method` (the author's own figures; a modern place name looked up
+  in Natural Earth or Pleiades; a public-domain map georeferenced as in Wave 6, with
+  residuals), the `page` or map, and a paraphrase of at most a sentence. The sources
+  committed under `data/raw/`: Ainsworth 1844, who walked the route (public domain,
+  the archive.org OCR text); Rennell 1816, the first reconstruction (public domain,
+  OCR text); Paradeisopoulos 2013 and 2014 (CC BY 3.0, the PDFs). Lendle, Manfredi,
+  Mitford, Brennan, the Landmark edition and Reade are in copyright and unreachable
+  from the cloud: a session cites them only from what it can read, and a recollection
+  without a page is a note marked unverified, never a waypoint. An author's
+  identification is a citable fact; an author's drawn line on a copyrighted map is not
+  traced. In the cost surface the waypoints are attractors, like the roads: a corridor
+  of stated radius around each, a factor below one that falls as more sources agree,
+  **run with and without** and the movement recorded. The text constrains, the
+  scholars attract, the terrain decides: a waypoint is never a hard `via`. Where
+  sources disagree, the leg's notes list the alternatives and the choice says why;
+  the better-supported identification wins unless the terrain or the text argues
+  otherwise.
+- **The sea rule.** `mode` is `march` or `sail`; `mixed` goes. A leg is `sail` only
+  when the text says that the body whose line we draw went by ship, cited in
+  `figures` or `clues`, or when no land path can join its ends (the strait from
+  Chrysopolis to Byzantium, VII.1; Thrace to Lampsacus, VII.8), recorded as
+  `why: must have been`. The line we draw is the main body's, Xenophon's own where
+  the army split: Trapezus to Cerasus is a march (the sick sailed, V.3), Heraclea to
+  Calpe is a march (the Arcadians sailed, VI.2–3), Cotyora to Sinope and on to
+  Heraclea is a voyage (V.5–VI.1). A detachment's voyage is recorded in the leg as
+  `also_by_sea` with who and the citation; the interactive map may draw it as a thin
+  sea line, the SVG does not. A `march` path never touches a water cell of the Wave 7
+  mask: a hard constraint, checked by the fetch script as a failure, not a listing.
+  An endpoint that falls on water (six places sit in the sea at 15 arc-seconds:
+  Perinthus, Selymbria, the Delta, the Carsus, Antandrus, Phoenicia) is snapped to
+  the nearest land cell for the search only, the distance recorded, the point not
+  moved. If no land path exists, the leg is `unroutable` and drawn as its chord,
+  never routed by sea.
+- **The Thracian order.** Wave 8 found that the dataset's order of the Thracian
+  stages (VII.2–8) differs from the text's. Correct `route_sequence` to the text's
+  order, with the citations in `docs/DECISIONS.md`; it is a data correction, not a
+  coordinate move. The sail leg to Lampsacus then starts where the text has the army
+  embark.
+- **The line is solid.** Both maps draw every `march` leg in the route token at full
+  weight whatever its confidence, and `sail` legs in the sea dash. `confidence` and
+  `why_uncertain` stay in `route.json`, on the provenance page and, in one sentence,
+  in the sidebar's stage entry ("inferred from the terrain; the text gives no
+  landmark between Pylae and Babylonia"). The interactive map may offer one layer
+  toggle, "show uncertainty", that dashes `uncertain` legs, off by default; the SVG,
+  which cannot toggle, is solid. The legend reads "Line of march, inferred from the
+  text, the terrain and the reconstructions" and "By sea". `build.py --chords` stays.
+- **Validation.** Exactly one leg per consecutive pair of point stages; `through`
+  equals the region stages between them, in order; every region stage has an extent
+  or `unknown` with a note, and a marker on its leg's path inside its extent; no
+  `march` point on water; every `sail` leg cites or says "must have been"; every
+  waypoint has a source, a page or map, a coordinate method and lies in the map box;
+  `confidence` and `mode` from the fixed vocabularies; the build warns when a region
+  stage's extent is not its `areas.json` polygon and the note does not say why.
+  Running the build twice gives no diff.
+- **Docs.** `docs/DATA.md` (stage kinds, `through`, extents, `reconstructions.json`,
+  `stages[]` in `route.json`), `docs/DECISIONS.md` (the extent per region stage, the
+  sea legs, the Thracian order, which reconstructions were followed where, the
+  per-leg table re-run), `docs/SOURCES.md`, `docs/SOURCE_REVIEW.md` (the
+  reconstructions re-verdicted by what could be read), `README.md`, `CLAUDE.md`
+  (stages are points or regions; the line is the most likely route and solid; no sea
+  without a citation; `reconstructions.json` is curated and never seeded over).
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
@@ -568,4 +707,7 @@ polygons sourced per map with fit residuals, regions that did not map, and the
 licence consequences recorded. For Wave 7: the relief's
 resolution and the size of each output, the fine layers' vertex counts, and the river
 places now standing on a line. For Wave 8: legs with parasangs parsed, legs by
-confidence, the diagnostics table, and how many legs the road attractor moved.
+confidence, the diagnostics table, and how many legs the road attractor moved. For Wave 9: stages by kind, the extent used per
+region stage (polygon, argued or unknown), the reconstructions read and the waypoints
+taken per source, how many legs the reconstructions moved, the sea legs with their
+citations, the places snapped for the search, and legs by confidence before and after.
