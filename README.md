@@ -66,6 +66,38 @@ outside books 1–7, citations that do not resolve in the text, provenance entri
 do not line up with the places, basemap vertices outside the clipping box, and any link
 in any output whose target does not exist. Running it twice produces no diff.
 
+## Working locally
+
+The scripts that make the committed data (`scripts/fetch_*.py`, `scripts/seed_*.py`,
+`scripts/infer_route.py`) need the packages in `requirements.txt`; the build does not.
+Keep them in a virtual environment outside the Dropbox folder, so that machine-specific
+files are neither synced nor committed, and so that the system Python, which refuses
+package installs, is left alone:
+
+```bash
+python3 -m venv ~/.venvs/anabasis-map
+~/.venvs/anabasis-map/bin/pip install -r requirements.txt
+~/.venvs/anabasis-map/bin/python scripts/infer_route.py
+```
+
+Verified on 2026-10-01 (Python 3.12 on Ubuntu, against the cloud's Python 3.11):
+`seed_legs.py` reproduces `data/legs.json` byte for byte; `infer_route.py` reproduces
+`data/route.json` apart from the run date, the timings and the package versions in its
+`meta` (42 s here, 126 s in the cloud); `fetch_terrain.py` reproduces the WebP relief and
+the water mask byte for byte and the JPEG to within a few dozen bytes of its libjpeg
+build, so a re-run touches `relief.jpg` and two sizes in `terrain.json` without changing
+the picture. Re-run a script to change its result; otherwise leave the committed files.
+
+Network: `fetch_geo.py`, `fetch_regions.py`, `fetch_terrain.py` (the Natural Earth land
+polygons) and `fetch_pleiades.py` reach GitHub mirrors; every other script reads
+`data/raw/`. The sources a session may need to read are committed there too.
+
+Dropbox: the folder, `.git/` and the git-ignored `refs/` included, syncs between
+machines, so no second clone is needed; let Dropbox finish syncing before committing on
+another machine, and do not work in two checkouts at once. The GitHub remote and the
+cloud sessions stay available for later stages (`gh auth login` on a new machine);
+`docs/ROADMAP.md` is the brief for either way of working.
+
 ## Basemap
 
 The coasts, rivers and lakes come from Natural Earth (public domain), fetched at

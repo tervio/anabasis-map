@@ -124,11 +124,14 @@ runtime fetch, no local storage. The only external request is the Google Fonts
 stylesheet. The SVG has no script element at all.
 
 **Dependencies.** The pages have none. Python packages that are free and pip-installable
-are fine in the `scripts/fetch_*.py` scripts (list them in `requirements.txt`: shapely,
-numpy, scipy, pyproj, pillow, scikit-image today); keep
-`scripts/build.py` and everything it imports (`common.py`, every `build_*.py`) on the
-standard library so a plain rebuild needs only `python3`.
-The rule is that the map stays replicable with free software.
+are fine in the `scripts/fetch_*.py`, `seed_*.py` and `infer_route.py` scripts (list
+them in `requirements.txt`: shapely, numpy, scipy, pyproj, pillow, scikit-image, tifffile
+today); keep `scripts/build.py` and everything it imports (`common.py`, every
+`build_*.py`) on the standard library so a plain rebuild needs only `python3`.
+The rule is that the map stays replicable with free software. Run those scripts from a
+virtual environment outside the Dropbox folder, `~/.venvs/anabasis-map` (README,
+"Working locally"): the system Python refuses installs and a venv inside the folder
+would sync.
 
 **Don't invent coordinates or mentions.** Every named place in the dataset is a name
 Xenophon actually writes and every mention paraphrases something in the text. The seven
