@@ -476,6 +476,11 @@ Nothing. Wave 9 is complete.
 
 ## To do (not blockers)
 
+Planned on 2026-10-14 as Wave 10 in `docs/ROADMAP.md`: the items below in eight phases,
+to be run locally, with the owner's checkpoints after the episode candidates, the
+divided-march cases and the proposed corrections. The items stay here as the
+specifications the phases refer to.
+
 - Prune `docs/NAME_REPORT.md`: read the 248 unlinked capitalised words once, move the
   non-places into `ignore` in `data/name_index.json` and any place into `forms`.
 - Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,

@@ -706,6 +706,165 @@ One decision beyond the specification: figures that share a span are summed befo
 parasang diagnostic is taken, and a group in which a figure has stages but no count is
 partial and gets no rate.
 
+### Wave 10: the fine-tuning round, locally, in phases
+
+The map is not yet fit to circulate (owner, 2026-10-01). What stands between it and a
+minimum viable map is the to-do list in `docs/STATUS.md` ("To do (not blockers)"),
+whose items are the specifications; this wave fixes their order, their dependencies,
+the points where the owner decides, and what done means for each. The work runs
+**locally on the owner's machine** (README, "Working locally"; the venv at
+`~/.venvs/anabasis-map`), with the owner present: a checkpoint is a conversation, not a
+PR comment. Each phase ends in commits on `master`, pushed, the build run twice with no
+diff before each, and a dated entry under Wave 10 in `docs/STATUS.md`'s record. Phases
+1, 7 and 8 are independent of the rest and can be taken whenever a session is short;
+2 before 3, 4 before 5, and 5 before 6, because the leg cards should be written once,
+for the leg schema with branches. The standing rules hold throughout: no coordinate is
+moved by an inference, a change to a point is a sourced edit with its reason recorded,
+the line stays solid, and nothing is drawn that nobody has argued for.
+
+**Phase 0: ground check.** Before the first change: `git status` clean and Dropbox
+synced; `python3 scripts/build.py --check`, then the build twice with no diff; the venv
+imports every package in `requirements.txt`; `infer_route.py` re-run once and its
+`route.json` identical to the committed one apart from `meta.run`, `meta.seconds` and
+`meta.versions` (verified 2026-10-01; to be repeated because packages drift). Done
+means: the four outputs rebuilt and unchanged, the sizes noted.
+
+**Phase 1: the scale bar.** Specification: the to-do item. Decisions fixed here: the bar
+is true along the standard parallel, 38°N, where one degree of longitude is
+111.32 km × cos 38° = 87.7 km, and its caption says "true at 38°N"; the conventional
+parasang is 30 stadia (Herodotus); the stadion's length, 177 to 185 m in the
+conventions in use, so 5.3 to 5.55 km a parasang, is fixed in this phase from a cited
+source and recorded in `docs/DECISIONS.md` with the alternatives and the parasang
+diagnostic's finding that Xenophon's own is often shorter; the bar says "a parasang of
+30 stadia; Xenophon's is sometimes shorter".
+Interactive map: a `scaleBar()` in the overlay, called from `draw()`, picking its
+length from a nice-number ladder in kilometres so the bar stays between a fifth and a
+third of the viewport, with the parasang and stadion ticks under the same baseline;
+theme tokens, no literals; hidden when the viewport is narrower than 420 px. SVG: a fixed
+bar in the legend block, the same three units. Touches `src/map.template.html`,
+`scripts/build_svg.py`, `docs/DECISIONS.md`, `README.md`. Done means: both maps show the
+bar, the interactive one follows the zoom and the window, the SVG's measures right
+against the grid at 38°N, both outputs inside their budgets.
+
+**Phase 2: episodes, the candidates.** Specification: the to-do item's first step.
+Read `data/anabasis_dakyns.json` through, book by book, and write
+`docs/EPISODES.md` as a candidate table: a proposed id, a title, the citation(s), the
+place or leg it belongs to, how surely it can be located (at a place; on a leg, with
+the fraction along it the text supports; in a region only), and one line of what
+happens. Candidates are the memorable incidents a reader would look for: the mad honey
+(4.8.20–21), the review at Tyriaeum, the mutiny at Tarsus, Cunaxa, the arrest of the
+generals, the crossing of the Centrites, the snow and the bulimia in Armenia, the
+underground villages, Theches and the sea, the Mossynoecian customs, the division at
+Heraclea, the Thracian winter with Seuthes, and whatever else the reading finds; aim
+for forty to sixty rows rather than a short list, so the choice is the owner's.
+**Owner checkpoint: the owner marks the chosen rows; nothing in `data/` or `dist/`
+changes in this phase.**
+
+**Phase 3: episodes, the data and the symbol.** Specification: the to-do item's second
+step, for the chosen rows. `data/episodes.json` is curated by hand like
+`reconstructions.json` and never seeded: `{meta, episodes[]}`, each
+`{id, title, refs[], at, confidence, summary, kind}` where `at` is one of
+`{"place": id}`, `{"leg": n, "fraction": 0–1}` or `{"region": id}`, `confidence`
+follows the places' scale, `summary` is a paraphrase capped by the validator at 200
+characters, and `kind` is a small closed set (battle, hardship, wonder, custom, council,
+crime) for the legend. `common.load_episodes()` and `validate_episodes()` (ids unique,
+refs resolve through `TextIndex`, the place or leg exists, a fraction lies on a drawn
+leg, the cap). Interactive map: a symbol of its own in the overlay at a constant size,
+one legend row, a section "Episodes" in the sidebar listing them in text order, each
+entry linking to the passage and to the place's or leg's provenance card; the stage
+slider shows an episode once its stage is reached; hover and selection as for places.
+SVG: the same symbol, the entries in the tooltip layer and a list in the legend block.
+Provenance page: a short card per episode under its own heading. Docs: `docs/DATA.md`
+(the file), `docs/DECISIONS.md` (the location rule applied per episode), `CLAUDE.md`
+(the file is curated, never seeded; the symbol), `README.md`. Done means: every chosen
+episode on both maps and in the text with its links checked, counts in `meta.counts`.
+
+**Phase 4: divided marches, the cases and the model.** Specification: the to-do
+item. First the reading: every stretch where the army moved as two or more large units
+on different routes, from the whole text, not only the starting points listed
+(Menon's division into Cilicia, 1.2.20–25; the fleet beside the march, 1.4; the sick by
+sea from Trapezus and from Cerasus, 5.3, 5.4; the three-way division from Heraclea to
+Calpe, 6.2–6.3; the Thracian books, 7.2–7.6). Each case into a table in
+`docs/DECISIONS.md`: the units, who led them, their size where the text gives it, the
+mode of each, the point stages where they parted and rejoined, what the text says of
+each unit's way, the citations, and which unit's line is the main line (Xenophon's own
+where he is with a unit; otherwise the larger body). Then the model: a `branches[]`
+list at the top level of `legs.json`, each branch `{id, unit, who, size, mode,
+from_seq, to_seq, via[], clues[], constraints[], refs[], notes[]}`, running between two
+point stages that may be several legs apart (Menon's branch spans Iconium to Tarsus),
+cited like a leg and seeded from a `BRANCHES` table in `seed_legs.py`; the `also_by_sea`
+field is retired, its three cases becoming sail branches. The main line over the
+spanned legs is marked `divided: true` in `route.json` so both maps can draw the
+stretch in the divided style. **Owner checkpoint: the case table, before anything is
+built.**
+
+**Phase 5: divided marches, the line.** `common.validate_legs()` validates the
+branches (endpoints are point stages on the line, from before to, no sea without a
+citation, refs resolve); `infer_route.py` runs each branch as it runs a leg, with and
+without the attractors, a march branch never on water, a sail branch by the sea graph,
+and writes `route.json` `branches[]` with points and diagnostics. Both maps draw a
+branch with the route token in a lighter or doubled stroke, and the main line's divided
+stretches the same way, so a reader sees where the army was more than one body; the
+legend says so; the stage slider and the intro line-draw follow every branch of a
+divided stretch together with the main line; the sidebar's leg sentence names the
+units. The provenance page lists the branches under their legs. Docs: `docs/DATA.md`
+(branches in `legs.json` and `route.json`), `docs/DECISIONS.md` (the per-branch table,
+the main-line rule), `CLAUDE.md` (the sea rule rewritten for branches), `README.md`.
+Done means: every case of Phase 4 drawn on both maps, no march branch on water, the
+inference deterministic twice, `also_by_sea` gone from the data and the code.
+
+**Phase 6: provenance cards for the legs.** Specification: the to-do item, applied to
+the leg schema as it stands after Phase 5. `build_provenance.py`'s `march_section()`
+reshaped: a **method summary** first, a definition list of the terms the cards use
+(least-cost path and walking time on the slope; water impassable; river barrier priced
+by discharge; extent of a region stage; attractor, run with and without; snapped
+endpoint; the parasang diagnostic and its flag; attested, inferred, uncertain; cited and
+must-have-been sail legs; branch and divided stretch), each term a `<dfn>` with an
+anchor, the summary referring to `scripts/infer_route.py` and `docs/DECISIONS.md` on
+GitHub by link and by path in words. Then one **card per leg** in the form of the place
+cards, with the anchor `#leg-N` the maps already link to, holding what the item lists:
+the two stages and the regions passed, Xenophon's figures with citations, mode and a
+sail leg's citation, the extent per region with its source, path and chord length,
+what the roads and the reconstructions did and which reconstructions were considered,
+the branches, the confidence and in one or two sentences why, links to the passages
+and to the two place cards. The build checks that every term a card uses in its fixed
+vocabulary is defined in the summary. Done means: 73 cards (plus the branches), every
+anchor resolved by `check_links`, the provenance page still well under a megabyte.
+
+**Phase 7: the name report.** Specification: the to-do item. Read the unlinked
+capitalised words in `docs/NAME_REPORT.md` once; the words that are not places
+(persons, peoples already matched, common words capitalised at sentence start) go into
+`IGNORE` in `scripts/seed_name_index.py`, and any form of a place into `EXTRA`; the
+seeder is re-run and the build rewrites the report. Done means: the report lists only
+genuine open questions, each with a note on why it is open; the before and after
+counts recorded in `docs/STATUS.md`.
+
+**Phase 8: the disputed points.** Two parts, both owner decisions. (a) The to-do
+item: alternatives beyond Pleiades for Theches, the Armenian rivers and Certonus, taken
+from the readable sources in `data/raw/` (Ainsworth 1844, Rennell 1816,
+Paradeisopoulos 2013 and 2014) where an author's figures or a name looked up in the two
+allowed gazetteers give a citable coordinate, added through `seed_alternatives.py`'s
+table with the page cited; none without one. (b) The deficiencies the sessions flagged
+for a human, each proposed to the owner with its source and taken only on approval, as
+a sourced edit to `places.json` with its reason in the provenance `reasoning` and in
+`docs/DECISIONS.md`, never as an inference moving a point: the Zapatas on the Lesser
+Zab where every reconstruction reads the Great Zab; the Chalybes, Mossynoeci and
+Tibareni labels beyond the legs that pass them; the Centrites 40 km off the Botan;
+the Pyramus, which Xenophon names and the stage list lacks; the six places in the sea
+on the land mask (a finer coast in `fetch_terrain.py` for Perinthus and Selymbria, the
+rest to be argued); and the corridor-extent marker at a leg's start, whose rule could
+place it at the corridor's midpoint instead. **Owner checkpoint: the list of proposed
+corrections, each approved or declined.** Done means: every approved correction made
+with its citation, `infer_route.py` re-run once at the end, the diagnostics table in
+`docs/DECISIONS.md` refreshed.
+
+**Closing.** When the phases are done, `docs/STATUS.md` records the wave with numbers
+(the episodes chosen and drawn, the branches and the divided stretches, the cards, the
+report's counts before and after, the corrections made), the roadmap gets its
+completion note, and the owner judges again whether the map is fit to circulate. If a
+later phase is better run in the cloud, the launch procedure of Waves 1 to 9 still
+applies and nothing here depends on where the work is done.
+
 ### Done means
 
 All outputs build from one command, twice, with no diff. `docs/STATUS.md` has no
@@ -721,4 +880,6 @@ places now standing on a line. For Wave 8: legs with parasangs parsed, legs by
 confidence, the diagnostics table, and how many legs the road attractor moved. For Wave 9: stages by kind, the extent used per
 region stage (polygon, argued or unknown), the reconstructions read and the waypoints
 taken per source, how many legs the reconstructions moved, the sea legs with their
-citations, the places snapped for the search, and legs by confidence before and after.
+citations, the places snapped for the search, and legs by confidence before and after. For Wave 10, per phase: the
+check of Phase 0, the scale bar's figures, the episodes offered and chosen, the cases
+and branches, the cards, the report's counts, and the corrections approved.
