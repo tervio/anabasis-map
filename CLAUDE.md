@@ -86,8 +86,13 @@ a commentator's view goes into `notes` with its citation.
 **No sea without a citation.** `mode` is `march` or `sail`. A leg is `sail` only where
 the text says the body whose line we draw went by ship (`sail.why: cited`, with the
 passage) or where no land path joins its ends (`must have been`). The line is the main
-body's, Xenophon's own where the army split; a detachment's voyage is `also_by_sea`,
-cited, drawn thin on the interactive map and not on the SVG. A march path never touches
+body's, Xenophon's own where the army split (the owner's rule). Every other large body
+that went its own way between two point stages is a **branch** (`legs.json`
+`branches[]`, from the `BRANCHES` table of `seed_legs.py`, the cases D1 to D4 of
+`docs/DECISIONS.md`), cited like a leg, run like a leg, drawn thin on both maps (dotted
+by sea); a small party out and back from a camp is not a branch, though it may be an
+episode. A march leg whose body first went by ship has a `voyage` to its landing, cited,
+the landing argued with its source (leg 55). A march path or branch never touches
 a water cell of the mask: `infer_route.py` fails if one does. A stage that lies in the
 sea on the mask is routed from the nearest land cell for the search only, the distance
 recorded; an unroutable leg is drawn as its chord, never by sea.
@@ -264,7 +269,8 @@ order:
   ground-coloured rect and blended (`--relief-blend`, `--relief-opacity`).
 - **`ROUTE`** — the legs of the line of march from `data/route.json` and its stage
   markers: one path per leg in `gRoute`, every march leg solid, sail legs dotted, a
-  detachment's voyage thin and dotted, uncertain legs dashed only under the "show
+  leg with a voyage dotted to its landing, the branches thin under the legs (dotted by
+  sea, shown by the slider in step with the main line), uncertain legs dashed only under the "show
   uncertainty" toggle; the stage slider shows the legs up to the marker of the stage
   reached (a region's marker is a vertex of its leg), the intro draws one solid overlay
   path and then hands over to the legs. A region stage's marker is a small open mark in

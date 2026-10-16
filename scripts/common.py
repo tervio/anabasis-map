@@ -1083,7 +1083,8 @@ def validate_terrain(terrain, geo, places_doc, mask):
 
 LEG_MODES = {"march", "sail"}
 ROUTE_CONFIDENCE = {"attested", "inferred", "uncertain"}
-CONSTRAINT_KINDS = {"bank", "corridor", "via", "avoid"}
+CONSTRAINT_KINDS = {"bank", "corridor", "via", "avoid", "inland"}
+RE_BRANCH_CASE = re.compile(r"^D[1-9][0-9]*$")
 EXTENT_KINDS = {"polygon", "argued", "unknown"}
 EXTENT_SHAPES = {"disc", "corridor", "polygon"}
 SAIL_WHY = {"cited", "must have been"}
@@ -1190,10 +1191,10 @@ def validate_legs(legs, places_doc, text_index=None, areas=None):
                 problems.append(f"{where}: a sail leg needs sail.why of 'cited' or 'must have been'")
             elif sail["why"] == "cited" and not sail.get("ref"):
                 problems.append(f"{where}: a cited sail leg needs sail.ref")
-        if l.get("also_by_sea") is not None:
-            abs_ = l["also_by_sea"]
-            if not (isinstance(abs_, dict) and abs_.get("who") and abs_.get("ref")):
-                problems.append(f"{where}: also_by_sea needs who and ref")
+        if "also_by_sea" in l:
+            problems.append(f"{where}: also_by_sea is retired (Wave 10, Phase 5): a body that went by sea is a branch")
+        if l.get("voyage") is not None:
+            problems += _voyage_problems(where, l, text_index)
         for key in ("stathmoi", "parasangs"):
             if l.get(key) is not None and not (isinstance(l[key], int) and l[key] > 0):
                 problems.append(f"{where}: {key} must be a positive integer or null")
@@ -1202,8 +1203,6 @@ def validate_legs(legs, places_doc, text_index=None, areas=None):
             cites.append(l["halt_ref"])
         if isinstance(l.get("sail"), dict) and l["sail"].get("ref"):
             cites.append(l["sail"]["ref"])
-        if isinstance(l.get("also_by_sea"), dict) and l["also_by_sea"].get("ref"):
-            cites.append(l["also_by_sea"]["ref"])
         for r in cites:
             if not parse_citation(r):
                 problems.append(f"{where}: malformed citation '{r}'")
@@ -1216,14 +1215,106 @@ def validate_legs(legs, places_doc, text_index=None, areas=None):
         for c in l.get("clues", []):
             if not c.get("text"):
                 problems.append(f"{where}: a clue without text")
-        for c in l.get("constraints", []):
-            if c.get("kind") not in CONSTRAINT_KINDS:
-                problems.append(f"{where}: bad constraint kind '{c.get('kind')}'")
-            if not isinstance(c.get("clue"), int) or not 0 <= c["clue"] < len(l.get("clues", [])):
-                problems.append(f"{where}: constraint does not cite one of the leg's clues")
+        problems += _constraint_problems(where, l, places)
         if l.get("attested") is not None and not (isinstance(l["attested"], int) and 0 <= l["attested"] < len(l.get("clues", []))):
             problems.append(f"{where}: attested does not name one of the leg's clues")
+    problems += _branch_problems(legs, places, text_index, areas)
     return problems, warnings
+
+
+def _constraint_problems(where, l, places):
+    problems = []
+    ids = {p["id"] for p in places}
+    for c in l.get("constraints", []):
+        if c.get("kind") not in CONSTRAINT_KINDS:
+            problems.append(f"{where}: bad constraint kind '{c.get('kind')}'")
+        if not isinstance(c.get("clue"), int) or not 0 <= c["clue"] < len(l.get("clues", [])):
+            problems.append(f"{where}: constraint does not cite one of its clues")
+        if c.get("kind") == "avoid" and not (c.get("polygon") or c.get("area") or (c.get("around") in ids and isinstance(c.get("radius_km"), (int, float)))):
+            problems.append(f"{where}: avoid needs a polygon, an area, or a place to go around with radius_km")
+        if c.get("kind") == "inland" and not (isinstance(c.get("min_km"), (int, float)) and isinstance(c.get("ends_km"), (int, float))):
+            problems.append(f"{where}: inland needs min_km and ends_km")
+    return problems
+
+
+def _voyage_problems(where, l, text_index):
+    """A march leg whose body went first by ship: the landing cited, argued with its
+    source and a coordinate by an allowed method."""
+    v = l["voyage"]
+    problems = []
+    if l.get("mode") != "march":
+        problems.append(f"{where}: a voyage belongs to a march leg")
+    if v.get("why") not in SAIL_WHY or not v.get("ref"):
+        problems.append(f"{where}: the voyage needs why and ref")
+    elif text_index is not None and text_index.resolve(v["ref"]) is None:
+        problems.append(f"{where}: the voyage's citation {v['ref']} does not resolve")
+    for k in ("lat", "lon"):
+        if not isinstance(v.get(k), (int, float)):
+            problems.append(f"{where}: the landing needs {k}")
+    cm = v.get("coord_method")
+    if not (isinstance(cm, dict) and cm.get("method") in COORD_METHODS and cm.get("detail")):
+        problems.append(f"{where}: the landing needs coord_method with method and detail")
+    for k in ("source", "page", "identification", "note"):
+        if not v.get(k):
+            problems.append(f"{where}: the landing needs {k}")
+    return problems
+
+
+def _branch_problems(legs, places, text_index, areas):
+    """Every branch: a unique id, a case number, its unit and leader, march or sail (sail
+    cited), its ends point stages in march order with the legs between them listed, its
+    regions among those between its ends, its clues, constraints and citations sound."""
+    problems = []
+    branches = legs.get("branches", [])
+    if not isinstance(branches, list):
+        return ["branches must be a list"]
+    stages = {p["id"]: p for p in route_of(places)}
+    ids = set()
+    for br in branches:
+        where = f"branch {br.get('id')}"
+        if not RE_EPISODE_ID.match(str(br.get("id", ""))) or br["id"] in ids:
+            problems.append(f"{where}: id missing, malformed or repeated")
+        ids.add(br.get("id"))
+        if not RE_BRANCH_CASE.match(str(br.get("case", ""))):
+            problems.append(f"{where}: case must be a divided-march case number, D1 and on")
+        for k in ("name", "unit", "who", "size"):
+            if not br.get(k):
+                problems.append(f"{where}: missing {k}")
+        a, b = stages.get(br.get("from")), stages.get(br.get("to"))
+        if not a or not b or stage_kind(a) != "point" or stage_kind(b) != "point":
+            problems.append(f"{where}: from and to must be point stages")
+            continue
+        if not (br.get("from_seq") == a["route_sequence"] < b["route_sequence"] == br.get("to_seq")):
+            problems.append(f"{where}: from_seq and to_seq must be its stages' numbers, in march order")
+        spanned = [l["n"] for l in legs["legs"] if l["from_seq"] >= a["route_sequence"] and l["to_seq"] <= b["route_sequence"]]
+        if br.get("legs") != spanned:
+            problems.append(f"{where}: legs must be {spanned}, the legs between its ends")
+        for t in br.get("through", []):
+            st = stages.get(t.get("id"))
+            if not st or stage_kind(st) != "region" or not a["route_sequence"] < st["route_sequence"] < b["route_sequence"]:
+                problems.append(f"{where}: through {t.get('id')} is not a region stage between its ends")
+            else:
+                problems += _extent_problems(where, t, areas, text_index)
+        if br.get("mode") not in LEG_MODES:
+            problems.append(f"{where}: bad mode '{br.get('mode')}'")
+        if br.get("mode") == "sail":
+            sail = br.get("sail")
+            if not isinstance(sail, dict) or sail.get("why") not in SAIL_WHY or (sail["why"] == "cited" and not sail.get("ref")):
+                problems.append(f"{where}: a sail branch needs sail.why, and sail.ref when cited")
+        if not br.get("clues"):
+            problems.append(f"{where}: a branch rests on the text: at least one clue")
+        problems += _constraint_problems(where, br, places)
+        if br.get("attested") is not None and not (isinstance(br["attested"], int) and 0 <= br["attested"] < len(br.get("clues", []))):
+            problems.append(f"{where}: attested does not name one of its clues")
+        cites = list(br.get("refs", [])) + [c.get("ref") for c in br.get("clues", [])] + [c.get("ref") for c in br.get("constraints", [])]
+        if isinstance(br.get("sail"), dict) and br["sail"].get("ref"):
+            cites.append(br["sail"]["ref"])
+        for r in cites:
+            if not parse_citation(r):
+                problems.append(f"{where}: malformed citation '{r}'")
+            elif text_index is not None and text_index.resolve(r) is None:
+                problems.append(f"{where}: citation {r} does not resolve")
+    return problems
 
 
 def _km_to_polyline(x, y, pts):
@@ -1294,6 +1385,11 @@ def validate_route(route, legs, places_doc, geo, areas=None):
         problems.append(f"route legs are not one per consecutive pair of point stages in order ({len(entries)} legs, {len(expected)} pairs)")
         return problems
     leg_modes = {l["n"]: l["mode"] for l in legs.get("legs", [])} if legs else {}
+    legs_by_n = {l["n"]: l for l in legs.get("legs", [])} if legs else {}
+    branches_of = {}
+    for b in (legs.get("branches", []) if legs else []):
+        for n in b["legs"]:
+            branches_of.setdefault(n, []).append(b)
     leg_through = {l["n"]: {t["id"]: t for t in l.get("through", [])} for l in legs.get("legs", [])} if legs else {}
     x0, y0, x1, y1 = geo["meta"]["bbox"]
     by_n = {}
@@ -1319,10 +1415,42 @@ def validate_route(route, legs, places_doc, geo, areas=None):
             if not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9):
                 problems.append(f"{where}: vertex ({x}, {y}) outside the map box")
                 break
-        if l.get("also_by_sea_points") is not None:
-            sp = l["also_by_sea_points"]
-            if not isinstance(sp, list) or len(sp) < 2:
-                problems.append(f"{where}: also_by_sea_points needs at least two points")
+        if "also_by_sea_points" in l:
+            problems.append(f"{where}: also_by_sea_points is retired; a body that went by sea is a branch")
+        lv = l.get("landing_vertex")
+        voyage = (legs_by_n.get(l["n"]) or {}).get("voyage")
+        if (lv is not None) != bool(voyage):
+            problems.append(f"{where}: landing_vertex goes with a voyage in data/legs.json and nowhere else")
+        elif lv is not None:
+            if not (isinstance(lv, int) and 0 < lv < len(pts) - 1):
+                problems.append(f"{where}: landing_vertex must be an inner vertex")
+            elif haversine_km(pts[lv][0], pts[lv][1], voyage["lon"], voyage["lat"]) > ROUTE_END_KM:
+                problems.append(f"{where}: landing_vertex is not the landing")
+        if l.get("divided") is not None and l["divided"] != [b["id"] for b in branches_of.get(l["n"], [])]:
+            problems.append(f"{where}: divided must name the branches that span it, {[b['id'] for b in branches_of.get(l['n'], [])]}")
+        if l.get("divided") is None and branches_of.get(l["n"]):
+            problems.append(f"{where}: a branch spans it, so it is divided")
+    # the branches: one per branch of data/legs.json, in order, its ends at its stages
+    want = legs.get("branches", []) if legs else []
+    got = route.get("branches", [])
+    if [b.get("id") for b in got] != [b["id"] for b in want]:
+        problems.append(f"route branches must be data/legs.json's, in order ({len(got)} against {len(want)})")
+    else:
+        for b, w in zip(got, want):
+            where = f"route branch {b['id']}"
+            if b.get("mode") != w["mode"] or b.get("from") != w["from"] or b.get("to") != w["to"]:
+                problems.append(f"{where}: mode and ends must be legs.json's")
+            if b.get("confidence") not in ROUTE_CONFIDENCE:
+                problems.append(f"{where}: bad confidence '{b.get('confidence')}'")
+            pts = b.get("points")
+            if not isinstance(pts, list) or len(pts) < 2:
+                problems.append(f"{where}: points needs at least two points")
+                continue
+            for what, pt, p in (("first", pts[0], by_id[w["from"]]), ("last", pts[-1], by_id[w["to"]])):
+                if haversine_km(pt[0], pt[1], p["lon"], p["lat"]) > ROUTE_END_KM:
+                    problems.append(f"{where}: {what} point is not at {p['id']}")
+            if any(not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9) for x, y in pts):
+                problems.append(f"{where}: a vertex outside the map box")
     # the markers
     smarks = route.get("stages")
     if not isinstance(smarks, list):
@@ -1640,8 +1768,9 @@ def book_extents(ctx):
 def route_for_drawing(ctx):
     """The legs both maps draw: data/route.json's, or, with build.py --chords, the
     straight chords between the point stages in the same shape, for comparison. Each
-    leg: n, from, to, mode, confidence, points, and also_by_sea_points where a
-    detachment sailed. Also the stage markers (route.json stages[]), one per stage."""
+    leg: n, from, to, mode, confidence, points, landing_vertex where the body went by
+    ship to a landing first, divided where a branch spans it. Also the stage markers
+    (route.json stages[]), one per stage."""
     places = ctx.places["places"]
     if ctx.chords or ctx.route is None:
         modes = {l["n"]: l["mode"] for l in ctx.legs["legs"]} if ctx.legs else {}
@@ -1652,10 +1781,30 @@ def route_for_drawing(ctx):
         for p in route_of(places):
             marks.append({"sequence": p["route_sequence"], "id": p["id"], "kind": stage_kind(p), "point": [p["lon"], p["lat"]]})
         return out, marks, "the straight chords between the point stages (a comparison build, not the inferred line)"
-    keys = ("n", "from", "to", "mode", "confidence", "points", "why_uncertain", "also_by_sea_points")
+    keys = ("n", "from", "to", "mode", "confidence", "points", "why_uncertain", "landing_vertex", "divided")
     legs = [{k: l[k] for k in keys if k in l} for l in ctx.route["legs"]]
     marks = [{k: m[k] for k in ("sequence", "id", "kind", "point", "leg", "vertex", "km_from_previous", "note") if k in m} for m in ctx.route["stages"]]
     return legs, marks, "Line of march, inferred from the text, the terrain and the reconstructions"
+
+
+def branches_for_drawing(ctx):
+    """The branches both maps draw (data/route.json branches[]), each with `reveal`:
+    for every stage strictly between its ends, the share of the main line's length
+    between them that the stage's marker has reached, so that the stage slider shows
+    the same share of the branch. Empty with --chords."""
+    if ctx.chords or ctx.route is None:
+        return []
+    km = {m["sequence"]: m.get("km_along") for m in ctx.route["stages"]}
+    out = []
+    for b in ctx.route.get("branches", []):
+        k0, k1 = km.get(b["from_seq"]), km.get(b["to_seq"])
+        reveal = []
+        for sq in range(b["from_seq"] + 1, b["to_seq"]):
+            if None not in (k0, k1, km.get(sq)) and k1 > k0:
+                reveal.append([sq, round(max(0.0, min(1.0, (km[sq] - k0) / (k1 - k0))), 3)])
+        out.append({k: b[k] for k in ("id", "case", "name", "unit", "mode", "from", "to", "from_seq", "to_seq", "confidence", "sentence", "points")}
+                   | {"reveal": reveal})
+    return out
 
 
 # ---- HTML helpers ----------------------------------------------------------------

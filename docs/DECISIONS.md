@@ -531,11 +531,13 @@ fair wind), Sinope to Harmene (6.1.15, the moorings), Harmene to Heraclea (6.2.1
 days along the coast), Heraclea to the Acherusian Chersonese (6.2.2, the anchorage),
 Chrysopolis to Byzantium (7.1.7, the whole body crossed) and Selymbria to Lampsacus
 (7.8.1, "sailed across"). Every one is `cited`; none needed `must have been`, though the
-two straits would have qualified. Where the army split, the line is the main body's:
-Trapezus to Cerasus and Cerasus to Cotyora are marches with the sick and the baggage
-by ship (5.3.1, 5.4.1); Heraclea to Calpe is Cheirisophus' march along the seaboard
-with the Arcadians, and Xenophon's own division as far as the Thracian border, by ship
-(6.2.17–19). The detachment's voyage is `also_by_sea`, drawn thin on the interactive map.
+two straits would have qualified. Where the army split, the line is the main body's,
+Xenophon's own where he was with a unit, and the other bodies are branches (Wave 10,
+Phase 5, below): Trapezus to Cerasus and Cerasus to Cotyora are marches with the sea
+party as sail branches (5.3.1, 5.4.1); Heraclea to Calpe is Xenophon's own way, by ship
+to the border of the Heracleotid and then on foot (a `voyage` and a march, leg 55), with
+the Arcadians' voyage and Cheirisophus' march along the seaboard as branches. Wave 9's
+`also_by_sea` is retired.
 A march path never touches a water cell: the fetch script samples every 100 m and fails
 on two consecutive samples on water (none in the run; two corners grazed by a diagonal
 step, on legs 49 and 60, counted). Five stages lie in the sea on the mask and are routed
@@ -923,6 +925,52 @@ leg and inferred like one; `also_by_sea` is retired. Per case:
 - **Q3.** Heraclea to Calpe (D4): make Xenophon's way the main line (a voyage to a
   landing, then a march), which needs an argued landing point (the Sakarya mouth or the
   Alabli river), or keep the land line as the main line and draw Xenophon's as a branch.
+
+**The owner's answers (2026-10-16), and what Phase 5 built.**
+
+- **Q1.** The four divisions are approved and none of the borderline cases is a branch.
+  The owner's rule: a branch is a large body on its own way, not a small group straying
+  from the line for a while, even with Xenophon in it (as in D13); some of those may be
+  episodes where they can be located (D15, the Carduchian pass, is episode IV.3; D13 is
+  III.16; the Drilae raid, D19, is V.6; the Arcadians' siege, D21, is VI.8). And the
+  body Xenophon was with is the main line in the way it is drawn.
+- **Q2**, Menon's branch, was not answered separately; "proposals ok" was read as the
+  first option. The branch keeps 15 km from the dataset's Cilician Gates, the pass Cyrus
+  waited below, since Menon was in Cilicia before Cyrus crossed (1.2.21). Rennell's
+  reading, the Gülek pass for Menon and a pass near Tyana for Cyrus, is in its note.
+  It is uncertain, because the text names no road at all.
+- **Q3.** Xenophon's way is the main line of leg 55. The landing needed an argued
+  point, and Ainsworth's reading is drawn: "very probably" the river of Alabli, the
+  ancient Elaeus (1844, p. 217; Pleiades 844914, Elaios, the river). Rennell's Sangarius
+  mouth (1816, pp. 260–265) is the alternative, in the leg's note. Three things favour
+  Ainsworth: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1);
+  Ainsworth knew the ground and gives a road through the interior; and a long inland
+  march fits Xenophon reaching Calpe after Cheirisophus. Pleiades puts the river at
+  Alaplı itself as the Kales (844962), 12 km east of its Elaios; that disagreement is in
+  the note. "Through the heart of the country" (6.2.17, 6.3.10) is the constraint
+  `inland`: at least 15 km from the sea, except within 15 km of the landing and of
+  Calpe. Ainsworth's plain of Prusa ad Hypium, now Düzce (Pleiades 845049), was a note
+  while his division was a detachment; it is now a waypoint of the leg. The leg is
+  uncertain because the text does not name the landing. The two coast corridors that
+  leg 55 carried were Cheirisophus' and moved to his branch.
+
+| case | branch | body | mode | path (chord) | confidence |
+| --- | --- | --- | --- | --- | --- |
+| D1 | `menon-into-cilicia`, Iconium to Tarsus over legs 10–12, through Lycaonia | Menon's division with the Cilician queen | march, 15 km clear of the Gates | 255 km (237) | uncertain: no road given |
+| D2 | `sea-party-to-cerasus`, leg 49 | the sick, the men over forty, the boys and women, the baggage, under Philesius and Sophaenetus | sail, near the coast | 124 km (112) | inferred |
+| D3 | `sea-party-to-cotyora`, leg 50 | the same party | sail, near the coast | 47 km (44) | inferred |
+| D4 | `arcadians-to-calpe`, leg 55 | the Arcadians and Achaeans | sail | 110 km (101) | inferred |
+| D4 | `cheirisophus-to-calpe`, leg 55, through Bithynian Thrace | Cheirisophus' division | march, within 25 km of the coast | 116 km (101) | attested: along the seaboard (6.3.10) |
+
+Leg 55 itself is now 22 km by ship to the landing and 120 km on foot, 142 km in all,
+against the 116 km of the coastal line it replaces. The roads moved Menon's branch by up
+to 34 km. The reconstructions moved the inland march by up to 3 km. Every other leg
+of the line is unchanged; the only differences are the `divided` mark and the sentence
+on legs 10–12, 49 and 50. Legs by confidence go from 14, 11 and 48 to 13, 11 and 49,
+leg 55 having been attested by Cheirisophus' clue. Both maps draw the branches thin under
+the line, dotted by sea; the stage slider shows of each branch the share of the main
+line between its ends that it shows of the line; the provenance page lists each branch
+under the last leg it spans.
 
 ### Borderline, not proposed as branches
 

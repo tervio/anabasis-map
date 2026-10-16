@@ -22,27 +22,27 @@
     "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
     "counts": {
       "sources": 4,
-      "waypoints": 114,
-      "notes": 88,
+      "waypoints": 115,
+      "notes": 87,
       "waypoints_by_source": {
-        "ainsworth1844": 51,
+        "ainsworth1844": 52,
         "rennell1816": 41,
         "paradeisopoulos2013": 22,
         "paradeisopoulos2014": 0
       },
       "notes_by_source": {
-        "ainsworth1844": 29,
+        "ainsworth1844": 28,
         "rennell1816": 44,
         "paradeisopoulos2013": 10,
         "paradeisopoulos2014": 5
       },
       "by_coord_method": {
         "author": 20,
-        "gazetteer": 94,
+        "gazetteer": 95,
         "georeferenced": 0
       },
       "stage_waypoints": 99,
-      "leg_waypoints": 15,
+      "leg_waypoints": 16,
       "stages_with_a_waypoint": 62,
       "within_15_km_of_our_point": 58,
       "beyond_50_km_of_our_point": 24
@@ -876,6 +876,24 @@
       "page": "230",
       "paraphrase": "Pergamum is Bergma, eighteen miles from the gulf and a mile from the Caicus.",
       "km_from_our_point": 0.0
+    },
+    {
+      "source": "ainsworth1844",
+      "leg": [
+        "acherusian_chersonese",
+        "calpe"
+      ],
+      "what": "the plain Xenophon's division crossed on its way through the heart of the country",
+      "identification": "the plain of Prusa ad Hypium, now Duzce",
+      "lat": 40.9142,
+      "lon": 31.1204,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 845049 Prusias ad Hypium/Kieros, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "217",
+      "paraphrase": "Xenophon landed at the river of Alabli (the Elaeus), crossed the Yailah Tagh (Mons Hypius) and came down on the plain of Prusa ad Hypium, now Duzce, on his way to Calpe.",
+      "note": "A note until Wave 10, Phase 5, when Xenophon's division became the main line of leg 55 (the owner's rule, 2026-10-16); the landing itself is the leg's voyage in data/legs.json."
     },
     {
       "source": "rennell1816",
@@ -2101,17 +2119,6 @@
       "why_no_waypoint": "a district; the dataset's label stands 57 km west of Cotyora"
     },
     {
-      "source": "ainsworth1844",
-      "what": "Xenophon's own division's inland road to Calpe",
-      "leg": [
-        "acherusian_chersonese",
-        "calpe"
-      ],
-      "page": "217",
-      "paraphrase": "Xenophon landed at the river of Alabli (Elaeus), crossed the Yailah Tagh and the Duzce plain, and came down to Calpe.",
-      "why_no_waypoint": "the route of Xenophon's detachment, not of the main body whose line is drawn; the detachment's voyage is recorded in data/legs.json"
-    },
-    {
       "source": "rennell1816",
       "what": "Celaenae",
       "stage": "celaenae",
@@ -2449,7 +2456,7 @@
       ],
       "page": "260-265",
       "paraphrase": "Xenophon's division landed on the common frontier of Heraclea and Thrace, supposedly at the Sakarya mouth.",
-      "why_no_waypoint": "the detachment's route, not the main body's"
+      "why_no_waypoint": "the other reading of the landing: the line lands where Ainsworth reads it (data/legs.json, leg 55, voyage), and this one is recorded in the voyage's note"
     },
     {
       "source": "rennell1816",

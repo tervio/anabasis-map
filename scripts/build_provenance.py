@@ -97,6 +97,7 @@ section.context h2{font-style:italic;color:var(--ink-dim)}
 .legs .why{font-family:Spectral,Georgia,serif;font-size:14px;line-height:1.45;margin:0}
 .legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
 .legs .flag{color:var(--route)}
+.legs .branch{margin:8px 0 2px 2.4em;padding:6px 0 0 10px;border-left:2px solid var(--route-dim)}
 .legs .hd .c.hl{color:var(--episode)}
 .legs .hd .n.ep{color:var(--episode);width:3.4em}
 h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:18px;margin:26px 0 2px}
@@ -435,13 +436,19 @@ def march_section(ctx):
          '<div class="summary">',
          f'<span><b>{c["stages_by_kind"]["point"]}</b> point stages and <b>{c["stages_by_kind"]["region"]}</b> regions passed through; <b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
          f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain, all drawn solid</span>',
-         f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea, each cited; <b>{c["with_detachment_by_sea"]}</b> marches with a detachment by sea</span>',
+         f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea, each cited, and <b>{c["with_voyage"]}</b> by ship to a landing and then on foot; '
+         f'<b>{c["branches"]}</b> branches where the army divided, over <b>{c["divided_legs"]}</b> legs</span>',
          f'<span>the Roman-road attractor moved <b>{c["moved_by_roads"]}</b> of {c["land_legs_compared"]} land paths by more than {meta["parameters"]["moved_km"]} km; '
          f'the reconstructions moved <b>{c["moved_by_reconstructions"]}</b> of the {c["land_legs_with_waypoints"]} with a waypoint in reach</span>',
          f'<span><b>{recon_meta.get("waypoints", 0)}</b> cited waypoints from {recon_meta.get("sources", 0)} sources, {c["waypoints_in_a_window"]} of them within a leg\'s window</span>',
          f'<span><b>{c["parasang_figures_flagged"]}</b> of {c["parasang_figures"]} parasang counts outside {meta["parameters"]["parasang_flag_range_km"][0]}–{meta["parameters"]["parasang_flag_range_km"][1]} km a parasang</span>',
          '</div>',
          '<ul class="legs">']
+    # a branch is listed once, under the last leg it spans
+    branch_src = {x["id"]: x for x in ctx.legs.get("branches", [])}
+    branches_at = {}
+    for ob in ctx.route.get("branches", []):
+        branches_at.setdefault(ob["legs"][-1], []).append(ob)
     for l in ctx.route["legs"]:
         leg = by_n[l["n"]]
         d = l["diagnostics"]
@@ -461,8 +468,8 @@ def march_section(ctx):
             nums.append("the two stages are one point")
         else:
             nums.append(f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km' + (f' (×{d["detour"]})' if d.get("detour") else ""))
-        if d.get("also_by_sea_km") is not None:
-            nums.append(f'the detachment by sea {d["also_by_sea_km"]:.0f} km')
+        if d.get("voyage_km") is not None:
+            nums.append(f'by ship to the landing {d["voyage_km"]:.0f} km')
         for f in d.get("figures", []):
             fig = []
             if f.get("stathmoi"):
@@ -492,8 +499,10 @@ def march_section(ctx):
         if l["mode"] == "sail":
             sw = leg["sail"]
             why.append("By sea because " + ("the text says so" if sw["why"] == "cited" else "no land path joins the stages: it must have been") + f' ({sw["ref"]}).')
-        if leg.get("also_by_sea"):
-            why.append(f'Also by sea: {esc(leg["also_by_sea"]["who"])} ({leg["also_by_sea"]["ref"]}).')
+        if leg.get("voyage"):
+            v = leg["voyage"]
+            why.append(f'By ship first, as the text says ({v["ref"]}), to the landing drawn at {esc(v["identification"])} '
+                       f'({fmt_coord(v["lat"], v["lon"])}; {esc(src_name.get(v["source"], v["source"]))} p. {esc(v["page"])}; {esc(v["coord_method"]["detail"])}). {esc(v["note"])}')
         if d.get("constraints_applied"):
             why.append("Constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]) + ".")
         if d.get("constraints_dropped"):
@@ -521,11 +530,14 @@ def march_section(ctx):
             else:
                 refs = " · ".join(esc(r) for r in leg["refs"])
         clues = "; ".join(esc(x["text"]) for x in leg["clues"])
+        mode = "by ship, then march" if leg.get("voyage") else l["mode"]
         h.append(f'<li id="leg-{l["n"]}"><p class="hd"><span class="n">{l["n"]}</span><b>{link(a)} → {link(b)}</b>'
-                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{l["mode"]}, {l["confidence"]}</span>{through}</p>'
+                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{mode}, {l["confidence"]}</span>{through}</p>'
                  f'<p class="nums">{" · ".join(nums)}</p>'
                  f'<p class="why">{" ".join(why)}</p>'
                  + (f'<p class="refs">In the text: {refs}. {clues}.</p>' if refs else ""))
+        for ob in branches_at.get(l["n"], []):
+            h.append(branch_entry(ctx, ob, branch_src[ob["id"]], link, cross))
         h.append("</li>")
     h.append("</ul>")
     h.append('<p class="grp">Marsh, desert going, season and snow are not modelled; the roads are those of c. AD 150, five centuries '
@@ -586,6 +598,32 @@ def episodes_section(ctx):
                  f'<p class="refs">In the text: {refs}</p></li>')
     h.append("</ul>")
     return "\n".join(h)
+
+
+def branch_entry(ctx, ob, br, link, cross):
+    """A branch (Wave 10, Phase 5) under the last leg it spans: the body, its leader and
+    size, its way and how it was drawn, the clues and the notes, the passages."""
+    by_id = ctx.by_id
+    d = ob["diagnostics"]
+    nums = [f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km']
+    runs = d.get("runs", {})
+    if runs.get("no_roads"):
+        nr = runs["no_roads"]
+        nums.append(f'roads moved the path by up to {nr["moved_max_km"]:.1f} km' if nr.get("moved") else "roads did not move the path")
+    if d.get("constraints_applied"):
+        nums.append("constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]))
+    span = f'legs {ob["legs"][0]}–{ob["legs"][-1]}' if len(ob["legs"]) > 1 else f'leg {ob["legs"][0]}'
+    if cross:
+        refs = " · ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in br["refs"])
+    else:
+        refs = " · ".join(esc(r) for r in br["refs"])
+    clues = "; ".join(f'{esc(c["text"])} ({c["ref"]})' for c in br["clues"])
+    return (f'<div class="branch" id="branch-{ob["id"]}"><p class="hd"><span class="n">{esc(ob["case"])}</span>'
+            f'<b>{esc(ob["name"][0].upper() + ob["name"][1:])}: {link(by_id[ob["from"]])} → {link(by_id[ob["to"]])}</b>'
+            f'<span class="c{" unc" if ob["confidence"] == "uncertain" else ""}">branch over {span}, {"by sea" if ob["mode"] == "sail" else "march"}, {ob["confidence"]}</span></p>'
+            f'<p class="nums">{esc(br["unit"])}; led by {esc(br["who"])}; {esc(br["size"])} · {" · ".join(nums)}</p>'
+            f'<p class="why">{esc(ob["sentence"])} {" ".join(esc(n) for n in br["notes"])}</p>'
+            f'<p class="refs">In the text: {refs}. {clues}.</p></div>')
 
 
 def extent_words(ext):

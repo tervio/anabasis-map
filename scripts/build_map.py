@@ -65,7 +65,8 @@ def build(ctx):
     legs, marks, legend = common.route_for_drawing(ctx)
     for l in legs:
         l["sentence"] = next((r.get("sentence") for r in (ctx.route["legs"] if ctx.route and not ctx.chords else []) if r["n"] == l["n"]), None)
-    route_raw = json.dumps({"legend": legend, "chords": bool(ctx.chords), "legs": legs, "stages": marks}, ensure_ascii=False, separators=(",", ":"))
+    route_raw = json.dumps({"legend": legend, "chords": bool(ctx.chords), "legs": legs, "stages": marks,
+                            "branches": common.branches_for_drawing(ctx)}, ensure_ascii=False, separators=(",", ":"))
 
     tpl = common.TEMPLATE.read_text(encoding="utf-8")
     for slot in ("__DATA__", "__GEO__", "__TERRAIN__", "__ROUTE__"):

@@ -44,8 +44,14 @@ that stage, wider where Xenophon counts across several of the dataset's stages.
 The sea rule (Wave 9): `mode` is `march` or `sail`. A leg is `sail` only where the text
 says the body whose line we draw went by ship (`sail.why: cited`, with the citation) or
 where no land path joins its ends (`must have been`). The line is the main body's,
-Xenophon's own where the army split; a detachment's voyage is `also_by_sea` with who
-and the citation.
+Xenophon's own where the army split. A leg whose body went first by ship and then on
+foot is a march with a `voyage` to the landing, cited, the landing argued with its
+source where the text does not name it (leg 55, Xenophon's division).
+
+Divided marches (Wave 10, Phase 5): every other large body that went its own way
+between two point stages is a branch, `branches[]` at the top of the file, seeded from
+the BRANCHES table with its unit, leader, size, mode, clues, constraints and notes,
+cited like a leg; the four cases the owner approved (docs/DECISIONS.md, D1 to D4).
 
 Hand edits to data/legs.json survive only until the script is re-run: lasting
 decisions go into LEGS and REGIONS. What Wave 9 dropped from Wave 8 is in DROPPED and
@@ -68,7 +74,8 @@ CONSTRAINT_KINDS = {
     "bank": "the river named (a river place id of data/geo.json's named rivers) stayed on the given side of the marchers",
     "corridor": "the march followed the river named, or the coast, within max_km of it",
     "via": "the path passes the place id or [lon, lat] given",
-    "avoid": "the path keeps out of the polygon or the area id given",
+    "avoid": "the path keeps out of the polygon or the area id given, or out of a disc of radius_km around the place id given (around)",
+    "inland": "the march kept away from the coast: no cell nearer the sea than min_km, except within ends_km of either end",
 }
 EXTENT_KINDS = {
     "polygon": "the region's polygon in data/areas.json, where one exists and the text does not contradict it",
@@ -185,7 +192,9 @@ class Text:
 # ---- the curated table ----------------------------------------------------------------
 # Keyed by the stage id a leg or a region ends at. Fields:
 #   mode        march | sail (default march); a sail leg gives sail=(why, find phrase)
-#   also_by_sea (who, find phrase): a detachment that went by ship while the line drawn marched
+#   voyage      (find phrase, landing dict): the body went by ship to a landing first and
+#               marched on from it; the landing argued with its source (lat, lon, source,
+#               page, identification, coord_method, note)
 #   figures     [(find phrase, {overrides})]: each a sentence with a stage or parasang
 #               figure; parsed, cited; overrides fix what the parser cannot read and may
 #               give a span as two stage ids or numbers
@@ -263,8 +272,8 @@ LEGS = {
         figures=[("Descending through this plain country, he advanced four stages--twenty-five parasangs--to Tarsus", {})],
         span=[14, 16],
         halt=("At Tarsus Cyrus and his army halted for twenty days", 20),
-        clues=[("down through the plain, four stages, twenty-five parasangs, to Tarsus; the Cydnus through the city", "four stages--twenty-five parasangs--to Tarsus"),
-               ("two companies of Menon's division lost crossing the mountains into the plain", "During their passage over the mountains into the plain, two companies")]),
+        clues=[("down through the plain, four stages, twenty-five parasangs, to Tarsus; the Cydnus through the city", "four stages--twenty-five parasangs--to Tarsus")],
+        notes=["Menon's division came to Tarsus by another road: branch D1, menon-into-cilicia."]),
     "psarus_river": dict(
         figures=[("From this point he marched two stages--ten parasangs--to the river Psarus", {})],
         clues=[("two stages, ten parasangs, to the Psarus, two hundred feet broad", "two stages--ten parasangs--to the river Psarus")]),
@@ -513,7 +522,6 @@ LEGS = {
         clues=[("half the army led by Trapezuntine guides up into the mountains against the Drilae, the most warlike people of the Pontus; their stronghold burnt; the descent to Trapezus precipitous and narrow", "Xenophon took some guides from the Trapezuntines and led half the army out against the Drilae")],
         notes=["A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing."]),
     "cerasus": dict(
-        also_by_sea=("the sick, those over forty, the women and children and the baggage, under Philesius and Sophaenetus", "On board the vessels they embarked the sick, and those above forty years of age"),
         figures=[("Continuing their march that day and the next, on the third they reached Cerasus", {"stathmoi": 3, "span": ["trapezus", "cerasus"]})],
         halt=("Here they halted ten days, and there was a review and numbering of the troops", 10),
         clues=[("the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build", "On board the vessels they embarked the sick, and those above forty years of age"),
@@ -533,7 +541,6 @@ LEGS = {
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
         notes=["The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."]),
     "cotyora": dict(
-        also_by_sea=("the same part of the army as before, by ship from Cerasus", "the same portion of the troops being conveyed by sea as before"),
         figures=[("and marching through what was now recognised as a friendly country, in two days reached Cotyora", {})],
         halt=("Here they halted forty-five days, during which they first of all sacrificed to the gods", 45),
         clues=[("two days through friendly country to Cotyora, a colony of Sinope in the land of the Tibareni", "in two days reached Cotyora")],
@@ -563,14 +570,19 @@ LEGS = {
     "bithynian_thrace": dict(
         clues=[("the army splits at Heraclea: the Arcadians and Achaeans sail first; Cheirisophus marches by land; Xenophon takes ship to the border of Thrace and the Heracleotid and marches inland", "Cheirisophus setting off straight from Heraclea, commenced a land march through the country"),
                ("Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in; a long day's voyage for a trireme from Byzantium to Heraclea, with no friendly city between", "a region extending from the mouth of the Euxine all the way to Heraclea")],
-        constraints=[dict(kind="corridor", coast=True, max_km=30, clue=0)],
-        notes=[]),
+        notes=["The line is Xenophon's own division's (the owner's rule, 2026-10-16): by ship to the confines of Thrace and the Heracleotid, then through the heart of the country. The Arcadians' voyage and Cheirisophus' march along the seaboard are branches D4."]),
     "calpe": dict(
-        also_by_sea=("the Arcadians and Achaeans, by ship from Heraclea straight to Calpe Haven; Xenophon's own division by ship to the border of Thrace and the Heracleotid, then overland", "With that object they disembarked at Calpe Haven"),
-        clues=[("Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll", "As to Cheirisophus, that general prosecuted his march along the seaboard, and without check reached Calpe Haven"),
-               ("the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea", "disembarking under cover of night at Calpe Haven")],
-        constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
-        attested=0),
+        voyage=("Xenophon, lastly, took vessels, and disembarking on the confines of Thrace and the Heracleotid",
+                dict(lat=41.11787, lon=31.29989, what="the landing on the confines of Thrace and the Heracleotid",
+                     identification="the river of Alabli, the ancient Elaeus", source="ainsworth1844", page="217",
+                     coord_method={"method": "gazetteer", "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"},
+                     note="The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 pp. 260-265 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios.")),
+        clues=[("Xenophon's division takes ship at Heraclea, lands on the confines of Thrace and the Heracleotid and pushes through the heart of the country", "Xenophon, lastly, took vessels, and disembarking on the confines of Thrace and the Heracleotid"),
+               ("Xenophon advances through the heart of the country, his cavalry in front, and hears from old men on the road that the Arcadians are besieged on a knoll", "Xenophon advanced through the heart of the country; and his cavalry pushing on in front"),
+               ("a long step back to Heraclea, a long leap across to Chrysopolis; the shortest road is to Calpe Haven", "it is a long step back to Heraclea and a long leap across to Chrysopolis"),
+               ("Xenophon's men come on the Arcadians' track along the road to Calpe and reach the haven", "they came across the track of the Arcadians and Achaeans along the road to Calpe")],
+        constraints=[dict(kind="inland", min_km=15, ends_km=15, clue=1)],
+        notes=["The inland constraint reads 'the heart of the country' as at least 15 km from the sea, the first and last 15 km from the landing and Calpe excepted; Ainsworth's plain of Prusa ad Hypium lies about 20 km inland."]),
     "chrysopolis": dict(
         figures=[("and on the sixth day reached Chrysopolis in Chalcedonia", {})],
         halt=("Here they halted seven days while they disposed of their booty by sale", 7),
@@ -782,6 +794,55 @@ REGIONS = {
         note="The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Lampsacus lies in Dardania and Mount Ida on the polygon's edge, so the path crosses it between them."),
 }
 
+# ---- the divided marches (Wave 10, Phase 5) ---------------------------------------------
+# One entry per body that went its own way while the line drawn is another's: the cases
+# the owner approved on 2026-10-16 (docs/DECISIONS.md, "Divided marches", D1 to D4).
+# Fields as in LEGS, plus id, case, name (short, for sentences and labels), unit, who,
+# size, mode, start and end (point stages);
+# through names the region stages the branch passes (their extents are the legs'); a
+# sail branch gives sail=(why, find); attested as in LEGS; why_uncertain where the text
+# gives no way at all, which makes the branch uncertain whatever the search finds.
+BRANCHES = [
+    dict(id="menon-into-cilicia", case="D1", name="Menon's division", unit="Menon's division, escorting the Cilician queen", who="Menon the Thessalian",
+         size="1,000 hoplites and 500 peltasts when they joined at Colossae (1.2.6); two companies, a hundred hoplites, lost on the way (1.2.21)",
+         mode="march", start="iconium", end="tarsus", through=["lycaonia"],
+         clues=[("after the five stages through Lycaonia, Cyrus sends the Cilician queen home by the quickest route with Menon and his soldiers as escort", "At this point Cyrus sent back the Cilician queen to her own country by the quickest route"),
+                ("Syennesis leaves the pass, Menon's army being already in Cilicia on his side of the mountains", "doubtless, after perceiving that Menon's army was already in Cilicia"),
+                ("Epyaxa reaches Tarsus five days before Cyrus", "Epyaxa, Syennesis's queen, had reached Tarsus five days in advance of Cyrus"),
+                ("two companies of Menon's division lost crossing the mountains into the plain", "During their passage over the mountains into the plain, two companies")],
+         constraints=[dict(kind="avoid", around="cilician_gates", radius_km=15, clue=1)],
+         why_uncertain="the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
+         notes=["Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gulek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gulek pass to Menon and Cyrus a pass near Tyana."]),
+    dict(id="sea-party-to-cerasus", case="D2", name="the sea party", unit="the sick, the men over forty, the boys and women and the spare baggage", who="Philesius and Sophaenetus, the two eldest generals",
+         size="not given", mode="sail", start="trapezus", end="cerasus",
+         sail=("cited", "On board the vessels they embarked the sick, and those above forty years of age"),
+         clues=[("the sick, those over forty, the women and children and the spare baggage go on board under the two eldest generals; the rest march by the road", "On board the vessels they embarked the sick, and those above forty years of age"),
+                ("from Cerasus the same part of the army goes on by sea, so the sea party was at Cerasus", "the same portion of the troops being conveyed by sea as before")],
+         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
+         notes=["The landing is not narrated; the sea party is at Cerasus when the march goes on (5.4.1). Drawn as the shortest water path kept near the coast."]),
+    dict(id="sea-party-to-cotyora", case="D3", name="the sea party", unit="the same part of the army as from Trapezus: the sick, the men over forty, the boys and women and the baggage", who="not named; by implication Philesius and Sophaenetus (5.3.1)",
+         size="not given", mode="sail", start="cerasus", end="cotyora",
+         sail=("cited", "the same portion of the troops being conveyed by sea as before"),
+         clues=[("from Cerasus the same part of the army as before goes by sea, the rest by land", "the same portion of the troops being conveyed by sea as before")],
+         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
+         notes=["When the ships reached Cotyora is not said; the sick were quartered there when the Sinopean envoys came. Drawn as the shortest water path kept near the coast."]),
+    dict(id="arcadians-to-calpe", case="D4", name="the Arcadians and Achaeans", unit="the Arcadians and Achaeans", who="ten generals of their own choosing; Callimachus the Parrhasian and Lycon the Achaean led the secession",
+         size="over 4,500 men, all heavy infantry (6.2.16)", mode="sail", start="acherusian_chersonese", end="calpe",
+         sail=("cited", "The Arcadians, who had bargained with the Heracleots and got some vessels from them"),
+         clues=[("the Arcadians and Achaeans, with vessels bargained from the Heracleots, sail first, meaning to fall on the Bithynians unawares", "The Arcadians, who had bargained with the Heracleots and got some vessels from them"),
+                ("they land at Calpe Haven by night and strike the villages thirty furlongs from the sea", "disembarking under cover of night at Calpe Haven"),
+                ("the army in three divisions: the Arcadians and Achaeans over 4,500 heavy infantry", "First, the Arcadians and Achaeans, over four thousand five hundred men")],
+         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
+         notes=["Their raid inland from Calpe and the siege on the knoll are a sortie out of Calpe and back (D21), not part of the branch, which ends at the landing."]),
+    dict(id="cheirisophus-to-calpe", case="D4", name="Cheirisophus' division", unit="Cheirisophus' division: his heavy infantry and Clearchus' Thracian peltasts", who="Cheirisophus, who left it to Neon the Asinaean",
+         size="1,400 heavy infantry and 700 peltasts (6.2.16)", mode="march", start="acherusian_chersonese", end="calpe", through=["bithynian_thrace"],
+         clues=[("Cheirisophus sets off straight from Heraclea by land through the country; once in Thrace he keeps to the seaboard, his health failing", "Cheirisophus setting off straight from Heraclea, commenced a land march through the country"),
+                ("Cheirisophus marches along the seaboard and reaches Calpe Haven without check", "As to Cheirisophus, that general prosecuted his march along the seaboard")],
+         constraints=[dict(kind="corridor", coast=True, max_km=25, clue=1)],
+         attested=1,
+         notes=["The text does not say whether his first stretch through the Heracleotid kept to the coast; the corridor is applied to the whole way."]),
+]
+
 # What Wave 9 dropped or changed from the Wave 8 file, written to meta.changes_from_wave8
 # so the record is in the data and not only in git.
 DROPPED = [
@@ -800,6 +861,68 @@ def _cite_list(text, finds):
         cite, _ = text.locate(f)
         refs.append(cite)
     return refs
+
+
+def constraint(c, spec, where, places):
+    """A constraint of the table, checked: its kind, the clue it rests on, the place an
+    avoid disc is drawn around."""
+    c = dict(c)
+    if c["kind"] not in CONSTRAINT_KINDS:
+        raise SystemExit(f"{where}: unknown constraint kind {c['kind']}")
+    if not 0 <= c["clue"] < len(spec.get("clues", [])):
+        raise SystemExit(f"{where}: constraint cites clue {c['clue']} which does not exist")
+    if c.get("around") and c["around"] not in {p["id"] for p in places}:
+        raise SystemExit(f"{where}: avoid around {c['around']}, which is not a place")
+    return c
+
+
+def build_branches(ctx, text, legs):
+    """branches[] from BRANCHES: each cited like a leg, its regions' extents taken from
+    the legs it spans, the legs it spans listed."""
+    places = ctx.places["places"]
+    seq_of = {p["id"]: p["route_sequence"] for p in common.route_of(places)}
+    through_of = {t["id"]: t for l in legs for t in l["through"]}
+    out, ids = [], set()
+    for spec in BRANCHES:
+        bid = spec["id"]
+        if bid in ids:
+            raise SystemExit(f"branch {bid}: duplicate id")
+        ids.add(bid)
+        a, b = spec["start"], spec["end"]
+        if a not in seq_of or b not in seq_of or seq_of[a] >= seq_of[b]:
+            raise SystemExit(f"branch {bid}: {a} and {b} must be stages in march order")
+        br = {"id": bid, "case": spec["case"], "name": spec["name"], "unit": spec["unit"], "who": spec["who"], "size": spec["size"], "mode": spec["mode"],
+              "from": a, "to": b, "from_seq": seq_of[a], "to_seq": seq_of[b],
+              "legs": [l["n"] for l in legs if l["from_seq"] >= seq_of[a] and l["to_seq"] <= seq_of[b]],
+              "through": [], "clues": [], "constraints": [], "attested": None, "refs": [], "notes": list(spec.get("notes", []))}
+        refs = []
+        for rid in spec.get("through", []):
+            if rid not in through_of or not seq_of[a] < seq_of[rid] < seq_of[b]:
+                raise SystemExit(f"branch {bid}: {rid} is not a region stage between its ends")
+            br["through"].append(dict(through_of[rid]))
+        for paraphrase, find in spec["clues"]:
+            cite, _ = text.locate(find)
+            br["clues"].append({"text": paraphrase, "ref": cite})
+            refs.append(cite)
+        for c in spec.get("constraints", []):
+            c = constraint(c, spec, bid, places)
+            c["ref"] = br["clues"][c["clue"]]["ref"]
+            br["constraints"].append(c)
+        if spec["mode"] == "sail":
+            why, find = spec["sail"]
+            cite, _ = text.locate(find)
+            br["sail"] = {"why": why, "ref": cite}
+            refs.append(cite)
+        if spec.get("attested") is not None:
+            if not 0 <= spec["attested"] < len(br["clues"]):
+                raise SystemExit(f"branch {bid}: attested cites clue {spec['attested']} which does not exist")
+            br["attested"] = spec["attested"]
+        if spec.get("why_uncertain"):
+            br["why_uncertain"] = spec["why_uncertain"]
+        seen = set()
+        br["refs"] = [r for r in refs if not (r in seen or seen.add(r))]
+        out.append(br)
+    return out
 
 
 def build(ctx, text):
@@ -861,11 +984,7 @@ def build(ctx, text):
                 leg["clues"].append({"text": paraphrase, "ref": cite})
                 refs.append(cite)
             for c in spec.get("constraints", []):
-                c = dict(c)
-                if c["kind"] not in CONSTRAINT_KINDS:
-                    raise SystemExit(f"{b['id']}: unknown constraint kind {c['kind']}")
-                if not 0 <= c["clue"] < len(spec.get("clues", [])):
-                    raise SystemExit(f"{b['id']}: constraint cites clue {c['clue']} which does not exist")
+                c = constraint(c, spec, b["id"], places)
                 c["clue"] += base
                 c["ref"] = leg["clues"][c["clue"]]["ref"]
                 for k in ("until", "after"):
@@ -901,10 +1020,12 @@ def build(ctx, text):
             refs.append(cite)
         elif "sail" in spec:
             raise SystemExit(f"{b['id']}: sail given on a march leg")
-        if spec.get("also_by_sea"):
-            who, find = spec["also_by_sea"]
+        if spec.get("voyage"):
+            if leg["mode"] != "march":
+                raise SystemExit(f"{b['id']}: a voyage belongs to a march leg (by ship to a landing, then on foot)")
+            find, landing = spec["voyage"]
             cite, _ = text.locate(find)
-            leg["also_by_sea"] = {"who": who, "ref": cite}
+            leg["voyage"] = {"why": "cited", "ref": cite, **landing}
             refs.append(cite)
         if have_st:
             leg["stathmoi"] = total_st
@@ -936,6 +1057,7 @@ def main():
     ctx = common.load_context()
     text = Text(ctx)
     legs = build(ctx, text)
+    branches = build_branches(ctx, text, legs)
     if text.errors:
         for e in text.errors:
             print(e, file=sys.stderr)
@@ -958,10 +1080,16 @@ def main():
                 print(f"      constraint: {c}")
             if l.get("sail"):
                 print(f"      sail: {l['sail']}")
-            if l.get("also_by_sea"):
-                print(f"      also by sea: {l['also_by_sea']}")
+            if l.get("voyage"):
+                print(f"      voyage to: {l['voyage']['identification']} ({l['voyage']['ref']})")
+        for br in branches:
+            print(f"branch {br['case']} {br['id']}: {br['from']}({br['from_seq']}) -> {br['to']}({br['to_seq']}) [{br['mode']}] legs {br['legs']}")
+            for c in br["clues"]:
+                print(f"      clue ({c['ref']}): {c['text']}")
+            for c in br["constraints"]:
+                print(f"      constraint: {c}")
         print(f"{len(legs)} legs, {n_fig} figures, {n_st} with a stage count, {n_par} with parasangs, "
-              f"{sum(1 for l in legs if l['mode'] == 'sail')} sail, {sum(1 for l in legs if l.get('also_by_sea'))} with a detachment by sea, "
+              f"{sum(1 for l in legs if l['mode'] == 'sail')} sail, {len(branches)} branches, "
               f"{sum(1 for l in legs if l.get('zero_length'))} zero-length; {len(through)} regions passed: {by_kind}, shapes {by_shape}")
         return 0
     doc = {
@@ -972,7 +1100,8 @@ def main():
             "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
             "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
             "modes": MODES,
-            "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a detachment's voyage is also_by_sea; a march path never touches water",
+            "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a march leg whose body first went by ship has a voyage to its landing, cited, the landing argued with its source; a march path never touches water",
+            "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md)",
             "constraints": CONSTRAINT_KINDS,
             "extents": EXTENT_KINDS,
             "parasang": "a diagnostic, not a target: Herodotus' parasang is 30 stadia, about 5.3 km; Paradeisopoulos (GRBS 54, 2014) reads Xenophon's as also an hour's march of about 3 km on rough ground",
@@ -984,18 +1113,20 @@ def main():
                        "stathmoi_total": sum(l["stathmoi"] or 0 for l in legs), "parasangs_total": sum(l["parasangs"] or 0 for l in legs),
                        "modes": {m: sum(1 for l in legs if l["mode"] == m) for m in MODES},
                        "sail_why": {w: sum(1 for l in legs if l.get("sail", {}).get("why") == w) for w in ("cited", "must have been")},
-                       "also_by_sea": sum(1 for l in legs if l.get("also_by_sea")),
+                       "with_voyage": sum(1 for l in legs if l.get("voyage")),
+                       "branches": len(branches), "branches_by_mode": {m: sum(1 for x in branches if x["mode"] == m) for m in MODES},
                        "zero_length": sum(1 for l in legs if l.get("zero_length")),
                        "clues": sum(len(l["clues"]) for l in legs), "constraints": sum(len(l["constraints"]) for l in legs),
                        "attested": sum(1 for l in legs if l["attested"] is not None)},
         },
         "legs": legs,
+        "branches": branches,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     c = doc["meta"]["counts"]
     print(f"wrote {OUT.relative_to(common.ROOT)}: {c['legs']} legs between {c['point_stages']} point stages, {c['regions_passed']} regions passed "
           f"({c['extents_by_kind']}), {c['figures']} figures, {c['with_parasangs']} legs with parasangs ({c['parasangs_total']} in all), "
-          f"{c['clues']} clues, {c['constraints']} constraints, modes {c['modes']}, {c['also_by_sea']} with a detachment by sea, {c['zero_length']} zero-length")
+          f"{c['clues']} clues, {c['constraints']} constraints, modes {c['modes']}, {c['with_voyage']} with a voyage first, {c['branches']} branches, {c['zero_length']} zero-length")
     return 0
 
 

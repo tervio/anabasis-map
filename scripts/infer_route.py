@@ -73,8 +73,17 @@ The method, which docs/DECISIONS.md describes for a reader who wants to reproduc
   distance recorded, the point not moved. If no land path exists the leg is
   unroutable, drawn as its chord, never routed by sea. A sail leg is the shortest water
   path between the water cells nearest the two stages, over the mask, the distance
-  multiplied by the coast corridor factor where the text implies coasting; a
-  detachment's voyage (also_by_sea) gets the same, drawn thin.
+  multiplied by the coast corridor factor where the text implies coasting. A march
+  leg whose body first went by ship (data/legs.json `voyage`, leg 55) is that water
+  path to the landing and then a march from it, the two joined at `landing_vertex`.
+
+  Branches (Wave 10, Phase 5). Every other large body that went its own way between
+  two point stages (data/legs.json `branches`) is run as a leg is: a march branch four
+  times, with and without the roads and the reconstructions, through its own regions
+  and under its own constraints, never on water; a sail branch as the shortest water
+  path. A branch takes the reconstructions' stage waypoints of its ends and regions,
+  never the waypoints of a leg, which belong to the main line. The legs a branch spans
+  are marked `divided`, and their sentence names the bodies.
 
   Markers. Every stage gets a marker on the line (stages[]): a point stage its own
   coordinate; a region stage the midpoint of the path's run inside its extent after
@@ -484,6 +493,16 @@ def bank_allowed(win, lines, side, a_ll, b_ll, near_km):
     return allowed, ok
 
 
+def disc_mask(win, lon, lat, radius_km):
+    """Cells within radius_km of a point."""
+    rr, cc = np.mgrid[0:win.h, 0:win.w]
+    clon = win.lon0 + (cc + 0.5) * win.cell
+    clat = win.lat1 - (rr + 0.5) * win.cell
+    dx = (clon - lon) * EARTH_KM_PER_DEG * math.cos(math.radians(lat))
+    dy = (clat - lat) * EARTH_KM_PER_DEG
+    return np.hypot(dx, dy) <= radius_km
+
+
 def polygon_mask(win, ring):
     img = Image.new("L", (win.w, win.h), 0)
     ImageDraw.Draw(img).polygon([((x - win.lon0) / win.cell, (win.lat1 - y) / win.cell) for x, y in ring], fill=255)
@@ -738,13 +757,26 @@ class Inference:
                 info["applied"].append(f"corridor: within {c['max_km']} km of {what}{tag}")
             elif c["kind"] == "avoid":
                 ring = c.get("polygon") or (self.areas.get(c.get("area"), {}).get("polygon"))
-                if ring:
+                if c.get("around"):
+                    p = self.by_id[c["around"]]
+                    pm = disc_mask(win, p["lon"], p["lat"], c["radius_km"])
+                    for i in segs:
+                        seg_allowed[i] &= ~pm
+                    info["applied"].append(f"avoid: within {c['radius_km']} km of {c['around']}{tag}")
+                elif ring:
                     pm = polygon_mask(win, ring)
                     for i in segs:
                         seg_allowed[i] &= ~pm
                     info["applied"].append(f"avoid: {c.get('area') or 'polygon'}{tag}")
                 else:
                     info["dropped"].append("avoid: no polygon")
+            elif c["kind"] == "inland":
+                far = distance_km_to(win, ~win.land) >= c["min_km"]
+                for p in (a, b):
+                    far |= disc_mask(win, p["lon"], p["lat"], c["ends_km"])
+                for i in segs:
+                    seg_allowed[i] &= far
+                info["applied"].append(f"inland: at least {c['min_km']} km from the sea, except within {c['ends_km']} km of either end{tag}")
         # endpoints on water: route from the nearest land cell, the distance recorded
         for name, (r, c) in (("from", (ra, ca)), ("to", (rb, cb))):
             if not base_allowed[r, c]:
@@ -840,10 +872,13 @@ class Inference:
         return {"cells": cells, "lonlat": lonlat, "km": km, "hours": hours, "road_share": on_road, "recon_share": on_recon}, info
 
     def waypoints_for(self, leg, a, b):
+        """The waypoints of the run's ends and regions, and of the leg itself: a
+        waypoint given for a leg ([from, to]) belongs to the main line, so a branch
+        never takes it."""
         ids = {a["id"], b["id"]} | {t["id"] for t in leg["through"]}
         out = []
         for w in self.waypoints:
-            if w.get("stage") in ids or (w.get("leg") and list(w["leg"]) == [a["id"], b["id"]]):
+            if w.get("stage") in ids or (not leg.get("branch") and w.get("leg") and list(w["leg"]) == [leg["from"], leg["to"]]):
                 out.append(w)
         return out
 
@@ -1065,6 +1100,101 @@ def place_markers(inf, leg, res, a, b, regions_by_id):
     return out
 
 
+def march_runs(inf, leg, a, b, via_pts, log, diag, res):
+    """The four runs of a march, with and without the roads and the reconstructions,
+    their diagnostics written into diag; the drawn points (the run with both), or None
+    where no land path exists (diag says so, and the caller draws the chord)."""
+    runs = {}
+    info = None
+    chord_km = haversine_km(a["lon"], a["lat"], b["lon"], b["lat"])
+    for roads_on, recon_on in ((True, True), (False, True), (True, False), (False, False)):
+        r, inf_ = inf.march(leg, a, b, via_pts, roads_on, recon_on, log)
+        runs[(roads_on, recon_on)] = r
+        if roads_on and recon_on:
+            info = inf_
+    win = info["win"]
+    diag.update({"window_cells": [win.w, win.h], "resolution_arcsec": round(win.cell * 3600, 1), "neighbours": info["nbrs"],
+                 "constraints_applied": info["applied"], "constraints_dropped": info["dropped"]})
+    if info["snapped"]:
+        diag["endpoint_snapped_km"] = info["snapped"]
+    diag["reconstruction_waypoints"] = info.get("considered", [])
+    diag["reconstruction_waypoints_used"] = sum(1 for x in info.get("considered", []) if x["in_window"])
+    main_run = runs[(True, True)]
+    if main_run is None:
+        diag["unroutable"] = True
+        diag["note"] = "no land path between the stages within the window and the constraints: the chord is drawn, never a sea path" + (": " + "; ".join(log) if log else "")
+        diag["path_km"] = round(chord_km, 1)
+        return None
+    pts = simplify(main_run["lonlat"], a, b, inf.terrain)
+    res["entries"] = info["regions"]
+    km_with = polyline_km(pts)
+    diag.update({"path_km": round(km_with, 1), "detour": round(km_with / chord_km, 2) if chord_km else None,
+                 "hours": round(main_run["hours"], 1), "road_share": round(main_run["road_share"], 2)})
+    if main_run["recon_share"] is not None:
+        diag["reconstruction_share"] = round(main_run["recon_share"], 2)
+    comp = {}
+    for key, label in (((False, True), "no_roads"), ((True, False), "no_reconstructions"), ((False, False), "neither")):
+        other = runs[key]
+        if other is None:
+            comp[label] = {"unreachable": True}
+            continue
+        mx, mean = path_separation(main_run["lonlat"], other["lonlat"])
+        comp[label] = {"path_km": round(polyline_km(simplify(other["lonlat"], a, b, inf.terrain)), 1), "hours": round(other["hours"], 1),
+                       "moved_max_km": mx, "moved_mean_km": mean, "moved": bool(mx is not None and mx > MOVED_KM)}
+    diag["runs"] = comp
+    diag["moved_by_roads"] = comp["no_roads"].get("moved", False)
+    diag["moved_by_reconstructions"] = comp["no_reconstructions"].get("moved", False) if info.get("waypoints") else None
+    if log:
+        diag["log"] = list(log)
+    return pts
+
+
+def run_branch(inf, br, by_id):
+    """One branch, run as a leg is: a march four times, a sail as the water path."""
+    t0 = time.time()
+    a, b = by_id[br["from"]], by_id[br["to"]]
+    log = []
+    chord_km = haversine_km(a["lon"], a["lat"], b["lon"], b["lat"])
+    chord_pts = [[round(a["lon"], 4), round(a["lat"], 4)], [round(b["lon"], 4), round(b["lat"], 4)]]
+    leg = {"from": br["from"], "to": br["to"], "through": br["through"], "constraints": br["constraints"], "branch": True}
+    res = {k: br[k] for k in ("id", "case", "name", "unit", "who", "mode", "from", "to", "from_seq", "to_seq", "legs")}
+    diag = {"chord_km": round(chord_km, 1)}
+    if br["mode"] == "march":
+        pts = march_runs(inf, leg, a, b, [], log, diag, res)
+        res["points"] = pts if pts is not None else chord_pts
+        res.pop("entries", None)
+    else:
+        s, applied, snapped, win = inf.sail(leg, a, b, log)
+        diag["why_sail"] = br["sail"]
+        if s is None:
+            diag["sail_unroutable"] = True
+            diag["note"] = "no water path between the harbours within the window: the chord is drawn"
+            res["points"] = chord_pts
+            diag["path_km"] = round(chord_km, 1)
+        else:
+            res["points"] = simplify(s["lonlat"], a, b)
+            diag["path_km"] = round(polyline_km(res["points"]), 1)
+            diag["sail_constraints"] = applied
+            if snapped:
+                diag["harbour_snapped_km"] = snapped
+    diag["seconds"] = round(time.time() - t0, 1)
+    res["diagnostics"] = diag
+    print(f"branch {br['case']} {br['id']} [{br['mode']}]: path {diag.get('path_km')} km, chord {diag['chord_km']} km"
+          + (" UNROUTABLE" if diag.get("unroutable") or diag.get("sail_unroutable") else "") + f", {diag['seconds']} s", file=sys.stderr)
+    return res
+
+
+def cap(s):
+    return s[0].upper() + s[1:]
+
+
+def source_label(sid):
+    """'ainsworth1844' -> 'Ainsworth 1844'."""
+    import re
+    m = re.match(r"([a-z]+)(\d{4})$", sid)
+    return f"{m.group(1).capitalize()} {m.group(2)}" if m else sid
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--legs", type=int, nargs="*", help="leg numbers to run (default all)")
@@ -1104,58 +1234,30 @@ def main():
             res["points"] = chord_pts
             diag.update({"path_km": 0.0, "zero_length": True})
         elif leg["mode"] == "march":
-            runs = {}
-            info = None
-            for roads_on, recon_on in ((True, True), (False, True), (True, False), (False, False)):
-                r, inf_ = inf.march(leg, a, b, via_pts, roads_on, recon_on, log)
-                runs[(roads_on, recon_on)] = r
-                if roads_on and recon_on:
-                    info = inf_
-            win = info["win"]
-            diag.update({"window_cells": [win.w, win.h], "resolution_arcsec": round(win.cell * 3600, 1), "neighbours": info["nbrs"],
-                         "constraints_applied": info["applied"], "constraints_dropped": info["dropped"]})
-            if info["snapped"]:
-                diag["endpoint_snapped_km"] = info["snapped"]
-            diag["reconstruction_waypoints"] = info.get("considered", [])
-            diag["reconstruction_waypoints_used"] = sum(1 for x in info.get("considered", []) if x["in_window"])
-            main_run = runs[(True, True)]
-            if main_run is None:
-                diag["unroutable"] = True
-                diag["note"] = "no land path between the stages within the window and the constraints: the chord is drawn, never a sea path" + (": " + "; ".join(log) if log else "")
-                res["points"] = chord_pts
-                diag["path_km"] = round(chord_km, 1)
-            else:
-                res["points"] = simplify(main_run["lonlat"], a, b, inf.terrain)
-                res["entries"] = info["regions"]
-                km_with = polyline_km(res["points"])
-                diag.update({"path_km": round(km_with, 1), "detour": round(km_with / chord_km, 2) if chord_km else None,
-                             "hours": round(main_run["hours"], 1), "road_share": round(main_run["road_share"], 2)})
-                if main_run["recon_share"] is not None:
-                    diag["reconstruction_share"] = round(main_run["recon_share"], 2)
-                comp = {}
-                for key, label in (((False, True), "no_roads"), ((True, False), "no_reconstructions"), ((False, False), "neither")):
-                    other = runs[key]
-                    if other is None:
-                        comp[label] = {"unreachable": True}
-                        continue
-                    mx, mean = path_separation(main_run["lonlat"], other["lonlat"])
-                    comp[label] = {"path_km": round(polyline_km(simplify(other["lonlat"], a, b, inf.terrain)), 1), "hours": round(other["hours"], 1),
-                                   "moved_max_km": mx, "moved_mean_km": mean, "moved": bool(mx is not None and mx > MOVED_KM)}
-                diag["runs"] = comp
-                diag["moved_by_roads"] = comp["no_roads"].get("moved", False)
-                diag["moved_by_reconstructions"] = comp["no_reconstructions"].get("moved", False) if info.get("waypoints") else None
-                if log:
-                    diag["log"] = log
-            # a detachment's voyage, drawn thin
-            if leg.get("also_by_sea"):
-                s, applied, snapped, swin = inf.sail(leg, a, b, [])
-                if s is not None:
-                    res["also_by_sea_points"] = simplify(s["lonlat"], a, b)
-                    diag["also_by_sea_km"] = round(polyline_km(res["also_by_sea_points"]), 1)
-                    if snapped:
-                        diag["harbour_snapped_km"] = snapped
+            a_march = a
+            voyage_pts = None
+            if leg.get("voyage"):
+                # by ship to the landing first, then on foot from it
+                v = leg["voyage"]
+                a_march = {"id": "landing", "name": v["identification"], "lon": v["lon"], "lat": v["lat"],
+                           "feature_type": "landing", "coord_confidence": "medium"}
+                sv, _, snapped_v, _ = inf.sail({"constraints": []}, a, a_march, log)
+                if sv is None:
+                    voyage_pts = [chord_pts[0], [round(v["lon"], 4), round(v["lat"], 4)]]
+                    diag["voyage_note"] = "no water path to the landing: the chord is drawn"
                 else:
-                    diag["also_by_sea_note"] = "no water path found for the detachment's voyage"
+                    voyage_pts = simplify(sv["lonlat"], a, a_march)
+                    if snapped_v:
+                        diag["voyage_harbour_snapped_km"] = snapped_v
+                diag["voyage_km"] = round(polyline_km(voyage_pts), 1)
+                diag["landing"] = {"identification": v["identification"], "source": v["source"], "page": v["page"]}
+            pts_m = march_runs(inf, leg, a_march, b, via_pts, log, diag, res)
+            res["points"] = pts_m if pts_m is not None else [[round(a_march["lon"], 4), round(a_march["lat"], 4)], chord_pts[1]]
+            if voyage_pts:
+                res["landing_vertex"] = len(voyage_pts) - 1
+                res["points"] = voyage_pts + res["points"][1:]
+                diag["path_km"] = round(polyline_km(res["points"]), 1)
+                diag["detour"] = round(diag["path_km"] / chord_km, 2) if chord_km else None
         else:   # sail
             s, applied, snapped, win = inf.sail(leg, a, b, log)
             diag["why_sail"] = leg["sail"]
@@ -1182,6 +1284,13 @@ def main():
               + (f", roads moved {mv['no_roads'].get('moved_max_km')} km, reconstructions moved {mv['no_reconstructions'].get('moved_max_km')} km" if mv else "")
               + (" UNROUTABLE" if diag.get("unroutable") or diag.get("sail_unroutable") else "")
               + f", {diag['seconds']} s", file=sys.stderr)
+
+    # the branches (Wave 10, Phase 5): every other body that went its own way
+    out_branches = []
+    for br in legs_doc.get("branches", []):
+        if args.legs and not set(br["legs"]) & set(args.legs):
+            continue
+        out_branches.append(run_branch(inf, br, by_id))
 
     # the markers: one per stage, region markers on the line
     stages_all = common.route_of(ctx.places["places"])
@@ -1302,6 +1411,9 @@ def main():
             why.append(f"{f['km_per_parasang']} km a parasang over stages {f['span'][0]}-{f['span'][1]} disagrees with the text's {f['parasangs']} parasangs")
         if d.get("unroutable") or d.get("sail_unroutable"):
             why.append("no path was found and the chord is drawn")
+        if leg.get("voyage"):
+            v = leg["voyage"]
+            why.append(f"the text does not name the landing; {source_label(v['source'])}'s reading (p. {v['page']}), {v['identification']}, is drawn")
         if why:
             l["confidence"] = "uncertain"
             l["why_uncertain"] = "; ".join(why)
@@ -1318,6 +1430,43 @@ def main():
             l["sentence"] = "Inferred from the terrain" + (" and the reconstructions" if d.get("reconstruction_waypoints_used") else "") + "; uncertain because " + l["why_uncertain"] + "."
         else:
             l["sentence"] = "Inferred from the terrain" + (" and the reconstructions" if d.get("reconstruction_waypoints_used") else "") + "; the least-cost path meets no contradiction in the text."
+    # the branches' confidence and sentence, on the legs' rules; a branch whose way the
+    # text does not give at all says so and is uncertain whatever the search found
+    branches_by_id = {b["id"]: b for b in legs_doc.get("branches", [])}
+    b_counts = {"attested": 0, "inferred": 0, "uncertain": 0}
+    for ob in out_branches:
+        br = branches_by_id[ob["id"]]
+        d = ob["diagnostics"]
+        why = []
+        lows = [x for x in (br["from"], br["to"]) if by_id[x]["coord_confidence"] in UNCERTAIN_CONFIDENCE]
+        if lows:
+            why.append("the position of " + " and ".join(by_id[x]["name"] for x in lows) + " is reconstructed (low confidence)")
+        if d.get("unroutable") or d.get("sail_unroutable"):
+            why.append("no path was found and the chord is drawn")
+        if br.get("why_uncertain"):
+            why.append(br["why_uncertain"])
+        how = "by sea" if br["mode"] == "sail" else "by land"
+        if why:
+            ob["confidence"] = "uncertain"
+            ob["why_uncertain"] = "; ".join(why)
+            ob["sentence"] = f"{cap(br['name'])} went {how}; uncertain because {ob['why_uncertain']}."
+        elif br.get("attested") is not None:
+            ob["confidence"] = "attested"
+            ob["attested_by"] = br["clues"][br["attested"]]
+            ob["sentence"] = f"{cap(br['name'])} went {how}; the text gives the way: {ob['attested_by']['text']} ({ob['attested_by']['ref']})."
+        else:
+            ob["confidence"] = "inferred"
+            way = (f"the shortest water path, by ship as the text says ({br['sail']['ref']})" if br["mode"] == "sail"
+                   else "inferred from the terrain" + (" and the reconstructions" if d.get("reconstruction_waypoints_used") else ""))
+            ob["sentence"] = f"{cap(br['name'])} went {how}: {way}."
+        b_counts[ob["confidence"]] += 1
+    # the legs a branch spans are divided, and their sentence names the other bodies
+    for l in out_legs:
+        others = [ob for ob in out_branches if l["n"] in ob["legs"]]
+        if others:
+            l["divided"] = [ob["id"] for ob in others]
+            l["sentence"] += " The army was divided here: " + "; ".join(
+                f"{ob['name']} went {'by sea' if ob['mode'] == 'sail' else 'by land'} (the thin line)" for ob in others) + "."
     land = [l for l in out_legs if l["mode"] == "march" and "runs" in l["diagnostics"]]
     moved_roads = sum(1 for l in land if l["diagnostics"]["moved_by_roads"])
     with_recon = [l for l in land if l["diagnostics"].get("moved_by_reconstructions") is not None]
@@ -1385,7 +1534,9 @@ def main():
             "counts": {"legs": len(out_legs), "stages": len(stage_marks),
                        "stages_by_kind": {k: sum(1 for m in stage_marks if m["kind"] == k) for k in ("point", "region")},
                        "by_confidence": counts, "by_mode": {m: sum(1 for l in out_legs if l["mode"] == m) for m in ("march", "sail")},
-                       "with_detachment_by_sea": sum(1 for l in out_legs if l.get("also_by_sea_points")),
+                       "with_voyage": sum(1 for l in out_legs if l.get("landing_vertex") is not None),
+                       "branches": len(out_branches), "branches_by_mode": {m: sum(1 for b in out_branches if b["mode"] == m) for m in ("march", "sail")},
+                       "branches_by_confidence": b_counts, "divided_legs": sum(1 for l in out_legs if l.get("divided")),
                        "land_legs_compared": len(land), "moved_by_roads": moved_roads,
                        "land_legs_with_waypoints": len(with_recon), "moved_by_reconstructions": moved_recon,
                        "waypoints_considered": sum(len(l["diagnostics"].get("reconstruction_waypoints", [])) for l in out_legs),
@@ -1398,17 +1549,26 @@ def main():
         },
         "stages": stage_marks,
         "legs": out_legs,
+        "branches": out_branches,
     }
     # the sea rule's check: no march path touches a water cell, the segments that join a
     # snapped endpoint to its land cell excepted. A failure, not a listing.
     t = inf.terrain
     failures, grazes = [], []
+    checks = []
     for l in out_legs:
         if l["mode"] == "sail" or l["diagnostics"].get("unroutable") or l["diagnostics"].get("zero_length"):
             continue
-        pts = l["points"]
+        a, b, pts = by_id[l["from"]], by_id[l["to"]], l["points"]
+        if l.get("landing_vertex") is not None:
+            v = legs_by_n[l["n"]]["voyage"]
+            a, pts = {"lon": v["lon"], "lat": v["lat"]}, pts[l["landing_vertex"]:]
+        checks.append((f"leg {l['n']} {l['from']} -> {l['to']}", l, a, b, pts))
+    for ob in out_branches:
+        if ob["mode"] == "march" and not ob["diagnostics"].get("unroutable"):
+            checks.append((f"branch {ob['id']} {ob['from']} -> {ob['to']}", ob, by_id[ob["from"]], by_id[ob["to"]], ob["points"]))
+    for name, l, a, b, pts in checks:
         snap = l["diagnostics"].get("endpoint_snapped_km", {})
-        a, b = by_id[l["from"]], by_id[l["to"]]
         def skip(x, y):
             return (("from" in snap and haversine_km(x, y, a["lon"], a["lat"]) <= snap["from"] + 0.5)
                     or ("to" in snap and haversine_km(x, y, b["lon"], b["lat"]) <= snap["to"] + 0.5))
@@ -1419,9 +1579,9 @@ def main():
             if longest >= 2:
                 crossings += 1
         if grazes_leg:
-            grazes.append({"leg": l["n"], "grazed_corners": grazes_leg})
+            grazes.append({"leg": l.get("n", l.get("id")), "grazed_corners": grazes_leg})
         if crossings:
-            failures.append(f"leg {l['n']} {l['from']} -> {l['to']}: {crossings} segment(s) cross water")
+            failures.append(f"{name}: {crossings} segment(s) cross water")
     doc["meta"]["water_check"] = {"rule": f"every {int(WATER_STEP_KM * 1000)} m along every march path sampled against the mask, the joins to a snapped endpoint excepted; "
                                           "two consecutive samples on water are a crossing and fail the run; a single sample is the corner of a water cell grazed by a diagonal step between two land cells, counted here",
                                   "failures": failures, "grazed_corners": grazes}
@@ -1434,7 +1594,7 @@ def main():
     c = doc["meta"]["counts"]
     print(f"wrote {args.out}: {c['legs']} legs, {c['by_confidence']}, roads moved {c['moved_by_roads']} of {c['land_legs_compared']}, "
           f"reconstructions moved {c['moved_by_reconstructions']} of {c['land_legs_with_waypoints']}, {c['parasang_figures_flagged']} of {c['parasang_figures']} parasang figures flagged, "
-          f"unroutable {c['unroutable']}, {elapsed / 60:.1f} min", file=sys.stderr)
+          f"unroutable {c['unroutable']}, {c['branches']} branches {c['branches_by_confidence']}, {elapsed / 60:.1f} min", file=sys.stderr)
     if failures:
         raise SystemExit(f"{len(failures)} march path(s) touch water; the sea rule forbids it")
     return 0

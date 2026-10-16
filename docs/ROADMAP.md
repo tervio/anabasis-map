@@ -817,6 +817,11 @@ units. The provenance page lists the branches under their legs. Docs: `docs/DATA
 the main-line rule), `CLAUDE.md` (the sea rule rewritten for branches), `README.md`.
 Done means: every case of Phase 4 drawn on both maps, no march branch on water, the
 inference deterministic twice, `also_by_sea` gone from the data and the code.
+*At the checkpoint (2026-10-16) the owner approved D1 to D4, no borderline case as a
+branch, and ruled that the body Xenophon was with is the main line in the way it is
+drawn: so leg 55 became his voyage and inland march, with the landing argued from
+Ainsworth, and the branches are drawn thin; the main line's divided stretches keep the
+main style rather than a doubled one (`docs/DECISIONS.md`).*
 
 **Phase 6: provenance cards for the legs.** Specification: the to-do item, applied to
 the leg schema as it stands after Phase 5. `build_provenance.py`'s `march_section()`

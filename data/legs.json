@@ -9,12 +9,14 @@
       "march": "the body whose line is drawn marched between the two stages; the path never touches water",
       "sail": "that body went by ship (sail.why cited, with the passage) or no land path joins the stages (sail.why 'must have been'); the path is over water"
     },
-    "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a detachment's voyage is also_by_sea; a march path never touches water",
+    "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a march leg whose body first went by ship has a voyage to its landing, cited, the landing argued with its source; a march path never touches water",
+    "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md)",
     "constraints": {
       "bank": "the river named (a river place id of data/geo.json's named rivers) stayed on the given side of the marchers",
       "corridor": "the march followed the river named, or the coast, within max_km of it",
       "via": "the path passes the place id or [lon, lat] given",
-      "avoid": "the path keeps out of the polygon or the area id given"
+      "avoid": "the path keeps out of the polygon or the area id given, or out of a disc of radius_km around the place id given (around)",
+      "inland": "the march kept away from the coast: no cell nearer the sea than min_km, except within ends_km of either end"
     },
     "extents": {
       "polygon": "the region's polygon in data/areas.json, where one exists and the text does not contradict it",
@@ -59,11 +61,16 @@
         "cited": 6,
         "must have been": 0
       },
-      "also_by_sea": 3,
+      "with_voyage": 1,
+      "branches": 5,
+      "branches_by_mode": {
+        "march": 2,
+        "sail": 3
+      },
       "zero_length": 2,
-      "clues": 139,
-      "constraints": 30,
-      "attested": 30
+      "clues": 140,
+      "constraints": 29,
+      "attested": 29
     }
   },
   "legs": [
@@ -599,15 +606,13 @@
         {
           "text": "down through the plain, four stages, twenty-five parasangs, to Tarsus; the Cydnus through the city",
           "ref": "1.2.21"
-        },
-        {
-          "text": "two companies of Menon's division lost crossing the mountains into the plain",
-          "ref": "1.2.21"
         }
       ],
       "constraints": [],
       "attested": null,
-      "notes": [],
+      "notes": [
+        "Menon's division came to Tarsus by another road: branch D1, menon-into-cilicia."
+      ],
       "halt_ref": "1.3.1"
     },
     {
@@ -2671,11 +2676,7 @@
         "A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing.",
         "The three days are counted from Trapezus, where the ships also left; the Drilae were a sortie from the city and back."
       ],
-      "halt_ref": "5.3.1",
-      "also_by_sea": {
-        "who": "the sick, those over forty, the women and children and the baggage, under Philesius and Sophaenetus",
-        "ref": "5.3.1"
-      }
+      "halt_ref": "5.3.1"
     },
     {
       "n": 50,
@@ -2815,11 +2816,7 @@
       "notes": [
         "The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."
       ],
-      "halt_ref": "5.5.2",
-      "also_by_sea": {
-        "who": "the same part of the army as before, by ship from Cerasus",
-        "ref": "5.4.1"
-      }
+      "halt_ref": "5.5.2"
     },
     {
       "n": 51,
@@ -3024,7 +3021,7 @@
         "6.2.16",
         "6.4.1",
         "6.3.10",
-        "6.3.1"
+        "6.3.23"
       ],
       "halt_days": 0,
       "clues": [
@@ -3037,35 +3034,50 @@
           "ref": "6.4.1"
         },
         {
-          "text": "Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll",
+          "text": "Xenophon's division takes ship at Heraclea, lands on the confines of Thrace and the Heracleotid and pushes through the heart of the country",
+          "ref": "6.2.16"
+        },
+        {
+          "text": "Xenophon advances through the heart of the country, his cavalry in front, and hears from old men on the road that the Arcadians are besieged on a knoll",
           "ref": "6.3.10"
         },
         {
-          "text": "the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea",
-          "ref": "6.3.1"
+          "text": "a long step back to Heraclea, a long leap across to Chrysopolis; the shortest road is to Calpe Haven",
+          "ref": "6.3.10"
+        },
+        {
+          "text": "Xenophon's men come on the Arcadians' track along the road to Calpe and reach the haven",
+          "ref": "6.3.23"
         }
       ],
       "constraints": [
         {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 30,
-          "clue": 0,
-          "ref": "6.2.16"
-        },
-        {
-          "kind": "corridor",
-          "coast": true,
-          "max_km": 25,
-          "clue": 2,
+          "kind": "inland",
+          "min_km": 15,
+          "ends_km": 15,
+          "clue": 3,
           "ref": "6.3.10"
         }
       ],
-      "attested": 2,
-      "notes": [],
-      "also_by_sea": {
-        "who": "the Arcadians and Achaeans, by ship from Heraclea straight to Calpe Haven; Xenophon's own division by ship to the border of Thrace and the Heracleotid, then overland",
-        "ref": "6.2.16"
+      "attested": null,
+      "notes": [
+        "The line is Xenophon's own division's (the owner's rule, 2026-10-16): by ship to the confines of Thrace and the Heracleotid, then through the heart of the country. The Arcadians' voyage and Cheirisophus' march along the seaboard are branches D4.",
+        "The inland constraint reads 'the heart of the country' as at least 15 km from the sea, the first and last 15 km from the landing and Calpe excepted; Ainsworth's plain of Prusa ad Hypium lies about 20 km inland."
+      ],
+      "voyage": {
+        "why": "cited",
+        "ref": "6.2.16",
+        "lat": 41.11787,
+        "lon": 31.29989,
+        "what": "the landing on the confines of Thrace and the Heracleotid",
+        "identification": "the river of Alabli, the ancient Elaeus",
+        "source": "ainsworth1844",
+        "page": "217",
+        "coord_method": {
+          "method": "gazetteer",
+          "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"
+        },
+        "note": "The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 pp. 260-265 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios."
       }
     },
     {
@@ -3692,6 +3704,294 @@
       "attested": null,
       "notes": [
         "In the text Apollonia sends troops to the tower; the army does not go there, and after the raid it returned to Pergamum (7.8.23). The dataset's sequence ends here and the leg is drawn as such."
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "menon-into-cilicia",
+      "case": "D1",
+      "name": "Menon's division",
+      "unit": "Menon's division, escorting the Cilician queen",
+      "who": "Menon the Thessalian",
+      "size": "1,000 hoplites and 500 peltasts when they joined at Colossae (1.2.6); two companies, a hundred hoplites, lost on the way (1.2.21)",
+      "mode": "march",
+      "from": "iconium",
+      "to": "tarsus",
+      "from_seq": 10,
+      "to_seq": 16,
+      "legs": [
+        10,
+        11,
+        12
+      ],
+      "through": [
+        {
+          "id": "lycaonia",
+          "seq": 11,
+          "extent": {
+            "kind": "argued",
+            "shape": "disc",
+            "radius_km": 40,
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: Iconium is the last city of Phrygia and the five stages beyond it are through Lycaonia, so the region begins east of Konya and is crossed on the way to Cappadocia and Dana (Tyana)",
+              "the Anatolia map's LYCAONIA label lies 80 km from the dataset's label (data/areas.json meta.fits.anatolia); no open-licence map bounds the region"
+            ],
+            "refs": [
+              "1.2.15",
+              "1.2.15"
+            ]
+          },
+          "note": "No polygon exists; the extent is a disc of 40 km about the label on the Konya plateau, which the direct road from Iconium to Dana crosses."
+        }
+      ],
+      "clues": [
+        {
+          "text": "after the five stages through Lycaonia, Cyrus sends the Cilician queen home by the quickest route with Menon and his soldiers as escort",
+          "ref": "1.2.15"
+        },
+        {
+          "text": "Syennesis leaves the pass, Menon's army being already in Cilicia on his side of the mountains",
+          "ref": "1.2.21"
+        },
+        {
+          "text": "Epyaxa reaches Tarsus five days before Cyrus",
+          "ref": "1.2.21"
+        },
+        {
+          "text": "two companies of Menon's division lost crossing the mountains into the plain",
+          "ref": "1.2.21"
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "avoid",
+          "around": "cilician_gates",
+          "radius_km": 15,
+          "clue": 1,
+          "ref": "1.2.21"
+        }
+      ],
+      "attested": null,
+      "refs": [
+        "1.2.15",
+        "1.2.21"
+      ],
+      "notes": [
+        "Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gulek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gulek pass to Menon and Cyrus a pass near Tyana."
+      ],
+      "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took"
+    },
+    {
+      "id": "sea-party-to-cerasus",
+      "case": "D2",
+      "name": "the sea party",
+      "unit": "the sick, the men over forty, the boys and women and the spare baggage",
+      "who": "Philesius and Sophaenetus, the two eldest generals",
+      "size": "not given",
+      "mode": "sail",
+      "from": "trapezus",
+      "to": "cerasus",
+      "from_seq": 64,
+      "to_seq": 66,
+      "legs": [
+        49
+      ],
+      "through": [],
+      "clues": [
+        {
+          "text": "the sick, those over forty, the women and children and the spare baggage go on board under the two eldest generals; the rest march by the road",
+          "ref": "5.3.1"
+        },
+        {
+          "text": "from Cerasus the same part of the army goes on by sea, so the sea party was at Cerasus",
+          "ref": "5.4.1"
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 15,
+          "clue": 0,
+          "ref": "5.3.1"
+        }
+      ],
+      "attested": null,
+      "refs": [
+        "5.3.1",
+        "5.4.1"
+      ],
+      "notes": [
+        "The landing is not narrated; the sea party is at Cerasus when the march goes on (5.4.1). Drawn as the shortest water path kept near the coast."
+      ],
+      "sail": {
+        "why": "cited",
+        "ref": "5.3.1"
+      }
+    },
+    {
+      "id": "sea-party-to-cotyora",
+      "case": "D3",
+      "name": "the sea party",
+      "unit": "the same part of the army as from Trapezus: the sick, the men over forty, the boys and women and the baggage",
+      "who": "not named; by implication Philesius and Sophaenetus (5.3.1)",
+      "size": "not given",
+      "mode": "sail",
+      "from": "cerasus",
+      "to": "cotyora",
+      "from_seq": 66,
+      "to_seq": 69,
+      "legs": [
+        50
+      ],
+      "through": [],
+      "clues": [
+        {
+          "text": "from Cerasus the same part of the army as before goes by sea, the rest by land",
+          "ref": "5.4.1"
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 15,
+          "clue": 0,
+          "ref": "5.4.1"
+        }
+      ],
+      "attested": null,
+      "refs": [
+        "5.4.1"
+      ],
+      "notes": [
+        "When the ships reached Cotyora is not said; the sick were quartered there when the Sinopean envoys came. Drawn as the shortest water path kept near the coast."
+      ],
+      "sail": {
+        "why": "cited",
+        "ref": "5.4.1"
+      }
+    },
+    {
+      "id": "arcadians-to-calpe",
+      "case": "D4",
+      "name": "the Arcadians and Achaeans",
+      "unit": "the Arcadians and Achaeans",
+      "who": "ten generals of their own choosing; Callimachus the Parrhasian and Lycon the Achaean led the secession",
+      "size": "over 4,500 men, all heavy infantry (6.2.16)",
+      "mode": "sail",
+      "from": "acherusian_chersonese",
+      "to": "calpe",
+      "from_seq": 73,
+      "to_seq": 75,
+      "legs": [
+        55
+      ],
+      "through": [],
+      "clues": [
+        {
+          "text": "the Arcadians and Achaeans, with vessels bargained from the Heracleots, sail first, meaning to fall on the Bithynians unawares",
+          "ref": "6.2.16"
+        },
+        {
+          "text": "they land at Calpe Haven by night and strike the villages thirty furlongs from the sea",
+          "ref": "6.3.1"
+        },
+        {
+          "text": "the army in three divisions: the Arcadians and Achaeans over 4,500 heavy infantry",
+          "ref": "6.2.10"
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 15,
+          "clue": 0,
+          "ref": "6.2.16"
+        }
+      ],
+      "attested": null,
+      "refs": [
+        "6.2.16",
+        "6.3.1",
+        "6.2.10"
+      ],
+      "notes": [
+        "Their raid inland from Calpe and the siege on the knoll are a sortie out of Calpe and back (D21), not part of the branch, which ends at the landing."
+      ],
+      "sail": {
+        "why": "cited",
+        "ref": "6.2.16"
+      }
+    },
+    {
+      "id": "cheirisophus-to-calpe",
+      "case": "D4",
+      "name": "Cheirisophus' division",
+      "unit": "Cheirisophus' division: his heavy infantry and Clearchus' Thracian peltasts",
+      "who": "Cheirisophus, who left it to Neon the Asinaean",
+      "size": "1,400 heavy infantry and 700 peltasts (6.2.16)",
+      "mode": "march",
+      "from": "acherusian_chersonese",
+      "to": "calpe",
+      "from_seq": 73,
+      "to_seq": 75,
+      "legs": [
+        55
+      ],
+      "through": [
+        {
+          "id": "bithynian_thrace",
+          "seq": 74,
+          "extent": {
+            "kind": "argued",
+            "shape": "corridor",
+            "coast": true,
+            "max_km": 30,
+            "between": [
+              "acherusian_chersonese",
+              "calpe"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in, and Cheirisophus marched through it along the seaboard to Calpe"
+            ],
+            "refs": [
+              "6.4.1"
+            ]
+          },
+          "note": "No polygon exists (the Hellespontine satrapy is not the people). The coast corridor from Heraclea to Calpe, within 30 km of the sea, which is the Thrace the text describes."
+        }
+      ],
+      "clues": [
+        {
+          "text": "Cheirisophus sets off straight from Heraclea by land through the country; once in Thrace he keeps to the seaboard, his health failing",
+          "ref": "6.2.16"
+        },
+        {
+          "text": "Cheirisophus marches along the seaboard and reaches Calpe Haven without check",
+          "ref": "6.3.10"
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "corridor",
+          "coast": true,
+          "max_km": 25,
+          "clue": 1,
+          "ref": "6.3.10"
+        }
+      ],
+      "attested": 1,
+      "refs": [
+        "6.2.16",
+        "6.3.10"
+      ],
+      "notes": [
+        "The text does not say whether his first stretch through the Heracleotid kept to the coast; the corridor is applied to the whole way."
       ]
     }
   ]

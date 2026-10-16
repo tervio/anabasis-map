@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-10-16T10:02:27Z",
-  "seconds": 112,
+  "run": "2026-10-16T14:17:43Z",
+  "seconds": 71,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -102,10 +102,10 @@
   },
   "stages_rule": "stages[] has one marker per stage: a point stage its coordinate; a region stage the midpoint of the path's run inside its extent after the previous marker (the entry point when the run is the whole leg), a vertex of its leg's points; an excursion the point of the line nearest its label; an unknown extent midway between its neighbours; km_from_previous along the drawn line",
   "versions": {
-   "python": "3.11.17",
-   "numpy": "2.4.6",
-   "scipy": "1.17.1",
-   "tifffile": "2026.3.3",
+   "python": "3.12.3",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "tifffile": "2026.9.20",
    "shapely": "2.1.2",
    "pillow": "12.3.0"
   },
@@ -117,19 +117,30 @@
     "region": 23
    },
    "by_confidence": {
-    "attested": 14,
+    "attested": 13,
     "inferred": 11,
-    "uncertain": 48
+    "uncertain": 49
    },
    "by_mode": {
     "march": 67,
     "sail": 6
    },
-   "with_detachment_by_sea": 3,
+   "with_voyage": 1,
+   "branches": 5,
+   "branches_by_mode": {
+    "march": 2,
+    "sail": 3
+   },
+   "branches_by_confidence": {
+    "attested": 1,
+    "inferred": 3,
+    "uncertain": 1
+   },
+   "divided_legs": 6,
    "land_legs_compared": 65,
-   "moved_by_roads": 26,
+   "moved_by_roads": 25,
    "land_legs_with_waypoints": 53,
-   "moved_by_reconstructions": 11,
+   "moved_by_reconstructions": 12,
    "waypoints_considered": 174,
    "waypoints_in_a_window": 142,
    "legs_with_a_waypoint_in_window": 53,
@@ -144,7 +155,7 @@
     "selymbria": 0.84,
     "antandrus": 4.48
    },
-   "path_km_total": 5189.8,
+   "path_km_total": 5215.9,
    "chord_km_total": 4732.7
   },
   "water_check": {
@@ -1141,8 +1152,8 @@
    ],
    "leg": 56,
    "vertex": 0,
-   "km_along": 4387.1,
-   "km_from_previous": 116.1
+   "km_along": 4413.2,
+   "km_from_previous": 142.2
   },
   {
    "sequence": 76,
@@ -1154,7 +1165,7 @@
    ],
    "leg": 57,
    "vertex": 0,
-   "km_along": 4494.5,
+   "km_along": 4520.5,
    "km_from_previous": 107.3
   },
   {
@@ -1167,7 +1178,7 @@
    ],
    "leg": 58,
    "vertex": 0,
-   "km_along": 4498.3,
+   "km_along": 4524.3,
    "km_from_previous": 3.8
   },
   {
@@ -1180,7 +1191,7 @@
    ],
    "leg": 59,
    "vertex": 0,
-   "km_along": 4559.8,
+   "km_along": 4585.8,
    "km_from_previous": 61.5
   },
   {
@@ -1193,7 +1204,7 @@
    ],
    "leg": 60,
    "vertex": 0,
-   "km_along": 4613.6,
+   "km_along": 4639.6,
    "km_from_previous": 53.8
   },
   {
@@ -1206,7 +1217,7 @@
     28.0896,
     41.4828
    ],
-   "km_along": 4672.7,
+   "km_along": 4698.7,
    "km_from_previous": 59.1
   },
   {
@@ -1220,7 +1231,7 @@
     41.5205
    ],
    "note": "the extent is unknown; the marker is placed midway along the line between the neighbouring markers",
-   "km_along": 4676.8,
+   "km_along": 4702.9,
    "km_from_previous": 4.2
   },
   {
@@ -1233,7 +1244,7 @@
     28.0972,
     41.5574
    ],
-   "km_along": 4681.0,
+   "km_along": 4707.1,
    "km_from_previous": 4.2
   },
   {
@@ -1246,7 +1257,7 @@
    ],
    "leg": 61,
    "vertex": 0,
-   "km_along": 4689.7,
+   "km_along": 4715.8,
    "km_from_previous": 8.6
   },
   {
@@ -1259,7 +1270,7 @@
    ],
    "leg": 62,
    "vertex": 0,
-   "km_along": 4754.7,
+   "km_along": 4780.8,
    "km_from_previous": 65.0
   },
   {
@@ -1272,7 +1283,7 @@
    ],
    "leg": 63,
    "vertex": 0,
-   "km_along": 4914.0,
+   "km_along": 4940.1,
    "km_from_previous": 159.4
   },
   {
@@ -1285,7 +1296,7 @@
     26.866,
     39.7933
    ],
-   "km_along": 4977.6,
+   "km_along": 5003.7,
    "km_from_previous": 63.6
   },
   {
@@ -1298,7 +1309,7 @@
    ],
    "leg": 64,
    "vertex": 0,
-   "km_along": 4988.4,
+   "km_along": 5014.5,
    "km_from_previous": 10.8
   },
   {
@@ -1311,7 +1322,7 @@
    ],
    "leg": 65,
    "vertex": 0,
-   "km_along": 5009.0,
+   "km_along": 5035.0,
    "km_from_previous": 20.6
   },
   {
@@ -1324,7 +1335,7 @@
    ],
    "leg": 66,
    "vertex": 0,
-   "km_along": 5025.6,
+   "km_along": 5051.7,
    "km_from_previous": 16.6
   },
   {
@@ -1337,7 +1348,7 @@
    ],
    "leg": 67,
    "vertex": 0,
-   "km_along": 5033.6,
+   "km_along": 5059.6,
    "km_from_previous": 8.0
   },
   {
@@ -1350,7 +1361,7 @@
    ],
    "leg": 68,
    "vertex": 0,
-   "km_along": 5064.8,
+   "km_along": 5090.8,
    "km_from_previous": 31.2
   },
   {
@@ -1363,7 +1374,7 @@
    ],
    "leg": 69,
    "vertex": 0,
-   "km_along": 5095.4,
+   "km_along": 5121.5,
    "km_from_previous": 30.6
   },
   {
@@ -1376,7 +1387,7 @@
    ],
    "leg": 70,
    "vertex": 0,
-   "km_along": 5106.7,
+   "km_along": 5132.7,
    "km_from_previous": 11.3
   },
   {
@@ -1389,7 +1400,7 @@
    ],
    "leg": 71,
    "vertex": 0,
-   "km_along": 5124.5,
+   "km_along": 5150.6,
    "km_from_previous": 17.8
   },
   {
@@ -1402,7 +1413,7 @@
    ],
    "leg": 72,
    "vertex": 0,
-   "km_along": 5141.7,
+   "km_along": 5167.8,
    "km_from_previous": 17.2
   },
   {
@@ -1415,7 +1426,7 @@
    ],
    "leg": 73,
    "vertex": 0,
-   "km_along": 5161.2,
+   "km_along": 5187.3,
    "km_from_previous": 19.5
   },
   {
@@ -1428,7 +1439,7 @@
    ],
    "leg": 73,
    "vertex": 6,
-   "km_along": 5190.0,
+   "km_along": 5216.1,
    "km_from_previous": 28.8
   }
  ],
@@ -1576,7 +1587,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.7,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -1739,7 +1750,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -1912,7 +1923,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -2056,7 +2067,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2180,7 +2191,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2347,7 +2358,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2512,7 +2523,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -2653,7 +2664,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2842,7 +2853,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -3129,7 +3140,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 5.3,
+    "seconds": 2.5,
     "figures": [
      {
       "span": [
@@ -3175,7 +3186,10 @@
    },
    "confidence": "uncertain",
    "why_uncertain": "2.42 km a parasang over stages 10-11 disagrees with the text's 30 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 2.42 km a parasang over stages 10-11 disagrees with the text's 30 parasangs."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 2.42 km a parasang over stages 10-11 disagrees with the text's 30 parasangs. The army was divided here: Menon's division went by land (the thin line).",
+   "divided": [
+    "menon-into-cilicia"
+   ]
   },
   {
    "n": 11,
@@ -3338,7 +3352,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -3346,7 +3360,10 @@
     "text": "the entrance into Cilicia by an exceedingly steep cart-road, impracticable against resistance",
     "ref": "1.2.21"
    },
-   "sentence": "The text gives the way: the entrance into Cilicia by an exceedingly steep cart-road, impracticable against resistance (1.2.21)."
+   "sentence": "The text gives the way: the entrance into Cilicia by an exceedingly steep cart-road, impracticable against resistance (1.2.21). The army was divided here: Menon's division went by land (the thin line).",
+   "divided": [
+    "menon-into-cilicia"
+   ]
   },
   {
    "n": 12,
@@ -3459,7 +3476,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -3489,7 +3506,10 @@
    },
    "confidence": "uncertain",
    "why_uncertain": "1.73 km a parasang over stages 14-16 disagrees with the text's 25 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 1.73 km a parasang over stages 14-16 disagrees with the text's 25 parasangs."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 1.73 km a parasang over stages 14-16 disagrees with the text's 25 parasangs. The army was divided here: Menon's division went by land (the thin line).",
+   "divided": [
+    "menon-into-cilicia"
+   ]
   },
   {
    "n": 13,
@@ -3584,7 +3604,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -3732,7 +3752,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "inferred",
@@ -3881,7 +3901,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -4038,7 +4058,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -4180,7 +4200,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -4289,7 +4309,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -4506,7 +4526,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -4663,7 +4683,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -4872,7 +4892,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -5096,7 +5116,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.6,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -5338,7 +5358,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 4.6,
+    "seconds": 3.1,
     "figures": [
      {
       "span": [
@@ -5611,7 +5631,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 16.8,
+    "seconds": 10.6,
     "figures": [
      {
       "span": [
@@ -5769,7 +5789,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 5.0,
+    "seconds": 3.2,
     "figures": [
      {
       "span": [
@@ -5895,7 +5915,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.2,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -5994,7 +6014,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -6090,7 +6110,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -6202,7 +6222,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6302,7 +6322,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -6429,7 +6449,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6533,7 +6553,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -6654,7 +6674,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.1,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -6811,7 +6831,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.8,
+    "seconds": 1.2,
     "figures": [
      {
       "span": [
@@ -6966,7 +6986,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 1.0,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -7099,7 +7119,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -7346,7 +7366,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 4.0,
+    "seconds": 2.1,
     "figures": [
      {
       "span": [
@@ -7669,7 +7689,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 2.0,
+    "seconds": 1.4,
     "figures": [
      {
       "span": [
@@ -7838,7 +7858,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -7982,7 +8002,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -8125,7 +8145,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -8264,7 +8284,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -8499,7 +8519,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 8.7,
+    "seconds": 3.6,
     "figures": [
      {
       "span": [
@@ -8740,7 +8760,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.4,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -8900,7 +8920,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -9148,7 +9168,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -9355,36 +9375,6 @@
      40.9128
     ]
    ],
-   "also_by_sea_points": [
-    [
-     39.7178,
-     41.0015
-    ],
-    [
-     39.7063,
-     41.0146
-    ],
-    [
-     39.5062,
-     41.1146
-    ],
-    [
-     38.7562,
-     41.1146
-    ],
-    [
-     38.3896,
-     40.9312
-    ],
-    [
-     38.3854,
-     40.9271
-    ],
-    [
-     38.3895,
-     40.9128
-    ]
-   ],
    "diagnostics": {
     "chord_km": 112.0,
     "stathmoi": 3,
@@ -9482,12 +9472,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "also_by_sea_km": 123.8,
-    "harbour_snapped_km": {
-     "from": 1.74,
-     "to": 1.43
-    },
-    "seconds": 2.0,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -9511,7 +9496,10 @@
     "text": "the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build",
     "ref": "5.3.1"
    },
-   "sentence": "The text gives the way: the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build (5.3.1)."
+   "sentence": "The text gives the way: the sick, those over forty, the women and children and the baggage sent by ship from Trapezus; the rest marched by the road the coast cities had been made to build (5.3.1). The army was divided here: the sea party went by sea (the thin line).",
+   "divided": [
+    "sea-party-to-cerasus"
+   ]
   },
   {
    "n": 50,
@@ -9682,32 +9670,6 @@
      40.9839
     ]
    ],
-   "also_by_sea_points": [
-    [
-     38.3895,
-     40.9128
-    ],
-    [
-     38.3854,
-     40.9271
-    ],
-    [
-     38.2438,
-     40.9979
-    ],
-    [
-     37.9188,
-     40.9979
-    ],
-    [
-     37.8938,
-     40.9854
-    ],
-    [
-     37.8764,
-     40.9839
-    ]
-   ],
    "diagnostics": {
     "chord_km": 43.8,
     "stathmoi": 10,
@@ -9817,12 +9779,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "also_by_sea_km": 47.1,
-    "harbour_snapped_km": {
-     "from": 1.43,
-     "to": 1.4
-    },
-    "seconds": 1.1,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -9856,7 +9813,10 @@
     "km_per_stathmos": 4.6
    },
    "confidence": "inferred",
-   "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
+   "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text. The army was divided here: the sea party went by sea (the thin line).",
+   "divided": [
+    "sea-party-to-cotyora"
+   ]
   },
   {
    "n": 51,
@@ -10001,7 +9961,7 @@
      749
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 4.0,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -10205,7 +10165,7 @@
      529
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 1.0,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -10268,7 +10228,7 @@
      260
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.1,
+    "seconds": 0.0,
     "figures": []
    },
    "confidence": "inferred",
@@ -10290,182 +10250,148 @@
      41.29
     ],
     [
-     31.4187,
-     41.2521
-    ],
-    [
-     31.4104,
-     41.2354
-    ],
-    [
-     31.4146,
-     41.2188
-    ],
-    [
-     31.3979,
-     41.1896
-    ],
-    [
      31.3396,
-     41.1396
+     41.2146
     ],
     [
-     31.2812,
-     41.1104
+     31.2938,
+     41.1229
     ],
     [
-     31.2604,
-     41.1063
+     31.2999,
+     41.1179
     ],
     [
-     31.2354,
-     41.0938
+     31.3021,
+     41.0729
     ],
     [
-     31.1312,
-     41.0896
+     31.3354,
+     41.0063
     ],
     [
-     31.1062,
-     41.0812
+     31.3229,
+     40.9771
     ],
     [
-     31.0646,
-     41.0812
+     31.2646,
+     40.9479
+    ],
+    [
+     31.2104,
+     40.9312
+    ],
+    [
+     31.1938,
+     40.9354
+    ],
+    [
+     31.1146,
+     40.9021
+    ],
+    [
+     31.0896,
+     40.9021
     ],
     [
      31.0354,
-     41.0729
-    ],
-    [
-     30.9688,
-     41.0729
+     40.8854
     ],
     [
      30.9604,
-     41.0771
+     40.8854
     ],
     [
-     30.9521,
-     41.0729
+     30.9438,
+     40.8938
     ],
     [
-     30.8604,
-     41.0729
+     30.9021,
+     40.8979
     ],
     [
-     30.8271,
-     41.0812
+     30.8854,
+     40.9062
     ],
     [
-     30.7562,
-     41.0854
+     30.8729,
+     40.9021
     ],
     [
-     30.6479,
-     41.1313
+     30.8062,
+     40.9146
     ],
     [
-     30.6438,
-     41.1313
+     30.7896,
+     40.9062
     ],
     [
-     30.6396,
-     41.1313
+     30.7729,
+     40.9062
     ],
     [
-     30.6354,
-     41.1313
+     30.7479,
+     40.9146
     ],
     [
-     30.6312,
-     41.1313
+     30.7063,
+     40.9396
     ],
     [
-     30.6229,
-     41.1354
+     30.5688,
+     40.9854
     ],
     [
-     30.5437,
-     41.1354
+     30.4938,
+     40.9854
     ],
     [
-     30.4854,
-     41.1479
+     30.4812,
+     40.9896
     ],
     [
-     30.3396,
-     41.1479
+     30.3813,
+     41.0396
     ],
     [
-     30.3313,
-     41.1437
+     30.3688,
+     41.0396
     ],
     [
-     30.2562,
-     41.1396
-    ],
-    [
-     30.2396,
-     41.1313
+     30.3521,
+     41.0479
     ],
     [
      30.2333,
      41.1333
     ]
    ],
-   "also_by_sea_points": [
-    [
-     31.42,
-     41.29
-    ],
-    [
-     31.4104,
-     41.2854
-    ],
-    [
-     30.4146,
-     41.2854
-    ],
-    [
-     30.2396,
-     41.1979
-    ],
-    [
-     30.2146,
-     41.1687
-    ],
-    [
-     30.2333,
-     41.1333
-    ]
-   ],
+   "landing_vertex": 3,
    "diagnostics": {
     "chord_km": 100.8,
     "stathmoi": null,
     "parasangs": null,
+    "voyage_harbour_snapped_km": {
+     "from": 0.84,
+     "to": 0.58
+    },
+    "voyage_km": 22.4,
+    "landing": {
+     "identification": "the river of Alabli, the ancient Elaeus",
+     "source": "ainsworth1844",
+     "page": "217"
+    },
     "window_cells": [
-     513,
-     168
+     462,
+     134
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
     "constraints_applied": [
-     "corridor: within 30 km of the coast",
-     "corridor: within 25 km of the coast"
+     "inland: at least 15 km from the sea, except within 15 km of either end"
     ],
     "constraints_dropped": [],
     "reconstruction_waypoints": [
-     {
-      "source": "ainsworth1844",
-      "what": "the Acherusian Chersonese",
-      "identification": "the peninsula north of Eregli (Baba Burnu)",
-      "stage": "acherusian_chersonese",
-      "page": "215",
-      "in_window": true,
-      "km_from_nearest_endpoint": 3.1,
-      "km_from_our_point": 3.1
-     },
      {
       "source": "ainsworth1844",
       "what": "Calpe Haven",
@@ -10475,6 +10401,16 @@
       "in_window": true,
       "km_from_nearest_endpoint": 3.3,
       "km_from_our_point": 3.3
+     },
+     {
+      "source": "ainsworth1844",
+      "what": "the plain Xenophon's division crossed on its way through the heart of the country",
+      "identification": "the plain of Prusa ad Hypium, now Duzce",
+      "stage": null,
+      "page": "217",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.2,
+      "km_from_our_point": null
      },
      {
       "source": "rennell1816",
@@ -10488,50 +10424,46 @@
      }
     ],
     "reconstruction_waypoints_used": 3,
-    "path_km": 116.1,
-    "detour": 1.15,
-    "hours": 21.9,
-    "road_share": 0.8,
-    "reconstruction_share": 0.0,
+    "path_km": 142.2,
+    "detour": 1.41,
+    "hours": 29.4,
+    "road_share": 0.03,
+    "reconstruction_share": 0.06,
     "runs": {
      "no_roads": {
-      "path_km": 115.0,
-      "hours": 24.3,
-      "moved_max_km": 1.86,
-      "moved_mean_km": 0.65,
-      "moved": true
-     },
-     "no_reconstructions": {
-      "path_km": 116.1,
-      "hours": 21.9,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
+      "path_km": 119.9,
+      "hours": 29.6,
+      "moved_max_km": 0.37,
+      "moved_mean_km": 0.01,
       "moved": false
      },
+     "no_reconstructions": {
+      "path_km": 120.1,
+      "hours": 29.6,
+      "moved_max_km": 2.88,
+      "moved_mean_km": 0.34,
+      "moved": true
+     },
      "neither": {
-      "path_km": 115.0,
-      "hours": 24.3,
-      "moved_max_km": 1.86,
-      "moved_mean_km": 0.65,
+      "path_km": 120.3,
+      "hours": 29.8,
+      "moved_max_km": 2.88,
+      "moved_mean_km": 0.33,
       "moved": true
      }
     },
-    "moved_by_roads": true,
-    "moved_by_reconstructions": false,
-    "also_by_sea_km": 109.8,
-    "harbour_snapped_km": {
-     "from": 0.84,
-     "to": 4.4
-    },
-    "seconds": 1.4,
+    "moved_by_roads": false,
+    "moved_by_reconstructions": true,
+    "seconds": 0.6,
     "figures": []
    },
-   "confidence": "attested",
-   "attested_by": {
-    "text": "Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll",
-    "ref": "6.3.10"
-   },
-   "sentence": "The text gives the way: Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll (6.3.10)."
+   "confidence": "uncertain",
+   "why_uncertain": "the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alabli, the ancient Elaeus, is drawn",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alabli, the ancient Elaeus, is drawn. The army was divided here: the Arcadians and Achaeans went by sea (the thin line); Cheirisophus' division went by land (the thin line).",
+   "divided": [
+    "arcadians-to-calpe",
+    "cheirisophus-to-calpe"
+   ]
   },
   {
    "n": 56,
@@ -10704,14 +10636,14 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
        75,
        76
       ],
-      "span_km": 107.4,
+      "span_km": 107.3,
       "stathmoi": 6,
       "parasangs": null,
       "refs": [
@@ -10886,7 +10818,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11049,7 +10981,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11284,7 +11216,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.9,
+    "seconds": 1.2,
     "figures": []
    },
    "confidence": "attested",
@@ -11443,7 +11375,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "inferred",
@@ -11509,7 +11441,7 @@
      525
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.6,
+    "seconds": 0.2,
     "figures": []
    },
    "confidence": "inferred",
@@ -11618,7 +11550,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -11724,7 +11656,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -11860,7 +11792,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -11951,7 +11883,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -12064,7 +11996,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12175,7 +12107,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12271,7 +12203,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -12370,7 +12302,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12450,7 +12382,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12534,7 +12466,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12622,12 +12554,758 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Parthenium and Apollonia (Mysian) is reconstructed (low confidence)",
    "sentence": "Inferred from the terrain; uncertain because the position of Parthenium and Apollonia (Mysian) is reconstructed (low confidence)."
+  }
+ ],
+ "branches": [
+  {
+   "id": "menon-into-cilicia",
+   "case": "D1",
+   "name": "Menon's division",
+   "unit": "Menon's division, escorting the Cilician queen",
+   "who": "Menon the Thessalian",
+   "mode": "march",
+   "from": "iconium",
+   "to": "tarsus",
+   "from_seq": 10,
+   "to_seq": 16,
+   "legs": [
+    10,
+    11,
+    12
+   ],
+   "points": [
+    [
+     32.4932,
+     37.8746
+    ],
+    [
+     32.5437,
+     37.8396
+    ],
+    [
+     32.5688,
+     37.8271
+    ],
+    [
+     32.5979,
+     37.8229
+    ],
+    [
+     32.7146,
+     37.7646
+    ],
+    [
+     32.7271,
+     37.7521
+    ],
+    [
+     32.7896,
+     37.7188
+    ],
+    [
+     32.8146,
+     37.6979
+    ],
+    [
+     32.8813,
+     37.6687
+    ],
+    [
+     32.8937,
+     37.6562
+    ],
+    [
+     32.9271,
+     37.5896
+    ],
+    [
+     32.9479,
+     37.5688
+    ],
+    [
+     32.9854,
+     37.4937
+    ],
+    [
+     33.0104,
+     37.4688
+    ],
+    [
+     33.0437,
+     37.4521
+    ],
+    [
+     33.1229,
+     37.4521
+    ],
+    [
+     33.1687,
+     37.4312
+    ],
+    [
+     33.1812,
+     37.4312
+    ],
+    [
+     33.2687,
+     37.3396
+    ],
+    [
+     33.7062,
+     37.1229
+    ],
+    [
+     33.7521,
+     37.1146
+    ],
+    [
+     33.8521,
+     37.0688
+    ],
+    [
+     33.9021,
+     37.0688
+    ],
+    [
+     33.9396,
+     37.0521
+    ],
+    [
+     33.9854,
+     37.0521
+    ],
+    [
+     34.0104,
+     37.0396
+    ],
+    [
+     34.0729,
+     37.0396
+    ],
+    [
+     34.0938,
+     37.0312
+    ],
+    [
+     34.1146,
+     37.0312
+    ],
+    [
+     34.1937,
+     36.9896
+    ],
+    [
+     34.2229,
+     36.9937
+    ],
+    [
+     34.2562,
+     37.0063
+    ],
+    [
+     34.3146,
+     37.0104
+    ],
+    [
+     34.3229,
+     37.0146
+    ],
+    [
+     34.4146,
+     37.0146
+    ],
+    [
+     34.4229,
+     37.0104
+    ],
+    [
+     34.4437,
+     37.0146
+    ],
+    [
+     34.4604,
+     37.0063
+    ],
+    [
+     34.4688,
+     37.0104
+    ],
+    [
+     34.4854,
+     37.0063
+    ],
+    [
+     34.5604,
+     36.9646
+    ],
+    [
+     34.5938,
+     36.9562
+    ],
+    [
+     34.6021,
+     36.9604
+    ],
+    [
+     34.6396,
+     36.9604
+    ],
+    [
+     34.6604,
+     36.9688
+    ],
+    [
+     34.6896,
+     36.9646
+    ],
+    [
+     34.7062,
+     36.9562
+    ],
+    [
+     34.7729,
+     36.9562
+    ],
+    [
+     34.7896,
+     36.9479
+    ],
+    [
+     34.8146,
+     36.9479
+    ],
+    [
+     34.8925,
+     36.9177
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 237.2,
+    "window_cells": [
+     1037,
+     494
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "avoid: within 15 km of cilician_gates"
+    ],
+    "constraints_dropped": [],
+    "reconstruction_waypoints": [
+     {
+      "source": "ainsworth1844",
+      "what": "Iconium",
+      "identification": "Koniyah (Konya)",
+      "stage": "iconium",
+      "page": "27",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.2,
+      "km_from_our_point": 0.2
+     },
+     {
+      "source": "rennell1816",
+      "what": "Iconium",
+      "identification": "Kuniyah (Konya)",
+      "stage": "iconium",
+      "page": "22-28",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.2,
+      "km_from_our_point": 0.2
+     },
+     {
+      "source": "rennell1816",
+      "what": "the end of the march through Lycaonia",
+      "identification": "the Lycaonian valley to Erekli (Eregli)",
+      "stage": "lycaonia",
+      "page": "32-33",
+      "in_window": true,
+      "km_from_nearest_endpoint": 99.1,
+      "km_from_our_point": 69.6
+     }
+    ],
+    "reconstruction_waypoints_used": 3,
+    "path_km": 255.1,
+    "detour": 1.08,
+    "hours": 47.7,
+    "road_share": 0.55,
+    "reconstruction_share": 0.01,
+    "runs": {
+     "no_roads": {
+      "path_km": 246.4,
+      "hours": 51.4,
+      "moved_max_km": 33.68,
+      "moved_mean_km": 18.93,
+      "moved": true
+     },
+     "no_reconstructions": {
+      "path_km": 255.1,
+      "hours": 47.8,
+      "moved_max_km": 0.37,
+      "moved_mean_km": 0.0,
+      "moved": false
+     },
+     "neither": {
+      "path_km": 246.6,
+      "hours": 51.7,
+      "moved_max_km": 33.68,
+      "moved_mean_km": 19.0,
+      "moved": true
+     }
+    },
+    "moved_by_roads": true,
+    "moved_by_reconstructions": false,
+    "seconds": 3.3
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
+   "sentence": "Menon's division went by land; uncertain because the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took."
+  },
+  {
+   "id": "sea-party-to-cerasus",
+   "case": "D2",
+   "name": "the sea party",
+   "unit": "the sick, the men over forty, the boys and women and the spare baggage",
+   "who": "Philesius and Sophaenetus, the two eldest generals",
+   "mode": "sail",
+   "from": "trapezus",
+   "to": "cerasus",
+   "from_seq": 64,
+   "to_seq": 66,
+   "legs": [
+    49
+   ],
+   "points": [
+    [
+     39.7178,
+     41.0015
+    ],
+    [
+     39.7063,
+     41.0146
+    ],
+    [
+     39.5062,
+     41.1146
+    ],
+    [
+     38.7562,
+     41.1146
+    ],
+    [
+     38.3896,
+     40.9312
+    ],
+    [
+     38.3854,
+     40.9271
+    ],
+    [
+     38.3895,
+     40.9128
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 112.0,
+    "why_sail": {
+     "why": "cited",
+     "ref": "5.3.1"
+    },
+    "path_km": 123.8,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 1.74,
+     "to": 1.43
+    },
+    "seconds": 0.1
+   },
+   "confidence": "inferred",
+   "sentence": "The sea party went by sea: the shortest water path, by ship as the text says (5.3.1)."
+  },
+  {
+   "id": "sea-party-to-cotyora",
+   "case": "D3",
+   "name": "the sea party",
+   "unit": "the same part of the army as from Trapezus: the sick, the men over forty, the boys and women and the baggage",
+   "who": "not named; by implication Philesius and Sophaenetus (5.3.1)",
+   "mode": "sail",
+   "from": "cerasus",
+   "to": "cotyora",
+   "from_seq": 66,
+   "to_seq": 69,
+   "legs": [
+    50
+   ],
+   "points": [
+    [
+     38.3895,
+     40.9128
+    ],
+    [
+     38.3854,
+     40.9271
+    ],
+    [
+     38.2438,
+     40.9979
+    ],
+    [
+     37.9188,
+     40.9979
+    ],
+    [
+     37.8938,
+     40.9854
+    ],
+    [
+     37.8764,
+     40.9839
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 43.8,
+    "why_sail": {
+     "why": "cited",
+     "ref": "5.4.1"
+    },
+    "path_km": 47.1,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 1.43,
+     "to": 1.4
+    },
+    "seconds": 0.1
+   },
+   "confidence": "inferred",
+   "sentence": "The sea party went by sea: the shortest water path, by ship as the text says (5.4.1)."
+  },
+  {
+   "id": "arcadians-to-calpe",
+   "case": "D4",
+   "name": "the Arcadians and Achaeans",
+   "unit": "the Arcadians and Achaeans",
+   "who": "ten generals of their own choosing; Callimachus the Parrhasian and Lycon the Achaean led the secession",
+   "mode": "sail",
+   "from": "acherusian_chersonese",
+   "to": "calpe",
+   "from_seq": 73,
+   "to_seq": 75,
+   "legs": [
+    55
+   ],
+   "points": [
+    [
+     31.42,
+     41.29
+    ],
+    [
+     31.4104,
+     41.2854
+    ],
+    [
+     31.3021,
+     41.2854
+    ],
+    [
+     31.2021,
+     41.2354
+    ],
+    [
+     31.1729,
+     41.2271
+    ],
+    [
+     31.0646,
+     41.2271
+    ],
+    [
+     31.0271,
+     41.2146
+    ],
+    [
+     30.8354,
+     41.2146
+    ],
+    [
+     30.8271,
+     41.2188
+    ],
+    [
+     30.2812,
+     41.2188
+    ],
+    [
+     30.2396,
+     41.1979
+    ],
+    [
+     30.2188,
+     41.1771
+    ],
+    [
+     30.2146,
+     41.1687
+    ],
+    [
+     30.2333,
+     41.1333
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 100.8,
+    "why_sail": {
+     "why": "cited",
+     "ref": "6.2.16"
+    },
+    "path_km": 110.0,
+    "sail_constraints": [
+     "coasting: within 15 km of the land"
+    ],
+    "harbour_snapped_km": {
+     "from": 0.84,
+     "to": 4.4
+    },
+    "seconds": 0.1
+   },
+   "confidence": "inferred",
+   "sentence": "The Arcadians and Achaeans went by sea: the shortest water path, by ship as the text says (6.2.16)."
+  },
+  {
+   "id": "cheirisophus-to-calpe",
+   "case": "D4",
+   "name": "Cheirisophus' division",
+   "unit": "Cheirisophus' division: his heavy infantry and Clearchus' Thracian peltasts",
+   "who": "Cheirisophus, who left it to Neon the Asinaean",
+   "mode": "march",
+   "from": "acherusian_chersonese",
+   "to": "calpe",
+   "from_seq": 73,
+   "to_seq": 75,
+   "legs": [
+    55
+   ],
+   "points": [
+    [
+     31.42,
+     41.29
+    ],
+    [
+     31.4187,
+     41.2521
+    ],
+    [
+     31.4104,
+     41.2354
+    ],
+    [
+     31.4146,
+     41.2188
+    ],
+    [
+     31.3979,
+     41.1896
+    ],
+    [
+     31.3396,
+     41.1396
+    ],
+    [
+     31.2812,
+     41.1104
+    ],
+    [
+     31.2604,
+     41.1063
+    ],
+    [
+     31.2354,
+     41.0938
+    ],
+    [
+     31.1312,
+     41.0896
+    ],
+    [
+     31.1062,
+     41.0812
+    ],
+    [
+     31.0646,
+     41.0812
+    ],
+    [
+     31.0354,
+     41.0729
+    ],
+    [
+     30.9688,
+     41.0729
+    ],
+    [
+     30.9604,
+     41.0771
+    ],
+    [
+     30.9521,
+     41.0729
+    ],
+    [
+     30.8604,
+     41.0729
+    ],
+    [
+     30.8271,
+     41.0812
+    ],
+    [
+     30.7562,
+     41.0854
+    ],
+    [
+     30.6479,
+     41.1313
+    ],
+    [
+     30.6438,
+     41.1313
+    ],
+    [
+     30.6396,
+     41.1313
+    ],
+    [
+     30.6354,
+     41.1313
+    ],
+    [
+     30.6312,
+     41.1313
+    ],
+    [
+     30.6229,
+     41.1354
+    ],
+    [
+     30.5437,
+     41.1354
+    ],
+    [
+     30.4854,
+     41.1479
+    ],
+    [
+     30.3396,
+     41.1479
+    ],
+    [
+     30.3313,
+     41.1437
+    ],
+    [
+     30.2562,
+     41.1396
+    ],
+    [
+     30.2396,
+     41.1313
+    ],
+    [
+     30.2333,
+     41.1333
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 100.8,
+    "window_cells": [
+     513,
+     168
+    ],
+    "resolution_arcsec": 15.0,
+    "neighbours": 16,
+    "constraints_applied": [
+     "corridor: within 25 km of the coast"
+    ],
+    "constraints_dropped": [],
+    "reconstruction_waypoints": [
+     {
+      "source": "ainsworth1844",
+      "what": "the Acherusian Chersonese",
+      "identification": "the peninsula north of Eregli (Baba Burnu)",
+      "stage": "acherusian_chersonese",
+      "page": "215",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.1,
+      "km_from_our_point": 3.1
+     },
+     {
+      "source": "ainsworth1844",
+      "what": "Calpe Haven",
+      "identification": "Kirpe (Kerpe)",
+      "stage": "calpe",
+      "page": "218",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.3,
+      "km_from_our_point": 3.3
+     },
+     {
+      "source": "rennell1816",
+      "what": "Calpe Haven",
+      "identification": "Kirpe (Kerpe)",
+      "stage": "calpe",
+      "page": "260-265",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.3,
+      "km_from_our_point": 3.3
+     }
+    ],
+    "reconstruction_waypoints_used": 3,
+    "path_km": 116.1,
+    "detour": 1.15,
+    "hours": 21.9,
+    "road_share": 0.8,
+    "reconstruction_share": 0.0,
+    "runs": {
+     "no_roads": {
+      "path_km": 115.0,
+      "hours": 24.3,
+      "moved_max_km": 1.86,
+      "moved_mean_km": 0.65,
+      "moved": true
+     },
+     "no_reconstructions": {
+      "path_km": 116.1,
+      "hours": 21.9,
+      "moved_max_km": 0.0,
+      "moved_mean_km": 0.0,
+      "moved": false
+     },
+     "neither": {
+      "path_km": 115.0,
+      "hours": 24.3,
+      "moved_max_km": 1.86,
+      "moved_mean_km": 0.65,
+      "moved": true
+     }
+    },
+    "moved_by_roads": true,
+    "moved_by_reconstructions": false,
+    "seconds": 0.6
+   },
+   "confidence": "attested",
+   "attested_by": {
+    "text": "Cheirisophus marches along the seaboard and reaches Calpe Haven without check",
+    "ref": "6.3.10"
+   },
+   "sentence": "Cheirisophus' division went by land; the text gives the way: Cheirisophus marches along the seaboard and reaches Calpe Haven without check (6.3.10)."
   }
  ]
 }

@@ -61,6 +61,8 @@ CSS = """
 .modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .route.sail{stroke-width:2.4;stroke-dasharray:1 5}
+.route.branch{stroke-width:1.4;opacity:.7}
+.route.branch.sail{stroke-dasharray:1 4}
 .rmk{fill:none;stroke:var(--pt-route);stroke-width:1.1}
 .sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:FONT}
 text{font-family:FONT;fill:var(--ink)}
@@ -94,7 +96,7 @@ text{font-family:FONT;fill:var(--ink)}
 .mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
 .mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
 .alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
-.ep .dm{fill:var(--episode);stroke:var(--ground);stroke-width:1}
+.dm{fill:var(--episode);stroke:var(--ground);stroke-width:1}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
@@ -397,15 +399,23 @@ def build(ctx):
     # consecutive point stages, every march leg solid whatever its confidence (the
     # uncertainty is said in words, here in the title), a sail leg in its own dash;
     # never the chord (build.py --chords draws that instead, and the legend says so);
-    # a detachment's voyage is not drawn on the SVG
+    # where the army divided (Wave 10, Phase 5) the other bodies' ways are drawn thin,
+    # dotted by sea, under the main line, which is Xenophon's where he was with a unit;
+    # a leg whose body first went by ship is dotted up to the landing
     legs, marks, route_legend = common.route_for_drawing(ctx)
     out.append('<g class="march">')
+    for b in common.branches_for_drawing(ctx):
+        cls = "route branch" + (" sail" if b["mode"] == "sail" else "")
+        out.append(f'<path class="{cls}" d="{path_d(b["points"], k, tx, ty)}"><title>Where the army divided ({esc(b["case"])}): {esc(b["sentence"])}</title></path>')
     for l in legs:
-        sail = l["mode"] == "sail"
-        cls = "route" + (" sail" if sail else "")
+        lv = l.get("landing_vertex")
+        parts = [(l["points"], l["mode"] == "sail")] if lv is None else [(l["points"][:lv + 1], True), (l["points"][lv:], False)]
         why = f'; {l["why_uncertain"]}' if l.get("why_uncertain") else ""
-        out.append(f'<path class="{cls}" d="{path_d(l["points"], k, tx, ty)}"><title>Leg {l["n"]}: {esc(l["from"].replace("_", " "))} to '
-                   f'{esc(l["to"].replace("_", " "))} ({l["mode"]}, {l["confidence"]}{esc(why)})</title></path>')
+        mode = "by ship to a landing, then on foot" if lv is not None else l["mode"]
+        for pts, sail in parts:
+            cls = "route" + (" sail" if sail else "")
+            out.append(f'<path class="{cls}" d="{path_d(pts, k, tx, ty)}"><title>Leg {l["n"]}: {esc(l["from"].replace("_", " "))} to '
+                       f'{esc(l["to"].replace("_", " "))} ({mode}, {l["confidence"]}{esc(why)})</title></path>')
     out.append('</g>')
 
     for t, lon, lat, size, anchor in SEAS:
@@ -522,7 +532,7 @@ def build(ctx):
     credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
     credit_lines = textwrap.wrap(credit, 46)
     route_lines = textwrap.wrap(route_legend, 40)
-    lh = 114 + 75 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
+    lh = 114 + 90 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
     lx, ly = 14, vb_h - lh - 14
     sw, sh = SCALE_BOX_W, SCALE_BAR_H + 12 * len(credit_lines) + 4
     sx, sy = lx + 236 + 12, vb_h - sh - 14
@@ -542,6 +552,8 @@ def build(ctx):
         out.append(f'<text x="34" y="{43 + 13 * i}">{esc(t)}</text>')
     dy = 13 * (len(route_lines) - 1) + 15
     out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="34" y="{43 + dy}">By sea</text>')
+    dy += 15
+    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" class="route branch"/><text x="34" y="{43 + dy}">Where the army divided: the other bodies</text>')
     out.append(f'<circle cx="19" cy="{55 + dy}" r="4" fill="var(--pt-route)"/><text x="34" y="{59 + dy}">Stage of the march</text>')
     out.append(f'<circle cx="19" cy="{70 + dy}" r="2.6" class="rmk"/><text x="34" y="{74 + dy}">Region passed through: marker on the line</text>')
     dy += 15

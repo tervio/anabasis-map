@@ -717,15 +717,53 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Docs: DATA (`episodes.json`), DECISIONS (the rule, the highlights, the book menu's
     zoom), CLAUDE.md, README, ROADMAP (the owner's revision), EPISODES.md (now the Phase
     2 record). No new dependency.
+- Wave 10, Phase 5: divided marches, the line (2026-10-16). The owner approved D1 to
+  D4 and ruled that the body Xenophon was with is the main line; Q2 read as the first
+  option, Q3 answered by that rule (`docs/DECISIONS.md`, "The owner's answers").
+
+  | | count |
+  | --- | --- |
+  | branches | 5 over 4 cases: 2 march, 3 sail; 1 attested, 3 inferred, 1 uncertain |
+  | legs divided | 6 (10, 11, 12, 49, 50, 55) |
+  | legs by confidence | 13 attested, 11 inferred, 49 uncertain (leg 55 from attested to uncertain) |
+  | leg 55 | 22 km by ship to Ainsworth's landing at the Elaeus, 120 km inland by the Düzce plain; was 116 km along the coast |
+
+  - **Data.** `branches[]` in `data/legs.json` from a `BRANCHES` table in
+    `seed_legs.py`, cited like legs; a `voyage` on leg 55, the landing argued with its
+    source; two new constraint forms, `inland` (min_km from the sea, ends excepted:
+    "the heart of the country") and `avoid` `around` a place (Menon clear of the
+    Cilician Gates by 15 km); Menon's lost companies moved from leg 12's clues to his
+    branch; leg 55's coast corridors moved to Cheirisophus' branch. `also_by_sea` is
+    gone from the data and the code (the validators reject it). Ainsworth's road
+    through the Düzce plain became a waypoint (Pleiades 845049); Rennell's Sangarius
+    landing stays a note, named in the leg's.
+  - **Inference.** The march runs factored into one function for legs and branches;
+    leg 55 runs as a water path to the landing and a march from it, joined at
+    `landing_vertex`; every branch runs as a leg (a march four times); a branch never
+    takes a leg's waypoints, only its ends' and regions'. Water check over the march
+    branches and the march part of leg 55: no failure. Deterministic twice (the second
+    run identical but for timings). Every leg outside the divided ones unchanged; the
+    stages' km along the line shift by 26 km after Calpe.
+  - **Maps.** Branches thin under the line (1.4 px, dotted by sea), shown by the slider
+    in step with the main line between their ends (`reveal`, from the build); leg 55
+    dotted to the landing; a legend row on both maps; the leg sentence names the other
+    bodies. Rendered headless at Cilicia and at Heraclea.
+  - **Provenance page.** Each branch under the last leg it spans, with its body,
+    leader, size, path, constraints, sentence, notes, clues and passages; leg 55's entry
+    gives the voyage and the landing's source.
+  - Docs: DATA (branches, voyage, the constraint forms, route.json's new fields),
+    DECISIONS (the answers, the table of branches, the sea rule), CLAUDE.md (the sea
+    rule rewritten for branches), README, ROADMAP. No new dependency.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 3, 4 (the cases) and 7. The owner
-approved the divided-march cases on 2026-10-16 (D1–D4, no borderline case as a branch,
-Xenophon's way the main line): Phase 5 is next, then Phase 6. Waiting on the owner,
-every item numbered to answer by: the mention audit's proposals P1–P11
-(`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8 proposals a1–b6
-(`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the approved ones).
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 3, 4, 5 and 7; Phase 6 (the leg
+cards) is next. Waiting on the owner, every item numbered to answer by: the mention
+audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
+proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
+approved ones). In the cloud since 2026-10-16: side task C, the places the dataset
+lacks (`docs/MISSING_PLACES.md`), and D, locating the episodes not drawn
+(`docs/EPISODE_LOCATIONS.md`), each a draft PR touching only its document.
 
 ## To do (not blockers)
 

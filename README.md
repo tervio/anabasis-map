@@ -18,7 +18,7 @@ data/geo.json               the basemap: Natural Earth coasts, rivers and lakes 
 data/terrain.json           the relief under the map: resolution, method, blend, sizes; with relief.webp (the HTML map), relief.jpg (the SVG) and terrain_mask.png (the vector-derived water mask) beside it
 data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
-data/legs.json              the 73 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited (seeded by scripts/seed_legs.py, curated in its tables)
+data/legs.json              the 73 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited, and the branches where the army divided (seeded by scripts/seed_legs.py, curated in its tables)
 data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
 data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
@@ -227,8 +227,10 @@ highlight a place.
 
 - The brass line follows the stages in order, as the most likely route inferred leg by
   leg from the text, the terrain and the reconstructions (`data/route.json`): solid
-  whatever its confidence, dotted over the water where the army sailed, a detachment's
-  voyage thin. A region the march passed through (Lycaonia, the Carduchi) is a label,
+  whatever its confidence, dotted over the water where the army sailed. Where the army
+  divided, the line is Xenophon's own body's and the others' ways are thin (dotted by
+  sea): Menon into Cilicia, the sick by sea from Trapezus and Cerasus, the Arcadians and
+  Cheirisophus from Heraclea. A region the march passed through (Lycaonia, the Carduchi) is a label,
   not a point, with a small open marker on the line where the path enters its extent;
   the sidebar lists it as "through Lycaonia". The "show uncertainty" toggle dashes the
   uncertain legs.
