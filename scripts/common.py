@@ -1568,22 +1568,23 @@ def episode_book(e):
 
 
 def episode_drawn(e):
-    """Drawn on the maps: a high location at a place or along a leg."""
+    """Drawn on the maps: a high location at a place, along a leg or along a branch."""
     at = e.get("at") or {}
-    return e.get("confidence") == "high" and ("place" in at or "leg" in at)
+    return e.get("confidence") == "high" and ("place" in at or "leg" in at or "branch" in at)
 
 
 def validate_episodes(doc, places_doc, text_index=None, legs=None):
     """Ids and numbers unique and well formed, a number's book that of the first
-    citation, every citation resolving, the place, leg or region existing, a fraction
-    within its leg, the summary within the cap, a note on every location, and every
-    highlight an episode that is drawn."""
+    citation, every citation resolving, the place, leg, branch or region existing, a
+    fraction within its leg or branch, the summary within the cap, a note on every
+    location, and every highlight an episode that is drawn."""
     problems = []
     eps = doc.get("episodes")
     if not isinstance(eps, list) or not eps:
         return ["episodes.json needs a non-empty episodes[]"]
     by_id = {p["id"]: p for p in places_doc["places"]}
     n_legs = len(legs["legs"]) if legs else None
+    branch_ids = {b["id"] for b in legs.get("branches", [])} if legs else None
     ids, ns = set(), {}
     for i, e in enumerate(eps):
         where = f"episode {e.get('n') or i} ({e.get('id')})"
@@ -1621,8 +1622,8 @@ def validate_episodes(doc, places_doc, text_index=None, legs=None):
             if e.get("confidence") == "high":
                 problems.append(f"{where}: not locatable, so its confidence cannot be high")
             continue
-        if not isinstance(at, dict) or len(at.keys() & {"place", "leg", "region"}) != 1:
-            problems.append(f"{where}: at must be null or one of place, leg or region")
+        if not isinstance(at, dict) or len(at.keys() & {"place", "leg", "branch", "region"}) != 1:
+            problems.append(f"{where}: at must be null or one of place, leg, branch or region")
             continue
         if "place" in at:
             p = by_id.get(at["place"])
@@ -1634,6 +1635,12 @@ def validate_episodes(doc, places_doc, text_index=None, legs=None):
             f = at.get("fraction")
             if not isinstance(f, (int, float)) or not 0 <= f <= 1:
                 problems.append(f"{where}: a leg location needs a fraction between 0 and 1")
+        elif "branch" in at:
+            if branch_ids is not None and at["branch"] not in branch_ids:
+                problems.append(f"{where}: branch {at['branch']!r} is not a branch of data/legs.json")
+            f = at.get("fraction")
+            if not isinstance(f, (int, float)) or not 0 <= f <= 1:
+                problems.append(f"{where}: a branch location needs a fraction between 0 and 1")
         else:
             p = by_id.get(at["region"])
             if p is None or not is_people(p):
@@ -1656,12 +1663,12 @@ def validate_episodes(doc, places_doc, text_index=None, legs=None):
 
 def episode_counts(doc):
     eps = doc["episodes"]
-    where = collections.Counter(("none" if not e["at"] else next(iter(e["at"].keys() & {"place", "leg", "region"}))) for e in eps)
+    where = collections.Counter(("none" if not e["at"] else next(iter(e["at"].keys() & {"place", "leg", "branch", "region"}))) for e in eps)
     return {
         "episodes": len(eps),
         "by_book": {b: sum(1 for e in eps if e["n"].split(".")[0] == b) for b in ROMAN_BOOKS},
         "by_confidence": {c: sum(1 for e in eps if e["confidence"] == c) for c in EPISODE_CONFIDENCE},
-        "located": {k: where.get(k, 0) for k in ("place", "leg", "region", "none")},
+        "located": {k: where.get(k, 0) for k in ("place", "leg", "branch", "region", "none")},
         "drawn": sum(1 for e in eps if episode_drawn(e)),
         "highlights": len(doc.get("highlights", [])),
     }
@@ -1698,12 +1705,13 @@ def _along(points, fraction):
 def episodes_for_drawing(ctx):
     """What both maps need of each episode: its book, its point where it is drawn (the
     place's coordinates, or the share along the drawn leg), the stage from which the
-    stage slider shows it (the place's own stage, else the leg's last, else the stage
-    reached when the text tells it), a line saying where it is, and whether it is a
-    highlight. In the file's order, which is the text's."""
+    stage slider shows it (the place's own stage, else the last of its leg or branch,
+    else the stage reached when the text tells it), a line saying where it is, and
+    whether it is a highlight. In the file's order, which is the text's."""
     places = ctx.places["places"]
     by_id = {p["id"]: p for p in places}
     legs = {l["n"]: l for l in route_for_drawing(ctx)[0]}
+    branches = {b["id"]: b for b in branches_for_drawing(ctx)}
     seq_of = {p["id"]: p["route_sequence"] for p in places if p.get("route_sequence")}
     firsts = []
     for p in route_of(places):
@@ -1734,6 +1742,16 @@ def episodes_for_drawing(ctx):
             stage = seq_of[l["to"]]
             if d["drawn"]:
                 d["point"] = _along(l["points"], at["fraction"])
+        elif "branch" in at:
+            b = branches.get(at["branch"])
+            d["branch"] = at["branch"]
+            if b is None:          # --chords draws no branches
+                d["where"] = f"on the branch {at['branch']}"
+            else:
+                d["where"] = f"{b['name']}, about {round(at['fraction'] * 100)}% along"
+                stage = b["to_seq"]
+                if d["drawn"]:
+                    d["point"] = _along(b["points"], at["fraction"])
         elif "region" in at:
             d["region"] = at["region"]
             d["where"] = "in " + by_id[at["region"]]["name"]
@@ -1830,6 +1848,32 @@ def typographic(s):
     """Dakyns' text as the Gutenberg file has it, with its ASCII double hyphen shown
     as a dash. The words are not touched."""
     return s.replace("--", "—")
+
+
+_OPENS_QUOTE = set(" \t\n([{-—“‘")
+
+
+def smart_quotes(s):
+    """The Gutenberg file's straight quotes as curly ones, one character for one so
+    that offsets into the text still hold. A quote opens after the start, a space, a
+    bracket, a dash or another opening quote, and closes otherwise; an apostrophe is
+    a closing single quote."""
+    out, prev = [], " "
+    for ch in s:
+        if ch == '"':
+            ch = "“" if prev in _OPENS_QUOTE else "”"
+        elif ch == "'":
+            ch = "‘" if prev in _OPENS_QUOTE else "’"
+        out.append(ch)
+        prev = ch
+    return "".join(out)
+
+
+def prose(s):
+    """A whole passage of Dakyns (a note, a recap) set for the page: curly quotes and
+    dashes. A paragraph cut at marks and links takes smart_quotes() whole first and
+    typographic() by the piece."""
+    return typographic(smart_quotes(s))
 
 
 # ---- link checking ---------------------------------------------------------------

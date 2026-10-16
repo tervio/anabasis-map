@@ -14,17 +14,18 @@
         "VII": 30
       },
       "by_confidence": {
-        "high": 101,
-        "medium": 44,
-        "low": 38
+        "high": 106,
+        "medium": 41,
+        "low": 36
       },
       "located": {
-        "place": 116,
+        "place": 117,
         "leg": 51,
-        "region": 12,
+        "branch": 1,
+        "region": 10,
         "none": 4
       },
-      "drawn": 101,
+      "drawn": 106,
       "highlights": 24
     }
   },
@@ -235,11 +236,12 @@
         "1.2.21"
       ],
       "at": {
-        "region": "cilicia"
+        "branch": "menon-into-cilicia",
+        "fraction": 0.69
       },
       "confidence": "low",
       "summary": "Sent ahead with Epyaxa, Menon's division crosses into Cilicia by another route; two companies, a hundred hoplites, are lost in the mountains.",
-      "location_note": "Menon escorts Epyaxa by the quickest route, is in Cilicia before Cyrus reaches the Gates, and loses two companies in the passage over the mountains into the plain; the pass is not named."
+      "location_note": "Menon escorts Epyaxa from Lycaonia by the quickest route, is in Cilicia before Cyrus reaches the pass, and loses two companies crossing the mountains into the plain; the text names no road. Rennell gives him the direct road from near Ereğli down the Gülek pass, which this map takes for Cyrus's; Ainsworth the central pass by Kızılçeşme to Soli. Neither places the loss. Drawn on Menon's branch (case D1), which crosses the Taurus west of the Cilician Gates, at the crest, the highest point of its line (0.69 along): a stand-in for the crossing, not a located spot."
     },
     {
       "n": "I.14",
@@ -534,7 +536,7 @@
       },
       "confidence": "medium",
       "summary": "Orontas's letter to the king is betrayed to Cyrus; tried in Cyrus's tent before seven nobles and Clearchus, he is condemned, led away and never seen again.",
-      "location_note": "Told between the Charmande flashback and the three Babylonian stages that 1.7.1 counts from this place; the 1.5 itinerary ended at the Gates, so the trial falls at or just before Pylae, though no place is named."
+      "location_note": "Told after the army has passed Charmande (the chapter opens there) and before the three Babylonian stages that 1.7.1 counts from this place; the itinerary had ended at the Gates. Rennell puts the detection a short time before the Pylae, Ainsworth between Charmande and the march into Babylonia; neither names a spot, so the trial is placed at the Gates."
     },
     {
       "n": "I.34",
@@ -547,11 +549,11 @@
       ],
       "at": {
         "leg": 27,
-        "fraction": 0.8
+        "fraction": 0.89
       },
       "confidence": "medium",
       "summary": "Expecting battle next day, Cyrus reviews the army at midnight, hears deserters, promises the Greeks liberty and a gold crown each, and sets the order of battle.",
-      "location_note": "On the third of three stages (12 parasangs) through Babylonia, with one more stage of 3 parasangs to the trench: about 12/15 of the way."
+      "location_note": "At the camp of the third of three stages (twelve parasangs) through Babylonia from the Gates, about midnight; the next stage, of three parasangs, met the trench in the middle of its march, so the ditch lies 13.5 parasangs from the Gates and the review 12/13.5 of the way. Rennell reads the trench the same way, half way through the fourth march."
     },
     {
       "n": "I.35",
@@ -736,11 +738,11 @@
       ],
       "at": {
         "leg": 28,
-        "fraction": 0.5
+        "fraction": 0.6
       },
       "confidence": "medium",
       "summary": "After a night march the Greeks join Ariaeus, swear over a shield in the blood of a bull, wolf, boar and ram, and hear his counsel to take a longer road.",
-      "location_note": "Ariaeus waits at the halting-place the army left at dawn on the day of the battle; the dataset's leg from the King's Ditch to the field counts two stages, so that halting-place is the end of the first, halfway along it."
+      "location_note": "Ariaeus fell back to the halting-place of the night before the battle, four parasangs from the field, and the Greeks joined him there at midnight. From the trench, met half way through a stage of three parasangs, the army marched half a stage, a full stage of unstated length and about four parasangs to the field: with that stage at three to five parasangs, about 0.6 of the leg. Rennell and Paradeisopoulos use the same four parasangs."
     },
     {
       "n": "II.8",
@@ -755,7 +757,7 @@
       },
       "confidence": "low",
       "summary": "Grazing animals are taken for cavalry; the army quarters in villages the king has stripped, and Clearchus ends a night panic with a mock reward about an ass.",
-      "location_note": "In the sacked villages of the night after the junction with Ariaeus, the same spot as the false alarm."
+      "location_note": "The villages the king's army had sacked, a day's march with the sun on the right from Ariaeus's camp, four parasangs short of the field; scene of the false alarm and the night panic. Rennell supposes about six parasangs north of that camp; nobody names the villages, so the battlefield, the nearest stage, stands in for them."
     },
     {
       "n": "II.9",
@@ -869,7 +871,7 @@
       "id": "canals-and-the-boat-bridge",
       "title": "The Tigris canals and the bridge of seven boats",
       "refs": [
-        "2.4.7"
+        "2.4.13"
       ],
       "at": {
         "leg": 30,
@@ -877,7 +879,7 @@
       },
       "confidence": "medium",
       "summary": "Two canals from the Tigris are crossed, one by a fixed bridge, one by seven boats, feeding trenches that dwindle to runnels like Greek millet channels.",
-      "location_note": "The two canals are crossed in the two stages between the wall and the Tigris, one on each day's march."
+      "location_note": "In the two stages, eight parasangs, between the wall of Media and the Tigris the army crossed two canals drawn from the Tigris, one by a bridge, one by seven boats; the text does not say on which day, so the midpoint stands for both. Ainsworth lists the old Tigris canals above Sitace (Dujail, the Shatt Eidha, the Ishakli) without choosing; nobody places the crossings."
     },
     {
       "n": "II.17",
@@ -1006,7 +1008,8 @@
       "id": "xenophon-at-delphi",
       "title": "Xenophon's question to the Delphic oracle",
       "refs": [
-        "3.1.1"
+        "3.1.1",
+        "3.1.7"
       ],
       "at": {
         "place": "delphi"
@@ -1110,12 +1113,11 @@
         "3.3.10"
       ],
       "at": {
-        "leg": 37,
-        "fraction": 0.03
+        "place": "zapatas_river"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "summary": "Crossing the Zapatas in square, the army is galled by Mithridates' archers and slingers; the rearguard cannot reply, Xenophon's charge catches no one.",
-      "location_note": "The army crosses the Zapatas in square and has not gone far when Mithridates attacks; by late afternoon they had made little more than three miles to the villages. The dataset's Zapatas stands on the Lesser Zab, so the leg is long and the fraction small."
+      "location_note": "The text names the Zapatas for the crossing, made in square with the baggage in the middle, and Mithridates attacks before the army has gone far. The whole skirmish lies within the twenty-five stadia (a little over three miles) made that day to the villages, so at the map's scale the episode stands at the river. The dataset's Zapatas point is on the Lesser Zab, where both commentators read the Great Zab; the place marker's own confidence says how far to trust it."
     },
     {
       "n": "III.8",
@@ -1143,11 +1145,11 @@
       ],
       "at": {
         "leg": 37,
-        "fraction": 0.2
+        "fraction": 0.1
       },
       "confidence": "low",
       "summary": "Mithridates follows across a ravine with a thousand horse and four thousand missile troops; the new cavalry and slingers charge, eighteen horsemen are taken.",
-      "location_note": "After a day's halt the army sets out early to cross a ravine; a mile beyond it the new cavalry and slingers turn on Mithridates; the rest of that day brings them to the Tigris at Larisa. Early on the second marching day, but the dataset's leg (Zapatas on the Lesser Zab) makes the fraction rough."
+      "location_note": "After a day's halt in the villages the army sets out early because of a ravine, the first obstacle of the second march; Mithridates attacks about eight stadia beyond it and is routed back into it, and the rest of the day brings the army to the Tigris at Larisa. The first day was twenty-five stadia, so the fight lies just past the villages, early on the second day. The dataset's Zapatas on the Lesser Zab makes that day far too long, so the share is rough. Ainsworth reads the ravine as the Khazir (Bumadus)."
     },
     {
       "n": "III.10",
@@ -1168,7 +1170,6 @@
       "id": "mespila-deserted-fortress",
       "title": "The deserted fortress of Mespila",
       "refs": [
-        "3.4.3",
         "3.4.10"
       ],
       "at": {
@@ -1204,11 +1205,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.3
+        "fraction": 0.23
       },
       "confidence": "low",
       "summary": "Marching through the Tigris plain the square jams at bridges and narrows; the generals form six companies of a hundred to clear the wings and fill the gaps.",
-      "location_note": "During the four stages through the plain of the Tigris after the day of rest, between the first stage beyond Mespila and the hills of the fifth stage; no single point is given."
+      "location_note": "The defect of the square is met on the first march after the day of rest, the first of the four stages through the plain of the Tigris, and the six companies are formed then and used for all four (Rennell too puts the remedy in that day's camp). By the text's four parasangs for the first stage, and five days from its villages to the palace villages, that camp falls about a quarter of the way along the drawn line. The text names no place."
     },
     {
       "n": "III.14",
@@ -1220,11 +1221,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.5
+        "fraction": 0.56
       },
       "confidence": "medium",
       "summary": "Leaving the plain over hillocks, the army is shot at from the crests; a party on the ridge frees the road, and the wounded rest three days in the villages.",
-      "location_note": "On the fifth stage from Mespila, where the road leaves the plain over undulating hillocks under a mountain spur, with a palace and villages beyond; about the middle of the stretch before the Carduchian mountains."
+      "location_note": "On the fifth stage after the day of rest (the sixth from Mespila) the road leaves the plain over hillocks, a spur of the range, before the palace and its villages. Ainsworth and Rennell both read the hills as the ridge just south of Zakho and the palace villages as Zakho, which stands about 0.6 of the way along the drawn line. The fight on the three hillocks fills the second half of that day's march, a little short of it. The wounded then rest three days in the villages."
     },
     {
       "n": "III.15",
@@ -1236,11 +1237,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.58
+        "fraction": 0.63
       },
       "confidence": "medium",
       "summary": "Burdened with wounded, the army holds a village against Tissaphernes; the Persians, useless at night, camp far off, and the Greeks slip away by a night march.",
-      "location_note": "On the fourth day they descend toward the plain, camp in the first village when Tissaphernes overtakes them, and march on 60 stadia after dark; the enemy is not seen for two days after."
+      "location_note": "After three days in the palace villages (Zakho for Ainsworth and Rennell) the army goes down into the plain, and when Tissaphernes overtakes it, it holds the first village it reaches. When the Persians draw off for the night it marches on sixty stadia in the dark. Both commentators put the village a short way beyond Zakho on the plain toward the Tigris, and the night camp about twelve miles from it. The share is a day count between Zakho and the plain villages below the Carduchian mountains."
     },
     {
       "n": "III.16",
@@ -1254,11 +1255,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.72
+        "fraction": 0.78
       },
       "confidence": "medium",
       "summary": "The enemy holds the spur above the descent; Xenophon leads 300 picked men up the peak above it, takes Soteridas' shield when taunted, and wins the top first.",
-      "location_note": "On the fourth day after the night march the enemy holds a narrow spur above the descent into the plain of the Tigris; Xenophon's 300 climb the peak above it; the main body then descends into the plain villages. The last fight before the plain where the Carduchian road is chosen."
+      "location_note": "On the fourth day from the village stand the enemy holds a spur above the descent into the plain of the Tigris. Xenophon's picked men win the peak above it, and the army goes down to the plain villages that afternoon. Ainsworth puts the spur south of Jezireh (Cizre) and Rennell next to the cliffs where the ascent began, both further up the river than the drawn line goes before it enters the Carduchian mountains. So the share is a day count: the end of the last forward march, just short of the plain villages."
     },
     {
       "n": "III.17",
@@ -1270,11 +1271,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.75
+        "fraction": 0.8
       },
       "confidence": "medium",
       "summary": "In the Tigris plain the enemy cuts down foragers and fires the villages; Xenophon calls it an admission the land is the Greeks'; Cheirisophus would burn too.",
-      "location_note": "In the rich plain of the Tigris below the spur, the afternoon of the summit race, where the main body camps in a village full of supplies."
+      "location_note": "In the villages of the plain of the Tigris where the army camps after the summit race, the last camp before the ascent into the Carduchian mountains. Ainsworth puts the plain around Jezireh (Cizre); Rennell puts it a few miles above. Both are further up the river than the drawn line goes before it turns into the mountains, so the share is the last forward camp, just short of the Carduchian entry."
     },
     {
       "n": "III.18",
@@ -1286,11 +1287,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.75
+        "fraction": 0.8
       },
       "confidence": "medium",
       "summary": "Hemmed between mountains and a river too deep to sound, a Rhodian offers to bridge it with 2000 inflated skins for a talent; refused, cavalry hold the far bank.",
-      "location_note": "In the same villages of the Tigris plain, hemmed between high mountains and a river too deep to sound with spears; the generals meet there after the burning."
+      "location_note": "In the same villages of the plain of the Tigris as the burning, the last camp before the ascent, where the army is hemmed between very high mountains and a river too deep to sound. Ainsworth puts the plain around Jezireh (Cizre); Rennell puts it a few miles above, where the cliffs close on the river. Both are beyond where the drawn line turns into the Carduchian mountains, so the share is the last forward camp, just short of the Carduchian entry."
     },
     {
       "n": "III.19",
@@ -1302,11 +1303,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.7
+        "fraction": 0.79
       },
       "confidence": "medium",
       "summary": "In the unburnt villages the generals quiz prisoners: roads to Babylon, Susa, Lydia, or north to the Carduchians who beat a royal army; they choose the hills.",
-      "location_note": "The next day the army retraces a day's march toward Babylon to the unburnt villages, burning those it leaves; there the prisoners are questioned and the decision taken; the night march into the mountains follows (4.1). One day short of the plain villages, before the Carduchi marker at 0.81."
+      "location_note": "The day after the burning the army turns back toward Babylon to unburnt villages in the same plain, firing those it leaves. There the prisoners are questioned and the road through the Carduchian mountains chosen, and that night the army crosses the plain to the mountains. The text gives no distance; Rennell calls the move very short and Ainsworth a short way up a side valley. So the share sits just behind the plain villages, below the spur."
     },
     {
       "n": "IV.1",
@@ -1319,11 +1320,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.82
+        "fraction": 0.84
       },
       "confidence": "low",
       "summary": "The valley crossed in the last watch and the pass taken unseen; the Carduchians flee, then strike the rearmost at dusk; at dawn baggage and captives are shed.",
-      "location_note": "The valley is crossed in the last watch and the summit reached at daybreak, the first Carduchian villages lying in the hollows beyond (4.1.1-6); on this leg that is the start of the seven mountain days after the five stages of the Tigris plain, about the fifth of twelve stathmoi, and the next morning's decision to shed the baggage and the captives is taken at the same villages (4.1.6-13). Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+      "location_note": "The valley crossed in the last watch, the summit reached unseen at daybreak, and the first Carduchian villages in the hollows reached only at dark, the whole day spent going up and down; there the rearmost are attacked, and next morning baggage and captives are shed (4.1.1-13). The end of the first of the seven days of 4.3.1, measured from the Carduchi marker (0.81) to the river, a seventh each: 0.81 + 0.19/7. Ainsworth puts the entry where the Jebel Judi meets the Tigris and the villages at Fenik, Phoenica, which lies off the drawn line."
     },
     {
       "n": "IV.2",
@@ -1335,11 +1336,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.85
+        "fraction": 0.88
       },
       "confidence": "low",
       "summary": "Fighting on in a storm, the army loses Cleonymus and Basias; Xenophon rebukes Cheirisophus at the halt; one prisoner is killed, the other reveals a road.",
-      "location_note": "The second marching day in the mountains, in a storm, with the enemy at every narrow place; at the halt Xenophon reproaches Cheirisophus and the two prisoners are questioned (4.1.13-19). One day beyond the first villages, so a little past the midpoint of the leg's twelve stathmoi. Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+      "location_note": "The third day in the mountains, after the day of the ascent and a day of fighting and resting (4.1.6-13): the storm march with the enemy at every narrow place, Cleonymus and Basias killed, and at the halt below the pass Xenophon's reproach and the two prisoners questioned (4.1.13-19). Late in the third of the seven days of 4.3.1, measured from the Carduchi marker (0.81) to the river. Ainsworth puts the storm on the ascent to Finduk and the halt at the villages of Kuwarro and Baravan above the Tigris, in no gazetteer."
     },
     {
       "n": "IV.3",
@@ -1355,11 +1356,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.88
+        "fraction": 0.9
       },
       "confidence": "low",
       "summary": "Volunteers circle by the prisoner's road and take the height at dawn; the rearguard storms three crests, loses one, and Eurylochus shields Xenophon.",
-      "location_note": "The volunteers leave in the late afternoon by the prisoner's roundabout road and take the height at dawn while the rearguard feints at the visible pass under rolling boulders (4.1.27-4.2.6); the third day in the mountains, one day beyond the storm-day halt. Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+      "location_note": "From the storm-day halt below the pass the volunteers leave in the late afternoon by the prisoner's road and take the height at dawn, while the rearguard feints at the pass under rolling boulders (4.1.19-4.2.6); the army crosses by both ways, Xenophon's rearguard takes three crests and loses the first, and Eurylochus shields him on the way down to the wine-cistern villages (4.2.6-20). Early in the fourth of the seven days of 4.3.1, from the Carduchi marker (0.81). Ainsworth reads the col as the pass of Chelek on the Tigris, in no gazetteer."
     },
     {
       "n": "IV.4",
@@ -1370,11 +1371,12 @@
         "4.2.28"
       ],
       "at": {
-        "region": "carduchia"
+        "leg": 39,
+        "fraction": 0.96
       },
       "confidence": "low",
       "summary": "Without a guide, every defile is barricaded and van and rear relieve each other in turn; Carduchian bows drawn with the foot pierce shield and cuirass.",
-      "location_note": "After the villages with the wine cisterns the march goes on without a guide and the enemy blocks every narrow place, Xenophon and Cheirisophus relieving each other in turn (4.2.20-28); the text gives no stage for these days, only the seven-day total of 4.3.1, so the region is the honest location."
+      "location_note": "From the wine-cistern villages the march goes on without a guide, every narrow place held, van and rear freeing each other in turn, the great bows piercing shield and cuirass (4.2.20-28), and that day ends in the villages above the plain of the Centrites (4.3.1). The text tells one day where its total is seven: the fifth to seventh days, the last three-sevenths of the stretch from the Carduchi marker (0.81) to the river, so 0.96. Ainsworth puts this pass on the Tigris between Chelek and the Botan, in no gazetteer."
     },
     {
       "n": "IV.5",
@@ -1404,11 +1406,11 @@
       ],
       "at": {
         "leg": 40,
-        "fraction": 0.5
+        "fraction": 0.62
       },
       "confidence": "low",
       "summary": "Two stages beyond the palace village the army passes the headwaters of the Tigris, the river it could not cross below, and turns towards the Teleboas.",
-      "location_note": "Two stages, ten parasangs, beyond the village with the satrap's palace (itself five parasangs from the ford) the army passes the Tigris' sources, then marches three stages of fifteen parasangs to the Teleboas: fifteen of the leg's thirty parasangs, which source being unknown (the leg's own note)."
+      "location_note": "Two stages, ten parasangs, beyond the village with the satrap's palace, itself five parasangs from the ford, the army surmounts the sources of the Tigris, then marches three stages of fifteen parasangs to the Teleboas (4.4.1). Ainsworth and Paradeisopoulos take the palace village for Siirt, which the drawn line passes at 0.36; ten of the twenty-five parasangs beyond it give 0.62. Which source is meant is disputed: Paradeisopoulos names Bitlis, 30 km off the line, Ainsworth a march due north from Siirt."
     },
     {
       "n": "IV.7",
@@ -1483,9 +1485,9 @@
       "at": {
         "place": "armenian_snow_plain"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "summary": "Marching into the north wind a seer appeases Boreas; thirty men die in six feet of snow; fires burn all night and latecomers barter food for a place by them.",
-      "location_note": "The last of three stages over flat country in deep snow beyond the Euphrates, into the north wind, where a seer has Boreas appeased and thirty men die in six feet of snow; at that halting place the whole night goes in kindling fires and bartering food for a place at them (4.5.1-5). The dataset's snow-plain stage is the end of these three stages."
+      "location_note": "The last of three stages over flat country in deep snow beyond the Euphrates, into the north wind: a seer has Boreas appeased, thirty men die in six feet of snow, and at the halting place the whole night goes in kindling fires and bartering food for a place by them (4.5.1-5). The dataset's snow-plain stage is that halting place, the quarters the next day's march leaves (4.5.5). Where the plain lay is disputed (towards Khanus for Ainsworth, the plain of Erzurum for Paradeisopoulos); that is the place's own uncertainty."
     },
     {
       "n": "IV.12",
@@ -1512,9 +1514,9 @@
       "at": {
         "place": "armenian_villages"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "summary": "At dusk Cheirisophus meets women at a village fountain, passes as the king's men and gets his troops inside; those behind sleep out fireless and some die.",
-      "location_note": "At dusk Cheirisophus surprises women fetching water at the fountain outside a stockaded village, the interpreters claiming to be from the king to the satrap, and quarters there; the rest spend the night out without food or fire and some die (4.5.5). The village is the first of the cluster the army then billets in (4.5.19), the dataset's stage."
+      "location_note": "At dusk Cheirisophus surprises women fetching water at the fountain outside a stockaded village, the interpreters claiming to be from the king to the satrap, and quarters there; the rest spend the night out without food or fire and some die (4.5.5). Cheirisophus stays in that village when the others draw lots for the villages in sight (4.5.19), the cluster the dataset's stage stands for. Where the cluster lay is disputed (Hinis for Rennell and Ainsworth, west of Erzurum for Paradeisopoulos); that is the place's own uncertainty."
     },
     {
       "n": "IV.14",
@@ -1527,11 +1529,11 @@
       ],
       "at": {
         "leg": 43,
-        "fraction": 0.8
+        "fraction": 0.85
       },
       "confidence": "medium",
       "summary": "Snow-blind and frostbitten men fall out; a party at a steaming spring will not move; the rearguard scatters the pursuers; the army beds down in the snow.",
-      "location_note": "The rearguard's dusk on the same day: the snow-blind and frostbitten left in the track, the party sitting by a steaming spring in a bare patch who refuse to go on, the rearguard's sudden rush that drives the pursuers into the dell, and the night in the open with the army strung out ahead (4.5.12-19). Under twenty furlongs short of Cheirisophus' village, so near the leg's end."
+      "location_note": "The rearguard's dusk on the same day: the snow-blind and frostbitten left in the track, the party at a steaming spring in a dell who refuse to go on, the rearguard's rush that drives the pursuers into the dell, and the night in the open behind the strung-out army (4.5.12-19). Half a mile on lie the first sleepers, and next morning the village is reached within twenty furlongs: some 4-5 km short of it, near the end of the one-stage leg. Paradeisopoulos puts the spring at Ilıca west of Erzurum, on a march that runs the other way from the dataset's."
     },
     {
       "n": "IV.15",
@@ -1546,9 +1548,9 @@
       "at": {
         "place": "armenian_villages"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "summary": "Polycrates seizes a village with the king's colts and an eight-day bride; houses dug underground, barley wine drunk through reeds, a week of feasting.",
-      "location_note": "The villages the regiments draw lots for after the two divisions reunite: Polycrates seizes Xenophon's with its headman, seventeen colts reared as tribute and an eight-day bride; the houses are entered by a well-like opening and a ladder, with the livestock inside and barley wine sucked through reeds (4.5.19-26). The dataset's stage exists for these villages; the text names none."
+      "location_note": "The villages the regiments draw lots for after the two divisions reunite: Polycrates seizes Xenophon's with its headman, seventeen colts reared as tribute and an eight-day bride; the houses are entered by a well-like opening and a ladder, with the livestock inside and barley wine sucked through reeds; a week of feasting (4.5.19-4.6.1). The dataset's stage is this cluster. Where it lay is disputed (Hinis for Rennell and Ainsworth, the Karasu valley west of Erzurum for Paradeisopoulos); that is the place's own uncertainty."
     },
     {
       "n": "IV.16",
@@ -1564,7 +1566,7 @@
       },
       "confidence": "medium",
       "summary": "Three stages out, Cheirisophus strikes the headman for finding no villages and leaves him unbound; he flees in the night, leaving his son with Episthenes.",
-      "location_note": "At the third stage from the villages Cheirisophus strikes the guide for finding no villages, forgets to bind him, and he runs off in the night leaving his son with Episthenes (4.6.2); the third of the leg's ten stages."
+      "location_note": "At the third stage from the villages Cheirisophus strikes the guide for finding no villages, forgets to bind him, and he runs off in the night leaving his son with Episthenes (4.6.2): the third of the leg's ten stages. Rennell puts the spot about 36 geographical miles east of Erzurum, Paradeisopoulos about 15 km east of it, reading the seven stages after as along the Phasis rather than to it; neither fits the dataset's short leg, so the text's count stands."
     },
     {
       "n": "IV.17",
@@ -1582,7 +1584,7 @@
       },
       "confidence": "medium",
       "summary": "Chalybes, Taochi and Phasiani hold the pass; after a council joking about Spartan theft, volunteers take the heights by night and the pass falls at dawn.",
-      "location_note": "Two stages, ten parasangs, beyond the Phasis, at the pass down into the plain held by Chalybes, Taochi and Phasiani (4.6.2): the council with its banter on Spartan thieving and Athenian embezzlement, the mountain seized by night by Aristonymus and Nicomachus, the pass won at dawn and a trophy set on the summit (4.6.11-25); ten of the leg's ninety parasangs."
+      "location_note": "Two stages, ten parasangs, beyond the Phasis, at the pass down into the plain held by Chalybes, Taochi and Phasiani (4.6.2): the council with its banter on Spartan thieving and Athenian embezzlement, the mountain seized by night, the pass won at dawn and a trophy on the summit (4.6.11-25); where the line passes the Phasiani, ten of the leg's ninety parasangs. Ainsworth calls it the Kapan Tagh, Rennell a mountain on the Erzurum-Kars road, Paradeisopoulos a pass 25 km beyond Kağızman; none gives a point."
     },
     {
       "n": "IV.18",
@@ -1595,11 +1597,11 @@
       ],
       "at": {
         "leg": 45,
-        "fraction": 0.44
+        "fraction": 0.6
       },
       "confidence": "medium",
       "summary": "Short of food the army storms a crag fort ringed by a river; Callimachus baits the stone-throwers, captains race in, and the Taochians leap with their children.",
-      "location_note": "Five stages, thirty parasangs, into the Taochi, the fort ringed by a river with its single approach under a stone-throwing crag; Callimachus' trick draws the stones, the rival captains race in, and the defenders throw their children and themselves from the cliff (4.7.1-13); the Chalybes stretch is counted from this place, so forty of the leg's ninety parasangs."
+      "location_note": "Five stages, thirty parasangs, into the Taochi, the fort ringed by a river with its single approach under a stone-throwing crag; Callimachus' trick draws the stones, the rival captains race in, and the defenders throw their children and themselves from the cliff (4.7.1-13). The seven Chalybian stages are counted from this place, so it stands where the line's Taochian count ends, at the Taochi marker. Ainsworth likens the fort to Tzalka in Georgia, far east of this line; no one else names it."
     },
     {
       "n": "IV.19",
@@ -1611,9 +1613,9 @@
       "at": {
         "region": "chalybes"
       },
-      "confidence": "low",
+      "confidence": "medium",
       "summary": "The bravest foe met: linen corselets, fifteen-cubit spears, the heads of the slain carried singing and dancing; seven days harried, living on Taochian herds.",
-      "location_note": "Seven stages, fifty parasangs, from the Taochian fort to the Harpasus, the Chalybes fighting at close quarters and following the column the whole way, living in forts the Greeks cannot take (4.7.13); no stage within, so the region is the location."
+      "location_note": "Seven stages, fifty parasangs, from the Taochian fort towards the Harpasus, the Chalybes fighting at close quarters and following the column the whole way, living in forts the Greeks cannot take (4.7.13); no stage within, so the people the text names is the location. Rennell, Ainsworth and Paradeisopoulos all put them further east, about the Aras and the Arpa Çay, not on the dataset's route."
     },
     {
       "n": "IV.20",
@@ -1642,7 +1644,7 @@
       },
       "confidence": "low",
       "summary": "Egged on by the guide, the army burns and harries the district behind it; the rearguard ambushes the pursuing inhabitants and takes shaggy ox-hide shields.",
-      "location_note": "Between Gymnias and the mountain the guide urges burning and harrying, the country is all aflame behind the column on the fifth day, and the rearguard's ambush takes prisoners and twenty ox-hide shields (4.7.19); somewhere along the five days, nothing fixes where."
+      "location_note": "Between Gymnias and the mountain the guide urges burning and harrying the hostile district; on the fifth day the country behind the column is all aflame and the pursuers have been ambushed, prisoners and twenty ox-hide shields taken (4.7.19); the burning runs the five days and the ambush is not dated, so the leg's middle. Paradeisopoulos takes the hostile people for the Saspeirians about Ispir, on a route from Gyumri the dataset's leg does not follow."
     },
     {
       "n": "IV.22",
@@ -1669,11 +1671,11 @@
       ],
       "at": {
         "leg": 48,
-        "fraction": 0.12
+        "fraction": 0.11
       },
       "confidence": "medium",
       "summary": "At the frontier river a peltast once a slave at Athens knows the language; lances are exchanged as pledges and the Macrones cut a road and escort the army.",
-      "location_note": "On the first day from Theches the army reaches the river dividing the Macrones from the Scythini, with another river to cross on the left and the Macrones drawn up opposite; a peltast once a slave at Athens interprets, lances are exchanged as pledges, and the Macrones cut a road and escort the army three days to the Colchian border (4.8.1-5); one of the leg's eight stathmoi."
+      "location_note": "On the first day from Theches the army reaches the river dividing the Macrones from the Scythini, with rugged country on the right and another river to cross on the left; a peltast once a slave at Athens interprets, lances are exchanged as pledges, and the Macrones cut a road (4.8.1-5): the first of the three Macronian stages, a third of the line's run to the Macrones marker. Ainsworth takes the river for a stream east of Bayburt, Paradeisopoulos the Çoruh-Gökçedere confluence; neither lies near this line."
     },
     {
       "n": "IV.24",
@@ -1686,11 +1688,11 @@
       ],
       "at": {
         "leg": 48,
-        "fraction": 0.75
+        "fraction": 0.66
       },
       "confidence": "medium",
       "summary": "The Colchians line a mountain at their border; eighty companies advance in columns with gaps, the enemy line pulls apart, Aeschines' peltasts top it first.",
-      "location_note": "At the Colchian border, after the three days' escort, the Colchians stand on an accessible mountain chain; Xenophon argues for columns by companies, eighty companies form with the peltasts in three divisions, and Aeschines' light troops top the summit first, the villages beyond full of supplies (4.8.5-16). Two stages, seven parasangs, short of Trapezus, so six of the leg's eight stathmoi."
+      "location_note": "At the Colchian border, where the Macrones' three days' escort ends, the Colchians stand on an accessible mountain chain; Xenophon argues for columns by companies, eighty companies form with the peltasts in three divisions, and Aeschines' light troops top the summit first (4.8.5-16). The line's Colchian marker is that border, two stages and seven parasangs short of Trapezus. Ainsworth and Paradeisopoulos put the mountain at the Zigana range, Rennell on the ridge east of Trebizond."
     },
     {
       "n": "IV.25",
@@ -1701,11 +1703,11 @@
       ],
       "at": {
         "leg": 48,
-        "fraction": 0.78
+        "fraction": 0.67
       },
       "confidence": "medium",
       "summary": "Beyond the mountain the soldiers eat honeycomb and go off their heads, vomiting and unable to stand, hundreds down as after a rout; none die, all recover.",
-      "location_note": "In the villages the army quarters in after the Colchian mountain, two stages and seven parasangs before Trapezus (4.8.16-22): the beehives, the honey that sends the soldiers off their heads, hundreds lying as after a defeat, recovery by the third or fourth day. In this edition's marginal numbering the passage falls under the 16 mark; the standard sectioning has it at 4.8.20-21."
+      "location_note": "In the villages the army quarters in once over the Colchian mountain, two stages and seven parasangs before Trapezus (4.8.16-22): the beehives, the honey that sends the soldiers off their heads, hundreds lying as after a defeat, recovery by the third or fourth day; just past the line's Colchian marker. Paradeisopoulos puts it south of Maçka below the Zigana Pass, Ainsworth and Rennell in the villages on the summit of the coast range; none gives a point. Standard sectioning 4.8.20-21."
     },
     {
       "n": "IV.26",
@@ -1936,14 +1938,13 @@
       },
       "confidence": "medium",
       "summary": "After eight stages the army reaches a second Chalybes, a small people under the Mossynoeci who live by mining and working iron.",
-      "location_note": "Reached after eight of the leg's ten stages, before the Tibareni and the two days to Cotyora; the dataset's chalybes entry (stage 57) stands in the Armenian highlands and is the other people."
+      "location_note": "After eight stages through the Mossynoecian country the army reaches these Chalybes, then the Tibareni, then Cotyora in two days. Counting one march from Cerasus to the Mossynoecian frontier, the point is nine of eleven stages along. The writer places them east of Cotyora, unlike the later Chalybes west of it, and the dataset's other Chalybes is the people of the Armenian highlands."
     },
     {
       "n": "V.15",
       "id": "tibareni-omens-forbid-war",
       "title": "The Tibareni spared: the omens refuse war",
       "refs": [
-        "5.5.1",
         "5.5.2"
       ],
       "at": {
@@ -2006,7 +2007,6 @@
       "id": "xenophon-colony-dream",
       "title": "Xenophon's dream of a colony on the Black Sea",
       "refs": [
-        "5.6.9",
         "5.6.15",
         "5.6.20",
         "5.6.25",
@@ -2102,7 +2102,7 @@
       },
       "confidence": "low",
       "summary": "A mule-driver told to carry a collapsed soldier starts to bury him; the man's leg twitches; Xenophon strikes the driver, who still refuses to carry him.",
-      "location_note": "Recalled at the trial: deep snow, the enemy close behind, the rearguard coming up, which fits the march of 4.5 between the snow plain and the villages (or the leg before it); no place is named."
+      "location_note": "Recalled at the trial: deep snow, food gone, the enemy close behind, Xenophon coming up with the rearguard. Of the snow marches, only the day from the snow plain to the underground villages has the enemy on the army's heels and men falling out in the rear. The rearguard ended that day near the warm spring placed at Ilıca, some way short of the village, so the incident lies earlier on that leg. No place is named."
     },
     {
       "n": "VI.1",
@@ -2173,12 +2173,12 @@
         "6.2.1"
       ],
       "at": {
-        "leg": 53,
-        "fraction": 0.5
+        "leg": 51,
+        "fraction": 0.09
       },
-      "confidence": "low",
+      "confidence": "medium",
       "summary": "Sailing west the fleet is said to sight the beach where the Argo moored and to pass the mouths of the Thermodon, Iris, Halys and Parthenius.",
-      "location_note": "The text places the sight of Jason's beach and the mouths of the Thermodon, Iris, Halys and Parthenius on the two-day voyage from Harmene to Heraclea; Dakyns's note says the first three lie east of Sinope, so the passage is suspected of being misplaced."
+      "location_note": "The text puts the sight of Jason's beach and the mouths of the Thermodon, Iris, Halys and Parthenius on the voyage from Harmene to Heraclea. But Jason's beach is the cape of Yasun Burnu, and it and the first three rivers lie between Cotyora and Sinope, as the translator's note and both early commentators say. The point is the cape, on that earlier voyage. Only the Parthenius, by Bartın, lies on the Heraclea voyage."
     },
     {
       "n": "VI.6",
@@ -2236,11 +2236,11 @@
       ],
       "at": {
         "leg": 55,
-        "fraction": 0.7
+        "fraction": 0.91
       },
       "confidence": "low",
       "summary": "Learning from old men that the Arcadians are besieged, Xenophon marches to them, firing the country to seem a larger army, and douses his fires at night.",
-      "location_note": "Xenophon's division is inland between the Heracleotid border and Calpe when its cavalry take the old men; it marches toward the knoll firing the country and camps on a hill forty stades from the enemy's fires; its inland route is off the drawn coastal leg and the point only roughly two thirds along."
+      "location_note": "Marching inland toward Calpe, Xenophon's cavalry meet old men who tell of the siege. The division marches on till supper, firing the country, and camps on a knoll forty stades from the enemy's fires about the Arcadians' knoll, which lay by villages thirty stades from the sea. The point is that camp, some seventy stades (13 km) from Calpe in a straight line, measured on leg 55 as drawn since Wave 10's Phase 5, Xenophon's own way through the heart of the country; the direction is unstated."
     },
     {
       "n": "VI.10",
@@ -2314,9 +2314,9 @@
       "at": {
         "place": "calpe"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "summary": "The Spartan general, sole commander a week before, dies of fever under treatment; Neon the Asinaean takes his place.",
-      "location_note": "Reported in passing at Calpe: he had already died under treatment for fever and Neon had taken his place; the text does not say where he died, but he had reached Calpe by the coast road."
+      "location_note": "Cheirisophus reached Calpe Haven by the seaboard ahead of the others. By the meeting two days after the reunion he had died there under treatment for fever, while the army lay camped by the haven, and Neon had taken his command. Rennell says he died at Calpe."
     },
     {
       "n": "VI.15",
@@ -2531,11 +2531,11 @@
       ],
       "at": {
         "leg": 59,
-        "fraction": 0.5
+        "fraction": 0.47
       },
       "confidence": "medium",
       "summary": "Dropped by Pharnabazus at Parium, Anaxibius gives Xenophon a thirty-oar galley to regather the scattered army and bring it to Perinthus; it welcomes him.",
-      "location_note": "Xenophon sails from Parium with a galley and orders for the Perinthians to escort him on horseback to the army; Medosades' second visit finds him at Selybria, which lies about halfway along the leg from the villages above Byzantium to Perinthus, and the army then proceeds to Perinthus."
+      "location_note": "At Parium Anaxibius gives Xenophon a galley and an order for the Perinthians to escort him to the army. He later recalls that Medosades' second visit came to him in Selybria after he crossed from Parium, and the army then went on to Perinthus. Ainsworth (p. 227) names Selybria, which Dakyns' note puts two-thirds of the way from Byzantium to Perinthus, as the meeting place; it stands 10 km off this leg about 47% along. Where the army welcomed him is not said."
     },
     {
       "n": "VII.8",
@@ -2570,7 +2570,7 @@
       },
       "confidence": "medium",
       "summary": "Xenophon rides sixty stades by night to Seuthes' tower; over Thracian wine Seuthes offers pay, land, a seaside fort, and to Xenophon Bisanthe and his daughter.",
-      "location_note": "The same tower sixty stades from the camp under Perinthus; the deputation rides back to camp before dawn."
+      "location_note": "The tower stands sixty stades, about 11 km, from the camp under Perinthus, which is 15% along this leg. Rennell (p. 267) reads it as inland of Perinthus; the text gives no direction. The deputation rides back to camp before dawn."
     },
     {
       "n": "VII.10",
@@ -2695,7 +2695,7 @@
       },
       "confidence": "low",
       "summary": "At the Delta Heracleides brings back only twenty days' pay from the booty; Xenophon's rebuke makes him an enemy, and Seuthes stops speaking of Bisanthe.",
-      "location_note": "Crossing towards the Thracians above Byzantium the army reaches the Delta, in Teres' country; Dakyns' note says its locality is unknown and the dataset's point is indicative."
+      "location_note": "Crossing toward the Thracians above Byzantium, the army reaches the Delta, in Teres' country. Its locality is unknown: Dakyns' note suggests Declus (Derkos) or the whole neck between the Euxine, the Bosporus and the Propontis, and Rennell (p. 268) takes it as that triangle, rejecting the point at Derkos. The dataset's point is indicative."
     },
     {
       "n": "VII.18",
@@ -2766,7 +2766,7 @@
       },
       "confidence": "medium",
       "summary": "Medosades orders the Greeks out, his Odrysian companion leaves in shame; Xenophon lectures Seuthes, who pays a talent, 600 oxen, 4,000 sheep, 120 slaves.",
-      "location_note": "Xenophon goes to Seuthes' camp, moved some distance off and not located by the text; the cattle and slaves are driven to the army the next day in its villages above Selybria."
+      "location_note": "After Seuthes moves his camp some distance off, the army quarters in Medosades' villages on the road to the sea. The text does not place them, but it last puts the army on the flats above Selybria and next sails from there to Lampsacus. Seuthes' camp, where Xenophon wins the arrears, is not located; the cattle and slaves are driven to the army the next day."
     },
     {
       "n": "VII.22",
@@ -2791,11 +2791,11 @@
       ],
       "at": {
         "leg": 63,
-        "fraction": 0.3
+        "fraction": 0.35
       },
       "confidence": "low",
       "summary": "Next day at Ophrynium Xenophon burns whole swine to Zeus Meilichios in his family's way; that day Bion and Nausicleides bring gifts and buy back his horse.",
-      "location_note": "Ophrynium, not in the dataset, lies on the Hellespont shore below Dardanus, a day from Lampsacus on the way through the Troad and west of the chord to Mount Ida; the fraction is a rough day's march."
+      "location_note": "Ophrynium, not in the dataset, is Pleiades' Ophryneion on the Hellespont shore between Rhoeteum and Dardanus, which Ainsworth (p. 229) gives as a town of Dardania by the grove of Hector. Xenophon reaches it the day after Lampsacus. It lies 36 km west of this leg, and the share is the leg's nearest point to it."
     },
     {
       "n": "VII.24",
@@ -2854,7 +2854,7 @@
       },
       "confidence": "low",
       "summary": "Driving stock and slaves in a hollow square under arrows and slingstones, helped by Gongylus and Procles, they recross the Carcasus with half the men wounded.",
-      "location_note": "The retreat retraces the way from the tower towards Pergamum and recrosses the river Carcasus, which is not in the dataset; the midpoint is a placeholder on the leg the raid used."
+      "location_note": "The raiders retreat from the tower to Pergamum and barely cross the river Carcasus, which is not in the dataset. Pleiades sets the Karkasos north-east of Pergamum, 17 km off this leg, while Ainsworth (p. 232) reads the crossing as the Caicus. No source places the tower or the crossing, so the midpoint of the raid's leg is a placeholder."
     },
     {
       "n": "VII.28",
@@ -2894,7 +2894,7 @@
       "at": null,
       "confidence": "low",
       "summary": "An appended note names the king's governors of each land traversed and counts the march at 215 stages, 1,155 parasangs, 34,650 stades, a year and three months.",
-      "location_note": "An editor's appendix in the manuscripts, printed by Dakyns as a note at the close of 7.8; it lists the governors of every land traversed and sums the whole route, so it belongs to no single place."
+      "location_note": "An appendix in the manuscripts, printed by Dakyns as a note at the close of 7.8. It lists the king's governors of the lands traversed and gives totals of stages, parasangs and time that, as Dakyns notes, run from Ephesus to Cotyora rather than over the whole march. It belongs to no single place."
     }
   ]
 }

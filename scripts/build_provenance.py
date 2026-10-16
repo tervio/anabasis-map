@@ -739,6 +739,8 @@ def episodes_section(ctx):
             where = f'at <a href="#{e["place"]}">{esc(by_id[e["place"]]["name"])}</a>'
         elif e.get("leg"):
             where = f'on <a href="#leg-{e["leg"]}">{esc(e["where"])}</a>'
+        elif e.get("branch"):
+            where = f'on <a href="#branch-{e["branch"]}">{esc(e["where"])}</a>'
         elif e.get("region"):
             where = f'in <a href="#{e["region"]}">{esc(by_id[e["region"]]["name"])}</a>'
         else:

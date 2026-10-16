@@ -262,7 +262,7 @@ LEGS = {
     "cilician_gates": dict(
         halt=("Accordingly they halted a day in the plain", 1),
         clues=[("the entrance into Cilicia by an exceedingly steep cart-road, impracticable against resistance", "Now the entrance was by an exceedingly steep cart-road"),
-               ("Syennesis reported on the summit of the pass; a day's halt in the plain; the pass found abandoned", "but next day came a messenger informing them that Syenesis had left the pass")],
+               ("Syennesis reported on the summit of the pass; a day's halt in the plain; the pass found abandoned", "but next day came a messenger informing them that Syennesis had left the pass")],
         attested=0,
         notes=["The halt is the day in the plain below the pass, before the ascent."]),
     "cilicia": dict(
@@ -454,13 +454,12 @@ LEGS = {
         notes=["The three figures from the ford to the Teleboas (the half-day of five parasangs, then two stages of ten and three of fifteen) are measured together over the whole leg, since the village with the palace that divides them is not a stage of the dataset. Which Tigris source and which stream the Teleboas is are disputed (docs/DECISIONS.md)."]),
     "euphrates_sources": dict(
         figures=[("From this place they marched three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind", {}),
-                 ("From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist", {})],
+                 ("From this point they marched three desert stages--fifteen parasangs--to the river Euphrates, and crossed it in water up to the waist", {})],
         clues=[("three stages, fifteen parasangs, through plain country with Tiribazus following, to a palace with villages; heavy snow", "three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind"),
                ("Tiribazus' camp beyond the hills rushed and taken by the light infantry", "with a loud shout rushed upon the enemy's entrenchment"),
                ("the high pass crossed in deep snow with several guides, the same day Tiribazus had meant to attack", "crossing the high pass the same day on which Tiribazus was to have attacked them"),
-               ("three desert stages, fifteen parasangs, to the Euphrates, crossed waist-deep, its sources said to be near", "three desert stages--fifteen parassangs--to the river Euphrates")],
-        attested=2,
-        notes=["Dakyns prints 'parassangs' here; the number is fifteen."]),
+               ("three desert stages, fifteen parasangs, to the Euphrates, crossed waist-deep, its sources said to be near", "three desert stages--fifteen parasangs--to the river Euphrates")],
+        attested=2),
     "armenian_snow_plain": dict(
         figures=[("From this place they marched through deep snow over a flat country three stages--fifteen parasangs (1)", {})],
         clues=[("three stages, fifteen parasangs, through deep snow over flat country; the north wind in their faces; six feet of snow; thirty men lost", "From this place they marched through deep snow over a flat country three stages")]),

@@ -63,9 +63,38 @@ prints (`<span class="sec" id="1.1.5">`) and gives unnumbered paragraphs a suffi
 (`1.1.5b`). Resolution goes to the nearest mark not above the citation. The cost is that
 an anchor can land mid-paragraph, which is what the printed edition does too.
 
-**The text is Dakyns, unaltered.** Spelling, punctuation and the ASCII double hyphen of
-the Gutenberg file are kept in the data; the page shows the hyphen pair as a dash and
-does nothing else. Footnotes are his, numbered by chapter as he numbered them.
+**The text is Dakyns, without the Gutenberg file's quirks.** The owner's rule
+(2026-10-16): Gutenberg quirks do not show in the outputs. Dakyns' words, spelling and
+punctuation are kept, his own inconsistencies included (Aristonymus and Aristonymous
+both stand); what the transcription added is corrected in `scripts/fetch_text.py`,
+never in the data by hand:
+
+- *Section numbers.* The file prints each of its 274 numbers beside a line near where
+  the section begins, often a line or several after it (that of 1.4.11 two lines below
+  "Thence he marched", that of 2.5.39 seven lines below Cleanor's answer), and the "mark
+  in force" rule then sent a citation a page early. Read against Brownson's Loeb
+  translation, which prints the standard sections (Perseus, `canonical-greekLit`
+  `tlg0032.tlg006.perseus-eng2.xml`, commit 7042732), 196 numbers were moved to the
+  words their section begins with, often a clause, since Dakyns joins and splits
+  Xenophon's sentences; the parser's `SECTION_STARTS` holds each by its opening words
+  and fails on one it cannot place between its neighbours. The audit's P8 and P9 are
+  resolved by it. Every citation was then re-read against its new window: 13 mention
+  citations, those of 5 episodes and, through the seeder, those of legs 2, 21, 30, 38
+  and 49 and of the Arcadians' branch moved to the section that now holds the passage
+  (Parrhasia and Methydrium to 4.1.27, the Tigris to 2.4.13, Mespila to 3.4.10, the
+  Cerasus halt to 5.3.3), and three mentions gained a citation the move uncovered (the
+  barley wine at 4.5.26, the Mossynoecian customs at 5.4.30, the Arcadian split at
+  6.2.16). The route re-run changed those citations and nothing else.
+- *Misprints.* 33 slips of the transcription, each a word or name Dakyns spells right
+  elsewhere ("enojoying", "Syenesis", "Helleens", "Thapascus"), are corrected by the
+  parser's `ERRATA`, which fails unless each occurs exactly once.
+- *Notes.* The marker "(3)" after Cleanor in II.5, whose note the Gutenberg text lost,
+  is dropped (no note is invented); the Aeschylus lines of note 4 to VII.5, unindented
+  in the file, are attached to the note instead of standing as three body paragraphs.
+- *Typography.* The page shows the hyphen pair as a dash, the straight quotes as curly
+  ones, and the transcriber's transliterated Greek, in braces in the file, in italics.
+
+Footnotes are his, numbered by chapter as he numbered them.
 
 **Provenance records, it does not correct.** `data/provenance.json` says for every
 place what Pleiades has and how far away it is. The rules that decide a match are in
@@ -758,6 +787,27 @@ book's last stage if it has not reached it. The readers' kinds (51 of them 'othe
 highlights now do what the tiers and kinds were for. The SVG draws the highlights only,
 with their tooltip; the text page notes each episode beside the paragraph where its first
 citation lands, linked to the map; the provenance page has an entry for every episode.
+
+**Episode locations: the owner's answers (2026-10-16).** Side task D
+(`docs/EPISODE_LOCATIONS.md`) examined the 82 episodes not drawn and asked six
+questions. The owner answered E1 yes: a stage the text describes but does not name
+counts as named for the episode it is the halt of, so the night of fires (IV.11), the
+village at dusk (IV.13) and the underground villages (IV.15) are drawn, as are the
+Zapatas crossing (III.7, the text names the river for it) and the death of Cheirisophus
+at Calpe (VI.14): 106 drawn. With it the owner asked that such a stage carry a heuristic
+name, after a commentator where one names the spot, "Snowy plain near <place>" being
+fine: the snow plain is now "Snowy plain near Erzurum" (Paradeisopoulos 2013, p. 659,
+the plain of Erzurum) and the underground villages "Underground villages near Erzurum"
+(his p. 658, the Karasu valley between Erzurum and Askale), each source in the
+provenance entry; the ids stay. E2 to E6 as recommended: no point form for now (the
+candidate points are in the notes); fractions measured on the drawn line and re-measured
+when it changes; an episode of a body that went its own way sits on its branch, the new
+form `{"branch": id, "fraction": f}` (I.13, Menon's crossing, at the crest of the Taurus
+on his branch, 0.69, still low and not drawn); VI.5 moved to leg 51 at Yasun Burnu,
+medium, its citation still 6.2.1 so that its text links to the passage that tells it;
+IV.19 medium like the other peoples' episodes. All 44 per-episode approvals were taken,
+the 38 declines left as they were; VI.9 was re-measured on leg 55 as Phase 5 redrew it,
+Xenophon's own way inland: seventy stades from Calpe is 0.91 along.
 
 **The leg cards: a method summary, then one card per leg (Wave 10, Phase 6).** The
 provenance page's line-of-march section was a list of the legs after one sentence of

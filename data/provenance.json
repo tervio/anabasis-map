@@ -912,14 +912,14 @@
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the stage (three stages through deep snow over a flat country beyond the Euphrates, 4.5.1) but does not name it; the name is ours, a heuristic one after Paradeisopoulos 2013, p. 659, who calls it the plain of Erzurum (the point lies 31 km from Erzurum; Ainsworth 1844, p. 177, puts the plain between Malazgirt and Hinis instead).",
       "checked": "2026-09-30"
     },
     "armenian_villages": {
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the villages (houses underground, entered by ladder, 4.5.19-26) but names none; the name is ours, a heuristic one after Paradeisopoulos 2013, p. 658, who puts them in the Karasu valley between Erzurum and Askale (the point lies 2 km from Erzurum; Rennell 1816, p. 217, and Ainsworth 1844, p. 177, put them about Hinis instead).",
       "checked": "2026-09-30"
     },
     "phasis_river_armenia": {

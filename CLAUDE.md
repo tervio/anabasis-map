@@ -22,7 +22,11 @@ the `scripts/build_*.py` that renders the page, or the data, and run
 
 **Never hand-edit `data/anabasis_dakyns.json`.** It is `scripts/fetch_text.py`'s parse of
 the committed Gutenberg file, `data/raw/pg1170.txt`, which is never edited either. Fix
-the parser and re-run it.
+the parser and re-run it. The owner's rule: Gutenberg quirks do not show in the outputs.
+A misprint goes into the parser's `ERRATA`; each section number stands at the words its
+section begins with (`SECTION_STARTS`, read against Brownson's Loeb translation, because
+the file prints the numbers beside nearby lines); the text page gives transliterated
+Greek in italics and curly quotes. Dakyns' own spellings stay.
 
 **`data/provenance.json` is seeded, then curated.** `scripts/fetch_pleiades.py` writes it
 and overwrites it on re-run; lasting hand decisions go into the script's
@@ -109,7 +113,9 @@ and the waypoint says which. The build validates the file.
 
 **`data/episodes.json` is curated by hand and never seeded.** The episodes of the story,
 each numbered by its book (`II.3`, a number kept once given), cited, and placed at a
-place, at a share along a leg, in a region or nowhere, with a note saying why. Its
+place, at a share along a leg or a branch, in a region or nowhere, with a note saying
+why. A stage the text describes but does not name counts as named for the episode it
+is the halt of (the owner's answer to E1 of `docs/EPISODE_LOCATIONS.md`). Its
 `highlights` list, by number, is the owner's choice of what the interactive map shows at
 every zoom and the SVG draws; change the list, not the code. An episode is drawn (a
 diamond beside the place, token `--episode`) only where its location is `high`; the rest
@@ -150,7 +156,10 @@ virtual environment outside the Dropbox folder, `~/.venvs/anabasis-map` (README,
 would sync.
 
 **Don't invent coordinates or mentions.** Every named place in the dataset is a name
-Xenophon actually writes and every mention paraphrases something in the text. The seven
+Xenophon actually writes and every mention paraphrases something in the text, except the
+stages the text describes but does not name (the snow plain, the underground villages),
+which carry a heuristic name the owner asked for, after a commentator where one names the
+spot ("Snowy plain near Erzurum"), its source in the provenance entry's `reasoning`. The seven
 places that failed that test (Marathon, Gambrium, the Taurus and four more) are
 `context: true`: background labels with a note, no mentions. An `alternatives` entry
 needs a citable source; the seeded ones are Pleiades points. If you can't source it, leave it out and say the gap
@@ -373,6 +382,6 @@ silently drifting.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset
   says so in `meta.notes`.
 - The Gutenberg text has one footnote marker without a footnote ("(3)" after Cleanor in
-  II.5). The parser leaves it as text. Do not "fix" it by inventing a note.
+  II.5). The parser drops the marker. Do not "fix" it by inventing a note.
 - Pleiades places Thapsacus 735 km from ours and Gymnias 127 km away. Those are
   recorded on the provenance page, not resolved; do not move the points to match.

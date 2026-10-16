@@ -134,3 +134,14 @@ m³/s, and the `NAMED_RIVERS` anchor of `scripts/fetch_geo.py` traced that river
 Great Zab"; the Great Zab joins the Tigris 80 km north, at 35.99 N, 43.34 E, where
 Rennell and Ainsworth put Xenophon's crossing. Nothing was moved; the provenance page
 carries both.
+
+## Where the standard sections begin (Wave 10, the text's quirks, 2026-10-16)
+
+The Gutenberg file of Dakyns prints 274 of the standard section numbers, each beside a
+line near where the section begins and often a line or several after it. To place them,
+a text that prints every standard section was needed, read for the boundaries only.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| Brownson's Loeb translation (1922), Perseus TEI, `PerseusDL/canonical-greekLit`, `data/tlg0032/tlg006/tlg0032.tlg006.perseus-eng2.xml` (commit 7042732, SHA-256 f4c88203…, read 2026-10-16) | all 1,469 standard sections, book, chapter and section as TEI divisions; English, so its opening words can be matched to Dakyns' by eye | CC BY-SA 4.0 (the encoding); the translation is public domain in the US | **chosen**: each of the 274 marks was read beside Brownson's first and last words of the section, and the 196 that do not begin their printed line placed at the words they begin with (`SECTION_STARTS` in `scripts/fetch_text.py`). Nothing of Brownson is copied into the repository; the file is not committed, since the parser does not read it |
+| The Perseus Greek, same repository, `tlg0032.tlg006.perseus-grc2.xml` | the same sections in Greek | CC BY-SA 4.0 | **second best**: not needed once the English matched; at hand for a disputed boundary |

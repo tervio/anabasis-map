@@ -21,6 +21,21 @@ recommendation is to leave the episode as it is.
 doc.** It is the only file in its PR. Compiled 2026-10-16 in a cloud session, for the
 owner to decide on and the local session to carry out.
 
+**The owner's answers (2026-10-16), carried out.** E1 yes, with a heuristic name for a
+stage the text describes but does not name, after a commentator where one names the
+spot ("Snowy plain near <place>" would do): the snow plain is now "Snowy plain near
+Erzurum" and the underground villages "Underground villages near Erzurum", after
+Paradeisopoulos. E2 to E6 as recommended; on E5 the owner notes that the episode's text
+still links to the passage that tells it (6.2.1). All 44 approvals were taken and the 38
+declines left alone; 106 episodes are now drawn. Two entries changed in the carrying
+out, because Phase 5 had already landed: VI.9 is 0.91 along leg 55 as redrawn (seventy
+stades from Calpe on Xenophon's own way), not 0.89; and I.13 sits on Menon's branch in
+the new `{"branch": id, "fraction": f}` form E4 asked for, at the crest of the Taurus
+(0.69), still low. The section marks were re-anchored the same day (the mention audit's
+P8 and P9), which moved the citations of II.16 (2.4.13), III.11 (3.4.10), V.15 (5.5.2)
+and V.19 (from 5.6.15) and added 3.1.7 to III.1; no fraction depends on them.
+`docs/DECISIONS.md` records it.
+
 ## The sources, and the rules applied
 
 - **The text.** `data/anabasis_dakyns.json`, Dakyns' translation with his notes. A

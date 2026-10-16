@@ -827,16 +827,38 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Seven new river places would each warn "no river line" until `fetch_geo.py`'s
     `NAMED_RIVERS` takes them; "Selinus" names both rivers in one sentence and stays
     unlinked.
+- The owner's answers to the mention audit's Gutenberg question and to E1–E6 of the
+  episode locations (2026-10-16, local).
+  - **Gutenberg quirks do not show in the outputs** (the owner's answer on the mention
+    audit, settling P8 and P9). Checked against Brownson's Loeb translation (Perseus),
+    196 of the 274 marginal section numbers stand a line or more after the words their
+    section begins with; `scripts/fetch_text.py` places every one there
+    (`SECTION_STARTS`), corrects 33 transcription misprints (`ERRATA`), drops the
+    orphan "(3)" after Cleanor and attaches the continuation of note 4 to VII.5 (421
+    paragraphs now). The text page sets the transliterated Greek in italics and the
+    quotes curly. Every citation re-read against its new window: 13 mention citations
+    and those of 5 episodes moved, 3 mentions gained one, and the re-seeded legs moved
+    their own (legs 2, 21, 30, 38, 49, the Arcadians' branch; P9's three among them).
+    The inference re-run changed those citations and the two new stage names, no line.
+    The name index lost the misprints it had kept as forms or ignore words (and gained
+    Neon, whose lower-case "neon" had been the Aeschylus line in the body).
+  - **Episode locations** (`docs/EPISODE_LOCATIONS.md`): E1 yes, with heuristic names
+    for the stages the text describes but does not name ("Snowy plain near Erzurum",
+    "Underground villages near Erzurum", after Paradeisopoulos); E2–E6 as recommended;
+    all 44 approvals taken. 106 episodes drawn (101 before). New `at` form
+    `{"branch": id, "fraction": f}` (I.13 on Menon's branch at the Taurus crest, 0.69);
+    VI.9 re-measured on the redrawn leg 55 (0.91); VI.5 on leg 51, its citation kept.
+  - Docs: DECISIONS (the text without the file's quirks; the episode answers), DATA,
+    ROADMAP (conventions), SOURCES, CLAUDE.md, the two proposal documents.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0 to 7; Phase 8 waits on the owner's
-choice of corrections. Waiting on the owner, every item numbered to answer by: the mention
-audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
-proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
-approved ones); and the episode locations, 82 proposals and questions E1–E6
-(`docs/EPISODE_LOCATIONS.md`, merged as PR #9); and the places the dataset lacks,
-C1–C30 (`docs/MISSING_PLACES.md`, merged as PR #10).
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0 to 7, and the episode locations. Phase 8
+waits on the owner's choice of corrections. Waiting on the owner, every item numbered
+to answer by: the mention audit's proposals P1–P7, P10 and P11 (`docs/MENTION_AUDIT.md`;
+P8 and P9 settled by the owner's rule on Gutenberg quirks); the Phase 8 proposals a1–b6
+(`docs/CORRECTIONS.md`; then Phase 8 makes the approved ones); and the places the
+dataset lacks, C1–C30 (`docs/MISSING_PLACES.md`).
 
 ## To do (not blockers)
 
@@ -863,18 +885,6 @@ specifications the phases refer to.
   place with its mentions cited and, for a point, a Pleiades coordinate, and its word
   moves from `OPEN` to a form. The proposals, C1 to C30, are in
   `docs/MISSING_PLACES.md` (side task C).
-- Section marks printed a line late in `data/raw/pg1170.txt` (found by the mention
-  audit, 5 confirmed cases): the mark-in-force rule then cites the previous section.
-  The audit fixed the mentions and clues it found; proposal P9 asks whether
-  `seed_legs.py`'s `locate`, or `common.TextIndex` for every citation, should learn the
-  case rather than having each citation corrected by hand.
-- The text parser takes the continuation of Dakyns' note 4 to VII.5 (the Aeschylus
-  lines on the Salmydessian coast, unindented in `data/raw/pg1170.txt`) for three body
-  paragraphs at the end of 7.5. `scripts/fetch_text.py` should attach unindented lines
-  that follow a note to the note; check the 7.5 anchors after the fix (the three
-  paragraphs carry no section mark). Until then `Salmudesian` and `Salmydesian` link to
-  Salmydessus from those paragraphs, and after the fix the report will name
-  `Salmudesia` and `Inhospitable` as ignore entries that no longer occur.
 - Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,
   Certonus), once each candidate has a citable coordinate.
 - Episodes of interest (asked 2026-10-01): the memorable incidents of the book, each

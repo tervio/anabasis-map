@@ -128,7 +128,7 @@
         {
           "stathmoi": 1,
           "parasangs": 8,
-          "ref": "1.2.1",
+          "ref": "1.2.6",
           "read": "Crossing it, he marched through Phrygia a single stage, of eight parasangs, to Colossae",
           "span": [
             2,
@@ -137,7 +137,6 @@
         }
       ],
       "refs": [
-        "1.2.1",
         "1.2.6"
       ],
       "halt_days": 7,
@@ -923,7 +922,7 @@
         {
           "stathmoi": 3,
           "parasangs": 15,
-          "ref": "1.4.8",
+          "ref": "1.4.11",
           "read": "Thence he marched on three stages--fifteen parasangs--to the river Euphrates",
           "span": [
             24,
@@ -932,7 +931,6 @@
         }
       ],
       "refs": [
-        "1.4.8",
         "1.4.11"
       ],
       "halt_days": 5,
@@ -1440,7 +1438,7 @@
         {
           "stathmoi": 2,
           "parasangs": 8,
-          "ref": "2.4.7",
+          "ref": "2.4.13",
           "read": "From this point they marched two stages--eight parasangs--and crossed two canals, the first by a regular bridge, the other spanned by a bridge of seven boats",
           "span": [
             36,
@@ -1449,14 +1447,14 @@
         }
       ],
       "refs": [
-        "2.4.7",
+        "2.4.13",
         "2.4.21"
       ],
       "halt_days": 0,
       "clues": [
         {
           "text": "two stages, eight parasangs, across two canals, one by a bridge and one by a bridge of seven boats, fed from the Tigris",
-          "ref": "2.4.7"
+          "ref": "2.4.13"
         },
         {
           "text": "the Tigris crossed by the bridge of thirty-seven vessels at Sittace",
@@ -1796,7 +1794,7 @@
         {
           "stathmoi": 1,
           "parasangs": 6,
-          "ref": "3.4.3",
+          "ref": "3.4.10",
           "read": "From this place they marched one stage of six parasangs to a great deserted fortress",
           "span": [
             45,
@@ -1805,13 +1803,13 @@
         }
       ],
       "refs": [
-        "3.4.3"
+        "3.4.10"
       ],
       "halt_days": 0,
       "clues": [
         {
           "text": "one stage, six parasangs, to the deserted fortress of Mespila",
-          "ref": "3.4.3"
+          "ref": "3.4.10"
         }
       ],
       "constraints": [
@@ -1820,7 +1818,7 @@
           "river": "tigris",
           "max_km": 20,
           "clue": 0,
-          "ref": "3.4.3"
+          "ref": "3.4.10"
         }
       ],
       "attested": null,
@@ -2081,7 +2079,7 @@
           "stathmoi": 3,
           "parasangs": 15,
           "ref": "4.5.1",
-          "read": "From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist",
+          "read": "From this point they marched three desert stages--fifteen parasangs--to the river Euphrates, and crossed it in water up to the waist",
           "span": [
             50,
             51
@@ -2114,9 +2112,7 @@
       ],
       "constraints": [],
       "attested": 2,
-      "notes": [
-        "Dakyns prints 'parassangs' here; the number is fifteen."
-      ]
+      "notes": []
     },
     {
       "n": 42,
@@ -2645,7 +2641,8 @@
       ],
       "refs": [
         "5.2.1",
-        "5.3.1"
+        "5.3.1",
+        "5.3.3"
       ],
       "halt_days": 10,
       "clues": [
@@ -2676,7 +2673,7 @@
         "A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing.",
         "The three days are counted from Trapezus, where the ships also left; the Drilae were a sortie from the city and back."
       ],
-      "halt_ref": "5.3.1"
+      "halt_ref": "5.3.3"
     },
     {
       "n": 50,
@@ -3901,7 +3898,7 @@
         },
         {
           "text": "the army in three divisions: the Arcadians and Achaeans over 4,500 heavy infantry",
-          "ref": "6.2.10"
+          "ref": "6.2.16"
         }
       ],
       "constraints": [
@@ -3916,8 +3913,7 @@
       "attested": null,
       "refs": [
         "6.2.16",
-        "6.3.1",
-        "6.2.10"
+        "6.3.1"
       ],
       "notes": [
         "Their raid inland from Calpe and the siege on the knoll are a sortie out of Calpe and back (D21), not part of the branch, which ends at the landing."

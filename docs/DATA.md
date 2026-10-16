@@ -137,14 +137,16 @@ chapter is `{n, paragraphs[]}`, and each paragraph:
 
 | field | what |
 | --- | --- |
-| `section` | the marginal section number printed on the paragraph's first line, or `null` |
-| `marks` | every marginal number in the paragraph, as `[section, offset]`; the offset is the character position in `text` of the start of the line the number was printed on |
-| `text` | the paragraph, lines joined with single spaces, the marginal numbers removed, Dakyns' inline footnote markers `(n)` kept |
+| `section` | the section the paragraph begins with, or `null` |
+| `marks` | every section whose number the Gutenberg file prints in this paragraph's margin, as `[section, offset]`; the offset is the character position in `text` of the words the section begins with (`SECTION_STARTS` in `scripts/fetch_text.py`, read against Brownson's Loeb translation, places the 196 that do not begin at the start of their printed line) |
+| `text` | the paragraph, lines joined with single spaces, the marginal numbers removed, Dakyns' inline footnote markers `(n)` kept (the one whose note the Gutenberg text lost is dropped), the transcription's evident misprints corrected (`ERRATA`) |
 | `notes` | Dakyns' footnotes cited in this paragraph, `{n, text}`, numbered per chapter as he numbered them |
 
 The anchors the text page gives these are described in `docs/ROADMAP.md` (Conventions)
 and computed by `common.chapter_anchors`. Words in braces are the Gutenberg
-transcriber's transliterations of Greek. The build checks: books 1–7, chapters
+transcriber's transliterations of Greek; the text page sets them in italics without the
+braces, and gives the file's straight quotes as curly ones. No Gutenberg convention or
+slip shows in an output: it is corrected in the parser, with the reason in its tables. The build checks: books 1–7, chapters
 numbered from 1, the first paragraph of every chapter carrying section 1, marks strictly
 increasing within a chapter, footnotes numbered consecutively.
 
@@ -436,13 +438,13 @@ the candidates with their tiers); all 183 taken.
 | `episodes[].id` | a stable slug, lower-case words joined by hyphens; the map's hash `#ep-<id>` and the provenance entry `provenance.html#ep-<id>` |
 | `episodes[].title`, `summary` | a title and a one-line paraphrase, the summary at most 200 characters |
 | `episodes[].refs` | the passages, `book.chapter.section`, the first where the episode begins (the text page notes it beside that paragraph) |
-| `episodes[].at` | where the text puts it: `{"place": id}`, `{"leg": n, "fraction": 0–1}` (the share along that leg the text supports, measured along the drawn line), `{"region": id}` (a people, region or district), or `null` where the text names no place |
-| `episodes[].confidence` | how surely it is located, on the places' scale: `high` at a place the text names for it, `medium` on a known leg or at a place the text implies, `low` only roughly |
+| `episodes[].at` | where the text puts it: `{"place": id}`, `{"leg": n, "fraction": 0–1}` (the share along that leg the text supports, measured along the drawn line), `{"branch": id, "fraction": 0–1}` (the same along a branch of `legs.json` `branches[]`, for an episode of a body that went its own way), `{"region": id}` (a people, region or district), or `null` where the text names no place |
+| `episodes[].confidence` | how surely it is located, on the places' scale: `high` at a place the text names for it (a stage the text describes but does not name counts, for the episode it is the halt of), `medium` on a known leg or at a place the text implies, `low` only roughly |
 | `episodes[].location_note` | why it is placed there, read on the provenance page and in the map's panel |
 | `meta.counts` | rewritten by every build: by book, by confidence, by kind of location, drawn, highlights |
 
-An episode is **drawn** where its confidence is `high` and it is at a place or on a
-leg (`common.episode_drawn`): a diamond above and to the left of the place's marker.
+An episode is **drawn** where its confidence is `high` and it is at a place, on a leg
+or on a branch (`common.episode_drawn`): a diamond above and to the left of the place's marker.
 The rest stay in the map's list and on the provenance page, with their note, until a
 location is found.
 

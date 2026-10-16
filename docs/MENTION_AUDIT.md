@@ -6,6 +6,19 @@ figure, halt and sail citation of `data/legs.json` (the `LEGS` table of
 `scripts/seed_legs.py`) against the text. This file is the record; `docs/STATUS.md` is
 left to the local session to fold in.
 
+**The owner's answer (2026-10-16): Gutenberg quirks should not show in outputs.** That
+settles P8 and P9 by a general fix rather than case by case. Checked against Brownson's
+Loeb translation, the one-line-late mark turned out to be the rule, not the exception:
+196 of the file's 274 section numbers stand a line or more after the words their section
+begins with. `scripts/fetch_text.py` now places every one at those words
+(`SECTION_STARTS`), so the mark in force is right wherever a phrase stands: the three
+P9 entries now cite 1.2.6, 1.4.11 and 5.3.3 by themselves, and P8's Callimachus (with
+Aristonymus) is cited 4.1.27, where Brownson's section 27 begins with the volunteers.
+Every other citation was re-read against its new window (`docs/DECISIONS.md`, "The
+text is Dakyns, without the Gutenberg file's quirks"). The same rule corrected 33
+misprints of the transcription, dropped the orphan marker "(3)" and attached the
+continuation of note 4 to VII.5. P1 to P7, P10 and P11 still wait on the owner.
+
 ## Method
 
 - **The passage in force.** For each citation, the window of `data/anabasis_dakyns.json`

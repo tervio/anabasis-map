@@ -977,7 +977,7 @@
           "book": 2,
           "detail": "Crossed at Sittace by a bridge of thirty-seven boats; followed north thereafter.",
           "refs": [
-            "2.4.7",
+            "2.4.13",
             "2.4.21"
           ]
         },
@@ -1348,7 +1348,7 @@
     },
     {
       "id": "armenian_snow_plain",
-      "name": "The snow plain of Armenia",
+      "name": "Snowy plain near Erzurum",
       "feature_type": "plain",
       "modern": "Erzurum plateau, Turkiye",
       "lat": 39.75,
@@ -1369,7 +1369,7 @@
     },
     {
       "id": "armenian_villages",
-      "name": "Armenian underground villages",
+      "name": "Underground villages near Erzurum",
       "feature_type": "villages",
       "modern": "eastern Anatolian plateau, Turkiye",
       "lat": 39.9,
@@ -1383,6 +1383,7 @@
           "detail": "Underground houses entered by ladder, with the livestock indoors and barley wine drunk through reeds; a week's rest, the headman kept as guide.",
           "refs": [
             "4.5.19",
+            "4.5.26",
             "4.5.33",
             "4.6.1"
           ]
@@ -1612,8 +1613,8 @@
           "book": 5,
           "detail": "Debated as a route home, and as a place to found a city.",
           "refs": [
-            "5.6.9",
-            "5.6.15"
+            "5.6.15",
+            "5.6.20"
           ]
         }
       ]
@@ -1754,7 +1755,8 @@
           "detail": "Alliance with one faction against the other; the wooden towers, the fattened children, the public acts Xenophon calls the strangest customs met on the march.",
           "refs": [
             "5.4.1",
-            "5.4.23"
+            "5.4.23",
+            "5.4.30"
           ]
         }
       ]
@@ -1777,7 +1779,6 @@
           "book": 5,
           "detail": "Level, easy country; the Greeks accept gifts and pass through peacefully after the omens forbid attack.",
           "refs": [
-            "5.5.1",
             "5.5.2"
           ]
         }
@@ -2257,7 +2258,7 @@
           "book": 7,
           "detail": "Crossed toward Adramyttium.",
           "refs": [
-            "7.8.8"
+            "7.8.1"
           ]
         }
       ]
@@ -2622,7 +2623,7 @@
           "detail": "A Milesian woman who escapes at the battle.",
           "person": "Cyrus's second concubine",
           "refs": [
-            "1.10.1"
+            "1.10.3"
           ]
         }
       ]
@@ -2687,7 +2688,7 @@
           "detail": "Lacedaemonian exile under sentence of death.",
           "person": "Clearchus",
           "refs": [
-            "1.1.5"
+            "1.1.9"
           ]
         },
         {
@@ -2696,7 +2697,7 @@
           "detail": "Lacedaemonian, later joint and then sole commander.",
           "person": "Cheirisophus",
           "refs": [
-            "1.4.1"
+            "1.4.3"
           ]
         },
         {
@@ -2773,7 +2774,6 @@
           "book": 1,
           "detail": "Where Clearchus made war on the Thracians with Cyrus's money.",
           "refs": [
-            "1.1.5",
             "1.1.9",
             "1.3.1"
           ]
@@ -2963,7 +2963,6 @@
           "detail": "Achaean, urges demanding money from Heraclea.",
           "person": "Lycon",
           "refs": [
-            "6.2.1",
             "6.2.4"
           ]
         },
@@ -2982,7 +2981,8 @@
           "detail": "Arcadians and Achaeans form the largest faction and split off as a separate army.",
           "refs": [
             "6.2.4",
-            "6.2.10"
+            "6.2.10",
+            "6.2.16"
           ]
         }
       ]
@@ -3183,7 +3183,7 @@
           "detail": "Parrhasian captain, rival of Agasias on the wall.",
           "person": "Callimachus",
           "refs": [
-            "4.1.19",
+            "4.1.27",
             "4.7.6"
           ]
         },
@@ -3732,7 +3732,7 @@
           "detail": "Elean, the senior captain who speaks first at the council.",
           "person": "Hieronymus",
           "refs": [
-            "3.1.27"
+            "3.1.34"
           ]
         }
       ]
@@ -3856,7 +3856,7 @@
           "detail": "Methydrian captain, prominent in the mountain fighting.",
           "person": "Aristonymus",
           "refs": [
-            "4.1.19",
+            "4.1.27",
             "4.6.17",
             "4.7.6"
           ]
@@ -4149,7 +4149,7 @@
           "book": 6,
           "detail": "Mantineans among the Arcadians whose armed dancing impresses the Paphlagonians.",
           "refs": [
-            "6.1.6"
+            "6.1.11"
           ]
         }
       ]

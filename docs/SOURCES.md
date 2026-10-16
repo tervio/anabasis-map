@@ -19,13 +19,20 @@ builds, and the Project Gutenberg trademark is not used, as the Gutenberg licenc
 requires of copies that drop it. The eBook's own reference numbers, marginal section
 numbers and Dakyns' footnotes are kept.
 
-What the file gives, and what it doesn't: 7 books, 51 chapters, 424 paragraphs, 274
-marginal section numbers (printed where a section begins, so most sit mid-paragraph)
-and 157 footnotes. The section numbering is the standard one but not every section is
-marked, which is why a citation resolves to the nearest marked section not above it.
-The Greek that Dakyns quotes is the transcriber's transliteration, in braces. One
+What the file gives, and what it doesn't: 7 books, 51 chapters, 421 paragraphs, 274
+marginal section numbers and 157 footnotes. The section numbering is the standard one
+but not every section is marked, which is why a citation resolves to the nearest marked
+section not above it. The file prints each number beside a line near where its section
+begins, often a line or several after it; the parser places each at the words the
+section begins with, read against Brownson's Loeb translation (Perseus,
+`canonical-greekLit`, `tlg0032.tlg006.perseus-eng2.xml`, CC BY-SA 4.0, consulted for the
+section boundaries only, nothing copied). The Greek that Dakyns quotes is the
+transcriber's transliteration, in braces, which the text page sets in italics. One
 footnote marker, "(3)" after Cleanor's name in II.5, has no note in the Gutenberg text;
-it is left as plain text.
+the parser drops it rather than invent a note. The transcription's evident misprints
+(33, such as "enojoying" and "Syenesis") are corrected by the parser's `ERRATA`, and the
+continuation of note 4 to VII.5 (the Aeschylus lines), unindented in the file, is
+attached to the note.
 
 Names vary between manuscripts and editions. Where they do, the dataset takes the
 commonest form and records the variant in `alt_names`. The known trouble spots:

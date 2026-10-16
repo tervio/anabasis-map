@@ -115,11 +115,11 @@ NOT_FORMS = {
 # reading of docs/NAME_REPORT.md (Wave 10, Phase 7); a word goes here only when no
 # occurrence of it names a place.
 IGNORE = [
-    # people, gods and heroes, festivals and dances, Greek transliterations, misprinted
-    # personal names, and words capitalised at the start of a sentence or a heading
+    # people, gods and heroes, festivals and dances, Greek transliterations, and words
+    # capitalised at the start of a sentence or a heading
     "ARTEMIS", "Abrocomas", "Abrozelmes", "Aeetes", "Aeneas", "Aeschines", "Agasias",
-    "Agasis", "Agesilaus", "Agias", "Amazons", "Amphicrates", "Amphidemus", "Anaxibius",
-    "Anixibius", "Antileon", "Apollo", "Apollonides", "Arbaces", "Archagoras",
+    "Agesilaus", "Agias", "Amazons", "Amphicrates", "Amphidemus", "Anaxibius",
+    "Antileon", "Apollo", "Apollonides", "Arbaces", "Archagoras",
     "Arexion", "Argo", "Ariaeus", "Aristarchus", "Aristeas", "Aristippus", "Ariston",
     "Aristonymous", "Aristonymus", "Artagerses", "Artaozus", "Artapates", "Artapes",
     "Artaxerxes", "Artemis", "Artuchas", "Arystas", "Asiatics", "Asidates", "Athenaia",
@@ -131,22 +131,20 @@ IGNORE = [
     "Democrates", "Dercylidas", "Dexippus", "Dracontius", "ENJOYS", "Early",
     "Episthenes", "Epyaxa", "Eteonicus", "Eucleides", "Eurylochus", "Eurymachus",
     "Gaulites", "Glus", "Gnesippus", "Gobryas", "Gongylus", "Gorgias", "Gorgion",
-    "Haunted", "Hecatonymus", "Hegesander", "Heracleides", "Heracles", "Heracliedes",
-    "Hieronymous", "Hieronymus", "Howbeit", "I", "Inhospitable", "Itabelius", "Lycaea",
+    "Haunted", "Hecatonymus", "Hegesander", "Heracleides", "Heracles", "Hieronymus", "Howbeit", "I", "Itabelius", "Lycaea",
     "Lycius", "Lycon", "Maesades", "Maybe", "Medea", "Medocus", "Medosades",
     "Megabyzus", "Megaphernes", "Meilichios", "Menon", "Midas", "Miltocythes",
-    "Mithridates", "Mysus", "Nausicleides", "Nicander", "Nicarchus", "Nicomachus", "O",
+    "Mithridates", "Mysus", "Nausicleides", "Neon", "Nicander", "Nicarchus", "Nicomachus", "O",
     "Odysseus", "Oh", "Orontas", "Overwhelmed", "PRODUCE", "Pardon", "Pasion",
     "Pategyas", "Persian-speaking", "Phalinus", "Pharnabazus", "Philesius",
     "Philoxenus", "Phrasias", "Phryniscus", "Pigres", "Polus", "Polycrates",
     "Polynicus", "Polystratus", "Procles", "Proxenus", "Pyrrhias", "Pyrrhic",
-    "Pythagoras", "REPAIR", "RESIDUE", "Rely", "Rhathines", "Righteously", "Salmudesia",
-    "Samolas", "Saviour", "Secondly", "Seuthes", "Silanus", "Sitalcas", "Slices",
+    "Pythagoras", "REPAIR", "RESIDUE", "Rely", "Rhathines", "Righteously", "Samolas", "Saviour", "Secondly", "Seuthes", "Silanus", "Sitalcas", "Slices",
     "Smicres", "Socrates", "Sophaenetus", "Sosis", "Soteridas", "Spithridates",
-    "Stratocles", "Subsequently", "Syenesis", "Syennesis", "Tamos", "Teres", "Tharypas",
+    "Stratocles", "Subsequently", "Syennesis", "Tamos", "Teres", "Tharypas",
     "Theogenes", "Theopompus", "Thereat", "Thibron", "Thorax", "Timasion",
     "Timesitheus", "Tiribazus", "Tissaphernes", "Tolmides", "Twins", "Xanthicles",
-    "Xenias", "Xenonphon", "Xenophon", "Xerxes", "Yes", "Zelarchus", "Zeus"
+    "Xenias", "Xenophon", "Xerxes", "Yes", "Zelarchus", "Zeus"
 ]
 
 # Capitalised words that may name a place but are not linked, each with the note on
@@ -157,7 +155,6 @@ OPEN = {
     "Hellenes": ("the army's own name for itself; follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Hellene": ("follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Hellenic": ("follows the Hellas question: a form of Hellas if it is added, ignored if not"),
-    "Helleens": ("a Gutenberg misprint of Hellenes; follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Greek": ("Dakyns' English for the Hellenes, and for their language; follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Asia": ("the continent across the straits from Thrace, and Asia Minor; not in the dataset, and like Hellas a question of whether a continent-scale label belongs on the map"),
     "Europe": ("the European shore over against Asia; follows the Asia question: a form of Asia if it is added, ignored if not"),
@@ -173,7 +170,7 @@ OPEN = {
     "Neontichos": ("a place Xenophon names that the dataset lacks: one of the three Propontis forts Seuthes promised Xenophon; referenced, never visited"),
     "Halys": ("a place Xenophon names that the dataset lacks: a river of the land route Hecatonymus describes as impassable without boats, and passed at its mouth on the voyage to Heraclea"),
     "Iris": ("a place Xenophon names that the dataset lacks: a river of the land route in Hecatonymus' speech, and passed at its mouth on the voyage to Heraclea"),
-    "Thermodon": ("a place Xenophon names that the dataset lacks: the first river of the land route in Hecatonymus' speech, passed at its mouth on the voyage; one occurrence is in Dakyns' note to 7.5 that the parser left in the body"),
+    "Thermodon": ("a place Xenophon names that the dataset lacks: the first river of the land route in Hecatonymus' speech, passed at its mouth on the voyage"),
     "Parthenius": ("a place Xenophon names that the dataset lacks: a river of Paphlagonia in Hecatonymus' speech and on the voyage to Heraclea; not the Mysian Parthenium (NOT_FORMS keeps them apart)"),
     "Lycus": ("a place Xenophon names that the dataset lacks: the river through the plain of Heraclea, where the army lay"),
     "Mariandynians": ("a place Xenophon names that the dataset lacks: the people in whose land Heraclea lies; a label the dataset could carry like the other peoples"),
@@ -203,10 +200,11 @@ for pid, extra in (("chios", ["Chian"]), ("asine", ["Asinaean"]), ("crete", ["Cr
     EXTRA.setdefault(pid, []).extend(extra)
     NOT_FORMS.get(pid, set()).difference_update(extra)
 
-# Gutenberg misprints and Dakyns' own variants that name a place in the dataset, and
-# 'Western Armenia' and 'European Thracians' as one form each, so that 'Western' and
-# 'European' are not words of their own (Wave 10, Phase 7).
-for pid, extra in (("achaea", ["Archaeans"]), ("asine", ["Asniaean"]), ("colchis", ["Colchis"]), ("lacedaemon", ["Lacedeamonians"]), ("orchomenus_arcadia", ["Ochomenian"]), ("persia", ["Pesians"]), ("salmydessus", ["Salmudesian", "Salmydesian"]), ("thapsacus", ["Thapascus"]), ("armenia", ["Western Armenia"]), ("thrace", ["European Thracians"])):
+# Dakyns' own variants that name a place in the dataset, and 'Western Armenia' and
+# 'European Thracians' as one form each, so that 'Western' and 'European' are not
+# words of their own (Wave 10, Phase 7). The Gutenberg misprints once listed here are
+# corrected by scripts/fetch_text.py's ERRATA.
+for pid, extra in (("colchis", ["Colchis"]), ("armenia", ["Western Armenia"]), ("thrace", ["European Thracians"])):
     EXTRA.setdefault(pid, []).extend(extra)
 
 

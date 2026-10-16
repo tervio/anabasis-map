@@ -20,6 +20,7 @@ from common import esc
 
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 RE_FN = re.compile(r"\((\d+)\)")
+RE_BRACES = re.compile(r"\{([^{}]*)\}")
 
 CSS = """
 *,*::before,*::after{box-sizing:border-box}
@@ -104,9 +105,10 @@ def render_paragraph(text, marks, notes, links=()):
     (Wave 3) place names linked to the map.
 
     marks: [(section, id_or_None, offset)]; links: [(start, end, href, title)],
-    non-overlapping, sorted. Section spans break the text at line starts, links at
-    word boundaries, so the two never cut each other."""
+    non-overlapping, sorted. Section spans break the text where the sections begin,
+    links at word boundaries; a section never begins inside a place name."""
     have = {n["n"] for n in notes}
+    text = common.smart_quotes(text)
     cuts = sorted({0, len(text)} | {m[2] for m in marks} | {b for l in links for b in l[:2]})
     mark_at = {m[2]: m for m in marks}
     link_at = {l[0]: l for l in links}
@@ -124,10 +126,16 @@ def render_paragraph(text, marks, notes, links=()):
             open_link = link_at[a]
             title = f' title="{esc(open_link[3])}"' if open_link[3] else ""
             out.append(f'<a class="place" href="{esc(open_link[2])}"{title}>')
-        out.append(fn_markers(esc(common.typographic(text[a:b])), have))
+        out.append(fn_markers(greek(esc(common.typographic(text[a:b]))), have))
     if open_link:
         out.append("</a>")
     return "".join(out)
+
+
+def greek(html_text):
+    """The Gutenberg transcriber's transliterations of Greek, in braces in the file,
+    set in italics without the braces."""
+    return RE_BRACES.sub(r'<i lang="grc-Latn">\1</i>', html_text)
 
 
 def fn_markers(html_text, have):
@@ -250,7 +258,7 @@ def build(ctx):
                    + "</div></li>")
         body.append(f'<h2 class="book" id="{bn}"><small>Xenophon, Anabasis</small>Book {ROMAN[bn]}</h2>')
         for pre in b.get("preamble", []):
-            body.append(f'<p class="preamble">{esc(common.typographic(pre))}</p>')
+            body.append(f'<p class="preamble">{greek(esc(common.prose(pre)))}</p>')
         for c in b["chapters"]:
             cn = c["n"]
             cid = f"{bn}.{cn}"
@@ -268,7 +276,7 @@ def build(ctx):
                     body.append('<aside class="notes">' + "".join(
                         f'<p class="ep"><span class="n">◆</span><a href="{common.OUTPUTS["map"]}#ep-{esc(e["id"])}" '
                         f'title="This episode on the map">{esc(e["n"])} {esc(e["title"])}</a></p>' for e in eps) + "".join(
-                        f'<p id="fn-{cid}-{n["n"]}"><span class="n">({n["n"]})</span>{esc(common.typographic(n["text"]))}</p>'
+                        f'<p id="fn-{cid}-{n["n"]}"><span class="n">({n["n"]})</span>{greek(esc(common.prose(n["text"])))}</p>'
                         for n in p["notes"]) + "</aside>")
                 body.append("</div>")
 
@@ -309,8 +317,11 @@ def build(ctx):
 <p>The text is H. G. Dakyns' translation of the <i>Anabasis</i> (1890s), as digitised by Project Gutenberg
 ({esc(meta['source'])}, public domain). The numbers in the margin are the section numbers of the
 standard reference system, printed where each section begins; the anchors on this page follow them,
-so that <code>#1.2.6</code> lands on Book I, chapter 2, section 6. Footnotes are Dakyns' own, numbered by chapter.
-Words in braces are the Gutenberg transcriber's transliterations of Greek.{" Place names are linked to the map: a dotted underline marks one." if annotator else ""}{" A diamond in the margin marks where an episode of the story begins, with its number, and links to it on the map." if ep_at else ""}</p>
+so that <code>#1.2.6</code> lands on Book I, chapter 2, section 6. The Gutenberg file prints each number beside
+a nearby line, often a line or two after the section begins; here each stands at the words the section begins
+with, placed by comparison with Brownson's Loeb translation, and the transcription's evident misprints are corrected.
+Footnotes are Dakyns' own, numbered by chapter; the Greek in them is given in the Gutenberg transcriber's
+transliteration, in italics.{" Place names are linked to the map: a dotted underline marks one." if annotator else ""}{" A diamond in the margin marks where an episode of the story begins, with its number, and links to it on the map." if ep_at else ""}</p>
 <p>{counts['books']} books, {counts['chapters']} chapters, {counts['paragraphs']} paragraphs, {counts['section_marks']} section marks, {counts['footnotes']} footnotes.</p>
 </div>
 """

@@ -1044,6 +1044,7 @@ function renderEpisodes(focus){
   h+='<p class="links"><a href="provenance.html#ep-'+focus.id+'">How it is placed</a>';
   if(p) h+=' · <a class="toplace" href="#'+p.id+'"></a>';
   if(focus.leg) h+=' · <a href="provenance.html#leg-'+focus.leg+'">Leg '+focus.leg+'</a>';
+  if(focus.branch) h+=' · <a href="provenance.html#branch-'+focus.branch+'">The branch</a>';
   h+='</p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent = focus.spot ? (p ? p.name : focus.where) : focus.title;

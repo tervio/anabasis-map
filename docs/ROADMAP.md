@@ -89,11 +89,13 @@ mention stays as `docs/DATA.md` describes it.
 }
 ```
 
-`section` is the marginal number printed on the paragraph's first line, or `null` for a
-paragraph that has none there (then it shares the most recent number's anchor with a
-suffix, `1.2.6b`). `marks` lists every marginal number in the paragraph as
-`[section, offset]`, the offset being the character position in `text` of the line the
-number was printed on; the first mark repeats `section` at offset 0 when there is one.
+`section` is the section the paragraph begins with, or `null` for a paragraph that
+begins inside one (then it shares the most recent number's anchor with a suffix,
+`1.2.6b`). `marks` lists every marginal number in the paragraph as `[section, offset]`,
+the offset being the character position in `text` of the words the section begins with
+(the Gutenberg file prints the number beside a nearby line, often a line or more late;
+Wave 10 placed each, `docs/DECISIONS.md`); the first mark repeats `section` at offset 0
+when there is one.
 Books II–VII open with Dakyns' recap of the story so far, kept as the book's `preamble`
 (a list of paragraphs, empty for Books I and VI). Dakyns' own footnotes, marked `(1)`
 inline, are kept with the paragraph they belong to and keep his per-chapter numbering.
