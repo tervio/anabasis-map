@@ -754,6 +754,33 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Docs: DATA (branches, voyage, the constraint forms, route.json's new fields),
     DECISIONS (the answers, the table of branches, the sea rule), CLAUDE.md (the sea
     rule rewritten for branches), README, ROADMAP. No new dependency.
+- Wave 10, Phase 6: provenance cards for the legs (2026-10-16). The line-of-march
+  section of `provenance.html` is now a method summary and 73 leg cards, with the 5
+  branch cards each after the last leg it spans.
+  - **Summary.** The counts of the line, the pointers to `scripts/infer_route.py` and
+    `docs/DECISIONS.md` (by path and by GitHub link), and the 19 terms the cards use,
+    each a `<dfn>` with an anchor `#term-<key>`: least-cost path, walking time, chord,
+    water impassable, river barrier, extent, constraint, attractor, snapped, parasang
+    diagnostic, flagged, attested, inferred, uncertain, sail cited, sail must have been,
+    voyage, branch, divided. An index of the legs and the branches.
+  - **A leg card** (`#leg-N`): the stages and regions; the mode (a sail leg's or a
+    voyage's citation, the landing's source); Xenophon's figures and halts, cited;
+    path, chord, detour and walking time; the parasang diagnostic per figure; what the
+    roads and the reconstructions did, with the waypoints considered; the constraints
+    applied and dropped; snapped ends; each region's extent with its source and marker;
+    the branches; the clues and notes beside, with their passages; the confidence and
+    its sentence at the head; links to the two place cards and to the map. **A branch
+    card** (`#branch-<id>`): the body, leader and size, where it parted and rejoined,
+    the legs it spans, mode, path, influences, constraints, clues and notes.
+  - **Checks.** A card links every term it uses; the build fails on a term the summary
+    does not define (`TERMS` in `build_provenance.py`), and `check_links` resolves every
+    `#term-`, `#leg-` and `#branch-` anchor. The page is 707 KiB (626 before), under the
+    megabyte.
+  - Also: the reconstruction sources are named "Ainsworth 1844" rather than "W. F.
+    Ainsworth" on the place cards too; the map's sidebar links each leg to its card;
+    Menon's avoid constraint names the Cilician Gates (the inference re-run, that
+    string the only change). Docs: DECISIONS, CLAUDE.md, the landing page's sentence.
+
 - Wave 10, side task D: locating the episodes not drawn (2026-10-16, cloud session,
   PR #9, merged as 7ee28cb). `docs/EPISODE_LOCATIONS.md` takes each of the 82 episodes
   whose location is not high: what the text says of where it happened, whether a place
@@ -803,8 +830,8 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 3, 4, 5 and 7; Phase 6 (the leg
-cards) is next. Waiting on the owner, every item numbered to answer by: the mention
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0 to 7; Phase 8 waits on the owner's
+choice of corrections. Waiting on the owner, every item numbered to answer by: the mention
 audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
 proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
 approved ones); and the episode locations, 82 proposals and questions E1–E6

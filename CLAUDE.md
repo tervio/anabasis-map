@@ -249,6 +249,10 @@ enforcing copy.
 - `scripts/fetch_regions.py` — authoring time, network: georeferences the two usable
   Commons maps, polygonises or traces their regions, cross-checks and writes
   `data/areas.json`; `build_map.py` inlines `area.alternatives`, `licence` and `fit`.
+- `build_provenance.py`'s `TERMS` is the fixed vocabulary of the leg and branch cards
+  (Wave 10, Phase 6): the method summary defines each term once with an anchor
+  `#term-<key>`, a card links every term it uses, and the build fails on a term the
+  summary does not define. Cards are `#leg-N` and `#branch-<id>`.
 - `scripts/build_<output>.py` — one per output, each importable and runnable alone.
   They render HTML by string building with `common.esc`; there is no template engine.
 

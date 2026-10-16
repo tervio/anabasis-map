@@ -19935,7 +19935,7 @@ function renderDetail(p){
   if(p.route_sequence){
     h+='<dt>Stage</dt><dd>'+p.route_sequence+' of '+route.length+(p.stage_kind==="region"?' · a region the march passed through, not a point it reached; the marker on the line is where the inferred path enters its extent':'')+'</dd>';
     var lg = legFor(p);
-    if(lg && lg.sentence) h+='<dt>The line</dt><dd class="legline"></dd>';
+    if(lg && lg.sentence) h+='<dt>The line</dt><dd><span class="legline"></span> <a href="provenance.html#leg-'+lg.n+'">The leg\'s card</a></dd>';
   }
   h+='<dt>Position</dt><dd>'+p.lat.toFixed(3)+', '+p.lon.toFixed(3)+'</dd>';
   h+='<dt>Certainty</dt><dd>'+({high:"secure site",medium:"approximate",low:"reconstructed",region:"regional centre"}[p.coord_confidence])+'</dd>';

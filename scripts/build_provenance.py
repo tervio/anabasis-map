@@ -98,6 +98,16 @@ section.context h2{font-style:italic;color:var(--ink-dim)}
 .legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
 .legs .flag{color:var(--route)}
 .legs .branch{margin:8px 0 2px 2.4em;padding:6px 0 0 10px;border-left:2px solid var(--route-dim)}
+dl.terms{grid-template-columns:minmax(9em,auto) 1fr;gap:6px 18px;margin:6px 0 18px;max-width:92ch}
+dl.terms dt{color:var(--ink)}
+dfn{font-style:normal;font-weight:600}
+dfn:target{background:color-mix(in srgb,var(--route) 18%,transparent)}
+a.term{color:inherit;border-bottom:1px dotted var(--ink-dim)}
+a.term:hover{color:var(--coast);text-decoration:none}
+p.legidx{font-size:13px;color:var(--ink-dim);margin:4px 0;line-height:1.7}
+p.legidx a{margin-right:4px;font-variant-numeric:tabular-nums}
+section.leg .sub{font-family:Spectral,Georgia,serif;font-size:15px;color:var(--ink);max-width:80ch}
+section.branch{margin-left:2.4em;padding-left:14px;border-left:2px solid var(--route-dim)}
 .legs .hd .c.hl{color:var(--episode)}
 .legs .hd .n.ep{color:var(--episode);width:3.4em}
 h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:18px;margin:26px 0 2px}
@@ -411,141 +421,290 @@ if __name__ == "__main__":
     sys.exit(main())
 
 
+GITHUB = "https://github.com/tervio/anabasis-map/blob/master/"
+
+# The fixed vocabulary of the leg cards (Wave 10, Phase 6): every term defined once in
+# the method summary, with an anchor #term-<key>; a card links each term it uses through
+# Terms, and the build fails on a term the summary does not define.
+TERMS = {
+    "path": ("least-cost path", "The way the inference finds between two stages: the cheapest route over the ETOPO 2022 relief at 15 arc-seconds (about 450 m), each step to one of 16 neighbouring cells costing its walking time; exact and deterministic (Dijkstra)."),
+    "time": ("walking time", "Tobler's hiking function on the slope in the direction of travel, v = 6 exp(−3.5 |s + 0.05|) km/h: fastest on a gentle descent, slower uphill and down steep slopes. The hours a card gives measure the path's difficulty; they are not a day count."),
+    "chord": ("chord", "The straight line between the two stages; the path's length over the chord's is the detour."),
+    "water": ("water impassable", "A march never touches a water cell of the mask, which is drawn from the vector coasts and lakes (with the Gulf head of c. 400 BC), never from elevation; the run fails if a march path crosses water."),
+    "river": ("river barrier", "Every HydroRIVERS reach of 10 m³/s or more is a line one cell wide priced by its mean discharge: an hour, and an hour more per 100 m³/s, to cross; from 300 m³/s impassable except within 3 km of a crossing the text gives (a river stage, a via point, an end on the river)."),
+    "extent": ("extent", "Where a region stage lies for the path: the region's polygon in data/areas.json, or an extent argued from the text (a disc about the label, a corridor along a river or the coast, a polygon), or unknown, which constrains nothing. The path must enter each region's extent in order; the region's marker is the midpoint of the path's run inside it."),
+    "constraint": ("constraint", "What a clue of the text imposes on the path: a river kept on one side (bank), a river or the coast followed (corridor), a place passed (via), an area or a place kept clear of (avoid), the sea kept away from (inland). A constraint the stages themselves contradict is dropped, and the card says so."),
+    "attractor": ("attractor", "A tested influence: the Roman roads of c. AD 150 (Itiner-e) and the researchers' cited waypoints (data/reconstructions.json) lower the cost near them and never force the path. Every march is run with and without each, and the card says how far each moved it; a move under 1 km counts as none."),
+    "snapped": ("snapped", "A stage on a water cell of the mask (a harbour, or a point the coast puts at sea) is routed from the nearest land cell, and a sea leg from the nearest water cell; the distance is recorded and the point never moved."),
+    "parasang": ("parasang diagnostic", "The length of the path between the stages a figure of Xenophon's counts, over its parasangs. Herodotus' parasang is 30 stadia, about 5.3 km; Xenophon's often comes out shorter, which may be an hour's march on rough ground rather than an error."),
+    "flag": ("flagged", "A figure whose kilometres a parasang fall outside 4.5–6.5; outside 2.5–8 it disagrees with the text and makes the leg uncertain."),
+    "attested": ("attested", "The text names the road, pass, valley or crossing, and the path follows it."),
+    "inferred": ("inferred", "The least-cost path meets no contradiction in the text."),
+    "uncertain": ("uncertain", "An end is a reconstructed point, a figure disagrees with the text, the text gives no landing or no way, or no path was found. Drawn solid like every leg; the uncertainty is said here and in the sidebar."),
+    "cited": ("sail, cited", "The text says the body whose line is drawn went by ship. The path is the shortest water path, kept near the coast where the text implies coasting."),
+    "must": ("sail, must have been", "No land path joins the stages, so the body went by sea. No leg needs this today."),
+    "voyage": ("voyage", "A march leg whose body went first by ship: the water path to the landing, then the march from it. A landing the text does not name is argued from a cited source and makes the leg uncertain."),
+    "branch": ("branch", "Another large body's way where the army divided, run like a leg between the stages where it parted and rejoined, drawn thin on the maps. The line is the way of the body Xenophon was with (docs/DECISIONS.md, the divided marches D1 to D4)."),
+    "divided": ("divided", "A leg a branch spans: the army was more than one body there."),
+}
+
+
+class Terms:
+    """Links to the summary's definitions, remembering which terms the cards used."""
+
+    def __init__(self):
+        self.used = set()
+
+    def __call__(self, key, text=None):
+        self.used.add(key)
+        label = TERMS[key][0] if key in TERMS else key
+        return f'<a class="term" href="#term-{key}">{esc(text or label)}</a>'
+
+
 def march_section(ctx):
-    """The line of march (Waves 8-9): per leg, the numbers and a sentence of reasoning,
-    the regions passed and their markers, the reconstructions considered, linking the
-    passages, from data/route.json, data/legs.json and data/reconstructions.json."""
+    """The line of march (Waves 8-10): a method summary that defines the cards' terms
+    once, then one card per leg in the form of the place cards, each branch's card
+    after the last leg it spans (Wave 10, Phase 6). From data/route.json,
+    data/legs.json and data/reconstructions.json."""
     if not ctx.route or not ctx.legs:
         return ""
-    cross = getattr(ctx, "cross_links", False)
+    T = Terms()
     meta = ctx.route["meta"]
     c = meta["counts"]
-    by_n = {l["n"]: l for l in ctx.legs["legs"]}
-    by_id = ctx.by_id
-    marks = {m["id"]: m for m in ctx.route["stages"]}
+    p = meta["parameters"]
     recon_meta = ctx.reconstructions["meta"]["counts"] if ctx.reconstructions else {}
-    src_name = source_names(ctx)
-    h = ['<h2 class="grp" id="march">The line of march</h2>',
-         f'<p class="grp">The brass line on both maps is the most likely route, inferred leg by leg between the point stages and drawn '
-         f'solid whatever its confidence; the uncertainty is said here and in each stage\'s entry, not in the line. '
-         f'The method: {esc(meta["method"])}. Run {esc(meta["run"][:10])} in {meta["seconds"]} s; the parameters and the package '
-         f'versions are in <code>data/route.json</code>, the cost model and the per-leg table in <code>docs/DECISIONS.md</code>, '
-         f'what the text says about each leg, cited, in <code>data/legs.json</code>, and what the researchers identify, cited, in '
-         f'<code>data/reconstructions.json</code>. Nothing here moves a point: where the inference or a researcher argues against one, '
-         f'that is a number below, not a change.</p>',
-         '<div class="summary">',
-         f'<span><b>{c["stages_by_kind"]["point"]}</b> point stages and <b>{c["stages_by_kind"]["region"]}</b> regions passed through; <b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
-         f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain, all drawn solid</span>',
-         f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea, each cited, and <b>{c["with_voyage"]}</b> by ship to a landing and then on foot; '
-         f'<b>{c["branches"]}</b> branches where the army divided, over <b>{c["divided_legs"]}</b> legs</span>',
-         f'<span>the Roman-road attractor moved <b>{c["moved_by_roads"]}</b> of {c["land_legs_compared"]} land paths by more than {meta["parameters"]["moved_km"]} km; '
-         f'the reconstructions moved <b>{c["moved_by_reconstructions"]}</b> of the {c["land_legs_with_waypoints"]} with a waypoint in reach</span>',
-         f'<span><b>{recon_meta.get("waypoints", 0)}</b> cited waypoints from {recon_meta.get("sources", 0)} sources, {c["waypoints_in_a_window"]} of them within a leg\'s window</span>',
-         f'<span><b>{c["parasang_figures_flagged"]}</b> of {c["parasang_figures"]} parasang counts outside {meta["parameters"]["parasang_flag_range_km"][0]}–{meta["parameters"]["parasang_flag_range_km"][1]} km a parasang</span>',
-         '</div>',
-         '<ul class="legs">']
-    # a branch is listed once, under the last leg it spans
     branch_src = {x["id"]: x for x in ctx.legs.get("branches", [])}
     branches_at = {}
     for ob in ctx.route.get("branches", []):
         branches_at.setdefault(ob["legs"][-1], []).append(ob)
+    cards = []
     for l in ctx.route["legs"]:
-        leg = by_n[l["n"]]
-        d = l["diagnostics"]
-        a, b = by_id[l["from"]], by_id[l["to"]]
-        link = (lambda p: f'<a href="#{p["id"]}">{esc(p["name"])}</a>')
-        through = ""
-        if leg["through"]:
-            parts = []
-            for t in leg["through"]:
-                r = by_id[t["id"]]
-                m = marks.get(t["id"], {})
-                mk = f', marker at {fmt_coord(m["point"][1], m["point"][0])}' if m.get("point") else ""
-                parts.append(f'{link(r)} ({"excursion; " if t.get("excursion") else ""}{extent_words(t["extent"])}{mk})')
-            through = ' <span class="c">through ' + "; ".join(parts) + "</span>"
-        nums = []
-        if d.get("zero_length"):
-            nums.append("the two stages are one point")
-        else:
-            nums.append(f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km' + (f' (×{d["detour"]})' if d.get("detour") else ""))
-        if d.get("voyage_km") is not None:
-            nums.append(f'by ship to the landing {d["voyage_km"]:.0f} km')
-        for f in d.get("figures", []):
-            fig = []
-            if f.get("stathmoi"):
-                fig.append(f'{f["stathmoi"]} stage{"s" if f["stathmoi"] != 1 else ""}')
-            if f.get("parasangs"):
-                fig.append(f'{f["parasangs"]} parasangs' + (" over part of them" if f.get("parasangs_partial") else ""))
-            span = f'stages {f["span"][0]}–{f["span"][1]}' if f["span"] != [leg["from_seq"], leg["to_seq"]] else "this leg"
-            txt = "Xenophon: " + ", ".join(fig) + f" over {span} ({f['span_km']:.0f} km)"
-            if f.get("km_per_parasang") is not None:
-                txt += f': {f["km_per_parasang"]:.1f} km a parasang' + (' <span class="flag">outside 4.5–6.5</span>' if f.get("parasang_flag") else "")
-            elif f.get("km_per_stathmos") is not None:
-                txt += f': {f["km_per_stathmos"]:.0f} km a stage'
-            nums.append(txt)
-        runs = d.get("runs", {})
-        if runs.get("no_roads"):
-            nr = runs["no_roads"]
-            nums.append(f'roads moved the path by up to {nr["moved_max_km"]:.1f} km' if nr.get("moved") else "roads did not move the path")
-            nums.append(f'{d["road_share"] * 100:.0f}% on a road')
-        if d.get("reconstruction_waypoints_used"):
-            nrc = runs.get("no_reconstructions", {})
-            nums.append(f'the reconstructions moved the path by up to {nrc["moved_max_km"]:.1f} km' if nrc.get("moved") else "the reconstructions did not move the path")
-        if leg["halt_days"]:
-            nums.append(f'{leg["halt_days"]} day{"s" if leg["halt_days"] != 1 else ""} halted at {esc(b["name"])}')
-        for hw in leg.get("halts_within", []):
-            nums.append(f'{hw["days"]} days halted among the {esc(by_id[hw["stage"]]["name"])}')
-        why = [esc(l.get("sentence", ""))]
-        if l["mode"] == "sail":
-            sw = leg["sail"]
-            why.append("By sea because " + ("the text says so" if sw["why"] == "cited" else "no land path joins the stages: it must have been") + f' ({sw["ref"]}).')
-        if leg.get("voyage"):
-            v = leg["voyage"]
-            why.append(f'By ship first, as the text says ({v["ref"]}), to the landing drawn at {esc(v["identification"])} '
-                       f'({fmt_coord(v["lat"], v["lon"])}; {esc(src_name.get(v["source"], v["source"]))} p. {esc(v["page"])}; {esc(v["coord_method"]["detail"])}). {esc(v["note"])}')
-        if d.get("constraints_applied"):
-            why.append("Constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]) + ".")
-        if d.get("constraints_dropped"):
-            why.append("Dropped: " + "; ".join(esc(x) for x in d["constraints_dropped"]) + ".")
-        if d.get("endpoint_snapped_km"):
-            why.append("A stage in the sea on the mask, routed from the nearest land cell: " + "; ".join(f'{esc((a if k == "from" else b)["name"])} {v} km' for k, v in d["endpoint_snapped_km"].items()) + "; the point is not moved.")
-        if d.get("unroutable") or d.get("sail_unroutable"):
-            why.append(esc(d.get("note")) + ".")
-        wps = d.get("reconstruction_waypoints", [])
-        if wps:
-            items = []
-            for w in wps:
-                where = "" if w["in_window"] else f', {w["km_from_nearest_endpoint"]:.0f} km from the leg and out of reach'
-                ours = f', {w["km_from_our_point"]:.0f} km from our point' if w.get("km_from_our_point") is not None and w.get("stage") else ""
-                items.append(f'{esc(src_name.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["what"])}, {esc(w.get("identification") or "")}{ours}{where}')
-            why.append(f'Reconstructions considered ({d.get("reconstruction_waypoints_used", 0)} within the window, attracting): ' + "; ".join(items) + ".")
-        for n in leg.get("notes", []):
-            why.append(esc(n))
-        for t in leg["through"]:
-            why.append(f'{esc(by_id[t["id"]]["name"])}: {esc(t["note"])}')
-        refs = ""
-        if leg["refs"]:
-            if cross:
-                refs = " · ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in leg["refs"])
-            else:
-                refs = " · ".join(esc(r) for r in leg["refs"])
-        clues = "; ".join(esc(x["text"]) for x in leg["clues"])
-        mode = "by ship, then march" if leg.get("voyage") else l["mode"]
-        h.append(f'<li id="leg-{l["n"]}"><p class="hd"><span class="n">{l["n"]}</span><b>{link(a)} → {link(b)}</b>'
-                 f'<span class="c{" unc" if l["confidence"] == "uncertain" else ""}">{mode}, {l["confidence"]}</span>{through}</p>'
-                 f'<p class="nums">{" · ".join(nums)}</p>'
-                 f'<p class="why">{" ".join(why)}</p>'
-                 + (f'<p class="refs">In the text: {refs}. {clues}.</p>' if refs else ""))
+        cards.append(leg_card(ctx, l, T))
         for ob in branches_at.get(l["n"], []):
-            h.append(branch_entry(ctx, ob, branch_src[ob["id"]], link, cross))
-        h.append("</li>")
-    h.append("</ul>")
-    h.append('<p class="grp">Marsh, desert going, season and snow are not modelled; the roads are those of c. AD 150, five centuries '
-             'after the march, and the reconstructions are what their authors could read and walk, which is why every leg is run with '
-             'and without each. A march never crosses water; a leg is by sea only where the text says so or no land path exists. '
-             'Parasangs are a diagnostic, not a target: Herodotus\' parasang is 30 stadia, about 5.3 km, and '
-             'a low figure may be an hour\'s march on rough ground (Paradeisopoulos 2014) rather than an error.</p>')
-    return "\n".join(h)
+            cards.append(branch_card(ctx, ob, branch_src[ob["id"]], T))
+    missing = sorted(T.used - set(TERMS))
+    if missing:
+        raise ValueError("leg cards use terms the method summary does not define: " + ", ".join(missing))
+    idx = " ".join(f'<a href="#leg-{l["n"]}">{l["n"]}</a>' for l in ctx.route["legs"])
+    idx_b = " ".join(f'<a href="#branch-{b["id"]}">{esc(b["case"])} {esc(b["name"])}</a>' for b in ctx.route.get("branches", []))
+    terms = "".join(f'<dt><dfn id="term-{k}">{esc(label)}</dfn></dt><dd>{esc(text)}</dd>' for k, (label, text) in TERMS.items())
+    h = ['<h2 class="grp" id="march">The line of march</h2>',
+         '<section class="method" id="method">',
+         '<p class="grp">The brass line on both maps is the most likely route, inferred leg by leg between the point stages and drawn '
+         'solid whatever its confidence: the uncertainty is said in words, on each leg\'s card below and in the map\'s sidebar, not in '
+         'the line. What Xenophon says of each leg, cited, is in <code>data/legs.json</code>; what the researchers identify, cited, in '
+         '<code>data/reconstructions.json</code>; the inference is <code>scripts/infer_route.py</code> and its reasoning '
+         f'<code>docs/DECISIONS.md</code>, in the repository (<a href="{GITHUB}scripts/infer_route.py">the script</a>, '
+         f'<a href="{GITHUB}docs/DECISIONS.md">the decisions</a> on GitHub). Nothing here moves a point: where the inference or a '
+         'researcher argues against one, that is a number on a card, not a change. Marsh, desert going, season and snow are not '
+         'modelled, and the roads are five centuries later than the march, which is why every attractor is tested.</p>',
+         '<div class="summary">',
+         f'<span><b>{c["stages_by_kind"]["point"]}</b> point stages and <b>{c["stages_by_kind"]["region"]}</b> regions passed through; '
+         f'<b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
+         f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain</span>',
+         f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea and <b>{c["with_voyage"]}</b> by ship to a landing, each cited; '
+         f'<b>{c["branches"]}</b> branches over <b>{c["divided_legs"]}</b> divided legs</span>',
+         f'<span>the roads moved <b>{c["moved_by_roads"]}</b> of {c["land_legs_compared"]} land paths; '
+         f'the reconstructions <b>{c["moved_by_reconstructions"]}</b> of the {c["land_legs_with_waypoints"]} with a waypoint in reach '
+         f'({recon_meta.get("waypoints", 0)} waypoints from {recon_meta.get("sources", 0)} sources)</span>',
+         f'<span><b>{c["parasang_figures_flagged"]}</b> of {c["parasang_figures"]} parasang counts flagged</span>',
+         f'<span>run {esc(meta["run"][:10])}, {meta["seconds"]} s; parameters and versions in <code>data/route.json</code></span>',
+         '</div>',
+         '<h3 class="bk">The terms the cards use</h3>',
+         f'<dl class="terms">{terms}</dl>',
+         f'<p class="legidx">Legs: {idx}</p>',
+         f'<p class="legidx">Branches: {idx_b}</p>' if idx_b else "",
+         '</section>']
+    return "\n".join(h + cards)
+
+
+def _refs(ctx, refs):
+    if getattr(ctx, "cross_links", False):
+        return ", ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in refs)
+    return ", ".join(esc(r) for r in refs)
+
+
+def _plink(p):
+    return f'<a href="#{p["id"]}">{esc(p["name"])}</a>'
+
+
+def _attractors(d, T):
+    """What the roads and the reconstructions did to a march, for a card."""
+    runs = d.get("runs", {})
+    out = []
+    if runs.get("no_roads"):
+        nr = runs["no_roads"]
+        moved = f'moved the path by up to {nr["moved_max_km"]:.1f} km' if nr.get("moved") else "did not move the path"
+        out.append(f'roads {moved} ({d.get("road_share", 0) * 100:.0f}% of it on a road)')
+    if d.get("reconstruction_waypoints_used"):
+        nrc = runs.get("no_reconstructions", {})
+        out.append(f'reconstructions moved it by up to {nrc["moved_max_km"]:.1f} km' if nrc.get("moved") else "reconstructions did not move it")
+    elif d.get("reconstruction_waypoints"):
+        out.append("no reconstruction waypoint within reach")
+    return (T("attractor", "Attractors") + ": " + "; ".join(out) + ".") if out else ""
+
+
+def _considered(ctx, d):
+    src = source_names(ctx)
+    items = []
+    for w in d.get("reconstruction_waypoints", []):
+        where = "" if w["in_window"] else f', out of reach ({w["km_from_nearest_endpoint"]:.0f} km off)'
+        ours = f', {w["km_from_our_point"]:.0f} km from our point' if w.get("km_from_our_point") is not None and w.get("stage") else ""
+        items.append(f'{esc(src.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["what"])}, {esc(w.get("identification") or "")}{ours}{where}')
+    return "; ".join(items)
+
+
+def leg_card(ctx, l, T):
+    """One leg's card: what the text says and how the line was drawn."""
+    by_id = ctx.by_id
+    leg = next(x for x in ctx.legs["legs"] if x["n"] == l["n"])
+    d = l["diagnostics"]
+    a, b = by_id[l["from"]], by_id[l["to"]]
+    marks = {m["id"]: m for m in ctx.route["stages"]}
+    rows = []
+    # the stages and the regions between them
+    thr = ""
+    if leg["through"]:
+        thr = "; through " + ", ".join(_plink(by_id[t["id"]]) for t in leg["through"])
+    rows.append(("Stages", f'{_plink(a)} (stage {l["from_seq"]}) to {_plink(b)} (stage {l["to_seq"]}){thr}'))
+    # the mode
+    if leg.get("voyage"):
+        v = leg["voyage"]
+        mode = (f'{T("voyage")} ({_refs(ctx, [v["ref"]])}): by ship {d.get("voyage_km", 0):.0f} km to the landing, argued at '
+                f'{esc(v["identification"])} ({esc(source_names(ctx).get(v["source"], v["source"]))} p. {esc(v["page"])}; '
+                f'{esc(v["coord_method"]["detail"])}), then on foot. {esc(v["note"])}')
+    elif l["mode"] == "sail":
+        sw = leg["sail"]
+        mode = T("cited", "by sea, cited") + f' ({_refs(ctx, [sw["ref"]])})' if sw["why"] == "cited" else T("must", "by sea, must have been")
+    else:
+        mode = "march, " + T("water", "never on water")
+    rows.append(("Mode", mode))
+    # Xenophon's figures and halts
+    figs = []
+    for f in leg["figures"]:
+        parts = []
+        if f.get("stathmoi"):
+            parts.append(f'{f["stathmoi"]} stage{"s" if f["stathmoi"] != 1 else ""}')
+        if f.get("parasangs"):
+            parts.append(f'{f["parasangs"]} parasangs')
+        span = f'stages {f["span"][0]} to {f["span"][1]}'
+        figs.append(f'{", ".join(parts) or "a count"} over {span} ({_refs(ctx, [f["ref"]])})')
+    if leg.get("halt_days"):
+        figs.append(f'{leg["halt_days"]} day{"s" if leg["halt_days"] != 1 else ""} halted at {esc(b["name"])} ({_refs(ctx, [leg["halt_ref"]])})')
+    for hw in leg.get("halts_within", []):
+        figs.append(f'{hw["days"]} days halted among the {esc(by_id[hw["stage"]]["name"])} ({_refs(ctx, [hw["ref"]])})')
+    rows.append(("Xenophon", "; ".join(figs) if figs else "no stage or parasang count for this leg"))
+    # the path
+    if d.get("zero_length"):
+        rows.append(("Path", "the two stages are one point"))
+    else:
+        path = f'{T("path")} {d.get("path_km", 0):.0f} km, {T("chord")} {d["chord_km"]:.0f} km' + (f' (detour ×{d["detour"]})' if d.get("detour") else "")
+        if d.get("hours") is not None:
+            path += f'; {T("time")} {d["hours"]:.0f} h'
+        if d.get("unroutable") or d.get("sail_unroutable"):
+            path += f'. No path was found: the chord is drawn ({esc(d.get("note", ""))})'
+        rows.append(("Path", path))
+    # the parasang diagnostic
+    pd = []
+    for f in d.get("figures", []):
+        if f.get("km_per_parasang") is not None:
+            flag = " " + T("flag") if f.get("parasang_flag") else ""
+            pd.append(f'{f["km_per_parasang"]:.2f} km a parasang over stages {f["span"][0]} to {f["span"][1]} ({f["span_km"]:.0f} km){flag}')
+        elif f.get("km_per_stathmos") is not None:
+            pd.append(f'{f["km_per_stathmos"]:.0f} km a stage over stages {f["span"][0]} to {f["span"][1]}')
+    if pd:
+        rows.append((T("parasang", "Parasangs"), "; ".join(pd)))
+    # the attractors and the reconstructions considered
+    att = _attractors(d, T)
+    if att:
+        rows.append(("Influences", att + (f' Considered: {_considered(ctx, d)}.' if d.get("reconstruction_waypoints") else "")))
+    # constraints and snapping
+    cons = []
+    if d.get("constraints_applied"):
+        cons.append("; ".join(esc(x) for x in d["constraints_applied"]))
+    if d.get("constraints_dropped"):
+        cons.append("dropped: " + "; ".join(esc(x) for x in d["constraints_dropped"]))
+    if d.get("sail_constraints"):
+        cons.append("; ".join(esc(x) for x in d["sail_constraints"]))
+    if cons:
+        rows.append((T("constraint", "Constraints"), ". ".join(cons)))
+    snaps = []
+    for k, v in d.get("endpoint_snapped_km", {}).items():
+        who = esc(leg["voyage"]["identification"]) if (k == "from" and leg.get("voyage")) else esc((a if k == "from" else b)["name"])
+        snaps.append(f'{who} {v} km')
+    for k, v in (d.get("harbour_snapped_km") or {}).items():
+        snaps.append(f'{esc((a if k == "from" else b)["name"])} {v} km to the water')
+    if snaps:
+        rows.append((T("snapped", "Snapped"), "; ".join(snaps) + "; the points are not moved"))
+    # the regions' extents
+    for t in leg["through"]:
+        r = by_id[t["id"]]
+        mk = marks.get(t["id"], {})
+        where = f' Marker at {fmt_coord(mk["point"][1], mk["point"][0])}' + (f': {esc(mk["note"])}' if mk.get("note") else "") + "." if mk.get("point") else ""
+        src = ""
+        ext = t["extent"]
+        if ext.get("sources"):
+            src = " Sources: " + "; ".join(esc(s) for s in ext["sources"]) + "."
+        elif ext.get("kind") == "polygon":
+            src = " Source: data/areas.json."
+        rows.append((T("extent", "Extent"), f'{_plink(r)}: {"excursion, constrains nothing; " if t.get("excursion") else ""}{esc(extent_words(ext))}. {esc(t["note"])}{src}{where}'))
+    # the branches
+    if l.get("divided"):
+        rows.append((T("divided", "Divided"), "; ".join(f'<a href="#branch-{bid}">{esc(next(b for b in ctx.route["branches"] if b["id"] == bid)["name"])}</a>' for bid in l["divided"])
+                     + " went another way (" + T("branch", "branches") + ")"))
+    conf = T(l["confidence"])
+    mode_word = "by ship, then march" if leg.get("voyage") else l["mode"]
+    clues = "".join(f'<li><p class="kind">Clue <span>· {_refs(ctx, [c["ref"]])}</span></p><p class="txt">{esc(c["text"])}</p></li>' for c in leg["clues"])
+    notes = "".join(f'<li><p class="kind">Note</p><p class="txt">{esc(n)}</p></li>' for n in leg.get("notes", []))
+    links = f'<p class="links">{_plink(a)}{_plink(b)}'
+    if getattr(ctx, "cross_links", False):
+        links += f'<a href="{common.OUTPUTS["map"]}#{b["id"]}">On the map</a>'
+    links += "</p>"
+    return "\n".join([
+        f'<section class="place leg" id="leg-{l["n"]}">',
+        f'<h2>Leg {l["n"]}: {esc(a["name"])} to {esc(b["name"])}<span class="stage">{mode_word} · {conf}</span></h2>',
+        f'<p class="sub">{esc(l.get("sentence", ""))}</p>',
+        '<div class="cols"><dl>' + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows) + '</dl>',
+        f'<ul class="mentions">{clues}{notes}</ul></div>',
+        links,
+        '</section>'])
+
+
+def branch_card(ctx, ob, br, T):
+    """A branch's card (Wave 10, Phase 5), after the last leg it spans."""
+    by_id = ctx.by_id
+    d = ob["diagnostics"]
+    a, b = by_id[ob["from"]], by_id[ob["to"]]
+    span = f'legs {ob["legs"][0]} to {ob["legs"][-1]}' if len(ob["legs"]) > 1 else f'leg {ob["legs"][0]}'
+    rows = [("Body", f'{esc(br["unit"])}; led by {esc(br["who"])}; {esc(br["size"])}'),
+            ("Stages", f'parted from the line at {_plink(a)} (stage {ob["from_seq"]}), rejoined it at {_plink(b)} (stage {ob["to_seq"]}); '
+                       + ", ".join(f'<a href="#leg-{n}">leg {n}</a>' for n in ob["legs"])
+                       + ("; through " + ", ".join(_plink(by_id[t["id"]]) for t in br["through"]) if br["through"] else ""))]
+    if ob["mode"] == "sail":
+        rows.append(("Mode", T("cited", "by sea, cited") + f' ({_refs(ctx, [br["sail"]["ref"]])})'))
+    else:
+        rows.append(("Mode", "march, " + T("water", "never on water")))
+    path = f'{T("path")} {d.get("path_km", 0):.0f} km, {T("chord")} {d["chord_km"]:.0f} km'
+    if d.get("hours") is not None:
+        path += f'; {T("time")} {d["hours"]:.0f} h'
+    rows.append(("Path", path))
+    att = _attractors(d, T)
+    if att:
+        rows.append(("Influences", att))
+    cons = d.get("constraints_applied") or d.get("sail_constraints")
+    if cons:
+        rows.append((T("constraint", "Constraints"), "; ".join(esc(x) for x in cons)))
+    clues = "".join(f'<li><p class="kind">Clue <span>· {_refs(ctx, [c["ref"]])}</span></p><p class="txt">{esc(c["text"])}</p></li>' for c in br["clues"])
+    notes = "".join(f'<li><p class="kind">Note</p><p class="txt">{esc(n)}</p></li>' for n in br.get("notes", []))
+    return "\n".join([
+        f'<section class="place leg branch" id="branch-{ob["id"]}">',
+        f'<h2>{esc(ob["case"])}: {esc(ob["name"][0].upper() + ob["name"][1:])}, {esc(a["name"])} to {esc(b["name"])}'
+        f'<span class="stage">{T("branch")} over {span} · {"by sea" if ob["mode"] == "sail" else "march"} · {T(ob["confidence"])}</span></h2>',
+        f'<p class="sub">{esc(ob["sentence"])}</p>',
+        '<div class="cols"><dl>' + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows) + '</dl>',
+        f'<ul class="mentions">{clues}{notes}</ul></div>',
+        f'<p class="links">{_plink(a)}{_plink(b)}</p>',
+        '</section>'])
 
 
 def episodes_section(ctx):
@@ -600,32 +759,6 @@ def episodes_section(ctx):
     return "\n".join(h)
 
 
-def branch_entry(ctx, ob, br, link, cross):
-    """A branch (Wave 10, Phase 5) under the last leg it spans: the body, its leader and
-    size, its way and how it was drawn, the clues and the notes, the passages."""
-    by_id = ctx.by_id
-    d = ob["diagnostics"]
-    nums = [f'path {d.get("path_km", 0):.0f} km, chord {d["chord_km"]:.0f} km']
-    runs = d.get("runs", {})
-    if runs.get("no_roads"):
-        nr = runs["no_roads"]
-        nums.append(f'roads moved the path by up to {nr["moved_max_km"]:.1f} km' if nr.get("moved") else "roads did not move the path")
-    if d.get("constraints_applied"):
-        nums.append("constraints: " + "; ".join(esc(x) for x in d["constraints_applied"]))
-    span = f'legs {ob["legs"][0]}–{ob["legs"][-1]}' if len(ob["legs"]) > 1 else f'leg {ob["legs"][0]}'
-    if cross:
-        refs = " · ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in br["refs"])
-    else:
-        refs = " · ".join(esc(r) for r in br["refs"])
-    clues = "; ".join(f'{esc(c["text"])} ({c["ref"]})' for c in br["clues"])
-    return (f'<div class="branch" id="branch-{ob["id"]}"><p class="hd"><span class="n">{esc(ob["case"])}</span>'
-            f'<b>{esc(ob["name"][0].upper() + ob["name"][1:])}: {link(by_id[ob["from"]])} → {link(by_id[ob["to"]])}</b>'
-            f'<span class="c{" unc" if ob["confidence"] == "uncertain" else ""}">branch over {span}, {"by sea" if ob["mode"] == "sail" else "march"}, {ob["confidence"]}</span></p>'
-            f'<p class="nums">{esc(br["unit"])}; led by {esc(br["who"])}; {esc(br["size"])} · {" · ".join(nums)}</p>'
-            f'<p class="why">{esc(ob["sentence"])} {" ".join(esc(n) for n in br["notes"])}</p>'
-            f'<p class="refs">In the text: {refs}. {clues}.</p></div>')
-
-
 def extent_words(ext):
     """One phrase for a region's extent (data/legs.json through[].extent)."""
     if ext["kind"] == "polygon":
@@ -643,7 +776,7 @@ def source_names(ctx):
     """'Ainsworth 1844' from a source's citation."""
     out = {}
     for s in (ctx.reconstructions or {}).get("sources", []):
-        author = s["citation"].split(",")[0]
-        year = re.search(r"\((\d{4})\)", s["citation"])
+        author = s["citation"].split(",")[0].split()[-1]
+        year = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", s["citation"])
         out[s["id"]] = f"{author} {year.group(1) if year else ''}".strip()
     return out

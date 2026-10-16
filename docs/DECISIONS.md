@@ -759,6 +759,24 @@ highlights now do what the tiers and kinds were for. The SVG draws the highlight
 with their tooltip; the text page notes each episode beside the paragraph where its first
 citation lands, linked to the map; the provenance page has an entry for every episode.
 
+**The leg cards: a method summary, then one card per leg (Wave 10, Phase 6).** The
+provenance page's line-of-march section was a list of the legs after one sentence of
+method; each leg now has a card in the form of the place cards (`#leg-N`, which the
+maps, the place cards and the episodes link to), and each branch one after the last leg
+it spans (`#branch-<id>`). A card says what the text gives (the stages and regions,
+Xenophon's figures and halts with their citations, the clues and the notes), how the
+line was drawn (mode, path and chord, walking time, what the roads and the
+reconstructions did and which waypoints were considered, the constraints applied or
+dropped, snapped ends, each region's extent with its source and marker, the branches),
+and the confidence with its sentence, the one the map's sidebar shows. The algorithm
+stays out of the page: a summary at the head of the section defines once the terms the
+cards use (19 of them, from least-cost path and walking time to branch and divided), and
+points to `scripts/infer_route.py` and this file by path and by link to GitHub (the
+repository is private, so the links serve the owner until it is opened). The terms are
+a fixed vocabulary in `build_provenance.py` (`TERMS`); a card links every term it uses,
+and the build fails on one the summary does not define. The page grew from 626 to about
+710 KB, under the megabyte the roadmap allows.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are

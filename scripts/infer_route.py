@@ -762,7 +762,7 @@ class Inference:
                     pm = disc_mask(win, p["lon"], p["lat"], c["radius_km"])
                     for i in segs:
                         seg_allowed[i] &= ~pm
-                    info["applied"].append(f"avoid: within {c['radius_km']} km of {c['around']}{tag}")
+                    info["applied"].append(f"avoid: within {c['radius_km']} km of {p['name']}{tag}")
                 elif ring:
                     pm = polygon_mask(win, ring)
                     for i in segs:
