@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-10-01T11:25:25Z",
-  "seconds": 126,
+  "run": "2026-10-16T10:02:27Z",
+  "seconds": 112,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -102,7 +102,7 @@
   },
   "stages_rule": "stages[] has one marker per stage: a point stage its coordinate; a region stage the midpoint of the path's run inside its extent after the previous marker (the entry point when the run is the whole leg), a vertex of its leg's points; an excursion the point of the line nearest its label; an unknown extent midway between its neighbours; km_from_previous along the drawn line",
   "versions": {
-   "python": "3.11.15",
+   "python": "3.11.17",
    "numpy": "2.4.6",
    "scipy": "1.17.1",
    "tifffile": "2026.3.3",
@@ -1576,7 +1576,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 1.7,
     "figures": [
      {
       "span": [
@@ -1912,7 +1912,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -2056,7 +2056,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 1.0,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -2347,7 +2347,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -2512,7 +2512,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -3129,7 +3129,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 5.2,
+    "seconds": 5.3,
     "figures": [
      {
       "span": [
@@ -3881,7 +3881,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -4038,7 +4038,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -4180,7 +4180,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -4289,7 +4289,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -4506,7 +4506,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -4663,7 +4663,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -4872,7 +4872,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -5096,7 +5096,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 4.9,
+    "seconds": 3.6,
     "figures": [
      {
       "span": [
@@ -5611,7 +5611,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 21.6,
+    "seconds": 16.8,
     "figures": [
      {
       "span": [
@@ -5769,7 +5769,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 5.1,
+    "seconds": 5.0,
     "figures": [
      {
       "span": [
@@ -5895,7 +5895,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.3,
+    "seconds": 1.2,
     "figures": [
      {
       "span": [
@@ -5994,7 +5994,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -6090,7 +6090,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -6202,7 +6202,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6302,7 +6302,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.9,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -6533,7 +6533,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -6654,7 +6654,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.3,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -6811,7 +6811,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 2.2,
+    "seconds": 1.8,
     "figures": [
      {
       "span": [
@@ -6966,7 +6966,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 1.3,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -7099,7 +7099,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -7346,7 +7346,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 5.8,
+    "seconds": 4.0,
     "figures": [
      {
       "span": [
@@ -7383,10 +7383,10 @@
    },
    "confidence": "attested",
    "attested_by": {
-    "text": "the first attempt to cross failed, more than breast-deep over slippery stones; the ford found four furlongs upstream, crossed to the fork",
+    "text": "the march to the ford, four furlongs along the bank with the river on the left, the enemy's horse keeping pace on the far side",
     "ref": "4.3.10"
    },
-   "sentence": "The text gives the way: the first attempt to cross failed, more than breast-deep over slippery stones; the ford found four furlongs upstream, crossed to the fork (4.3.10)."
+   "sentence": "The text gives the way: the march to the ford, four furlongs along the bank with the river on the left, the enemy's horse keeping pace on the far side (4.3.10)."
   },
   {
    "n": 40,
@@ -7669,7 +7669,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 2.6,
+    "seconds": 2.0,
     "figures": [
      {
       "span": [
@@ -7838,7 +7838,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -7982,7 +7982,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -8264,7 +8264,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -8499,7 +8499,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 8.3,
+    "seconds": 8.7,
     "figures": [
      {
       "span": [
@@ -8740,7 +8740,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.8,
+    "seconds": 1.4,
     "figures": [
      {
       "span": [
@@ -8900,7 +8900,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.1,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -9148,7 +9148,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -9487,7 +9487,7 @@
      "from": 1.74,
      "to": 1.43
     },
-    "seconds": 2.6,
+    "seconds": 2.0,
     "figures": [
      {
       "span": [
@@ -9822,7 +9822,7 @@
      "from": 1.43,
      "to": 1.4
     },
-    "seconds": 1.2,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -10001,7 +10001,7 @@
      749
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 2.8,
+    "seconds": 4.0,
     "figures": [
      {
       "span": [
@@ -10205,7 +10205,7 @@
      529
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.9,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -10523,15 +10523,15 @@
      "from": 0.84,
      "to": 4.4
     },
-    "seconds": 1.7,
+    "seconds": 1.4,
     "figures": []
    },
    "confidence": "attested",
    "attested_by": {
-    "text": "the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe",
+    "text": "Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll",
     "ref": "6.3.10"
    },
-   "sentence": "The text gives the way: the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe (6.3.10)."
+   "sentence": "The text gives the way: Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll (6.3.10)."
   },
   {
    "n": 56,
@@ -10704,7 +10704,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -10886,7 +10886,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.9,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11049,7 +11049,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11284,7 +11284,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 2.2,
+    "seconds": 1.9,
     "figures": []
    },
    "confidence": "attested",
@@ -11509,7 +11509,7 @@
      525
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.9,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "inferred",
@@ -11618,7 +11618,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "attested",
@@ -11724,7 +11724,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -11860,7 +11860,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -11951,7 +11951,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -12064,7 +12064,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12271,7 +12271,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -12370,7 +12370,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12622,7 +12622,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": []
    },
    "confidence": "uncertain",

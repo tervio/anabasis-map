@@ -210,7 +210,7 @@ LEGS = {
     "colossae": dict(
         figures=[("Crossing it, he marched through Phrygia a single stage, of eight parasangs, to Colossae", {})],
         halt=("Here he remained seven days, and was joined by Menon", 7),
-        clues=[("crossed the Maeander, one stage of eight parasangs through Phrygia to Colossae", "Crossing it, he marched through Phrygia a single stage")]),
+        clues=[("crossed the Maeander, one stage of eight parasangs through Phrygia to Colossae", "eight parasangs, to Colossae, an inhabited city")]),
     "celaenae": dict(
         figures=[("From this place he marched three stages, twenty parasangs in all, to Celaenae", {})],
         halt=("Here Cyrus remained for thirty days, during which Clearchus", 30),
@@ -301,7 +301,7 @@ LEGS = {
     "thapsacus": dict(
         figures=[("Thence he marched on three stages--fifteen parasangs--to the river Euphrates", {})],
         halt=("Here they halted five days, and here Cyrus sent for the generals", 5),
-        clues=[("three stages, fifteen parasangs, to the Euphrates, nearly half a mile broad, at Thapsacus", "three stages--fifteen parasangs--to the river Euphrates, which is nearly half a mile broad")]),
+        clues=[("three stages, fifteen parasangs, to the Euphrates, nearly half a mile broad, at Thapsacus", "river Euphrates, which is nearly half a mile broad")]),
     "euphrates": dict(
         clues=[("the Euphrates forded at Thapsacus, no man wet above the chest; the boats had been burnt by Abrocomas", "As they forded, never a man was wetted above the chest")],
         attested=0,
@@ -348,7 +348,7 @@ LEGS = {
     "kings_ditch": dict(
         figures=[("From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops", {})],
         clues=[("one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media", "a deep sunk trench was reached, thirty feet broad, and eighteen feet deep"),
-               ("the trench left a narrow passage of twenty feet by the Euphrates, through which the army passed", "The trench was carried inland through the plain, twelve parasang's distance")],
+               ("the trench left a narrow passage of twenty feet by the Euphrates, through which the army passed", "Between the Euphrates and the trench was a narrow passage")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=1)],
         attested=1),
     "cunaxa": dict(
@@ -361,9 +361,10 @@ LEGS = {
     "wall_of_media": dict(
         figures=[("Three stages they had accomplished ere they reached the wall of Media, as it is called, and passed within it", {})],
         clues=[("after the battle, back to the previous halting-place; then a day's march keeping the sun on the right, to villages of Babylonia", "keeping the sun on their right, and calculating that with the westering rays they would have reached villages"),
-               ("marching with Tissaphernes' guides under truce, over trenches and conduits bridged with palms; three days in villages", "Over and over again they encountered trenches and conduits so full of water"),
+               ("marching with Tissaphernes' guides under truce, over trenches and conduits bridged with palm trunks", "encountered trenches and conduits so full of water"),
+               ("three days in the villages, where Tissaphernes comes with the king's brother-in-law", "In these villages they remained three days"),
                ("three stages to the wall of Media, twenty feet broad, a hundred high, said to be twenty parasangs long, and through it", "Three stages they had accomplished ere they reached the wall of Media")],
-        attested=2,
+        attested=3,
         notes=["Xenophon gives three stages for the march from the villages of the truce to the wall; the days of wandering between the battle and those villages (2.2.8 to 2.3.14) carry no count."]),
     "tigris": dict(
         figures=[("From this point they marched two stages--eight parasangs--and crossed two canals, the first by a regular bridge, the other spanned by a bridge of seven boats", {})],
@@ -371,15 +372,15 @@ LEGS = {
                ("the Tigris crossed by the bridge of thirty-seven vessels at Sittace", "proceeded to cross the bridge, which consisted of thirty-seven vessels")],
         attested=1),
     "sittace": dict(
-        clues=[("Sittace, large and populous, fifteen furlongs from the Tigris; the camp in a park by the river; the warning about the bridge", "a large and thickly populated city named Sittace, at a distance of fifteen furlongs from the river")],
+        clues=[("Sittace, large and populous, fifteen furlongs from the Tigris; the camp by the city near a large park; the warning about the bridge", "a large and thickly populated city named Sittace, at a distance of fifteen furlongs from the river")],
         notes=["In the text the army camped by Sittace before crossing the Tigris and crossed next morning; the dataset puts the crossing one stage before the city, so this leg is the short step from the bridge to the city."]),
     "physcus_river": dict(
         figures=[("From the river Tigris they advanced four stages--twenty parasangs--to the river Physcus", {})],
         span=[37, 39],
         clues=[("from the Tigris four stages, twenty parasangs, to the Physcus, a hundred feet broad and bridged; Opis beside it", "four stages--twenty parasangs--to the river Physcus")]),
     "opis": dict(
-        clues=[("Opis, a large city by the Physcus, where the king's bastard brother's army met them", "At this point there was a large and thickly populated city named Sittace")],
-        notes=["The Physcus crossing and Opis are 10 km apart in the dataset; the text puts the city at the river. The clue's citation is the paragraph in which Dakyns names Opis (2.4.25)."]),
+        clues=[("Opis, a large city by the Physcus, where the king's bastard brother's army met them", "Here lay a large and populous city named Opis")],
+        notes=["The Physcus crossing and Opis are 10 km apart in the dataset; the text puts the city at the river. The clue's citation is the section mark in force where Dakyns names Opis (2.4.21; 2.4.25 in the Greek)."]),
     "media": dict(
         clues=[("through Media, six desert stages, thirty parasangs, to the villages of Parysatis", "From this place they marched through Media six desert stages--thirty parasangs--to the villages of Parysatis")],
         notes=[]),
@@ -416,7 +417,8 @@ LEGS = {
                  ("In this way they advanced four stages, but ere the fifth was completed", {"parasangs": None})],
         clues=[("one stage, four parasangs; Tissaphernes appears and skirmishes", "From this place they marched one stage--four parasangs"),
                ("the march continued through the plain of the Tigris; four stages, then hills on the fifth, the spur of the mountain range", "In this way they advanced four stages, but ere the fifth was completed"),
-               ("three days in the hill villages for the wounded; the descent to the plain; the mountain spur above the plain taken by the peak", "It was a narrow mountain spur (9) overhanging the descent into the plain"),
+               ("three days in the hill villages for the wounded, with plentiful provisions", "Here they halted three days for the sake of the wounded chiefly"),
+               ("the descent to the plain; the mountain spur above it held by the enemy and taken from the peak", "It was a narrow mountain spur (9) overhanging the descent into the plain"),
                ("the plain of the Tigris with villages; the river too deep to sound; the roads: east to Susa and Ecbatana, west across the river to Lydia, north through the mountains to the Carduchians", "the road east led to Susa and Ecbatana, where the king is said to spend summer and spring"),
                ("the valley crossed in the last watch of the night, the mountains reached at daybreak, the pass taken unseen", "enough of the night remained to allow them to cross the valley under cover of darkness")],
         constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=1, until="carduchia")],
@@ -424,9 +426,10 @@ LEGS = {
     "centrites_river": dict(
         figures=[("seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle", {})],
         halt=("Thus for this day and night they halted, sunk in perplexity", 1),
-        clues=[("seven days through the Carduchian mountains, one continuous battle, by the single road the guides knew and the col taken by a night circuit", "seeing that the last seven days spent in traversing the country of the Carduchians"),
+        clues=[("seven days through the Carduchian country, one continuous battle, costing more than all the king and Tissaphernes had done", "seeing that the last seven days spent in traversing the country of the Carduchians"),
                ("the villages above the plain of the Centrites, the river six or seven furlongs from the mountains", "for the river was but six or seven furlongs distant from the mountains of the Carduchians"),
-               ("the first attempt to cross failed, more than breast-deep over slippery stones; the ford found four furlongs upstream, crossed to the fork", "It was about four furlongs' march to the crossing")],
+               ("the march to the ford, four furlongs along the bank with the river on the left, the enemy's horse keeping pace on the far side", "It was about four furlongs' march to the crossing"),
+               ("the first attempt to cross failed, the water more than breast-deep over great slippery stones", "the water proved to be more than breast-deep")],
         attested=2,
         notes=["The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."]),
     "armenia": dict(
@@ -444,9 +447,10 @@ LEGS = {
         figures=[("From this place they marched three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind", {}),
                  ("From this point they marched three desert stages--fifteen parassangs--to the river Euphrates, and crossed it in water up to the waist", {})],
         clues=[("three stages, fifteen parasangs, through plain country with Tiribazus following, to a palace with villages; heavy snow", "three stages--fifteen parasangs--through plain country, Tiribazus the while keeping close behind"),
-               ("Tiribazus' camp on the high pass taken; the pass crossed in deep snow with several guides on the day of the planned attack", "crossing the high pass the same day on which Tiribazus was to have attacked them"),
+               ("Tiribazus' camp beyond the hills rushed and taken by the light infantry", "with a loud shout rushed upon the enemy's entrenchment"),
+               ("the high pass crossed in deep snow with several guides, the same day Tiribazus had meant to attack", "crossing the high pass the same day on which Tiribazus was to have attacked them"),
                ("three desert stages, fifteen parasangs, to the Euphrates, crossed waist-deep, its sources said to be near", "three desert stages--fifteen parassangs--to the river Euphrates")],
-        attested=1,
+        attested=2,
         notes=["Dakyns prints 'parassangs' here; the number is fifteen."]),
     "armenian_snow_plain": dict(
         figures=[("From this place they marched through deep snow over a flat country three stages--fifteen parasangs (1)", {})],
@@ -563,7 +567,8 @@ LEGS = {
         notes=[]),
     "calpe": dict(
         also_by_sea=("the Arcadians and Achaeans, by ship from Heraclea straight to Calpe Haven; Xenophon's own division by ship to the border of Thrace and the Heracleotid, then overland", "With that object they disembarked at Calpe Haven"),
-        clues=[("the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe", "As to Cheirisophus, that general prosecuted his march along the seaboard, and without check reached Calpe Haven")],
+        clues=[("Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll", "As to Cheirisophus, that general prosecuted his march along the seaboard, and without check reached Calpe Haven"),
+               ("the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea", "disembarking under cover of night at Calpe Haven")],
         constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
         attested=0),
     "chrysopolis": dict(
@@ -577,10 +582,10 @@ LEGS = {
         clues=[("the whole army ferried across the strait to Byzantium by Anaxibius", "After this the whole body of troops crossed to Byzantium")],
         attested=0),
     "thracian_villages_byzantium": dict(
-        clues=[("marched out of Byzantium, the gates shut behind them; the generals push on to Thracian villages facing Byzantium", "they pushed on to some villages of the Thracians facing Byzantium, and there encamped"),
+        clues=[("the five generals left push on to villages of the Thracians facing Byzantium and camp there", "they pushed on to some villages of the Thracians facing Byzantium, and there encamped"),
                ("the question whether to go through the Sacred Mountain or round through the middle of Thrace", "would they have to march through the Sacred mountain (1), or round about through the middle of Thrace")]),
     "perinthus": dict(
-        clues=[("the Hellenes go on to Perinthus and camp under its walls; Aristarchus shuts the gates and forbids the crossing to Asia", "and the Hellenes proceeded to Perinthus")]),
+        clues=[("the Hellenes go on to Perinthus and camp under its walls; Aristarchus forbids the shipmasters to carry them across to Asia", "and the Hellenes proceeded to Perinthus")]),
     "selymbria": dict(
         clues=[("having reduced the district of Salmydessus, they turned round and went back", "Having reduced this district, they turned round and went back again"),
                ("the army quartered on the flat country above Selybria, three miles from the sea", "They got into quarters on the flat country above Selybria at about three miles")],
@@ -639,7 +644,7 @@ LEGS = {
                ("the retreat in a hollow square, the Carcasus barely crossed, half the party wounded", "barely crossed the river Carcasus")],
         notes=["A night raid by a few hundred men, not the army."]),
     "halisarna": dict(
-        clues=[("Procles from Halisarna and Teuthrania comes to Asidates' rescue", "Procles, from Halisarna and Teuthrania, a descendant of Damaratus")],
+        clues=[("Procles from Halisarna and Teuthrania joins the rescue of Xenophon's party", "Procles, from Halisarna and Teuthrania, a descendant of Damaratus")],
         notes=["In the text Halisarna sends a rescue party to the tower; the army does not go there. The dataset's sequence has it as a stage and the leg is drawn as such."]),
     "parthenium": dict(
         clues=[("Asidates moves to villages under Parthenium, where Xenophon's party takes him", "took up quarters in some villages lying under the town of Parthenium")],

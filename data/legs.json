@@ -2,7 +2,7 @@
   "meta": {
     "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
     "seeded_by": "scripts/seed_legs.py",
-    "seeded": "2026-10-01",
+    "seeded": "2026-10-16",
     "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
     "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
     "modes": {
@@ -61,7 +61,7 @@
       },
       "also_by_sea": 3,
       "zero_length": 2,
-      "clues": 134,
+      "clues": 139,
       "constraints": 30,
       "attested": 30
     }
@@ -137,7 +137,7 @@
       "clues": [
         {
           "text": "crossed the Maeander, one stage of eight parasangs through Phrygia to Colossae",
-          "ref": "1.2.1"
+          "ref": "1.2.6"
         }
       ],
       "constraints": [],
@@ -934,7 +934,7 @@
       "clues": [
         {
           "text": "three stages, fifteen parasangs, to the Euphrates, nearly half a mile broad, at Thapsacus",
-          "ref": "1.4.8"
+          "ref": "1.4.11"
         }
       ],
       "constraints": [],
@@ -1278,7 +1278,8 @@
       ],
       "refs": [
         "1.7.1",
-        "1.7.9"
+        "1.7.9",
+        "1.7.15"
       ],
       "halt_days": 0,
       "clues": [
@@ -1292,7 +1293,7 @@
         },
         {
           "text": "the trench left a narrow passage of twenty feet by the Euphrates, through which the army passed",
-          "ref": "1.7.9"
+          "ref": "1.7.15"
         }
       ],
       "constraints": [
@@ -1308,7 +1309,7 @@
           "river": "euphrates",
           "side": "right",
           "clue": 2,
-          "ref": "1.7.9"
+          "ref": "1.7.15"
         }
       ],
       "attested": 2,
@@ -1392,7 +1393,8 @@
       "refs": [
         "2.4.7",
         "2.2.10",
-        "2.3.3"
+        "2.3.10",
+        "2.3.17"
       ],
       "halt_days": 0,
       "clues": [
@@ -1401,8 +1403,12 @@
           "ref": "2.2.10"
         },
         {
-          "text": "marching with Tissaphernes' guides under truce, over trenches and conduits bridged with palms; three days in villages",
-          "ref": "2.3.3"
+          "text": "marching with Tissaphernes' guides under truce, over trenches and conduits bridged with palm trunks",
+          "ref": "2.3.10"
+        },
+        {
+          "text": "three days in the villages, where Tissaphernes comes with the king's brother-in-law",
+          "ref": "2.3.17"
         },
         {
           "text": "three stages to the wall of Media, twenty feet broad, a hundred high, said to be twenty parasangs long, and through it",
@@ -1410,7 +1416,7 @@
         }
       ],
       "constraints": [],
-      "attested": 2,
+      "attested": 3,
       "notes": [
         "Xenophon gives three stages for the march from the villages of the truce to the wall; the days of wandering between the battle and those villages (2.2.8 to 2.3.14) carry no count."
       ]
@@ -1473,7 +1479,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "Sittace, large and populous, fifteen furlongs from the Tigris; the camp in a park by the river; the warning about the bridge",
+          "text": "Sittace, large and populous, fifteen furlongs from the Tigris; the camp by the city near a large park; the warning about the bridge",
           "ref": "2.4.13"
         }
       ],
@@ -1531,19 +1537,19 @@
       "parasangs": null,
       "figures": [],
       "refs": [
-        "2.4.7"
+        "2.4.21"
       ],
       "halt_days": 0,
       "clues": [
         {
           "text": "Opis, a large city by the Physcus, where the king's bastard brother's army met them",
-          "ref": "2.4.7"
+          "ref": "2.4.21"
         }
       ],
       "constraints": [],
       "attested": null,
       "notes": [
-        "The Physcus crossing and Opis are 10 km apart in the dataset; the text puts the city at the river. The clue's citation is the paragraph in which Dakyns names Opis (2.4.25)."
+        "The Physcus crossing and Opis are 10 km apart in the dataset; the text puts the city at the river. The clue's citation is the section mark in force where Dakyns names Opis (2.4.21; 2.4.25 in the Greek)."
       ]
     },
     {
@@ -1871,6 +1877,7 @@
       "refs": [
         "3.4.10",
         "3.4.21",
+        "3.4.26",
         "3.4.34",
         "3.5.12",
         "4.1.1",
@@ -1889,7 +1896,11 @@
           "ref": "3.4.21"
         },
         {
-          "text": "three days in the hill villages for the wounded; the descent to the plain; the mountain spur above the plain taken by the peak",
+          "text": "three days in the hill villages for the wounded, with plentiful provisions",
+          "ref": "3.4.26"
+        },
+        {
+          "text": "the descent to the plain; the mountain spur above it held by the enemy and taken from the peak",
           "ref": "3.4.34"
         },
         {
@@ -1901,7 +1912,7 @@
           "ref": "4.1.1"
         },
         {
-          "text": "seven days through the Carduchian mountains, one continuous battle, by the single road the guides knew and the col taken by a night circuit",
+          "text": "seven days through the Carduchian country, one continuous battle, costing more than all the king and Tissaphernes had done",
           "ref": "4.3.1"
         },
         {
@@ -1909,8 +1920,12 @@
           "ref": "4.3.1"
         },
         {
-          "text": "the first attempt to cross failed, more than breast-deep over slippery stones; the ford found four furlongs upstream, crossed to the fork",
+          "text": "the march to the ford, four furlongs along the bank with the river on the left, the enemy's horse keeping pace on the far side",
           "ref": "4.3.10"
+        },
+        {
+          "text": "the first attempt to cross failed, the water more than breast-deep over great slippery stones",
+          "ref": "4.3.6"
         }
       ],
       "constraints": [
@@ -1923,7 +1938,7 @@
           "ref": "3.4.21"
         }
       ],
-      "attested": 7,
+      "attested": 8,
       "notes": [
         "The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."
       ],
@@ -2070,7 +2085,8 @@
       ],
       "refs": [
         "4.4.5",
-        "4.5.1"
+        "4.5.1",
+        "4.4.19"
       ],
       "halt_days": 0,
       "clues": [
@@ -2079,7 +2095,11 @@
           "ref": "4.4.5"
         },
         {
-          "text": "Tiribazus' camp on the high pass taken; the pass crossed in deep snow with several guides on the day of the planned attack",
+          "text": "Tiribazus' camp beyond the hills rushed and taken by the light infantry",
+          "ref": "4.4.19"
+        },
+        {
+          "text": "the high pass crossed in deep snow with several guides, the same day Tiribazus had meant to attack",
           "ref": "4.5.1"
         },
         {
@@ -2088,7 +2108,7 @@
         }
       ],
       "constraints": [],
-      "attested": 1,
+      "attested": 2,
       "notes": [
         "Dakyns prints 'parassangs' here; the number is fifteen."
       ]
@@ -3003,7 +3023,8 @@
       "refs": [
         "6.2.16",
         "6.4.1",
-        "6.3.10"
+        "6.3.10",
+        "6.3.1"
       ],
       "halt_days": 0,
       "clues": [
@@ -3016,8 +3037,12 @@
           "ref": "6.4.1"
         },
         {
-          "text": "the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea; Cheirisophus marches along the seaboard to Calpe; Xenophon's division comes over the country and finds the Arcadians' track on the road to Calpe",
+          "text": "Cheirisophus marches along the seaboard to Calpe Haven; Xenophon's division goes through the heart of the country and learns that the Arcadians are besieged on a knoll",
           "ref": "6.3.10"
+        },
+        {
+          "text": "the Arcadians land at Calpe Haven by night and strike the villages thirty furlongs from the sea",
+          "ref": "6.3.1"
         }
       ],
       "constraints": [
@@ -3132,7 +3157,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "marched out of Byzantium, the gates shut behind them; the generals push on to Thracian villages facing Byzantium",
+          "text": "the five generals left push on to villages of the Thracians facing Byzantium and camp there",
           "ref": "7.2.1"
         },
         {
@@ -3161,7 +3186,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "the Hellenes go on to Perinthus and camp under its walls; Aristarchus shuts the gates and forbids the crossing to Asia",
+          "text": "the Hellenes go on to Perinthus and camp under its walls; Aristarchus forbids the shipmasters to carry them across to Asia",
           "ref": "7.2.10"
         }
       ],
@@ -3607,7 +3632,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "Procles from Halisarna and Teuthrania comes to Asidates' rescue",
+          "text": "Procles from Halisarna and Teuthrania joins the rescue of Xenophon's party",
           "ref": "7.8.14"
         }
       ],

@@ -36,9 +36,9 @@
       },
       "mentions_total": 234,
       "mentions_by_kind": {
-        "contingent_origin": 14,
+        "contingent_origin": 16,
         "person_origin": 65,
-        "referenced": 49,
+        "referenced": 47,
         "route": 98,
         "route_nearby": 8
       },
@@ -252,7 +252,7 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "Halt beside the roadside spring said to be Midas's, where he trapped the satyr.",
+          "detail": "By the road, the spring said to be Midas's, where he caught the satyr by drugging it with wine.",
           "refs": [
             "1.2.10"
           ]
@@ -340,9 +340,8 @@
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Part of the command Cyrus receives; Epyaxa is escorted home through it.",
+          "detail": "Part of the satrapy Cyrus was sent down to govern, with Lydia and Great Phrygia.",
           "refs": [
-            "1.2.15",
             "1.9.5"
           ]
         }
@@ -403,7 +402,7 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "Narrow wagon road held by Syennesis and then abandoned.",
+          "detail": "Steep cart-road over the pass, held by Syennesis and then abandoned.",
           "refs": [
             "1.2.21"
           ]
@@ -449,11 +448,11 @@
         {
           "kind": "contingent_origin",
           "book": 1,
-          "detail": "Cilician warships under Syennesis join the fleet at Issus.",
+          "detail": "Cilician troops: the queen's bodyguard of Cilicians and Aspendians, and Syennesis' garrison at the inner gate.",
           "refs": [
-            "1.4"
-          ],
-          "ref_note": "Dakyns' account of the fleet at Issus (1.4.2-3) names Peloponnesian ships and Tamos's squadron, not Cilician warships; the mention could not be located in the translation."
+            "1.2.10",
+            "1.4.3"
+          ]
         }
       ]
     },
@@ -710,7 +709,7 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "Its sources reached and forded in Armenia on the return march.",
+          "detail": "Forded waist-deep in Armenia on the return march, its sources said to be not far off.",
           "refs": [
             "4.5.1"
           ]
@@ -845,7 +844,7 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "Reached after 13 stages / 90 parasangs of famine; pack animals eaten, grain bought at famine prices.",
+          "detail": "Reached after 13 desert stages / 90 parasangs; the baggage animals starve, grain sells at famine prices and the men live on meat.",
           "refs": [
             "1.5.3"
           ]
@@ -865,7 +864,7 @@
         {
           "kind": "route_nearby",
           "book": 1,
-          "detail": "Across the river; the soldiers cross on skin rafts to buy grain, wine and dates.",
+          "detail": "Across the river; the soldiers cross on rafts of stuffed skins to buy date wine and millet.",
           "refs": [
             "1.5.8"
           ]
@@ -905,7 +904,7 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "Five fathoms deep, thirty wide, twelve parasangs long, dug as a defence; passed unopposed by the narrow gap beside the river.",
+          "detail": "Thirty feet broad and eighteen deep, carried twelve parasangs inland to the wall of Media, dug by the King as a defence; passed unopposed by the narrow gap beside the Euphrates.",
           "refs": [
             "1.7.9",
             "1.7.15"
@@ -1301,7 +1300,8 @@
           "detail": "Armenian headman taken as guide.",
           "person": "the village chief (comarch)",
           "refs": [
-            "4.5.5"
+            "4.5.33",
+            "4.6.1"
           ]
         }
       ]
@@ -1380,10 +1380,11 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "Houses entered from above by ladder, with livestock indoors and barley wine drunk through reeds; 7-day rest under the comarch's hospitality.",
+          "detail": "Underground houses entered by ladder, with the livestock indoors and barley wine drunk through reeds; a week's rest, the headman kept as guide.",
           "refs": [
             "4.5.19",
-            "4.5.33"
+            "4.5.33",
+            "4.6.1"
           ]
         }
       ]
@@ -1401,7 +1402,7 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "A plethron wide; 4-day halt; not to be confused with the Colchian Phasis.",
+          "detail": "A hundred feet broad, reached after seven stages of five parasangs; not to be confused with the Colchian Phasis.",
           "refs": [
             "4.6.2"
           ]
@@ -1676,7 +1677,7 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "Greek colony of Sinope in Colchian territory; 30-day stay, sacrifices to Zeus and Heracles, and the funeral games on the mountain.",
+          "detail": "Greek colony of Sinope in Colchian territory; 30-day stay, thank-offerings to Zeus the Saviour and Heracles, and the games on the mountain side.",
           "refs": [
             "4.8.22"
           ]
@@ -1725,10 +1726,11 @@
         {
           "kind": "route",
           "book": 5,
-          "detail": "Colony of Sinope; 10-day stay, the muster counting 8,600 survivors, division of spoil, and the killing of the Cerasuntine envoys.",
+          "detail": "Colony of Sinope; 10-day stay, the muster counting 8,600 survivors and the division of spoil; later, the stoning there of three envoys from the hill forts.",
           "refs": [
             "5.3.1",
-            "5.7.11"
+            "5.7.11",
+            "5.7.17"
           ]
         }
       ]
@@ -1897,7 +1899,7 @@
         {
           "kind": "route",
           "book": 6,
-          "detail": "Where Heracles is said to have gone down for Cerberus; the anchor-mark shown there.",
+          "detail": "Where Heracles is said to have gone down for Cerberus; the marks of his descent, a cleft over two stades deep, are still shown.",
           "refs": [
             "6.2.1"
           ]
@@ -1949,6 +1951,8 @@
           "refs": [
             "6.2.16",
             "6.4.1",
+            "6.4.3",
+            "6.4.22",
             "6.5.7"
           ]
         }
@@ -1995,10 +1999,9 @@
           ]
         },
         {
-          "kind": "person_origin",
+          "kind": "referenced",
           "book": 6,
-          "detail": "Spartan governor at Byzantium.",
-          "person": "Cleander",
+          "detail": "Seat of Cleander, the Spartan governor, who talks of coming to Calpe with warships.",
           "refs": [
             "6.2.10"
           ]
@@ -2063,7 +2066,7 @@
         {
           "kind": "route",
           "book": 7,
-          "detail": "Passed on the Thracian coast march.",
+          "detail": "The army quartered on the flat country above it, about three miles from the sea.",
           "refs": [
             "7.5.14"
           ]
@@ -2107,7 +2110,7 @@
         {
           "kind": "route",
           "book": 7,
-          "detail": "Part of Seuthes' ancestral territory, recovered with Greek help.",
+          "detail": "The land of plenty Coeratadas offers to lead them to; reached in Seuthes' campaign, in the country of Teres the Odrysian.",
           "refs": [
             "7.1.33",
             "7.5.1"
@@ -2132,7 +2135,7 @@
         {
           "kind": "route",
           "book": 7,
-          "detail": "Thracians above the Hellespont, campaigned against with Seuthes.",
+          "detail": "The millet-eating Thracians, passed with the Pontus on the right on the way to Salmydessus.",
           "refs": [
             "7.5.8"
           ]
@@ -2385,7 +2388,7 @@
         {
           "kind": "route_nearby",
           "book": 7,
-          "detail": "Held by Gorgion; forces from here join the pursuit of Asidates.",
+          "detail": "Home, with Teuthrania, of Procles, who comes to the help of Xenophon's party in the raid on Asidates.",
           "refs": [
             "7.8.14"
           ]
@@ -2393,13 +2396,11 @@
         {
           "kind": "person_origin",
           "book": 7,
-          "detail": "Son of Gongylus and Hellas, ruling Gambrium and Palaegambrium.",
-          "person": "Gorgion",
+          "detail": "Procles, of Halisarna and Teuthrania, a descendant of Damaratus.",
+          "person": "Procles",
           "refs": [
-            "7.8.8",
             "7.8.14"
-          ],
-          "ref_note": "Dakyns names Procles, not Gorgion, with Halisarna and Teuthrania (7.8.17); Gorgion is Hellas's son at 7.8.8. The mention as recorded is not supported by the text."
+          ]
         }
       ]
     },
@@ -2416,7 +2417,7 @@
         {
           "kind": "route_nearby",
           "book": 7,
-          "detail": "Held by Procles; troops from here join the operations round Pergamum.",
+          "detail": "Troops from here join the relief force against Xenophon's raid; Asidates is later taken in the villages below it.",
           "refs": [
             "7.8.14",
             "7.8.20"
@@ -2464,9 +2465,9 @@
       "route_sequence": null,
       "mentions": [
         {
-          "kind": "referenced",
+          "kind": "contingent_origin",
           "book": 7,
-          "detail": "Source of the Assyrian hoplites and Hyrcanian cavalry garrisoned in the region.",
+          "detail": "Source of the Assyrian heavy infantry in the relief force against Xenophon's raid.",
           "refs": [
             "7.8.14"
           ]
@@ -2569,7 +2570,7 @@
         {
           "kind": "referenced",
           "book": 6,
-          "detail": "The satrapy of Pharnabazus, whose cavalry fights the Greeks near Calpe.",
+          "detail": "Pharnabazus' cavalry, come to aid the Bithynians, seeks to keep the Greeks out of Phrygia.",
           "refs": [
             "6.4.22"
           ]
@@ -2819,10 +2820,11 @@
         {
           "kind": "person_origin",
           "book": 7,
-          "detail": "Odrysian Thracian dynasts.",
+          "detail": "Seuthes, his father Maesades, his ancestor Teres, and his envoy Medosades.",
           "person": "Seuthes, Maesades, Teres, Medosades",
           "refs": [
             "7.1.1",
+            "7.2.21",
             "7.2.28"
           ]
         }
@@ -2850,7 +2852,7 @@
         {
           "kind": "person_origin",
           "book": 1,
-          "detail": "Thessalian general, of Pharsalus, friend of Aristippus.",
+          "detail": "Thessalian general who joins at Colossae with a thousand hoplites and five hundred peltasts.",
           "person": "Menon",
           "refs": [
             "1.2.6"
@@ -3107,7 +3109,7 @@
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Ceramon Agora lies on its border; the Mysians raid the King's territory with impunity.",
+          "detail": "Ceramon Agora lies on its border; Orontas once went over to the Mysians against Cyrus.",
           "refs": [
             "1.2.10",
             "1.6.6"
@@ -3139,12 +3141,11 @@
       "mentions": [
         {
           "kind": "referenced",
-          "book": 1,
-          "detail": "Among the territories from which Cyrus draws troops.",
+          "book": 5,
+          "detail": "Timasion claims to know every corner of it, with Phrygia and the Troad.",
           "refs": [
-            "1.1"
-          ],
-          "ref_note": "No passage in Dakyns' Book I names the Aeolis; the territories Cyrus draws on are given as Ionia (1.1.6) and Lydia, Great Phrygia and Cappadocia (1.9.7). The Aeolid is named at 5.6.24."
+            "5.6.20"
+          ]
         },
         {
           "kind": "referenced",
@@ -3238,7 +3239,7 @@
           ]
         },
         {
-          "kind": "referenced",
+          "kind": "contingent_origin",
           "book": 1,
           "detail": "Egyptian troops in the King's line of battle.",
           "refs": [
@@ -3281,11 +3282,12 @@
         {
           "kind": "person_origin",
           "book": 1,
-          "detail": "Syracusan bringing 300 hoplites to Celaenae.",
+          "detail": "Syracusan who brings his hoplites to Celaenae.",
           "person": "Sosis",
           "refs": [
             "1.2.6"
-          ]
+          ],
+          "ref_note": "Dakyns gives Sosis three thousand hoplites; the Greek (1.2.9) has three hundred."
         }
       ]
     },
@@ -3363,7 +3365,7 @@
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "The objective revealed at Thapsacus; the Greeks reckon themselves ten thousand stades from home there.",
+          "detail": "The objective revealed at Thapsacus; Cyrus promises each man five minae when it is reached.",
           "refs": [
             "1.4.11"
           ]
@@ -3490,9 +3492,10 @@
           ]
         },
         {
-          "kind": "referenced",
+          "kind": "person_origin",
           "book": 2,
-          "detail": "Proxenus's Boeotian background.",
+          "detail": "Proxenus the Theban, answering the King's demand for the Greeks' arms.",
+          "person": "Proxenus",
           "refs": [
             "2.1.9"
           ]
@@ -3552,7 +3555,7 @@
         {
           "kind": "contingent_origin",
           "book": 1,
-          "detail": "Dolopians among the troops formerly led by Menon and Aristippus.",
+          "detail": "Dolopes among the troops Menon brings to Colossae.",
           "refs": [
             "1.2.6"
           ]
@@ -3678,7 +3681,7 @@
         {
           "kind": "referenced",
           "book": 3,
-          "detail": "Athenian sacrifices to Artemis Agrotera for Marathon.",
+          "detail": "The Athenians' vow to Artemis of a goat for every Persian slain, recalled by Xenophon.",
           "refs": [
             "3.2.11"
           ]
@@ -3832,7 +3835,7 @@
           "detail": "Sicyonian who complains of Xenophon riding while others walk.",
           "person": "Soteridas",
           "refs": [
-            "3.4.39"
+            "3.4.47"
           ]
         }
       ]
@@ -4054,7 +4057,8 @@
           "detail": "Dardanian general and exile, who promises to lead the army back to the Troad.",
           "person": "Timasion",
           "refs": [
-            "5.6.15"
+            "5.6.15",
+            "5.6.20"
           ]
         }
       ]
@@ -4296,7 +4300,7 @@
         {
           "kind": "referenced",
           "book": 1,
-          "detail": "Clearchus's Thracian war is fought above it; troops cross it to join Cyrus.",
+          "detail": "Clearchus's Thracian war is fought north of it, and the Hellespontine cities help pay his troops.",
           "refs": [
             "1.1.9"
           ]
@@ -4345,7 +4349,7 @@
         {
           "kind": "person_origin",
           "book": 7,
-          "detail": "Eretrian whose descendants hold Pergamum, Halisarna and Gambrium as a Persian grant.",
+          "detail": "Eretrian, husband of Hellas, at whose house in Pergamum Xenophon lodges.",
           "person": "Gongylus",
           "refs": [
             "7.8.8"
