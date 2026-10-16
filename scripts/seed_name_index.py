@@ -122,31 +122,31 @@ IGNORE = [
     "Anixibius", "Antileon", "Apollo", "Apollonides", "Arbaces", "Archagoras",
     "Arexion", "Argo", "Ariaeus", "Aristarchus", "Aristeas", "Aristippus", "Ariston",
     "Aristonymous", "Aristonymus", "Artagerses", "Artaozus", "Artapates", "Artapes",
-    "Artaxerxes", "Artemis", "Artuchas", "Arystas", "Asidates", "Athenaia", "Attic",
-    "Ay", "Basias", "Belesys", "Bion", "Boiscus", "Boreas", "Callimachus", "Carpaea",
-    "Cephisodorus", "Cephisophon", "Cerberus", "Charminus", "Cheirisophus", "Cleagoras",
-    "Cleander", "Cleanetus", "Cleanor", "Clearchus", "Clearchuses", "Clearetus",
-    "Cleonymus", "Coeratadas", "Consequently", "Corylas", "Ctesias", "Curiously",
-    "Cyniscus", "Cyreian", "Cyrus", "Damaratus", "Daphnagoras", "Darius", "Democrates",
-    "Dercylidas", "Dexippus", "Dracontius", "ENJOYS", "Early", "Episthenes", "Epyaxa",
-    "Eteonicus", "Eucleides", "Euodean", "Eurylochus", "Eurymachus", "Gaulites", "Glus",
-    "Gnesippus", "Gobryas", "Gongylus", "Gorgias", "Gorgion", "Haunted", "Hecatonymus",
-    "Hegesander", "Heracleides", "Heracles", "Heracliedes", "Hieronymous", "Hieronymus",
-    "Howbeit", "I", "Inhospitable", "Itabelius", "Lycaea", "Lycius", "Lycon",
-    "Maesades", "Maybe", "Medea", "Medocus", "Medosades", "Megabyzus", "Megaphernes",
-    "Meilichios", "Menon", "Midas", "Miltocythes", "Mithridates", "Mysus",
-    "Nausicleides", "Nicander", "Nicarchus", "Nicomachus", "O", "Odysseus", "Oh",
-    "Orontas", "Overwhelmed", "PRODUCE", "Pardon", "Pasion", "Pategyas",
-    "Persian-speaking", "Phalinus", "Pharnabazus", "Philesius", "Philoxenus",
-    "Phrasias", "Phryniscus", "Pigres", "Polus", "Polycrates", "Polynicus",
-    "Polystratus", "Procles", "Proxenus", "Pyrrhias", "Pyrrhic", "Pythagoras", "REPAIR",
-    "RESIDUE", "Rely", "Rhathines", "Righteously", "Salmudesia", "Samolas", "Saviour",
-    "Secondly", "Seuthes", "Silanus", "Sitalcas", "Slices", "Smicres", "Socrates",
-    "Sophaenetus", "Sosis", "Soteridas", "Spithridates", "Stratocles", "Subsequently",
-    "Syenesis", "Syennesis", "Tamos", "Teres", "Tharypas", "Theogenes", "Theopompus",
-    "Thereat", "Thibron", "Thorax", "Timasion", "Timesitheus", "Tiribazus",
-    "Tissaphernes", "Tolmides", "Twins", "Xanthicles", "Xenias", "Xenonphon",
-    "Xenophon", "Xerxes", "Yes", "Zelarchus", "Zeus"
+    "Artaxerxes", "Artemis", "Artuchas", "Arystas", "Asiatics", "Asidates", "Athenaia",
+    "Attic", "Ay", "Basias", "Belesys", "Bion", "Boiscus", "Boreas", "Callimachus",
+    "Carpaea", "Cephisodorus", "Cephisophon", "Cerberus", "Charminus", "Cheirisophus",
+    "Cleagoras", "Cleander", "Cleanetus", "Cleanor", "Clearchus", "Clearchuses",
+    "Clearetus", "Cleonymus", "Coeratadas", "Consequently", "Corylas", "Ctesias",
+    "Curiously", "Cyniscus", "Cyreian", "Cyrus", "Damaratus", "Daphnagoras", "Darius",
+    "Democrates", "Dercylidas", "Dexippus", "Dracontius", "ENJOYS", "Early",
+    "Episthenes", "Epyaxa", "Eteonicus", "Eucleides", "Eurylochus", "Eurymachus",
+    "Gaulites", "Glus", "Gnesippus", "Gobryas", "Gongylus", "Gorgias", "Gorgion",
+    "Haunted", "Hecatonymus", "Hegesander", "Heracleides", "Heracles", "Heracliedes",
+    "Hieronymous", "Hieronymus", "Howbeit", "I", "Inhospitable", "Itabelius", "Lycaea",
+    "Lycius", "Lycon", "Maesades", "Maybe", "Medea", "Medocus", "Medosades",
+    "Megabyzus", "Megaphernes", "Meilichios", "Menon", "Midas", "Miltocythes",
+    "Mithridates", "Mysus", "Nausicleides", "Nicander", "Nicarchus", "Nicomachus", "O",
+    "Odysseus", "Oh", "Orontas", "Overwhelmed", "PRODUCE", "Pardon", "Pasion",
+    "Pategyas", "Persian-speaking", "Phalinus", "Pharnabazus", "Philesius",
+    "Philoxenus", "Phrasias", "Phryniscus", "Pigres", "Polus", "Polycrates",
+    "Polynicus", "Polystratus", "Procles", "Proxenus", "Pyrrhias", "Pyrrhic",
+    "Pythagoras", "REPAIR", "RESIDUE", "Rely", "Rhathines", "Righteously", "Salmudesia",
+    "Samolas", "Saviour", "Secondly", "Seuthes", "Silanus", "Sitalcas", "Slices",
+    "Smicres", "Socrates", "Sophaenetus", "Sosis", "Soteridas", "Spithridates",
+    "Stratocles", "Subsequently", "Syenesis", "Syennesis", "Tamos", "Teres", "Tharypas",
+    "Theogenes", "Theopompus", "Thereat", "Thibron", "Thorax", "Timasion",
+    "Timesitheus", "Tiribazus", "Tissaphernes", "Tolmides", "Twins", "Xanthicles",
+    "Xenias", "Xenonphon", "Xenophon", "Xerxes", "Yes", "Zelarchus", "Zeus"
 ]
 
 # Capitalised words that may name a place but are not linked, each with the note on
@@ -160,9 +160,7 @@ OPEN = {
     "Helleens": ("a Gutenberg misprint of Hellenes; follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Greek": ("Dakyns' English for the Hellenes, and for their language; follows the Hellas question: a form of Hellas if it is added, ignored if not"),
     "Asia": ("the continent across the straits from Thrace, and Asia Minor; not in the dataset, and like Hellas a question of whether a continent-scale label belongs on the map"),
-    "Asiatics": ("follows the Asia question: a form of Asia if it is added, ignored if not ('Asiatic Thrace' is already linked to Bithynian Thrace)"),
     "Europe": ("the European shore over against Asia; follows the Asia question: a form of Asia if it is added, ignored if not"),
-    "European": ("follows the Asia question: a form of Asia if it is added, ignored if not"),
     "Abydos": ("a place Xenophon names that the dataset lacks: the city on the Hellespont over against which Cyrus' third army gathered in the Chersonese; referenced, never visited"),
     "Atarneus": ("a place Xenophon names that the dataset lacks, and on the march: the army passed by it between Certonus and the plain of the Caicus (seed_legs.py notes the gap on that leg); Pleiades 550469"),
     "Carcasus": ("a place Xenophon names that the dataset lacks, and on the march: the river Xenophon's party crossed retreating from the tower of Asidates; cited as a clue in data/legs.json; Pleiades 550624, Karkasos"),
@@ -184,6 +182,7 @@ OPEN = {
     "Selinus": ("a place Xenophon names that the dataset lacks: two rivers of that name, one through Xenophon's estate at Scillus, one past the temple of Artemis at Ephesus; minor, and the owner may prefer them as detail of Scillus and Ephesus"),
     "Soli": ("a place Xenophon names that the dataset lacks: the Cilician coastal city whose people stayed in Tarsus when the rest fled"),
     "Tralles": ("a place Xenophon names that the dataset lacks: the city where Cyrus held the deserters' families"),
+    "Euodean": ("the ethnic of 'Hieronymus, an Euodean'; Dakyns' note says Euodea may be a town or district of Elis, or the text corrupt, so nothing can be mapped until the reading is settled"),
     "Lycium": ("the Lyceum at Athens, where Cleagoras' painting hung; a site within Athens, below the map's scale, and only a form of Athens if the owner wants it linked"),
     "Argive": ("the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Argos)"),
     "Aspendians": ("the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Aspendus, in Pamphylia: Epyaxa's guard)"),
@@ -205,8 +204,9 @@ for pid, extra in (("chios", ["Chian"]), ("asine", ["Asinaean"]), ("crete", ["Cr
     NOT_FORMS.get(pid, set()).difference_update(extra)
 
 # Gutenberg misprints and Dakyns' own variants that name a place in the dataset, and
-# 'Western Armenia' as one form so that 'Western' is not a word of its own (Wave 10, Phase 7).
-for pid, extra in (("achaea", ["Archaeans"]), ("asine", ["Asniaean"]), ("colchis", ["Colchis"]), ("lacedaemon", ["Lacedeamonians"]), ("orchomenus_arcadia", ["Ochomenian"]), ("persia", ["Pesians"]), ("salmydessus", ["Salmudesian", "Salmydesian"]), ("thapsacus", ["Thapascus"]), ("armenia", ["Western Armenia"])):
+# 'Western Armenia' and 'European Thracians' as one form each, so that 'Western' and
+# 'European' are not words of their own (Wave 10, Phase 7).
+for pid, extra in (("achaea", ["Archaeans"]), ("asine", ["Asniaean"]), ("colchis", ["Colchis"]), ("lacedaemon", ["Lacedeamonians"]), ("orchomenus_arcadia", ["Ochomenian"]), ("persia", ["Pesians"]), ("salmydessus", ["Salmudesian", "Salmydesian"]), ("thapsacus", ["Thapascus"]), ("armenia", ["Western Armenia"]), ("thrace", ["European Thracians"])):
     EXTRA.setdefault(pid, []).extend(extra)
 
 

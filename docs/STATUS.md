@@ -532,23 +532,27 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   | | before | after |
   | --- | --- | --- |
   | occurrences linked | 911 | 920 |
-  | surface forms linked | 238 | 248 |
-  | forms in the index | 387 | 397 |
+  | surface forms linked | 238 | 249 |
+  | forms in the index | 387 | 398 |
   | words ignored | 0 | 195 |
-  | open questions, each with a note | 0 | 43 |
+  | open questions, each with a note | 0 | 42 |
   | words matched by nothing | 248 | 0 |
 
   - **How.** The 248 words were classified in five batches by readers who read each
     word's occurrences in the text, each batch re-checked by a second reader (13
-    verdicts changed), and the 49 that were not plainly ignorable reviewed again by
-    hand against the text. A word goes into `IGNORE` only when no occurrence names a
+    verdicts changed), the 49 that were not plainly ignorable reviewed again by hand
+    against the text, and the whole verified once more by an independent reader, who
+    changed three: "Asiatics" is Dakyns' word for the Greek *barbaroi*, not an ethnic
+    of Asia, and is ignored; "European" occurs only in "European Thracians", now a form
+    of Thrace; "Euodean" is a place-ethnic Dakyns' note calls doubtful, now open. A word goes into `IGNORE` only when no occurrence names a
     place: people, gods and heroes, festivals and dances, transliterated Greek,
     misprinted personal names and sentence-initial words.
   - **Forms added** (`EXTRA`): the Gutenberg misprints Archaeans, Asniaean,
     Lacedeamonians, Ochomenian, Pesians and Thapascus, which name Achaea, Asine,
     Lacedaemon, Orchomenus, Persia and Thapsacus; Colchis for the Colchians' country;
-    Dakyns' Salmudesian and Salmydesian; and "Western Armenia" as one form, so that
-    "Western" is not linked or reported on its own.
+    Dakyns' Salmudesian and Salmydesian; and "Western Armenia" and "European
+    Thracians" as one form each, so that "Western" and "European" are not linked or
+    reported on their own.
   - **Not linked, and why.** The Chaldaeans are not made a form of the Chalybes: the
     text uses both names, and the identification is a commentator's. Hellas, Asia and
     Europe and their ethnics wait on whether a continent-scale label belongs on the map.

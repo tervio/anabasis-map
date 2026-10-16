@@ -8,10 +8,10 @@
    "open: capitalised words that may name a place but are not linked, with the note on why the question is open; docs/NAME_REPORT.md lists them under Open questions."
   ],
   "counts": {
-   "forms": 397,
+   "forms": 398,
    "ambiguous": 2,
    "ignore": 195,
-   "open": 43
+   "open": 42
   }
  },
  "forms": {
@@ -157,6 +157,7 @@
   "Eretria": "eretria",
   "Eretrian": "eretria",
   "Euphrates": "euphrates",
+  "European Thracians": "thrace",
   "Euxine": "euxine",
   "Euxine Sea": "euxine",
   "Gates": "pylae",
@@ -462,6 +463,7 @@
   "Artemis",
   "Artuchas",
   "Arystas",
+  "Asiatics",
   "Asidates",
   "Athenaia",
   "Attic",
@@ -507,7 +509,6 @@
   "Epyaxa",
   "Eteonicus",
   "Eucleides",
-  "Euodean",
   "Eurylochus",
   "Eurymachus",
   "Gaulites",
@@ -625,7 +626,6 @@
   "Abydos": "a place Xenophon names that the dataset lacks: the city on the Hellespont over against which Cyrus' third army gathered in the Chersonese; referenced, never visited",
   "Argive": "the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Argos)",
   "Asia": "the continent across the straits from Thrace, and Asia Minor; not in the dataset, and like Hellas a question of whether a continent-scale label belongs on the map",
-  "Asiatics": "follows the Asia question: a form of Asia if it is added, ignored if not ('Asiatic Thrace' is already linked to Bithynian Thrace)",
   "Aspendians": "the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Aspendus, in Pamphylia: Epyaxa's guard)",
   "Atarneus": "a place Xenophon names that the dataset lacks, and on the march: the army passed by it between Certonus and the plain of the Caicus (seed_legs.py notes the gap on that leg); Pleiades 550469",
   "Bisanthe": "a place Xenophon names that the dataset lacks: one of the three Propontis forts Seuthes promised Xenophon; referenced, never visited",
@@ -633,8 +633,8 @@
   "Chaldaean": "follows the Chaldaeans question",
   "Chaldaeans": "mercenaries beside the Armenians and Mardians, and a free tribe ranked with the Carduchians and Taochians; commentators often identify them with the Chalybes, but the text uses both names, so they are not linked to the Chalybes on a commentator's say-so",
   "Cyzicus": "a place Xenophon names that the dataset lacks: the city on the Propontis where Aristarchus met Anaxibius; referenced, never visited",
+  "Euodean": "the ethnic of 'Hieronymus, an Euodean'; Dakyns' note says Euodea may be a town or district of Elis, or the text corrupt, so nothing can be mapped until the reading is settled",
   "Europe": "the European shore over against Asia; follows the Asia question: a form of Asia if it is added, ignored if not",
-  "European": "follows the Asia question: a form of Asia if it is added, ignored if not",
   "Ganos": "a place Xenophon names that the dataset lacks: one of the three Propontis forts Seuthes promised Xenophon; referenced, never visited",
   "Greek": "Dakyns' English for the Hellenes, and for their language; follows the Hellas question: a form of Hellas if it is added, ignored if not",
   "Halys": "a place Xenophon names that the dataset lacks: a river of the land route Hecatonymus describes as impassable without boats, and passed at its mouth on the voyage to Heraclea",

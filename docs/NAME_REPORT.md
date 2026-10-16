@@ -4,12 +4,12 @@ Written by `scripts/build.py` on every build. It lists the capitalised words in 
 
 ## Summary
 
-- Occurrences of place names linked to the map: 920, across 161 places and 248 surface forms.
+- Occurrences of place names linked to the map: 920, across 161 places and 249 surface forms.
 - Named places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, kings_ditch, pyramus_river.
 - Context objects (never named, never linked): gambrium, larisa_thessaly, marathon, plataea, salamis, taurus, zacynthus.
 - Ambiguous forms left unlinked: 0 occurrences.
 - Capitalised words set aside as not places (`ignore`): 195.
-- Open questions (`open`): 43 words, each with its note below.
+- Open questions (`open`): 42 words, each with its note below.
 - Capitalised words matched by nothing: 0 distinct words.
 
 ## Open questions
@@ -21,7 +21,6 @@ Words that may name a place but are not linked, with the reason the question is 
 | Abydos | 1 | 1.1.5c | a place Xenophon names that the dataset lacks: the city on the Hellespont over against which Cyrus' third army gathered in the Chersonese; referenced, never visited |
 | Argive | 2 | 4.2.6c, 4.2.13b | the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Argos) |
 | Asia | 11 | 5.3.3c, 7.1.1, 7.1.19c | the continent across the straits from Thrace, and Asia Minor; not in the dataset, and like Hellas a question of whether a continent-scale label belongs on the map |
-| Asiatics | 13 | 1.2.15b, 1.7.1, 1.8.1b | follows the Asia question: a form of Asia if it is added, ignored if not ('Asiatic Thrace' is already linked to Bithynian Thrace) |
 | Aspendians | 1 | 1.2.10 | the ethnic of a soldier's or a person's city, a place the dataset lacks; the dataset gives such cities a person_origin entry elsewhere (Temnos, Phlius, Methydrium), so adding it with a Pleiades point is the owner's call (Aspendus, in Pamphylia: Epyaxa's guard) |
 | Atarneus | 1 | 7.8.1b | a place Xenophon names that the dataset lacks, and on the march: the army passed by it between Certonus and the plain of the Caicus (seed_legs.py notes the gap on that leg); Pleiades 550469 |
 | Bisanthe | 2 | 7.2.28b, 7.5.1b | a place Xenophon names that the dataset lacks: one of the three Propontis forts Seuthes promised Xenophon; referenced, never visited |
@@ -29,8 +28,8 @@ Words that may name a place but are not linked, with the reason the question is 
 | Chaldaean | 1 | 4.3.1b | follows the Chaldaeans question |
 | Chaldaeans | 2 | 4.3.1b, 5.5.10c | mercenaries beside the Armenians and Mardians, and a free tribe ranked with the Carduchians and Taochians; commentators often identify them with the Chalybes, but the text uses both names, so they are not linked to the Chalybes on a commentator's say-so |
 | Cyzicus | 1 | 7.2.3b | a place Xenophon names that the dataset lacks: the city on the Propontis where Aristarchus met Anaxibius; referenced, never visited |
+| Euodean | 1 | 7.4.18 | the ethnic of 'Hieronymus, an Euodean'; Dakyns' note says Euodea may be a town or district of Elis, or the text corrupt, so nothing can be mapped until the reading is settled |
 | Europe | 1 | 7.1.19c | the European shore over against Asia; follows the Asia question: a form of Asia if it is added, ignored if not |
-| European | 1 | 7.6.31 | follows the Asia question: a form of Asia if it is added, ignored if not |
 | Ganos | 1 | 7.5.1b | a place Xenophon names that the dataset lacks: one of the three Propontis forts Seuthes promised Xenophon; referenced, never visited |
 | Greek | 6 | 1.3.1, 1.8.1, 1.9.28b | Dakyns' English for the Hellenes, and for their language; follows the Hellas question: a form of Hellas if it is added, ignored if not |
 | Halys | 3 | 5.6.4d, 6.2.1 | a place Xenophon names that the dataset lacks: a river of the land route Hecatonymus describes as impassable without boats, and passed at its mouth on the voyage to Heraclea |
