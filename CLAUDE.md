@@ -28,8 +28,10 @@ the parser and re-run it.
 and overwrites it on re-run; lasting hand decisions go into the script's
 `EXTRA_CANDIDATES` table or into an entry's `reasoning` with the script left alone.
 `data/name_index.json` works the same way with `scripts/seed_name_index.py` and its
-`EXTRA` and `NOT_FORMS` tables. `docs/NAME_REPORT.md` is written by the build; do not
-edit it.
+`EXTRA`, `NOT_FORMS`, `IGNORE` and `OPEN` tables: a word that is not a place goes into
+`IGNORE`, a form of a place into `EXTRA`, and a word that may name a place the index
+cannot link into `OPEN` with the note saying why. `docs/NAME_REPORT.md` is written by
+the build and lists the open questions with their notes; do not edit it.
 
 **Never hand-edit `data/geo.json` either.** It is the Natural Earth basemap, produced by
 `python3 scripts/fetch_geo.py` (network, shapely) and committed so that the build stays

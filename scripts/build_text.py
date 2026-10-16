@@ -148,6 +148,8 @@ class Annotator:
         self.forms = dict(idx["forms"])
         self.ambiguous = {f: list(ids) for f, ids in idx.get("ambiguous", {}).items()}
         self.ignore = set(idx.get("ignore", []))
+        self.open = dict(idx.get("open", {}))
+        self._caps = None
         self.by_id = ctx.by_id
         self.books = {pid: {m["book"] for m in p["mentions"]} for pid, p in self.by_id.items()}
         allforms = sorted(set(self.forms) | set(self.ambiguous), key=len, reverse=True)
@@ -172,9 +174,11 @@ class Annotator:
             out.append((m.start(), m.end(), f"{common.OUTPUTS['map']}#{pid}", self.by_id[pid]["name"]))
         return out
 
-    def unmatched(self, text_doc):
-        """Capitalised words that never occur in lower case, were never linked, and are
-        not on the ignore list: what a human should look at. {word: (count, [citations])}"""
+    def capitals(self, text_doc):
+        """Every capitalised word of the text with its count and first citations, and
+        the set of words that also occur in lower case. Computed once."""
+        if self._caps is not None:
+            return self._caps
         caps, lower = collections.Counter(), set()
         where = collections.defaultdict(list)
         ti = TextIndexRef.index
@@ -189,11 +193,30 @@ class Annotator:
                                 where[w].append(pid)
                         else:
                             lower.add(w.lower())
+        self._caps = (caps, where, lower)
+        return self._caps
+
+    def unmatched(self, text_doc):
+        """Capitalised words that never occur in lower case, were never linked, and are
+        neither ignored nor an open question: what a human should look at.
+        {word: (count, [citations])}"""
+        caps, where, lower = self.capitals(text_doc)
         linked_words = set()
         for f in self.linked_forms:
             linked_words.update(f.split())
         return {w: (n, where[w]) for w, n in caps.items()
-                if w.lower() not in lower and w not in linked_words and w not in self.ignore}
+                if w.lower() not in lower and w not in linked_words and w not in self.ignore and w not in self.open}
+
+    def open_questions(self, text_doc):
+        """The index's open words with their counts, citations and notes.
+        {word: (count, [citations], note)}; a count of 0 means the word no longer occurs."""
+        caps, where, _ = self.capitals(text_doc)
+        return {w: (caps.get(w, 0), where.get(w, []), note) for w, note in self.open.items()}
+
+    def stale(self, text_doc):
+        """Ignore and open entries that no longer occur capitalised in the text."""
+        caps, _, _ = self.capitals(text_doc)
+        return sorted(w for w in self.ignore | set(self.open) if not caps.get(w))
 
 
 class TextIndexRef:

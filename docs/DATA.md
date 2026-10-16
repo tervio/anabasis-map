@@ -171,19 +171,21 @@ recorded for a human to judge.
 
 ## name_index.json
 
-`{meta, forms{}, ambiguous{}, ignore[]}`. Seeded by `scripts/seed_name_index.py` from
-the names, the alt_names and the capitalised words of the text; hand edits survive only
-until it is re-seeded, so lasting decisions go into the script's `EXTRA` and
-`NOT_FORMS` tables.
+`{meta, forms{}, ambiguous{}, ignore[], open{}}`. Seeded by `scripts/seed_name_index.py`
+from the names, the alt_names and the capitalised words of the text; hand edits survive
+only until it is re-seeded, so lasting decisions go into the script's `EXTRA`,
+`NOT_FORMS`, `IGNORE` and `OPEN` tables.
 
 | key | what |
 | --- | --- |
 | `forms` | a surface form as Dakyns' text has it (`Trapezuntines`, `wall of Media`, `Kurds`) mapped to one place id. Matched case-sensitively at word boundaries, longest form first. |
 | `ambiguous` | a form claimed by several places (`Phasis`). The text page resolves each occurrence to the one candidate with a mention in that book, and otherwise leaves it unlinked and reports it. |
-| `ignore` | capitalised words that are not places, kept out of `docs/NAME_REPORT.md`. Empty when seeded: the report is what a human reads to fill it. |
+| `ignore` | capitalised words that are not places, kept out of `docs/NAME_REPORT.md`: people, gods, festivals, transliterated Greek and sentence-initial words (195 since Wave 10, Phase 7). |
+| `open` | a capitalised word that may name a place the index cannot link, mapped to the note saying why the question is open: a place Xenophon names that the dataset lacks, a name too broad to map (Hellas, Asia), an identification in doubt (the Chaldaeans). Nothing here is linked; the report lists them with their counts and notes. |
 
-The build checks that every id is a place and that no form is both plain and
-ambiguous. `docs/NAME_REPORT.md`, rewritten by every build, lists what the index did
+The build checks that every id is a place, that no form is both plain and ambiguous,
+that a word is at most one of a form, ignored or open, and that every open word has its
+note; the report names any ignore or open entry that no longer occurs in the text. `docs/NAME_REPORT.md`, rewritten by every build, lists what the index did
 not catch.
 
 ## paleo.json

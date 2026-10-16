@@ -139,7 +139,7 @@ def main():
           f"{ctx.reconstructions['meta']['counts']['waypoints']} reconstruction waypoints")
     a = ctx.annotator
     print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
-          f"{len(a.unresolved)} ambiguous left unlinked, {names['unmatched']} capitalised words unmatched")
+          f"{len(a.unresolved)} ambiguous left unlinked, {names['open']} open questions, {names['unmatched']} capitalised words unmatched")
     # the size budgets (docs/ROADMAP.md, Wave 7): a warning, not a failure
     for key, limit in common.BUDGETS.items():
         size = len(outputs[common.OUTPUTS[key]].encode("utf-8"))
@@ -159,7 +159,8 @@ def main():
 
 
 def validate_name_index(ctx):
-    """Every id in the index must be a place; forms and ambiguous must not overlap."""
+    """Every id in the index must be a place; forms and ambiguous must not overlap; a
+    word is at most one of a form, ignored or open, and every open word has its note."""
     problems = []
     idx = ctx.name_index
     ids = set(ctx.by_id)
@@ -174,6 +175,15 @@ def validate_name_index(ctx):
         for pid in cands:
             if pid not in ids:
                 problems.append(f"ambiguous '{f}' -> unknown place '{pid}'")
+    forms = set(idx.get("forms", {})) | set(idx.get("ambiguous", {}))
+    ignore, open_ = set(idx.get("ignore", [])), idx.get("open", {})
+    for w in sorted(ignore & set(open_)):
+        problems.append(f"'{w}' is both ignored and open")
+    for w in sorted((ignore | set(open_)) & forms):
+        problems.append(f"'{w}' is a form and also ignored or open")
+    for w, note in open_.items():
+        if not isinstance(note, str) or not note.strip():
+            problems.append(f"open '{w}' needs a note saying why the question is open")
     return problems
 
 
@@ -183,14 +193,17 @@ def name_report(ctx):
     c_ctx = ", ".join(sorted(p["id"] for p in common.context_of(ctx.places["places"])))
     unmatched = a.unmatched(ctx.text)
     rows = sorted(unmatched.items(), key=lambda kv: (-kv[1][0], kv[0]))
+    open_q = sorted(a.open_questions(ctx.text).items(), key=lambda kv: kv[0])
+    stale = a.stale(ctx.text)
     lines = ["# Name report", "",
              "Written by `scripts/build.py` on every build. It lists the capitalised words in "
              "Dakyns' text that the name index (`data/name_index.json`) did not link to any place, "
              "for a human to review: most are people, gods and sentence-initial words, but a place "
              "the dataset lacks, or a spelling the index lacks, would show up here too. A word that "
-             "also occurs in lower case anywhere in the text is left out as not a proper noun. To "
-             "silence a word that is not a place, add it to `ignore` in the index; to link one, add "
-             "it to `forms` (or to `EXTRA` in `scripts/seed_name_index.py` so a re-seed keeps it).", "",
+             "also occurs in lower case anywhere in the text is left out as not a proper noun. A word "
+             "that is not a place goes into `IGNORE` in `scripts/seed_name_index.py`, a form of a place "
+             "into `EXTRA`, and a word that may name a place the index cannot link into `OPEN` with the "
+             "note saying why the question is open; re-seed the index and rebuild.", "",
              "## Summary", "",
              f"- Occurrences of place names linked to the map: {sum(a.linked.values())}, "
              f"across {len(a.linked)} places and {len(a.linked_forms)} surface forms.",
@@ -198,7 +211,11 @@ def name_report(ctx):
              + ", ".join(sorted(p["id"] for p in common.named(ctx.places["places"]) if p["id"] not in a.linked)) + ".",
              f"- Context objects (never named, never linked): {c_ctx}.",
              f"- Ambiguous forms left unlinked: {len(a.unresolved)} occurrences.",
+             f"- Capitalised words set aside as not places (`ignore`): {len(a.ignore)}.",
+             f"- Open questions (`open`): {len(open_q)} words, each with its note below.",
              f"- Capitalised words matched by nothing: {len(rows)} distinct words.", ""]
+    if stale:
+        lines += [f"- Index entries that no longer occur in the text: {', '.join(stale)}.", ""]
     if a.unresolved:
         lines += ["## Ambiguous occurrences left unlinked", "",
                   "The form is claimed by several places and none, or more than one, has a mention in "
@@ -207,12 +224,23 @@ def name_report(ctx):
         for form, cite, cands in a.unresolved:
             lines.append(f"| {form} | [{cite}]({common.OUTPUTS['text']}#{cite}) | {', '.join(cands)} |")
         lines.append("")
-    lines += ["## Capitalised words matched by nothing", "",
-              "| word | count | first at |", "| --- | --- | --- |"]
-    for w, (n, where) in rows:
-        lines.append(f"| {w} | {n} | {', '.join(where)} |")
+    if open_q:
+        lines += ["## Open questions", "",
+                  "Words that may name a place but are not linked, with the reason the question is "
+                  "open (the `OPEN` table of `scripts/seed_name_index.py`).", "",
+                  "| word | count | first at | why open |", "| --- | --- | --- | --- |"]
+        for w, (n, where, note) in open_q:
+            lines.append(f"| {w} | {n} | {', '.join(where)} | {note.replace('|', '/')} |")
+        lines.append("")
+    lines += ["## Capitalised words matched by nothing", ""]
+    if rows:
+        lines += ["| word | count | first at |", "| --- | --- | --- |"]
+        for w, (n, where) in rows:
+            lines.append(f"| {w} | {n} | {', '.join(where)} |")
+    else:
+        lines.append("None: every capitalised word is linked, ignored or an open question.")
     lines.append("")
-    return {"text": "\n".join(lines), "unmatched": len(rows)}
+    return {"text": "\n".join(lines), "unmatched": len(rows), "open": len(open_q)}
 
 
 def build_index(ctx):

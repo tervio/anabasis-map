@@ -525,6 +525,47 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Docs: DECISIONS (the figures, the sources, the diagnostic's numbers, the 38°N
     statement), README, CLAUDE.md, this file. `docs/ROADMAP.md` untouched. No new
     dependency.
+- Wave 10, Phase 7: the name report (2026-10-16). Every capitalised word the index
+  did not link is now linked, set aside as not a place, or an open question with a
+  note; the report lists only the open questions.
+
+  | | before | after |
+  | --- | --- | --- |
+  | occurrences linked | 911 | 920 |
+  | surface forms linked | 238 | 248 |
+  | forms in the index | 387 | 397 |
+  | words ignored | 0 | 195 |
+  | open questions, each with a note | 0 | 43 |
+  | words matched by nothing | 248 | 0 |
+
+  - **How.** The 248 words were classified in five batches by readers who read each
+    word's occurrences in the text, each batch re-checked by a second reader (13
+    verdicts changed), and the 49 that were not plainly ignorable reviewed again by
+    hand against the text. A word goes into `IGNORE` only when no occurrence names a
+    place: people, gods and heroes, festivals and dances, transliterated Greek,
+    misprinted personal names and sentence-initial words.
+  - **Forms added** (`EXTRA`): the Gutenberg misprints Archaeans, Asniaean,
+    Lacedeamonians, Ochomenian, Pesians and Thapascus, which name Achaea, Asine,
+    Lacedaemon, Orchomenus, Persia and Thapsacus; Colchis for the Colchians' country;
+    Dakyns' Salmudesian and Salmydesian; and "Western Armenia" as one form, so that
+    "Western" is not linked or reported on its own.
+  - **Not linked, and why.** The Chaldaeans are not made a form of the Chalybes: the
+    text uses both names, and the identification is a commentator's. Hellas, Asia and
+    Europe and their ethnics wait on whether a continent-scale label belongs on the map.
+  - **New in the index: `OPEN`.** The roadmap foresaw only `IGNORE` and `EXTRA`; a word
+    that may name a place the index cannot link needed a third answer, so the seeder
+    has an `OPEN` table (word to note), the index an `open` key, and the report an
+    "Open questions" section with each word's count, first citations and note. The
+    build checks that a word is at most one of a form, ignored or open and that each
+    open word has a note, and the report names ignore and open entries that no longer
+    occur.
+  - **Found.** 30 of the open words are places Xenophon names that the dataset lacks,
+    four of them on or beside the march (Atarneus, the Carcasus, Ophrynium, Parium):
+    listed under "To do" for the owner's choice, with the Pleiades ids looked up for
+    the four. And the text parser's handling of Dakyns' note 4 to VII.5, also under
+    "To do".
+  - Docs: DATA (`name_index.json`: `ignore`, `open`, the checks), CLAUDE.md (the four
+    tables), this file. No new dependency.
 
 ## In progress
 
@@ -537,8 +578,25 @@ to be run locally, with the owner's checkpoints after the episode candidates, th
 divided-march cases and the proposed corrections. The items stay here as the
 specifications the phases refer to.
 
-- Prune `docs/NAME_REPORT.md`: read the 248 unlinked capitalised words once, move the
-  non-places into `ignore` in `data/name_index.json` and any place into `forms`.
+- Places Xenophon names that the dataset lacks (found in Wave 10, Phase 7; the open
+  questions of `docs/NAME_REPORT.md`, each with its note): on or beside the march,
+  Atarneus, the Carcasus, Ophrynium and Parium; the Pontic rivers of Hecatonymus'
+  speech and the voyage (Halys, Iris, Thermodon, Parthenius) and the Lycus and the
+  Mariandynians at Heraclea; referenced places (Abydos, Cyzicus, Bisanthe, Ganos,
+  Neontichos, Soli, Tralles, Pholoe, the two Selinus rivers, the Lyceum at Athens);
+  the cities of soldiers' and persons' ethnics (Argos, Aspendus, Locris, Macistus,
+  Oeta, Pellene, Phocaea, Thurii) and the Mardian contingent; and two broad questions,
+  whether Hellas and Asia (with Europe) belong on the map as labels at all, and whether
+  the Chaldaeans are the Chalybes. The owner chooses which to add; each addition is a
+  place with its mentions cited and, for a point, a Pleiades coordinate (the ids are in
+  the notes where looked up), and its word moves from `OPEN` to a form.
+- The text parser takes the continuation of Dakyns' note 4 to VII.5 (the Aeschylus
+  lines on the Salmydessian coast, unindented in `data/raw/pg1170.txt`) for three body
+  paragraphs at the end of 7.5. `scripts/fetch_text.py` should attach unindented lines
+  that follow a note to the note; check the 7.5 anchors after the fix (the three
+  paragraphs carry no section mark). Until then `Salmudesian` and `Salmydesian` link to
+  Salmydessus from those paragraphs, and after the fix the report will name
+  `Salmudesia` and `Inhospitable` as ignore entries that no longer occur.
 - Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,
   Certonus), once each candidate has a citable coordinate.
 - Episodes of interest (asked 2026-10-01): the memorable incidents of the book, each
