@@ -575,6 +575,35 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     Tyana). Xenophon's landing between Heraclea and Calpe is unnamed (Ainsworth: the
     Alabli river; Rennell: the Sakarya mouth), and the rule that his way is the main line
     would turn leg 55 into a voyage and a march.
+- Wave 10, side task A: the mention audit (2026-10-16, cloud session, PR #7). Every
+  mention of `places.json` and every clue, figure, halt and sail citation of
+  `legs.json` checked against the passage it cites; the record, with every fix's
+  before and after, is `docs/MENTION_AUDIT.md`.
+
+  | | checked | fixed | proposed |
+  | --- | --- | --- | --- |
+  | mentions | 234 (314 citations) | 38, on 37 places | 8 |
+  | clues | 134 | 14 reworded or re-cited, 5 split off (139 now) | 0 |
+  | figures | 60 | 0 | 4 |
+  | halts | 24 | 0 | 1 |
+
+  - **Fixed.** Details the text contradicts or does not contain (the King's Ditch's
+    breadth given as its depth, the Trapezus games called funeral games, date wine
+    called dates), 11 citation lists, 4 kinds, 3 persons and 4 `ref_note`s; the
+    Gorgion mention at Halisarna is Procles, as Waves 1 to 3 suspected. No detail
+    repeats more than five words of Dakyns.
+  - **The line did not change.** Two reworded clues are the attested clues of legs 39
+    and 55, which `route.json` copies into `attested_by` and the sentence, so
+    `infer_route.py` was re-run; checked locally before the merge: every leg's points,
+    every stage marker and every diagnostic identical to the previous file.
+  - **A quirk of the source.** The Gutenberg file sometimes prints a section number on
+    the line after the one where the section begins, so the mark-in-force rule lands a
+    section early (Thapsacus cited 1.4.8 for 1.4.11); 5 confirmed cases, the mentions
+    and clues among them fixed, the rest a proposal.
+  - **Owner checkpoint: proposals P1 to P11** in `docs/MENTION_AUDIT.md` (an unnamed
+    person on a `person_origin`, ethnics the text does not give, an unsupported Aeolis
+    mention, Hellespontine Phrygia, three figure and halt citations a section early, the
+    Zapatas figure's span, the Mossynoeci's stage count).
 - Wave 10, Phase 7: the name report (2026-10-16). Every capitalised word the index
   did not link is now linked, set aside as not a place, or an open question with a
   note; the report lists only the open questions.
@@ -626,8 +655,9 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 4 (the cases) and 7. Waiting on
 the owner: the choice of episodes in `docs/EPISODES.md` (then Phase 3), and the
 approval of the divided-march cases and three questions in `docs/DECISIONS.md` (then
-Phase 5, then Phase 6). In the cloud since 2026-10-16: the mention audit and the
-research for Phase 8 (`docs/ROADMAP.md`, "Side tasks in the cloud"), each to a draft PR.
+Phase 5, then Phase 6), and the proposals of the mention audit (`docs/MENTION_AUDIT.md`,
+merged as PR #7). Open: PR #8, the research for Phase 8 (`docs/CORRECTIONS.md`), whose
+proposals are the owner's checkpoint for Phase 8.
 
 ## To do (not blockers)
 
@@ -648,6 +678,11 @@ specifications the phases refer to.
   the Chaldaeans are the Chalybes. The owner chooses which to add; each addition is a
   place with its mentions cited and, for a point, a Pleiades coordinate (the ids are in
   the notes where looked up), and its word moves from `OPEN` to a form.
+- Section marks printed a line late in `data/raw/pg1170.txt` (found by the mention
+  audit, 5 confirmed cases): the mark-in-force rule then cites the previous section.
+  The audit fixed the mentions and clues it found; proposal P9 asks whether
+  `seed_legs.py`'s `locate`, or `common.TextIndex` for every citation, should learn the
+  case rather than having each citation corrected by hand.
 - The text parser takes the continuation of Dakyns' note 4 to VII.5 (the Aeschylus
   lines on the Salmydessian coast, unindented in `data/raw/pg1170.txt`) for three body
   paragraphs at the end of 7.5. `scripts/fetch_text.py` should attach unindented lines
