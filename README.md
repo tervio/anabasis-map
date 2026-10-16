@@ -52,6 +52,7 @@ docs/NAME_REPORT.md         capitalised words in the text the name index did not
 docs/EPISODES.md            the episode candidates as read in Wave 10, Phase 2, with their tiers (now data/episodes.json)
 docs/MENTION_AUDIT.md       every mention and clue checked against its passage, with the fixes and proposals (Wave 10)
 docs/CORRECTIONS.md         proposed corrections and alternatives for the owner's approval, with their effect on the line (Wave 10, Phase 8)
+docs/EPISODE_LOCATIONS.md   proposed locations for the episodes not drawn, for the owner's approval (Wave 10, side task D)
 CLAUDE.md                   context for Claude Code
 ```
 

@@ -754,6 +754,32 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Docs: DATA (branches, voyage, the constraint forms, route.json's new fields),
     DECISIONS (the answers, the table of branches, the sea rule), CLAUDE.md (the sea
     rule rewritten for branches), README, ROADMAP. No new dependency.
+- Wave 10, side task D: locating the episodes not drawn (2026-10-16, cloud session,
+  PR #9, merged as 7ee28cb). `docs/EPISODE_LOCATIONS.md` takes each of the 82 episodes
+  whose location is not high: what the text says of where it happened, whether a place
+  of the dataset or the text's own figures place it better, what Ainsworth, Rennell,
+  Paradeisopoulos and the gazetteers give, and a proposal ending in approve, decline or
+  needs a source. No data changed.
+
+  | | count |
+  | --- | --- |
+  | examined | 82 (I 8, II 11, III 11, IV 20, V 10, VI 8, VII 14) |
+  | approve, decline, needs a source | 44, 38, 0 |
+  | approvals with a new `at` | 25 (22 new fractions on the same leg, 3 new kinds of location) |
+  | confidences raised | 7: five to high (III.7, IV.11, IV.13, IV.15, VI.14), two to medium |
+  | drawn if all approved | 106 of 183 (101 now) |
+
+  - The owner's examples: IV.3 (the Carduchian pass, D15) moves from 0.88 to 0.90 of
+    leg 39, IV.25 (the mad honey) from 0.78 to 0.67 of leg 48, IV.18 (the Taochian
+    stronghold) from 0.44 to 0.60; none becomes high, for want of a point any source
+    gives.
+  - Six questions for the owner (E1 to E6), among them whether `at` should gain a
+    point form (recommended: not now) and an `at` on a branch, which Phase 5 now makes
+    possible.
+  - Found beyond the episodes: the Fenik waypoint of `data/reconstructions.json` lies
+    16.6 km off its Pleiades place (874648); stathmos counts of legs 39 and 48, Greek
+    section numbers in notes and pages in the reconstructions to check (the list is in
+    the document). Under "To do".
 
 ## In progress
 
@@ -761,11 +787,16 @@ Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 3, 4, 5 and 7; Phase 6 (the l
 cards) is next. Waiting on the owner, every item numbered to answer by: the mention
 audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
 proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
-approved ones). In the cloud since 2026-10-16: side task C, the places the dataset
-lacks (`docs/MISSING_PLACES.md`), and D, locating the episodes not drawn
-(`docs/EPISODE_LOCATIONS.md`), each a draft PR touching only its document.
+approved ones); and the episode locations, 82 proposals and questions E1–E6
+(`docs/EPISODE_LOCATIONS.md`, merged as PR #9). Side task C, the places the dataset
+lacks (`docs/MISSING_PLACES.md`, C1–C30), is ready as PR #10.
 
 ## To do (not blockers)
+
+- The Fenik waypoint of `data/reconstructions.json` stands 16.6 km from its place
+  (Pleiades 874648), and the other side findings of `docs/EPISODE_LOCATIONS.md`
+  (stathmos counts of legs 39 and 48, Greek section numbers in notes, pages in the
+  reconstructions): check each against its source and fix what is wrong.
 
 Planned on 2026-10-14 as Wave 10 in `docs/ROADMAP.md`: the items below in eight phases,
 to be run locally, with the owner's checkpoints after the episode candidates, the
