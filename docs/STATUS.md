@@ -527,8 +527,8 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     dependency.
 - Wave 10, Phase 2: episodes, the candidates (2026-10-16). `docs/EPISODES.md` lists
   183 candidate episodes for the owner to choose from, by book in text order, each with
-  its id, a suggested tier, where it happened, how surely, one line of what happens and
-  its passages linked to the text. **Owner checkpoint: mark the rows to keep.**
+  its number (II.3, the third of Book II), its id, a suggested tier, where it happened,
+  how surely, one line of what happens and its passages linked to the text. **Owner checkpoint: mark the rows to keep.**
 
   | | count |
   | --- | --- |
@@ -682,11 +682,12 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 ## In progress
 
 Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 4 (the cases) and 7. Waiting on
-the owner: the choice of episodes in `docs/EPISODES.md` (then Phase 3), and the
-approval of the divided-march cases and three questions in `docs/DECISIONS.md` (then
-Phase 5, then Phase 6), and the proposals of the mention audit (`docs/MENTION_AUDIT.md`,
-merged as PR #7), and the proposals for Phase 8 (`docs/CORRECTIONS.md`, merged as PR #8;
-then Phase 8 makes the approved ones).
+the owner, every item numbered to answer by: the choice of episodes I.1 to VII.30 in
+`docs/EPISODES.md` (then Phase 3); the approval of the divided-march cases D1–D67 and
+questions Q1–Q3 in `docs/DECISIONS.md` (then Phase 5, then Phase 6); the mention
+audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
+proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
+approved ones).
 
 ## To do (not blockers)
 
