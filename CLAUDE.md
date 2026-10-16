@@ -102,6 +102,15 @@ waypoint. A coordinate comes from the author's own figures, from a name looked u
 Natural Earth populated places or Pleiades, or from a georeferenced public-domain map,
 and the waypoint says which. The build validates the file.
 
+**`data/episodes.json` is curated by hand and never seeded.** The episodes of the story,
+each numbered by its book (`II.3`, a number kept once given), cited, and placed at a
+place, at a share along a leg, in a region or nowhere, with a note saying why. Its
+`highlights` list, by number, is the owner's choice of what the interactive map shows at
+every zoom and the SVG draws; change the list, not the code. An episode is drawn (a
+diamond beside the place, token `--episode`) only where its location is `high`; the rest
+stay in the lists with their note until a location is found. Don't raise a confidence to
+get an episode drawn.
+
 **Never hand-edit `data/route.json`.** It is the line of march inferred by
 `python3 scripts/infer_route.py` (numpy, scipy, tifffile, Pillow, shapely; about two
 minutes) from the DEM, the mask, the rivers, the roads, the reconstructions and
@@ -225,6 +234,10 @@ enforcing copy.
   gives both maps the legs and the stage markers.
 - `common.named()` / `common.context_of()` split the places; every list, count, index
   and marker uses the named ones, and the context objects are drawn as labels only.
+- `common.validate_episodes()`, `episode_drawn()`, `episodes_for_drawing()` and
+  `book_extents()` are the episode rules: what is drawn, where, from which stage, and
+  the box each book of the menu zooms to; the build inlines the result, the pages derive
+  nothing, and the map's `#ep-<id>` fragments are checked as virtual ids.
 - `common.is_people()`, `prominence()`, `people_label()`, `peoples_in_list_order()` and
   `validate_areas()` are the peoples-and-nations rules; `build_map.py` inlines the
   derived `people`, `prominence`, `label` and `area` fields so the page derives nothing.
@@ -266,6 +279,13 @@ order:
   stadia on 1, 2, 3, 5); above the pan hint, hidden under 420 px. `PARASANG_KM` and
   `STADIA_PER_PARASANG` sit beside the projection constants and `build_svg.py` reads
   them for the SVG's fixed bar, in its own box beside the legend (`docs/DECISIONS.md`).
+- **`EPISODES`** — the episodes (`DATA.episodes`, `DATA.meta.books`): one diamond per
+  location in the overlay, above and to the left of the place's marker; the highlights at
+  every zoom, every drawn one above `EP_ZOOM` (where the labels appear) or when its book
+  is chosen; the stage slider shows one once its stage is reached. The sidebar's
+  "Episodes" tab lists all of them by book, a highlight in heavier type, one not drawn
+  muted. The **book menu** is the one control that sets `k`, because the viewer asks it
+  to: it fits the book's stretch of the march and shows that book's episodes.
 - **`ANCHORS`** — ids whose labels show at every zoom.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
   route path); `overlay` is untransformed, and markers and labels get their positions

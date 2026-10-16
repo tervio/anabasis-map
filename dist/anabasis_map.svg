@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 863" width="1200" height="863" role="img" aria-labelledby="title desc">
 <title id="title">The march of the Ten Thousand</title>
-<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 97 on the march, 47 of them peoples and nations drawn as labels in capitals, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
+<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 163 of 169 places drawn, 97 on the march, 47 of them peoples and nations drawn as labels in capitals, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. 24 highlights among the episodes of the story are marked with a diamond. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse.</desc>
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
   --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#1E4A58; --lake:#10303C;
+  --sea-label:#1E4A58; --lake:#10303C; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -19,7 +19,7 @@
     --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
     --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#C3D3D3; --lake:#D3E2E4;
+    --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
@@ -27,7 +27,7 @@
   --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
   --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#C3D3D3; --lake:#D3E2E4;
+  --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 .bg{fill:var(--ground)}
@@ -72,6 +72,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 .mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
 .mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
 .alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
+.ep .dm{fill:var(--episode);stroke:var(--ground);stroke-width:1}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
@@ -3881,8 +3882,428 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 </g>
 </g>
 </g>
-<g class="legend" transform="translate(14,608)">
-<rect class="box" x="0" y="0" width="236" height="241" rx="2"/>
+<g class="episodes">
+<g id="ep-muster-at-sardis" class="mk ep" transform="translate(361.6,381.3)" tabindex="0">
+<title>Sardis: I.4 The muster at Sardis</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-muster-at-sardis"><text x="10" y="15" class="name">Sardis</text></a>
+<text x="10" y="32" class="k">I.4 · The muster at Sardis</text>
+<text x="10" y="45">On the pretext of a Pisidian campaign, Cyrus</text>
+<text x="10" y="58">gathers the Greek contingents at Sardis;</text>
+<text x="10" y="71">Tissaphernes reads the size of the force and</text>
+<text x="10" y="84">rides to warn the king.</text>
+<a href="anabasis.html#1.2.1"><text x="10" y="97" class="dim">In the text: 1.2.1</text></a>
+<text x="10" y="110" class="dim">1 more episode here on the interactive map</text>
+</g>
+</g>
+<g id="ep-peltae-lycaea" class="mk ep" transform="translate(429.6,390.9)" tabindex="0">
+<title>Peltae: I.8 The Lycaean games at Peltae</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-peltae-lycaea"><text x="10" y="15" class="name">Peltae</text></a>
+<text x="10" y="32" class="k">I.8 · The Lycaean games at Peltae</text>
+<text x="10" y="45">During the halt at Peltae Xenias the Arcadian</text>
+<text x="10" y="58">celebrates the Lycaea with sacrifice and</text>
+<text x="10" y="71">games, gold headbands for prizes, Cyrus</text>
+<text x="10" y="84">watching.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="97" class="dim">In the text: 1.2.10</text></a>
+</g>
+</g>
+<g id="ep-tarsus-sacked" class="mk ep" transform="translate(635.7,461.0)" tabindex="0">
+<title>Tarsus: I.16 The sack of Tarsus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-tarsus-sacked"><text x="10" y="15" class="name">Tarsus</text></a>
+<text x="10" y="32" class="k">I.16 · The sack of Tarsus</text>
+<text x="10" y="45">Finding Tarsus deserted, Syennesis fled to the</text>
+<text x="10" y="58">hills, Menon&#x27;s men avenge their lost companies</text>
+<text x="10" y="71">by plundering the city and the palace.</text>
+<a href="anabasis.html#1.2.21"><text x="10" y="84" class="dim">In the text: 1.2.21</text></a>
+<text x="10" y="97" class="dim">2 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-issus-fleet-joins" class="mk ep" transform="translate(688.0,463.6)" tabindex="0">
+<title>Issus: I.19 The fleet joins at Issus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-issus-fleet-joins"><text x="10" y="15" class="name">Issus</text></a>
+<text x="10" y="32" class="k">I.19 · The fleet joins at Issus</text>
+<text x="10" y="45">Sixty ships under Pythagoras and Tamos anchor</text>
+<text x="10" y="58">off Issus, bringing Cheirisophus with 700</text>
+<text x="10" y="71">hoplites; 400 of Abrocomas&#x27;s Greek mercenaries</text>
+<text x="10" y="84">desert to Cyrus.</text>
+<a href="anabasis.html#1.4.1"><text x="10" y="97" class="dim">In the text: 1.4.1, 1.4.3</text></a>
+</g>
+</g>
+<g id="ep-chalus-sacred-fish" class="mk ep" transform="translate(726.0,497.5)" tabindex="0">
+<title>River Chalus: I.22 The sacred fish of the Chalus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-chalus-sacred-fish"><text x="10" y="15" class="name">River Chalus</text></a>
+<text x="10" y="32" class="k">I.22 · The sacred fish of the Chalus</text>
+<text x="10" y="45">The Chalus is full of tame fish the Syrians</text>
+<text x="10" y="58">hold as gods and will not harm, nor the</text>
+<text x="10" y="71">pigeons; the camps lie in villages of</text>
+<text x="10" y="84">Parysatis&#x27;s girdle money.</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="97" class="dim">In the text: 1.4.8</text></a>
+</g>
+</g>
+<g id="ep-euphrates-ford" class="mk ep" transform="translate(782.0,513.7)" tabindex="0">
+<title>Thapsacus: I.25 The Euphrates forded on foot</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-euphrates-ford"><text x="10" y="15" class="name">Thapsacus</text></a>
+<text x="10" y="32" class="k">I.25 · The Euphrates forded on foot</text>
+<text x="10" y="45">With the boats burnt by Abrocomas, the whole</text>
+<text x="10" y="58">army wades across never wet above the chest;</text>
+<text x="10" y="71">the locals say it was never before crossed on</text>
+<text x="10" y="84">foot.</text>
+<a href="anabasis.html#1.4.16"><text x="10" y="97" class="dim">In the text: 1.4.16</text></a>
+<text x="10" y="110" class="dim">1 more episode here on the interactive map</text>
+</g>
+</g>
+<g id="ep-charmande-skin-rafts" class="mk ep" transform="translate(936.0,609.1)" tabindex="0">
+<title>Charmande: I.31 Crossing to Charmande on stuffed hides</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-charmande-skin-rafts"><text x="10" y="15" class="name">Charmande</text></a>
+<text x="10" y="32" class="k">I.31 · Crossing to Charmande on stuffed hides</text>
+<text x="10" y="45">The soldiers stuff their tent hides with</text>
+<text x="10" y="58">grass, stitch them up and float across to</text>
+<text x="10" y="71">Charmande for date wine and millet.</text>
+<a href="anabasis.html#1.5.8"><text x="10" y="84" class="dim">In the text: 1.5.8</text></a>
+<text x="10" y="97" class="dim">1 more episode here on the interactive map</text>
+</g>
+</g>
+<g id="ep-death-of-cyrus" class="mk ep" transform="translate(1008.0,652.3)" tabindex="0">
+<title>Battlefield (Cunaxa): I.37 The death of Cyrus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-death-of-cyrus"><text x="10" y="15" class="name">Battlefield (Cunaxa)</text></a>
+<text x="10" y="32" class="k">I.37 · The death of Cyrus</text>
+<text x="10" y="45">Cyrus charges the king&#x27;s guard, kills</text>
+<text x="10" y="58">Artagerses, wounds his brother, takes a</text>
+<text x="10" y="71">javelin under the eye and falls with eight</text>
+<text x="10" y="84">companions; head and hand cut off.</text>
+<a href="anabasis.html#1.8.21"><text x="10" y="97" class="dim">In the text: 1.8.21, 1.8.27, 1.9.28, 1.10.1</text></a>
+<text x="10" y="110" class="dim">8 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-wall-of-media" class="mk ep" transform="translate(1012.0,639.6)" tabindex="0">
+<title>Wall of Media: II.15 Inside the Wall of Media</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-wall-of-media"><text x="10" y="15" class="name">Wall of Media</text></a>
+<text x="10" y="32" class="k">II.15 · Inside the Wall of Media</text>
+<text x="10" y="45">The army passes within the wall of Media,</text>
+<text x="10" y="58">baked brick on bitumen, twenty feet thick, a</text>
+<text x="10" y="71">hundred high and said to run twenty parasangs,</text>
+<text x="10" y="84">not far from Babylon.</text>
+<a href="anabasis.html#2.4.7"><text x="10" y="97" class="dim">In the text: 2.4.7</text></a>
+</g>
+</g>
+<g id="ep-tigris-crossing-37-boats" class="mk ep" transform="translate(1016.8,642.1)" tabindex="0">
+<title>River Tigris: II.18 Crossing the Tigris on thirty-seven boats</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-tigris-crossing-37-boats"><text x="10" y="15" class="name">River Tigris</text></a>
+<text x="10" y="32" class="k">II.18 · Crossing the Tigris on thirty-seven boats</text>
+<text x="10" y="45">At dawn, after guarding the bridge all night,</text>
+<text x="10" y="58">the Greeks cross the Tigris on a bridge of</text>
+<text x="10" y="71">thirty-seven boats in full precaution, watched</text>
+<text x="10" y="84">by Glus from the bank.</text>
+<a href="anabasis.html#2.4.21"><text x="10" y="97" class="dim">In the text: 2.4.21</text></a>
+</g>
+</g>
+<g id="ep-arrest-of-the-generals" class="mk ep" transform="translate(985.2,545.7)" tabindex="0">
+<title>River Zapatas: II.22 The arrest of the generals</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-arrest-of-the-generals"><text x="10" y="15" class="name">River Zapatas</text></a>
+<text x="10" y="32" class="k">II.22 · The arrest of the generals</text>
+<text x="10" y="45">Lulled by Tissaphernes at the Zapatas,</text>
+<text x="10" y="58">Clearchus takes five generals and twenty</text>
+<text x="10" y="71">captains to him; the generals are seized, the</text>
+<text x="10" y="84">captains cut down at the doors.</text>
+<a href="anabasis.html#2.5.1"><text x="10" y="97" class="dim">In the text: 2.5.1, 2.5.6, 2.5.11, 2.5.17, 2.5.24, 2.5.32</text></a>
+<text x="10" y="110" class="dim">5 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-larisa-deserted-city" class="mk ep" transform="translate(973.1,502.6)" tabindex="0">
+<title>Larisa (Assyrian): III.10 The deserted city of Larisa and its pyramid</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-larisa-deserted-city"><text x="10" y="15" class="name">Larisa (Assyrian)</text></a>
+<text x="10" y="32" class="k">III.10 · The deserted city of Larisa and its pyramid</text>
+<text x="10" y="45">On the Tigris the army passes a vast deserted</text>
+<text x="10" y="58">Median city, walls a hundred feet high, taken</text>
+<text x="10" y="71">when a cloud hid the sun; refugees crowd a</text>
+<text x="10" y="84">stone pyramid beside it.</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="97" class="dim">In the text: 3.4.3</text></a>
+</g>
+</g>
+<g id="ep-mespila-deserted-fortress" class="mk ep" transform="translate(966.1,489.3)" tabindex="0">
+<title>Mespila: III.11 The deserted fortress of Mespila</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(-262,-14)">
+<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-mespila-deserted-fortress"><text x="10" y="15" class="name">Mespila</text></a>
+<text x="10" y="32" class="k">III.11 · The deserted fortress of Mespila</text>
+<text x="10" y="45">Six parasangs on, a deserted wall of shell-</text>
+<text x="10" y="58">stone and brick, six parasangs round, where</text>
+<text x="10" y="71">Medea fled and which fell when Zeus struck its</text>
+<text x="10" y="84">people with panic.</text>
+<a href="anabasis.html#3.4.3"><text x="10" y="97" class="dim">In the text: 3.4.3, 3.4.10</text></a>
+</g>
+</g>
+<g id="ep-centrites-crossing" class="mk ep" transform="translate(928.8,428.9)" tabindex="0">
+<title>River Centrites: IV.5 The crossing of the Centrites</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-centrites-crossing"><text x="10" y="15" class="name">River Centrites</text></a>
+<text x="10" y="32" class="k">IV.5 · The crossing of the Centrites</text>
+<text x="10" y="45">Hemmed in between Armenian horse and the</text>
+<text x="10" y="58">Carduchians, Xenophon dreams his fetters fall;</text>
+<text x="10" y="71">two youths find a ford; Cheirisophus crosses</text>
+<text x="10" y="84">as Xenophon feints.</text>
+<a href="anabasis.html#4.3.1"><text x="10" y="97" class="dim">In the text: 4.3.1, 4.3.6, 4.3.10, 4.3.17, 4.3.24, 4.3.30</text></a>
+</g>
+</g>
+<g id="ep-euphrates-waded-near-sources" class="mk ep" transform="translate(892.0,345.2)" tabindex="0">
+<title>Sources of the Euphrates: IV.10 The Euphrates waded near its sources</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-euphrates-waded-near-sources"><text x="10" y="15" class="name">Sources of the Euphrates</text></a>
+<text x="10" y="32" class="k">IV.10 · The Euphrates waded near its sources</text>
+<text x="10" y="45">Three desert stages beyond the high pass the</text>
+<text x="10" y="58">army wades the Euphrates waist-deep, told its</text>
+<text x="10" y="71">sources are near: the river forded at</text>
+<text x="10" y="84">Thapsacus, crossed again.</text>
+<a href="anabasis.html#4.5.1"><text x="10" y="97" class="dim">In the text: 4.5.1</text></a>
+</g>
+</g>
+<g id="ep-theches-the-sea" class="mk ep" transform="translate(844.0,274.1)" tabindex="0">
+<title>Mount Theches: IV.22 Theches: the sea sighted and the cairn</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-theches-the-sea"><text x="10" y="15" class="name">Mount Theches</text></a>
+<text x="10" y="32" class="k">IV.22 · Theches: the sea sighted and the cairn</text>
+<text x="10" y="45">The shout spreads back till the rearguard</text>
+<text x="10" y="58">hears the cry of the sea; generals weep and</text>
+<text x="10" y="71">embrace, a cairn is heaped with skins and</text>
+<text x="10" y="84">shields, the guide rewarded.</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="97" class="dim">In the text: 4.7.19, 4.7.24</text></a>
+</g>
+</g>
+<g id="ep-trapezus-sacrifice-and-games" class="mk ep" transform="translate(828.7,253.7)" tabindex="0">
+<title>Trapezus: IV.26 The vowed sacrifices and the games at Trapezus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-trapezus-sacrifice-and-games"><text x="10" y="15" class="name">Trapezus</text></a>
+<text x="10" y="32" class="k">IV.26 · The vowed sacrifices and the games at Trapezus</text>
+<text x="10" y="45">Thirty days above the city: vowed sacrifices</text>
+<text x="10" y="58">to Zeus the Saviour and Heracles, then games</text>
+<text x="10" y="71">on the scrubby hillside, riders tumbling down</text>
+<text x="10" y="84">the slope to the sea.</text>
+<a href="anabasis.html#4.8.22"><text x="10" y="97" class="dim">In the text: 4.8.22, 4.8.27</text></a>
+<text x="10" y="110" class="dim">4 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-cerasus-review-and-tithe" class="mk ep" transform="translate(775.6,258.2)" tabindex="0">
+<title>Cerasus: V.8 Review at Cerasus: 8,600 men; the tithe for Apollo and Artemis</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-cerasus-review-and-tithe"><text x="10" y="15" class="name">Cerasus</text></a>
+<text x="10" y="32" class="k">V.8 · Review at Cerasus: 8,600 men; the tithe for Apollo and Artemis</text>
+<text x="10" y="45">At Cerasus the men under arms are counted at</text>
+<text x="10" y="58">8,600, the rest lost to enemy, snow or</text>
+<text x="10" y="71">disease; the spoil is divided and a tenth set</text>
+<text x="10" y="84">aside for Apollo and Artemis.</text>
+<a href="anabasis.html#5.3.1"><text x="10" y="97" class="dim">In the text: 5.3.1, 5.3.3</text></a>
+<text x="10" y="110" class="dim">1 more episode here on the interactive map</text>
+</g>
+</g>
+<g id="ep-xenophon-colony-dream" class="mk ep" transform="translate(755.1,254.6)" tabindex="0">
+<title>Cotyora: V.19 Xenophon&#x27;s dream of a colony on the Black Sea</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-xenophon-colony-dream"><text x="10" y="15" class="name">Cotyora</text></a>
+<text x="10" y="32" class="k">V.19 · Xenophon&#x27;s dream of a colony on the Black Sea</text>
+<text x="10" y="45">Xenophon thinks of founding a city on the</text>
+<text x="10" y="58">Pontus; Silanus spreads it, Timasion and</text>
+<text x="10" y="71">Thorax take traders&#x27; money to promise pay, and</text>
+<text x="10" y="84">Xenophon drops the plan.</text>
+<a href="anabasis.html#5.6.9"><text x="10" y="97" class="dim">In the text: 5.6.9, 5.6.15, 5.6.20, 5.6.25, 5.6.30</text></a>
+<text x="10" y="110" class="dim">6 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-army-splits-three-divisions" class="mk ep" transform="translate(496.6,239.3)" tabindex="0">
+<title>Heraclea: VI.7 The army splits in three at Heraclea</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-army-splits-three-divisions"><text x="10" y="15" class="name">Heraclea</text></a>
+<text x="10" y="32" class="k">VI.7 · The army splits in three at Heraclea</text>
+<text x="10" y="45">Heraclea shuts its gates on a demand for</text>
+<text x="10" y="58">money; the Arcadians and Achaeans secede, and</text>
+<text x="10" y="71">three divisions make for Calpe, by sea, along</text>
+<text x="10" y="84">the coast and inland.</text>
+<a href="anabasis.html#6.2.1"><text x="10" y="97" class="dim">In the text: 6.2.1, 6.2.4, 6.2.10, 6.2.16</text></a>
+</g>
+</g>
+<g id="ep-calpe-colony-that-never-was" class="mk ep" transform="translate(449.3,247.0)" tabindex="0">
+<title>Calpe Harbour: VI.11 Calpe Haven: the site for the city that never was</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-calpe-colony-that-never-was"><text x="10" y="15" class="name">Calpe Harbour</text></a>
+<text x="10" y="32" class="k">VI.11 · Calpe Haven: the site for the city that never was</text>
+<text x="10" y="45">Xenophon describes the headland, its spring,</text>
+<text x="10" y="58">timber and fields; the men camp on the beach,</text>
+<text x="10" y="71">suspect a city plan, and traders come to treat</text>
+<text x="10" y="84">Calpe as his city.</text>
+<a href="anabasis.html#6.4.1"><text x="10" y="97" class="dim">In the text: 6.4.1, 6.4.3, 6.4.13, 6.6.2</text></a>
+<text x="10" y="110" class="dim">5 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-byzantium-gates-stormed" class="mk ep" transform="translate(399.0,253.1)" tabindex="0">
+<title>Byzantium: VII.2 The army breaks into Byzantium; the speech in the Thracian Square</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-byzantium-gates-stormed"><text x="10" y="15" class="name">Byzantium</text></a>
+<text x="10" y="32" class="k">VII.2 · The army breaks into Byzantium; the speech in the Thracian Square</text>
+<text x="10" y="45">Locked out without pay, the men batter the</text>
+<text x="10" y="58">gates and pour in; offered the city, Xenophon</text>
+<text x="10" y="71">forms them up in the Thracian Square and talks</text>
+<text x="10" y="84">them out of a sack.</text>
+<a href="anabasis.html#7.1.6"><text x="10" y="97" class="dim">In the text: 7.1.6, 7.1.13, 7.1.19, 7.1.27, 7.1.33</text></a>
+<text x="10" y="110" class="dim">3 more episodes here on the interactive map</text>
+</g>
+</g>
+<g id="ep-salmydessus-wreckers" class="mk ep" transform="translate(364.0,221.7)" tabindex="0">
+<title>Salmydessus: VII.18 The wreckers&#x27; coast at Salmydessus</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<a href="provenance.html#ep-salmydessus-wreckers"><text x="10" y="15" class="name">Salmydessus</text></a>
+<text x="10" y="32" class="k">VII.18 · The wreckers&#x27; coast at Salmydessus</text>
+<text x="10" y="45">A long shoal off Salmydessus wrecks ships</text>
+<text x="10" y="58">bound for the Black Sea; the Thracians mark</text>
+<text x="10" y="71">their wrecking rights with pillars; beds,</text>
+<text x="10" y="84">boxes and books lie heaped.</text>
+<a href="anabasis.html#7.5.8"><text x="10" y="97" class="dim">In the text: 7.5.8, 7.5.14</text></a>
+</g>
+</g>
+<g id="ep-pergamum-gifts-and-thibron" class="mk ep" transform="translate(327.4,348.6)" tabindex="0">
+<title>Pergamum: VII.29 The army&#x27;s gift to Xenophon and Thibron&#x27;s takeover</title>
+<circle class="ring" cx="-7" cy="-7" r="8"/>
+<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>
+<circle class="hit" cx="-7" cy="-7" r="8"/>
+<g class="tip" transform="translate(12,-14)">
+<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<a href="provenance.html#ep-pergamum-gifts-and-thibron"><text x="10" y="15" class="name">Pergamum</text></a>
+<text x="10" y="32" class="k">VII.29 · The army&#x27;s gift to Xenophon and Thibron&#x27;s takeover</text>
+<text x="10" y="45">Back at Pergamum Spartans, officers and men</text>
+<text x="10" y="58">give Xenophon the pick of the horses and</text>
+<text x="10" y="71">teams; Thibron arrives, takes over the army</text>
+<text x="10" y="84">and marches on Tissaphernes.</text>
+<a href="anabasis.html#7.8.20"><text x="10" y="97" class="dim">In the text: 7.8.20</text></a>
+<text x="10" y="110" class="dim">1 more episode here on the interactive map</text>
+</g>
+</g>
+</g>
+<g class="legend" transform="translate(14,593)">
+<rect class="box" x="0" y="0" width="236" height="256" rx="2"/>
 <text class="t" x="12" y="22">The march of the Ten Thousand</text>
 <line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/>
 <text x="34" y="43">Line of march, inferred from the text,</text>
@@ -3896,10 +4317,11 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="12" y="162" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="162">People or nation met on the march</text>
 <text x="13" y="177" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="177">People or nation only mentioned</text>
 <rect x="13" y="184" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="192">Extent, from a cited map or argued</text>
-<line x1="12" y1="206" x2="26" y2="206" class="modern"/>
-<text x="34" y="210">Persian Gulf head c. 400 BC after Geyer</text>
-<text x="34" y="223">and Sauvage 2020; dotted: modern</text>
-<text x="34" y="236">shoreline</text>
+<path class="ep dm" d="M19 198.4L23.6 203L19 207.6L14.4 203Z"/><text x="34" y="207">Episode, a highlight of the story</text>
+<line x1="12" y1="221" x2="26" y2="221" class="modern"/>
+<text x="34" y="225">Persian Gulf head c. 400 BC after Geyer</text>
+<text x="34" y="238">and Sauvage 2020; dotted: modern</text>
+<text x="34" y="251">shoreline</text>
 </g>
 <g class="legend" transform="translate(262,717)">
 <rect class="box" x="0" y="0" width="264" height="132" rx="2"/>

@@ -97,6 +97,9 @@ section.context h2{font-style:italic;color:var(--ink-dim)}
 .legs .why{font-family:Spectral,Georgia,serif;font-size:14px;line-height:1.45;margin:0}
 .legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
 .legs .flag{color:var(--route)}
+.legs .hd .c.hl{color:var(--episode)}
+.legs .hd .n.ep{color:var(--episode);width:3.4em}
+h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:18px;margin:26px 0 2px}
 dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px}
 @media (max-width:760px){
   .page{padding:20px 16px 80px}
@@ -157,6 +160,10 @@ def build(ctx):
         for w in ctx.reconstructions["waypoints"] + ctx.reconstructions.get("notes", []):
             if w.get("stage"):
                 recon_by_stage.setdefault(w["stage"], []).append(w)
+    eps_at = {}
+    for x in (common.episodes_for_drawing(ctx) if ctx.episodes else []):
+        if x.get("place") or x.get("region"):
+            eps_at.setdefault(x.get("place") or x.get("region"), []).append(x)
     body = []
     first_ctx = True
     for p in places:
@@ -217,6 +224,8 @@ def build(ctx):
                              f'<span class="src">Source: {esc(alt["source"])}.</span></dd>')
             else:
                 h.append('<dt>Extent</dt><dd>none drawn: no citable source lets one be argued, so the label stands alone</dd>')
+        if eps_at.get(p["id"]):
+            h.append('<dt>Episodes</dt><dd>' + "<br>".join(f'<a href="#ep-{x["id"]}">{esc(x["n"])} {esc(x["title"])}</a>' for x in eps_at[p["id"]]) + '</dd>')
         h.append(f'<dt>Method</dt><dd class="method">{METHOD[e["method"]]}</dd>')
         if pl:
             far = ' class="far"' if pl["distance_km"] > 25 else ""
@@ -317,10 +326,12 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 <ol>{idx_ctx}</ol>
 {'<h2><a href="#basemap">The basemap at the head of the Gulf</a></h2>' if ctx.paleo else ''}
 {'<h2><a href="#march">The line of march</a></h2>' if ctx.route else ''}
+{'<h2><a href="#episodes">Episodes</a></h2>' if ctx.episodes else ''}
 </nav>
 """
     body.append(basemap_section(ctx))
     body.append(march_section(ctx))
+    body.append(episodes_section(ctx))
     tail = """
 <a class="top" href="#">Top</a>
 </div>
@@ -522,6 +533,58 @@ def march_section(ctx):
              'and without each. A march never crosses water; a leg is by sea only where the text says so or no land path exists. '
              'Parasangs are a diagnostic, not a target: Herodotus\' parasang is 30 stadia, about 5.3 km, and '
              'a low figure may be an hour\'s march on rough ground (Paradeisopoulos 2014) rather than an error.</p>')
+    return "\n".join(h)
+
+
+def episodes_section(ctx):
+    """The episodes (Wave 10, Phase 3): one entry each, by book in text order, saying
+    where the text puts it, how surely, why, and whether the maps draw it."""
+    if not ctx.episodes:
+        return ""
+    cross = getattr(ctx, "cross_links", False)
+    eps = common.episodes_for_drawing(ctx)
+    c = common.episode_counts(ctx.episodes)
+    by_id = ctx.by_id
+    h = ['<h2 class="grp" id="episodes">Episodes</h2>',
+         f'<p class="grp">The memorable incidents of the text, {c["episodes"]} of them, numbered by book (II.3 is the third of Book II), '
+         'each cited and placed as the text allows: at a place it names, at a share along a leg, in a region, or nowhere. An episode '
+         'is drawn on the maps, as a diamond beside the place, where that location is high; the place\'s own coordinate has its entry '
+         'above, with its own confidence. The highlights, chosen by the owner and listed in <code>data/episodes.json</code>, show at '
+         'every zoom on the interactive map and alone on the SVG; the other drawn episodes appear on zooming in or on choosing their '
+         'book. The rest are listed here and in the map\'s list, with the reason, until a location is found.</p>',
+         '<div class="summary">',
+         f'<span><b>{c["drawn"]}</b> drawn, <b>{c["highlights"]}</b> of them highlights</span>',
+         f'<span>located at a place <b>{c["located"]["place"]}</b>, on a leg <b>{c["located"]["leg"]}</b>, in a region <b>{c["located"]["region"]}</b>, not locatable <b>{c["located"]["none"]}</b></span>',
+         f'<span>location high <b>{c["by_confidence"]["high"]}</b>, medium <b>{c["by_confidence"]["medium"]}</b>, low <b>{c["by_confidence"]["low"]}</b></span>',
+         '</div>']
+    book = 0
+    for e in eps:
+        if e["book"] != book:
+            if book:
+                h.append("</ul>")
+            book = e["book"]
+            h.append(f'<h3 class="bk">Book {common.ROMAN_BOOKS[book - 1]}</h3><ul class="legs">')
+        if e.get("place"):
+            where = f'at <a href="#{e["place"]}">{esc(by_id[e["place"]]["name"])}</a>'
+        elif e.get("leg"):
+            where = f'on <a href="#leg-{e["leg"]}">{esc(e["where"])}</a>'
+        elif e.get("region"):
+            where = f'in <a href="#{e["region"]}">{esc(by_id[e["region"]]["name"])}</a>'
+        else:
+            where = "not locatable"
+        status = ("a highlight" if e["hl"] else "drawn as you zoom in") if e["drawn"] else "not drawn"
+        if cross:
+            refs = " · ".join(f'<a href="{common.OUTPUTS["text"]}#{ctx.text_index.resolve(r)}">{esc(r)}</a>' for r in e["refs"])
+            refs += f' · <a href="{common.OUTPUTS["map"]}#ep-{e["id"]}">On the map</a>'
+        else:
+            refs = " · ".join(esc(r) for r in e["refs"])
+        h.append(f'<li id="ep-{e["id"]}"><p class="hd"><span class="n ep">{esc(e["n"])}</span><b>{esc(e["title"])}</b>'
+                 f'<span class="c{" hl" if e["hl"] else ""}">{status}</span></p>'
+                 f'<p class="nums">{where} · location {e["confidence"]}</p>'
+                 f'<p class="why">{esc(e["summary"])}</p>'
+                 f'<p class="refs">Placed: {esc(e["note"])}</p>'
+                 f'<p class="refs">In the text: {refs}</p></li>')
+    h.append("</ul>")
     return "\n".join(h)
 
 

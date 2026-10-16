@@ -28,6 +28,7 @@ TERRAIN = DATA_DIR / "terrain.json"
 LEGS = DATA_DIR / "legs.json"
 ROUTE = DATA_DIR / "route.json"
 RECONSTRUCTIONS = DATA_DIR / "reconstructions.json"
+EPISODES = DATA_DIR / "episodes.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
@@ -116,6 +117,10 @@ def load_route():
 
 def load_reconstructions():
     return load_json(RECONSTRUCTIONS)
+
+
+def load_episodes():
+    return load_json(EPISODES)
 
 
 def route_of(places):
@@ -1414,6 +1419,224 @@ def validate_reconstructions(recon, places_doc, legs, geo):
     return problems
 
 
+# ---- episodes (Wave 10, Phase 3) -----------------------------------------------------
+# data/episodes.json is curated by hand and never seeded: every episode read from the
+# text in Phase 2, each numbered by its book (II.3 is the third of Book II, a number
+# kept once given), cited, and placed as the text allows: at a place, at a share along a
+# leg, in a region, or nowhere. An episode is drawn where its location is high; the rest
+# stay in the lists with their note until a location is found. `highlights` is the
+# owner's choice of the episodes shown at every zoom and on the SVG, by number.
+
+ROMAN_BOOKS = ("I", "II", "III", "IV", "V", "VI", "VII")
+EPISODE_CONFIDENCE = ("high", "medium", "low")
+EPISODE_SUMMARY_MAX = 200
+RE_EPISODE_N = re.compile(r"^(I|II|III|IV|V|VI|VII)\.([1-9][0-9]*)$")
+RE_EPISODE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def episode_book(e):
+    """The book an episode is numbered in: 'II.3' -> 2."""
+    return ROMAN_BOOKS.index(e["n"].split(".")[0]) + 1
+
+
+def episode_drawn(e):
+    """Drawn on the maps: a high location at a place or along a leg."""
+    at = e.get("at") or {}
+    return e.get("confidence") == "high" and ("place" in at or "leg" in at)
+
+
+def validate_episodes(doc, places_doc, text_index=None, legs=None):
+    """Ids and numbers unique and well formed, a number's book that of the first
+    citation, every citation resolving, the place, leg or region existing, a fraction
+    within its leg, the summary within the cap, a note on every location, and every
+    highlight an episode that is drawn."""
+    problems = []
+    eps = doc.get("episodes")
+    if not isinstance(eps, list) or not eps:
+        return ["episodes.json needs a non-empty episodes[]"]
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    n_legs = len(legs["legs"]) if legs else None
+    ids, ns = set(), {}
+    for i, e in enumerate(eps):
+        where = f"episode {e.get('n') or i} ({e.get('id')})"
+        for k in ("n", "id", "title", "refs", "confidence", "summary", "location_note"):
+            if not e.get(k):
+                problems.append(f"{where}: missing {k}")
+        if "at" not in e:
+            problems.append(f"{where}: missing at (null where not locatable)")
+        if not RE_EPISODE_ID.match(str(e.get("id", ""))):
+            problems.append(f"{where}: id must be lower-case words joined by hyphens")
+        elif e["id"] in ids:
+            problems.append(f"{where}: duplicate id")
+        ids.add(e.get("id"))
+        m = RE_EPISODE_N.match(str(e.get("n", "")))
+        if not m:
+            problems.append(f"{where}: number must be a book in Roman numerals and a number, as II.3")
+        elif e["n"] in ns:
+            problems.append(f"{where}: duplicate number")
+        else:
+            ns[e["n"]] = e
+        refs = e.get("refs") or []
+        for r in refs:
+            if not parse_citation(r):
+                problems.append(f"{where}: malformed citation {r!r}")
+            elif text_index and text_index.resolve(r) is None:
+                problems.append(f"{where}: citation {r} does not resolve to an anchor in the text")
+        if m and refs and parse_citation(refs[0]) and parse_citation(refs[0])[0] != episode_book(e):
+            problems.append(f"{where}: numbered in Book {m.group(1)} but its first citation is {refs[0]}")
+        if e.get("confidence") not in EPISODE_CONFIDENCE:
+            problems.append(f"{where}: confidence must be one of {', '.join(EPISODE_CONFIDENCE)}")
+        if len(e.get("summary") or "") > EPISODE_SUMMARY_MAX:
+            problems.append(f"{where}: summary is {len(e['summary'])} characters, over the cap of {EPISODE_SUMMARY_MAX}")
+        at = e.get("at")
+        if at is None:
+            if e.get("confidence") == "high":
+                problems.append(f"{where}: not locatable, so its confidence cannot be high")
+            continue
+        if not isinstance(at, dict) or len(at.keys() & {"place", "leg", "region"}) != 1:
+            problems.append(f"{where}: at must be null or one of place, leg or region")
+            continue
+        if "place" in at:
+            p = by_id.get(at["place"])
+            if p is None or p.get("context"):
+                problems.append(f"{where}: place {at['place']!r} is not a named place")
+        elif "leg" in at:
+            if not isinstance(at["leg"], int) or (n_legs and not 1 <= at["leg"] <= n_legs):
+                problems.append(f"{where}: leg {at['leg']!r} is not a leg of data/legs.json")
+            f = at.get("fraction")
+            if not isinstance(f, (int, float)) or not 0 <= f <= 1:
+                problems.append(f"{where}: a leg location needs a fraction between 0 and 1")
+        else:
+            p = by_id.get(at["region"])
+            if p is None or not is_people(p):
+                problems.append(f"{where}: region {at['region']!r} is not a people, region or district")
+            if e.get("confidence") == "high":
+                problems.append(f"{where}: a region is never a high location")
+    hl = doc.get("highlights")
+    if not isinstance(hl, list):
+        problems.append("highlights must be a list of episode numbers")
+    else:
+        for n in hl:
+            if n not in ns:
+                problems.append(f"highlight {n}: no episode has that number")
+            elif not episode_drawn(ns[n]):
+                problems.append(f"highlight {n}: not drawn (its location is not high), so it cannot be a highlight")
+        if len(set(hl)) != len(hl):
+            problems.append("highlights: a number is listed twice")
+    return problems
+
+
+def episode_counts(doc):
+    eps = doc["episodes"]
+    where = collections.Counter(("none" if not e["at"] else next(iter(e["at"].keys() & {"place", "leg", "region"}))) for e in eps)
+    return {
+        "episodes": len(eps),
+        "by_book": {b: sum(1 for e in eps if e["n"].split(".")[0] == b) for b in ROMAN_BOOKS},
+        "by_confidence": {c: sum(1 for e in eps if e["confidence"] == c) for c in EPISODE_CONFIDENCE},
+        "located": {k: where.get(k, 0) for k in ("place", "leg", "region", "none")},
+        "drawn": sum(1 for e in eps if episode_drawn(e)),
+        "highlights": len(doc.get("highlights", [])),
+    }
+
+
+def _ref_key(r):
+    b, c, s = parse_citation(r)
+    return (b, c, s or 0)
+
+
+def stage_books(places):
+    """{sequence: book} for every stage: the book of its first route mention, a stage
+    without one taking the book of the stage before it."""
+    out, last = {}, 1
+    for p in route_of(places):
+        bks = [m["book"] for m in p["mentions"] if m["kind"] == "route"]
+        last = max(last, min(bks)) if bks else last
+        out[p["route_sequence"]] = last
+    return out
+
+
+def _along(points, fraction):
+    """The point a share of the way along a polyline, measured in projected units."""
+    seg = [math.hypot(px(b[0]) - px(a[0]), py(b[1]) - py(a[1])) for a, b in zip(points, points[1:])]
+    goal, run = fraction * sum(seg), 0.0
+    for (a, b), d in zip(zip(points, points[1:]), seg):
+        if run + d >= goal and d > 0:
+            t = (goal - run) / d
+            return [round(a[0] + t * (b[0] - a[0]), 4), round(a[1] + t * (b[1] - a[1]), 4)]
+        run += d
+    return [points[-1][0], points[-1][1]]
+
+
+def episodes_for_drawing(ctx):
+    """What both maps need of each episode: its book, its point where it is drawn (the
+    place's coordinates, or the share along the drawn leg), the stage from which the
+    stage slider shows it (the place's own stage, else the leg's last, else the stage
+    reached when the text tells it), a line saying where it is, and whether it is a
+    highlight. In the file's order, which is the text's."""
+    places = ctx.places["places"]
+    by_id = {p["id"]: p for p in places}
+    legs = {l["n"]: l for l in route_for_drawing(ctx)[0]}
+    seq_of = {p["id"]: p["route_sequence"] for p in places if p.get("route_sequence")}
+    firsts = []
+    for p in route_of(places):
+        refs = [r for m in p["mentions"] if m["kind"] in ("route", "route_nearby") for r in m["refs"]]
+        if refs:
+            firsts.append((min(_ref_key(r) for r in refs), p["route_sequence"]))
+    hl = set(ctx.episodes.get("highlights", []))
+    out = []
+    for e in ctx.episodes["episodes"]:
+        at = e.get("at") or {}
+        d = {"id": e["id"], "n": e["n"], "book": episode_book(e), "title": e["title"], "summary": e["summary"],
+             "refs": e["refs"], "confidence": e["confidence"], "note": e["location_note"],
+             "drawn": episode_drawn(e), "hl": e["n"] in hl}
+        key = _ref_key(e["refs"][0])
+        stage = max((sq for k, sq in firsts if k <= key), default=1)
+        if "place" in at:
+            p = by_id[at["place"]]
+            d["place"] = p["id"]
+            d["where"] = p["name"]
+            stage = p.get("route_sequence") or stage
+            if d["drawn"]:
+                d["point"] = [p["lon"], p["lat"]]
+        elif "leg" in at:
+            l = legs[at["leg"]]
+            d["leg"] = at["leg"]
+            d["where"] = (f"leg {at['leg']}, {by_id[l['from']]['name']} to {by_id[l['to']]['name']}, "
+                          f"about {round(at['fraction'] * 100)}% along")
+            stage = seq_of[l["to"]]
+            if d["drawn"]:
+                d["point"] = _along(l["points"], at["fraction"])
+        elif "region" in at:
+            d["region"] = at["region"]
+            d["where"] = "in " + by_id[at["region"]]["name"]
+        else:
+            d["where"] = "not locatable: the text names no place for it"
+        d["stage"] = stage
+        out.append(d)
+    return out
+
+
+def book_extents(ctx):
+    """For each book, the box of the line of march it covers (every leg that runs
+    from a stage of that book or earlier to a stage of that book or later), at least two
+    degrees each way, and the last stage the book reaches: what the map's book menu
+    zooms to."""
+    places = ctx.places["places"]
+    books = stage_books(places)
+    seq_of = {p["id"]: p["route_sequence"] for p in places if p.get("route_sequence")}
+    legs = route_for_drawing(ctx)[0]
+    out = []
+    for b in range(1, 8):
+        pts = [pt for l in legs if books[seq_of[l["from"]]] <= b <= books[seq_of[l["to"]]] for pt in l["points"]]
+        lon0, lon1 = min(p[0] for p in pts), max(p[0] for p in pts)
+        lat0, lat1 = min(p[1] for p in pts), max(p[1] for p in pts)
+        cx, cy, hw, hh = (lon0 + lon1) / 2, (lat0 + lat1) / 2, max(lon1 - lon0, 2) / 2, max(lat1 - lat0, 2) / 2
+        out.append({"n": b, "roman": ROMAN_BOOKS[b - 1],
+                    "bbox": [round(cx - hw, 3), round(cy - hh, 3), round(cx + hw, 3), round(cy + hh, 3)],
+                    "last_stage": max(sq for sq, bk in books.items() if bk == b)})
+    return out
+
+
 def route_for_drawing(ctx):
     """The legs both maps draw: data/route.json's, or, with build.py --chords, the
     straight chords between the point stages in the same shape, for comparison. Each
@@ -1532,6 +1755,7 @@ class Context:
         self.legs = load_legs() if LEGS.exists() else None
         self.route = load_route() if ROUTE.exists() else None
         self.reconstructions = load_reconstructions() if RECONSTRUCTIONS.exists() else None
+        self.episodes = load_episodes() if EPISODES.exists() else None
         self.chords = False   # build.py --chords: draw the chords instead of the inferred line
         self.provenance = load_provenance() if PROVENANCE.exists() else None
         self.name_index = load_name_index() if NAME_INDEX.exists() else None

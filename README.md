@@ -20,6 +20,7 @@ data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in pla
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
 data/legs.json              the 73 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited (seeded by scripts/seed_legs.py, curated in its tables)
 data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
+data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
@@ -48,7 +49,7 @@ docs/SOURCES.md             the text, the gazetteer, the basemap: where everythi
 docs/ROADMAP.md             the plan and the conventions every output shares
 docs/STATUS.md              what is done, in progress, skipped
 docs/NAME_REPORT.md         capitalised words in the text the name index did not link, for review (written by the build)
-docs/EPISODES.md            candidate episodes of the book, for the owner to choose from (Wave 10, Phase 2)
+docs/EPISODES.md            the episode candidates as read in Wave 10, Phase 2, with their tiers (now data/episodes.json)
 docs/MENTION_AUDIT.md       every mention and clue checked against its passage, with the fixes and proposals (Wave 10)
 docs/CORRECTIONS.md         proposed corrections and alternatives for the owner's approval, with their effect on the line (Wave 10, Phase 8)
 CLAUDE.md                   context for Claude Code

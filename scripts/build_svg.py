@@ -94,6 +94,7 @@ text{font-family:FONT;fill:var(--ink)}
 .mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
 .mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
 .alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
+.ep .dm{fill:var(--episode);stroke:var(--ground);stroke-width:1}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
@@ -241,6 +242,12 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
         lines.append(("k", label, href))
         for d in detail:
             lines.append(("", esc(d), None))
+    return tip_box(lines, x, y, vb_w, vb_h)
+
+
+def tip_box(lines, x, y, vb_w, vb_h):
+    """The tooltip's box, beside the marker at (x, y), kept inside the picture: lines
+    of (class, escaped text, href or None)."""
     h = 12 + TIP_LINE * len(lines) + 6
     w = TIP_W
     ox, oy = 12, -14
@@ -268,6 +275,23 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
             out.append(f'<text x="10" y="{ty}"{c}>{text}</text>')
     out.append("</g>")
     return "\n".join(out)
+
+
+def episode_tip(ctx, place, eps, rest, x, y, vb_w, vb_h):
+    """The tooltip of a highlight's diamond: the place, then each highlight there with
+    its number, its passages linked to the text and its summary; and how many more
+    episodes the interactive map has at that place."""
+    cross = getattr(ctx, "cross_links", False)
+    lines = [("name", esc(place["name"]), f"{common.OUTPUTS['provenance']}#ep-{eps[0]['id']}" if cross else None)]
+    for e in eps:
+        href = f"{common.OUTPUTS['text']}#{ctx.text_index.resolve(e['refs'][0])}" if cross else None
+        lines.append(("k", esc(f"{e['n']} · {e['title']}"), None))
+        for d in textwrap.wrap(e["summary"], TIP_CHARS):
+            lines.append(("", esc(d), None))
+        lines.append(("dim", esc("In the text: " + ", ".join(e["refs"])), href))
+    if rest:
+        lines.append(("dim", esc(f"{rest} more episode{'s' if rest > 1 else ''} here on the interactive map"), None))
+    return tip_box(lines, x - 7, y - 7, vb_w, vb_h)
 
 
 def mention_lines(ctx, p):
@@ -315,11 +339,17 @@ def build(ctx):
     inside = [p for p in places if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1]
     outside = [p for p in places if p not in inside]
     ctx_inside = [p for p in context if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1]
+    eps = common.episodes_for_drawing(ctx) if ctx.episodes else []
+    spots = {}   # place id -> the highlights there, the only episodes the SVG draws
+    for e in eps:
+        if e["hl"] and e.get("place") and ctx.by_id[e["place"]] in inside:
+            spots.setdefault(e["place"], []).append(e)
     desc = (f"The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place "
             f"Xenophon names in the Anabasis: {len(inside)} of {len(places)} places drawn, {len(route)} on the march, "
             f"{sum(1 for p in inside if common.is_people(p))} of them peoples and nations drawn as labels in capitals, "
             f"and {len(ctx_inside)} places drawn as background context only, which he does not name. "
             f"Equirectangular projection, standard parallel 38N, framed to {x0}-{x1}E, {y0}-{y1}N. "
+            f"{sum(len(v) for v in spots.values())} highlights among the episodes of the story are marked with a diamond. "
             f"Hover or focus a marker for its record; anabasis_map.svg#<place id> highlights a place. "
             + (f"{geo['meta']['paleo']['legend']}. " if geo["meta"].get("paleo") else "")
             + (f"Outside the frame and not drawn: {', '.join(p['name'] for p in outside)}." if outside else ""))
@@ -467,6 +497,24 @@ def build(ctx):
         out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p), cross))
         out.append("</g>")
     out.append("</g>")
+    # the highlights among the episodes (Wave 10, Phase 3): a diamond above and to the
+    # left of the place, the tooltip saying what happened there; the other episodes are
+    # on the interactive map only, where zooming in shows them
+    ep_points = []
+    out.append('<g class="episodes">')
+    for pid, hs in spots.items():
+        p = ctx.by_id[pid]
+        x, y = X(p["lon"]), Y(p["lat"])
+        rest = sum(1 for e in eps if e.get("place") == pid and e["drawn"]) - len(hs)
+        ep_points.append((pid, x - 7, y - 7))
+        out.append(f'<g id="ep-{esc(hs[0]["id"])}" class="mk ep" transform="translate({x:.1f},{y:.1f})" tabindex="0">')
+        out.append(f'<title>{esc(p["name"])}: ' + esc("; ".join(e["n"] + " " + e["title"] for e in hs)) + '</title>')
+        out.append('<circle class="ring" cx="-7" cy="-7" r="8"/>')
+        out.append('<path class="dm" d="M-7 -11.6L-2.4 -7L-7 -2.4L-11.6 -7Z"/>')
+        out.append('<circle class="hit" cx="-7" cy="-7" r="8"/>')
+        out.append(episode_tip(ctx, p, hs, rest, x, y, vb_w, vb_h))
+        out.append("</g>")
+    out.append("</g>")
 
     # legend
     paleo = geo["meta"].get("paleo")
@@ -474,7 +522,7 @@ def build(ctx):
     credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
     credit_lines = textwrap.wrap(credit, 46)
     route_lines = textwrap.wrap(route_legend, 40)
-    lh = 114 + 60 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
+    lh = 114 + 75 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
     lx, ly = 14, vb_h - lh - 14
     sw, sh = SCALE_BOX_W, SCALE_BAR_H + 12 * len(credit_lines) + 4
     sx, sy = lx + 236 + 12, vb_h - sh - 14
@@ -482,6 +530,8 @@ def build(ctx):
     boxes = {"legend": (lx, ly, 236, lh), "scale bar": (sx, sy, sw, sh)}
     hidden = [f"{p['id']} under the {name}" for p in inside for name, (bx, by, bw, bh) in boxes.items()
               if bx - 4 <= X(p["lon"]) <= bx + bw + 4 and by - 4 <= Y(p["lat"]) <= by + bh + 4]
+    hidden += [f"the episode diamond at {pid} under the {name}" for pid, ex, ey in ep_points for name, (bx, by, bw, bh) in boxes.items()
+               if bx - 4 <= ex <= bx + bw + 4 and by - 4 <= ey <= by + bh + 4]
     if hidden:
         raise ValueError("the SVG's legend boxes hide places: " + ", ".join(hidden))
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
@@ -501,6 +551,8 @@ def build(ctx):
     out.append(f'<text x="12" y="{119 + dy}" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="{119 + dy}">People or nation met on the march</text>')
     out.append(f'<text x="13" y="{134 + dy}" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="{134 + dy}">People or nation only mentioned</text>')
     out.append(f'<rect x="13" y="{141 + dy}" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="{149 + dy}">Extent, from a cited map or argued</text>')
+    dy += 15
+    out.append(f'<path class="ep dm" d="M19 {140.4 + dy}L23.6 {145 + dy}L19 {149.6 + dy}L14.4 {145 + dy}Z"/><text x="34" y="{149 + dy}">Episode, a highlight of the story</text>')
     if paleo:
         # the same legend line as the interactive map, wrapped to the box
         out.append(f'<line x1="12" y1="{163 + dy}" x2="26" y2="{163 + dy}" class="modern"/>')

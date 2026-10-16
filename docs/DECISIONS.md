@@ -730,6 +730,33 @@ it, so that the legend did not grow over the Peloponnese; its length is computed
 if either box covers a place's marker. Plethra,
 fathoms and cubits appear in the text for widths and depths only and are not on the bar.
 
+**Episodes: the highlights first, every placed one as you zoom in (Wave 10, Phase 3).**
+Phase 2 offered 183 candidates read from the text. The owner took them all rather than
+choosing rows (2026-10-16), and set the rule: a few highlights on the overall map, every
+episode with a high location as you zoom in, and a book menu that zooms to each book's
+stretch of the march and shows all its episodes. The Book I highlights are the owner's
+(I.4, I.8, I.16, I.19, I.22, I.25, I.31, I.37): episodes that matter to the story or
+whose place matters to the event, and I.22 for its novelty. Those of the other books were
+picked by the same rule, one place each (II.15, II.18, II.22; III.10, III.11; IV.5,
+IV.10, IV.22, IV.26; V.8, V.19; VI.7, VI.11; VII.2, VII.18, VII.29), 24 in all. They
+sit in `highlights` in `data/episodes.json`, to be tweaked there. An episode is drawn
+where its location is high, at a place the text names for it: 101 of the 183. None on a
+leg is high, since a share along an inferred leg is no better than the leg. The place's
+own confidence is the place marker's business: an episode surely at Corsote is drawn at
+Corsote's reconstructed point, whose hollow ring says how far to trust it. The 82 others
+stay in the list and on the provenance page with their note. The diamond sits above and
+to the left of the place's marker so that neither hides the other; one diamond per place,
+its panel listing every episode drawn there. All drawn episodes appear at the labels'
+zoom (1.9), so the two arrive together. The book menu sets the zoom, the one control that
+does: the viewer asked for it, which is what "zoom belongs to the viewer" protects. It
+fits the box of the legs the book tells (a leg running from one book into the next counts
+for both, a box at least two degrees each way) and moves the stage slider on to the
+book's last stage if it has not reached it. The readers' kinds (51 of them 'other', 16
+'diplomacy') were dropped with the tiers: one symbol and no kind legend, since the
+highlights now do what the tiers and kinds were for. The SVG draws the highlights only,
+with their tooltip; the text page notes each episode beside the paragraph where its first
+citation lands, linked to the map; the provenance page has an entry for every episode.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are

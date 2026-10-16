@@ -1,5 +1,10 @@
 # Episodes of interest: candidates
 
+*The record of Wave 10, Phase 2. At the checkpoint (2026-10-16) the owner took all 183
+into `data/episodes.json`, which is now the source: the numbers here are the numbers
+there, and the owner's highlights are its `highlights` list. The tiers below were the
+readers' suggestion and are not carried into the data.*
+
 Wave 10, Phase 2 (`docs/ROADMAP.md`). The memorable incidents of the *Anabasis*, read
 from Dakyns' text book by book, for the owner to choose from. Nothing in `data/` or
 `dist/` depends on this file: the chosen rows become `data/episodes.json` in Phase 3,

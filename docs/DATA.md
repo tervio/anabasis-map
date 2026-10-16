@@ -396,3 +396,33 @@ source among `sources[]`, a stage that is a stage or a leg that is a leg, a coor
 inside the map box, a `coord_method` from the vocabulary with its detail, a page or map,
 a paraphrase of at most a sentence; every source has id, citation and licence, and its
 file exists; nothing marked `unverified` is a waypoint.
+
+## episodes.json
+
+The episodes of the story (Wave 10, Phase 3), curated by hand and never seeded:
+`{meta, highlights[], episodes[]}`. Read from the text in Phase 2 (`docs/EPISODES.md`,
+the candidates with their tiers); all 183 taken.
+
+| field | what |
+| --- | --- |
+| `highlights[]` | the owner's choice, by number, of the episodes the interactive map shows at every zoom and the SVG draws; edit this list to change it |
+| `episodes[].n` | the number: the book in Roman numerals and its place in that book, `II.3`; kept once given, so a new episode takes the next free number of its book |
+| `episodes[].id` | a stable slug, lower-case words joined by hyphens; the map's hash `#ep-<id>` and the provenance entry `provenance.html#ep-<id>` |
+| `episodes[].title`, `summary` | a title and a one-line paraphrase, the summary at most 200 characters |
+| `episodes[].refs` | the passages, `book.chapter.section`, the first where the episode begins (the text page notes it beside that paragraph) |
+| `episodes[].at` | where the text puts it: `{"place": id}`, `{"leg": n, "fraction": 0–1}` (the share along that leg the text supports, measured along the drawn line), `{"region": id}` (a people, region or district), or `null` where the text names no place |
+| `episodes[].confidence` | how surely it is located, on the places' scale: `high` at a place the text names for it, `medium` on a known leg or at a place the text implies, `low` only roughly |
+| `episodes[].location_note` | why it is placed there, read on the provenance page and in the map's panel |
+| `meta.counts` | rewritten by every build: by book, by confidence, by kind of location, drawn, highlights |
+
+An episode is **drawn** where its confidence is `high` and it is at a place or on a
+leg (`common.episode_drawn`): a diamond above and to the left of the place's marker.
+The rest stay in the map's list and on the provenance page, with their note, until a
+location is found.
+
+Invariants the build enforces (`common.validate_episodes`): ids and numbers unique and
+well formed, a number's book that of the first citation, every citation resolving to an
+anchor, the place, leg or region existing (a region a people, region or district, never
+a high location; a fraction between 0 and 1), the summary within the cap, a note on
+every episode, and every highlight an episode that is drawn.
+

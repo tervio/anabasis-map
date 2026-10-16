@@ -1,0 +1,2900 @@
+{
+  "meta": {
+    "description": "Episodes of the Anabasis: the memorable incidents, each cited to the text and placed where the text puts it. Curated by hand, never seeded (docs/DATA.md). Read from the text in Wave 10, Phase 2 (docs/EPISODES.md, the candidates); all 183 taken in Phase 3 on the owner's choice. An episode is drawn on the maps where its location is high: at a place the text names for it, or at a share along a leg. The rest stay in the list with their note until a location is found.",
+    "highlights": "The episodes the interactive map shows at every zoom and the SVG draws: the owner's choice, by number. Edit the list to change it; every other drawn episode appears on zooming in or on choosing its book.",
+    "counts": {
+      "episodes": 183,
+      "by_book": {
+        "I": 39,
+        "II": 24,
+        "III": 19,
+        "IV": 26,
+        "V": 24,
+        "VI": 21,
+        "VII": 30
+      },
+      "by_confidence": {
+        "high": 101,
+        "medium": 44,
+        "low": 38
+      },
+      "located": {
+        "place": 116,
+        "leg": 51,
+        "region": 12,
+        "none": 4
+      },
+      "drawn": 101,
+      "highlights": 24
+    }
+  },
+  "highlights": [
+    "I.4",
+    "I.8",
+    "I.16",
+    "I.19",
+    "I.22",
+    "I.25",
+    "I.31",
+    "I.37",
+    "II.15",
+    "II.18",
+    "II.22",
+    "III.10",
+    "III.11",
+    "IV.5",
+    "IV.10",
+    "IV.22",
+    "IV.26",
+    "V.8",
+    "V.19",
+    "VI.7",
+    "VI.11",
+    "VII.2",
+    "VII.18",
+    "VII.29"
+  ],
+  "episodes": [
+    {
+      "n": "I.1",
+      "id": "cyrus-accused-at-court",
+      "title": "Cyrus accused and spared at the king's court",
+      "refs": [
+        "1.1.1"
+      ],
+      "at": null,
+      "confidence": "low",
+      "summary": "After Darius dies, Tissaphernes accuses Cyrus of plotting; Artaxerxes seizes him, and only Parysatis's plea sends him back to his province.",
+      "location_note": "Happens at the court of the new king after Darius's death; the text names no city for it."
+    },
+    {
+      "n": "I.2",
+      "id": "siege-of-miletus",
+      "title": "The siege of Miletus",
+      "refs": [
+        "1.1.5",
+        "1.4.1"
+      ],
+      "at": {
+        "place": "miletus"
+      },
+      "confidence": "high",
+      "summary": "Cyrus takes in the exiles Tissaphernes expelled and besieges Miletus by land and sea, a pretext for raising his Greek army.",
+      "location_note": "The siege is of Miletus by name, by land and sea; the fleet that later joins at Issus had been Tamos's blockading squadron there."
+    },
+    {
+      "n": "I.3",
+      "id": "clearchus-chersonese-war",
+      "title": "Clearchus's war on the Thracians from the Chersonese",
+      "refs": [
+        "1.1.9",
+        "1.3.1",
+        "2.6.1",
+        "2.6.5"
+      ],
+      "at": {
+        "place": "chersonese"
+      },
+      "confidence": "high",
+      "summary": "With ten thousand darics from Cyrus, the exile Clearchus raises an army and fights the Thracians from the Chersonese, secretly keeping it for Cyrus.",
+      "location_note": "Clearchus uses the Chersonese as his base against the Thracians north of the Hellespont; he recalls it in his speech at Tarsus."
+    },
+    {
+      "n": "I.4",
+      "id": "muster-at-sardis",
+      "title": "The muster at Sardis",
+      "refs": [
+        "1.2.1"
+      ],
+      "at": {
+        "place": "sardis"
+      },
+      "confidence": "high",
+      "summary": "On the pretext of a Pisidian campaign, Cyrus gathers the Greek contingents at Sardis; Tissaphernes reads the size of the force and rides to warn the king.",
+      "location_note": "The contingents are summoned to and arrive at Sardis by name."
+    },
+    {
+      "n": "I.5",
+      "id": "maeander-boat-bridge",
+      "title": "The bridge of boats over the Maeander",
+      "refs": [
+        "1.2.1"
+      ],
+      "at": {
+        "place": "maeander_river"
+      },
+      "confidence": "high",
+      "summary": "After three stages through Lydia the army crosses the Maeander, two hundred feet wide, on a bridge of seven boats.",
+      "location_note": "The crossing is of the Maeander, the dataset's second stage, by a bridge of seven boats."
+    },
+    {
+      "n": "I.6",
+      "id": "menon-joins-at-colossae",
+      "title": "Menon's contingent joins at Colossae",
+      "refs": [
+        "1.2.6"
+      ],
+      "at": {
+        "place": "colossae"
+      },
+      "confidence": "high",
+      "summary": "In a seven-day halt at prosperous Colossae, Menon the Thessalian joins Cyrus with 1,000 hoplites and 500 peltasts, Dolopes, Aenianes and Olynthians.",
+      "location_note": "Named in the text: Menon arrives during the seven-day halt at Colossae, 'an inhabited city, prosperous and large'. Colossae is stage 3, a secure site."
+    },
+    {
+      "n": "I.7",
+      "id": "celaenae-park-and-review",
+      "title": "Celaenae: the park, the Marsyas spring and the review",
+      "refs": [
+        "1.2.6"
+      ],
+      "at": {
+        "place": "celaenae"
+      },
+      "confidence": "high",
+      "summary": "In Cyrus's park at Celaenae, by the spring where Apollo flayed Marsyas and Xerxes built a palace, the Greeks are numbered at some 13,000 in a 30-day halt.",
+      "location_note": "All of it is placed in Celaenae: Cyrus's palace and park, the Marsyas spring under the acropolis, and the review held in the park during the thirty-day halt."
+    },
+    {
+      "n": "I.8",
+      "id": "peltae-lycaea",
+      "title": "The Lycaean games at Peltae",
+      "refs": [
+        "1.2.10"
+      ],
+      "at": {
+        "place": "peltae"
+      },
+      "confidence": "high",
+      "summary": "During the halt at Peltae Xenias the Arcadian celebrates the Lycaea with sacrifice and games, gold headbands for prizes, Cyrus watching.",
+      "location_note": "Held during the three-day halt at Peltae, named."
+    },
+    {
+      "n": "I.9",
+      "id": "caystru-pedion-epyaxa",
+      "title": "Pay arrears and Queen Epyaxa's visit at Caystru-pedion",
+      "refs": [
+        "1.2.10"
+      ],
+      "at": {
+        "place": "caystru_pedion"
+      },
+      "confidence": "high",
+      "summary": "Three months in arrears, the soldiers crowd the palace gates; the Cilician queen Epyaxa arrives with money and Cyrus pays four months' wages.",
+      "location_note": "Both the soldiers at the palace gates and Epyaxa's arrival fall in the five-day halt at Caystru-pedion."
+    },
+    {
+      "n": "I.10",
+      "id": "thymbrium-spring-of-midas",
+      "title": "The spring of Midas at Thymbrium",
+      "refs": [
+        "1.2.10"
+      ],
+      "at": {
+        "place": "thymbrium"
+      },
+      "confidence": "high",
+      "summary": "By the road at Thymbrium is the spring where Midas is said to have caught the satyr by lacing the water with wine.",
+      "location_note": "Named as beside the road at Thymbrium."
+    },
+    {
+      "n": "I.11",
+      "id": "tyriaeum-review",
+      "title": "The review at Tyriaeum and the mock charge",
+      "refs": [
+        "1.2.10",
+        "1.2.15"
+      ],
+      "at": {
+        "place": "tyriaeum"
+      },
+      "confidence": "high",
+      "summary": "To amuse Epyaxa, Cyrus parades the army; the Greek phalanx advances at a run and the queen, the sutlers and the Asiatics all flee in panic.",
+      "location_note": "Held in the plain during the three-day halt at Tyriaeum, named."
+    },
+    {
+      "n": "I.12",
+      "id": "lycaonia-pillaged",
+      "title": "Lycaonia given over to plunder",
+      "refs": [
+        "1.2.15"
+      ],
+      "at": {
+        "region": "lycaonia"
+      },
+      "confidence": "low",
+      "summary": "Marching five stages through hostile Lycaonia, Cyrus lets the Greeks plunder it; here Epyaxa is sent home with Menon's division as escort.",
+      "location_note": "The five stages through Lycaonia are hostile country that Cyrus gives the Greeks to pillage; no place is named."
+    },
+    {
+      "n": "I.13",
+      "id": "menon-mountain-route",
+      "title": "Menon's division over the mountains into Cilicia",
+      "refs": [
+        "1.2.15",
+        "1.2.21"
+      ],
+      "at": {
+        "region": "cilicia"
+      },
+      "confidence": "low",
+      "summary": "Sent ahead with Epyaxa, Menon's division crosses into Cilicia by another route; two companies, a hundred hoplites, are lost in the mountains.",
+      "location_note": "Menon escorts Epyaxa by the quickest route, is in Cilicia before Cyrus reaches the Gates, and loses two companies in the passage over the mountains into the plain; the pass is not named."
+    },
+    {
+      "n": "I.14",
+      "id": "dana-megaphernes-executed",
+      "title": "Megaphernes executed at Dana",
+      "refs": [
+        "1.2.15"
+      ],
+      "at": {
+        "place": "dana"
+      },
+      "confidence": "high",
+      "summary": "At Dana Cyrus puts to death Megaphernes, a Persian noble of the royal purple, and a second high officer, on a charge of conspiracy.",
+      "location_note": "During the three-day halt at Dana, named."
+    },
+    {
+      "n": "I.15",
+      "id": "cilician-gates-unopposed",
+      "title": "The Cilician Gates found abandoned",
+      "refs": [
+        "1.2.21"
+      ],
+      "at": {
+        "place": "cilician_gates"
+      },
+      "confidence": "high",
+      "summary": "Syennesis is said to hold the steep pass; after a day's wait he withdraws, outflanked by Menon and Tamos's fleet, and Cyrus climbs through unopposed.",
+      "location_note": "The steep cart-road into Cilicia that Syennesis was reported to hold; the dataset's Cilician Gates stage."
+    },
+    {
+      "n": "I.16",
+      "id": "tarsus-sacked",
+      "title": "The sack of Tarsus",
+      "refs": [
+        "1.2.21"
+      ],
+      "at": {
+        "place": "tarsus"
+      },
+      "confidence": "high",
+      "summary": "Finding Tarsus deserted, Syennesis fled to the hills, Menon's men avenge their lost companies by plundering the city and the palace.",
+      "location_note": "At Tarsus by name, the city found empty but for the tavern-keepers."
+    },
+    {
+      "n": "I.17",
+      "id": "tarsus-syennesis-gifts",
+      "title": "Syennesis comes to terms with Cyrus",
+      "refs": [
+        "1.2.26"
+      ],
+      "at": {
+        "place": "tarsus"
+      },
+      "confidence": "high",
+      "summary": "Persuaded by his wife, Syennesis meets Cyrus, gives money for the army and receives a gold-bitted horse, necklace, bracelet, scimitar and Persian robe.",
+      "location_note": "Cyrus sends for Syennesis after entering Tarsus; the meeting and the exchange of gifts follow there."
+    },
+    {
+      "n": "I.18",
+      "id": "tarsus-mutiny",
+      "title": "The mutiny at Tarsus",
+      "refs": [
+        "1.3.1",
+        "1.3.5",
+        "1.3.11",
+        "1.3.15",
+        "1.3.20"
+      ],
+      "at": {
+        "place": "tarsus"
+      },
+      "confidence": "high",
+      "summary": "The soldiers refuse to go on; Clearchus is nearly stoned, weeps before his men, steers the assembly and a deputation; Cyrus buys them with a half-daric raise.",
+      "location_note": "The twenty-day halt at Tarsus, named at the chapter's opening."
+    },
+    {
+      "n": "I.19",
+      "id": "issus-fleet-joins",
+      "title": "The fleet joins at Issus",
+      "refs": [
+        "1.4.1",
+        "1.4.3"
+      ],
+      "at": {
+        "place": "issus"
+      },
+      "confidence": "high",
+      "summary": "Sixty ships under Pythagoras and Tamos anchor off Issus, bringing Cheirisophus with 700 hoplites; 400 of Abrocomas's Greek mercenaries desert to Cyrus.",
+      "location_note": "The fleet anchors opposite Cyrus's tent during the three-day halt at Issi, named."
+    },
+    {
+      "n": "I.20",
+      "id": "syrian-gates-undefended",
+      "title": "The Syrian Gates passed without a fight",
+      "refs": [
+        "1.4.3"
+      ],
+      "at": {
+        "place": "syrian_gates"
+      },
+      "confidence": "high",
+      "summary": "Two walls with the Carsus between them and the sea at their foot: impregnable, but Abrocomas has already withdrawn toward the king, and the army walks through.",
+      "location_note": "The double fortress between Cilicia and Syria with the Carsus between its walls; the dataset's stage."
+    },
+    {
+      "n": "I.21",
+      "id": "myriandus-desertion",
+      "title": "Xenias and Pasion desert by sea at Myriandus",
+      "refs": [
+        "1.4.3",
+        "1.4.8"
+      ],
+      "at": {
+        "place": "myriandus"
+      },
+      "confidence": "high",
+      "summary": "Two generals board a trader with their valuables and sail home; Cyrus refuses to chase them and promises to return their families held at Tralles.",
+      "location_note": "During the seven-day halt at Myriandus, a port named in the text."
+    },
+    {
+      "n": "I.22",
+      "id": "chalus-sacred-fish",
+      "title": "The sacred fish of the Chalus",
+      "refs": [
+        "1.4.8"
+      ],
+      "at": {
+        "place": "chalus_river"
+      },
+      "confidence": "high",
+      "summary": "The Chalus is full of tame fish the Syrians hold as gods and will not harm, nor the pigeons; the camps lie in villages of Parysatis's girdle money.",
+      "location_note": "Described at the Chalus, the dataset's stage."
+    },
+    {
+      "n": "I.23",
+      "id": "dardas-palace-burnt",
+      "title": "The palace of Belesys burnt at the Dardas",
+      "refs": [
+        "1.4.8"
+      ],
+      "at": {
+        "place": "dardas_river"
+      },
+      "confidence": "high",
+      "summary": "At the Dardas springs Cyrus cuts down the great park of Belesys, satrap of Syria, and burns his palace.",
+      "location_note": "At the sources of the Dardas, where the palace and park of Belesys stood."
+    },
+    {
+      "n": "I.24",
+      "id": "thapsacus-babylon-announced",
+      "title": "The target revealed at Thapsacus",
+      "refs": [
+        "1.4.11",
+        "1.4.16"
+      ],
+      "at": {
+        "place": "thapsacus"
+      },
+      "confidence": "high",
+      "summary": "Cyrus tells the generals the march is on Babylon; the soldiers rage at the deception, then accept five minae a man; Menon's troops cross first to curry favour.",
+      "location_note": "During the five-day halt at Thapsacus on the Euphrates, named."
+    },
+    {
+      "n": "I.25",
+      "id": "euphrates-ford",
+      "title": "The Euphrates forded on foot",
+      "refs": [
+        "1.4.16"
+      ],
+      "at": {
+        "place": "thapsacus"
+      },
+      "confidence": "high",
+      "summary": "With the boats burnt by Abrocomas, the whole army wades across never wet above the chest; the locals say it was never before crossed on foot.",
+      "location_note": "The ford is at Thapsacus; the dataset makes Thapsacus and the Euphrates crossing (stage 26, euphrates) the same point."
+    },
+    {
+      "n": "I.26",
+      "id": "araxes-villages-provisioning",
+      "title": "Three days' provisioning in the Araxes villages",
+      "refs": [
+        "1.4.16"
+      ],
+      "at": {
+        "place": "araxes_river_syria"
+      },
+      "confidence": "high",
+      "summary": "Nine stages past the Euphrates the army reaches the Araxes, where villages full of grain and wine let it halt three days and provision itself.",
+      "location_note": "Named in the text: nine stages through Syria from Thapsacus bring the army to the river Araxes, where several villages full of corn and wine allow a three-day halt. araxes_river_syria (alt name Khabur) is stage 28. Its coordinate has low confidence, but the incident surely happened at that stage. Mark in force is 1.4.16, at the end of the Thapsacus paragraph."
+    },
+    {
+      "n": "I.27",
+      "id": "arabian-desert-hunt",
+      "title": "Hunting wild asses and ostriches in the Arabian desert",
+      "refs": [
+        "1.5.1",
+        "1.5.3"
+      ],
+      "at": {
+        "leg": 24,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "On a wormwood plain flat as the sea the cavalry hunt wild asses in relays, fail to catch an ostrich and find bustards easy and delicious.",
+      "location_note": "The five desert stages through Arabia between the Araxes and the Mascas; the hunting goes on across the whole stretch, so the midpoint is representative."
+    },
+    {
+      "n": "I.28",
+      "id": "corsote-deserted-city",
+      "title": "Corsote, the deserted city ringed by the Mascas",
+      "refs": [
+        "1.5.3"
+      ],
+      "at": {
+        "place": "corsote"
+      },
+      "confidence": "high",
+      "summary": "At the hundred-foot Mascas stands Corsote, a deserted city the river rings almost round; the army halts three days to provision before thirteen desert stages.",
+      "location_note": "Named in the text: the army reaches the Mascas, where the big deserted city of Corsote stands almost encircled by the river, and halts there three days. Corsote is stage 31. Its coordinate has low confidence, but the incident surely happened at that stage. The halt is at the city, not on a leg; desert-famine and wagons-in-the-clay start from here on the Corsote to Pylae leg. Mark in force is 1.5.3 (this edition has no mark 4)."
+    },
+    {
+      "n": "I.29",
+      "id": "desert-famine",
+      "title": "Famine on the thirteen desert stages",
+      "refs": [
+        "1.5.3"
+      ],
+      "at": {
+        "leg": 26,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Ninety parasangs of barren bank: baggage animals starve, grain is had only at famine prices in the Lydian market and the men live on meat alone.",
+      "location_note": "The thirteen stages from Corsote to the Gates; the hunger lasts the whole stretch, so the midpoint stands for it."
+    },
+    {
+      "n": "I.30",
+      "id": "wagons-in-the-clay",
+      "title": "The Persian nobles haul the wagons out of the mud",
+      "refs": [
+        "1.5.3",
+        "1.5.8"
+      ],
+      "at": {
+        "leg": 26,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Wagons stuck in deep clay; at Cyrus's angry word his nobles throw off their purple cloaks and plunge in their finery into the mud to free them.",
+      "location_note": "Happens once on the desert stages between Corsote and the Gates, at a narrow place of deep clay the text does not locate further."
+    },
+    {
+      "n": "I.31",
+      "id": "charmande-skin-rafts",
+      "title": "Crossing to Charmande on stuffed hides",
+      "refs": [
+        "1.5.8"
+      ],
+      "at": {
+        "place": "charmande"
+      },
+      "confidence": "high",
+      "summary": "The soldiers stuff their tent hides with grass, stitch them up and float across to Charmande for date wine and millet.",
+      "location_note": "Charmande, named, across the Euphrates from the camp on one of the desert stages."
+    },
+    {
+      "n": "I.32",
+      "id": "charmande-brawl",
+      "title": "The brawl between Clearchus's and Menon's men",
+      "refs": [
+        "1.5.8",
+        "1.5.12"
+      ],
+      "at": {
+        "place": "charmande"
+      },
+      "confidence": "high",
+      "summary": "Clearchus flogs one of Menon's men, is attacked with axe and stones and arms his Thracians against Menon's camp; Proxenus steps between and Cyrus rides in.",
+      "location_note": "In the camp opposite Charmande, the same day as the market across the river."
+    },
+    {
+      "n": "I.33",
+      "id": "orontas-trial",
+      "title": "The trial and disappearance of Orontas",
+      "refs": [
+        "1.6.1",
+        "1.6.6",
+        "1.6.10"
+      ],
+      "at": {
+        "place": "pylae"
+      },
+      "confidence": "medium",
+      "summary": "Orontas's letter to the king is betrayed to Cyrus; tried in Cyrus's tent before seven nobles and Clearchus, he is condemned, led away and never seen again.",
+      "location_note": "Told between the Charmande flashback and the three Babylonian stages that 1.7.1 counts from this place; the 1.5 itinerary ended at the Gates, so the trial falls at or just before Pylae, though no place is named."
+    },
+    {
+      "n": "I.34",
+      "id": "midnight-review-and-council",
+      "title": "The midnight review and the council of war",
+      "refs": [
+        "1.7.1",
+        "1.7.4",
+        "1.7.9"
+      ],
+      "at": {
+        "leg": 27,
+        "fraction": 0.8
+      },
+      "confidence": "medium",
+      "summary": "Expecting battle next day, Cyrus reviews the army at midnight, hears deserters, promises the Greeks liberty and a gold crown each, and sets the order of battle.",
+      "location_note": "On the third of three stages (12 parasangs) through Babylonia, with one more stage of 3 parasangs to the trench: about 12/15 of the way."
+    },
+    {
+      "n": "I.35",
+      "id": "kings-trench-passed",
+      "title": "The king's trench passed by the gap on the river",
+      "refs": [
+        "1.7.9",
+        "1.7.15"
+      ],
+      "at": {
+        "place": "kings_ditch"
+      },
+      "confidence": "high",
+      "summary": "A trench 30 feet wide and 18 deep runs 12 parasangs to the Wall of Media, but a 20-foot gap by the river is unguarded; Silanus is paid 3,000 darics.",
+      "location_note": "The trench itself is the dataset's stage; the canals, the twenty-foot gap and the payment to Silanus all belong to it."
+    },
+    {
+      "n": "I.36",
+      "id": "cunaxa-battle",
+      "title": "The battle of Cunaxa",
+      "refs": [
+        "1.7.15",
+        "1.8.1",
+        "1.8.10",
+        "1.8.16",
+        "1.10.3",
+        "1.10.8"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "Caught marching in disorder, the army forms as Pategyas gallops in; Xenophon brings the watchword to Cyrus; the Greeks charge twice and halt by a mound.",
+      "location_note": "The dataset's battlefield stage is this battle; Xenophon names no site, and the halting-place was nearly reached when the alarm came."
+    },
+    {
+      "n": "I.37",
+      "id": "death-of-cyrus",
+      "title": "The death of Cyrus",
+      "refs": [
+        "1.8.21",
+        "1.8.27",
+        "1.9.28",
+        "1.10.1"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "Cyrus charges the king's guard, kills Artagerses, wounds his brother, takes a javelin under the eye and falls with eight companions; head and hand cut off.",
+      "location_note": "At the centre of the field, where Cyrus charged the king's guard."
+    },
+    {
+      "n": "I.38",
+      "id": "portrait-of-cyrus",
+      "title": "Xenophon's portrait of Cyrus",
+      "refs": [
+        "1.9.1",
+        "1.9.5",
+        "1.9.13",
+        "1.9.19",
+        "1.9.28"
+      ],
+      "at": null,
+      "confidence": "low",
+      "summary": "Xenophon's eulogy of Cyrus: raised at the king's gates, scarred by a bear, maiming criminals to keep roads safe, sending friends half his wine; none so loved.",
+      "location_note": "Chapter 1.9 is Xenophon's obituary of Cyrus, a sketch of his whole life with no place in the text: his upbringing at the king's portals (1.9.1), the bear (1.9.5), the maimed wrongdoers on the highways of his satrapy (1.9.13), the half-flagons of wine, the geese and the hay sent to friends (1.9.19), and 'no one, Greek or barbarian, was ever so beloved' (1.9.28). Only the closing proof touches Cunaxa: the bodyguard died around him and only Ariaeus fled. That is already placed in death-of-cyrus."
+    },
+    {
+      "n": "I.39",
+      "id": "camp-plundered",
+      "title": "The camp plundered; the Milesian woman escapes",
+      "refs": [
+        "1.10.1",
+        "1.10.3",
+        "1.10.8"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "While the Greeks pursue, the king sacks the camp and takes Cyrus's Phocaean concubine; the Milesian escapes; the victors return at night to supperless tents.",
+      "location_note": "The Cyreian camp beside the battlefield, which the king's troops overrun while the Greeks pursue; Ariaeus's men flee four parasangs back to the previous halt."
+    },
+    {
+      "n": "II.1",
+      "id": "dawn-news-of-cyrus-death",
+      "title": "Dawn after the battle: Cyrus dead, the throne offered to Ariaeus",
+      "refs": [
+        "2.1.1",
+        "2.1.4",
+        "2.2.1"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "At sunrise Procles and Glus bring word that Cyrus is dead; Clearchus offers Ariaeus the throne, and Ariaeus answers that greater Persians would not allow it.",
+      "location_note": "The generals meet at daybreak in the Greek camp on the field; Procles of Teuthrania and Glus ride in with the news, and Ariaeus is said to have fallen back to the previous halting-place."
+    },
+    {
+      "n": "II.2",
+      "id": "arrows-for-firewood",
+      "title": "Cooking over the arrows of the battlefield",
+      "refs": [
+        "2.1.4"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "With no provisions the men slaughter the oxen and asses and burn the arrows, wicker shields, Egyptian shields and wagons strewn over the field.",
+      "location_note": "The firewood is gathered a few paces from the line where the battle was fought."
+    },
+    {
+      "n": "II.3",
+      "id": "phalinus-demands-the-arms",
+      "title": "Phalinus and the demand for the arms",
+      "refs": [
+        "2.1.4",
+        "2.1.9",
+        "2.1.13",
+        "2.1.20"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "Heralds led by the Greek Phalinus order the Greeks to surrender their arms; Clearchus, Cleanor, Proxenus and Theopompus refuse, and a stand-still truce is set.",
+      "location_note": "The heralds of the king and Tissaphernes come to the Greek camp on the field at full-market hour; the truce they declare holds only while the Greeks stay where they are."
+    },
+    {
+      "n": "II.4",
+      "id": "clearchus-takes-command",
+      "title": "Clearchus takes command",
+      "refs": [
+        "2.2.1",
+        "2.2.3"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "At sunset Clearchus reports omens against marching on the king and the Tigris in the way, sets three bugle signals, and from then on the army follows him.",
+      "location_note": "The evening council of the generals in the camp on the field, before the night march to Ariaeus."
+    },
+    {
+      "n": "II.5",
+      "id": "reckoning-of-the-march-up",
+      "title": "The reckoning of the march up",
+      "refs": [
+        "2.2.3"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "A note in the manuscripts sums the march from Ephesus to the battlefield at 93 stages, 535 parasangs or 16,050 stades, with 360 stades more to Babylon.",
+      "location_note": "Dakyns' footnote to 2.2.3 carries the manuscripts' addition that counts the road from Ephesus to the field of battle, and the three days on to Babylon."
+    },
+    {
+      "n": "II.6",
+      "id": "miltocythes-deserts",
+      "title": "Miltocythes deserts to the king",
+      "refs": [
+        "2.2.3"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "high",
+      "summary": "As night falls the Thracian Miltocythes deserts to the king with 40 horse and 300 Thracian foot.",
+      "location_note": "Under cover of the darkness that fell on the camp on the field, as the rest set out for Ariaeus."
+    },
+    {
+      "n": "II.7",
+      "id": "oaths-with-ariaeus",
+      "title": "Junction with Ariaeus: the oaths over the shield",
+      "refs": [
+        "2.2.3",
+        "2.2.10"
+      ],
+      "at": {
+        "leg": 28,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "After a night march the Greeks join Ariaeus, swear over a shield in the blood of a bull, wolf, boar and ram, and hear his counsel to take a longer road.",
+      "location_note": "Ariaeus waits at the halting-place the army left at dawn on the day of the battle; the dataset's leg from the King's Ditch to the field counts two stages, so that halting-place is the end of the first, halfway along it."
+    },
+    {
+      "n": "II.8",
+      "id": "night-panic-and-the-ass",
+      "title": "The false alarm, the sacked villages and the ass",
+      "refs": [
+        "2.2.10",
+        "2.2.16"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "low",
+      "summary": "Grazing animals are taken for cavalry; the army quarters in villages the king has stripped, and Clearchus ends a night panic with a mock reward about an ass.",
+      "location_note": "In the sacked villages of the night after the junction with Ariaeus, the same spot as the false alarm."
+    },
+    {
+      "n": "II.9",
+      "id": "breakfast-before-truce",
+      "title": "No truce before breakfast",
+      "refs": [
+        "2.3.1",
+        "2.3.3"
+      ],
+      "at": {
+        "place": "cunaxa"
+      },
+      "confidence": "low",
+      "summary": "The king's heralds come at sunrise for a truce; Clearchus parades his best troops and says a hungry army needs a battle first, so guides to provisions are sent.",
+      "location_note": "At sunrise in the same villages, the king's heralds come to the drawn-up line; the king or his deputy is close by, since the heralds return at once."
+    },
+    {
+      "n": "II.10",
+      "id": "palm-trunk-bridges",
+      "title": "Flooded trenches bridged with palm trunks",
+      "refs": [
+        "2.3.3",
+        "2.3.10"
+      ],
+      "at": {
+        "leg": 29,
+        "fraction": 0.05
+      },
+      "confidence": "low",
+      "summary": "Behind the king's guides the army meets ditches and conduits brimming with water and bridges them with felled palms, Clearchus wading in with spear and stick.",
+      "location_note": "The march behind the king's guides from the sacked villages to the villages of the truce crosses the irrigated plain; the dataset counts the three stages of this leg from those villages, so the trench march lies at its very start."
+    },
+    {
+      "n": "II.11",
+      "id": "date-villages-palm-brain",
+      "title": "The date villages and the palm's brain",
+      "refs": [
+        "2.3.10"
+      ],
+      "at": {
+        "leg": 29,
+        "fraction": 0.1
+      },
+      "confidence": "low",
+      "summary": "In villages full of corn, date wine and date vinegar the men taste dates like lumps of amber and the palm's crown, both delicious and both giving headaches.",
+      "location_note": "The villages where the guides deliver provisions, reached after the trenches and three stages short of the wall of Media; the dataset's leg counts those stages from here."
+    },
+    {
+      "n": "II.12",
+      "id": "tissaphernes-embassy-truce",
+      "title": "Tissaphernes's embassy and the truce oaths",
+      "refs": [
+        "2.3.17",
+        "2.3.23"
+      ],
+      "at": {
+        "leg": 29,
+        "fraction": 0.1
+      },
+      "confidence": "low",
+      "summary": "Tissaphernes and the king's brother-in-law offer to lead the Greeks home; Clearchus answers; three days later oaths are sworn for a market and safe passage.",
+      "location_note": "In the villages of the provisions, during the three-day halt and the two days of Tissaphernes's going and coming."
+    },
+    {
+      "n": "II.13",
+      "id": "twenty-days-waiting",
+      "title": "Twenty days waiting for Tissaphernes",
+      "refs": [
+        "2.4.1",
+        "2.4.7"
+      ],
+      "at": {
+        "leg": 29,
+        "fraction": 0.1
+      },
+      "confidence": "low",
+      "summary": "The army waits over twenty days; Persian kinsmen win Ariaeus over; the soldiers press Clearchus to march, and he argues the Euphrates, no cavalry and no market.",
+      "location_note": "The same villages; the Greeks and Ariaeus camp beside each other for more than twenty days until Tissaphernes returns."
+    },
+    {
+      "n": "II.14",
+      "id": "march-begins-a-parasang-apart",
+      "title": "The march north begins, camps a parasang apart",
+      "refs": [
+        "2.4.7"
+      ],
+      "at": {
+        "leg": 29,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Tissaphernes and Orontas, with his bride the king's daughter, lead off; the Greeks march apart, camp a parasang away and brawl with Persians over firewood.",
+      "location_note": "Tissaphernes leads from the villages of the truce three stages to the wall of Media; the pattern of separate camps continues through the following legs."
+    },
+    {
+      "n": "II.15",
+      "id": "wall-of-media",
+      "title": "Inside the Wall of Media",
+      "refs": [
+        "2.4.7"
+      ],
+      "at": {
+        "place": "wall_of_media"
+      },
+      "confidence": "high",
+      "summary": "The army passes within the wall of Media, baked brick on bitumen, twenty feet thick, a hundred high and said to run twenty parasangs, not far from Babylon.",
+      "location_note": "Named in the text as the point passed after three stages, with its measurements."
+    },
+    {
+      "n": "II.16",
+      "id": "canals-and-the-boat-bridge",
+      "title": "The Tigris canals and the bridge of seven boats",
+      "refs": [
+        "2.4.7"
+      ],
+      "at": {
+        "leg": 30,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Two canals from the Tigris are crossed, one by a fixed bridge, one by seven boats, feeding trenches that dwindle to runnels like Greek millet channels.",
+      "location_note": "The two canals are crossed in the two stages between the wall and the Tigris, one on each day's march."
+    },
+    {
+      "n": "II.17",
+      "id": "sittace-bridge-warning",
+      "title": "The warning at Sittace",
+      "refs": [
+        "2.4.13",
+        "2.4.21"
+      ],
+      "at": {
+        "place": "sittace"
+      },
+      "confidence": "high",
+      "summary": "A stranger from Ariaeus warns Proxenus and Xenophon of a night attack and a plan to cut the bridge; a young man spots the contradiction and the real aim.",
+      "location_note": "In the Greek camp by the park outside Sittace, fifteen stades from the river, the evening before the crossing."
+    },
+    {
+      "n": "II.18",
+      "id": "tigris-crossing-37-boats",
+      "title": "Crossing the Tigris on thirty-seven boats",
+      "refs": [
+        "2.4.21"
+      ],
+      "at": {
+        "place": "tigris"
+      },
+      "confidence": "high",
+      "summary": "At dawn, after guarding the bridge all night, the Greeks cross the Tigris on a bridge of thirty-seven boats in full precaution, watched by Glus from the bank.",
+      "location_note": "The text has the bridge by Sittace; the dataset's Tigris stage is that crossing, set one stage before the city."
+    },
+    {
+      "n": "II.19",
+      "id": "opis-review-by-the-kings-brother",
+      "title": "The king's brother watches the Greeks pass at Opis",
+      "refs": [
+        "2.4.21"
+      ],
+      "at": {
+        "place": "opis"
+      },
+      "confidence": "high",
+      "summary": "A natural brother of the king, leading an army from Susa and Ecbatana, halts to watch; Clearchus files past two abreast with rolling halts to look enormous.",
+      "location_note": "At the Physcus bridge beside the city of Opis, where the relief army from Susa and Ecbatana meets the Greeks."
+    },
+    {
+      "n": "II.20",
+      "id": "villages-of-parysatis-plundered",
+      "title": "Plundering the villages of Parysatis",
+      "refs": [
+        "2.4.27"
+      ],
+      "at": {
+        "place": "villages_of_parysatis"
+      },
+      "confidence": "high",
+      "summary": "Tissaphernes hands the queen mother's villages to the Greeks to plunder, in mockery of Cyrus, with orders only that the people are not to be enslaved.",
+      "location_note": "Named in the text as the end of the six desert stages through Media."
+    },
+    {
+      "n": "II.21",
+      "id": "caenae-skin-rafts",
+      "title": "Rafts of skins from Caenae",
+      "refs": [
+        "2.4.27"
+      ],
+      "at": {
+        "place": "caenae"
+      },
+      "confidence": "high",
+      "summary": "From the prosperous town of Caenae across the Tigris the natives float loaves, cheeses and wine over to the army on rafts made of skins.",
+      "location_note": "Caenae lies across the Tigris from the first of the four stages beyond the villages of Parysatis; the dataset's point is on the army's bank."
+    },
+    {
+      "n": "II.22",
+      "id": "arrest-of-the-generals",
+      "title": "The arrest of the generals",
+      "refs": [
+        "2.5.1",
+        "2.5.6",
+        "2.5.11",
+        "2.5.17",
+        "2.5.24",
+        "2.5.32"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "Lulled by Tissaphernes at the Zapatas, Clearchus takes five generals and twenty captains to him; the generals are seized, the captains cut down at the doors.",
+      "location_note": "At the doors of Tissaphernes's quarters near the Zapatas camp, with the horsemen then sweeping the plain between."
+    },
+    {
+      "n": "II.23",
+      "id": "ariaeus-demands-the-arms",
+      "title": "Ariaeus comes to demand the arms",
+      "refs": [
+        "2.5.32",
+        "2.5.39"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "Ariaeus, Artaozus and Mithridates ride up with three hundred cuirassiers, announce Clearchus dead and demand the arms; Cleanor denounces them, Xenophon replies.",
+      "location_note": "Before the Greek camp at the Zapatas, the same afternoon, within earshot of the line."
+    },
+    {
+      "n": "II.24",
+      "id": "obituaries-of-the-generals",
+      "title": "The generals beheaded, and Xenophon's portraits of them",
+      "refs": [
+        "2.6.1",
+        "2.6.5",
+        "2.6.11",
+        "2.6.17",
+        "2.6.23",
+        "2.6.29"
+      ],
+      "at": null,
+      "confidence": "low",
+      "summary": "The seized generals are beheaded at the king's court, Menon kept a year for a felon's death; Xenophon sketches Clearchus, Proxenus, Menon, Agias and Socrates.",
+      "location_note": "Character sketches, not events of the march; Clearchus's earlier war on the Thracians beyond the Chersonese and Perinthus is referenced in them."
+    },
+    {
+      "n": "III.1",
+      "id": "xenophon-at-delphi",
+      "title": "Xenophon's question to the Delphic oracle",
+      "refs": [
+        "3.1.1"
+      ],
+      "at": {
+        "place": "delphi"
+      },
+      "confidence": "high",
+      "summary": "Invited by Proxenus, Xenophon asks Socrates, who sends him to Delphi; he asks which gods to sacrifice to, not whether to go, and is told off for it.",
+      "location_note": "A flashback: on Socrates' advice Xenophon goes to Delphi and asks Apollo to which gods he should sacrifice for a safe journey, not whether to go; Socrates rebukes the framing when he returns home."
+    },
+    {
+      "n": "III.2",
+      "id": "xenophons-dream",
+      "title": "The night of despair and Xenophon's dream",
+      "refs": [
+        "3.1.1",
+        "3.1.7",
+        "3.1.13"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "Leaderless by the Zapatas, few eat or sleep; Xenophon dreams of a thunderbolt setting his father's house ablaze, wakes, and asks why he is lying idle.",
+      "location_note": "Sleepless in the camp by the Zapatas on the night after the arrest, Xenophon dreams and wakes; the same camp the army leaves by crossing the river the next day (3.3.6)."
+    },
+    {
+      "n": "III.3",
+      "id": "xenophon-joins-at-sardis",
+      "title": "Xenophon joins Cyrus at Sardis",
+      "refs": [
+        "3.1.7"
+      ],
+      "at": {
+        "place": "sardis"
+      },
+      "confidence": "high",
+      "summary": "Xenophon sails out, catches Proxenus and Cyrus at Sardis as the march is about to begin, and is told the campaign is only against the Pisidians.",
+      "location_note": "The flashback continues: Xenophon sails out and overtakes Proxenus and Cyrus at Sardis as they are about to start up country; the campaign is said to be against the Pisidians."
+    },
+    {
+      "n": "III.4",
+      "id": "night-council-of-officers",
+      "title": "The midnight council and the new generals",
+      "refs": [
+        "3.1.13",
+        "3.1.21",
+        "3.1.27",
+        "3.1.34",
+        "3.1.42"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "Xenophon rouses Proxenus's captains; Apollonides, who urges terms, is cast out as a Lydian; some hundred officers meet and choose five generals, Xenophon one.",
+      "location_note": "That night Xenophon rouses Proxenus' captains, then about a hundred surviving generals and captains sit before the arms-ground near midnight; all in the camp by the Zapatas."
+    },
+    {
+      "n": "III.5",
+      "id": "dawn-assembly",
+      "title": "The dawn assembly: the sneeze, the vow and the wagons burnt",
+      "refs": [
+        "3.2.1",
+        "3.2.2",
+        "3.2.8",
+        "3.2.11",
+        "3.2.16",
+        "3.2.22",
+        "3.2.26",
+        "3.2.31",
+        "3.2.37",
+        "3.3.1"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "At first light Cheirisophus, Cleanor and Xenophon speak; a sneeze is hailed as an omen of Zeus the Saviour; the wagons and tents are burnt, a hollow square set.",
+      "location_note": "At first light the new generals call the whole army together in the centre of the camp by the Zapatas; the river is crossed after breakfast the same morning (3.3.6)."
+    },
+    {
+      "n": "III.6",
+      "id": "mithridates-false-embassy",
+      "title": "Mithridates' false embassy and Nicarchus' desertion",
+      "refs": [
+        "3.3.1",
+        "3.3.3"
+      ],
+      "at": {
+        "place": "zapatas_river"
+      },
+      "confidence": "high",
+      "summary": "At breakfast Mithridates rides up with thirty horse posing as a friend; unmasked as an agent, the Greeks declare open war; Nicarchus deserts with twenty men.",
+      "location_note": "Mithridates rides up while the army is at breakfast in the camp by the Zapatas, before the crossing; the desertion of Nicarchus follows that night."
+    },
+    {
+      "n": "III.7",
+      "id": "zapatas-crossing-first-skirmish",
+      "title": "The crossing of the Zapatas and Mithridates' first attack",
+      "refs": [
+        "3.3.3",
+        "3.3.10"
+      ],
+      "at": {
+        "leg": 37,
+        "fraction": 0.03
+      },
+      "confidence": "medium",
+      "summary": "Crossing the Zapatas in square, the army is galled by Mithridates' archers and slingers; the rearguard cannot reply, Xenophon's charge catches no one.",
+      "location_note": "The army crosses the Zapatas in square and has not gone far when Mithridates attacks; by late afternoon they had made little more than three miles to the villages. The dataset's Zapatas stands on the Lesser Zab, so the leg is long and the fraction small."
+    },
+    {
+      "n": "III.8",
+      "id": "rhodian-slingers-and-cavalry-raised",
+      "title": "The Rhodian slingers and the fifty horse",
+      "refs": [
+        "3.3.10",
+        "3.3.18"
+      ],
+      "at": {
+        "leg": 37,
+        "fraction": 0.05
+      },
+      "confidence": "medium",
+      "summary": "In the villages that evening Cheirisophus blames Xenophon's sally; Xenophon's remedy: 200 Rhodian slingers and 50 horsemen under Lycius raised by morning.",
+      "location_note": "That evening in the villages reached a little over three miles beyond the Zapatas, where the generals blame Xenophon's sally and the new corps are enrolled overnight."
+    },
+    {
+      "n": "III.9",
+      "id": "ravine-fight-mithridates-routed",
+      "title": "Mithridates routed at the ravine",
+      "refs": [
+        "3.4.1",
+        "3.4.3"
+      ],
+      "at": {
+        "leg": 37,
+        "fraction": 0.2
+      },
+      "confidence": "low",
+      "summary": "Mithridates follows across a ravine with a thousand horse and four thousand missile troops; the new cavalry and slingers charge, eighteen horsemen are taken.",
+      "location_note": "After a day's halt the army sets out early to cross a ravine; a mile beyond it the new cavalry and slingers turn on Mithridates; the rest of that day brings them to the Tigris at Larisa. Early on the second marching day, but the dataset's leg (Zapatas on the Lesser Zab) makes the fraction rough."
+    },
+    {
+      "n": "III.10",
+      "id": "larisa-deserted-city",
+      "title": "The deserted city of Larisa and its pyramid",
+      "refs": [
+        "3.4.3"
+      ],
+      "at": {
+        "place": "larisa"
+      },
+      "confidence": "high",
+      "summary": "On the Tigris the army passes a vast deserted Median city, walls a hundred feet high, taken when a cloud hid the sun; refugees crowd a stone pyramid beside it.",
+      "location_note": "Reached on the Tigris at the end of the day of the ravine fight; named and described by Xenophon as a deserted Median city."
+    },
+    {
+      "n": "III.11",
+      "id": "mespila-deserted-fortress",
+      "title": "The deserted fortress of Mespila",
+      "refs": [
+        "3.4.3",
+        "3.4.10"
+      ],
+      "at": {
+        "place": "mespila"
+      },
+      "confidence": "high",
+      "summary": "Six parasangs on, a deserted wall of shell-stone and brick, six parasangs round, where Medea fled and which fell when Zeus struck its people with panic.",
+      "location_note": "One stage of six parasangs beyond Larisa, named and described by Xenophon; the dataset places it at Nineveh."
+    },
+    {
+      "n": "III.12",
+      "id": "tissaphernes-outranged",
+      "title": "Tissaphernes' host outranged by the Rhodian slingers",
+      "refs": [
+        "3.4.10",
+        "3.4.16"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.08
+      },
+      "confidence": "medium",
+      "summary": "On the stage beyond Mespila Tissaphernes appears with a great army but only skirmishes; the Rhodians and archers outrange his men, who fall back out of range.",
+      "location_note": "On the single stage of four parasangs beyond Mespila, with Tissaphernes following for the rest of the day until the army camps in villages; the Carduchi marker of this leg lies at 0.81, so the first stage is the leg's opening tenth."
+    },
+    {
+      "n": "III.13",
+      "id": "square-reformed-six-companies",
+      "title": "The marching square reformed with six companies",
+      "refs": [
+        "3.4.16",
+        "3.4.21"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.3
+      },
+      "confidence": "low",
+      "summary": "Marching through the Tigris plain the square jams at bridges and narrows; the generals form six companies of a hundred to clear the wings and fill the gaps.",
+      "location_note": "During the four stages through the plain of the Tigris after the day of rest, between the first stage beyond Mespila and the hills of the fifth stage; no single point is given."
+    },
+    {
+      "n": "III.14",
+      "id": "fight-on-the-hillocks",
+      "title": "The fight on the hillocks below the mountains",
+      "refs": [
+        "3.4.21",
+        "3.4.26"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Leaving the plain over hillocks, the army is shot at from the crests; a party on the ridge frees the road, and the wounded rest three days in the villages.",
+      "location_note": "On the fifth stage from Mespila, where the road leaves the plain over undulating hillocks under a mountain spur, with a palace and villages beyond; about the middle of the stretch before the Carduchian mountains."
+    },
+    {
+      "n": "III.15",
+      "id": "village-stand-and-night-march",
+      "title": "The stand in the village and the night march",
+      "refs": [
+        "3.4.26",
+        "3.4.34"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.58
+      },
+      "confidence": "medium",
+      "summary": "Burdened with wounded, the army holds a village against Tissaphernes; the Persians, useless at night, camp far off, and the Greeks slip away by a night march.",
+      "location_note": "On the fourth day they descend toward the plain, camp in the first village when Tissaphernes overtakes them, and march on 60 stadia after dark; the enemy is not seen for two days after."
+    },
+    {
+      "n": "III.16",
+      "id": "race-for-the-summit",
+      "title": "The race for the summit and Soteridas' shield",
+      "refs": [
+        "3.4.34",
+        "3.4.39",
+        "3.4.47",
+        "3.5.1"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.72
+      },
+      "confidence": "medium",
+      "summary": "The enemy holds the spur above the descent; Xenophon leads 300 picked men up the peak above it, takes Soteridas' shield when taunted, and wins the top first.",
+      "location_note": "On the fourth day after the night march the enemy holds a narrow spur above the descent into the plain of the Tigris; Xenophon's 300 climb the peak above it; the main body then descends into the plain villages. The last fight before the plain where the Carduchian road is chosen."
+    },
+    {
+      "n": "III.17",
+      "id": "burning-of-the-tigris-villages",
+      "title": "Tissaphernes burns the villages of the plain",
+      "refs": [
+        "3.5.1",
+        "3.5.4"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.75
+      },
+      "confidence": "medium",
+      "summary": "In the Tigris plain the enemy cuts down foragers and fires the villages; Xenophon calls it an admission the land is the Greeks'; Cheirisophus would burn too.",
+      "location_note": "In the rich plain of the Tigris below the spur, the afternoon of the summit race, where the main body camps in a village full of supplies."
+    },
+    {
+      "n": "III.18",
+      "id": "rhodian-skin-bridge",
+      "title": "The Rhodian's bridge of inflated skins",
+      "refs": [
+        "3.5.4",
+        "3.5.12"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.75
+      },
+      "confidence": "medium",
+      "summary": "Hemmed between mountains and a river too deep to sound, a Rhodian offers to bridge it with 2000 inflated skins for a talent; refused, cavalry hold the far bank.",
+      "location_note": "In the same villages of the Tigris plain, hemmed between high mountains and a river too deep to sound with spears; the generals meet there after the burning."
+    },
+    {
+      "n": "III.19",
+      "id": "council-of-the-four-roads",
+      "title": "The prisoners questioned and the Carduchian road chosen",
+      "refs": [
+        "3.5.12",
+        "3.5.17"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.7
+      },
+      "confidence": "medium",
+      "summary": "In the unburnt villages the generals quiz prisoners: roads to Babylon, Susa, Lydia, or north to the Carduchians who beat a royal army; they choose the hills.",
+      "location_note": "The next day the army retraces a day's march toward Babylon to the unburnt villages, burning those it leaves; there the prisoners are questioned and the decision taken; the night march into the mountains follows (4.1). One day short of the plain villages, before the Carduchi marker at 0.81."
+    },
+    {
+      "n": "IV.1",
+      "id": "carduchia-night-ascent",
+      "title": "Night ascent into the Carduchian mountains",
+      "refs": [
+        "4.1.1",
+        "4.1.6",
+        "4.1.13"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.82
+      },
+      "confidence": "low",
+      "summary": "The valley crossed in the last watch and the pass taken unseen; the Carduchians flee, then strike the rearmost at dusk; at dawn baggage and captives are shed.",
+      "location_note": "The valley is crossed in the last watch and the summit reached at daybreak, the first Carduchian villages lying in the hollows beyond (4.1.1-6); on this leg that is the start of the seven mountain days after the five stages of the Tigris plain, about the fifth of twelve stathmoi, and the next morning's decision to shed the baggage and the captives is taken at the same villages (4.1.6-13). Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+    },
+    {
+      "n": "IV.2",
+      "id": "carduchia-storm-day-prisoners",
+      "title": "The storm day: two men lost and a guide extracted",
+      "refs": [
+        "4.1.13",
+        "4.1.19"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.85
+      },
+      "confidence": "low",
+      "summary": "Fighting on in a storm, the army loses Cleonymus and Basias; Xenophon rebukes Cheirisophus at the halt; one prisoner is killed, the other reveals a road.",
+      "location_note": "The second marching day in the mountains, in a storm, with the enemy at every narrow place; at the halt Xenophon reproaches Cheirisophus and the two prisoners are questioned (4.1.13-19). One day beyond the first villages, so a little past the midpoint of the leg's twelve stathmoi. Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+    },
+    {
+      "n": "IV.3",
+      "id": "carduchia-col-stormed-by-night",
+      "title": "The col taken by night; Xenophon's shield on the ridges",
+      "refs": [
+        "4.1.19",
+        "4.1.27",
+        "4.2.1",
+        "4.2.6",
+        "4.2.13",
+        "4.2.20"
+      ],
+      "at": {
+        "leg": 39,
+        "fraction": 0.88
+      },
+      "confidence": "low",
+      "summary": "Volunteers circle by the prisoner's road and take the height at dawn; the rearguard storms three crests, loses one, and Eurylochus shields Xenophon.",
+      "location_note": "The volunteers leave in the late afternoon by the prisoner's roundabout road and take the height at dawn while the rearguard feints at the visible pass under rolling boulders (4.1.27-4.2.6); the third day in the mountains, one day beyond the storm-day halt. Fraction set along the drawn line of data/route.json (Wave 10 merge): the Carduchi marker stands at 0.81 of this leg, so the mountain days fall after it, and after the Tigris-plain episodes of Book 3 on the same leg (0.08 to 0.75)."
+    },
+    {
+      "n": "IV.4",
+      "id": "carduchian-archers-leapfrog",
+      "title": "The last days in Carduchia: leapfrog and the great bows",
+      "refs": [
+        "4.2.20",
+        "4.2.28"
+      ],
+      "at": {
+        "region": "carduchia"
+      },
+      "confidence": "low",
+      "summary": "Without a guide, every defile is barricaded and van and rear relieve each other in turn; Carduchian bows drawn with the foot pierce shield and cuirass.",
+      "location_note": "After the villages with the wine cisterns the march goes on without a guide and the enemy blocks every narrow place, Xenophon and Cheirisophus relieving each other in turn (4.2.20-28); the text gives no stage for these days, only the seven-day total of 4.3.1, so the region is the honest location."
+    },
+    {
+      "n": "IV.5",
+      "id": "centrites-crossing",
+      "title": "The crossing of the Centrites",
+      "refs": [
+        "4.3.1",
+        "4.3.6",
+        "4.3.10",
+        "4.3.17",
+        "4.3.24",
+        "4.3.30"
+      ],
+      "at": {
+        "place": "centrites_river"
+      },
+      "confidence": "high",
+      "summary": "Hemmed in between Armenian horse and the Carduchians, Xenophon dreams his fetters fall; two youths find a ford; Cheirisophus crosses as Xenophon feints.",
+      "location_note": "The frontier river between Carduchia and Armenia, six or seven furlongs from the mountains, reached after the seven days of fighting (4.3.1); the first attempt fails breast-deep (4.3.6), the army moves four furlongs along the bank to the ford (4.3.10-17), Cheirisophus crosses to the paean while Xenophon feints and then runs the rearguard's double-back against the Carduchians (4.3.17-30)."
+    },
+    {
+      "n": "IV.6",
+      "id": "tigris-sources-passed",
+      "title": "Past the sources of the Tigris",
+      "refs": [
+        "4.4.1"
+      ],
+      "at": {
+        "leg": 40,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Two stages beyond the palace village the army passes the headwaters of the Tigris, the river it could not cross below, and turns towards the Teleboas.",
+      "location_note": "Two stages, ten parasangs, beyond the village with the satrap's palace (itself five parasangs from the ford) the army passes the Tigris' sources, then marches three stages of fifteen parasangs to the Teleboas: fifteen of the leg's thirty parasangs, which source being unknown (the leg's own note)."
+    },
+    {
+      "n": "IV.7",
+      "id": "tiribazus-treaty",
+      "title": "The treaty with Tiribazus",
+      "refs": [
+        "4.4.1",
+        "4.4.5"
+      ],
+      "at": {
+        "place": "teleboas_river"
+      },
+      "confidence": "high",
+      "summary": "Tiribazus, who alone may mount the king on his horse, rides up at the Teleboas and makes a treaty: no harm, no burning of houses, provisions only.",
+      "location_note": "At the Teleboas, in Western Armenia, Tiribazus the king's friend rides up with cavalry, asks a parley and gets a treaty: no injury to the Greeks if they do not burn his houses and take only the provisions they need (4.4.1-5)."
+    },
+    {
+      "n": "IV.8",
+      "id": "first-snow-xenophon-splits-wood",
+      "title": "The first snow and Xenophon splitting wood",
+      "refs": [
+        "4.4.5",
+        "4.4.12"
+      ],
+      "at": {
+        "leg": 41,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "At a palace amid villages the first snow falls; camped in the open for fear of Tiribazus, the men lie buried asleep until Xenophon rises to split wood.",
+      "location_note": "Three stages, fifteen parasangs, beyond the Teleboas with Tiribazus following a mile behind, at a palace ringed by villages full of supplies: the first snowfall, the billeting, the alarm of watchfires, the reunion in the open and the night the snow buried the sleeping men (4.4.5-12); half the leg's thirty parasangs."
+    },
+    {
+      "n": "IV.9",
+      "id": "tiribazus-camp-and-the-pass",
+      "title": "Tiribazus' camp taken and the high pass crossed",
+      "refs": [
+        "4.4.12",
+        "4.4.19",
+        "4.5.1"
+      ],
+      "at": {
+        "leg": 41,
+        "fraction": 0.55
+      },
+      "confidence": "low",
+      "summary": "A captured Persian betrays Tiribazus' plan for the pass; his hill camp is rushed and his tent, couches and bakers taken; next day the pass is crossed in snow.",
+      "location_note": "From the palace villages Democrates' night patrol brings back a Persian who betrays Tiribazus' plan to hold the pass; the army marches into the hills, rushes the camp and returns the same day (4.4.12-19), and next day crosses the high pass in deep snow (4.5.1). The camp lay within a day's sortie of the villages at the leg's midpoint, the pass just beyond them."
+    },
+    {
+      "n": "IV.10",
+      "id": "euphrates-waded-near-sources",
+      "title": "The Euphrates waded near its sources",
+      "refs": [
+        "4.5.1"
+      ],
+      "at": {
+        "place": "euphrates_sources"
+      },
+      "confidence": "high",
+      "summary": "Three desert stages beyond the high pass the army wades the Euphrates waist-deep, told its sources are near: the river forded at Thapsacus, crossed again.",
+      "location_note": "The day after the high pass is crossed, three desert stages (fifteen parasangs) bring the army to the Euphrates, forded waist-deep, its sources said to lie not far off (4.5.1). The stage euphrates_sources (51) is this crossing: its one mention, 'Forded navel-deep, 3 stages / 15 parasangs on', and leg 41's figure from 4.5.1 both end there. The point's own coord_confidence is low (Murat headwaters). Dakyns' paragraph carries only mark 1 before mark 5 in the next paragraph, so the crossing (Greek 4.5.2) is cited 4.5.1, the mark in force."
+    },
+    {
+      "n": "IV.11",
+      "id": "boreas-and-the-night-of-fires",
+      "title": "The north wind, the sacrifice to Boreas and the night of fires",
+      "refs": [
+        "4.5.1",
+        "4.5.5"
+      ],
+      "at": {
+        "place": "armenian_snow_plain"
+      },
+      "confidence": "medium",
+      "summary": "Marching into the north wind a seer appeases Boreas; thirty men die in six feet of snow; fires burn all night and latecomers barter food for a place by them.",
+      "location_note": "The last of three stages over flat country in deep snow beyond the Euphrates, into the north wind, where a seer has Boreas appeased and thirty men die in six feet of snow; at that halting place the whole night goes in kindling fires and bartering food for a place at them (4.5.1-5). The dataset's snow-plain stage is the end of these three stages."
+    },
+    {
+      "n": "IV.12",
+      "id": "bulimia-in-the-snow",
+      "title": "Bulimia on the snow march",
+      "refs": [
+        "4.5.5"
+      ],
+      "at": {
+        "leg": 43,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Men drop in the snow with hunger-faintness; told what it is, Xenophon commandeers food from the baggage train and the sufferers get up and march at a mouthful.",
+      "location_note": "The whole of the next day's march over snow after the night of fires, men dropping with hunger-faintness and Xenophon feeding them from the baggage train (4.5.5); the one-stage leg to the village Cheirisophus reaches at dusk, so around its middle."
+    },
+    {
+      "n": "IV.13",
+      "id": "village-of-the-water-carriers",
+      "title": "Cheirisophus reaches the village at dusk",
+      "refs": [
+        "4.5.5"
+      ],
+      "at": {
+        "place": "armenian_villages"
+      },
+      "confidence": "medium",
+      "summary": "At dusk Cheirisophus meets women at a village fountain, passes as the king's men and gets his troops inside; those behind sleep out fireless and some die.",
+      "location_note": "At dusk Cheirisophus surprises women fetching water at the fountain outside a stockaded village, the interpreters claiming to be from the king to the satrap, and quarters there; the rest spend the night out without food or fire and some die (4.5.5). The village is the first of the cluster the army then billets in (4.5.19), the dataset's stage."
+    },
+    {
+      "n": "IV.14",
+      "id": "hot-spring-and-the-frostbitten",
+      "title": "Snow-blindness, frostbite and the men at the hot spring",
+      "refs": [
+        "4.5.5",
+        "4.5.12",
+        "4.5.19"
+      ],
+      "at": {
+        "leg": 43,
+        "fraction": 0.8
+      },
+      "confidence": "medium",
+      "summary": "Snow-blind and frostbitten men fall out; a party at a steaming spring will not move; the rearguard scatters the pursuers; the army beds down in the snow.",
+      "location_note": "The rearguard's dusk on the same day: the snow-blind and frostbitten left in the track, the party sitting by a steaming spring in a bare patch who refuse to go on, the rearguard's sudden rush that drives the pursuers into the dell, and the night in the open with the army strung out ahead (4.5.12-19). Under twenty furlongs short of Cheirisophus' village, so near the leg's end."
+    },
+    {
+      "n": "IV.15",
+      "id": "underground-villages",
+      "title": "The underground villages and the barley wine",
+      "refs": [
+        "4.5.19",
+        "4.5.26",
+        "4.5.33",
+        "4.6.1"
+      ],
+      "at": {
+        "place": "armenian_villages"
+      },
+      "confidence": "medium",
+      "summary": "Polycrates seizes a village with the king's colts and an eight-day bride; houses dug underground, barley wine drunk through reeds, a week of feasting.",
+      "location_note": "The villages the regiments draw lots for after the two divisions reunite: Polycrates seizes Xenophon's with its headman, seventeen colts reared as tribute and an eight-day bride; the houses are entered by a well-like opening and a ladder, with the livestock inside and barley wine sucked through reeds (4.5.19-26). The dataset's stage exists for these villages; the text names none."
+    },
+    {
+      "n": "IV.16",
+      "id": "headman-guide-struck-and-gone",
+      "title": "The headman guide struck and lost",
+      "refs": [
+        "4.6.1",
+        "4.6.2"
+      ],
+      "at": {
+        "leg": 44,
+        "fraction": 0.3
+      },
+      "confidence": "medium",
+      "summary": "Three stages out, Cheirisophus strikes the headman for finding no villages and leaves him unbound; he flees in the night, leaving his son with Episthenes.",
+      "location_note": "At the third stage from the villages Cheirisophus strikes the guide for finding no villages, forgets to bind him, and he runs off in the night leaving his son with Episthenes (4.6.2); the third of the leg's ten stages."
+    },
+    {
+      "n": "IV.17",
+      "id": "phasis-pass-stolen-by-night",
+      "title": "The pass beyond the Phasis stolen by night",
+      "refs": [
+        "4.6.2",
+        "4.6.11",
+        "4.6.17",
+        "4.6.25"
+      ],
+      "at": {
+        "leg": 45,
+        "fraction": 0.11
+      },
+      "confidence": "medium",
+      "summary": "Chalybes, Taochi and Phasiani hold the pass; after a council joking about Spartan theft, volunteers take the heights by night and the pass falls at dawn.",
+      "location_note": "Two stages, ten parasangs, beyond the Phasis, at the pass down into the plain held by Chalybes, Taochi and Phasiani (4.6.2): the council with its banter on Spartan thieving and Athenian embezzlement, the mountain seized by night by Aristonymus and Nicomachus, the pass won at dawn and a trophy set on the summit (4.6.11-25); ten of the leg's ninety parasangs."
+    },
+    {
+      "n": "IV.18",
+      "id": "taochian-stronghold",
+      "title": "The Taochian stronghold on the crag",
+      "refs": [
+        "4.7.1",
+        "4.7.6",
+        "4.7.13"
+      ],
+      "at": {
+        "leg": 45,
+        "fraction": 0.44
+      },
+      "confidence": "medium",
+      "summary": "Short of food the army storms a crag fort ringed by a river; Callimachus baits the stone-throwers, captains race in, and the Taochians leap with their children.",
+      "location_note": "Five stages, thirty parasangs, into the Taochi, the fort ringed by a river with its single approach under a stone-throwing crag; Callimachus' trick draws the stones, the rival captains race in, and the defenders throw their children and themselves from the cliff (4.7.1-13); the Chalybes stretch is counted from this place, so forty of the leg's ninety parasangs."
+    },
+    {
+      "n": "IV.19",
+      "id": "chalybes-head-takers",
+      "title": "Seven days through the Chalybes",
+      "refs": [
+        "4.7.13"
+      ],
+      "at": {
+        "region": "chalybes"
+      },
+      "confidence": "low",
+      "summary": "The bravest foe met: linen corselets, fifteen-cubit spears, the heads of the slain carried singing and dancing; seven days harried, living on Taochian herds.",
+      "location_note": "Seven stages, fifty parasangs, from the Taochian fort to the Harpasus, the Chalybes fighting at close quarters and following the column the whole way, living in forts the Greeks cannot take (4.7.13); no stage within, so the region is the location."
+    },
+    {
+      "n": "IV.20",
+      "id": "gymnias-guide",
+      "title": "The guide from Gymnias and his promise of the sea",
+      "refs": [
+        "4.7.19"
+      ],
+      "at": {
+        "place": "gymnias"
+      },
+      "confidence": "high",
+      "summary": "The governor of Gymnias lends a guide who stakes his life on showing them the sea within five days, and leads them through a district he wants burned.",
+      "location_note": "At Gymnias the governor sends a guide who promises the sea within five days on pain of death and leads the army through a district hostile to his own (4.7.19)."
+    },
+    {
+      "n": "IV.21",
+      "id": "hostile-land-burned-below-theches",
+      "title": "The hostile district burned on the way to Theches",
+      "refs": [
+        "4.7.19"
+      ],
+      "at": {
+        "leg": 47,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Egged on by the guide, the army burns and harries the district behind it; the rearguard ambushes the pursuing inhabitants and takes shaggy ox-hide shields.",
+      "location_note": "Between Gymnias and the mountain the guide urges burning and harrying, the country is all aflame behind the column on the fifth day, and the rearguard's ambush takes prisoners and twenty ox-hide shields (4.7.19); somewhere along the five days, nothing fixes where."
+    },
+    {
+      "n": "IV.22",
+      "id": "theches-the-sea",
+      "title": "Theches: the sea sighted and the cairn",
+      "refs": [
+        "4.7.19",
+        "4.7.24"
+      ],
+      "at": {
+        "place": "theches"
+      },
+      "confidence": "high",
+      "summary": "The shout spreads back till the rearguard hears the cry of the sea; generals weep and embrace, a cairn is heaped with skins and shields, the guide rewarded.",
+      "location_note": "On the fifth day from Gymnias the van tops the mountain named Theches and sees the sea; Xenophon rides up from the rearguard to the shout, the army embraces in tears, a cairn is heaped with skins, staves and shields, and the guide is sent off with gifts (4.7.19-24). The mountain is named, though its identification is disputed (the stage's own note)."
+    },
+    {
+      "n": "IV.23",
+      "id": "macrones-pledges",
+      "title": "The Macrones' pledges at the frontier river",
+      "refs": [
+        "4.8.1",
+        "4.8.5"
+      ],
+      "at": {
+        "leg": 48,
+        "fraction": 0.12
+      },
+      "confidence": "medium",
+      "summary": "At the frontier river a peltast once a slave at Athens knows the language; lances are exchanged as pledges and the Macrones cut a road and escort the army.",
+      "location_note": "On the first day from Theches the army reaches the river dividing the Macrones from the Scythini, with another river to cross on the left and the Macrones drawn up opposite; a peltast once a slave at Athens interprets, lances are exchanged as pledges, and the Macrones cut a road and escort the army three days to the Colchian border (4.8.1-5); one of the leg's eight stathmoi."
+    },
+    {
+      "n": "IV.24",
+      "id": "colchian-mountain-columns",
+      "title": "The Colchians' mountain carried in columns",
+      "refs": [
+        "4.8.5",
+        "4.8.11",
+        "4.8.16"
+      ],
+      "at": {
+        "leg": 48,
+        "fraction": 0.75
+      },
+      "confidence": "medium",
+      "summary": "The Colchians line a mountain at their border; eighty companies advance in columns with gaps, the enemy line pulls apart, Aeschines' peltasts top it first.",
+      "location_note": "At the Colchian border, after the three days' escort, the Colchians stand on an accessible mountain chain; Xenophon argues for columns by companies, eighty companies form with the peltasts in three divisions, and Aeschines' light troops top the summit first, the villages beyond full of supplies (4.8.5-16). Two stages, seven parasangs, short of Trapezus, so six of the leg's eight stathmoi."
+    },
+    {
+      "n": "IV.25",
+      "id": "mad-honey",
+      "title": "The mad honey",
+      "refs": [
+        "4.8.16"
+      ],
+      "at": {
+        "leg": 48,
+        "fraction": 0.78
+      },
+      "confidence": "medium",
+      "summary": "Beyond the mountain the soldiers eat honeycomb and go off their heads, vomiting and unable to stand, hundreds down as after a rout; none die, all recover.",
+      "location_note": "In the villages the army quarters in after the Colchian mountain, two stages and seven parasangs before Trapezus (4.8.16-22): the beehives, the honey that sends the soldiers off their heads, hundreds lying as after a defeat, recovery by the third or fourth day. In this edition's marginal numbering the passage falls under the 16 mark; the standard sectioning has it at 4.8.20-21."
+    },
+    {
+      "n": "IV.26",
+      "id": "trapezus-sacrifice-and-games",
+      "title": "The vowed sacrifices and the games at Trapezus",
+      "refs": [
+        "4.8.22",
+        "4.8.27"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "high",
+      "summary": "Thirty days above the city: vowed sacrifices to Zeus the Saviour and Heracles, then games on the scrubby hillside, riders tumbling down the slope to the sea.",
+      "location_note": "During the thirty days in the Colchian villages above Trapezus the vowed thank-offerings to Zeus the Saviour and Heracles are made and games held on the hillside under Dracontius the Spartan, with a horse race down the slope to the sea and back (4.8.22-27)."
+    },
+    {
+      "n": "V.1",
+      "id": "trapezus-council-sea-vote",
+      "title": "Council at Trapezus: the vote to go home by sea",
+      "refs": [
+        "5.1.1",
+        "5.1.4",
+        "5.1.10"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "high",
+      "summary": "Antileon is weary of marching and wants to sail home like Odysseus; all agree, Cheirisophus goes to Anaxibius for ships, Xenophon organises the wait.",
+      "location_note": "Held after the vowed sacrifice at Trapezus, with the sea before the army; Cheirisophus sails from there and the measures for the wait apply to the camp at the city."
+    },
+    {
+      "n": "V.2",
+      "id": "pontic-coast-road",
+      "title": "The coast cities made to build a road",
+      "refs": [
+        "5.1.10",
+        "5.3.1"
+      ],
+      "at": {
+        "leg": 49,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "The soldiers shout down any talk of marching, but Xenophon gets the Greek coast cities to repair the roads anyway; the army later marches to Cerasus on them.",
+      "location_note": "The seaboard cities are told to repair the impassable roads so the army will be gone the sooner, and the army marches from Trapezus to Cerasus on the finished road; it spans that leg."
+    },
+    {
+      "n": "V.3",
+      "id": "dexippus-absconds",
+      "title": "Dexippus absconds with the Trapezuntine galley",
+      "refs": [
+        "5.1.10"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "high",
+      "summary": "Given the fifty-oared galley to collect ships, the Laconian Dexippus sails off with it out of the Black Sea; he is later put to death at Seuthes's court.",
+      "location_note": "The fifty-oared galley is lent by the Trapezuntines and Dexippus slips away with it from the roadstead there."
+    },
+    {
+      "n": "V.4",
+      "id": "trapezus-merchantmen-impounded",
+      "title": "Passing merchantmen impounded at Trapezus",
+      "refs": [
+        "5.1.10",
+        "5.1.16",
+        "5.8.1"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "high",
+      "summary": "With a thirty-oared galley got at Trapezus, Polycrates brings every passing ship he can into port; cargoes are landed under guard, the ships used as transports.",
+      "location_note": "Xenophon proposes it in the assembly at Trapezus (5.1.10: borrow war-ships from the Trapezuntines, bring the passing ships into port, unship their rudders, feed their crews from a common fund). The thirty-oared galley is got there, and Polycrates brings into harbour to the camp every vessel he can take, landing the freights under guard (5.1.16). The camp is the one at Trapezus, so the place is certain. The sequel at 5.8.1, Philesius and Xanthicles fined twenty minae for a deficiency in the cargoes they were guarding, happens at Cotyora and is cited here only as the consequence; cotyora-trials keeps it."
+    },
+    {
+      "n": "V.5",
+      "id": "trapezus-forays-cleanetus",
+      "title": "Forays from Trapezus; Cleanetus killed",
+      "refs": [
+        "5.1.16",
+        "5.2.1"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "medium",
+      "summary": "Foraging parties from Trapezus win or lose by turns; the captain Cleanetus leads two companies against a strong position and dies there with many of his men.",
+      "location_note": "Foraging parties go out from the camp at Trapezus against the hostile country round it; the strong place where Cleanetus fell is unnamed, within a day's going and return of the city."
+    },
+    {
+      "n": "V.6",
+      "id": "drilae-stronghold-burnt",
+      "title": "Expedition against the Drilae: the stronghold stormed and burnt",
+      "refs": [
+        "5.2.1",
+        "5.2.5",
+        "5.2.12",
+        "5.2.19",
+        "5.2.27"
+      ],
+      "at": {
+        "region": "drilae"
+      },
+      "confidence": "low",
+      "summary": "The hill-town of the Drilae is stormed but its citadel holds; a chance fire covers the escape; next day Mysus feigns an ambush so the army can descend.",
+      "location_note": "Xenophon leads half the army with Trapezuntine guides up into the mountain fastnesses of the Drilae inland of Trapezus and back; the metropolis with its ravine, trench and stockade is unnamed, and the dataset argues a 25 km disc."
+    },
+    {
+      "n": "V.7",
+      "id": "trapezus-embarkation",
+      "title": "The sick, the old, the women and children sent by sea",
+      "refs": [
+        "5.3.1"
+      ],
+      "at": {
+        "place": "trapezus"
+      },
+      "confidence": "high",
+      "summary": "Cheirisophus has not returned and food is gone; the sick, the over-forties, women, children and baggage go by ship under two generals, the rest march.",
+      "location_note": "The embarkation is at Trapezus, where the army has waited for Cheirisophus and from which the land column starts for Cerasus."
+    },
+    {
+      "n": "V.8",
+      "id": "cerasus-review-and-tithe",
+      "title": "Review at Cerasus: 8,600 men; the tithe for Apollo and Artemis",
+      "refs": [
+        "5.3.1",
+        "5.3.3"
+      ],
+      "at": {
+        "place": "cerasus"
+      },
+      "confidence": "high",
+      "summary": "At Cerasus the men under arms are counted at 8,600, the rest lost to enemy, snow or disease; the spoil is divided and a tenth set aside for Apollo and Artemis.",
+      "location_note": "During the ten-day halt at Cerasus, named in the text, the troops are counted and the money from the captives divided."
+    },
+    {
+      "n": "V.9",
+      "id": "delphi-dedication",
+      "title": "Xenophon's offering at Delphi",
+      "refs": [
+        "5.3.3"
+      ],
+      "at": {
+        "place": "delphi"
+      },
+      "confidence": "high",
+      "summary": "From his share of the tithe Xenophon dedicates an offering to Apollo in the Athenian treasury at Delphi, bearing his own name and Proxenus's.",
+      "location_note": "A digression: the offering is made in the treasury of the Athenians at Delphi, named in the text; not on the march."
+    },
+    {
+      "n": "V.10",
+      "id": "scillus-estate",
+      "title": "The estate and temple of Artemis at Scillus",
+      "refs": [
+        "5.3.3",
+        "5.3.7",
+        "5.3.13"
+      ],
+      "at": {
+        "place": "scillus"
+      },
+      "confidence": "high",
+      "summary": "In exile at Scillus, Xenophon buys land with the tithe, builds a small copy of the Ephesian temple by its own Selinus river, and holds a yearly festival.",
+      "location_note": "A digression on Xenophon's later life: Artemis's share is left with Megabyzus at Ephesus, returned at Olympia, and spent on the estate at Scillus, all named; not on the march."
+    },
+    {
+      "n": "V.11",
+      "id": "mossynoeci-canoes-war-array",
+      "title": "The Mossynoecian allies: three hundred canoes and the war array",
+      "refs": [
+        "5.4.1",
+        "5.4.10"
+      ],
+      "at": {
+        "leg": 50,
+        "fraction": 0.1
+      },
+      "confidence": "medium",
+      "summary": "Refused passage, the Greeks ally with the far Mossynoeci, who come in 300 dugouts and advance singing in rows with ivy-leaf shields and iron axes.",
+      "location_note": "The allies arrive by sea at the frontier camp the day after the alliance is sworn."
+    },
+    {
+      "n": "V.12",
+      "id": "mossynoeci-capital-king-burnt",
+      "title": "The Mossynoecian capital stormed; the king burnt in his tower",
+      "refs": [
+        "5.4.10",
+        "5.4.16",
+        "5.4.23"
+      ],
+      "at": {
+        "leg": 50,
+        "fraction": 0.15
+      },
+      "confidence": "medium",
+      "summary": "Greeks who join a rash assault flee and their heads are flaunted; two days later the capital falls, its king burns in his tower; pickled dolphin in the stores.",
+      "location_note": "Two days later the army marches in column from the frontier position to the capital and its citadel; no distance is given, so it lies early in the leg."
+    },
+    {
+      "n": "V.13",
+      "id": "mossynoeci-customs",
+      "title": "The Mossynoecian customs: fattened tattooed children, coupling in public",
+      "refs": [
+        "5.4.30"
+      ],
+      "at": {
+        "region": "mossynoeci"
+      },
+      "confidence": "medium",
+      "summary": "Towns within shouting distance across ravines; friendly folk show off plump children fattened on chestnuts, tattooed with flowers; men court the women openly.",
+      "location_note": "Observed through the eight stages across the Mossynoecian country, whose towns lie about ten miles apart; the dataset's extent is the coast corridor from Cerasus toward Cotyora."
+    },
+    {
+      "n": "V.14",
+      "id": "pontic-chalybes-ironworkers",
+      "title": "The Pontic Chalybes, iron miners and smiths",
+      "refs": [
+        "5.5.1"
+      ],
+      "at": {
+        "leg": 50,
+        "fraction": 0.8
+      },
+      "confidence": "medium",
+      "summary": "After eight stages the army reaches a second Chalybes, a small people under the Mossynoeci who live by mining and working iron.",
+      "location_note": "Reached after eight of the leg's ten stages, before the Tibareni and the two days to Cotyora; the dataset's chalybes entry (stage 57) stands in the Armenian highlands and is the other people."
+    },
+    {
+      "n": "V.15",
+      "id": "tibareni-omens-forbid-war",
+      "title": "The Tibareni spared: the omens refuse war",
+      "refs": [
+        "5.5.1",
+        "5.5.2"
+      ],
+      "at": {
+        "region": "tibareni"
+      },
+      "confidence": "medium",
+      "summary": "The generals covet the Tibareni's weak shore forts and refuse their gifts, but repeated sacrifices come out against war; the gifts are taken, the land passed.",
+      "location_note": "In the Tibareni's flatter country with its shore forts, the last two days before Cotyora; the dataset's extent is the coast about Cotyora."
+    },
+    {
+      "n": "V.16",
+      "id": "cotyora-halt-games",
+      "title": "Forty-five days at Cotyora: sacrifices, processions, games",
+      "refs": [
+        "5.5.2"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "The army halts 45 days at Cotyora with sacrifices, processions by tribe and athletic games, living off Paphlagonia and the farms as the city shuts its gates.",
+      "location_note": "The halt is at Cotyora, named, with the camp outside the city that shuts its gates."
+    },
+    {
+      "n": "V.17",
+      "id": "cotyora-march-tally",
+      "title": "The tally of the march from Cunaxa to Cotyora",
+      "refs": [
+        "5.5.2"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "A note in the manuscripts sums the land journey from the battlefield near Babylon to Cotyora: 122 stages, 620 parasangs, 18,000 stades, eight months.",
+      "location_note": "The manuscripts' summary stands at the arrival at Cotyora; Dakyns prints it as footnote 1 to the passage."
+    },
+    {
+      "n": "V.18",
+      "id": "cotyora-sinopean-embassy",
+      "title": "The Sinopean embassy: protest, advice and the vote to sail",
+      "refs": [
+        "5.5.2",
+        "5.5.10",
+        "5.5.18",
+        "5.5.24",
+        "5.6.1",
+        "5.6.4",
+        "5.6.9"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "Sinope's envoys protest the seizure of Cotyorite houses; Xenophon answers them; next day Hecatonymus calls Paphlagonia impassable and the army votes to sail.",
+      "location_note": "The ambassadors from Sinope come to the camp at Cotyora and speak there."
+    },
+    {
+      "n": "V.19",
+      "id": "xenophon-colony-dream",
+      "title": "Xenophon's dream of a colony on the Black Sea",
+      "refs": [
+        "5.6.9",
+        "5.6.15",
+        "5.6.20",
+        "5.6.25",
+        "5.6.30"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "Xenophon thinks of founding a city on the Pontus; Silanus spreads it, Timasion and Thorax take traders' money to promise pay, and Xenophon drops the plan.",
+      "location_note": "Conceived, leaked and debated at Cotyora during the long halt."
+    },
+    {
+      "n": "V.20",
+      "id": "phasis-scheme-sun-and-wind",
+      "title": "The Phasis scheme; Xenophon's argument from the sun and the north wind",
+      "refs": [
+        "5.6.30",
+        "5.6.36",
+        "5.7.1",
+        "5.7.6"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "The generals propose sailing east to seize the Phasis; Neon blames Xenophon; forestalling a riot, he asks how anyone could sail them east against sun and wind.",
+      "location_note": "The generals' plan, Neon's rumour and the assembly all belong to the camp at Cotyora; the Phasis itself is only the proposed destination."
+    },
+    {
+      "n": "V.21",
+      "id": "cerasus-heralds-stoned",
+      "title": "Clearetus's raid and the envoys stoned at Cerasus",
+      "refs": [
+        "5.7.1",
+        "5.7.11",
+        "5.7.17",
+        "5.7.24",
+        "5.7.30"
+      ],
+      "at": {
+        "place": "cerasus"
+      },
+      "confidence": "high",
+      "summary": "Clearetus steals out to sack a friendly hill place and dies there; when three of its elders come to Cerasus to offer burial, survivors of the raid stone them.",
+      "location_note": "The elders come to Cerasus after the army has left and are stoned by the Greeks still there waiting to embark."
+    },
+    {
+      "n": "V.22",
+      "id": "zelarchus-riot-and-purification",
+      "title": "The riot against the market clerks; the army purified",
+      "refs": [
+        "5.7.1",
+        "5.7.17",
+        "5.7.24",
+        "5.7.30"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "low",
+      "summary": "A cry against the market clerks sets a mob stoning; Zelarchus sails off, Cerasuntine visitors leap into the sea, some drown; trials and a purification follow.",
+      "location_note": "The text names no place for the riot. The men of Cerasus 'came to us' after the elders were stoned at Cerasus (5.7.17). The stoning came some time after the army left Cerasus on foot, while some of the sea party were still in port there, so the army may still have been among the Mossynoeci. The generals sat 'outside the camp', the Cerasuntines fled to their vessels and into the sea, and Zelarchus made for the sea and sailed off (5.7.17, 5.7.24): the camp was on the shore, and it could be any coastal halt on the ten stages from Cerasus to Cotyora. Cotyora is where Xenophon tells the story, where the elders' plan to 'sail here' would point if read literally, and where the assembly resolves on trials and the purification (5.7.30). The point is placed there, but only the purification is surely at Cotyora; the riot itself is the uncertain part."
+    },
+    {
+      "n": "V.23",
+      "id": "cotyora-trials",
+      "title": "The trials at Cotyora: generals fined, Xenophon tried for striking men",
+      "refs": [
+        "5.8.1",
+        "5.8.5",
+        "5.8.13",
+        "5.8.21"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "Philesius, Xanthicles and Sophaenetus are fined; Xenophon, charged with assault, recalls the men he struck to keep them moving in the snow; the court relents.",
+      "location_note": "The judicial review of the generals follows the assembly at Cotyora; Boiscus's robberies are of Cotyorites."
+    },
+    {
+      "n": "V.24",
+      "id": "man-nearly-buried-alive",
+      "title": "The sick man nearly buried alive in the snow",
+      "refs": [
+        "5.8.1",
+        "5.8.5"
+      ],
+      "at": {
+        "leg": 43,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "A mule-driver told to carry a collapsed soldier starts to bury him; the man's leg twitches; Xenophon strikes the driver, who still refuses to carry him.",
+      "location_note": "Recalled at the trial: deep snow, the enemy close behind, the rearguard coming up, which fits the march of 4.5 between the snow plain and the villages (or the leg before it); no place is named."
+    },
+    {
+      "n": "VI.1",
+      "id": "war-dances-paphlagonian-envoys",
+      "title": "The banquet and the war dances for the Paphlagonian envoys",
+      "refs": [
+        "6.1.1",
+        "6.1.6",
+        "6.1.11"
+      ],
+      "at": {
+        "place": "cotyora"
+      },
+      "confidence": "high",
+      "summary": "Corylas's envoys come to treat; at their feast Thracians dance a mock killing, a Mysian with two shields, Arcadians in arms, and a girl dances the Pyrrhic.",
+      "location_note": "The feast for Corylas's envoys is given in the camp at Cotyora, with captured cattle and horn beakers found in the country; the vote on the treaty follows next day before the embarkation."
+    },
+    {
+      "n": "VI.2",
+      "id": "harmene-gifts-cheirisophus-returns",
+      "title": "Sinope's gifts and Cheirisophus's empty-handed return",
+      "refs": [
+        "6.1.11"
+      ],
+      "at": {
+        "place": "harmene"
+      },
+      "confidence": "high",
+      "summary": "Moored at Harmene, the army gets barley and wine from Sinope; Cheirisophus returns with one warship and only Anaxibius's compliments and a promise of pay later.",
+      "location_note": "After a day and a night under sail the fleet moors in the harbour of Harmene near Sinope, and it is there that the Sinopean gifts arrive and Cheirisophus rejoins with a single warship."
+    },
+    {
+      "n": "VI.3",
+      "id": "xenophon-declines-sole-command",
+      "title": "Xenophon declines the sole command; Cheirisophus elected",
+      "refs": [
+        "6.1.17",
+        "6.1.23",
+        "6.1.29",
+        "6.1.33"
+      ],
+      "at": {
+        "place": "harmene"
+      },
+      "confidence": "high",
+      "summary": "The soldiers want one general and press Xenophon; he sacrifices to Zeus the King, the signs forbid, he refuses before the assembly, and Cheirisophus is chosen.",
+      "location_note": "The text sets the five-day halt, the sacrifice to Zeus the King and the assembly at Harmene, and Cheirisophus's first order on election is to sail next day for Heraclea."
+    },
+    {
+      "n": "VI.4",
+      "id": "eagle-omen-ephesus-recalled",
+      "title": "The eagle at Ephesus, recalled",
+      "refs": [
+        "6.1.23"
+      ],
+      "at": {
+        "place": "ephesus"
+      },
+      "confidence": "high",
+      "summary": "Xenophon recalls the eagle that screamed on his right as he left Ephesus for Cyrus, read by a seer as glory with suffering and no gain in money.",
+      "location_note": "A recollection inside the sacrifice at Harmene, not an event of the march: the eagle screamed on his right as Xenophon set out from Ephesus to join Cyrus, and the seer escorting him read it."
+    },
+    {
+      "n": "VI.5",
+      "id": "jasons-beach-river-mouths",
+      "title": "Coasting past Jason's beach and the river mouths",
+      "refs": [
+        "6.2.1"
+      ],
+      "at": {
+        "leg": 53,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Sailing west the fleet is said to sight the beach where the Argo moored and to pass the mouths of the Thermodon, Iris, Halys and Parthenius.",
+      "location_note": "The text places the sight of Jason's beach and the mouths of the Thermodon, Iris, Halys and Parthenius on the two-day voyage from Harmene to Heraclea; Dakyns's note says the first three lie east of Sinope, so the passage is suspected of being misplaced."
+    },
+    {
+      "n": "VI.6",
+      "id": "heracles-cleft-acherusian",
+      "title": "The cleft of Heracles on the Acherusian Chersonese",
+      "refs": [
+        "6.2.1"
+      ],
+      "at": {
+        "place": "acherusian_chersonese"
+      },
+      "confidence": "high",
+      "summary": "The fleet anchors off the headland where Heracles is said to have gone down for Cerberus; a cleft over two stades deep is shown as the mark of his descent.",
+      "location_note": "The fleet anchors off the Acherusian Chersonese by Heraclea, where the mark of Heracles's descent for Cerberus is shown; the Lycus river flows through the plain there."
+    },
+    {
+      "n": "VI.7",
+      "id": "army-splits-three-divisions",
+      "title": "The army splits in three at Heraclea",
+      "refs": [
+        "6.2.1",
+        "6.2.4",
+        "6.2.10",
+        "6.2.16"
+      ],
+      "at": {
+        "place": "heraclea_pontica"
+      },
+      "confidence": "high",
+      "summary": "Heraclea shuts its gates on a demand for money; the Arcadians and Achaeans secede, and three divisions make for Calpe, by sea, along the coast and inland.",
+      "location_note": "The secession is voted in the camp before Heraclea within a week of Cheirisophus's election; Xenophon sacrifices to Heracles the Leader there and the text counts the three divisions before they leave."
+    },
+    {
+      "n": "VI.8",
+      "id": "arcadian-disaster-gorge-knoll",
+      "title": "The Arcadian disaster: the gorge and the siege on the knoll",
+      "refs": [
+        "6.3.1",
+        "6.3.5"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "medium",
+      "summary": "Ten companies raid the villages; rallying Thracians destroy Smicres's company at a gorge, then ring the knoll, wound the Greeks and cut off their water.",
+      "location_note": "The Arcadians land by night at Calpe Haven and strike villages about thirty stades from the sea, the knoll being their agreed rendezvous; so the gorge and the knoll lie some five kilometres inland of the harbour, direction unstated."
+    },
+    {
+      "n": "VI.9",
+      "id": "xenophon-march-to-rescue-fires",
+      "title": "Xenophon's march to the rescue, the country set ablaze",
+      "refs": [
+        "6.3.10",
+        "6.3.17"
+      ],
+      "at": {
+        "leg": 55,
+        "fraction": 0.7
+      },
+      "confidence": "low",
+      "summary": "Learning from old men that the Arcadians are besieged, Xenophon marches to them, firing the country to seem a larger army, and douses his fires at night.",
+      "location_note": "Xenophon's division is inland between the Heracleotid border and Calpe when its cavalry take the old men; it marches toward the knoll firing the country and camps on a hill forty stades from the enemy's fires; its inland route is off the drawn coastal leg and the point only roughly two thirds along."
+    },
+    {
+      "n": "VI.10",
+      "id": "empty-knoll-reunion-calpe",
+      "title": "The empty knoll and the reunion at Calpe",
+      "refs": [
+        "6.3.17",
+        "6.3.23",
+        "6.4.1"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "At dawn only old folk and a few beasts remain on the knoll; Xenophon's men follow the track to Calpe and the divisions embrace, asking about the quenched fires.",
+      "location_note": "At dawn the cavalry find the knoll abandoned; the division follows the Arcadians' track along the road to Calpe, the forces meet at the harbour and bivouac on its beach."
+    },
+    {
+      "n": "VI.11",
+      "id": "calpe-colony-that-never-was",
+      "title": "Calpe Haven: the site for the city that never was",
+      "refs": [
+        "6.4.1",
+        "6.4.3",
+        "6.4.13",
+        "6.6.2"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "Xenophon describes the headland, its spring, timber and fields; the men camp on the beach, suspect a city plan, and traders come to treat Calpe as his city.",
+      "location_note": "The soldiers refuse to camp on the headland at Calpe, later accuse Xenophon of bribing the seer there, and in the end traders and neighbouring tribes treat the place as his new city."
+    },
+    {
+      "n": "VI.12",
+      "id": "burial-of-the-dead-cenotaph",
+      "title": "Burial of the dead and the cenotaph",
+      "refs": [
+        "6.4.9",
+        "6.5.1"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "medium",
+      "summary": "Five days dead, the Arcadians are buried where they fell and a wreathed cenotaph raised for the missing; later more are buried along the road in a common grave.",
+      "location_note": "The first burial is at the villages where the Arcadians fell, thirty stades inland, with the cenotaph raised there; the second, days later, along the road out of the villages a couple of miles from the camp; both inland of Calpe, direction unstated."
+    },
+    {
+      "n": "VI.13",
+      "id": "resolution-never-divide-army",
+      "title": "Never divide the army again: the resolution at Calpe",
+      "refs": [
+        "6.4.9"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "Agasias and Hieronymus gather the army, which decrees death for anyone who proposes splitting it again and puts itself back under its old generals.",
+      "location_note": "The assembly convened by Agasias and Hieronymus meets in the camp at Calpe the day after the burial."
+    },
+    {
+      "n": "VI.14",
+      "id": "death-of-cheirisophus",
+      "title": "The death of Cheirisophus",
+      "refs": [
+        "6.4.9"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "medium",
+      "summary": "The Spartan general, sole commander a week before, dies of fever under treatment; Neon the Asinaean takes his place.",
+      "location_note": "Reported in passing at Calpe: he had already died under treatment for fever and Neon had taken his place; the text does not say where he died, but he had reached Calpe by the coast road."
+    },
+    {
+      "n": "VI.15",
+      "id": "adverse-sacrifices-hunger-calpe",
+      "title": "The adverse sacrifices and the hungry days at Calpe",
+      "refs": [
+        "6.4.9",
+        "6.4.13",
+        "6.4.22"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "Food gone and the seer Silanus fled, sacrifice after sacrifice forbids the march; the men besiege Xenophon's tent; even oxen from a wagon give no better sign.",
+      "location_note": "Day after day in the camp at Calpe the victims forbid the march; the seer Silanus has fled from Heraclea, the men come to Xenophon's tent, and oxen bought from under a wagon are sacrificed when sheep run out."
+    },
+    {
+      "n": "VI.16",
+      "id": "neon-foragers-pharnabazus-cavalry",
+      "title": "Neon's foragers cut down; the night alarm at the camp",
+      "refs": [
+        "6.4.22"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "medium",
+      "summary": "Neon leads two thousand hungry men to villages; Pharnabazus's cavalry kill five hundred; Xenophon brings in the rest, and at sunset Bithynians rush the pickets.",
+      "location_note": "Two thousand men go out under Neon to villages a Heracleot calls close by; the text gives no distance, but the battle fought later at the same villages is some sixty stades from the camp at Calpe."
+    },
+    {
+      "n": "VI.17",
+      "id": "headland-fortified-eagle-arexion",
+      "title": "The headland fortified and Arexion's eagle",
+      "refs": [
+        "6.5.1"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "The army ditches and palisades the headland with three gates; a ship brings food from Heraclea; an eagle at the sacrifice sends the army out.",
+      "location_note": "At dawn the army moves onto the natural stronghold of Calpe, ditches its one landward side and palisades it; the eagle is seen at the sacrifice there before the march out, and Neon's guard follows out of shame."
+    },
+    {
+      "n": "VI.18",
+      "id": "battle-near-calpe-spithridates",
+      "title": "The battle against Spithridates and Rhathines",
+      "refs": [
+        "6.5.1",
+        "6.5.7",
+        "6.5.14",
+        "6.5.22",
+        "6.5.28"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "medium",
+      "summary": "Xenophon argues the army across a wooded gully; with reserve columns behind the line, the Greeks rout the Bithynians and Pharnabazus's horse.",
+      "location_note": "Fought beyond the gully at the villages where Neon's men fell, where the trophy is raised; the army returns to the sea at sunset, about sixty stades to the camp at Calpe."
+    },
+    {
+      "n": "VI.19",
+      "id": "cleander-dexippus-stoning",
+      "title": "Cleander, Dexippus and the stoning",
+      "refs": [
+        "6.6.2",
+        "6.6.9",
+        "6.6.15",
+        "6.6.21",
+        "6.6.28",
+        "6.6.35"
+      ],
+      "at": {
+        "place": "calpe"
+      },
+      "confidence": "high",
+      "summary": "Over captured sheep Dexippus seizes a soldier; Agasias frees him and Dexippus is stoned; Cleander threatens a ban, Agasias surrenders, and Cleander relents.",
+      "location_note": "Cleander's two warships come in to Calpe while the army is in the field; the quarrel over the sheep, the rescue by Agasias and the stoning are in the camp, and Cleander flees to his ships."
+    },
+    {
+      "n": "VI.20",
+      "id": "booty-march-bithynia",
+      "title": "The booty march through Bithynia",
+      "refs": [
+        "6.6.35"
+      ],
+      "at": {
+        "leg": 56,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Finding nothing on the main road, the army turns about for a day and a night of raiding slaves and cattle, then reaches Chrysopolis on the sixth day.",
+      "location_note": "The army keeps the main road, then turns sharp about and marches a day and a night the other way for slaves and cattle before reaching Chrysopolis on the sixth day; the text does not say where on the road the turn came."
+    },
+    {
+      "n": "VI.21",
+      "id": "chrysopolis-sale-of-spoils",
+      "title": "Seven days selling the spoils at Chrysopolis",
+      "refs": [
+        "6.6.35"
+      ],
+      "at": {
+        "place": "chrysopolis"
+      },
+      "confidence": "high",
+      "summary": "Across the strait from Byzantium the army halts seven days turning its captives and cattle into money.",
+      "location_note": "The text names Chrysopolis in Chalcedonia as the halt of seven days where the booty is sold."
+    },
+    {
+      "n": "VII.1",
+      "id": "seuthes-first-overture",
+      "title": "Seuthes' first overture at Chalcedon",
+      "refs": [
+        "7.1.1",
+        "7.2.21"
+      ],
+      "at": {
+        "place": "chalcedon"
+      },
+      "confidence": "high",
+      "summary": "While Pharnabazus presses Anaxibius to ship the army out of Asia, Seuthes' envoy Medosades begs Xenophon to bring it over to him; Xenophon says he is quitting.",
+      "location_note": "Before the crossing Seuthes sends Medosades to Xenophon, and Xenophon later recalls that first message as made at Chalcedon, beside the army's camp at Chrysopolis."
+    },
+    {
+      "n": "VII.2",
+      "id": "byzantium-gates-stormed",
+      "title": "The army breaks into Byzantium; the speech in the Thracian Square",
+      "refs": [
+        "7.1.6",
+        "7.1.13",
+        "7.1.19",
+        "7.1.27",
+        "7.1.33"
+      ],
+      "at": {
+        "place": "byzantium"
+      },
+      "confidence": "high",
+      "summary": "Locked out without pay, the men batter the gates and pour in; offered the city, Xenophon forms them up in the Thracian Square and talks them out of a sack.",
+      "location_note": "The whole army crosses to Byzantium, is marched out of the gates on Anaxibius' orders and breaks back in at the gates, along the mole and over the wall; the Byzantines flee to their ships."
+    },
+    {
+      "n": "VII.3",
+      "id": "coeratadas-the-general",
+      "title": "Coeratadas the Theban hired and dismissed",
+      "refs": [
+        "7.1.33",
+        "7.1.39"
+      ],
+      "at": {
+        "place": "byzantium"
+      },
+      "confidence": "high",
+      "summary": "A freelance Theban general promises the Delta's plenty, arrives with twenty bearers of barley, wine, olives, garlic and a seer, fails the omens and quits.",
+      "location_note": "Coeratadas presents himself to the assembly inside Byzantium and the army camps outside the walls for his two days of sacrifice."
+    },
+    {
+      "n": "VII.4",
+      "id": "xenophon-farewell-byzantium",
+      "title": "Xenophon takes leave of the army at Byzantium",
+      "refs": [
+        "7.1.33",
+        "7.1.39"
+      ],
+      "at": {
+        "place": "byzantium"
+      },
+      "confidence": "high",
+      "summary": "Meaning to sail home, Xenophon bids the army good-bye and re-enters Byzantium with Cleander; Anaxibius proclaims that any soldier caught inside will be sold.",
+      "location_note": "Xenophon asks Cleander for leave to re-enter the walls and sail home from Byzantium, bids the soldiers good-bye and goes back inside with him."
+    },
+    {
+      "n": "VII.5",
+      "id": "army-disperses-above-byzantium",
+      "title": "The army breaks up in the villages facing Byzantium",
+      "refs": [
+        "7.2.1",
+        "7.2.3"
+      ],
+      "at": {
+        "place": "thracian_villages_byzantium"
+      },
+      "confidence": "high",
+      "summary": "Five generals pull three ways, towards Seuthes, the Chersonese or Asia; men sell their arms and drift into the cities, and Anaxibius rejoices at the break-up.",
+      "location_note": "The five remaining generals lead the army to villages of the Thracians facing Byzantium and camp there; the dataset's point for the villages is itself of low confidence."
+    },
+    {
+      "n": "VII.6",
+      "id": "aristarchus-sells-four-hundred",
+      "title": "Aristarchus sells four hundred soldiers",
+      "refs": [
+        "7.2.3"
+      ],
+      "at": {
+        "place": "byzantium"
+      },
+      "confidence": "high",
+      "summary": "On Anaxibius' parting orders the new governor Aristarchus sells some four hundred sick and straggling Cyreians as slaves; Cleander had nursed them.",
+      "location_note": "Aristarchus, the new governor, arrives in Byzantium and sells the Cyreians still lingering there, whom Cleander had sheltered in the houses."
+    },
+    {
+      "n": "VII.7",
+      "id": "xenophon-sent-back",
+      "title": "Anaxibius sends Xenophon back to the army",
+      "refs": [
+        "7.2.3",
+        "7.2.10",
+        "7.2.28"
+      ],
+      "at": {
+        "leg": 59,
+        "fraction": 0.5
+      },
+      "confidence": "medium",
+      "summary": "Dropped by Pharnabazus at Parium, Anaxibius gives Xenophon a thirty-oar galley to regather the scattered army and bring it to Perinthus; it welcomes him.",
+      "location_note": "Xenophon sails from Parium with a galley and orders for the Perinthians to escort him on horseback to the army; Medosades' second visit finds him at Selybria, which lies about halfway along the leg from the villages above Byzantium to Perinthus, and the army then proceeds to Perinthus."
+    },
+    {
+      "n": "VII.8",
+      "id": "perinthus-gate-trap",
+      "title": "Aristarchus at Perinthus: the crossing barred, the trap at the gates",
+      "refs": [
+        "7.2.10",
+        "7.2.15",
+        "7.3.1"
+      ],
+      "at": {
+        "place": "perinthus"
+      },
+      "confidence": "high",
+      "summary": "Aristarchus forbids the skippers to carry the army to Asia; warned that he means to seize him, Xenophon turns back at the walls and asks the gods about Seuthes.",
+      "location_note": "Summoned inside the walls of Perinthus with the other officers, Xenophon is warned at the fortification and turns back to sacrifice outside; Aristarchus summons them again at dawn."
+    },
+    {
+      "n": "VII.9",
+      "id": "pact-with-seuthes",
+      "title": "The night ride to Seuthes and the pact in the tower",
+      "refs": [
+        "7.2.15",
+        "7.2.21",
+        "7.2.28",
+        "7.2.34",
+        "7.3.1"
+      ],
+      "at": {
+        "leg": 60,
+        "fraction": 0.15
+      },
+      "confidence": "medium",
+      "summary": "Xenophon rides sixty stades by night to Seuthes' tower; over Thracian wine Seuthes offers pay, land, a seaside fort, and to Xenophon Bisanthe and his daughter.",
+      "location_note": "The same tower sixty stades from the camp under Perinthus; the deputation rides back to camp before dawn."
+    },
+    {
+      "n": "VII.10",
+      "id": "perinthus-vote-up-country",
+      "title": "The assembly at Perinthus votes to go up-country",
+      "refs": [
+        "7.3.1",
+        "7.3.3"
+      ],
+      "at": {
+        "place": "perinthus"
+      },
+      "confidence": "high",
+      "summary": "Ignoring Aristarchus' summons, Xenophon offers the army the Chersonese by the Sacred Mountain or villages with Seuthes; every hand goes up for the villages.",
+      "location_note": "The soldiers meet in full assembly at the camp under Perinthus, Neon's men ten stades off, and march out behind Xenophon at once."
+    },
+    {
+      "n": "VII.11",
+      "id": "seuthes-meets-the-army",
+      "title": "Seuthes meets the army; it votes to serve him",
+      "refs": [
+        "7.3.3",
+        "7.3.9"
+      ],
+      "at": {
+        "leg": 60,
+        "fraction": 0.25
+      },
+      "confidence": "low",
+      "summary": "Three miles out Seuthes rides up and leads the army to well-stocked villages; a cyzicene a man, never more than seven days from the sea; they vote to serve him.",
+      "location_note": "A little over three miles out of Perinthus Seuthes rides up and leads them to well-stocked villages reached that afternoon, so some 15 to 25 km along the leg; the direction is not given."
+    },
+    {
+      "n": "VII.12",
+      "id": "seuthes-banquet",
+      "title": "Seuthes' Thracian banquet",
+      "refs": [
+        "7.3.9",
+        "7.3.16",
+        "7.3.21",
+        "7.3.28"
+      ],
+      "at": {
+        "leg": 60,
+        "fraction": 0.25
+      },
+      "confidence": "low",
+      "summary": "Heracleides begs gifts at the door; Seuthes throws bread and meat to his guests; a white horse, a boy and a carpet are given; Xenophon's toast; a war-dance.",
+      "location_note": "The dinner is in a neighbouring village of Seuthes' own, next to the villages where the vote was taken that afternoon."
+    },
+    {
+      "n": "VII.13",
+      "id": "night-march-over-the-snow-pass",
+      "title": "The night march over the pass and the sack of the villages",
+      "refs": [
+        "7.3.33",
+        "7.3.40",
+        "7.3.46",
+        "7.4.1"
+      ],
+      "at": {
+        "region": "thynians"
+      },
+      "confidence": "low",
+      "summary": "With the watchword Athenaia they march from midnight; Seuthes reads the untrodden snow for footprints, tops the pass by noon; a thousand captives taken.",
+      "location_note": "From the villages the column marches from midnight with Seuthes' guides, crosses a snow-bound mountain pass by midday and takes the villages beyond, which Seuthes burns the next day before camping in the Thynian lowland; the dataset's Thynian extent is an argued 30 km disc."
+    },
+    {
+      "n": "VII.14",
+      "id": "thracian-frost",
+      "title": "Frozen wine and frost-bitten ears",
+      "refs": [
+        "7.4.1"
+      ],
+      "at": {
+        "region": "thynians"
+      },
+      "confidence": "low",
+      "summary": "Snow and cold so hard that the dinner water and the wine in the jars freeze; noses and ears are frost-bitten; the Greeks learn why Thracians wear fox-skin caps.",
+      "location_note": "The cold strikes the camp in the lowland country of the Thynians after the villages are burnt."
+    },
+    {
+      "n": "VII.15",
+      "id": "episthenes-and-the-boy",
+      "title": "Episthenes offers his life for a captive boy",
+      "refs": [
+        "7.4.5"
+      ],
+      "at": {
+        "region": "thynians"
+      },
+      "confidence": "low",
+      "summary": "In a dawn raid on the hill villages Episthenes of Olynthus begs for a lad about to be killed, bares his own neck instead, and Seuthes laughs and spares both.",
+      "location_note": "A night expedition from the Thynian lowland camp reaches the villages on the skirts of the hills at daybreak, where the fugitives caught are being shot down."
+    },
+    {
+      "n": "VII.16",
+      "id": "thynian-night-attack",
+      "title": "The Thynians' night attack on Xenophon's quarters",
+      "refs": [
+        "7.4.5",
+        "7.4.12",
+        "7.4.18"
+      ],
+      "at": {
+        "region": "thynians"
+      },
+      "confidence": "low",
+      "summary": "After a sham truce the Thynians fire the stockaded houses at night and call Xenophon out by name; a trumpet signals the sally; next day the hill folk submit.",
+      "location_note": "Xenophon's picked troops are quartered in the highest village on the skirts of the hills, among the highland Thracians, when the Thynians come down from the mountains by night."
+    },
+    {
+      "n": "VII.17",
+      "id": "delta-pay-quarrel",
+      "title": "The pay quarrel at the Delta",
+      "refs": [
+        "7.5.1",
+        "7.5.8"
+      ],
+      "at": {
+        "region": "delta_of_thrace"
+      },
+      "confidence": "low",
+      "summary": "At the Delta Heracleides brings back only twenty days' pay from the booty; Xenophon's rebuke makes him an enemy, and Seuthes stops speaking of Bisanthe.",
+      "location_note": "Crossing towards the Thracians above Byzantium the army reaches the Delta, in Teres' country; Dakyns' note says its locality is unknown and the dataset's point is indicative."
+    },
+    {
+      "n": "VII.18",
+      "id": "salmydessus-wreckers",
+      "title": "The wreckers' coast at Salmydessus",
+      "refs": [
+        "7.5.8",
+        "7.5.14"
+      ],
+      "at": {
+        "place": "salmydessus"
+      },
+      "confidence": "high",
+      "summary": "A long shoal off Salmydessus wrecks ships bound for the Black Sea; the Thracians mark their wrecking rights with pillars; beds, boxes and books lie heaped.",
+      "location_note": "Keeping the Pontus on the right they pass through the millet-eating Thracians and reach Salmydessus, whose shoal and wreckers the text describes on the spot."
+    },
+    {
+      "n": "VII.19",
+      "id": "winter-quarters-above-selybria",
+      "title": "Winter quarters above Selybria",
+      "refs": [
+        "7.5.14"
+      ],
+      "at": {
+        "place": "selymbria"
+      },
+      "confidence": "high",
+      "summary": "Back from Salmydessus, Seuthes' host now the larger, the Greeks quarter on the flats thirty stades above Selybria; no pay comes, the men turn on Xenophon.",
+      "location_note": "The text puts the quarters on the flat country above Selybria about thirty stades, some 5 km, from the sea."
+    },
+    {
+      "n": "VII.20",
+      "id": "xenophon-on-trial",
+      "title": "Thibron's envoys and Xenophon's defence before the army",
+      "refs": [
+        "7.6.1",
+        "7.6.3",
+        "7.6.10",
+        "7.6.16",
+        "7.6.24",
+        "7.6.31",
+        "7.6.37",
+        "7.6.42"
+      ],
+      "at": {
+        "place": "selymbria"
+      },
+      "confidence": "high",
+      "summary": "Thibron's envoys offer pay for war on Tissaphernes; an Arcadian would see Xenophon stoned; he defends himself, Heracleides flees, and the victims say Depart.",
+      "location_note": "The muster before the Spartan envoys is held at the army's quarters above Selybria, Seuthes standing within earshot."
+    },
+    {
+      "n": "VII.21",
+      "id": "seuthes-pays-up",
+      "title": "Medosades' warning and the arrears won from Seuthes",
+      "refs": [
+        "7.7.1",
+        "7.7.5",
+        "7.7.14",
+        "7.7.21",
+        "7.7.28",
+        "7.7.35",
+        "7.7.43",
+        "7.7.51"
+      ],
+      "at": {
+        "place": "selymbria"
+      },
+      "confidence": "medium",
+      "summary": "Medosades orders the Greeks out, his Odrysian companion leaves in shame; Xenophon lectures Seuthes, who pays a talent, 600 oxen, 4,000 sheep, 120 slaves.",
+      "location_note": "Xenophon goes to Seuthes' camp, moved some distance off and not located by the text; the cattle and slaves are driven to the army the next day in its villages above Selybria."
+    },
+    {
+      "n": "VII.22",
+      "id": "eucleides-at-lampsacus",
+      "title": "Eucleides reads Xenophon's poverty at Lampsacus",
+      "refs": [
+        "7.8.1"
+      ],
+      "at": {
+        "place": "lampsacus"
+      },
+      "confidence": "high",
+      "summary": "At Lampsacus the seer Eucleides disbelieves Xenophon's poverty until he sees the victims, then blames neglected Zeus Meilichios; Xenophon has sold his horse.",
+      "location_note": "The army sails across to Lampsacus, where Xenophon meets the seer and sacrifices to Apollo; he had sold his horse there."
+    },
+    {
+      "n": "VII.23",
+      "id": "ophrynium-holocaust",
+      "title": "The holocaust at Ophrynium and the horse returned",
+      "refs": [
+        "7.8.1"
+      ],
+      "at": {
+        "leg": 63,
+        "fraction": 0.3
+      },
+      "confidence": "low",
+      "summary": "Next day at Ophrynium Xenophon burns whole swine to Zeus Meilichios in his family's way; that day Bion and Nausicleides bring gifts and buy back his horse.",
+      "location_note": "Ophrynium, not in the dataset, lies on the Hellespont shore below Dardanus, a day from Lampsacus on the way through the Troad and west of the chord to Mount Ida; the fraction is a rough day's march."
+    },
+    {
+      "n": "VII.24",
+      "id": "over-ida-to-pergamum",
+      "title": "Over Mount Ida and down the Mysian coast to Pergamum",
+      "refs": [
+        "7.8.1",
+        "7.8.8"
+      ],
+      "at": {
+        "place": "mount_ida"
+      },
+      "confidence": "medium",
+      "summary": "From Lampsacus the army marches through the Troad, over Mount Ida to Antandrus, then down the Mysian coast by Thebe, Adramyttium and Certonus to Pergamum.",
+      "location_note": "The text gives this stretch only as a list of stops: the Troad, over Ida to Antandrus, the Mysian seaboard, the plain of Thebe, Adramyttium, Certonus by Atarneus, the Caicus plain, Pergamum. The dataset draws it as seven legs (63 to 69, Lampsacus to Pergamum), too long for a single leg's fraction. The symbol goes at the crossing of Ida, the stretch's one landmark, which is itself stage 87 (medium coordinate confidence; the text does not say where on Ida they crossed). Gutenberg marks only 1 and 8 here, so the Troad to the Mysian seaboard falls under 7.8.1 and the plain of Thebe onward under 7.8.8. Atarneus is not in the dataset."
+    },
+    {
+      "n": "VII.25",
+      "id": "hellas-plans-the-raid",
+      "title": "Hellas, wife of Gongylus, proposes the raid on Asidates",
+      "refs": [
+        "7.8.8"
+      ],
+      "at": {
+        "place": "pergamum"
+      },
+      "confidence": "high",
+      "summary": "At Pergamum Xenophon's hostess Hellas tells him Asidates the Persian lies in the plain with his treasure and lends guides; the omens are good.",
+      "location_note": "Xenophon is entertained at Pergamum in the house of Hellas, who tells him of Asidates in the plain; the party sets out from there after dinner."
+    },
+    {
+      "n": "VII.26",
+      "id": "assault-on-asidates-tower",
+      "title": "The assault on Asidates' tower",
+      "refs": [
+        "7.8.8",
+        "7.8.14"
+      ],
+      "at": {
+        "place": "asidates_tower"
+      },
+      "confidence": "high",
+      "summary": "At midnight the raiders fail to storm the high tower and tunnel through a wall eight bricks thick; at dawn a defender spits a man through the thigh.",
+      "location_note": "The raiders reach the tower itself about midnight; the dataset carries the tower as a stage, its coordinate of low confidence."
+    },
+    {
+      "n": "VII.27",
+      "id": "fighting-retreat-across-the-carcasus",
+      "title": "The fighting retreat across the Carcasus",
+      "refs": [
+        "7.8.14"
+      ],
+      "at": {
+        "leg": 70,
+        "fraction": 0.5
+      },
+      "confidence": "low",
+      "summary": "Driving stock and slaves in a hollow square under arrows and slingstones, helped by Gongylus and Procles, they recross the Carcasus with half the men wounded.",
+      "location_note": "The retreat retraces the way from the tower towards Pergamum and recrosses the river Carcasus, which is not in the dataset; the midpoint is a placeholder on the leg the raid used."
+    },
+    {
+      "n": "VII.28",
+      "id": "asidates-captured-under-parthenium",
+      "title": "Asidates captured under Parthenium",
+      "refs": [
+        "7.8.20"
+      ],
+      "at": {
+        "place": "parthenium"
+      },
+      "confidence": "high",
+      "summary": "Xenophon leads the whole army out by night as if into Lydia; Asidates, forewarned, has moved to villages under Parthenium, where he is taken with his family.",
+      "location_note": "Asidates moves to villages lying under the town of Parthenium and is taken there; the dataset's Parthenium is itself a low-confidence point."
+    },
+    {
+      "n": "VII.29",
+      "id": "pergamum-gifts-and-thibron",
+      "title": "The army's gift to Xenophon and Thibron's takeover",
+      "refs": [
+        "7.8.20"
+      ],
+      "at": {
+        "place": "pergamum"
+      },
+      "confidence": "high",
+      "summary": "Back at Pergamum Spartans, officers and men give Xenophon the pick of the horses and teams; Thibron arrives, takes over the army and marches on Tissaphernes.",
+      "location_note": "The raiders return to Pergamum, where the army gives Xenophon his pick of the spoil and Thibron arrives to take the troops over."
+    },
+    {
+      "n": "VII.30",
+      "id": "journey-tally-appendix",
+      "title": "The manuscripts' tally of the whole journey",
+      "refs": [
+        "7.8.20"
+      ],
+      "at": null,
+      "confidence": "low",
+      "summary": "An appended note names the king's governors of each land traversed and counts the march at 215 stages, 1,155 parasangs, 34,650 stades, a year and three months.",
+      "location_note": "An editor's appendix in the manuscripts, printed by Dakyns as a note at the close of 7.8; it lists the governors of every land traversed and sums the whole route, so it belongs to no single place."
+    }
+  ]
+}

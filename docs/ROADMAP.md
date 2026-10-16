@@ -778,6 +778,11 @@ Provenance page: a short card per episode under its own heading. Docs: `docs/DAT
 (the file), `docs/DECISIONS.md` (the location rule applied per episode), `CLAUDE.md`
 (the file is curated, never seeded; the symbol), `README.md`. Done means: every chosen
 episode on both maps and in the text with its links checked, counts in `meta.counts`.
+*Revised by the owner on 2026-10-16, at the checkpoint:* all candidates are taken; a
+`highlights` list (the owner's for Book I, the rest picked to the same rule) is what the
+overall map shows, every episode with a high location appears on zooming in, and a book
+menu zooms to each book and shows its episodes; the rest stay in the list until located.
+`kind` and the tiers were dropped for one symbol (`docs/DECISIONS.md`).
 
 **Phase 4: divided marches, the cases and the model.** Specification: the to-do
 item. First the reading: every stretch where the army moved as two or more large units

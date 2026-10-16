@@ -77,6 +77,10 @@ def main():
         ok = report(common.RECONSTRUCTIONS.name, ["missing"])
     else:
         ok &= report(common.RECONSTRUCTIONS.name, common.validate_reconstructions(ctx.reconstructions, ctx.places, ctx.legs, ctx.geo))
+    if ctx.episodes is None:
+        ok = report(common.EPISODES.name, ["missing"])
+    else:
+        ok &= report(common.EPISODES.name, common.validate_episodes(ctx.episodes, ctx.places, ctx.text_index, ctx.legs))
     if ctx.route is None:
         ok = report(common.ROUTE.name, ["missing; run scripts/infer_route.py"])
     else:
@@ -102,6 +106,8 @@ def main():
     # keep meta.counts honest on every build
     ctx.places["meta"]["counts"] = common.counts(ctx.places)
     common.PLACES.write_text(json.dumps(ctx.places, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ctx.episodes["meta"]["counts"] = common.episode_counts(ctx.episodes)
+    common.EPISODES.write_text(json.dumps(ctx.episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ctx.cross_links = True
     ctx.chords = args.chords
@@ -114,13 +120,16 @@ def main():
         common.OUTPUTS["svg"]: build_svg.build(ctx),
     }
     outputs[common.OUTPUTS["index"]] = build_index(ctx)
-    virtual = {common.OUTPUTS["map"]: {p["id"] for p in common.named(ctx.places["places"])}}   # the map selects its hash in script
+    # the map selects its hash in script: a place id, or ep- and an episode id
+    virtual = {common.OUTPUTS["map"]: {p["id"] for p in common.named(ctx.places["places"])}
+               | {"ep-" + e["id"] for e in ctx.episodes["episodes"]}}
     if not report("links", common.check_links(outputs, virtual)):
         return 1
     # the map builds its links to the text in script from the inlined anchor table:
     # every anchor in that table must exist in the text page
     text_ids = common.scan(outputs[common.OUTPUTS["text"]])[0]
-    refs = {r for p in ctx.places["places"] for m in p["mentions"] for r in m["refs"]}
+    refs = ({r for p in ctx.places["places"] for m in p["mentions"] for r in m["refs"]}
+            | {r for e in ctx.episodes["episodes"] for r in e["refs"]})
     bad = sorted(r for r in refs if ctx.text_index.resolve(r) not in text_ids)
     if not report("ref anchors", [f"citation {r} resolves to no anchor in the text page" for r in bad]):
         return 1
@@ -129,6 +138,7 @@ def main():
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
     rc = ctx.route["meta"]["counts"]
+    ec = ctx.episodes["meta"]["counts"]
     print(f"data ok: {c['places_total']} places, {c['on_route']} on route ({rc['stages_by_kind']['point']} points, {rc['stages_by_kind']['region']} regions), "
           f"{c['mentions_total']} mentions, "
           f"{c['peoples']['encountered']} peoples encountered and {c['peoples']['mentioned']} mentioned, "
@@ -136,7 +146,8 @@ def main():
           f"text {t['chapters']} chapters, {t['paragraphs']} paragraphs, {t['footnotes']} footnotes; "
           f"route {rc['legs']} legs, {rc['by_confidence']['attested']} attested, {rc['by_confidence']['inferred']} inferred, "
           f"{rc['by_confidence']['uncertain']} uncertain, {rc['by_mode']['sail']} by sea; "
-          f"{ctx.reconstructions['meta']['counts']['waypoints']} reconstruction waypoints")
+          f"{ctx.reconstructions['meta']['counts']['waypoints']} reconstruction waypoints; "
+          f"{ec['episodes']} episodes, {ec['drawn']} drawn, {ec['highlights']} highlights")
     a = ctx.annotator
     print(f"names: {sum(a.linked.values())} occurrences linked to {len(a.linked)} places, "
           f"{len(a.unresolved)} ambiguous left unlinked, {names['open']} open questions, {names['unmatched']} capitalised words unmatched")
@@ -249,6 +260,7 @@ def build_index(ctx):
     t = ctx.text["meta"]["counts"]
     pm = ctx.provenance["meta"]["counts"]
     rc = ctx.route["meta"]["counts"]
+    ec = common.episode_counts(ctx.episodes)
     o = common.OUTPUTS
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -283,7 +295,7 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. {ec['episodes']} episodes of the story are numbered by book and placed where the text puts them: diamonds mark the {ec['highlights']} highlights, and every one with a secure location ({ec['drawn']}) as you zoom in or choose a book. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
 <li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
 <li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit. And one entry per leg of the march: the numbers behind the inferred line.</p></li>

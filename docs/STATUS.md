@@ -678,16 +678,54 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     "To do".
   - Docs: DATA (`name_index.json`: `ignore`, `open`, the checks), CLAUDE.md (the four
     tables), this file. No new dependency.
+- Wave 10, Phase 3: episodes on the maps (2026-10-16). At the checkpoint the owner took
+  all 183 candidates and changed the rule: highlights on the overall map, every episode
+  with a high location on zooming in, a book menu, the rest listed until located.
+  `data/episodes.json` (curated by hand, never seeded) holds them, numbered as in
+  `docs/EPISODES.md`, with the `highlights` list to tweak.
+
+  | | count |
+  | --- | --- |
+  | episodes | 183 (I 39, II 24, III 19, IV 26, V 24, VI 21, VII 30) |
+  | located at a place, on a leg, in a region, nowhere | 116, 51, 12, 4 |
+  | location high, medium, low | 101, 44, 38 |
+  | drawn (high, at a place) | 101 |
+  | highlights | 24: the owner's 8 in Book I, then 3, 2, 4, 2, 2, 3 |
+
+  - **Interactive map.** A diamond per place (token `--episode`) above and to the left
+    of the place's marker: the highlights at every zoom, every drawn episode above the
+    labels' zoom (1.9) or when its book is chosen. The book menu (All, I to VII) fits the
+    book's stretch of the march, the one control that sets the zoom, and moves the stage
+    slider on if needed. A Places/Episodes tab over the list: the episodes by book,
+    highlights in heavier type, the undrawn muted with the reason on hover. The panel
+    lists every episode drawn at a place, each with its passages; a place's own panel
+    lists its episodes; `#ep-<id>` selects one. Rendered headless and checked at the
+    overall view, Book IV, zoomed in at Tarsus and on an undrawn episode.
+  - **SVG.** The 24 highlights with their tooltip and a legend row; the build fails if a
+    diamond lies under either legend box.
+  - **Text page.** A diamond note beside the paragraph where each episode's first
+    citation lands, linked to it on the map (183 notes).
+  - **Provenance page.** An "Episodes" section, one entry per episode (where, how
+    surely, why, passages, whether drawn), and each place's entry lists its episodes;
+    the page grows from 448 to 617 KB.
+  - **Validation** (`common.validate_episodes`): ids and numbers, the number's book that
+    of the first citation, citations resolving, places, legs and regions existing, the
+    200-character cap, a note on each, every highlight drawn. Counts in `meta.counts`.
+  - Dropped from the plan: `kind` and the tiers (one symbol; the highlights do their
+    work). Three location notes rid of file names. Sizes: `anabasis_map.html` 3,760 KB,
+    `anabasis_map.svg` 4,181 KB.
+  - Docs: DATA (`episodes.json`), DECISIONS (the rule, the highlights, the book menu's
+    zoom), CLAUDE.md, README, ROADMAP (the owner's revision), EPISODES.md (now the Phase
+    2 record). No new dependency.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 4 (the cases) and 7. Waiting on
-the owner, every item numbered to answer by: the choice of episodes I.1 to VII.30 in
-`docs/EPISODES.md` (then Phase 3); the approval of the divided-march cases D1–D67 and
-questions Q1–Q3 in `docs/DECISIONS.md` (then Phase 5, then Phase 6); the mention
-audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
-proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
-approved ones).
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 3, 4 (the cases) and 7. The owner
+approved the divided-march cases on 2026-10-16 (D1–D4, no borderline case as a branch,
+Xenophon's way the main line): Phase 5 is next, then Phase 6. Waiting on the owner,
+every item numbered to answer by: the mention audit's proposals P1–P11
+(`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8 proposals a1–b6
+(`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the approved ones).
 
 ## To do (not blockers)
 

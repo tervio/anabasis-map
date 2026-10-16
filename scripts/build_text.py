@@ -81,6 +81,9 @@ aside.notes{
 aside.notes p{margin:0 0 .6em;padding-left:1.8em;text-indent:-1.8em}
 aside.notes p:target{color:var(--ink)}
 aside.notes .n{color:var(--route);display:inline-block;width:1.8em;text-indent:0}
+aside.notes p.ep .n{color:var(--episode)}
+aside.notes p.ep a{color:var(--ink)}
+aside.notes p.ep a:hover{color:var(--coast)}
 a.place{color:inherit;border-bottom:1px dotted var(--coast)}
 a.place:hover{color:var(--coast);text-decoration:none;border-bottom-style:solid}
 @media (max-width:900px){
@@ -231,6 +234,12 @@ def build(ctx):
     annotator = Annotator(ctx) if (cross and ctx.name_index) else None
     ctx.annotator = annotator
 
+    # the episodes (Wave 10, Phase 3): each noted beside the paragraph where its first
+    # citation lands, linked to it on the map
+    ep_at = collections.defaultdict(list)
+    if cross and ctx.episodes:
+        for e in ctx.episodes["episodes"]:
+            ep_at[ctx.text_index.resolve(e["refs"][0])].append(e)
     toc = []
     body = []
     for b in doc["books"]:
@@ -254,8 +263,11 @@ def build(ctx):
                 inner = render_paragraph(p["text"], spans, p["notes"], links)
                 inner = inner.replace("{FN}", f"fn-{cid}")
                 body.append(f'<div class="para"><p id="{pid}">{inner}</p>')
-                if p["notes"]:
+                eps = [e for a in dict.fromkeys([pid] + [mid for _, mid, _ in marks]) for e in ep_at.get(a, [])]
+                if p["notes"] or eps:
                     body.append('<aside class="notes">' + "".join(
+                        f'<p class="ep"><span class="n">◆</span><a href="{common.OUTPUTS["map"]}#ep-{esc(e["id"])}" '
+                        f'title="This episode on the map">{esc(e["n"])} {esc(e["title"])}</a></p>' for e in eps) + "".join(
                         f'<p id="fn-{cid}-{n["n"]}"><span class="n">({n["n"]})</span>{esc(common.typographic(n["text"]))}</p>'
                         for n in p["notes"]) + "</aside>")
                 body.append("</div>")
@@ -298,7 +310,7 @@ def build(ctx):
 ({esc(meta['source'])}, public domain). The numbers in the margin are the section numbers of the
 standard reference system, printed where each section begins; the anchors on this page follow them,
 so that <code>#1.2.6</code> lands on Book I, chapter 2, section 6. Footnotes are Dakyns' own, numbered by chapter.
-Words in braces are the Gutenberg transcriber's transliterations of Greek.{" Place names are linked to the map: a dotted underline marks one." if annotator else ""}</p>
+Words in braces are the Gutenberg transcriber's transliterations of Greek.{" Place names are linked to the map: a dotted underline marks one." if annotator else ""}{" A diamond in the margin marks where an episode of the story begins, with its number, and links to it on the map." if ep_at else ""}</p>
 <p>{counts['books']} books, {counts['chapters']} chapters, {counts['paragraphs']} paragraphs, {counts['section_marks']} section marks, {counts['footnotes']} footnotes.</p>
 </div>
 """

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build dist/anabasis_map.html: data/places.json, data/geo.json, the relief of
-data/terrain.json (as a data URI) and the line of march of data/route.json inlined
-into src/map.template.html.
+"""Build dist/anabasis_map.html: data/places.json with the episodes of
+data/episodes.json, data/geo.json, the relief of data/terrain.json (as a data URI)
+and the line of march of data/route.json inlined into src/map.template.html.
 
 The page is deliberately a single self-contained file: no bundler, no runtime fetch,
 no network at view time (the only external request is the Google Fonts stylesheet).
@@ -22,7 +22,13 @@ def build(ctx):
     # The inlined copy carries the citation -> anchor table for the detail panel's links
     # to the text; the resolution happens here, in the build, never in the page.
     doc = copy.deepcopy(ctx.places)
-    refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])})
+    # the episodes (Wave 10, Phase 3): each with its book, its point where it is drawn,
+    # the stage the slider shows it from and whether it is a highlight; and each book's
+    # box for the book menu. Derived here, so the page derives nothing.
+    doc["episodes"] = common.episodes_for_drawing(ctx) if ctx.episodes else []
+    doc["meta"]["books"] = common.book_extents(ctx) if ctx.episodes else []
+    refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])}
+                  | {r for e in doc["episodes"] for r in e["refs"]})
     doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}
     # peoples and nations: prominence, the map label and the argued extent are derived
     # here, in the build, so the page derives nothing
