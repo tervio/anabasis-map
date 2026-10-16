@@ -549,6 +549,32 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     out of text order on purpose (the army retraced a day); Phase 3 fixes the
     convention. The three distance tallies of the manuscripts are listed but are not
     incidents.
+- Wave 10, Phase 4: divided marches, the cases (2026-10-16). `docs/DECISIONS.md`,
+  "Divided marches: the cases, for the owner's approval", holds the case table and the
+  model per case. **Owner checkpoint: approve the cases and answer the three questions
+  there; nothing is built until then (Phase 5).**
+
+  | | count |
+  | --- | --- |
+  | cases read | 67 |
+  | divisions | 4 |
+  | borderline, not proposed | 25 |
+  | not divisions | 38 |
+
+  - **The four.** Menon's division into Cilicia while Cyrus took the Gates (Iconium to
+    Tarsus, legs 10 to 12); the sea party from Trapezus to Cerasus and again from
+    Cerasus to Cotyora (legs 49 and 50, today's `also_by_sea`); the three-way division
+    from Heraclea to Calpe (leg 55). The fleet off the Syrian coast, one of the
+    roadmap's starting points, is borderline: likely, but its voyage is not narrated.
+  - **How.** One reader per book listed every separate movement, borderline ones
+    included (65); one judge per book read each case's passages, gave the verdict,
+    corrected the units, places and citations, and found 2 the readers missed.
+  - **For the model.** Menon's way has no road in the text, and a least-cost path from
+    Iconium to Tarsus would use the Gates the text rules out for him, so the branch needs
+    an argued constraint (Rennell 1816 gives him the Gülek pass and Cyrus a pass near
+    Tyana). Xenophon's landing between Heraclea and Calpe is unnamed (Ainsworth: the
+    Alabli river; Rennell: the Sakarya mouth), and the rule that his way is the main line
+    would turn leg 55 into a voyage and a march.
 - Wave 10, Phase 7: the name report (2026-10-16). Every capitalised word the index
   did not link is now linked, set aside as not a place, or an open question with a
   note; the report lists only the open questions.
@@ -597,9 +623,11 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2 and 7. Waiting on the owner: the
-choice of episodes in `docs/EPISODES.md` (then Phase 3). Not started: Phases 4 to 6
-and 8.
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 4 (the cases) and 7. Waiting on
+the owner: the choice of episodes in `docs/EPISODES.md` (then Phase 3), and the
+approval of the divided-march cases and three questions in `docs/DECISIONS.md` (then
+Phase 5, then Phase 6). In the cloud since 2026-10-16: the mention audit and the
+research for Phase 8 (`docs/ROADMAP.md`, "Side tasks in the cloud"), each to a draft PR.
 
 ## To do (not blockers)
 
