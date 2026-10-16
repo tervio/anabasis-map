@@ -50,6 +50,7 @@ docs/STATUS.md              what is done, in progress, skipped
 docs/NAME_REPORT.md         capitalised words in the text the name index did not link, for review (written by the build)
 docs/EPISODES.md            candidate episodes of the book, for the owner to choose from (Wave 10, Phase 2)
 docs/MENTION_AUDIT.md       every mention and clue checked against its passage, with the fixes and proposals (Wave 10)
+docs/CORRECTIONS.md         proposed corrections and alternatives for the owner's approval, with their effect on the line (Wave 10, Phase 8)
 CLAUDE.md                   context for Claude Code
 ```
 

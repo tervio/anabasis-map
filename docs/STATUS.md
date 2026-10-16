@@ -604,6 +604,35 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     person on a `person_origin`, ethnics the text does not give, an unsupported Aeolis
     mention, Hellespontine Phrygia, three figure and halt citations a section early, the
     Zapatas figure's span, the Mossynoeci's stage count).
+- Wave 10, side task B: the research for Phase 8 (2026-10-16, cloud session, PR #8).
+  Both parts of Phase 8 written up as proposals in `docs/CORRECTIONS.md`, each with
+  what stands now, the sources with page or passage, the confidence, the effect on the
+  line from a scratch run of `infer_route.py`, and one line: approve, decline or needs
+  a source. No data changed.
+
+  | | approve | needs a source | decline |
+  | --- | --- | --- | --- |
+  | (a) alternatives | 4 (Theches, Certonus, the Centrites, the Armenian Phasis) | 0 | 2 (the Teleboas, the Colchian Phasis) |
+  | (b) deficiencies | 8 | 4 | 1 |
+
+  - **Method.** A fresh environment first reproduced the committed `route.json`
+    exactly (apart from run time and versions, on Python 3.13 and newer packages);
+    then eleven full runs, one per scenario, no march path on water, no leg
+    unroutable.
+  - **Recommended (b).** The Zapatas to the Great Zab's mouth (the Caenae leg then
+    reads 10.5 km a parasang and disagrees with the text, because the dataset's Caenae
+    and villages of Parysatis sit about 90 km south of both authors'; that knock-on
+    needs a source); the Mossynoeci and Tibareni labels to their Pleiades points; the
+    Centrites to Paradeisopoulos' crossing; Dakyns' single stage put on Psarus to
+    Pyramus (leg 15 becomes inferred); Antandrus, the Carsus and Phoenicia's label off
+    the water; corridor markers at the run's midpoint.
+  - **Open (b).** The Chalybes label has no source on the dataset's route; Perinthus
+    and Selymbria need a finer coast than any source the cloud could reach; the Greek's
+    second Pyramus figure needs the owner's ruling; the Delta of Thrace is declined.
+  - If every approval is taken: legs 14/12/47 instead of 14/11/48, three snapped
+    endpoints instead of five, 27 flagged figures instead of 26. **Owner checkpoint:
+    approve or decline each proposal; Phase 8 then makes the approved ones and re-runs
+    the line once.**
 - Wave 10, Phase 7: the name report (2026-10-16). Every capitalised word the index
   did not link is now linked, set aside as not a place, or an open question with a
   note; the report lists only the open questions.
@@ -656,8 +685,8 @@ Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2, 4 (the cases) and 7. Waiting 
 the owner: the choice of episodes in `docs/EPISODES.md` (then Phase 3), and the
 approval of the divided-march cases and three questions in `docs/DECISIONS.md` (then
 Phase 5, then Phase 6), and the proposals of the mention audit (`docs/MENTION_AUDIT.md`,
-merged as PR #7). Open: PR #8, the research for Phase 8 (`docs/CORRECTIONS.md`), whose
-proposals are the owner's checkpoint for Phase 8.
+merged as PR #7), and the proposals for Phase 8 (`docs/CORRECTIONS.md`, merged as PR #8;
+then Phase 8 makes the approved ones).
 
 ## To do (not blockers)
 
