@@ -850,13 +850,53 @@ a sourced edit to `places.json` with its reason in the provenance `reasoning` an
 `docs/DECISIONS.md`, never as an inference moving a point: the Zapatas on the Lesser
 Zab where every reconstruction reads the Great Zab; the Chalybes, Mossynoeci and
 Tibareni labels beyond the legs that pass them; the Centrites 40 km off the Botan;
-the Pyramus, which Xenophon names and the stage list lacks; the six places in the sea
+the Pyramus stage, which the Greek has and Dakyns' text lacks (his one stage of five
+parasangs from the Psarus to Issus covers 84 km); the six places in the sea
 on the land mask (a finer coast in `fetch_terrain.py` for Perinthus and Selymbria, the
 rest to be argued); and the corridor-extent marker at a leg's start, whose rule could
 place it at the corridor's midpoint instead. **Owner checkpoint: the list of proposed
 corrections, each approved or declined.** Done means: every approved correction made
 with its citation, `infer_route.py` re-run once at the end, the diagnostics table in
 `docs/DECISIONS.md` refreshed.
+
+**Side tasks in the cloud (launched 2026-10-16).** Two pieces of pure reading went to
+cloud sessions while the phases ran locally. The rules for both: branch from `master`,
+one draft PR each; do **not** edit `docs/STATUS.md`, which the local session edits
+concurrently: the record goes into the task's own document and the PR description, and
+the local session folds it into the status record on merge; run the build twice with no
+diff and never hand-edit a generated file; open no browser tabs; when done, mark the PR
+ready and comment "@tervio" with the task's name and "is ready to inspect".
+
+- **A: the mention audit.** Check every mention of `data/places.json` against the
+  passages it cites: each ref resolves through `common.TextIndex`, and the section in
+  force there narrates what `detail` says; the `kind` is right as `docs/DATA.md`
+  defines the five; `person` is on the `*_origin` kinds only and names the right
+  person; a `ref_note` says where the text falls short; the detail is a paraphrase,
+  never more than a few words of Dakyns. Then the `clues` and `figures` of
+  `data/legs.json` (the `LEGS` table of `scripts/seed_legs.py`): each clue's citation is
+  the section its find phrase stands in and its text paraphrases the passage; each
+  figure's stathmoi and parasangs are what the text says and its span the stages it
+  covers. Start from the "For a human" notes of the Waves 1 to 3 record in
+  `docs/STATUS.md` (Gorgion at Halisarna looks like an error for Procles). Fix in
+  place what is plainly wrong: a wrong ref, a detail the text contradicts, a wrong kind
+  or person, a clue's citation or wording (in `seed_legs.py`, re-seeded). Change no
+  figure, span, halt or constraint and nothing else that moves the inferred line: list
+  those as proposals; if the build then wants `infer_route.py` re-run, re-run it and
+  report that the line did not change. Write `docs/MENTION_AUDIT.md`: the method, the
+  counts (mentions and clues checked, fixed, proposed), every fix with its before and
+  after, every proposal with its passage and reasoning.
+- **B: the research for Phase 8.** Prepare both parts of Phase 8 and change no data:
+  for each item, a proposal in `docs/CORRECTIONS.md` with what stands now (the value,
+  its source, the diagnostic that flags it), what is proposed, the sources with page or
+  passage (only what can be read in `data/raw/`, the text, or the two allowed
+  gazetteers through their GitHub mirrors, as `data/reconstructions.json`'s rules
+  require), the confidence, and what the change would do: for a coordinate or a rule,
+  run `scripts/infer_route.py` on a scratch copy with the change and report the
+  affected legs' path length, parasang diagnostic and confidence before and after,
+  never committing that run. The items are (a) and (b) of Phase 8 above, with the
+  Armenian rivers read as the Centrites, the Teleboas and both Phasis rivers. Where no
+  source supports a change, the proposal says so. Each proposal ends with one line for
+  the owner: approve, decline, or needs a source.
 
 **Closing.** When the phases are done, `docs/STATUS.md` records the wave with numbers
 (the episodes chosen and drawn, the branches and the divided stretches, the cards, the
