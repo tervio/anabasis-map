@@ -780,6 +780,26 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     16.6 km off its Pleiades place (874648); stathmos counts of legs 39 and 48, Greek
     section numbers in notes and pages in the reconstructions to check (the list is in
     the document). Under "To do".
+- Wave 10, side task C: the places Xenophon names that the dataset lacks (2026-10-16,
+  cloud session, PR #10, merged as 9e5fce9). `docs/MISSING_PLACES.md` takes the 30
+  places of the `OPEN` table, C1 to C30, the four on the march first: every occurrence
+  cited, whether the army was there, a Pleiades match from the GitHub mirror, a
+  proposed `places.json` entry, the `OPEN` words it would make forms, and for the four
+  on the march what would change. No data changed.
+
+  | | count |
+  | --- | --- |
+  | proposals | 30: 26 approve, 3 need a source (C11 the Mardians, C16 the Ephesian Selinus, C27 Locris), 1 decline (C30 the Lyceum) |
+  | if all are taken | 195 named places (169 now), 51 peoples, 265 mentions (234), 16 open questions (42), about 36 more occurrences linked |
+
+  - Only C3, Ophrynium, touches the line: a new point stage between Lampsacus and the
+    Troad (7.8.1), splitting leg 63 (98 stages, 74 legs, episodes VII.23 and VII.27
+    re-placed, the inference re-run). C1 Atarneus is beside the march with no
+    constraint; C2 the Carcasus is a route place whose Pleiades stream leg 70 as drawn
+    never crosses, a diagnostic only; C4 Parium is Xenophon's alone (D24).
+  - Seven new river places would each warn "no river line" until `fetch_geo.py`'s
+    `NAMED_RIVERS` takes them; "Selinus" names both rivers in one sentence and stays
+    unlinked.
 
 ## In progress
 
@@ -788,8 +808,8 @@ cards) is next. Waiting on the owner, every item numbered to answer by: the ment
 audit's proposals P1–P11 (`docs/MENTION_AUDIT.md`, merged as PR #7); and the Phase 8
 proposals a1–b6 (`docs/CORRECTIONS.md`, merged as PR #8; then Phase 8 makes the
 approved ones); and the episode locations, 82 proposals and questions E1–E6
-(`docs/EPISODE_LOCATIONS.md`, merged as PR #9). Side task C, the places the dataset
-lacks (`docs/MISSING_PLACES.md`, C1–C30), is ready as PR #10.
+(`docs/EPISODE_LOCATIONS.md`, merged as PR #9); and the places the dataset lacks,
+C1–C30 (`docs/MISSING_PLACES.md`, merged as PR #10).
 
 ## To do (not blockers)
 
@@ -813,8 +833,9 @@ specifications the phases refer to.
   Oeta, Pellene, Phocaea, Thurii) and the Mardian contingent; and two broad questions,
   whether Hellas and Asia (with Europe) belong on the map as labels at all, and whether
   the Chaldaeans are the Chalybes. The owner chooses which to add; each addition is a
-  place with its mentions cited and, for a point, a Pleiades coordinate (the ids are in
-  the notes where looked up), and its word moves from `OPEN` to a form.
+  place with its mentions cited and, for a point, a Pleiades coordinate, and its word
+  moves from `OPEN` to a form. The proposals, C1 to C30, are in
+  `docs/MISSING_PLACES.md` (side task C).
 - Section marks printed a line late in `data/raw/pg1170.txt` (found by the mention
   audit, 5 confirmed cases): the mark-in-force rule then cites the previous section.
   The audit fixed the mentions and clues it found; proposal P9 asks whether

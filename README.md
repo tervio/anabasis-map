@@ -53,6 +53,7 @@ docs/EPISODES.md            the episode candidates as read in Wave 10, Phase 2, 
 docs/MENTION_AUDIT.md       every mention and clue checked against its passage, with the fixes and proposals (Wave 10)
 docs/CORRECTIONS.md         proposed corrections and alternatives for the owner's approval, with their effect on the line (Wave 10, Phase 8)
 docs/EPISODE_LOCATIONS.md   proposed locations for the episodes not drawn, for the owner's approval (Wave 10, side task D)
+docs/MISSING_PLACES.md      proposed entries for the 30 places Xenophon names that the dataset lacks, for the owner's approval (Wave 10, side task C)
 CLAUDE.md                   context for Claude Code
 ```
 
