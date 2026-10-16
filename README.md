@@ -48,6 +48,7 @@ docs/SOURCES.md             the text, the gazetteer, the basemap: where everythi
 docs/ROADMAP.md             the plan and the conventions every output shares
 docs/STATUS.md              what is done, in progress, skipped
 docs/NAME_REPORT.md         capitalised words in the text the name index did not link, for review (written by the build)
+docs/EPISODES.md            candidate episodes of the book, for the owner to choose from (Wave 10, Phase 2)
 CLAUDE.md                   context for Claude Code
 ```
 

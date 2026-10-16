@@ -525,6 +525,30 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - Docs: DECISIONS (the figures, the sources, the diagnostic's numbers, the 38°N
     statement), README, CLAUDE.md, this file. `docs/ROADMAP.md` untouched. No new
     dependency.
+- Wave 10, Phase 2: episodes, the candidates (2026-10-16). `docs/EPISODES.md` lists
+  183 candidate episodes for the owner to choose from, by book in text order, each with
+  its id, a suggested tier, where it happened, how surely, one line of what happens and
+  its passages linked to the text. **Owner checkpoint: mark the rows to keep.**
+
+  | | count |
+  | --- | --- |
+  | candidates | 183 |
+  | tier A, B, C | 40, 81, 62 |
+  | at a place, on a leg, in a region, not locatable | 116, 51, 12, 4 |
+
+  - **How.** One reader per book listed every candidate (216 rows); a merger dropped
+    duplicates and fragments of one incident (to 177), read every one of the 444 cited
+    sections to check it narrates the incident (one citation moved, two added), checked
+    every place and leg against the data, set the tiers and rephrased three one-lines
+    that ran too close to Dakyns; a completeness critic named what was missing, a
+    second reader per book found it in the text, and a final merge took 7 rows in.
+  - **For Phase 3.** The readers' kinds include `other` (51) and `diplomacy` (16),
+    outside the legend set the roadmap names; they need mapping when the chosen rows
+    become `data/episodes.json`. A position on a leg is the share of the leg's stages
+    the text supports, not of its drawn length, and two rows on leg 39 and leg 43 sit
+    out of text order on purpose (the army retraced a day); Phase 3 fixes the
+    convention. The three distance tallies of the manuscripts are listed but are not
+    incidents.
 - Wave 10, Phase 7: the name report (2026-10-16). Every capitalised word the index
   did not link is now linked, set aside as not a place, or an open question with a
   note; the report lists only the open questions.
@@ -573,7 +597,9 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 
 ## In progress
 
-Nothing. Wave 9 is complete.
+Wave 10 (`docs/ROADMAP.md`). Done: Phases 0, 1, 2 and 7. Waiting on the owner: the
+choice of episodes in `docs/EPISODES.md` (then Phase 3). Not started: Phases 4 to 6
+and 8.
 
 ## To do (not blockers)
 
