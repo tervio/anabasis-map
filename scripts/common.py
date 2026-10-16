@@ -56,6 +56,8 @@ FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@
 # longitude is scaled by cos 38N. The same constants as px()/py() in the map template.
 
 K = math.cos(math.radians(38))
+KM_PER_DEG = 111.32   # kilometres in a degree of latitude, and of longitude at the equator;
+                      # at the standard parallel a degree of longitude is KM_PER_DEG * K = 87.7 km
 
 
 def px(lon):

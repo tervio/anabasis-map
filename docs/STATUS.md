@@ -469,6 +469,62 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     reconstructions followed, confidence and the solid line, the diagnostics, the
     per-leg table re-run), SOURCES, SOURCE_REVIEW (the reconstructions re-verdicted, the
     gazetteers), CLAUDE.md, the roadmap's completion note. No new dependency.
+- Wave 10, Phase 0: ground check (2026-10-14). The tree clean, the build twice with no
+  diff, the venv importing every package in `requirements.txt`, and
+  `infer_route.py` re-run here identical to the committed `route.json` apart from
+  `meta.run`, `meta.seconds` and `meta.versions`, on newer packages than the cloud run
+  (Python 3.12.3, numpy 2.5.3, scipy 1.18.1, tifffile 2026.9.20 against 3.11.15,
+  2.4.6, 1.17.1, 2026.3.3), in 0.7 minutes.
+- Wave 10, Phase 1: the scale bar (2026-10-14 to 2026-10-16). Both maps carry a scale bar in
+  kilometres and in the book's units, parasangs and stadia, true at 38°N and saying so.
+  - **The figures.** Dakyns' footnotes were searched first, as the rule says, and he
+    gives them: "30 stades, nearly 1 league, 3 1/2 statute miles" (his note 2 to I.2,
+    anchored at 1.2.1), so the parasang is the conventional 30 stadia (Herodotus 2.6,
+    5.53) at 5.63 km and the stadion 188 m. The alternatives in use (177–185 m a
+    stadion, 5.3–5.55 km a parasang) and the parasang diagnostic's finding on
+    Xenophon's own (32 legs with a full count; median 4.4 km a parasang, quartiles 2.9
+    and 5.5, spread 1.0–16.8; 23 of 32 below 5.3) are in `docs/DECISIONS.md`; the
+    caption says "Xenophon's is sometimes shorter".
+  - **Interactive map.** `scaleBar()` in the overlay, called from `draw()` and rebuilt
+    only when the zoom or the viewport changes: one baseline, kilometres above it,
+    parasangs below with their stadia under them, stadia alone once a parasang no
+    longer fits (a threshold the viewport sets: a zoom of about 45 at 1000×700, beyond
+    the zoom limit of 60 at 1400×900); each unit the largest value of its ladder no
+    longer than a third of the viewport. The kilometres take 1, 1.5, 2, 3, 5, 7.5 × 10^n,
+    whose steps never exceed 5/3, so the kilometre bar is always between a fifth and a
+    third of the viewport (20.0 to 33.3 per cent over the whole zoom range at widths of
+    1080, 680, 500 and 420 px); a first pass used 1-2-5, which a review found falling
+    to 2/15 of the width over a third of the zoom range. Parasangs and stadia take whole
+    numbers, 1, 2, 3, 5 × 10^n. The budget shrinks where the legend leaves less room; tick labels at every tick, every other or the
+    ends as the spacing allows; right-aligned above the pan hint, at the bottom where
+    the hint is hidden; hidden under 420 px; theme tokens only. `PARASANG_KM` and
+    `STADIA_PER_PARASANG` sit beside the projection constants and the caption's figure
+    is printed from them.
+  - **SVG.** A fixed bar, 400 km over the baseline and 60 parasangs (1,800 stadia,
+    numbered at every other tick) under it, its length computed in `build_svg.py` from
+    `common.px`, `K` and the frame's scale (0.456 user units a kilometre, so 182.4
+    units, the 4.56° of longitude that 400 km span on the grid at 38°N); `build_svg.py`
+    reads the two unit figures out of the template so the maps cannot drift; still no
+    script element. The first pass put the bar inside the legend, which grew 98 units
+    and covered the Lacedaemon and Asine markers; the bar now has its own box right of
+    the legend, over the empty land south of the Mediterranean, with the source credits
+    moved under it, so the legend is shorter than before Phase 1 and also clears Crete,
+    whose marker it used to half cover. The build now fails if either box covers a
+    place's marker.
+  - **Verified.** `--check` passes; the build twice gives no diff; rendered headless at
+    1400×900 and 1000×700 in both themes (500 km over 100 parasangs), in a 440-px and a
+    390-px iframe (headless Chrome lays nothing out under 500 px wide: the bar shown at
+    440 with the hint hidden, hidden at 390), and at zooms of 6 and 40 at 1400×900
+    (10 parasangs, then 1 parasang = 30 stadia) and 60 at 1000×700 (stadia alone, 0 to
+    20); the SVG's bar read against its legend and checked against the grid in
+    numbers. After the review's two fixes: the ladder checked in numbers over the whole
+    zoom range, both pages rendered again (500 km at the default view and 100 km zoomed
+    in, about a quarter of the width; the SVG's two boxes clear of every marker).
+    Sizes: `anabasis_map.html` 3,692,109 bytes, `anabasis_map.svg` 4,253,635 bytes,
+    under the 8 and 6 MB budgets.
+  - Docs: DECISIONS (the figures, the sources, the diagnostic's numbers, the 38°N
+    statement), README, CLAUDE.md, this file. `docs/ROADMAP.md` untouched. No new
+    dependency.
 
 ## In progress
 
@@ -485,15 +541,6 @@ specifications the phases refer to.
   non-places into `ignore` in `data/name_index.json` and any place into `forms`.
 - Alternatives beyond Pleiades for the disputed points (Theches, the Armenian rivers,
   Certonus), once each candidate has a citable coordinate.
-- A scale bar on both maps (asked 2026-10-01) in kilometres and in the book's units:
-  parasangs and stadia (Dakyns' "furlongs"). The conventional parasang of 30 stadia,
-  about 5.3 km, is the one to draw, with the stadion as its subdivision; the bar must
-  say that Xenophon's own parasang is sometimes shorter (`docs/DECISIONS.md`, the
-  parasang diagnostic) rather than pretend a fixed length. The projection is
-  equirectangular with the standard parallel at 38°N, so the bar is true there and
-  says so; on the interactive map it follows the zoom, on the SVG it is fixed. Plethra,
-  fathoms and cubits appear in the text for widths and depths only and do not belong
-  on it.
 - Episodes of interest (asked 2026-10-01): the memorable incidents of the book, each
   with its own entry in a list, a location and a map symbol of its own, distinct from
   the places and the stages. The example given: the mad honey, the soldiers poisoned by

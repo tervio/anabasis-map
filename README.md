@@ -230,6 +230,11 @@ highlight a place.
   uncertain legs.
 - The slider walks the march stage by stage, hiding everything not yet reached, and
   draws each leg up to the marker of the stage reached.
+- A scale bar in kilometres and in the book's units, parasangs and stadia, follows the
+  zoom; the SVG carries a fixed one in a box beside its legend. Both are true at 38°N, the
+  projection's standard parallel, and say so. The parasang is the conventional 30
+  stadia at Dakyns' 5.63 km, and the bar says that Xenophon's own is sometimes shorter
+  (`docs/DECISIONS.md`).
 - Clicking a place opens its record: position, certainty, and every mention Xenophon
   attaches to it, tagged by kind and book.
 - A checkbox drops the 77 places he only refers to, leaving the march alone.

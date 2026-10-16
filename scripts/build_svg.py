@@ -18,7 +18,7 @@ import sys
 import textwrap
 
 import common
-from common import esc, px, py
+from common import esc, px, py, K, KM_PER_DEG
 
 VB_W = 1200          # rendered width in user units; the height follows the box
 PAD = 0              # the box is the picture
@@ -27,6 +27,12 @@ SERIF_STACK = 'Spectral,Georgia,serif'
 TIP_W = 250
 TIP_LINE = 13
 TIP_CHARS = 46       # wrap width for mention details, in characters
+SCALE_KM = 400           # the fixed scale bar (Wave 10, Phase 1): kilometres, ticks every SCALE_KM_STEP
+SCALE_KM_STEP = 100
+SCALE_PARASANGS = 60     # parasangs, ticks every SCALE_PARASANG_STEP, their stadia under them
+SCALE_PARASANG_STEP = 10
+SCALE_BOX_W = 264        # the scale bar's own box, right of the legend, with the source credits under the bar
+SCALE_BAR_H = 92         # the bar and its caption, before the credits
 
 CONF = {"high": "secure site", "medium": "approximate", "low": "reconstructed", "region": "regional centre"}
 KIND = {
@@ -102,6 +108,12 @@ text{font-family:FONT;fill:var(--ink)}
 .legend text{font-size:11px;fill:var(--ink-dim)}
 .legend .t{font-family:SERIF;font-size:16px;fill:var(--ink)}
 .legend .box{fill:var(--panel);fill-opacity:.86;stroke:var(--edge)}
+.scale line{stroke:var(--ink);stroke-width:1}
+.scale text{font-size:9.5px;text-anchor:middle;fill:var(--ink-dim)}
+.scale .num{fill:var(--ink)}
+.scale .st{font-size:9px}
+.scale .unit,.scale .cap{text-anchor:start}
+.scale .cap{font-size:10px}
 """.replace("FONT", FONT_STACK).replace("SERIF", SERIF_STACK)
 
 
@@ -112,6 +124,55 @@ def anchors_from_template():
     if not m:
         raise ValueError("ANCHORS not found in the map template")
     return {k.strip() for k in re.findall(r"(\w+):1", m.group(1))}
+
+
+def units_from_template():
+    """The parasang in kilometres and the stadia in a parasang, read from the template so
+    the two maps measure alike (the figures and their sources: docs/DECISIONS.md)."""
+    tpl = common.TEMPLATE.read_text(encoding="utf-8")
+    m1 = re.search(r"var PARASANG_KM = ([0-9.]+);", tpl)
+    m2 = re.search(r"var STADIA_PER_PARASANG = (\d+);", tpl)
+    if not (m1 and m2):
+        raise ValueError("PARASANG_KM or STADIA_PER_PARASANG not found in the map template")
+    return float(m1.group(1)), int(m2.group(1))
+
+
+def scale_block(k, x, y):
+    """The scale bar, in its own box beside the legend: one baseline at `y` + 16,
+    kilometres ticked above it, parasangs below with their stadia under them (the stadia
+    numbered at every other tick), then the caption. User units per kilometre follow from the projection and the frame: a
+    degree of longitude at the standard parallel is KM_PER_DEG * K = 87.7 km and spans
+    k * (px(1) - px(0)) user units (common.px scales longitude by K = cos 38 and by
+    100; k scales projected units to the picture, VB_W over the box's width), so the
+    bar is true at 38N, which the caption says; 400 km come to 182 units, 60
+    parasangs to 154. The ticks are at `x`; the unit words follow each bar."""
+    parasang_km, stadia_per_parasang = units_from_template()
+    caption = [f"A parasang of {stadia_per_parasang} stadia ({parasang_km:.2f} km);",
+               "Xenophon's is sometimes shorter.", "True at 38°N."]
+    u_per_km = k * (px(1) - px(0)) / (KM_PER_DEG * K)
+    y0 = y + 16
+    out = ['<g class="scale">']
+    km_len = SCALE_KM * u_per_km
+    par_len = SCALE_PARASANGS * parasang_km * u_per_km
+    out.append(f'<line x1="{x}" y1="{y0}" x2="{x + max(km_len, par_len):.1f}" y2="{y0}"/>')
+    for i in range(0, SCALE_KM + 1, SCALE_KM_STEP):
+        tx = x + i * u_per_km
+        out.append(f'<line x1="{tx:.1f}" y1="{y0 - 5}" x2="{tx:.1f}" y2="{y0}"/>')
+        out.append(f'<text class="num" x="{tx:.1f}" y="{y0 - 8}">{i}</text>')
+    out.append(f'<text class="unit" x="{x + km_len + 8 + 2.6 * len(str(SCALE_KM)):.1f}" y="{y0 - 8}">km</text>')
+    for i in range(0, SCALE_PARASANGS + 1, SCALE_PARASANG_STEP):
+        tx = x + i * parasang_km * u_per_km
+        out.append(f'<line x1="{tx:.1f}" y1="{y0}" x2="{tx:.1f}" y2="{y0 + 5}"/>')
+        out.append(f'<text class="num" x="{tx:.1f}" y="{y0 + 15}">{i}</text>')
+        if i % (2 * SCALE_PARASANG_STEP) == 0:   # stadia at every other tick: seven five-figure numbers would touch
+            out.append(f'<text class="st" x="{tx:.1f}" y="{y0 + 26}">{i * stadia_per_parasang:,}</text>')
+    # the unit words start clear of the last number (about 5.2 units a character at 9.5 px)
+    out.append(f'<text class="unit" x="{x + par_len + 8 + 2.6 * len(str(SCALE_PARASANGS)):.1f}" y="{y0 + 15}">parasangs</text>')
+    out.append(f'<text class="unit" x="{x + par_len + 8 + 2.6 * len(f"{SCALE_PARASANGS * stadia_per_parasang:,}"):.1f}" y="{y0 + 26}">stadia</text>')
+    for i, t in enumerate(caption):
+        out.append(f'<text class="cap" x="{x - 2}" y="{y0 + 41 + 11 * i}">{esc(t)}</text>')
+    out.append("</g>")
+    return out
 
 
 def path_d(pts, k, tx, ty):
@@ -411,10 +472,18 @@ def build(ctx):
     paleo = geo["meta"].get("paleo")
     paleo_lines = textwrap.wrap(paleo["legend"], 40) if paleo else []
     credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
-    credit_lines = textwrap.wrap(credit, 42)
+    credit_lines = textwrap.wrap(credit, 46)
     route_lines = textwrap.wrap(route_legend, 40)
-    lh = 114 + 60 + (13 * len(paleo_lines) + 6 if paleo else 0) + 12 * len(credit_lines) + 6 + 13 * (len(route_lines) - 1) + 15
+    lh = 114 + 60 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
     lx, ly = 14, vb_h - lh - 14
+    sw, sh = SCALE_BOX_W, SCALE_BAR_H + 12 * len(credit_lines) + 4
+    sx, sy = lx + 236 + 12, vb_h - sh - 14
+    # neither box may hide a place: every marker and label anchor drawn must lie clear of both
+    boxes = {"legend": (lx, ly, 236, lh), "scale bar": (sx, sy, sw, sh)}
+    hidden = [f"{p['id']} under the {name}" for p in inside for name, (bx, by, bw, bh) in boxes.items()
+              if bx - 4 <= X(p["lon"]) <= bx + bw + 4 and by - 4 <= Y(p["lat"]) <= by + bh + 4]
+    if hidden:
+        raise ValueError("the SVG's legend boxes hide places: " + ", ".join(hidden))
     out.append(f'<g class="legend" transform="translate({lx},{ly})">')
     out.append(f'<rect class="box" x="0" y="0" width="236" height="{lh}" rx="2"/>')
     out.append('<text class="t" x="12" y="22">The march of the Ten Thousand</text>')
@@ -437,9 +506,15 @@ def build(ctx):
         out.append(f'<line x1="12" y1="{163 + dy}" x2="26" y2="{163 + dy}" class="modern"/>')
         for i, t in enumerate(paleo_lines):
             out.append(f'<text x="34" y="{167 + dy + 13 * i}">{esc(t)}</text>')
-    cy = (167 + 13 * len(paleo_lines) + 4 if paleo else 163) + dy
+    out.append("</g>")
+    # the scale bar (Wave 10, Phase 1) in its own box right of the legend, over the
+    # empty land south of the Mediterranean, with the source credits under it: the
+    # legend is shorter than before and clears Crete, whose marker it used to half cover
+    out.append(f'<g class="legend" transform="translate({sx},{sy})">')
+    out.append(f'<rect class="box" x="0" y="0" width="{sw}" height="{sh}" rx="2"/>')
+    out.extend(scale_block(k, 14, 4))
     for i, t in enumerate(credit_lines):
-        out.append(f'<text x="12" y="{cy + 12 * i}" font-size="10">{esc(t)}</text>')
+        out.append(f'<text x="12" y="{SCALE_BAR_H + 4 + 12 * i}" font-size="10">{esc(t)}</text>')
     out.append("</g>")
     out.append("</svg>")
     doc = "\n".join(out) + "\n"

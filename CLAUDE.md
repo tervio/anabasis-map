@@ -256,6 +256,14 @@ order:
   the overlay at `stages[].point`, its label staying where it is. The page infers
   nothing: the sentence it shows for a stage is the leg's `sentence`.
 - **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
+- **`scaleBar()`** — the scale bar: the last group in the overlay, rebuilt from `draw()`
+  only when the zoom or the viewport changes; kilometres over one baseline, parasangs
+  and their stadia under it (stadia alone once a parasang no longer fits), each unit the
+  largest value of its ladder no longer than a third of the viewport (kilometres on
+  1, 1.5, 2, 3, 5, 7.5, so always between a fifth and a third; whole parasangs and
+  stadia on 1, 2, 3, 5); above the pan hint, hidden under 420 px. `PARASANG_KM` and
+  `STADIA_PER_PARASANG` sit beside the projection constants and `build_svg.py` reads
+  them for the SVG's fixed bar, in its own box beside the legend (`docs/DECISIONS.md`).
 - **`ANCHORS`** — ids whose labels show at every zoom.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
   route path); `overlay` is untransformed, and markers and labels get their positions

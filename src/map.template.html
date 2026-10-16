@@ -131,6 +131,10 @@ svg#map.dragging{cursor:grabbing}
   background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 8px;border-radius:2px;
 }
 text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
+.scale text{font-size:10px;fill:var(--ink-dim);font-variant-numeric:tabular-nums}
+.scale .num{fill:var(--ink)}
+.scale .box{fill:var(--panel);fill-opacity:.8;stroke:var(--edge)}
+.scale line{stroke:var(--ink);stroke-width:1}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 58vh 1fr;height:auto;min-height:100%}
   .rail{border-right:0;border-bottom:1px solid var(--edge);order:1}
@@ -210,6 +214,20 @@ var SVG_OUTSIDE = {}; (DATA.meta.svg_outside || []).forEach(function(id){SVG_OUT
 var K = Math.cos(38*Math.PI/180);
 function px(lon){ return lon*K*100; }
 function py(lat){ return -lat*100; }
+/* ---- scale: kilometres and the book's units (Wave 10, Phase 1; docs/DECISIONS.md).
+   A projected unit is 0.01 degrees of latitude, so a kilometre is 100/KM_PER_DEG
+   units north-south everywhere and east-west along the standard parallel only, where
+   a degree of longitude is KM_PER_DEG*K = 87.7 km: the bar is true at 38N and says
+   so. The parasang is the conventional 30 stadia at Dakyns' 3 1/2 statute miles (his
+   note 2 to I.2): 5.63 km, a stadion of 188 m. Xenophon's own parasang comes out
+   shorter on most legs where it can be measured (the parasang diagnostic of
+   data/route.json: median 4.4 km), which the caption says. scripts/build_svg.py reads
+   PARASANG_KM and STADIA_PER_PARASANG out of this file so the two maps agree. ---- */
+var KM_PER_DEG = 111.32;
+var PARASANG_KM = 5.6327;             /* 3.5 statute miles of 1.609344 km */
+var STADIA_PER_PARASANG = 30;
+var STADION_KM = PARASANG_KM/STADIA_PER_PARASANG;
+var SCALE_CAPTION = ["A parasang of "+STADIA_PER_PARASANG+" stadia ("+PARASANG_KM.toFixed(2)+" km);", "Xenophon's is sometimes shorter.", "True at 38°N."];
 
 /* ---- basemap: Natural Earth coasts, rivers and lakes, clipped and simplified by
    scripts/fetch_geo.py and inlined by scripts/build.py, at two levels: the coarse
@@ -463,7 +481,7 @@ function measure(){
   });
 }
 measure();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){measure();draw();});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){measure();scaleKey=null;draw();});
 /* the order in which people labels claim space: the selection, then the hovered one,
    then those met on the march in route order, then the mentioned ones by name */
 var peopleNodes = nodes.filter(function(n){return n.people;});
@@ -474,6 +492,10 @@ peopleNodes.sort(function(a,b){
 });
 var OFFSETS = [[0,0],[0,-13],[0,13],[0,-26],[0,26],[1,-7],[-1,-7],[1,7],[-1,7]]; /* dx of +-1 means half a label width plus a little */
 function overlaps(a,b){return a.x<b.x+b.w+2 && a.x+a.w+2>b.x && a.y<b.y+b.h+2 && a.y+a.h+2>b.y;}
+/* the scale bar: the last thing in the overlay, laid out by scaleBar() from draw() */
+var gScale = el("g",{class:"scale","aria-hidden":"true"}); overlay.appendChild(gScale);
+var scaleKey = null;
+var hintEl = document.querySelector(".hint"), legendEl = document.querySelector(".legend");
 
 /* ---- transform ---- */
 var VB = {w:1000,h:700};
@@ -494,6 +516,70 @@ var raf=null;
 function setT(nx,ny,nk,animate){
   nk=Math.max(0.25,Math.min(60,nk)); tx=nx; ty=ny; k=nk;
   if(raf)return; raf=requestAnimationFrame(function(){raf=null;draw();});
+}
+/* ---- the scale bar: constant size in the overlay, following the zoom and the window.
+   One baseline; kilometres above it, the book's units below: parasangs with their
+   stadia under them, or stadia alone when not even one parasang fits. Each bar takes
+   the largest value of its ladder no longer than a third of the viewport. The
+   kilometre ladder (1, 1.5, 2, 3, 5, 7.5 times a power of ten) never steps by more
+   than 5/3, so the kilometre bar is always between a fifth and a third of the width;
+   the book's units count whole parasangs and stadia (1, 2, 3, 5 times a power of
+   ten). The budget shrinks where the legend leaves less room. Right-aligned above the pan hint, or at the bottom where
+   the hint is hidden; hidden under 420 px. Rebuilt only when the zoom or the viewport
+   changes, not on every pan. ---- */
+function pxPerKm(){ return k*(px(1)-px(0))/(KM_PER_DEG*K); }   /* screen pixels per kilometre at 38N */
+var KM_LADDER = [1,1.5,2,3,5,7.5], COUNT_LADDER = [1,2,3,5];
+var LADDER_SEGS = {"1":2, "1.5":3, "2":4, "3":3, "5":5, "7.5":3};   /* subdivisions per mantissa */
+function nice(unitPx, budget, m){
+  /* the largest m[i]*10^e whose length is at most budget, with its mantissa */
+  var best=null;
+  for(var e=-2;e<=4;e++) for(var i=0;i<m.length;i++){
+    var v=m[i]*Math.pow(10,e); if(v*unitPx<=budget) best={v:v,m:m[i]}; else return best;
+  }
+  return best;
+}
+function fmt(n){ var s=(Math.round(n*100)/100).toString(); return s.replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function scaleBar(){
+  if(VB.w<420){ gScale.style.display="none"; scaleKey=null; return; }
+  var key=k.toFixed(5)+"|"+VB.w+"|"+VB.h;
+  if(key===scaleKey) return;
+  scaleKey=key; gScale.style.display="";
+  while(gScale.firstChild) gScale.removeChild(gScale.firstChild);
+  var r=svg.getBoundingClientRect(), lr=legendEl.getBoundingClientRect(), hr=hintEl.getBoundingClientRect();
+  var room=(VB.w-14)-(lr.width?lr.right-r.left+12:0)-80;   /* clear of the legend, less the unit words */
+  var budget=Math.max(60, Math.min(VB.w/3, room));
+  var ppk=pxPerKm(), km=nice(ppk,budget,KM_LADDER);
+  var par=nice(ppk*PARASANG_KM,budget,COUNT_LADDER), lo, loPx, loUnit;
+  if(par && par.v>=1){ lo=par; loPx=ppk*PARASANG_KM; loUnit="parasangs"; }
+  else { lo=nice(ppk*STADION_KM,budget,COUNT_LADDER); loPx=ppk*STADION_KM; loUnit="stadia"; }
+  if(!km || !lo){ gScale.style.display="none"; return; }
+  var box=el("rect",{class:"box",rx:2}), c=el("g",{}); gScale.appendChild(box); gScale.appendChild(c);
+  var x0=10, y0=22;
+  function segs(m){ return LADDER_SEGS[String(m)]; }
+  function ticks(u, unitPx, dir){
+    var L=u.v*unitPx, n=segs(u.m);
+    for(var i=0;i<=n;i++){ var x=x0+L*i/n; c.appendChild(el("line",{x1:x.toFixed(1),y1:y0,x2:x.toFixed(1),y2:(y0+dir*6).toFixed(1)})); }
+    return L;
+  }
+  function numbers(u, L, y, mult, unit, cls){
+    var n=segs(u.m), sp=L/n, est=fmt(u.v*mult).length*5.5+6;
+    var step = sp>=est?1 : (n%2===0 && 2*sp>=est?2 : n);   /* every tick, every other, or the ends */
+    for(var i=0;i<=n;i+=step){
+      var t=el("text",{x:(x0+L*i/n).toFixed(1),y:y,"text-anchor":"middle",class:cls}); t.textContent=fmt(u.v*i/n*mult); c.appendChild(t);
+    }
+    var ut=el("text",{x:(x0+L+8+est/2).toFixed(1),y:y}); ut.textContent=unit; c.appendChild(ut);   /* clear of the last number */
+  }
+  var Lkm=ticks(km,ppk,-1), Llo=ticks(lo,loPx,1);
+  c.appendChild(el("line",{x1:x0,y1:y0,x2:(x0+Math.max(Lkm,Llo)).toFixed(1),y2:y0}));
+  numbers(km,Lkm,y0-10,1,"km","num");
+  var y=y0+17; numbers(lo,Llo,y,1,loUnit,"num");
+  if(loUnit==="parasangs"){ y+=12; numbers(lo,Llo,y,STADIA_PER_PARASANG,"stadia",""); }
+  SCALE_CAPTION.forEach(function(s,i){ y+=(i?12:16); var t=el("text",{x:x0-2,y:y}); t.textContent=s; c.appendChild(t); });
+  var bb; try{ bb=c.getBBox(); }catch(e){ bb={x:0,y:0,width:Math.max(Lkm,Llo)+80,height:y+4}; }
+  var pad=8, W=bb.width+2*pad, H=bb.height+2*pad, bx=bb.x-pad, by=bb.y-pad;
+  box.setAttribute("x",bx.toFixed(1)); box.setAttribute("y",by.toFixed(1)); box.setAttribute("width",W.toFixed(1)); box.setAttribute("height",H.toFixed(1));
+  var bottom = (hr.width && hr.height) ? (hr.top-r.top)-8 : VB.h-14;
+  gScale.setAttribute("transform","translate("+((VB.w-14)-(bx+W)).toFixed(1)+","+(bottom-(by+H)).toFixed(1)+")");
 }
 function draw(){
   scene.setAttribute("transform","translate("+tx.toFixed(3)+","+ty.toFixed(3)+") scale("+k.toFixed(5)+")");
@@ -569,6 +655,7 @@ function draw(){
     t.setAttribute("x",(k*px(+t.dataset.lon)+tx).toFixed(2));
     t.setAttribute("y",(k*py(+t.dataset.lat)+ty).toFixed(2));
   });
+  scaleBar();
 }
 function resize(){
   var r=svg.getBoundingClientRect();

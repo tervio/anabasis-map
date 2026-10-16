@@ -695,6 +695,41 @@ The per-leg table, from `data/route.json` (run 2026-10-01, 126 s): the regions p
 | 73 | Parthenium → Apollonia (Mysian) |  | march | uncertain | 29 | 28 |  |  | 0.5 | – | 15% |
 <!-- route-table-end -->
 
+**The scale bar: a parasang of 30 stadia at 5.63 km, true at 38°N.** Both maps carry a
+scale bar (Wave 10, Phase 1) in kilometres and in the book's units, parasangs and stadia
+(Dakyns' "furlongs"). The projection is equirectangular with its standard parallel at
+38°N, so a kilometre is the same length north–south everywhere and east–west only along
+that parallel, where a degree of longitude is 111.32 km × cos 38° = 87.7 km; the bar is
+true there and its caption says so. The parasang is the conventional 30 stadia
+(Herodotus 2.6 and 5.53), and its length is Dakyns' own: his note 2 to Book I chapter 2,
+on the twenty-two parasangs to the Maeander (anchored at 1.2.1), gives "30 stades,
+nearly 1 league, 3 1/2 statute miles, though not of uniform value in all parts of Asia",
+so 5.63 km and a stadion of 188 m. The template fixes them as `PARASANG_KM` and
+`STADIA_PER_PARASANG` beside the projection constants, and `build_svg.py` reads them out
+of it so the two maps cannot drift. The alternatives in use run from 177 m to the Attic
+185 m a stadion, 5.3 to 5.55 km a parasang; Dakyns' round Victorian figure sits a little
+above the top of that range, within two per cent of the Attic value. What the parasang
+diagnostic of `data/route.json` finds about Xenophon's own parasang: over the 32 legs
+with a full count the implied kilometres per parasang have a median of 4.4 (quartiles
+2.9 and 5.5, mean 4.6; the whole spread 1.0 to 16.8, the extremes being the dataset's
+points and Dakyns' lost stage rather than the march), and 23 of the 32 fall below
+5.3 km; so the caption says "Xenophon's is sometimes shorter" rather than pretending a
+fixed length. The interactive bar (`scaleBar()` in the overlay, from `draw()`) takes
+each unit's length as the largest value of its ladder no longer than a third of the
+viewport, kilometres over the baseline and parasangs with their stadia under it
+(stadia alone above the zoom where a parasang no longer fits), and hides itself under
+420 px. The kilometre ladder is 1, 1.5, 2, 3, 5 and 7.5 times a power of ten: no step is
+more than 5/3, the ratio of a third to a fifth, so the kilometre bar always lies between
+a fifth and a third of the viewport (checked over the whole zoom range at four widths:
+20.0 to 33.3 per cent). A 1-2-5 ladder cannot promise that, since its steps of 2 and 2.5
+let the bar fall to a sixth or 2/15. Parasangs and stadia are counted in whole numbers,
+1, 2, 3 and 5 times a power of ten. The SVG's bar is fixed, 400 km and 60 parasangs
+(1,800 stadia), in a box of its own right of the legend with the source credits under
+it, so that the legend did not grow over the Peloponnese; its length is computed from
+`common.px`, `K` and the frame's scale, never written in. `build_svg.py` fails the build
+if either box covers a place's marker. Plethra,
+fathoms and cubits appear in the text for widths and depths only and are not on the bar.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are
