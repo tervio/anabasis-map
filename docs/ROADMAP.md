@@ -903,6 +903,49 @@ ready and comment "@tervio" with the task's name and "is ready to inspect".
   source supports a change, the proposal says so. Each proposal ends with one line for
   the owner: approve, decline, or needs a source.
 
+**Two more side tasks (launched 2026-10-16, while Phase 5 runs locally).** The same
+rules as A and B, and one more: **change nothing in `data/`, `scripts/`, `src/` or
+`dist/`**, since the local session is rewriting the legs, the route and the pages at
+the same time. Each task writes only its own document, and its PR touches nothing else.
+Sources as for B: only what can be read in `data/raw/`, the text, or Pleiades and
+Natural Earth through their GitHub mirrors (pleiades.stoa.org is refused from the
+cloud; `raw.githubusercontent.com/isawnyu/pleiades-datasets/main/data/gis/places.csv`
+and `names.csv` work), each coordinate with the method `data/reconstructions.json`'s
+rules allow (the author's own figures, a name looked up in a gazetteer, a
+georeferenced public-domain map). Every proposal ends with one line for the owner:
+approve, decline, or needs a source.
+
+- **C: the places Xenophon names that the dataset lacks.** The open questions of
+  `docs/NAME_REPORT.md` (the `OPEN` table of `scripts/seed_name_index.py`) include 30
+  places the text names and `data/places.json` does not have, four of them on or
+  beside the march (Atarneus, the Carcasus, Ophrynium, Parium; the "To do" list of
+  `docs/STATUS.md` has their Pleiades ids). For each of the 30, in
+  `docs/MISSING_PLACES.md`: every occurrence with its citation and what the text says
+  there; whether the army was there, passed it, or it is only named; a Pleiades match
+  (id, title, representative point, precision) or why there is none; a proposed entry
+  for `places.json` as `docs/DATA.md` defines it (id, name, feature type, modern name,
+  coordinates, `coord_confidence`, and the mentions with kind, book, a short
+  paraphrase and refs); which `OPEN` words it would turn into forms; and, for one that
+  would touch the line (a new stage, or a place a leg's clue names), what that would
+  change, without running anything. The four on the march first, then by book. The
+  closing comment: "@tervio The missing places are ready to inspect".
+- **D: locating the episodes not drawn.** `data/episodes.json` has 183 episodes; the
+  82 whose location is not `high` are listed but not drawn (the rule:
+  `docs/DECISIONS.md`, "Episodes: the highlights first"). For each of the 82, in
+  `docs/EPISODE_LOCATIONS.md`: what the text says about where it happened (the
+  passages, the day counts, the landmarks), whether a place already in the dataset is
+  the right `at` after all, whether the text's own figures put it at a share along its
+  leg more surely than now, and whether a commentator readable in `data/raw/`
+  (Ainsworth 1844, Rennell 1816, Paradeisopoulos 2013 and 2014) or a gazetteer entry
+  identifies the spot, with page and a coordinate by an allowed method. Propose the new
+  `at`, `confidence` and `location_note`, or say that it stays as it is and why; never
+  raise a confidence without a source. Where a sourced point is not a place of the
+  dataset, propose how `episodes.json` would carry it (a new `at` form with its
+  source) as a question for the owner. Start with the owner's example, the Carduchian
+  pass turned by the volunteers (IV.3; case D15 of the divided marches), then the mad
+  honey (IV.25), the Taochian stronghold (IV.18) and the rest by book. The closing
+  comment: "@tervio The episode locations are ready to inspect".
+
 **Closing.** When the phases are done, `docs/STATUS.md` records the wave with numbers
 (the episodes chosen and drawn, the branches and the divided stretches, the cards, the
 report's counts before and after, the corrections made), the roadmap gets its
