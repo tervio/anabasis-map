@@ -227,6 +227,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 var DATA = JSON.parse(document.getElementById("data").textContent);
 /* context objects are background, like the coastlines: drawn, never listed or selected */
 var places = DATA.places.filter(function(p){return !p.context;});
+var nameOf = {}; DATA.places.forEach(function(p){ nameOf[p.id]=p.name; });
 var contextPlaces = DATA.places.filter(function(p){return p.context;});
 /* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
 var REF_ANCHORS = DATA.meta.ref_anchors || {};
@@ -366,7 +367,7 @@ function legParts(l){
     var sail = part.sail;
     gFaint.appendChild(el("path",{d:path(part.pts),fill:"none",stroke:"var(--route-dim)","stroke-width":sail?"1.8":"1.6","stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":sail?"1 5":"none","vector-effect":"non-scaling-stroke"}));
     var v = el("path",{d:path(part.pts),fill:"none",stroke:"var(--route)","stroke-width":sail?"2.4":"2.2","stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":legDash(sail,l.confidence),"vector-effect":"non-scaling-stroke"});
-    var ti=document.createElementNS(SVGNS,"title"); ti.textContent="Leg "+l.n+": "+l.from.replace(/_/g," ")+" to "+l.to.replace(/_/g," ")+" ("+(l.landing_vertex!=null?"by ship to a landing, then on foot":l.mode)+", "+l.confidence+")"+(l.sentence?" — "+l.sentence:""); v.appendChild(ti);
+    var ti=document.createElementNS(SVGNS,"title"); ti.textContent="Leg "+l.n+": "+nameOf[l.from]+" to "+nameOf[l.to]+" ("+(l.landing_vertex!=null?"by ship to a landing, then on foot":l.mode)+", "+l.confidence+")"+(l.sentence?" — "+l.sentence:""); v.appendChild(ti);
     gLive.appendChild(v);
     liveLegs.push({n:l.n, el:v, pts:part.pts, off:part.off, sail:sail, conf:l.confidence, from:l.from, to:l.to});
   });
@@ -1009,7 +1010,7 @@ function renderDetail(p){
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
-  var ll=detail.querySelector(".legline"); if(ll){ var lg2=legFor(p); ll.textContent="Leg "+lg2.n+", "+lg2.from.replace(/_/g," ")+" to "+lg2.to.replace(/_/g," ")+" ("+lg2.mode+", "+lg2.confidence+"): "+lg2.sentence; }
+  var ll=detail.querySelector(".legline"); if(ll){ var lg2=legFor(p); ll.textContent="Leg "+lg2.n+", "+nameOf[lg2.from]+" to "+nameOf[lg2.to]+" ("+lg2.mode+", "+lg2.confidence+"): "+lg2.sentence; }
   var txts=detail.querySelectorAll(".txt");
   p.mentions.forEach(function(m,i){ txts[i].textContent=m.detail; });
   var ets=detail.querySelectorAll(".eps .t");

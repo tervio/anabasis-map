@@ -278,13 +278,13 @@ LEGS = {
         figures=[("From this point he marched two stages--ten parasangs--to the river Psarus", {})],
         clues=[("two stages, ten parasangs, to the Psarus, two hundred feet broad", "two stages--ten parasangs--to the river Psarus")]),
     "pyramus_river": dict(
-        clues=[("Dakyns' text goes straight from the Psarus to Issus; the Pyramus is not named in it", "and from the Psarus he marched a single stage--five parasangs--to Issi")],
-        notes=["Dakyns omits the Pyramus (the dataset's mention says so): the Greek has one stage of five parasangs from the Sarus to the Pyramus and one of fifteen from the Pyramus to Issus. Only what Dakyns' text gives is recorded: his single stage of five parasangs from the Psarus to Issi is on the next leg with covers [17, 19]."]),
-    "issus": dict(
         figures=[("and from the Psarus he marched a single stage--five parasangs--to Issi", {})],
-        span=[17, 19],
+        clues=[("one stage, five parasangs, from the Psarus; Dakyns' text runs on to Issi without naming the Pyramus", "and from the Psarus he marched a single stage--five parasangs--to Issi")],
+        notes=["Dakyns omits the Pyramus (the dataset's mention says so). The Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has one stage of five parasangs from the Sarus to the Pyramus and two of fifteen from the Pyramus to Issus, so Dakyns' single stage of five parasangs from the Psarus is this one, the eye having skipped to Issi: the figure is put here (the owner's answer to b4 of docs/CORRECTIONS.md, option A). The Greek's two stages to Issus are not recorded as a figure, every figure being Dakyns' own words."]),
+    "issus": dict(
         halt=("Here they halted three days, and here Cyrus was joined by his fleet", 3),
-        clues=[("from the Psarus one stage, five parasangs, to Issus, the last city of Cilicia; the fleet joins", "a single stage--five parasangs--to Issi, the last city in Cilicia")]),
+        clues=[("Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins", "to Issi, the last city in Cilicia")],
+        notes=["The text gives no figure for this stage (see the Pyramus); the Greek's two stages and fifteen parasangs are not Dakyns' and are not recorded."]),
     "syrian_gates": dict(
         figures=[("From Issi, he marched a single stage--five parasangs--to the gates of Cilicia and Syria", {})],
         clues=[("one stage, five parasangs, to the Gates of Cilicia and Syria: two walls, the inner held by Syennesis, the outer by the king's garrison", "a single stage--five parasangs--to the gates of Cilicia and Syria"),
@@ -293,7 +293,7 @@ LEGS = {
         attested=1),
     "carsus_river": dict(
         clues=[("the Carsus, a hundred feet broad, flows through the gap between the two fortresses", "Through the gap between the two fortresses flows a river named the Carsus")],
-        notes=["The Carsus is the stream at the Gates themselves; the two stages are 5 km apart in the dataset."]),
+        notes=["The Carsus is the stream at the Gates themselves, so since the owner's answer to b5c of docs/CORRECTIONS.md the two stages share the Gates' point and this leg is zero-length."]),
     "myriandus": dict(
         figures=[("From this point Cyrus pursued his march, through Syria a single stage--five parasangs--to Myriandus", {})],
         halt=("Here they halted seven days, and here Xenias the Arcadian general", 7),
@@ -623,8 +623,11 @@ LEGS = {
         clues=[("the Hellenes in villages on the road to the sea, Medosades' villages, after Seuthes moved his camp away", "the Hellenes took up their quarters in some villages, selecting those in which they could best supply their commissariat, on the road to the sea"),
                ("from there they sailed across to Lampsacus", "From this place they sailed across to Lampsacus")],
         notes=["The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Black Sea because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."]),
+    "ophrynium": dict(
+        clues=[("Xenophon goes on from Lampsacus to Ophrynium the next day and sacrifices there", "The next day Xenophon went on to Ophrynium and sacrificed")],
+        notes=["The text names Xenophon only, but the march through the Troad sets out \"from that place\" (7.8.1), so the army is taken to have been with him (case D66 of docs/DECISIONS.md; Ophrynium became a stage on the owner's answer to C3 of docs/MISSING_PLACES.md). The text gives no way from Lampsacus; the Hellespont shore past Abydos and Dardanus is the obvious one."]),
     "troad": dict(
-        clues=[("from Lampsacus through the Troad", "From that place they marched through the Troad")],
+        clues=[("from Ophrynium through the Troad", "From that place they marched through the Troad")],
         attested=0,
         notes=[]),
     "mount_ida": dict(
@@ -642,7 +645,7 @@ LEGS = {
         attested=0),
     "certonus": dict(
         clues=[("Certonus by Atarneus", "through Adramytium and Certonus (4) by Atarneus")],
-        notes=["Certonus is read as Carene or Cytonium in other texts (docs/SOURCES.md); Atarneus, which the text names as passed, is not a place in the dataset."]),
+        notes=["Certonus is read as Carene or Cytonium in other texts (docs/SOURCES.md). Atarneus, which the text has the army pass, is a place in the dataset (route_nearby) but sets no constraint: \"by\" does not say how near, and Dakyns' note says Hug omits the words as a gloss. It lies 37.5 km from the dataset's Certonus and 11.9 km from Ainsworth's (the alternative)."]),
     "caicus_plain": dict(
         clues=[("into the plain of the Caicus", "coming into the plain of the Caicus, and so reached Pergamus")],
         attested=0),
@@ -760,15 +763,15 @@ REGIONS = {
     "mossynoeci": dict(
         extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=["cerasus", [37.95, 41.0]], confidence="argued",
                     sources=["Xenophon: from Cerasus the march reaches the Mossynoeci's frontier, crosses their country in eight stages to the Pontic Chalybes and the Tibareni, and Cotyora lies in the Tibareni's land; so the Mossynoeci hold the coast from near Cerasus to short of Cotyora",
-                             "the dataset's label lies 23 km west of Cotyora, beyond the leg's end; the extent follows the text's order instead"]),
+                             "the label stands at Pleiades' point (Barrington Directory: from Yasun Burnu to Giresun), between Cerasus and Cotyora, since the owner's answer to b2a of docs/CORRECTIONS.md; the extent follows the text's order"]),
         finds=["When they had reached the frontiers of the Mossynoecians", "eight stages in all, and reached the Chalybes"],
-        note="No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the dataset's label stands west of Cotyora, where the text puts the Tibareni."),
+        note="No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the label stands inland of it, between Cerasus and Cotyora."),
     "tibareni": dict(
         extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=[[37.95, 41.0], "cotyora"], confidence="argued",
                     sources=["Xenophon: the Tibareni's country is flatter, their forts lie on the shore, and two days through it bring the army to Cotyora, a colony of Sinope in the land of the Tibareni",
-                             "the dataset's label lies 57 km west of Cotyora, beyond the leg's end; the extent follows the text, which puts Cotyora in their country"]),
+                             "the label stands at Pleiades' point, 28 km west of Cotyora, since the owner's answer to b2b of docs/CORRECTIONS.md: still beyond the leg's end, but the text puts Cotyora in their country, and the extent follows the text"]),
         finds=["in two days reached Cotyora"],
-        note="No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the dataset's label near Unye stands beyond the leg's end and is not the extent."),
+        note="No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the label, 28 km west of Cotyora, stands beyond the leg's end and is not the extent."),
     "bithynian_thrace": dict(
         extent=dict(kind="argued", shape="corridor", coast=True, max_km=30, between=["acherusian_chersonese", "calpe"], confidence="argued",
                     sources=["Xenophon: Asiatic Thrace runs from the mouth of the Euxine to Heraclea, on the right as you sail in, and Cheirisophus marched through it along the seaboard to Calpe"]),
@@ -789,7 +792,7 @@ REGIONS = {
         note="No polygon exists. The Black Sea coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."),
     "troad": dict(
         extent=dict(kind="polygon", confidence="conventional"),
-        note="The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Lampsacus lies in Dardania and Mount Ida on the polygon's edge, so the path crosses it between them."),
+        note="The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Ophrynium lies inside it and Mount Ida on the polygon's edge, so the leg between them starts in it."),
 }
 
 # ---- the divided marches (Wave 10, Phase 5) ---------------------------------------------

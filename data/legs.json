@@ -33,8 +33,8 @@
       "Every sail leg says why (`sail.why`, cited); the Wave 8 sail legs are kept except Salmydessus-Lampsacus."
     ],
     "counts": {
-      "legs": 73,
-      "point_stages": 74,
+      "legs": 74,
+      "point_stages": 75,
       "region_stages": 23,
       "regions_passed": 23,
       "extents_by_kind": {
@@ -54,7 +54,7 @@
       "stathmoi_total": 201,
       "parasangs_total": 791,
       "modes": {
-        "march": 67,
+        "march": 68,
         "sail": 6
       },
       "sail_why": {
@@ -67,8 +67,8 @@
         "march": 2,
         "sail": 3
       },
-      "zero_length": 2,
-      "clues": 140,
+      "zero_length": 3,
+      "clues": 141,
       "constraints": 29,
       "attested": 29
     }
@@ -658,33 +658,6 @@
       "to_seq": 18,
       "mode": "march",
       "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "1.4.1"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "Dakyns' text goes straight from the Psarus to Issus; the Pyramus is not named in it",
-          "ref": "1.4.1"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "Dakyns omits the Pyramus (the dataset's mention says so): the Greek has one stage of five parasangs from the Sarus to the Pyramus and one of fifteen from the Pyramus to Issus. Only what Dakyns' text gives is recorded: his single stage of five parasangs from the Psarus to Issi is on the next leg with covers [17, 19]."
-      ]
-    },
-    {
-      "n": 15,
-      "from": "pyramus_river",
-      "to": "issus",
-      "from_seq": 18,
-      "to_seq": 19,
-      "mode": "march",
-      "through": [],
       "stathmoi": 1,
       "parasangs": 5,
       "figures": [
@@ -695,23 +668,52 @@
           "read": "and from the Psarus he marched a single stage--five parasangs--to Issi",
           "span": [
             17,
-            19
+            18
           ]
         }
       ],
       "refs": [
         "1.4.1"
       ],
-      "halt_days": 3,
+      "halt_days": 0,
       "clues": [
         {
-          "text": "from the Psarus one stage, five parasangs, to Issus, the last city of Cilicia; the fleet joins",
+          "text": "one stage, five parasangs, from the Psarus; Dakyns' text runs on to Issi without naming the Pyramus",
           "ref": "1.4.1"
         }
       ],
       "constraints": [],
       "attested": null,
-      "notes": [],
+      "notes": [
+        "Dakyns omits the Pyramus (the dataset's mention says so). The Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has one stage of five parasangs from the Sarus to the Pyramus and two of fifteen from the Pyramus to Issus, so Dakyns' single stage of five parasangs from the Psarus is this one, the eye having skipped to Issi: the figure is put here (the owner's answer to b4 of docs/CORRECTIONS.md, option A). The Greek's two stages to Issus are not recorded as a figure, every figure being Dakyns' own words."
+      ]
+    },
+    {
+      "n": 15,
+      "from": "pyramus_river",
+      "to": "issus",
+      "from_seq": 18,
+      "to_seq": 19,
+      "mode": "march",
+      "through": [],
+      "stathmoi": null,
+      "parasangs": null,
+      "figures": [],
+      "refs": [
+        "1.4.1"
+      ],
+      "halt_days": 3,
+      "clues": [
+        {
+          "text": "Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins",
+          "ref": "1.4.1"
+        }
+      ],
+      "constraints": [],
+      "attested": null,
+      "notes": [
+        "The text gives no figure for this stage (see the Pyramus); the Greek's two stages and fifteen parasangs are not Dakyns' and are not recorded."
+      ],
       "halt_ref": "1.4.1"
     },
     {
@@ -786,8 +788,9 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "The Carsus is the stream at the Gates themselves; the two stages are 5 km apart in the dataset."
-      ]
+        "The Carsus is the stream at the Gates themselves, so since the owner's answer to b5c of docs/CORRECTIONS.md the two stages share the Gates' point and this leg is zero-length."
+      ],
+      "zero_length": true
     },
     {
       "n": 18,
@@ -2691,14 +2694,14 @@
             "confidence": "argued",
             "sources": [
               "Xenophon: from Cerasus the march reaches the Mossynoeci's frontier, crosses their country in eight stages to the Pontic Chalybes and the Tibareni, and Cotyora lies in the Tibareni's land; so the Mossynoeci hold the coast from near Cerasus to short of Cotyora",
-              "the dataset's label lies 23 km west of Cotyora, beyond the leg's end; the extent follows the text's order instead"
+              "the label stands at Pleiades' point (Barrington Directory: from Yasun Burnu to Giresun), between Cerasus and Cotyora, since the owner's answer to b2a of docs/CORRECTIONS.md; the extent follows the text's order"
             ],
             "refs": [
               "5.4.1",
               "5.5.1"
             ]
           },
-          "note": "No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the dataset's label stands west of Cotyora, where the text puts the Tibareni."
+          "note": "No polygon exists. The coast corridor from Cerasus to a point 15 km short of Cotyora (37.95 E), within 15 km of the sea; the label stands inland of it, between Cerasus and Cotyora."
         },
         {
           "id": "tibareni",
@@ -2718,13 +2721,13 @@
             "confidence": "argued",
             "sources": [
               "Xenophon: the Tibareni's country is flatter, their forts lie on the shore, and two days through it bring the army to Cotyora, a colony of Sinope in the land of the Tibareni",
-              "the dataset's label lies 57 km west of Cotyora, beyond the leg's end; the extent follows the text, which puts Cotyora in their country"
+              "the label stands at Pleiades' point, 28 km west of Cotyora, since the owner's answer to b2b of docs/CORRECTIONS.md: still beyond the leg's end, but the text puts Cotyora in their country, and the extent follows the text"
             ],
             "refs": [
               "5.5.2"
             ]
           },
-          "note": "No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the dataset's label near Unye stands beyond the leg's end and is not the extent."
+          "note": "No polygon exists. The coast about Cotyora, from 15 km east of it, within 15 km of the sea; the label, 28 km west of Cotyora, stands beyond the leg's end and is not the extent."
         }
       ],
       "stathmoi": 10,
@@ -3385,20 +3388,47 @@
     {
       "n": 63,
       "from": "lampsacus",
-      "to": "mount_ida",
+      "to": "ophrynium",
       "from_seq": 85,
-      "to_seq": 87,
+      "to_seq": 86,
+      "mode": "march",
+      "through": [],
+      "stathmoi": null,
+      "parasangs": null,
+      "figures": [],
+      "refs": [
+        "7.8.1"
+      ],
+      "halt_days": 0,
+      "clues": [
+        {
+          "text": "Xenophon goes on from Lampsacus to Ophrynium the next day and sacrifices there",
+          "ref": "7.8.1"
+        }
+      ],
+      "constraints": [],
+      "attested": null,
+      "notes": [
+        "The text names Xenophon only, but the march through the Troad sets out \"from that place\" (7.8.1), so the army is taken to have been with him (case D66 of docs/DECISIONS.md; Ophrynium became a stage on the owner's answer to C3 of docs/MISSING_PLACES.md). The text gives no way from Lampsacus; the Hellespont shore past Abydos and Dardanus is the obvious one."
+      ]
+    },
+    {
+      "n": 64,
+      "from": "ophrynium",
+      "to": "mount_ida",
+      "from_seq": 86,
+      "to_seq": 88,
       "mode": "march",
       "through": [
         {
           "id": "troad",
-          "seq": 86,
+          "seq": 87,
           "extent": {
             "kind": "polygon",
             "confidence": "conventional",
             "source": "data/areas.json"
           },
-          "note": "The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Lampsacus lies in Dardania and Mount Ida on the polygon's edge, so the path crosses it between them."
+          "note": "The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Ophrynium lies inside it and Mount Ida on the polygon's edge, so the leg between them starts in it."
         }
       ],
       "stathmoi": null,
@@ -3410,7 +3440,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "from Lampsacus through the Troad",
+          "text": "from Ophrynium through the Troad",
           "ref": "7.8.1"
         },
         {
@@ -3423,11 +3453,11 @@
       "notes": []
     },
     {
-      "n": 64,
+      "n": 65,
       "from": "mount_ida",
       "to": "antandrus",
-      "from_seq": 87,
-      "to_seq": 88,
+      "from_seq": 88,
+      "to_seq": 89,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3448,11 +3478,11 @@
       "notes": []
     },
     {
-      "n": 65,
+      "n": 66,
       "from": "antandrus",
       "to": "thebe_plain",
-      "from_seq": 88,
-      "to_seq": 89,
+      "from_seq": 89,
+      "to_seq": 90,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3481,11 +3511,11 @@
       "notes": []
     },
     {
-      "n": 66,
+      "n": 67,
       "from": "thebe_plain",
       "to": "adramyttium",
-      "from_seq": 89,
-      "to_seq": 90,
+      "from_seq": 90,
+      "to_seq": 91,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3506,11 +3536,11 @@
       "notes": []
     },
     {
-      "n": 67,
+      "n": 68,
       "from": "adramyttium",
       "to": "certonus",
-      "from_seq": 90,
-      "to_seq": 91,
+      "from_seq": 91,
+      "to_seq": 92,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3529,15 +3559,15 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "Certonus is read as Carene or Cytonium in other texts (docs/SOURCES.md); Atarneus, which the text names as passed, is not a place in the dataset."
+        "Certonus is read as Carene or Cytonium in other texts (docs/SOURCES.md). Atarneus, which the text has the army pass, is a place in the dataset (route_nearby) but sets no constraint: \"by\" does not say how near, and Dakyns' note says Hug omits the words as a gloss. It lies 37.5 km from the dataset's Certonus and 11.9 km from Ainsworth's (the alternative)."
       ]
     },
     {
-      "n": 68,
+      "n": 69,
       "from": "certonus",
       "to": "caicus_plain",
-      "from_seq": 91,
-      "to_seq": 92,
+      "from_seq": 92,
+      "to_seq": 93,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3558,11 +3588,11 @@
       "notes": []
     },
     {
-      "n": 69,
+      "n": 70,
       "from": "caicus_plain",
       "to": "pergamum",
-      "from_seq": 92,
-      "to_seq": 93,
+      "from_seq": 93,
+      "to_seq": 94,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3583,11 +3613,11 @@
       "notes": []
     },
     {
-      "n": 70,
+      "n": 71,
       "from": "pergamum",
       "to": "asidates_tower",
-      "from_seq": 93,
-      "to_seq": 94,
+      "from_seq": 94,
+      "to_seq": 95,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3615,11 +3645,11 @@
       ]
     },
     {
-      "n": 71,
+      "n": 72,
       "from": "asidates_tower",
       "to": "halisarna",
-      "from_seq": 94,
-      "to_seq": 95,
+      "from_seq": 95,
+      "to_seq": 96,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3642,11 +3672,11 @@
       ]
     },
     {
-      "n": 72,
+      "n": 73,
       "from": "halisarna",
       "to": "parthenium",
-      "from_seq": 95,
-      "to_seq": 96,
+      "from_seq": 96,
+      "to_seq": 97,
       "mode": "march",
       "through": [],
       "stathmoi": null,
@@ -3667,11 +3697,11 @@
       "notes": []
     },
     {
-      "n": 73,
+      "n": 74,
       "from": "parthenium",
       "to": "apollonia_mysia",
-      "from_seq": 96,
-      "to_seq": 97,
+      "from_seq": 97,
+      "to_seq": 98,
       "mode": "march",
       "through": [],
       "stathmoi": null,

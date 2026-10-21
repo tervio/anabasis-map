@@ -35,12 +35,12 @@ in their `meta` blocks.
 | `modern` | yes | modern place and country, or an honest "uncertain, <area>" |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
-| `route_sequence` | yes | integer 1–97, or `null` for places never reached. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
+| `route_sequence` | yes | integer 1–98, or `null` for places never reached. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
 | `mentions` | yes | at least one, unless the place is a context object (then exactly none) |
 | `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
 | `note` | context objects only | why the place is here and where the text alludes to it |
 | `see` | context objects only | citations of the allusion, each resolving in the text; may be empty |
-| `alternatives` | no | sourced alternative locations for a disputed place, `[{lat, lon, source, uri, note}]`; the maps light them up on hover or selection. Seeded from Pleiades by `scripts/seed_alternatives.py` (a Pleiades point 15 km or more from ours, for settlement-like places); hand-added entries with another `source` survive a re-seed |
+| `alternatives` | no | sourced alternative locations for a disputed place, `[{lat, lon, source, uri, note}]`; the maps light them up on hover or selection. Seeded by `scripts/seed_alternatives.py`: its `HAND` table first (a readable source's point with the page cited, Wave 10 Phase 8), then Pleiades (a Pleiades point 15 km or more from ours, for settlement-like places); other hand-added entries with a non-Pleiades `source` survive a re-seed |
 
 #### coord_confidence
 
@@ -309,7 +309,7 @@ centroid and the Delta of Thrace.
 
 ## legs.json
 
-The 73 legs between the 74 point stages (Waves 8–9), one per consecutive pair of point
+The 74 legs between the 75 point stages (Waves 8–9), one per consecutive pair of point
 stages, with the 23 region stages between them as `through`: what Xenophon says about
 each, cited, and the extent each region's path must enter. Seeded by
 `scripts/seed_legs.py`; hand edits survive only until it is re-run, so every lasting

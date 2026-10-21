@@ -850,15 +850,63 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     VI.9 re-measured on the redrawn leg 55 (0.91); VI.5 on leg 51, its citation kept.
   - Docs: DECISIONS (the text without the file's quirks; the episode answers), DATA,
     ROADMAP (conventions), SOURCES, CLAUDE.md, the two proposal documents.
+- Wave 10, Phase 8, and the owner's answers to the three proposal documents
+  (2026-10-21, local). The owner took every recommendation of `docs/MENTION_AUDIT.md`,
+  `docs/CORRECTIONS.md` and `docs/MISSING_PLACES.md`, and ruled that every decision stays
+  revisable once a first version is on the web and external feedback comes in.
+  - **Mention audit:** P1 widens `person_origin` to a named or singled-out individual;
+    P2, P3 drop Artagerses and Polynicus; P4, P5 delete two unsupported mentions; P6 a
+    `ref_note` (Book VI's Phrygia is Hellespontine); P10 the four desert stages one
+    figure over 42–44; P11 the Mossynoeci's eight stages from their marker.
+  - **Missing places:** 26 added at their Pleiades points, pinned in
+    `fetch_pleiades.py` with the reasons; five citations moved to the re-anchored marks;
+    26 words out of `OPEN`. Ophrynium is stage 86 (98 stages, 74 legs) and VII.23 is
+    drawn at it. Seven new river places: six stems in `fetch_geo.py` (the Iris traced
+    to the sea past the Kelkit by a new `to_mouth` option), the Selinus none.
+  - **Phase 8:** alternatives for Theches, Certonus and the Armenian Phasis (a `HAND`
+    table in `seed_alternatives.py`); the Zapatas to the Great Zab's mouth, its stem
+    re-anchored; the Centrites to the Botan's mouth; the Mossynoeci, Tibareni and
+    Phoenicia labels and Antandrus to Pleiades' points; the Carsus to the Gates; Dakyns'
+    five parasangs on the Pyramus stage; every region marker at its run's midpoint.
+    Each moved point keeps its old position in its provenance `reasoning`; the
+    reconstructions' distances recomputed.
+  - **The line:** one run of `infer_route.py`. Only the expected legs changed: the
+    Pyramus leg to Issus no longer uncertain, the Carsus leg zero-length, the Zapatas
+    legs (the Caenae stretch now 10.5 km a parasang, flagged and disagreeing, the cost
+    b1 named), the Carduchian and Armenian legs, the split at Ophrynium, Antandrus'
+    two legs; six region markers moved. The episodes measured along legs 37, 39 and 40
+    re-measured by the rules their notes give. The diagnostics table in
+    `docs/DECISIONS.md` regenerated.
+
+  | | before | after |
+  | --- | --- | --- |
+  | named places, stages, legs | 169, 97, 73 | 195, 98, 74 |
+  | peoples (encountered + mentioned) | 50 (24 + 26) | 51 (25 + 26) |
+  | mentions | 234 | 263 |
+  | open name questions; occurrences linked | 41; 917 | 15; 952 |
+  | legs attested, inferred, uncertain | 13, 11, 49 | 13, 13, 48 |
+  | parasang figures flagged | 26 of 39 | 27 of 39 |
+  | stages snapped from the sea; places in the sea | 5; 6 | 3; 3 |
+  | named rivers drawn, without a line | 15, 5 | 21, 6 |
+  | places with alternatives; episodes drawn | 6; 106 | 8; 107 |
+
+  - Open, each needing a source: Caenae and the villages of Parysatis (b1′), the
+    Chalybes (b2c), a finer coast for Perinthus and Selymbria (b5a), the Mardians
+    (C11), the Selinus at Ephesus (C16), Locris (C27). Two build warnings are new and
+    honest: the Halys and the Iris stand 92 and 20 km off their drawn rivers, Pleiades'
+    point for each being the centre of a box over the whole course.
+  - Found in the browser check and fixed: the map's sidebar and the provenance page's
+    place cards named a leg's ends by their ids ("theches to trapezus", "mount ida");
+    they now give the names.
+  - Docs: DECISIONS (the answers, the river table, the markers rule, the extents, the
+    Pontic labels and the Zab), CLAUDE.md, README, DATA, the three proposal documents.
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`). Done: Phases 0 to 7, and the episode locations. Phase 8
-waits on the owner's choice of corrections. Waiting on the owner, every item numbered
-to answer by: the mention audit's proposals P1–P7, P10 and P11 (`docs/MENTION_AUDIT.md`;
-P8 and P9 settled by the owner's rule on Gutenberg quirks); the Phase 8 proposals a1–b6
-(`docs/CORRECTIONS.md`; then Phase 8 makes the approved ones); and the places the
-dataset lacks, C1–C30 (`docs/MISSING_PLACES.md`).
+Wave 10 (`docs/ROADMAP.md`) is complete: Phases 0 to 8, the side tasks and the owner's
+answers to every proposal document (2026-10-21). Next, on the owner's word: the
+remaining side findings below, then the first web version (the owner, 2026-10-21: all
+decisions revisable once it is published and external feedback comes in).
 
 ## To do (not blockers)
 
@@ -867,10 +915,25 @@ dataset lacks, C1–C30 (`docs/MISSING_PLACES.md`).
   (stathmos counts of legs 39 and 48, Greek section numbers in notes, pages in the
   reconstructions): check each against its source and fix what is wrong.
 
-Planned on 2026-10-14 as Wave 10 in `docs/ROADMAP.md`: the items below in eight phases,
-to be run locally, with the owner's checkpoints after the episode candidates, the
-divided-march cases and the proposed corrections. The items stay here as the
-specifications the phases refer to.
+- Needing a source before anything can be done, each recorded where it was found:
+  Caenae and the villages of Parysatis (`docs/CORRECTIONS.md`, b1′: Ainsworth's ninety
+  miles from the Adhem mouth might be laid along the Tigris stem, a rule to decide);
+  the Chalybes on the route (b2c); a finer coast for Perinthus and Selymbria (b5a: GSHHG
+  full resolution, LGPL, to be fetched and tested); the Mardians (`docs/MISSING_PLACES.md`,
+  C11), the Selinus at Ephesus (C16), Locris (C27).
+- Questions for the owner that no proposal put: whether the place `chalybes` should be
+  split into the Chalybes of Book IV and the Pontic Chalybes of 5.5.1 (found under b2c);
+  whether the Greek's two stages and fifteen parasangs from the Pyramus to Issus may be
+  recorded although Dakyns lacks them (b4, option B); whether the Gates and the Carsus
+  should move to Pleiades' Kilikiai Pylai (b5c's option); whether the mouths of the
+  Halys and the Iris may be taken from the river lines (a new rule; C18–C21); the
+  Lyceum as a form of Athens (C30); Hellas, Asia and Europe as labels, the Chaldaeans
+  as the Chalybes, Jason's beach (`docs/MISSING_PLACES.md`, "Not among the 30").
+
+Planned on 2026-10-14 as Wave 10 in `docs/ROADMAP.md` and done by 2026-10-21: the items
+below in eight phases, run locally, with the owner's checkpoints after the episode
+candidates, the divided-march cases and the proposed corrections. The items stay here
+as the specifications the phases referred to.
 
 - Places Xenophon names that the dataset lacks (found in Wave 10, Phase 7; the open
   questions of `docs/NAME_REPORT.md`, each with its note): on or beside the march,

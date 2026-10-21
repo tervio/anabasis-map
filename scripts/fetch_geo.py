@@ -40,7 +40,8 @@ Wave 7 adds a second level of detail and the rivers Xenophon names:
     stem through the reach NAMED_RIVERS picks for it, so that every river place stands
     on a drawn line at every zoom. A stem runs upstream from the anchor reach along the
     contributor of greatest discharge and downstream until the reach joins a river
-    larger than itself. Where the identification is the conventional one among several
+    larger than itself, or to the sea where the table says `to_mouth` (the Iris, whose
+    name the ancients kept below the larger Lycus). Where the identification is the conventional one among several
     (Teleboas, Harpasus, the Armenian Phasis: docs/DECISIONS.md) the line says so, and
     the point is never moved: the distance from the place to its line is recorded and
     scripts/common.py warns above 5 km. Rivers the table marks `none` get no line and
@@ -110,7 +111,7 @@ NAMED_RIVERS = {
     "cydnus_river": {"reach": 20678190, "identification": "secure", "note": "the Berdan (Tarsus) Cayi"},
     "psarus_river": {"reach": 20677533, "identification": "secure", "note": "the Seyhan (Sarus); the stem is the Zamanti branch, the greater discharge above the Goksu junction"},
     "pyramus_river": {"reach": 20678782, "identification": "secure", "note": "the Ceyhan"},
-    "carsus_river": {"reach": None, "identification": "none", "note": "the stream at the Syrian Gates is uncertain and in any case below 1 m3/s; the nearest reach, 15 km away, is a different stream"},
+    "carsus_river": {"reach": None, "identification": "none", "note": "the Merkez Su between the walls of the Gates is below 1 m3/s; the nearest reach, 16 km away, is a different stream"},
     "chalus_river": {"reach": 20690406, "identification": "secure", "note": "the Quwayq (Queiq) at Aleppo"},
     "dardas_river": {"reach": None, "identification": "none", "note": "the Dardas (Daradax) is a short stream or spring by Belesys' park whose identification is uncertain; nothing but the Euphrates itself is within 15 km in HydroRIVERS"},
     "euphrates": {"reach": 20695274, "identification": "secure", "note": "the Euphrates at Thapsacus; the stem runs upstream along the greater discharge and downstream to the Gulf, where the reconstruction of c. 400 BC replaces it (data/paleo.json)"},
@@ -118,13 +119,21 @@ NAMED_RIVERS = {
     "mascas_river": {"reach": None, "identification": "none", "note": "the Mascas 'flows round' Corsote (1.5.4) and is read as a channel or loop of the Euphrates; HydroRIVERS has no separate line, and the Euphrates stem passes 1 km from the point"},
     "tigris": {"reach": 20735156, "identification": "secure", "note": "the Tigris at the crossing near Sittace; the stem runs to the Gulf, where the reconstruction of c. 400 BC replaces it"},
     "physcus_river": {"reach": None, "identification": "none", "note": "read as the Adhaim by some and the Diyala by others (the dataset says 'probably the Adhaim or Diyala'); the point lies 24 km from either, so neither is drawn as the Physcus"},
-    "zapatas_river": {"reach": 20704306, "identification": "secure", "note": "the Great Zab; the dataset's crossing point stands 15 km east of the stem, which is recorded, not corrected"},
-    "centrites_river": {"reach": 20657989, "identification": "secure", "note": "the Botan (Bohtan) Su, the usual identification; the dataset's point stands 40 km south of the river's course in HydroRIVERS, inside the Carduchian mountains, which is recorded as a diagnostic, not corrected"},
+    "zapatas_river": {"reach": 20693357, "identification": "secure", "note": "the Great Zab, from its last reach above the Tigris, where the crossing has been placed since the owner's answer to b1 of docs/CORRECTIONS.md (until then the point and this stem stood on the Lesser Zab)"},
+    "centrites_river": {"reach": 20657989, "identification": "secure", "note": "the Botan (Bohtan) Su, the usual identification; the crossing has stood at its mouth since the owner's answer to b3 of docs/CORRECTIONS.md (until then 40 km south of the river, in the Carduchian mountains)"},
     "teleboas_river": {"reach": 20639898, "identification": "conventional", "note": "the Karasu of Mus, the conventional reading; other editors read the Murat itself or a stream further east"},
     "euphrates_sources": {"reach": 20632132, "identification": "conventional", "note": "the headwater stem of the Murat nearest the point; which branch Xenophon's 'sources' are is not settled"},
     "phasis_river_armenia": {"reach": 20615314, "identification": "conventional", "note": "the upper Aras in the Pasinler plain, the usual identification of Book IV's Phasis; the point lies 25 km west of the stem"},
     "harpasus_river": {"reach": 20604424, "identification": "conventional", "note": "the Coruh, the conventional reading; others read the Kelkit or a stream nearer Bayburt"},
     "phasis_colchis": {"reach": 20565620, "identification": "secure", "note": "the Rioni at Poti; the place is the city and river together"},
+    # the rivers added on the owner's answers to docs/MISSING_PLACES.md (2026-10-21)
+    "carcasus_river": {"reach": 20631068, "identification": "conventional", "note": "the Ilyas Cayi, Barrington's Karkasos, a tributary of the Bakircay (the Caicus); whether it is the stream the raiders crossed depends on where the tower stood"},
+    "selinus_scillus": {"reach": None, "identification": "none", "note": "the stream past Krestena is below 1 m3/s and is not in HydroRIVERS at this cut; the nearest reach, 3 km away, is the Alpheus itself"},
+    "thermodon_river": {"reach": 20587798, "identification": "secure", "note": "the Terme Cayi to its mouth, which the fleet passed"},
+    "iris_river": {"reach": 20607078, "identification": "secure", "to_mouth": True, "note": "the Yesilirmak from Tokat (Comana) by Amasya to the sea; traced down to the mouth past the Kelkit, the ancient Lycus, which carries about as much water and would otherwise be taken for the main stem"},
+    "halys_river": {"reach": 20576932, "identification": "secure", "note": "the Kizilirmak, traced up from its mouth by Kirikkale and Kayseri to Sivas; Pleiades' point, which the dataset uses, is the centre of a box over the whole course"},
+    "parthenius_river": {"reach": 20577133, "identification": "secure", "note": "the Bartin Cayi to its mouth"},
+    "lycus_river": {"reach": 20585622, "identification": "conventional", "note": "the Gulunc Cayi east of Karadeniz Eregli, Barrington's Lykos at Heraclea"},
 }
 
 # Standard parallel of the page's projection (see src/map.template.html).
@@ -232,17 +241,18 @@ def reach_lines(f):
     return [g["coordinates"]] if g["type"] == "LineString" else list(g["coordinates"])
 
 
-def stem(anchor, by_id, ups):
+def stem(anchor, by_id, ups, to_mouth=False):
     """The main stem through a reach: upstream along the contributor of greatest
     discharge to the source, downstream while the reach stays the largest contributor
-    of the next one (it stops where the river joins a larger river)."""
+    of the next one (it stops where the river joins a larger river), or to the sea with
+    to_mouth, for a river whose name the ancients kept below a larger tributary."""
     dis = lambda i: by_id[i]["properties"]["DIS_AV_CMS"]
     down, cur = [anchor], anchor
     while True:
         nd = by_id[cur]["properties"]["NEXT_DOWN"]
         if nd == 0 or nd not in by_id:
             break
-        if any(dis(u) > dis(cur) for u in ups.get(nd, []) if u != cur and u in by_id):
+        if not to_mouth and any(dis(u) > dis(cur) for u in ups.get(nd, []) if u != cur and u in by_id):
             break
         down.append(nd)
         cur = nd
@@ -285,7 +295,7 @@ def named_rivers(places, by_id, ups, clip, tol, min_extent):
             continue
         if spec["reach"] not in by_id:
             raise SystemExit(f"NAMED_RIVERS: reach {spec['reach']} for {pid} is not in the file")
-        chain = stem(spec["reach"], by_id, ups)
+        chain = stem(spec["reach"], by_id, ups, spec.get("to_mouth", False))
         used.update(chain)
         geom = linemerge(MultiLineString([LineString(l) for i in chain for l in reach_lines(by_id[i]) if len(l) > 1]))
         pieces = []

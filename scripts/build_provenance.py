@@ -207,7 +207,7 @@ def build(ctx):
                          "The coordinates above are the label's position and never an endpoint of the inference.</dd>")
             lg = leg_reaching.get(p["route_sequence"])
             if lg:
-                h.append(f'<dt>The line</dt><dd>leg {lg["n"]} <a href="#leg-{lg["n"]}">{esc(lg["from"].replace("_", " "))} → {esc(lg["to"].replace("_", " "))}</a> ({lg["mode"]}, {lg["confidence"]}): {esc(lg.get("sentence", ""))}</dd>')
+                h.append(f'<dt>The line</dt><dd>leg {lg["n"]} <a href="#leg-{lg["n"]}">{esc(ctx.by_id[lg["from"]]["name"])} → {esc(ctx.by_id[lg["to"]]["name"])}</a> ({lg["mode"]}, {lg["confidence"]}): {esc(lg.get("sentence", ""))}</dd>')
         rw = recon_by_stage.get(p["id"], [])
         if rw:
             items = []

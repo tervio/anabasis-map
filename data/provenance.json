@@ -27,8 +27,8 @@
       "Seeded by scripts/fetch_pleiades.py; hand edits are expected and survive only until it is re-run."
     ],
     "counts": {
-      "places": 176,
-      "pleiades_matches": 148
+      "places": 202,
+      "pleiades_matches": 174
     }
   },
   "places": {
@@ -430,14 +430,14 @@
         "lat": 36.75,
         "lon": 36.25,
         "precision": "rough",
-        "distance_km": 16.5
+        "distance_km": 17.3
       },
       "references": [
         "Pleiades 658504",
         "Barrington Atlas 67 C3"
       ],
-      "reasoning": "Pleiades 658504 (Karsos (river), rough precision) is the river; its point is the river's representative point, 17 km from our crossing point, which is placed from the text.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 658504 (Karsos (river), rough precision) is the river; its point is the river's representative point, 17 km from ours. Moved on the owner's answer to b5c of docs/CORRECTIONS.md (2026-10-21) from 36.62 N, 36.16 E, 2.8 km into the sea on the mask, to the dataset's own point for the Gates of Cilicia and Syria: the text has the river flow between the two walls (1.4.3), Rennell (pp. 51-52) and Ainsworth (p. 58) name it the Merkez Su at the walls. The leg from the Gates to the Carsus becomes zero-length, as Thapsacus and the Euphrates are. Low, like the Gates.",
+      "checked": "2026-10-21",
       "matched_name": "karsos"
     },
     "myriandus": {
@@ -765,14 +765,14 @@
         "lat": 37.18899,
         "lon": 43.91603,
         "precision": "precise",
-        "distance_km": 217.1
+        "distance_km": 142.8
       },
       "references": [
         "Pleiades 894183",
         "Barrington Atlas 91 E1"
       ],
-      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 217 km from our crossing point, which is placed from the text.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 143 km from our crossing point. Moved on the owner's answer to b1 of docs/CORRECTIONS.md (2026-10-21) from 35.25 N, 43.63 E, which stood on the Lesser Zab although the record named the Great Zab, to the Great Zab's confluence with the Tigris, where both readable reconstructions put the crossing: Rennell (pp. 126-127, near the conflux, about 42 geographical miles below Mosul) and Ainsworth (p. 119, the Great Zab, the ford perhaps forty miles up at Kelek, which no gazetteer has). The point is the confluence in HydroRIVERS v1.0, where the Tigris' discharge steps from 822 to 981 m3/s; where on the river the ford was is open. Knock-on, recorded on the leg: the four desert stages and twenty parasangs from the villages of Parysatis now run at about 10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south of where both authors put them (docs/CORRECTIONS.md, b1', which needs a source).",
+      "checked": "2026-10-21",
       "matched_name": "zapatas"
     },
     "larisa": {
@@ -841,14 +841,14 @@
         "lat": 37.91809,
         "lon": 42.3421,
         "precision": "precise",
-        "distance_km": 42.3
+        "distance_km": 53.2
       },
       "references": [
         "Pleiades 874545",
         "Barrington Atlas 89 D3"
       ],
-      "reasoning": "Pleiades 874545 (Kentrites/Tigris/Zirmas (river), precise precision) is the river; its point is the river's representative point, 42 km from our crossing point, which is placed from the text.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 874545 (Kentrites/Tigris/Zirmas (river), precise precision) is the river; its point is the river's representative point, 53 km from our crossing point. Moved on the owner's answer to b3 of docs/CORRECTIONS.md (2026-10-21) from 37.55 N, 42.22 E, in the Carduchian mountains 40 km south of the Botan, to Paradeisopoulos' crossing (2013, p. 655, after Schachner and Saglamtimur 2008): 2 km north of Cattepe at the Botan's mouth, 31 km from Siirt, the large village of 4.4.1 five parasangs on. The point is read off HydroRIVERS at the confluence. Medium: the river is secure and the crossing argued in print; Ainsworth (p. 169) and Rennell (p. 201) would put the ford further upstream, east of Siirt, without a coordinate.",
+      "checked": "2026-10-21",
       "matched_name": "kentrites"
     },
     "armenia": {
@@ -1173,14 +1173,14 @@
         "lat": 40.81118,
         "lon": 38.13795,
         "precision": "precise",
-        "distance_km": 49.8
+        "distance_km": 0.0
       },
       "references": [
         "Pleiades 857239",
         "Barrington Atlas 87 C4"
       ],
-      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857239 (Mossynoeci, precise precision) puts its point 50 km away.",
-      "checked": "2026-09-30",
+      "reasoning": "Our point is the representative point of Pleiades 857239 (Mossynoeci, precise precision). The label was moved on the owner's answer to b2a of docs/CORRECTIONS.md (2026-10-21) from 41.0 N, 37.6 E, west of Cotyora and beyond the leg that passes them, to Pleiades' own point (Barrington Directory: from Yasun Burnu to Giresun), between Cerasus and Cotyora, as the text's order has it (5.4.2, 5.5.1) and Rennell (p. 259) says. The label is not an endpoint, so the line does not move.",
+      "checked": "2026-10-21",
       "matched_name": "mossynoeci"
     },
     "tibareni": {
@@ -1192,14 +1192,14 @@
         "lat": 40.91393,
         "lon": 37.55389,
         "precision": "precise",
-        "distance_km": 39.6
+        "distance_km": 0.0
       },
       "references": [
         "Pleiades 857356",
         "Barrington Atlas 87 C4"
       ],
-      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 857356 (Tibareni, precise precision) puts its point 40 km away.",
-      "checked": "2026-09-30",
+      "reasoning": "Our point is the representative point of Pleiades 857356 (Tibareni, precise precision). The label was moved on the owner's answer to b2b of docs/CORRECTIONS.md (2026-10-21) from 41.15 N, 37.2 E, near Unye 57 km west of Cotyora, to Pleiades' own point (Barrington Directory: Sidene, Yasun Burnu, Ordu), 28 km west of Cotyora, which the text puts in their territory (5.5.2), as do Ainsworth (p. 184) and Rennell (p. 257). The label is not an endpoint, so the line does not move.",
+      "checked": "2026-10-21",
       "matched_name": "tibareni"
     },
     "cotyora": {
@@ -1489,6 +1489,25 @@
       "checked": "2026-09-30",
       "matched_name": "lampsacus"
     },
+    "ophrynium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550787",
+        "uri": "https://pleiades.stoa.org/places/550787",
+        "title": "Ophryneion",
+        "lat": 40.02471,
+        "lon": 26.33782,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550787",
+        "Barrington Atlas 56 C1"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 550787 (Ophryneion, precise precision). Added as a stage on the owner's answer to C3 of docs/MISSING_PLACES.md. Ainsworth (1844, p. 229) has it a town of Dardania, by the grove of Hector.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
     "troad": {
       "method": "pleiades_match",
       "pleiades": {
@@ -1536,14 +1555,14 @@
         "lat": 39.57161,
         "lon": 26.7863,
         "precision": "precise",
-        "distance_km": 9.3
+        "distance_km": 0.0
       },
       "references": [
         "Pleiades 550433",
         "Barrington Atlas 56 D2"
       ],
-      "reasoning": "Pleiades 550433 (Antandros, precise precision) is 9.3 km from our point, which was placed at near Altinoluk, Balikesir Province, Turkiye from general knowledge.",
-      "checked": "2026-09-30",
+      "reasoning": "Our point is the representative point of Pleiades 550433 (Antandros, precise precision). Moved on the owner's answer to b5b of docs/CORRECTIONS.md (2026-10-21) from 39.5333 N, 26.8833 E, placed from general knowledge 4.5 km out in the Gulf of Edremit, to Pleiades' own point, on land; Ainsworth (p. 230) has the site on the shore west of Adramyttium, still called Antandro. High, the site being the Atlas's.",
+      "checked": "2026-10-21",
       "matched_name": "antandros"
     },
     "thebe_plain": {
@@ -1633,7 +1652,7 @@
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. A diagnostic, nothing moved: the river Carcasus, which the raiders barely crossed on the way back to Pergamum (7.8.14), is Pleiades' Karkasos (550624), a tributary joining the Caicus 8.5 km east of Pergamum; a retreat that crosses it puts the tower east or north-east of that stream, not south-east across the Caicus where this point stands (docs/MISSING_PLACES.md, C2).",
       "checked": "2026-09-30"
     },
     "halisarna": {
@@ -2102,14 +2121,14 @@
         "lat": 33.25,
         "lon": 35.25,
         "precision": "rough",
-        "distance_km": 99.9
+        "distance_km": 0.0
       },
       "references": [
         "Pleiades 678334",
         "Barrington Atlas 69 B3"
       ],
-      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 678334 (Phoenice (region), rough precision) puts its point 100 km away. Pleiades titles the region Phoenice.",
-      "checked": "2026-09-30",
+      "reasoning": "Our point is the representative point of Pleiades 678334 (Phoenice (region), rough precision). The label was moved on the owner's answer to b5d of docs/CORRECTIONS.md (2026-10-21) from 34.1 N, 35.6 E, 3.8 km off the Lebanese coast and so in the sea on the mask, to Pleiades' own point for the region, on land. Pleiades titles the region Phoenice.",
+      "checked": "2026-10-21",
       "matched_name": "extra"
     },
     "syracuse": {
@@ -3036,6 +3055,481 @@
       "reasoning": "Pleiades 541063 (Plataea, precise precision) is 0.3 km from our point, which was placed at Plataies, Boeotia, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "plataea"
+    },
+    "atarneus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550469",
+        "uri": "https://pleiades.stoa.org/places/550469",
+        "title": "Atarneus",
+        "lat": 39.09145,
+        "lon": 26.92132,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550469",
+        "Barrington Atlas 56 D3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 550469 (Atarneus, precise precision). Added on the owner's answer to C1 of docs/MISSING_PLACES.md. 550470 Atarneus sub Pitanem is a different, later place by Pitane. It lies 37.5 km from our Certonus and 11.9 km from Ainsworth's (p. 230 has the Greeks go by Atarneus, between Adramyttium and Pitane).",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "carcasus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550624",
+        "uri": "https://pleiades.stoa.org/places/550624",
+        "title": "Karkasos (river)",
+        "lat": 39.25353,
+        "lon": 27.34634,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550624",
+        "Barrington Atlas 56 E3"
+      ],
+      "reasoning": "Pleiades 550624 (Karkasos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C2 of docs/MISSING_PLACES.md. The point is the Barrington label's, on the Ilyas Cayi; the crossing the text describes cannot be placed, hence low. If this stream is the Carcasus, a retreat from the tower to Pergamum that crosses it puts the tower east or north-east of it, not south-east across the Caicus where the dataset has the tower (not moved).",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "parium": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511354",
+        "uri": "https://pleiades.stoa.org/places/511354",
+        "title": "Parium/Col. Gemella Iulia *Hadriana",
+        "lat": 40.4237,
+        "lon": 27.07026,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 511354",
+        "Barrington Atlas 52 A4"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 511354 (Parium/Col. Gemella Iulia *Hadriana, precise precision). Added on the owner's answer to C4 of docs/MISSING_PLACES.md.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "abydos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "501325",
+        "uri": "https://pleiades.stoa.org/places/501325",
+        "title": "Abydos",
+        "lat": 40.19422,
+        "lon": 26.41131,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 501325",
+        "Barrington Atlas 51 G4"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 501325 (Abydos, precise precision). Added on the owner's answer to C5 of docs/MISSING_PLACES.md; the other Abydos, 756512, is in Egypt.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "aspendus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "638776",
+        "uri": "https://pleiades.stoa.org/places/638776",
+        "title": "Aspendos/Primoupolis",
+        "lat": 36.94037,
+        "lon": 31.1697,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 638776",
+        "Barrington Atlas 65 F4"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 638776 (Aspendos/Primoupolis, precise precision). Added on the owner's answer to C6 of docs/MISSING_PLACES.md.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "soli": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "648781",
+        "uri": "https://pleiades.stoa.org/places/648781",
+        "title": "Soloi/Pompeiopolis",
+        "lat": 36.74006,
+        "lon": 34.53922,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 648781",
+        "Barrington Atlas 66 F3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 648781 (Soloi/Pompeiopolis, precise precision). Added on the owner's answer to C7 of docs/MISSING_PLACES.md; the other Soloi, 707624, is on Cyprus, and the text's is Cilician.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "tralles": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "599987",
+        "uri": "https://pleiades.stoa.org/places/599987",
+        "title": "Tralles/Dia/Seleuceia ad Maeandrum/Kaisareia",
+        "lat": 37.85984,
+        "lon": 27.8346,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 599987",
+        "Barrington Atlas 61 F2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 599987 (Tralles/Dia/Seleuceia ad Maeandrum/Kaisareia, precise precision). Added on the owner's answer to C8 of docs/MISSING_PLACES.md; 614866 Tralleis (in Lydia) has no coordinates and its own note keeps it apart from the city at Aydin.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "phocaea": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "550823",
+        "uri": "https://pleiades.stoa.org/places/550823",
+        "title": "Phocaea",
+        "lat": 38.6703,
+        "lon": 26.75656,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 550823",
+        "Barrington Atlas 56 D4"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 550823 (Phocaea, precise precision). Added on the owner's answer to C9 of docs/MISSING_PLACES.md.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "argos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570106",
+        "uri": "https://pleiades.stoa.org/places/570106",
+        "title": "Argos",
+        "lat": 37.63088,
+        "lon": 22.72044,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 570106",
+        "Barrington Atlas 58 D2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 570106 (Argos, precise precision). Added on the owner's answer to C10 of docs/MISSING_PLACES.md; eight other records share the name, and the Argolid city is the one an Argive names.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "oeta": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "540968",
+        "uri": "https://pleiades.stoa.org/places/540968",
+        "title": "Oeta (mountain)",
+        "lat": 38.80438,
+        "lon": 22.26921,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 540968",
+        "Barrington Atlas 55 C3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 540968 (Oeta (mountain), precise precision). Added on the owner's answer to C12 of docs/MISSING_PLACES.md; Pleiades has no record for the Oetaeans or for Oitaia, and the mountain is what their name means.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "thurii": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "452457",
+        "uri": "https://pleiades.stoa.org/places/452457",
+        "title": "Sybaris/Thurii/Copia",
+        "lat": 39.71733,
+        "lon": 16.49426,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 452457",
+        "Barrington Atlas 46 D2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 452457 (Sybaris/Thurii/Copia, precise precision). Added on the owner's answer to C13 of docs/MISSING_PLACES.md; it lies west of the map's frame.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "pellene": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570576",
+        "uri": "https://pleiades.stoa.org/places/570576",
+        "title": "Pellene",
+        "lat": 38.04321,
+        "lon": 22.54834,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 570576",
+        "Barrington Atlas 58 D1"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 570576 (Pellene, precise precision). Added on the owner's answer to C14 of docs/MISSING_PLACES.md. Two others share the name (570575 Pellana in Laconia, 573434 an Achaean village); the text says only 'of Pellene', and the Achaean city, the city of that name in the period, is our choice.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "selinus_scillus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570659",
+        "uri": "https://pleiades.stoa.org/places/570659",
+        "title": "Selino(u)s (river near Krestena)",
+        "lat": 37.60053,
+        "lon": 21.60812,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 570659",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Pleiades 570659 (Selino(u)s (river near Krestena), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C15 of docs/MISSING_PLACES.md: the river past Krestena, ancient Skillous. The other Selinous records are other rivers and towns; the Ephesian river has none. The word is left unlinked in the text, one sentence naming both.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "pholoe": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570607",
+        "uri": "https://pleiades.stoa.org/places/570607",
+        "title": "Pholoe (mountain)",
+        "lat": 37.73051,
+        "lon": 21.74575,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 570607",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 570607 (Pholoe (mountain), precise precision). Added on the owner's answer to C17 of docs/MISSING_PLACES.md; 573457 Pholoe is an unlocated settlement.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "thermodon_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857352",
+        "uri": "https://pleiades.stoa.org/places/857352",
+        "title": "Thermodon (river)",
+        "lat": 41.20518,
+        "lon": 36.97559,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 857352",
+        "Barrington Atlas 87 B3"
+      ],
+      "reasoning": "Pleiades 857352 (Thermodon (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C18 of docs/MISSING_PLACES.md; the point is by the mouth, which the fleet passed. 543884 is the Boeotian Thermodon.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "iris_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857171",
+        "uri": "https://pleiades.stoa.org/places/857171",
+        "title": "Iris (river)",
+        "lat": 40.58387,
+        "lon": 36.55682,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 857171",
+        "Barrington Atlas 87 A4"
+      ],
+      "reasoning": "Pleiades 857171 (Iris (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Pleiades' point is the centre of a box over the whole course, 112 km from the voyage that passed the mouth; it is the only coordinate the allowed methods give.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "halys_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "857148",
+        "uri": "https://pleiades.stoa.org/places/857148",
+        "title": "Halys (river)",
+        "lat": 39.92473,
+        "lon": 35.16857,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 857148",
+        "Barrington Atlas 87 A3"
+      ],
+      "reasoning": "Pleiades 857148 (Halys (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Pleiades' point is the centre of a box over the whole course, 220 km from the voyage that passed the mouth; it is the only coordinate the allowed methods give.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "parthenius_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "845036",
+        "uri": "https://pleiades.stoa.org/places/845036",
+        "title": "Parthenios (river)",
+        "lat": 41.63082,
+        "lon": 32.31171,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 845036",
+        "Barrington Atlas 86 C2"
+      ],
+      "reasoning": "Pleiades 845036 (Parthenios (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C21 of docs/MISSING_PLACES.md; the point is by the lower course. 609495 Parthenios is an inland namesake, and the Mysian Parthenium of 7.8 another place.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "lycus_river": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "845006",
+        "uri": "https://pleiades.stoa.org/places/845006",
+        "title": "Lykos (river)",
+        "lat": 41.24888,
+        "lon": 31.53075,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 845006",
+        "Barrington Atlas 86 B2"
+      ],
+      "reasoning": "Pleiades 845006 (Lykos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C22 of docs/MISSING_PLACES.md; the record's river empties into the Black Sea near Heraclea, and ten other Lykos records are other rivers.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "mariandyni": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "845013",
+        "uri": "https://pleiades.stoa.org/places/845013",
+        "title": "Mariandynoi",
+        "lat": 41.00353,
+        "lon": 31.44138,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 845013",
+        "Barrington Atlas 86 A3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 845013 (Mariandynoi, precise precision). Added on the owner's answer to C23 of docs/MISSING_PLACES.md; a label, with no polygon.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "cyzicus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511218",
+        "uri": "https://pleiades.stoa.org/places/511218",
+        "title": "Cyzicus",
+        "lat": 40.38556,
+        "lon": 27.88319,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 511218",
+        "Barrington Atlas 52 B4"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 511218 (Cyzicus, precise precision). Added on the owner's answer to C24 of docs/MISSING_PLACES.md; Ainsworth (1844, p. 227) has it in the ruins of Bal Kiz.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "bisanthe": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511187",
+        "uri": "https://pleiades.stoa.org/places/511187",
+        "title": "Bisanthe/Rhaidestos",
+        "lat": 40.97841,
+        "lon": 27.50802,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 511187",
+        "Barrington Atlas 52 B3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 511187 (Bisanthe/Rhaidestos, precise precision). Added on the owner's answer to C25 of docs/MISSING_PLACES.md; Dakyns' note gives its later name, Rhaedestus. 507377 Bisanthe is unlocated.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "macistus": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "570453",
+        "uri": "https://pleiades.stoa.org/places/570453",
+        "title": "Makistos",
+        "lat": 37.6044,
+        "lon": 21.67552,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 570453",
+        "Barrington Atlas 58 B2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 570453 (Makistos, precise precision). Added on the owner's answer to C26 of docs/MISSING_PLACES.md; medium, the site being the Atlas's identification at a modern village, not an excavated city.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "ganos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511415",
+        "uri": "https://pleiades.stoa.org/places/511415",
+        "title": "Serreion Teichos/Ganos",
+        "lat": 40.75054,
+        "lon": 27.32436,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 511415",
+        "Barrington Atlas 52 A3"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 511415 (Serreion Teichos/Ganos, precise precision). Added on the owner's answer to C28 of docs/MISSING_PLACES.md.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
+    },
+    "neontichos": {
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "511334",
+        "uri": "https://pleiades.stoa.org/places/511334",
+        "title": "Neon Teichos",
+        "lat": 41.01792,
+        "lon": 27.82453,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 511334",
+        "Barrington Atlas 52 B2"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 511334 (Neon Teichos, precise precision). Added on the owner's answer to C29 of docs/MISSING_PLACES.md; medium, the Atlas querying the site. The two other records are not Thracian. Dakyns' note seems to put it below Ganos, but the note is loose and the Atlas is the citable source.",
+      "checked": "2026-10-21",
+      "matched_name": "extra"
     }
   }
 }

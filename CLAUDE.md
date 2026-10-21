@@ -70,13 +70,14 @@ as an overlay: it is the coast.
 
 **Stages are points or regions, and the line runs between the points.**
 `common.stage_kind()` derives it from the feature type: a `people/territory`, `region` or
-`district` is a region (23 of 97 stages), everything else a point. A region stage keeps
+`district` is a region (23 of 98 stages), everything else a point. A region stage keeps
 its number, mentions and label but is never an endpoint, a via point or a snapped point
-of the inference: a leg runs between consecutive point stages (73 legs) and the regions
+of the inference: a leg runs between consecutive point stages (74 legs) and the regions
 between them are constraints the path must enter, in order, each with an extent in
 `legs.json` `through` (the `areas.json` polygon where the text does not contradict it,
 else an argued disc, corridor or polygon with its sources, else `unknown`, which
-constrains nothing). The region's coordinates are its label's position and never move.
+constrains nothing). The region's coordinates are its label's position and never move
+for the inference's sake.
 Every stage gets a marker on the line in `route.json` `stages[]`; nothing is written
 back to `places.json`. The first and last stages are points; the build fails otherwise.
 
@@ -130,7 +131,9 @@ with and without the roads and with and without the reconstructions, the movemen
 recorded. To change the line, change `legs.json` (through `seed_legs.py`),
 `reconstructions.json` or the script's parameters and re-run. The stage coordinates
 never move: where the inference or a researcher argues against a point, that is a
-diagnostic in the file and on the provenance page. Both maps draw the route from this
+diagnostic in the file and on the provenance page, until the owner approves a sourced
+correction (Phase 8 moved seven points that way, each with its old position and sources
+in its provenance `reasoning`; `docs/DECISIONS.md`). Both maps draw the route from this
 file and nothing else, **every march leg solid whatever its confidence**: the most
 likely route is the reader's aid, and the uncertainty is said in words (`confidence`,
 `why_uncertain`, `sentence`) in the sidebar and on the provenance page; the interactive
@@ -211,7 +214,7 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
   "modern": "Trabzon, Turkiye",
   "lat": 41.0015, "lon": 39.7178,
   "coord_confidence": "high",    // high | medium | low | region
-  "route_sequence": 65,          // 1..97 position on the march, or null
+  "route_sequence": 65,          // 1..98 position on the march, or null
   "context": true,               // only on the seven places Xenophon never names: background labels,
   "note": "...", "see": ["3.2.11"],   //   no mentions, no route stage; note says why, see cites the allusion
   "alternatives": [{"lat": 41.67, "lon": 39.98, "source": "Pleiades 874492", "uri": "...", "note": "..."}],
@@ -346,24 +349,29 @@ silently drifting.
   not visited: their extents are argued in `seed_legs.py`'s `REGIONS` table and listed
   in `docs/DECISIONS.md`, and the Cappadocia, Syria, Armenia and Media polygons of
   `areas.json` are not used as extents because the text puts the march outside them.
-  Where a corridor extent covers the whole leg (Cilicia, Syria, Arabia, Media, Bithynian
-  Thrace) the region's marker sits at the leg's start, as the roadmap's rule says.
-- The Pontic peoples' labels sit where the dataset put them, which for the Chalybes is
-  west of the Harpasus and for the Mossynoeci and Tibareni west of Cotyora, beyond the
-  leg that passes them; the extents follow the text's order and the diagnostics show
-  what the labels cost (0.6 to 1.8 km a parasang). The dataset's Zapatas point and its
-  drawn stem stand on the Lesser Zab, 80 km south of the Great Zab that every
-  reconstruction reads; recorded on the provenance page, not moved.
-- Five stages lie in the sea on the mask (the Carsus, Perinthus, Selymbria,
-  Salmydessus, Antandrus) and are routed from the nearest land cell for the search; the
-  Thracian order of `places.json` was corrected in Wave 9 (Selymbria after Salmydessus).
+  Every region's marker is the midpoint of the path's run inside its extent, even where
+  a corridor covers the whole leg (Cilicia, Syria, Arabia, Media, Armenia, Bithynian
+  Thrace: the owner's answer to b6 of `docs/CORRECTIONS.md`).
+- The Chalybes' label stands west of the Harpasus the dataset then reaches, so the path
+  loops west and back and the diagnostics show what it costs (0.6 to 1.8 km a parasang);
+  no source places them on the route (b2c). The Mossynoeci and Tibareni labels stand at
+  Pleiades' points since the owner's answers to b2a and b2b, the Tibareni still 28 km
+  beyond Cotyora, which the text puts in their country.
+- The Zapatas stands at the Great Zab's mouth and the Centrites crossing at the Botan's
+  (b1, b3). The first makes the four desert stages from the villages of Parysatis run at
+  10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south
+  of where both commentators put them (b1′, which needs a source): the diagnostic says
+  so, and the points are not moved to hide it.
+- Three stages lie in the sea on the mask (Perinthus, Selymbria, Salmydessus) and are
+  routed from the nearest land cell for the search; the Thracian order of `places.json`
+  was corrected in Wave 9 (Selymbria after Salmydessus).
 - The basemap is Natural Earth 1:10m simplified at 0.015° (0.003° at the fine level),
   with ETOPO 2022 relief under it: good to orient by, not to measure against. It is
   also modern geography. Miletus and Ephesus sit inland of the drawn coast because their
-  gulfs have silted; that is correct, not a data error. Six places lie in the sea on the
-  land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, the Carsus,
-  Antandrus, Phoenicia's centroid and the Delta of Thrace further): the build lists
-  them as warnings and nothing is moved.
+  gulfs have silted; that is correct, not a data error. Three places lie in the sea on
+  the land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, whose
+  cure is a finer coast, b5a, needing a source; the Delta of Thrace, whose locality is
+  unknown): the build lists them as warnings and nothing is moved.
 - The coast at the head of the Persian Gulf is a reconstruction, not Natural Earth:
   Geyer and Sauvage 2020, the 700–300 BC line, an atlas-scale synthesis that other
   reconstructions disagree with (`docs/DECISIONS.md`). The Euphrates below Nasiriyah
@@ -371,12 +379,13 @@ silently drifting.
   either into the modern line, and don't move places to meet them.
 - The rivers Xenophon names are drawn from HydroRIVERS where Natural Earth has none
   (Cydnus, Sarus, Chalus, Zab, Centrites, Teleboas, Harpasus, both Phasis rivers and
-  the rest of `NAMED_RIVERS` in `fetch_geo.py`), but four river places still stand on no
-  line (Marsyas, Carsus, Dardas, Mascas: too small for the data or not a separate
-  river) and the Physcus is left undrawn because its identification is open. Several
-  stand off their line (the Centrites 40 km from the Botan, the Armenian Phasis 20 km
-  from the Aras, the Zab 8 km). Don't move the places to the line; `docs/DECISIONS.md`
-  lists the offsets and the build warns about them.
+  the rest of `NAMED_RIVERS` in `fetch_geo.py`), but five river places still stand on no
+  line (Marsyas, Carsus, Dardas, Mascas, the Selinus at Scillus: too small for the data
+  or not a separate river) and the Physcus is left undrawn because its identification
+  is open. Several stand off their line (the Halys 92 km and the Iris 20 km, their
+  points being Pleiades' centres of boxes over the whole course; the Armenian Phasis
+  20 km from the Aras; the Colchian Phasis 6 km). Don't move the places to the line;
+  `docs/DECISIONS.md` lists the offsets and the build warns about them.
 - Modern reservoirs and canals are filtered out in `fetch_geo.py`. If a new Natural Earth
   release adds more, extend the exclusion lists there rather than editing `geo.json`.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset

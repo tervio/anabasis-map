@@ -1081,10 +1081,10 @@ def place_markers(inf, leg, res, a, b, regions_by_id):
             continue
         first, last = inside[0], inside[-1]
         whole = first <= step and last >= total - step
-        target = first if whole else (first + last) / 2
+        target = (first + last) / 2
         pt, after = point_at_km(pts, cum, target)
         idx = insert_vertex(pts, pt, after)
-        note = "the whole leg lies inside the extent: the marker is at its entry, the leg's start" if whole else None
+        note = "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region" if whole else None
         out.append((t["id"], idx, note))
         prev_idx = idx
     # unknown extents: midway between the neighbouring markers along the line

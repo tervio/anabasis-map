@@ -25,28 +25,28 @@
       "Seven places are drawn for context only (`context: true`): the text alludes to them or an editor supplied the name, but Xenophon never writes it. They carry a note and no mentions."
     ],
     "counts": {
-      "places_total": 176,
-      "named": 169,
+      "places_total": 202,
+      "named": 195,
       "context": 7,
-      "on_route": 97,
-      "with_alternatives": 6,
+      "on_route": 98,
+      "with_alternatives": 8,
       "peoples": {
-        "encountered": 24,
+        "encountered": 25,
         "mentioned": 26
       },
-      "mentions_total": 232,
+      "mentions_total": 263,
       "mentions_by_kind": {
-        "contingent_origin": 16,
-        "person_origin": 65,
-        "referenced": 45,
-        "route": 98,
-        "route_nearby": 8
+        "contingent_origin": 17,
+        "person_origin": 71,
+        "referenced": 60,
+        "route": 101,
+        "route_nearby": 14
       },
       "coord_confidence": {
-        "high": 40,
-        "low": 53,
-        "medium": 30,
-        "region": 53
+        "high": 55,
+        "low": 54,
+        "medium": 39,
+        "region": 54
       }
     }
   },
@@ -533,11 +533,11 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "A stade wide; 1 stage / 5 parasangs onward.",
+          "detail": "A stade wide, one stage of five parasangs from the Psarus.",
           "refs": [
             "1.4.1"
           ],
-          "ref_note": "The Gutenberg text of Dakyns runs straight from the Psarus to Issi and does not name the Pyramus (Greek 1.4.1); the stage belongs between the two."
+          "ref_note": "The Gutenberg text of Dakyns runs straight from the Psarus to Issi and does not name the Pyramus (Greek 1.4.1); the Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has the five parasangs to the Pyramus and two stages of fifteen on to Issus."
         }
       ]
     },
@@ -588,9 +588,9 @@
       "id": "carsus_river",
       "name": "River Carsus",
       "feature_type": "river",
-      "modern": "uncertain, Hatay Province, Turkiye",
-      "lat": 36.62,
-      "lon": 36.16,
+      "modern": "the stream between the walls of the Gates (the Merkez Su of Rennell and Ainsworth), Hatay Province, Turkiye",
+      "lat": 36.6,
+      "lon": 36.2,
       "coord_confidence": "low",
       "route_sequence": 21,
       "mentions": [
@@ -1145,9 +1145,9 @@
         "Great Zab"
       ],
       "feature_type": "river",
-      "modern": "Zab al-Kabir, Iraq",
-      "lat": 35.25,
-      "lon": 43.63,
+      "modern": "the Great Zab at its confluence with the Tigris, Iraq",
+      "lat": 35.99,
+      "lon": 43.344,
       "coord_confidence": "medium",
       "route_sequence": 44,
       "mentions": [
@@ -1258,9 +1258,9 @@
         "Botan Su"
       ],
       "feature_type": "river",
-      "modern": "Botan Cayi, Turkiye",
-      "lat": 37.55,
-      "lon": 42.22,
+      "modern": "the Botan at its confluence with the Tigris, north of Cattepe, Siirt Province, Turkiye",
+      "lat": 37.745,
+      "lon": 41.777,
       "coord_confidence": "medium",
       "route_sequence": 48,
       "mentions": [
@@ -1407,6 +1407,15 @@
           "refs": [
             "4.6.2"
           ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 40.0146,
+          "lon": 41.9483,
+          "source": "Rennell 1816, pp. 225, 232",
+          "uri": "https://archive.org/details/10216448bsb",
+          "note": "Rennell would have the Phasis (the Aras) crossed 'in the quarter of Koban-kupri', the bridge over the Aras 8 geographical miles north-west of where he puts the guide's desertion, 36 east of Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 31 km from the map's point. He says himself that the crossing cannot be placed."
         }
       ]
     },
@@ -1577,6 +1586,13 @@
       ],
       "alternatives": [
         {
+          "lat": 40.4664,
+          "lon": 40.1616,
+          "source": "Paradeisopoulos 2013, GRBS 53, p. 667",
+          "uri": "https://grbs.library.duke.edu/",
+          "note": "Paradeisopoulos puts Theches about 8 km north of Hart (Aydintepe), at the end of a fifteen-day march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington Directory: Hart); the point is 8 km due north of it, 16 km from the map's point. Which is right is not settled."
+        },
+        {
           "lat": 40.5,
           "lon": 39.5,
           "source": "Pleiades 857349",
@@ -1743,9 +1759,9 @@
         "Mossynoecians"
       ],
       "feature_type": "people/territory",
-      "modern": "coast west of Giresun, Turkiye",
-      "lat": 41.0,
-      "lon": 37.6,
+      "modern": "between Ordu and Giresun, Turkiye",
+      "lat": 40.8112,
+      "lon": 38.1379,
       "coord_confidence": "region",
       "route_sequence": 67,
       "mentions": [
@@ -1768,9 +1784,9 @@
         "Tibarenians"
       ],
       "feature_type": "people/territory",
-      "modern": "coast near Unye, Turkiye",
-      "lat": 41.15,
-      "lon": 37.2,
+      "modern": "hinterland of Fatsa and Ordu, Turkiye",
+      "lat": 40.9139,
+      "lon": 37.5539,
       "coord_confidence": "region",
       "route_sequence": 68,
       "mentions": [
@@ -2184,6 +2200,29 @@
       ]
     },
     {
+      "id": "ophrynium",
+      "name": "Ophrynium",
+      "alt_names": [
+        "Ophryneion"
+      ],
+      "feature_type": "city",
+      "modern": "near Intepe (Erenkoy), Canakkale Province, Turkiye",
+      "lat": 40.0247,
+      "lon": 26.3378,
+      "coord_confidence": "high",
+      "route_sequence": 86,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Xenophon goes on here from Lampsacus and, as the seer advised, offers whole swine to Zeus Meilichios, with good omens; the march through the Troad sets out from here.",
+          "refs": [
+            "7.8.1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "troad",
       "name": "The Troad",
       "feature_type": "region",
@@ -2191,7 +2230,7 @@
       "lat": 39.85,
       "lon": 26.5,
       "coord_confidence": "region",
-      "route_sequence": 86,
+      "route_sequence": 87,
       "mentions": [
         {
           "kind": "route",
@@ -2211,7 +2250,7 @@
       "lat": 39.7,
       "lon": 26.9,
       "coord_confidence": "medium",
-      "route_sequence": 87,
+      "route_sequence": 88,
       "mentions": [
         {
           "kind": "route",
@@ -2227,11 +2266,11 @@
       "id": "antandrus",
       "name": "Antandrus",
       "feature_type": "city",
-      "modern": "near Altinoluk, Balikesir Province, Turkiye",
-      "lat": 39.5333,
-      "lon": 26.8833,
-      "coord_confidence": "medium",
-      "route_sequence": 88,
+      "modern": "Devren (Avcilar) near Altinoluk, Balikesir Province, Turkiye",
+      "lat": 39.5716,
+      "lon": 26.7863,
+      "coord_confidence": "high",
+      "route_sequence": 89,
       "mentions": [
         {
           "kind": "route",
@@ -2251,7 +2290,7 @@
       "lat": 39.55,
       "lon": 26.95,
       "coord_confidence": "medium",
-      "route_sequence": 89,
+      "route_sequence": 90,
       "mentions": [
         {
           "kind": "route",
@@ -2274,7 +2313,7 @@
       "lat": 39.5917,
       "lon": 27.0242,
       "coord_confidence": "high",
-      "route_sequence": 90,
+      "route_sequence": 91,
       "mentions": [
         {
           "kind": "route",
@@ -2298,7 +2337,7 @@
       "lat": 39.35,
       "lon": 27.2,
       "coord_confidence": "low",
-      "route_sequence": 91,
+      "route_sequence": 92,
       "mentions": [
         {
           "kind": "route",
@@ -2307,6 +2346,15 @@
           "refs": [
             "7.8.8"
           ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 39.179,
+          "lon": 26.8423,
+          "source": "Ainsworth 1844, p. 230",
+          "uri": "https://pleiades.stoa.org/places/550621",
+          "note": "Ainsworth reads Certonus as the Karene of Herodotus and Pliny, the ruins in Kelles liman (p. 230); the point is Pleiades 550621 Karene? (Barrington Directory: Assar Kaya/Tasagil), 36 km from the map's point, and 12 km from Atarneus, by which the text has the army pass. Which is right is not settled."
         }
       ]
     },
@@ -2318,7 +2366,7 @@
       "lat": 39.1,
       "lon": 27.3,
       "coord_confidence": "medium",
-      "route_sequence": 92,
+      "route_sequence": 93,
       "mentions": [
         {
           "kind": "route",
@@ -2341,7 +2389,7 @@
       "lat": 39.1325,
       "lon": 27.1839,
       "coord_confidence": "high",
-      "route_sequence": 93,
+      "route_sequence": 94,
       "mentions": [
         {
           "kind": "route",
@@ -2362,7 +2410,7 @@
       "lat": 39.05,
       "lon": 27.35,
       "coord_confidence": "low",
-      "route_sequence": 94,
+      "route_sequence": 95,
       "mentions": [
         {
           "kind": "route",
@@ -2384,7 +2432,7 @@
       "lat": 38.95,
       "lon": 27.2,
       "coord_confidence": "low",
-      "route_sequence": 95,
+      "route_sequence": 96,
       "mentions": [
         {
           "kind": "route_nearby",
@@ -2413,7 +2461,7 @@
       "lat": 39.0,
       "lon": 27.4,
       "coord_confidence": "low",
-      "route_sequence": 96,
+      "route_sequence": 97,
       "mentions": [
         {
           "kind": "route_nearby",
@@ -2443,7 +2491,7 @@
       "lat": 39.2,
       "lon": 27.6,
       "coord_confidence": "low",
-      "route_sequence": 97,
+      "route_sequence": 98,
       "mentions": [
         {
           "kind": "route_nearby",
@@ -3244,9 +3292,9 @@
       "id": "phoenicia",
       "name": "Phoenicia",
       "feature_type": "region",
-      "modern": "Lebanese coast",
-      "lat": 34.1,
-      "lon": 35.6,
+      "modern": "hinterland of Tyre and Sidon, Lebanon",
+      "lat": 33.25,
+      "lon": 35.25,
       "coord_confidence": "region",
       "route_sequence": null,
       "mentions": [
@@ -4390,6 +4438,575 @@
         "3.2.11"
       ],
       "mentions": []
+    },
+    {
+      "id": "atarneus",
+      "name": "Atarneus",
+      "feature_type": "city",
+      "modern": "Kale Tepe near Dikili, Izmir Province, Turkiye",
+      "lat": 39.0915,
+      "lon": 26.9213,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 7,
+          "detail": "Passed by on the way from Certonus into the plain of the Caicus.",
+          "refs": [
+            "7.8.8"
+          ],
+          "ref_note": "Dakyns' note: Hug omits the words 'by Atarneus' as a gloss."
+        }
+      ]
+    },
+    {
+      "id": "carcasus_river",
+      "name": "River Carcasus",
+      "alt_names": [
+        "Karkasos"
+      ],
+      "feature_type": "river",
+      "modern": "probably the Ilyas Cayi, a tributary of the Bakircay, Turkiye",
+      "lat": 39.2535,
+      "lon": 27.3463,
+      "coord_confidence": "low",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 7,
+          "detail": "Barely recrossed by Xenophon's raiding party in its fighting retreat from Asidates' tower, half of them wounded.",
+          "refs": [
+            "7.8.14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parium",
+      "name": "Parium",
+      "feature_type": "city",
+      "modern": "Kemer, Canakkale Province, Turkiye",
+      "lat": 40.4237,
+      "lon": 27.0703,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Anaxibius, snubbed here by Pharnabazus, sends Xenophon back across the Propontis in a galley to regather the army.",
+          "refs": [
+            "7.2.3",
+            "7.2.21",
+            "7.3.16"
+          ]
+        },
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Parian envoys bringing gifts to Medocus are pressed at Seuthes' dinner to give to Seuthes instead.",
+          "refs": [
+            "7.3.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abydos",
+      "name": "Abydos",
+      "feature_type": "city",
+      "modern": "Maltepe near Canakkale, Turkiye",
+      "lat": 40.1942,
+      "lon": 26.4113,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Clearchus raises Cyrus' third army in the Chersonese over against it.",
+          "refs": [
+            "1.1.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aspendus",
+      "name": "Aspendus",
+      "feature_type": "city",
+      "modern": "Belkis, Antalya Province, Turkiye",
+      "lat": 36.9404,
+      "lon": 31.1697,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "contingent_origin",
+          "book": 1,
+          "detail": "Aspendians, with Cilicians, guard Epyaxa on her visit to Cyrus.",
+          "refs": [
+            "1.2.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soli",
+      "name": "Soli",
+      "feature_type": "city",
+      "modern": "Viransehir, Mersin Province, Turkiye",
+      "lat": 36.7401,
+      "lon": 34.5392,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Its seaboard people, like those of Issi, stay put when Tarsus empties before Cyrus.",
+          "refs": [
+            "1.2.21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tralles",
+      "name": "Tralles",
+      "feature_type": "city",
+      "modern": "Aydin, Turkiye",
+      "lat": 37.8598,
+      "lon": 27.8346,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 1,
+          "detail": "Cyrus holds the deserters' wives and children there, and promises to give them back.",
+          "refs": [
+            "1.4.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phocaea",
+      "name": "Phocaea",
+      "feature_type": "city",
+      "modern": "Foca, Izmir Province, Turkiye",
+      "lat": 38.6703,
+      "lon": 26.7566,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 1,
+          "detail": "Cyrus' concubine the Phocaean, witty and beautiful, taken when the King plunders the camp.",
+          "person": "the Phocaean concubine of Cyrus",
+          "refs": [
+            "1.10.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argos",
+      "name": "Argos",
+      "alt_names": [
+        "Argive"
+      ],
+      "feature_type": "city",
+      "modern": "Argos, Argolis, Greece",
+      "lat": 37.6309,
+      "lon": 22.7204,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "detail": "Archagoras, an Argive exile, holds the first ridge for Xenophon and brings word when it falls.",
+          "person": "Archagoras",
+          "refs": [
+            "4.2.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oeta",
+      "name": "Mount Oeta",
+      "alt_names": [
+        "Oetean"
+      ],
+      "feature_type": "mountain",
+      "modern": "mountains of southern Phthiotis, Greece",
+      "lat": 38.8044,
+      "lon": 22.2692,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 4,
+          "detail": "Nicomachus, an Oetean, leads light troops with Aristonymus to seize the heights by night.",
+          "person": "Nicomachus",
+          "refs": [
+            "4.6.17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thurii",
+      "name": "Thurii",
+      "feature_type": "city",
+      "modern": "near Sibari, Calabria, Italy",
+      "lat": 39.7173,
+      "lon": 16.4943,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "detail": "Antileon of Thurii opens the council at Trapezus: weary of marching, he would sail home.",
+          "person": "Antileon",
+          "refs": [
+            "5.1.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pellene",
+      "name": "Pellene",
+      "feature_type": "city",
+      "modern": "Zugra, Corinthia, Greece",
+      "lat": 38.0432,
+      "lon": 22.5483,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 5,
+          "detail": "Philoxenus of Pellene, with Agasias, is first into the Drilae's stronghold, his heavy arms laid aside.",
+          "person": "Philoxenus",
+          "refs": [
+            "5.2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selinus_scillus",
+      "name": "River Selinus (Scillus)",
+      "feature_type": "river",
+      "modern": "the stream past Krestena, Elis, Greece",
+      "lat": 37.6005,
+      "lon": 21.6081,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Runs through Xenophon's plot for Artemis at Scillus, as its namesake runs past her temple at Ephesus.",
+          "refs": [
+            "5.3.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pholoe",
+      "name": "Mount Pholoe",
+      "feature_type": "mountain",
+      "modern": "upland north of the Alpheus, Elis, Greece",
+      "lat": 37.7305,
+      "lon": 21.7457,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Some of the game for Xenophon's festival of Artemis at Scillus is hunted there.",
+          "refs": [
+            "5.3.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermodon_river",
+      "name": "River Thermodon",
+      "feature_type": "river",
+      "modern": "Terme Cayi, Samsun Province, Turkiye",
+      "lat": 41.2052,
+      "lon": 36.9756,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "First of the rivers that Hecatonymus says bar the land route, about three hundred feet broad.",
+          "refs": [
+            "5.6.9"
+          ]
+        },
+        {
+          "kind": "route_nearby",
+          "book": 6,
+          "detail": "Its mouth is sighted from the fleet on the way to Heraclea.",
+          "refs": [
+            "6.2.1"
+          ],
+          "ref_note": "Dakyns' note: the passage is suspected; the Thermodon, Iris and Halys lie between Cotyora and Sinope, passed on the voyage of 6.1.11."
+        }
+      ]
+    },
+    {
+      "id": "iris_river",
+      "name": "River Iris",
+      "feature_type": "river",
+      "modern": "Yesilirmak, Turkiye",
+      "lat": 40.5839,
+      "lon": 36.5568,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Second of Hecatonymus' rivers, as broad as the Thermodon.",
+          "refs": [
+            "5.6.9"
+          ]
+        },
+        {
+          "kind": "route_nearby",
+          "book": 6,
+          "detail": "Its mouth is sighted from the fleet on the way to Heraclea.",
+          "refs": [
+            "6.2.1"
+          ],
+          "ref_note": "Dakyns' note: the passage is suspected; the Thermodon, Iris and Halys lie between Cotyora and Sinope, passed on the voyage of 6.1.11."
+        }
+      ]
+    },
+    {
+      "id": "halys_river",
+      "name": "River Halys",
+      "feature_type": "river",
+      "modern": "Kizilirmak, Turkiye",
+      "lat": 39.9247,
+      "lon": 35.1686,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Third of Hecatonymus' rivers, two stades broad at least and not to be crossed without boats.",
+          "refs": [
+            "5.6.9"
+          ]
+        },
+        {
+          "kind": "route_nearby",
+          "book": 6,
+          "detail": "Its mouth is sighted from the fleet on the way to Heraclea.",
+          "refs": [
+            "6.2.1"
+          ],
+          "ref_note": "Dakyns' note: the passage is suspected; the Thermodon, Iris and Halys lie between Cotyora and Sinope, passed on the voyage of 6.1.11."
+        }
+      ]
+    },
+    {
+      "id": "parthenius_river",
+      "name": "River Parthenius",
+      "feature_type": "river",
+      "modern": "Bartin Cayi, Bartin Province, Turkiye",
+      "lat": 41.6308,
+      "lon": 32.3117,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 5,
+          "detail": "Beyond the Halys, and as impassable, says Hecatonymus.",
+          "refs": [
+            "5.6.9"
+          ]
+        },
+        {
+          "kind": "route_nearby",
+          "book": 6,
+          "detail": "The last river mouth the fleet passes before Heraclea.",
+          "refs": [
+            "6.2.1"
+          ],
+          "ref_note": "Dakyns' note: the passage is suspected by Hug and others; of its rivers only the Parthenius lies on this voyage."
+        }
+      ]
+    },
+    {
+      "id": "lycus_river",
+      "name": "River Lycus",
+      "feature_type": "river",
+      "modern": "Gulunc Cayi near Karadeniz Eregli, Turkiye",
+      "lat": 41.2489,
+      "lon": 31.5307,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route_nearby",
+          "book": 6,
+          "detail": "Flows, about two hundred feet broad, through the flat country of Heraclea where the army lay.",
+          "refs": [
+            "6.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mariandyni",
+      "name": "Country of the Mariandyni",
+      "alt_names": [
+        "Mariandynians"
+      ],
+      "feature_type": "people/territory",
+      "modern": "between the Sakarya and the Billaios (Filyos), around Karadeniz Eregli, Turkiye",
+      "lat": 41.0035,
+      "lon": 31.4414,
+      "coord_confidence": "region",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "route",
+          "book": 6,
+          "detail": "Heraclea, where the army comes to anchor, lies in their territory.",
+          "refs": [
+            "6.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyzicus",
+      "name": "Cyzicus",
+      "feature_type": "city",
+      "modern": "Belkiz Kale, Balikesir Province, Turkiye",
+      "lat": 40.3856,
+      "lon": 27.8832,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "Anaxibius, sailing from Byzantium, meets Aristarchus, the new governor, there.",
+          "refs": [
+            "7.2.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bisanthe",
+      "name": "Bisanthe",
+      "alt_names": [
+        "Rhaedestus"
+      ],
+      "feature_type": "city",
+      "modern": "Tekirdag, Turkiye",
+      "lat": 40.9784,
+      "lon": 27.508,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "The finest of Seuthes' seaboard places, promised to Xenophon as his home and then never named again.",
+          "refs": [
+            "7.2.34",
+            "7.5.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macistus",
+      "name": "Macistus",
+      "feature_type": "city",
+      "modern": "near Mazi (Skillountia), Elis, Greece",
+      "lat": 37.6044,
+      "lon": 21.6755,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "person_origin",
+          "book": 7,
+          "detail": "Silanus, a Macistian of about eighteen, sounds the trumpet for the sortie from the burning house.",
+          "person": "Silanus",
+          "refs": [
+            "7.4.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ganos",
+      "name": "Ganos",
+      "feature_type": "town",
+      "modern": "Ganos, Tekirdag Province, Turkiye",
+      "lat": 40.7505,
+      "lon": 27.3244,
+      "coord_confidence": "high",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "One of the three seaboard forts Seuthes had promised Xenophon and now never names.",
+          "refs": [
+            "7.5.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neontichos",
+      "name": "Neontichos",
+      "feature_type": "town",
+      "modern": "uncertain, Propontis coast west of Marmara Ereglisi, Turkiye",
+      "lat": 41.0179,
+      "lon": 27.8245,
+      "coord_confidence": "medium",
+      "route_sequence": null,
+      "mentions": [
+        {
+          "kind": "referenced",
+          "book": 7,
+          "detail": "One of the three seaboard forts Seuthes had promised Xenophon and now never names.",
+          "refs": [
+            "7.5.8"
+          ]
+        }
+      ]
     }
   ]
 }

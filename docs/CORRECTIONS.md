@@ -12,6 +12,15 @@ Each ends with one line for the owner.
 
 Compiled 2026-10-16 in a cloud session; prepared for Phase 8 of Wave 10, run locally.
 
+**The owner's answer (2026-10-21): every recommendation taken**, all of it revisable once
+the first version is published. Made in Phase 8 and recorded in `docs/DECISIONS.md` ("The
+disputed points and the flagged corrections: the owner's answers"): a1, a2, a5 as
+alternatives (a `HAND` table in `seed_alternatives.py`); a3 superseded by b3; b1, b2a,
+b2b, b3, b5b, b5c, b5d as sourced moves, each old position kept in its provenance
+`reasoning`; b4 option A only; b6. Left open, each needing a source: b1′, b2c, b5a.
+Declined: a4, a6, b5e. The leg and stage numbers below are those of 2026-10-16; since
+Ophrynium became a stage, every leg after Lampsacus is one higher.
+
 ## Summary
 
 | # | item | proposal | effect on the line | recommendation |

@@ -1,6 +1,6 @@
 # Anabasis Map
 
-An interactive map of every place Xenophon names in the *Anabasis* — 169 of them, 97 on
+An interactive map of every place Xenophon names in the *Anabasis* — 195 of them, 98 on
 the line of march from Sardis to Pergamum — with the mentions that attach to each, and
 seven more places drawn as background for context; the
 text of the *Anabasis* in Dakyns' translation, anchored by section; a static SVG of the
@@ -18,7 +18,7 @@ data/geo.json               the basemap: Natural Earth coasts, rivers and lakes 
 data/terrain.json           the relief under the map: resolution, method, blend, sizes; with relief.webp (the HTML map), relief.jpg (the SVG) and terrain_mask.png (the vector-derived water mask) beside it
 data/paleo.json             the head of the Persian Gulf c. 400 BC, drawn in place of the modern basemap (seeded by script, hand-curated)
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
-data/legs.json              the 73 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited, and the branches where the army divided (seeded by scripts/seed_legs.py, curated in its tables)
+data/legs.json              the 74 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited, and the branches where the army divided (seeded by scripts/seed_legs.py, curated in its tables)
 data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
 data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
@@ -159,8 +159,8 @@ maps get the same result. Why this reconstruction and not another is in
 The brass line is the most likely route, inferred rather than drawn by hand, and drawn
 solid however uncertain: the uncertainty is said in words, in the sidebar's stage entry
 and on the provenance page, not in the line. A stage is a point or a region
-(`common.stage_kind`: a people, region or district is a region, 23 of the 97 stages).
-`scripts/infer_route.py` finds, for each of the 73 legs between consecutive point
+(`common.stage_kind`: a people, region or district is a region, 23 of the 98 stages).
+`scripts/infer_route.py` finds, for each of the 74 legs between consecutive point
 stages, the least-cost path over the ETOPO DEM, walking time by Tobler's hiking
 function on the slope in the direction of travel, the water impassable from the
 vector-derived mask (a march never crosses water; a leg is by sea only where the text
@@ -245,7 +245,7 @@ highlight a place.
   (`docs/DECISIONS.md`).
 - Clicking a place opens its record: position, certainty, and every mention Xenophon
   attaches to it, tagged by kind and book.
-- A checkbox drops the 77 places he only refers to, leaving the march alone.
+- A checkbox drops the 95 places he only refers to, leaving the march alone.
 - Pan and zoom are the viewer's; selecting a place never changes the zoom level, and
   only pans when the place is off-screen.
 - The hash names the selected place: `anabasis_map.html#trapezus` opens on Trapezus,
@@ -271,10 +271,10 @@ highlight a place.
 
 ## The state of the data
 
-Treat the coordinates as three different things. 40 places are secure archaeological
-sites. 30 are approximate. 53 are regional centroids standing in for peoples and
+Treat the coordinates as three different things. 55 places are secure archaeological
+sites. 39 are approximate. 54 are regional centroids standing in for peoples and
 territories rather than settlements, and are drawn as labels rather than points. The
-remaining 53 are reconstructed from Xenophon's own stage-and-parasang counts and are
+remaining 54 are reconstructed from Xenophon's own stage-and-parasang counts and are
 drawn as hollow rings on the map because they may be out by a great deal — Gymnias, Mount Theches, Corsote, Pylae and Charmande worst of
 all. The line between Corsote and the Wall of Media is uncertain for that reason, as is
 every leg that starts or ends at such a point; it is drawn solid all the same, and each

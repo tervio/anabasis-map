@@ -13,6 +13,15 @@ Compiled 2026-10-16 in a cloud session. Each proposal is numbered (C1 to C30) so
 can be answered by number, and ends with one line for the owner: approve, decline, or
 needs a source.
 
+**The owner's answer (2026-10-21): every recommendation taken**, all of it revisable once
+the first version is published. The 26 approved places are in `data/places.json`, Ophrynium
+as stage 86; the Pontic rivers at Pleiades' points (the point question of C18 to C21
+answered that way); the Selinus at Scillus with its word left unlinked. Five citations
+were moved to the marks the re-anchored text has (Abydos 1.1.9; the Thermodon, Iris and
+Halys 5.6.9; Bisanthe, Ganos, Neontichos 7.5.8). Still needing a source: C11, C16, C27.
+Declined: C30. Recorded in `docs/DECISIONS.md`, "The places the dataset lacked: the
+owner's answers".
+
 ## How this was done
 
 - **The occurrences.** Every occurrence of each word (and of its other forms: Parians,

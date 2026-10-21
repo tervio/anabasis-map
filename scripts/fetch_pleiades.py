@@ -118,6 +118,62 @@ EXTRA_CANDIDATES = {
                      "identification of the Lotus-eaters' land, which is all our point stands for."),
     "bithynian_thrace": ("511189", "Pleiades titles the region Bithynia; Xenophon calls it Thrace in Asia."),
     "euxine": ("1224", "Pleiades titles the sea Pontus Euxinus."),
+    # the places added on the owner's answers to docs/MISSING_PLACES.md (2026-10-21): each
+    # point is the Pleiades record's own, pinned here so that a homonym never wins
+    "atarneus": ("550469", "Added on the owner's answer to C1 of docs/MISSING_PLACES.md. 550470 Atarneus sub "
+                 "Pitanem is a different, later place by Pitane. It lies 37.5 km from our Certonus and 11.9 km "
+                 "from Ainsworth's (p. 230 has the Greeks go by Atarneus, between Adramyttium and Pitane)."),
+    "carcasus_river": ("550624", "Added on the owner's answer to C2 of docs/MISSING_PLACES.md. The point is the "
+                       "Barrington label's, on the Ilyas Cayi; the crossing the text describes cannot be placed, "
+                       "hence low. If this stream is the Carcasus, a retreat from the tower to Pergamum that "
+                       "crosses it puts the tower east or north-east of it, not south-east across the Caicus where "
+                       "the dataset has the tower (not moved)."),
+    "ophrynium": ("550787", "Added as a stage on the owner's answer to C3 of docs/MISSING_PLACES.md. Ainsworth "
+                  "(1844, p. 229) has it a town of Dardania, by the grove of Hector."),
+    "parium": ("511354", "Added on the owner's answer to C4 of docs/MISSING_PLACES.md."),
+    "abydos": ("501325", "Added on the owner's answer to C5 of docs/MISSING_PLACES.md; the other Abydos, 756512, is in Egypt."),
+    "aspendus": ("638776", "Added on the owner's answer to C6 of docs/MISSING_PLACES.md."),
+    "soli": ("648781", "Added on the owner's answer to C7 of docs/MISSING_PLACES.md; the other Soloi, 707624, is on "
+             "Cyprus, and the text's is Cilician."),
+    "tralles": ("599987", "Added on the owner's answer to C8 of docs/MISSING_PLACES.md; 614866 Tralleis (in Lydia) "
+                "has no coordinates and its own note keeps it apart from the city at Aydin."),
+    "phocaea": ("550823", "Added on the owner's answer to C9 of docs/MISSING_PLACES.md."),
+    "argos": ("570106", "Added on the owner's answer to C10 of docs/MISSING_PLACES.md; eight other records share "
+              "the name, and the Argolid city is the one an Argive names."),
+    "oeta": ("540968", "Added on the owner's answer to C12 of docs/MISSING_PLACES.md; Pleiades has no record for the "
+             "Oetaeans or for Oitaia, and the mountain is what their name means."),
+    "thurii": ("452457", "Added on the owner's answer to C13 of docs/MISSING_PLACES.md; it lies west of the map's frame."),
+    "pellene": ("570576", "Added on the owner's answer to C14 of docs/MISSING_PLACES.md. Two others share the name "
+                "(570575 Pellana in Laconia, 573434 an Achaean village); the text says only 'of Pellene', and the "
+                "Achaean city, the city of that name in the period, is our choice."),
+    "selinus_scillus": ("570659", "Added on the owner's answer to C15 of docs/MISSING_PLACES.md: the river past "
+                        "Krestena, ancient Skillous. The other Selinous records are other rivers and towns; the "
+                        "Ephesian river has none. The word is left unlinked in the text, one sentence naming both."),
+    "pholoe": ("570607", "Added on the owner's answer to C17 of docs/MISSING_PLACES.md; 573457 Pholoe is an unlocated settlement."),
+    "thermodon_river": ("857352", "Added on the owner's answer to C18 of docs/MISSING_PLACES.md; the point is by the "
+                        "mouth, which the fleet passed. 543884 is the Boeotian Thermodon."),
+    "iris_river": ("857171", "Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Pleiades' point is the "
+                   "centre of a box over the whole course, 112 km from the voyage that passed the mouth; it is the "
+                   "only coordinate the allowed methods give."),
+    "halys_river": ("857148", "Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Pleiades' point is the "
+                    "centre of a box over the whole course, 220 km from the voyage that passed the mouth; it is the "
+                    "only coordinate the allowed methods give."),
+    "parthenius_river": ("845036", "Added on the owner's answer to C21 of docs/MISSING_PLACES.md; the point is by the "
+                         "lower course. 609495 Parthenios is an inland namesake, and the Mysian Parthenium of 7.8 "
+                         "another place."),
+    "lycus_river": ("845006", "Added on the owner's answer to C22 of docs/MISSING_PLACES.md; the record's river empties "
+                    "into the Black Sea near Heraclea, and ten other Lykos records are other rivers."),
+    "mariandyni": ("845013", "Added on the owner's answer to C23 of docs/MISSING_PLACES.md; a label, with no polygon."),
+    "cyzicus": ("511218", "Added on the owner's answer to C24 of docs/MISSING_PLACES.md; Ainsworth (1844, p. 227) "
+                "has it in the ruins of Bal Kiz."),
+    "bisanthe": ("511187", "Added on the owner's answer to C25 of docs/MISSING_PLACES.md; Dakyns' note gives its later "
+                 "name, Rhaedestus. 507377 Bisanthe is unlocated."),
+    "macistus": ("570453", "Added on the owner's answer to C26 of docs/MISSING_PLACES.md; medium, the site being the "
+                 "Atlas's identification at a modern village, not an excavated city."),
+    "ganos": ("511415", "Added on the owner's answer to C28 of docs/MISSING_PLACES.md."),
+    "neontichos": ("511334", "Added on the owner's answer to C29 of docs/MISSING_PLACES.md; medium, the Atlas querying "
+                   "the site. The two other records are not Thracian. Dakyns' note seems to put it below Ganos, but "
+                   "the note is loose and the Atlas is the citable source."),
 }
 
 
@@ -376,7 +432,11 @@ def entry(place, rec, d, form, rejected):
                     "lat": round(rec["lat"], 5), "lon": round(rec["lon"], 5),
                     "precision": rec["precision"] or None, "distance_km": round(d, 1)}
         who = f"Pleiades {rec['id']} ({rec['title']}, {rec['precision'] or 'unknown'} precision)"
-        if place["feature_type"] in LINEAR:
+        if d < 0.05 and place["feature_type"] in LINEAR:
+            reason = f"{who} is the river, and our point is its representative point, not a crossing."
+        elif d < 0.05:
+            reason = f"Our point is the representative point of {who}."
+        elif place["feature_type"] in LINEAR:
             reason = (f"{who} is the river; its point is the river's representative point, {d:.0f} km "
                       f"from our crossing point, which is placed from the text.")
         elif conf == "region":

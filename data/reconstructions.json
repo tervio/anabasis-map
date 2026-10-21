@@ -264,7 +264,7 @@
       },
       "page": "58",
       "paraphrase": "The Carsus is the Merkez-su, Pliny's Andricus, kept in one stream by the ancients between the two walls.",
-      "km_from_our_point": 7.4
+      "km_from_our_point": 6.9
     },
     {
       "source": "ainsworth1844",
@@ -455,8 +455,8 @@
       },
       "page": "119",
       "paraphrase": "The Zapatas is the Great Zab; the ford is sought some forty miles up from the junction, probably at Kelek.",
-      "note": "the coordinate is the Great Zab's mouth, the ford itself (Kelek) being in no gazetteer; the dataset's Zapatas point and its drawn stem lie on the Lesser Zab, 80 km to the south",
-      "km_from_our_point": 86.2
+      "note": "the coordinate is the Great Zab's mouth, the ford itself (Kelek) being in no gazetteer; the dataset's Zapatas point is the same confluence since the owner's answer to b1 of docs/CORRECTIONS.md",
+      "km_from_our_point": 0.0
     },
     {
       "source": "ainsworth1844",
@@ -645,8 +645,8 @@
       },
       "page": "202",
       "paraphrase": "The Mossynoeci hold a maritime tract of 80 to 90 miles from cape Kerelli (Coralla) to the district of Kerasun.",
-      "note": "the coordinate is Pleiades' Koralla, the eastern end of his tract; the dataset's label lies 130 km to the west",
-      "km_from_our_point": 131.6
+      "note": "the coordinate is Pleiades' Koralla, the eastern end of his tract; the dataset's label lies 91 km to the west",
+      "km_from_our_point": 91.2
     },
     {
       "source": "ainsworth1844",
@@ -828,7 +828,7 @@
       },
       "page": "230",
       "paraphrase": "Antandrus is a site on the shore west of Adramytti still called Antandro on most maps.",
-      "km_from_our_point": 9.3
+      "km_from_our_point": 0.0
     },
     {
       "source": "ainsworth1844",
@@ -1046,7 +1046,7 @@
       },
       "page": "51-52",
       "paraphrase": "The Carsus is the river Mahersy, issuing from a cleft in the high land with the castle Merkes above it, three-quarters of a mile of swampy land between the hills and the sea.",
-      "km_from_our_point": 7.4
+      "km_from_our_point": 6.9
     },
     {
       "source": "rennell1816",
@@ -1234,8 +1234,8 @@
       },
       "page": "126-127",
       "paraphrase": "The Zapatas is the greater Zab, not the lesser, crossed by a ford near its conflux, about 42 geographical miles below Mosul.",
-      "note": "the dataset's Zapatas point and its drawn stem lie on the Lesser Zab, 80 km to the south",
-      "km_from_our_point": 86.2
+      "note": "the dataset's Zapatas point is this confluence since the owner's answer to b1 of docs/CORRECTIONS.md",
+      "km_from_our_point": 0.0
     },
     {
       "source": "rennell1816",
@@ -1594,8 +1594,8 @@
       },
       "page": 655,
       "paraphrase": "The Centrites is the Bohtan; the crossing was 2 km north of Cattepe, after Schachner and Saglamtimur, 31 km from Siirt.",
-      "note": "45 km north-west of the dataset's crossing point, which stands in the mountains",
-      "km_from_our_point": 44.6
+      "note": "the dataset's crossing point is this one since the owner's answer to b3 of docs/CORRECTIONS.md; before, it stood 45 km to the south-east in the mountains",
+      "km_from_our_point": 0.0
     },
     {
       "source": "paradeisopoulos2013",
