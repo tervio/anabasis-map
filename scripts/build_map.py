@@ -27,6 +27,8 @@ def build(ctx):
     # box for the book menu. Derived here, so the page derives nothing.
     doc["episodes"] = common.episodes_for_drawing(ctx) if ctx.episodes else []
     doc["meta"]["books"] = common.book_extents(ctx) if ctx.episodes else []
+    if ctx.release:
+        doc["meta"]["release"] = {"line": common.release_line(ctx.release), "issues": ctx.release["issues"]}
     refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])}
                   | {r for e in doc["episodes"] for r in e["refs"]})
     doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}

@@ -47,6 +47,12 @@ li a.t{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-d
 li a.t:hover{color:var(--coast)}
 li p{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}
 li code{font-size:13px;color:var(--ink-dim)}
+h2{font-family:Spectral,Georgia,serif;font-weight:400;font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}
+.page>p{color:var(--ink-dim);max-width:62ch;margin:0}
+.page>p a,ul.credits a{color:var(--coast);text-decoration:none}
+.page>p a:hover,ul.credits a:hover{text-decoration:underline}
+ul.credits li{border:0;padding:3px 0;font-size:14px;color:var(--ink-dim)}
+ul.credits b{font-weight:500;color:var(--ink)}
 .foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}
 .foot a{color:var(--coast);text-decoration:none}
 .foot a:hover{text-decoration:underline}
@@ -58,11 +64,29 @@ li code{font-size:13px;color:var(--ink-dim)}
 <p class="lede">Xenophon's <i>Anabasis</i> as places: 195 that he names, 98 of them on the line of march from Sardis to Pergamum, 263 mentions, every one cited to the text; and 7 more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
 <li><a class="t" href="anabasis_map.html">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid (13 legs attested by the text, 13 inferred, 48 uncertain, each saying why); 23 of the 98 stages are regions the march passed through rather than points it reached. The 51 peoples and nations are labels in spaced capitals, 25 of them met on their own ground, 23 with an argued extent. 183 episodes of the story are numbered by book and placed where the text puts them: diamonds mark the 24 highlights, and every one with a secure location (107) as you zoom in or choose a book. <code>anabasis_map.html#trapezus</code> opens on a place.</p></li>
-<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 421 paragraphs and 274 section numbers anchored, 157 footnotes, and every place name linked to the map. <code>anabasis.html#4.7.21</code> is the sea sighted.</p></li>
+<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 421 paragraphs and 274 section numbers anchored, 157 footnotes, and every place name linked to the map. <code>anabasis.html#4.7.24</code> is the sea sighted.</p></li>
 <li><a class="t" href="anabasis_map.svg">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>anabasis_map.svg#trapezus</code> to highlight a place.</p></li>
-<li><a class="t" href="provenance.html">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match (174 of 202), the distance between the two points, and the reasoning; nothing was moved to fit. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
+<li><a class="t" href="provenance.html">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match (174 of 202), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
 </ul>
-<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain; relief: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022</a> (NOAA NCEI), public domain; rivers: <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> (Lehner and Grill 2013), with attribution; the head of the Persian Gulf c. 400 BC after Geyer and Sauvage 2020, digitised by <a href="https://www.ancientportsantiques.com/">A. de Graauw</a>, CC BY 4.0. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+<h2 id="feedback">Corrections and questions</h2>
+<p>This is a first version, and every decision in it is open to revision. Where the data stops for want of a source, the provenance page says so: its <a href="provenance.html#open-questions">open questions</a> (10 of them) name what would settle each. A correction is most useful with its source, a page or a coordinate: <a href="https://github.com/tervio/anabasis-map/issues">open an issue</a> on the <a href="https://github.com/tervio/anabasis-map">repository</a>, where the data, the scripts that build these pages and the record of every decision are kept.</p>
+<h2 id="credits">Credits and licences</h2>
+<ul class="credits">
+<li><b>The text</b>: <a href="https://www.gutenberg.org/ebooks/1170">Xenophon, Anabasis, translated by H. G. Dakyns; Project Gutenberg eBook #1170</a>; public domain.</li>
+<li><b>Where each section begins</b>: <a href="https://github.com/PerseusDL/canonical-greekLit">C. L. Brownson&#x27;s Loeb translation, Perseus Digital Library (canonical-greekLit), consulted</a>; CC BY-SA 4.0.</li>
+<li><b>Gazetteer</b>: <a href="https://pleiades.stoa.org/">Pleiades, the Pleiades contributors, the Ancient World Mapping Center and the Institute for the Study of the Ancient World</a>; CC BY 3.0.</li>
+<li><b>Basemap and modern towns</b>: <a href="https://www.naturalearthdata.com/">Natural Earth 5.1.2</a>; public domain.</li>
+<li><b>Relief</b>: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022 Global Relief Model, NOAA National Centers for Environmental Information</a>; public domain.</li>
+<li><b>Rivers</b>: <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS v1.0, B. Lehner and G. Grill (2013), Hydrological Processes 27(15)</a>; HydroSHEDS licence, with attribution.</li>
+<li><b>Roman roads</b>: <a href="https://doi.org/10.5281/zenodo.17122148">Itiner-e, P. de Soto, A. Pažout, T. Brughmans et al. (2025), Scientific Data</a>; CC BY 4.0.</li>
+<li><b>The head of the Persian Gulf c. 400 BC</b>: <a href="https://www.ancientportsantiques.com/">after B. Geyer and M. Sauvage (2020), digitised by A. de Graauw, Ancient Ports Antiques</a>; CC BY 4.0.</li>
+<li><b>Twelve Greek and Anatolian regions</b>: <a href="https://commons.wikimedia.org/wiki/File:Ancient_Regions_Greece_and_Asia-en.svg">Ancient Regions Greece and Asia-en.svg, by UndercoverClassicist, Wikimedia Commons</a>; CC BY 4.0.</li>
+<li><b>Ten satrapies</b>: <a href="https://commons.wikimedia.org/wiki/File:Achaemenid-satrapies.svg">Achaemenid-satrapies.svg, by Cattette, Wikimedia Commons, after B. Jacobs, Encyclopaedia Iranica (2006)</a>; CC BY-SA 4.0.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/travelsintrackt00ainsgoog">W. F. Ainsworth (1844) and J. Rennell (1816), archive.org scans</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://grbs.library.duke.edu/">I. K. Paradeisopoulos, Greek, Roman, and Byzantine Studies 53 (2013) and 54 (2014)</a>; CC BY 3.0.</li>
+<li><b>Typefaces</b>: <a href="https://fonts.google.com/">IBM Plex Sans Condensed and Spectral, served by Google Fonts</a>; SIL Open Font License.</li>
+</ul>
+<p class="foot">Version 1.0, a pre-release of 21 October 2026. The dataset, the documentation and these pages' content are CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">licence</a>), the share-alike because ten of the region outlines derive from a CC BY-SA map; the code is MIT. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
 </div>
 </body>
 </html>

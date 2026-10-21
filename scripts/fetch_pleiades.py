@@ -516,7 +516,8 @@ def main():
             "license": "Pleiades data: Copyright the Pleiades contributors, Ancient World Mapping Center and "
                        "Institute for the Study of the Ancient World; CC-BY 3.0.",
             "notes": [
-                "Coordinates in places.json were not changed to match Pleiades; distance_km records the discrepancy.",
+                "Coordinates in places.json are not changed to match Pleiades; distance_km records the discrepancy. "
+                "A point moves only by a sourced correction the owner approved, recorded in its reasoning.",
                 "A match is the nearest Pleiades place of the same name within the distance allowed for the "
                 "feature type (settlements 100 km, 200 km for low-confidence points; peoples 150 km; regions 400 km; "
                 "rivers 600 km). A Pleiades river is never matched to a plain, city or region named after it, "

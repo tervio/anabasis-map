@@ -978,3 +978,18 @@ taken per source, how many legs the reconstructions moved, the sea legs with the
 citations, the places snapped for the search, and legs by confidence before and after. For Wave 10, per phase: the
 check of Phase 0, the scale bar's figures, the episodes offered and chosen, the cases
 and branches, the cards, the report's counts, and the corrections approved.
+
+### Wave 11: the first web version
+
+Planned 2026-10-21 with the owner, after Wave 10: (1) the owner's review of the four
+pages, the go or no-go; (2) hosting, the repository public and `dist/` on GitHub Pages by
+a workflow that rebuilds from `data/` and refuses to deploy a difference; (3) licences,
+MIT for the code and CC BY-SA 4.0 for the data and docs, the share-alike inherited from
+the satrapy polygons, with full credits; (4) corrections by the repository's issues and
+an open-questions section on the provenance page; (5) a version on every page, a log of
+revisions, a tag per version. Steps 2 to 5 are prepared and step 1 waits on the owner;
+`docs/RELEASE.md` is the checklist and the commands. Not yet planned: stable anchors for
+the legs (a renumbering breaks `#leg-N` links from outside), the web fonts served from the
+pages themselves instead of Google's, and a last pass at phone width and with the
+keyboard.
+

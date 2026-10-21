@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "what": "The open questions the provenance page puts to its readers: where the data stops because no source the project can cite settles a point, a line or a reading. Curated by hand; the build validates every place, leg and citation and renders the list as the page's 'Open questions' section, each item an anchor q-<id>. A leg is named by its two point stages, so that renumbering never breaks it.",
+    "how_to_answer": "A source with a page, a coordinate or a place a gazetteer can find settles a question; an issue on the repository is the way to send it (data/release.json, issues). The working notes behind each question are in the documents named in `see`."
+  },
+  "questions": [
+    {
+      "id": "villages-of-parysatis",
+      "title": "Caenae and the villages of Parysatis",
+      "text": "With the Zapatas at the Great Zab's mouth, the four desert stages and twenty parasangs from the villages of Parysatis run at 10.5 km a parasang, far more than the text allows. The dataset's villages and Caenae stand about 90 km south of where Rennell and Ainsworth put them; both place Caenae at Senn, opposite the Lesser Zab, but moving Caenae alone does not mend the stretch, and the villages have no point any gazetteer gives.",
+      "places": [
+        "villages_of_parysatis",
+        "caenae",
+        "zapatas_river"
+      ],
+      "legs": [
+        [
+          "villages_of_parysatis",
+          "caenae"
+        ],
+        [
+          "caenae",
+          "zapatas_river"
+        ]
+      ],
+      "refs": [
+        "2.4.27"
+      ],
+      "see": "docs/CORRECTIONS.md, b1 and b1′"
+    },
+    {
+      "id": "the-desert-stages",
+      "title": "Corsote, Pylae and the wall of Media",
+      "text": "The desert stages along the Euphrates and the approach to the battlefield are reconstructed from Xenophon's stage and parasang counts, and the points are indicative. A source that locates Corsote, Pylae or the wall of Media on the ground would anchor the least certain stretch of Book I.",
+      "places": [
+        "corsote",
+        "pylae",
+        "wall_of_media"
+      ],
+      "legs": [
+        [
+          "corsote",
+          "pylae"
+        ],
+        [
+          "pylae",
+          "kings_ditch"
+        ],
+        [
+          "cunaxa",
+          "wall_of_media"
+        ]
+      ],
+      "refs": [
+        "1.5.3",
+        "2.4.7"
+      ],
+      "see": "CLAUDE.md, known weak points"
+    },
+    {
+      "id": "the-centrites-ford",
+      "title": "Where the army forded the Centrites",
+      "text": "The crossing is drawn at the Botan's mouth, after Paradeisopoulos (2013, p. 655, following Schachner and Sağlamtimur). Ainsworth and Rennell put the ford further up the Botan, east of Siirt, at places neither gazetteer has; with their ford, the seven Carduchian days and the thirty parasangs to the Teleboas would fall differently.",
+      "places": [
+        "centrites_river",
+        "carduchia"
+      ],
+      "legs": [
+        [
+          "mespila",
+          "centrites_river"
+        ],
+        [
+          "centrites_river",
+          "teleboas_river"
+        ]
+      ],
+      "refs": [
+        "4.3.1",
+        "4.4.1"
+      ],
+      "see": "docs/CORRECTIONS.md, b3"
+    },
+    {
+      "id": "the-armenian-rivers",
+      "title": "The Teleboas and the Phasis of Book IV",
+      "text": "The Teleboas is drawn as the Karasu of Muş and the Phasis as the upper Aras, the usual readings; other editors read the Murat itself for the Teleboas, and Rennell would have the Phasis crossed by the bridge of Koban-kupri, shown as an alternative. Neither crossing is placed by the text.",
+      "places": [
+        "teleboas_river",
+        "phasis_river_armenia"
+      ],
+      "legs": [
+        [
+          "centrites_river",
+          "teleboas_river"
+        ],
+        [
+          "armenian_villages",
+          "phasis_river_armenia"
+        ]
+      ],
+      "refs": [
+        "4.4.1",
+        "4.6.2"
+      ],
+      "see": "docs/CORRECTIONS.md, a4 and a5"
+    },
+    {
+      "id": "the-chalybes",
+      "title": "The Chalybes of Book IV",
+      "text": "Seven stages and fifty parasangs through the Chalybes bring the army to the Harpasus. The dataset's label stands west of the Harpasus it then reaches, so the drawn line loops west and back; every readable source puts the Chalybes elsewhere, none on this route, and none with a point.",
+      "places": [
+        "chalybes",
+        "harpasus_river"
+      ],
+      "legs": [
+        [
+          "phasis_river_armenia",
+          "harpasus_river"
+        ]
+      ],
+      "refs": [
+        "4.7.13"
+      ],
+      "see": "docs/CORRECTIONS.md, b2c"
+    },
+    {
+      "id": "gymnias-and-theches",
+      "title": "Gymnias and Mount Theches",
+      "text": "The most disputed stretch of the march: where Gymnias stood and from which height the sea was sighted. Pleiades puts Gymnias 127 km from the dataset's point; Paradeisopoulos puts Theches 8 km north of Hart, shown as an alternative. The line between them is one least-cost path between two indicative points.",
+      "places": [
+        "gymnias",
+        "theches"
+      ],
+      "legs": [
+        [
+          "harpasus_river",
+          "gymnias"
+        ],
+        [
+          "gymnias",
+          "theches"
+        ]
+      ],
+      "refs": [
+        "4.7.19",
+        "4.7.24"
+      ],
+      "see": "docs/DECISIONS.md, the extents and the reconstructions"
+    },
+    {
+      "id": "charmande",
+      "title": "Charmande at Hit?",
+      "text": "Ainsworth and Rennell both identify Charmande, across the Euphrates from the army's camp, with Hit; the dataset's point stands about 55 km up the river from it. Moving it would be a correction the owner has not yet ruled on.",
+      "places": [
+        "charmande"
+      ],
+      "legs": [],
+      "refs": [
+        "1.5.8"
+      ],
+      "see": "docs/EPISODE_LOCATIONS.md, observation 12"
+    },
+    {
+      "id": "the-pontic-rivers",
+      "title": "The Halys and the Iris",
+      "text": "Their points are Pleiades' centres of boxes over the whole course, 92 and 20 km from the drawn rivers. What the text describes is the mouths, which the fleet passed; a citable point for either mouth would put the marker where the text has it.",
+      "places": [
+        "halys_river",
+        "iris_river"
+      ],
+      "legs": [],
+      "refs": [
+        "5.6.9",
+        "6.2.1"
+      ],
+      "see": "docs/MISSING_PLACES.md, C18 to C21"
+    },
+    {
+      "id": "perinthus-and-selymbria",
+      "title": "The shore at Perinthus and Selymbria",
+      "text": "Both cities, and Pleiades' own points for them, fall just in the sea on the 1:10m Natural Earth coast the map is drawn on. A finer coastline under an open licence would put them on land; the candidates have not been tested.",
+      "places": [
+        "perinthus",
+        "selymbria"
+      ],
+      "legs": [],
+      "refs": [],
+      "see": "docs/CORRECTIONS.md, b5a"
+    },
+    {
+      "id": "names-without-a-point",
+      "title": "Names Xenophon gives that the map cannot place",
+      "text": "The Mardians, hired troops beside the Armenians at the Centrites; the Selinus that flows past the temple of Artemis at Ephesus; the Locris that Theogenes came from, one of three. A source that places any of them would add it to the map.",
+      "places": [],
+      "legs": [],
+      "refs": [
+        "4.3.1",
+        "5.3.7",
+        "7.4.18"
+      ],
+      "see": "docs/MISSING_PLACES.md, C11, C16 and C27"
+    }
+  ]
+}

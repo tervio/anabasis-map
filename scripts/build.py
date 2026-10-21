@@ -100,6 +100,14 @@ def main():
         ok = report(common.NAME_INDEX.name, ["missing; run scripts/seed_name_index.py"])
     else:
         ok &= report(common.NAME_INDEX.name, validate_name_index(ctx))
+    if ctx.release is None:
+        ok = report(common.RELEASE.name, ["missing"])
+    else:
+        ok &= report(common.RELEASE.name, common.validate_release(ctx.release))
+    if ctx.questions is None:
+        ok = report(common.QUESTIONS.name, ["missing"])
+    else:
+        ok &= report(common.QUESTIONS.name, common.validate_questions(ctx.questions, ctx.places, ctx.text_index, ctx.legs))
     if not ok:
         return 1
 
@@ -262,6 +270,11 @@ def build_index(ctx):
     rc = ctx.route["meta"]["counts"]
     ec = common.episode_counts(ctx.episodes)
     o = common.OUTPUTS
+    r = ctx.release
+    credits = "\n".join(
+        f'<li><b>{common.esc(c["what"])}</b>: '
+        + (f'<a href="{common.esc(c["url"])}">{common.esc(c["who"])}</a>' if c.get("url") else common.esc(c["who"]))
+        + f'; {common.esc(c["licence"])}.</li>' for c in r["credits"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,6 +298,12 @@ li a.t{{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-
 li a.t:hover{{color:var(--coast)}}
 li p{{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}}
 li code{{font-size:13px;color:var(--ink-dim)}}
+h2{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}}
+.page>p{{color:var(--ink-dim);max-width:62ch;margin:0}}
+.page>p a,ul.credits a{{color:var(--coast);text-decoration:none}}
+.page>p a:hover,ul.credits a:hover{{text-decoration:underline}}
+ul.credits li{{border:0;padding:3px 0;font-size:14px;color:var(--ink-dim)}}
+ul.credits b{{font-weight:500;color:var(--ink)}}
 .foot{{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}}
 .foot a{{color:var(--coast);text-decoration:none}}
 .foot a:hover{{text-decoration:underline}}
@@ -296,11 +315,17 @@ li code{{font-size:13px;color:var(--ink-dim)}}
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
 <li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. {ec['episodes']} episodes of the story are numbered by book and placed where the text puts them: diamonds mark the {ec['highlights']} highlights, and every one with a secure location ({ec['drawn']}) as you zoom in or choose a book. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
-<li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.21</code> is the sea sighted.</p></li>
+<li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.24</code> is the sea sighted.</p></li>
 <li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
-<li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; nothing was moved to fit. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
+<li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
 </ul>
-<p class="foot">Text: Project Gutenberg eBook #1170, public domain. Gazetteer: <a href="https://pleiades.stoa.org/">Pleiades</a>, CC-BY. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain; relief: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022</a> (NOAA NCEI), public domain; rivers: <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> (Lehner and Grill 2013), with attribution; the head of the Persian Gulf c. 400 BC after Geyer and Sauvage 2020, digitised by <a href="https://www.ancientportsantiques.com/">A. de Graauw</a>, CC BY 4.0. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+<h2 id="feedback">Corrections and questions</h2>
+<p>This is a first version, and every decision in it is open to revision. Where the data stops for want of a source, the provenance page says so: its <a href="{o['provenance']}#open-questions">open questions</a> ({len(ctx.questions['questions'])} of them) name what would settle each. A correction is most useful with its source, a page or a coordinate: <a href="{common.esc(r['issues'])}">open an issue</a> on the <a href="{common.esc(r['repository'])}">repository</a>, where the data, the scripts that build these pages and the record of every decision are kept.</p>
+<h2 id="credits">Credits and licences</h2>
+<ul class="credits">
+{credits}
+</ul>
+<p class="foot">{common.esc(common.release_line(r))}. The dataset, the documentation and these pages' content are {common.esc(r['licences']['data']['name'])} (<a href="{common.esc(r['licences']['data']['url'])}">licence</a>), the share-alike because ten of the region outlines derive from a CC BY-SA map; the code is {common.esc(r['licences']['code']['name'])}. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
 </div>
 </body>
 </html>

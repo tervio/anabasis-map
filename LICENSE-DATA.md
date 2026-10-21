@@ -1,0 +1,34 @@
+# Licence for the data and the documentation
+
+The dataset (`data/`, except `data/raw/`), the documentation (`docs/`, `README.md`) and
+the content of the built pages (`dist/`) are © 2026 tervio and licensed under the
+**Creative Commons Attribution-ShareAlike 4.0 International** licence (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+You may share and adapt them for any purpose, if you give credit, indicate changes, and
+distribute what you make from them under the same licence. Suggested credit:
+
+> tervio, *The march of the Ten Thousand: the places of Xenophon's Anabasis*,
+> version 1.0, https://github.com/tervio/anabasis-map
+
+Share-alike is not a choice of taste here: ten polygons of `data/areas.json` derive from a
+CC BY-SA 4.0 map (Achaemenid-satrapies.svg, by Cattette, after Bruno Jacobs), so the
+dataset and the maps built from it carry that condition (`docs/SOURCES.md`).
+
+## What is not ours, and stays under its own terms
+
+- **Public domain:** the text of the *Anabasis* in H. G. Dakyns' translation (Project
+  Gutenberg eBook #1170; the Gutenberg header, licence and trademark are not used in the
+  pages); Natural Earth; ETOPO 2022 (NOAA NCEI); the books of W. F. Ainsworth (1844) and
+  J. Rennell (1816).
+- **Under their own licences, with attribution:** Pleiades (CC BY 3.0); HydroRIVERS (the
+  HydroSHEDS licence); Itiner-e (CC BY 4.0); the Gulf reconstruction digitised by
+  A. de Graauw (CC BY 4.0); Ancient Regions Greece and Asia-en.svg by UndercoverClassicist
+  (CC BY 4.0); Achaemenid-satrapies.svg by Cattette (CC BY-SA 4.0); I. K. Paradeisopoulos'
+  articles in *GRBS* (CC BY 3.0); the AWMC linework, consulted and not copied (ODbL 1.0);
+  the typefaces IBM Plex Sans Condensed and Spectral (SIL Open Font License).
+- **`data/raw/`** holds the sources as obtained, each under its own licence, listed file
+  by file in `data/raw/README.md`.
+
+The full credits, with links, are in `data/release.json` and on the landing page of the
+built set (`dist/index.html#credits`). The code is under the MIT licence (`LICENSE`).

@@ -175,7 +175,7 @@ def build(ctx):
     for x in (common.episodes_for_drawing(ctx) if ctx.episodes else []):
         if x.get("place") or x.get("region"):
             eps_at.setdefault(x.get("place") or x.get("region"), []).append(x)
-    body = []
+    body = [questions_section(ctx)]
     first_ctx = True
     for p in places:
         e = entries[p["id"]]
@@ -311,10 +311,12 @@ def build(ctx):
 <p class="lede">One entry for each of the {n} places on the map: how its point was arrived at, what a citable
 gazetteer says, and how far apart the two are.</p>
 <p>The coordinates in <code>places.json</code> were compiled from general geographic knowledge, not transcribed from
-a gazetteer. This page records that honestly, and then records what <a href="https://pleiades.stoa.org/">Pleiades</a>
-says for each place: the matching entry, found by name and confirmed by proximity, and the distance between its
-representative point and ours. Nothing was moved to fit. A large distance is a discrepancy for a human to judge, not an
-error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contributors.</p>
+a gazetteer; the places added later take Pleiades' own points. This page records that honestly, and then records what
+<a href="https://pleiades.stoa.org/">Pleiades</a> says for each place: the matching entry, found by name and confirmed
+by proximity, and the distance between its representative point and ours. Nothing is moved to fit a gazetteer: a point
+moves only by a sourced correction the project's owner approved, and its entry then says so, with the old position and
+the sources. A large distance is a discrepancy for a human to judge, not an error that has been corrected. Pleiades data
+is CC-BY 3.0, copyright its contributors.</p>
 <div class="summary">
 <span><b>{len(matched)}</b> of {n} matched to Pleiades</span>
 <span><b>{sum(1 for p in places if p.get("alternatives"))}</b> with an alternative location</span>
@@ -327,8 +329,10 @@ error that has been corrected. Pleiades data is CC-BY 3.0, copyright its contrib
 {('<p class="links"><a href="' + common.OUTPUTS["map"] + '">The interactive map</a><a href="' + common.OUTPUTS["text"] + '">The text</a><a href="' + common.OUTPUTS["svg"] + '">The map as an SVG</a><a href="' + common.OUTPUTS["index"] + '">About this set</a></p>') if cross else ''}
 <p class="attempts">Compiled {esc(meta.get("compiled", ""))}, Pleiades from {esc(meta.get("pleiades_snapshot") or "no source")}. Sources tried, in order:</p>
 <ul class="attempts">{attempts}</ul>
+{release_footer(ctx)}
 </header>
 <nav class="idx">
+{'<h2><a href="#open-questions">Open questions</a></h2>' if ctx.questions else ''}
 <h2>On the march</h2>
 <ol>{idx_route}</ol>
 <h2>Named, not visited</h2>
@@ -705,6 +709,51 @@ def branch_card(ctx, ob, br, T):
         f'<ul class="mentions">{clues}{notes}</ul></div>',
         f'<p class="links">{_plink(a)}{_plink(b)}</p>',
         '</section>'])
+
+
+def release_footer(ctx):
+    """The version, and where the credits are and corrections go: the line every page carries."""
+    if not ctx.release:
+        return ""
+    r = ctx.release
+    credits = f' · <a href="{common.OUTPUTS["index"]}#credits">Credits and licences</a>' if getattr(ctx, "cross_links", False) else ""
+    return f'<p class="attempts">{esc(common.release_line(r))}{credits} · <a href="{esc(r["issues"])}">Send a correction</a></p>'
+
+
+def questions_section(ctx):
+    """The open questions (data/questions.json): where the data stops for want of a source,
+    put to the reader, each with its places, legs and passages."""
+    if not ctx.questions:
+        return ""
+    cross = getattr(ctx, "cross_links", False)
+    by_id = ctx.by_id
+    qs = ctx.questions["questions"]
+    issues = ctx.release["issues"] if ctx.release else None
+    ask = (f' A source with a page, a coordinate or a place a gazetteer can find settles one; <a href="{esc(issues)}">open an issue</a> '
+           'on the repository to send it.') if issues else ""
+    h = ['<h2 class="grp" id="open-questions">Open questions</h2>',
+         f'<p class="grp">{len(qs)} places where the data stops because no source the project can cite settles a point, a line '
+         f'or a reading. Each says what is drawn now and what would settle it.{ask}</p>',
+         '<ul class="legs">']
+    for q in qs:
+        links = [f'<a href="#{pid}">{esc(by_id[pid]["name"])}</a>' for pid in q.get("places", [])]
+        for a, b in q.get("legs", []):
+            n = common.leg_number(ctx.legs, a, b)
+            links.append(f'<a href="#leg-{n}">leg {n}, {esc(by_id[a]["name"])} to {esc(by_id[b]["name"])}</a>')
+        if cross:
+            links += [f'<a href="{common.OUTPUTS["text"]}#{r}">{esc(r)}</a>' for r in q.get("refs", [])]
+        else:
+            links += [esc(r) for r in q.get("refs", [])]
+        see = ""
+        if q.get("see"):
+            path, sep, rest = q["see"].partition(", ")
+            doc = f'<a href="{GITHUB}{esc(path)}">{esc(path)}</a>' if path.endswith(".md") else esc(path)
+            see = f'<p class="refs">Working notes: {doc}{esc(sep + rest)}</p>'
+        h.append(f'<li id="q-{q["id"]}"><p class="hd"><b>{esc(q["title"])}</b></p>'
+                 f'<p class="why">{esc(q["text"])}</p>'
+                 f'<p class="nums">{" · ".join(links)}</p>{see}</li>')
+    h.append("</ul>")
+    return "\n".join(h)
 
 
 def episodes_section(ctx):

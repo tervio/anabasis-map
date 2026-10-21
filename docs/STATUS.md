@@ -927,13 +927,33 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
   - One more run of `infer_route.py`: no line moved; only leg 48's diagnostic changed.
   - Recorded, not changed: the Pleiades traps (`docs/SOURCE_REVIEW.md`); Charmande, the
     Delta and the Drilae, below under "To do".
+- Wave 11, the first web version, prepared (2026-10-21, local; `docs/RELEASE.md`). Steps
+  2 to 5 of the owner's outline are done; step 1, the owner's review, decides whether to
+  publish, and nothing is published until then.
+  - **Version:** `data/release.json` (1.0, a pre-release of 21 October 2026); every page
+    states it (the map's sidebar, the text's contents, the provenance header, the
+    index's foot, the SVG's description and credits). `docs/CHANGES.md` logs revisions.
+  - **Licences:** `LICENSE` (MIT, the code) and `LICENSE-DATA.md` (CC BY-SA 4.0, the data,
+    the docs and the pages' content, the share-alike inherited from the satrapy
+    polygons; what is not ours listed with its terms). The landing page's "Credits and
+    licences" lists thirteen sources, each with its licence.
+  - **Corrections:** the landing page's "Corrections and questions" and a link on every
+    page to the repository's issues, with a template asking for the source; the
+    provenance page's "Open questions" (`data/questions.json`, ten, validated: legs named
+    by their stages, citations that must be printed marks).
+  - **Hosting:** `.github/workflows/pages.yml` rebuilds from `data/`, refuses to deploy a
+    difference from the committed `dist/`, and runs only once the repository is public.
+  - Found and fixed on the way: the index and the README gave `#4.7.21` for the sea
+    sighted, a section Dakyns does not print (now `#4.7.24`); the pages still said that
+    no point had ever been moved.
+  - To decide before publishing: the commit history carries two of the owner's e-mail
+    addresses, which a public repository shows (`docs/RELEASE.md`).
 
 ## In progress
 
-Wave 10 (`docs/ROADMAP.md`) is complete: Phases 0 to 8, the side tasks and the owner's
-answers to every proposal document (2026-10-21). Next, on the owner's word: the
-remaining side findings below, then the first web version (the owner, 2026-10-21: all
-decisions revisable once it is published and external feedback comes in).
+Wave 11, the first web version (`docs/RELEASE.md`): steps 2 to 5 prepared; waiting on
+the owner's review of the four pages (step 1), and on the go before the repository is
+made public, Pages switched on and v1.0 tagged.
 
 ## To do (not blockers)
 

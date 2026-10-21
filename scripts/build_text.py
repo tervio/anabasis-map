@@ -49,6 +49,8 @@ nav.toc .ch a{color:var(--ink-dim);padding:0 3px;min-width:1.6em;text-align:cent
 nav.toc .ch a:hover{background:color-mix(in srgb,var(--coast) 16%,transparent);text-decoration:none;color:var(--ink)}
 nav.toc .links{margin-top:18px;padding-top:14px;border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:4px}
 nav.toc .links a{color:var(--ink-dim)}
+nav.toc .ver{margin-top:12px;font-size:12px;color:var(--ink-dim)}
+nav.toc .ver a{color:var(--ink-dim)}
 main{padding:36px 40px 120px;max-width:1120px}
 .front{max-width:68ch;margin:0 0 44px;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--ink-dim)}
 .front p{margin:0 0 8px}
@@ -287,6 +289,10 @@ def build(ctx):
                  f'<a href="{common.OUTPUTS["svg"]}">The map as an SVG</a>'
                  f'<a href="{common.OUTPUTS["provenance"]}">Where the coordinates come from</a>'
                  f'<a href="{common.OUTPUTS["index"]}">About this set</a></div>')
+    if ctx.release:
+        links += (f'<p class="ver">{esc(common.release_line(ctx.release))} · '
+                  + (f'<a href="{common.OUTPUTS["index"]}#credits">Credits</a> · ' if cross else "")
+                  + f'<a href="{esc(ctx.release["issues"])}">Send a correction</a></p>')
     head = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

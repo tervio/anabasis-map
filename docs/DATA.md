@@ -454,3 +454,23 @@ anchor, the place, leg or region existing (a region a people, region or district
 a high location; a fraction between 0 and 1), the summary within the cap, a note on
 every episode, and every highlight an episode that is drawn.
 
+## release.json
+
+Curated by hand; read by every output. `version` and `status` (`pre-release` until the
+owner says the version is published, then `release`) and `date` (YYYY-MM-DD) make the
+line every page states (`common.release_line`); `repository` and `issues` are where the
+source lives and corrections go; `licences.code` and `licences.data` name the licence and
+its file, which must exist; `credits[]` is `{what, who, licence, url}` for every source
+the pages draw on, rendered on `index.html#credits`. Validated by
+`common.validate_release`.
+
+## questions.json
+
+Curated by hand. The open questions the provenance page puts to readers
+(`provenance.html#open-questions`, each `#q-<id>`): `id` (lower-case words joined by
+hyphens, kept once given), `title`, `text` (what is drawn now and what would settle it),
+`places` (named place ids), `legs` (pairs of consecutive point stages, so that a
+renumbering never breaks a link; the build resolves each to its leg card), `refs`
+(citations that must be section marks the text prints, not sections it lacks) and `see`
+(the working document). Validated by `common.validate_questions`.
+

@@ -22,6 +22,8 @@ data/legs.json              the 74 legs between the point stages, the regions ea
 data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
 data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
+data/questions.json         the open questions put to readers where the data stops for want of a source (hand-curated)
+data/release.json           the version every page states, where corrections go, the licences and the credits (hand-curated)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
 data/raw/etopo2022_15s_box.tif, hydrorivers_v10_box.geojson.gz, itinere_roads_2024_box.geojson.gz   the DEM, the rivers and the Roman roads, cut to the map box
@@ -199,8 +201,10 @@ python3 scripts/build.py
 The text is Project Gutenberg eBook #1170, H. G. Dakyns' translation, committed
 unchanged as `data/raw/pg1170.txt` and parsed by `scripts/fetch_text.py` into
 `data/anabasis_dakyns.json`. `dist/anabasis.html` shows it with the section numbers in
-the margin and an anchor on every one of them: `anabasis.html#4.7.21` is Book IV,
-chapter 7, section 21, where the sea is sighted. Every place name in it links to the
+the margin and an anchor on every one of them: `anabasis.html#4.7.24` is Book IV,
+chapter 7, section 24, where the sea is sighted. (Dakyns' edition prints only some of the
+standard numbers, so a citation of an unprinted section lands on the last one printed
+before it.) Every place name in it links to the
 map (`data/name_index.json` says which words are which place), and every mention on
 the map links back to its passage, so `anabasis_map.html#trapezus` and
 `anabasis.html#4.8.22` are two ends of the same thread. `dist/index.html` links the four
@@ -286,3 +290,17 @@ single leg is read, and the relief under them is a modern DEM. They are the mode
 shoreline and the modern river courses, which are not everywhere the ancient ones,
 except at the head of the Persian Gulf, where the coast is a reconstruction of about
 400 BC and its Euphrates the least certain line on the map. See `docs/DECISIONS.md`.
+
+## Corrections, versions and licences
+
+Every page states its version (`data/release.json`); `docs/CHANGES.md` logs what changed
+in each, and every decision behind the data is in `docs/DECISIONS.md`, open to revision.
+Where the data stops for want of a source, the provenance page's open questions
+(`data/questions.json`) say what would settle it. Corrections, best with their source,
+go to the repository's issues. `docs/RELEASE.md` is the checklist for publishing a
+version.
+
+The code is under the MIT licence (`LICENSE`); the data, the documentation and the
+pages' content under CC BY-SA 4.0 (`LICENSE-DATA.md`), the share-alike inherited from the
+satrapy map ten region outlines derive from. What is public domain or under its own
+licence is listed there and in the credits on the landing page.

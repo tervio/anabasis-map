@@ -29,6 +29,8 @@ LEGS = DATA_DIR / "legs.json"
 ROUTE = DATA_DIR / "route.json"
 RECONSTRUCTIONS = DATA_DIR / "reconstructions.json"
 EPISODES = DATA_DIR / "episodes.json"
+RELEASE = DATA_DIR / "release.json"
+QUESTIONS = DATA_DIR / "questions.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
@@ -121,6 +123,14 @@ def load_reconstructions():
 
 def load_episodes():
     return load_json(EPISODES)
+
+
+def load_release():
+    return load_json(RELEASE)
+
+
+def load_questions():
+    return load_json(QUESTIONS)
 
 
 def route_of(places):
@@ -1928,6 +1938,96 @@ def check_links(outputs, virtual=None):
     return problems
 
 
+# ---- the release and the open questions ---------------------------------------------
+
+RELEASE_STATUS = {"pre-release", "release"}
+RE_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December")
+
+
+def validate_release(doc):
+    """The version and status every page states, a date, the repository and the issues
+    URL, both licences, and credits each saying what, who and under which licence."""
+    problems = []
+    for k in ("version", "status", "date", "repository", "issues", "licences", "credits"):
+        if not doc.get(k):
+            problems.append(f"release.json: missing {k}")
+    if problems:
+        return problems
+    if doc["status"] not in RELEASE_STATUS:
+        problems.append(f"release.json: status must be one of {sorted(RELEASE_STATUS)}")
+    if not RE_ISO_DATE.match(doc["date"]):
+        problems.append("release.json: date must be YYYY-MM-DD")
+    for k in ("repository", "issues"):
+        if not doc[k].startswith("https://"):
+            problems.append(f"release.json: {k} must be an https URL")
+    for k in ("code", "data"):
+        lic = doc["licences"].get(k)
+        if not lic or not lic.get("name") or not lic.get("file"):
+            problems.append(f"release.json: licences.{k} needs a name and a file")
+        elif not (ROOT / lic["file"]).exists():
+            problems.append(f"release.json: licences.{k}.file {lic['file']} does not exist")
+    for i, c in enumerate(doc["credits"]):
+        for k in ("what", "who", "licence"):
+            if not c.get(k):
+                problems.append(f"release.json: credit {i} needs {k}")
+    return problems
+
+
+def release_line(doc):
+    """'Version 1.0, a pre-release of 21 October 2026': what every page says."""
+    y, m, d = (int(x) for x in doc["date"].split("-"))
+    when = f"{d} {MONTHS[m - 1]} {y}"
+    if doc["status"] == "release":
+        return f"Version {doc['version']}, {when}"
+    return f"Version {doc['version']}, a pre-release of {when}"
+
+
+def leg_number(legs_doc, a, b):
+    """The number of the leg between two consecutive point stages, or None."""
+    for leg in legs_doc["legs"]:
+        if leg["from"] == a and leg["to"] == b:
+            return leg["n"]
+    return None
+
+
+def validate_questions(doc, places_doc, text_index=None, legs=None):
+    """Ids unique and well formed, a title and a text, every place a named place, every
+    leg a pair of consecutive point stages that is a leg, every citation a section mark
+    the text prints (the mark in force, not a section it lacks)."""
+    problems = []
+    qs = doc.get("questions")
+    if not isinstance(qs, list) or not qs:
+        return ["questions.json needs a non-empty questions[]"]
+    names = {p["id"] for p in named(places_doc["places"])}
+    ids = set()
+    for i, q in enumerate(qs):
+        where = f"question {q.get('id') or i}"
+        for k in ("id", "title", "text"):
+            if not q.get(k):
+                problems.append(f"{where}: missing {k}")
+        if not RE_EPISODE_ID.match(str(q.get("id", ""))):
+            problems.append(f"{where}: id must be lower-case words joined by hyphens")
+        elif q["id"] in ids:
+            problems.append(f"{where}: duplicate id")
+        ids.add(q.get("id"))
+        for pid in q.get("places", []):
+            if pid not in names:
+                problems.append(f"{where}: place {pid} is not a named place")
+        for pair in q.get("legs", []):
+            if not (isinstance(pair, list) and len(pair) == 2):
+                problems.append(f"{where}: a leg is a pair of stage ids")
+            elif legs is not None and leg_number(legs, *pair) is None:
+                problems.append(f"{where}: no leg runs from {pair[0]} to {pair[1]}")
+        for r in q.get("refs", []):
+            if not parse_citation(r):
+                problems.append(f"{where}: malformed citation '{r}'")
+            elif text_index is not None and text_index.resolve(r) != r:
+                problems.append(f"{where}: {r} is not a section mark the text prints (it resolves to {text_index.resolve(r)})")
+    return problems
+
+
 # ---- the build context -----------------------------------------------------------
 
 class Context:
@@ -1952,6 +2052,8 @@ class Context:
         self.chords = False   # build.py --chords: draw the chords instead of the inferred line
         self.provenance = load_provenance() if PROVENANCE.exists() else None
         self.name_index = load_name_index() if NAME_INDEX.exists() else None
+        self.release = load_release() if RELEASE.exists() else None
+        self.questions = load_questions() if QUESTIONS.exists() else None
 
     @property
     def by_id(self):

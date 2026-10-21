@@ -354,7 +354,9 @@ def build(ctx):
             f"{sum(len(v) for v in spots.values())} highlights among the episodes of the story are marked with a diamond. "
             f"Hover or focus a marker for its record; anabasis_map.svg#<place id> highlights a place. "
             + (f"{geo['meta']['paleo']['legend']}. " if geo["meta"].get("paleo") else "")
-            + (f"Outside the frame and not drawn: {', '.join(p['name'] for p in outside)}." if outside else ""))
+            + (f"Outside the frame and not drawn: {', '.join(p['name'] for p in outside)}. " if outside else "")
+            + (f"{common.release_line(ctx.release)}; the data {ctx.release['licences']['data']['name']}, the code "
+               f"{ctx.release['licences']['code']['name']}; credits and corrections: {ctx.release['repository']}." if ctx.release else ""))
     out.append('<?xml version="1.0" encoding="UTF-8"?>')
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
                f'viewBox="0 0 {vb_w} {vb_h}" width="{vb_w}" height="{vb_h}" role="img" aria-labelledby="title desc">')
@@ -530,6 +532,8 @@ def build(ctx):
     paleo = geo["meta"].get("paleo")
     paleo_lines = textwrap.wrap(paleo["legend"], 40) if paleo else []
     credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
+    if ctx.release:
+        credit += f". {common.release_line(ctx.release)}; data {ctx.release['licences']['data']['name']}"
     credit_lines = textwrap.wrap(credit, 46)
     route_lines = textwrap.wrap(route_legend, 40)
     lh = 114 + 90 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15

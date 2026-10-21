@@ -140,6 +140,14 @@ likely route is the reader's aid, and the uncertainty is said in words (`confide
 map's "show uncertainty" toggle dashes the uncertain legs, off by default.
 `python3 scripts/build.py --chords` draws the straight chords instead, for comparison.
 
+**`data/release.json` and `data/questions.json` are curated by hand.** The first is the
+version every page states, the issues URL, the licences and the credits; the second the
+open questions the provenance page puts to readers, legs named by their two stages so a
+renumbering never breaks them. Publishing a version follows `docs/RELEASE.md`, and every
+revision gets an entry in `docs/CHANGES.md`. The repository is private until the owner
+says otherwise; `.github/workflows/pages.yml` publishes `dist/` only once it is public.
+Never change its visibility, switch on Pages or push a tag without the owner's word.
+
 **Run the build before saying you're done.** It validates as well as builds, checks
 every link in every output, and rewrites `meta.counts` so the numbers in the file can't
 drift from the data. Running it twice must give no diff.
