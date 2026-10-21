@@ -2,7 +2,7 @@
   "meta": {
     "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
     "seeded_by": "scripts/seed_legs.py",
-    "seeded": "2026-10-16",
+    "seeded": "2026-10-21",
     "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
     "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
     "modes": {
@@ -48,8 +48,8 @@
         "polygon": 2
       },
       "excursions": 1,
-      "figures": 60,
-      "with_stathmoi": 46,
+      "figures": 59,
+      "with_stathmoi": 45,
       "with_parasangs": 32,
       "stathmoi_total": 201,
       "parasangs_total": 791,
@@ -1628,20 +1628,9 @@
       "to_seq": 43,
       "mode": "march",
       "through": [],
-      "stathmoi": 1,
+      "stathmoi": null,
       "parasangs": null,
-      "figures": [
-        {
-          "stathmoi": 1,
-          "parasangs": null,
-          "ref": "2.4.27",
-          "read": "From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left",
-          "span": [
-            42,
-            43
-          ]
-        }
-      ],
+      "figures": [],
       "refs": [
         "2.4.27"
       ],
@@ -1674,7 +1663,7 @@
       ],
       "attested": 0,
       "notes": [
-        "Caenae lay opposite the first of the four stages, so one stage is counted here and the remaining three on the leg to the Zapatas, with the twenty parasangs over all four (covers [42, 44] on that leg). The dataset's Caenae point is on the army's side of the river."
+        "Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). The dataset's Caenae point is on the army's side of the river."
       ]
     },
     {
@@ -1685,14 +1674,14 @@
       "to_seq": 44,
       "mode": "march",
       "through": [],
-      "stathmoi": 3,
+      "stathmoi": 4,
       "parasangs": 20,
       "figures": [
         {
-          "stathmoi": 3,
+          "stathmoi": 4,
           "parasangs": 20,
-          "ref": "2.5.1",
-          "read": "After this they reached the river Zapatas (1), which is four hundred feet broad, and here they halted three days",
+          "ref": "2.4.27",
+          "read": "From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left",
           "span": [
             42,
             44
@@ -1700,12 +1689,13 @@
         }
       ],
       "refs": [
+        "2.4.27",
         "2.5.1"
       ],
       "halt_days": 3,
       "clues": [
         {
-          "text": "the remaining three of the four desert stages with the Tigris on the left, to the Zapatas, four hundred feet broad",
+          "text": "the last of the four desert stages with the Tigris on the left, to the Zapatas, four hundred feet broad",
           "ref": "2.5.1"
         }
       ],
@@ -2746,7 +2736,7 @@
           "ref": "5.5.1",
           "read": "Through this country, friendly or hostile as the chance might be, the Hellenes marched, eight stages in all, and reached the Chalybes",
           "span": [
-            66,
+            67,
             68
           ]
         },
@@ -2811,7 +2801,7 @@
       ],
       "attested": null,
       "notes": [
-        "The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."
+        "The eight stages are those through the Mossynoecian country (5.5.1), entered after a march from Cerasus to its frontier that the text does not count (5.4.1), so the figure spans the Mossynoeci's marker to the Tibareni's (the owner's answer to P11 of docs/MENTION_AUDIT.md); the ships still carried the sick (5.4.1)."
       ],
       "halt_ref": "5.5.2"
     },

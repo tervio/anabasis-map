@@ -79,7 +79,7 @@ an alternative outline is drawn dotted while the place is lit.
 | `kind` | yes | one of the five below |
 | `book` | yes | 1–7 |
 | `detail` | yes | a short paraphrase of what the text says. Not a quotation. |
-| `person` | only on origin kinds | the named individual or individuals |
+| `person` | only on origin kinds | the individual or individuals, by name or as the text singles them out |
 | `refs` | yes | non-empty list of citations, `book.chapter.section` or `book.chapter`, each in the mention's book and each resolving in the text (see below) |
 | `ref_note` | when a citation is chapter-level; optional otherwise | why the passage could not be cited by section, or in what way the text falls short of the mention (a name Xenophon does not use, a detail from another work) |
 
@@ -87,7 +87,7 @@ an alternative outline is drawn dotted while the place is lit.
 | --- | --- |
 | `route` | the army passed through, camped, crossed, or fought here |
 | `route_nearby` | adjacent to the march but not entered — seen across a river, supplied the camp, raided from a base |
-| `person_origin` | a named individual is identified as being from here |
+| `person_origin` | a named or singled-out individual is identified as being from here (the Armenian headman, Cyrus's Milesian concubine) |
 | `contingent_origin` | a body of troops, ships or allies comes from here |
 | `referenced` | named in narrative, speech or digression, with the army elsewhere |
 

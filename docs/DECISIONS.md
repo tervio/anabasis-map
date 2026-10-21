@@ -827,6 +827,30 @@ a fixed vocabulary in `build_provenance.py` (`TERMS`); a card links every term i
 and the build fails on one the summary does not define. The page grew from 626 to about
 710 KB, under the megabyte the roadmap allows.
 
+**Provisional, all of it (the owner, 2026-10-21).** Answering the three proposal
+documents at once, the owner took every recommendation and added that all decisions
+are subject to revision once a first version is on the web and external feedback comes
+in. The entries in this file record what was decided and why so that a decision can be
+reopened without archaeology; none of them is meant as final.
+
+**The mention audit: the owner's answers (2026-10-21).** `docs/MENTION_AUDIT.md` P8 and
+P9 were settled by the rule on Gutenberg quirks; the rest as recommended. Where a
+proposal offered two ways without choosing, the session chose and the owner approved
+the outline that named the choice. P1: `person_origin` means a named *or singled-out*
+individual, so the Armenian headman and the Milesian concubine stay as they are (the
+definition in `docs/DATA.md` and `places.json` `meta`). P2: Artagerses dropped from the
+Persians of Book I, the text never calling him one. P3: Polynicus dropped from the
+Lacedaemonians of Book VII, Aristarchus kept with a `ref_note` that his office implies
+it. P4: the Aeolis' Book VII mention deleted (the Aeolis keeps Book V). P5: Assyria's
+Book III mention deleted (Assyria keeps its Book VII contingent). P6: a `ref_note` on
+Phrygia's Book VI mention, that it is Hellespontine Phrygia; no second Phrygia. P7: the
+Cilician mention kept as the audit re-pointed it. P10: the four desert stages and
+twenty parasangs after the villages of Parysatis are one figure, 4 stages over the
+markers 42 to 44, on the leg to the Zapatas; the leg to Caenae, which lay opposite the
+first of them, has no count of its own (it had one stage, counted twice in the totals).
+P11: the Mossynoeci's eight stages span their marker to the Tibareni's (67 to 68), not
+from Cerasus, since the march to their frontier is not counted.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are

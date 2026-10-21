@@ -2626,7 +2626,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <rect class="hit" x="-27.1" y="-8.0" width="54.1" height="12.0"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="356" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="317" rx="2"/>
 <a href="provenance.html#assyria"><text x="10" y="15" class="name">Assyria</text></a>
 <text x="10" y="32" class="dim">region · northern Iraq</text>
 <text x="10" y="45" class="dim">36.300, 43.200 · regional centre</text>
@@ -2647,12 +2647,9 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="240" class="dim">satrapies.svg; the sea sides are the Natural</text>
 <text x="10" y="253" class="dim">Earth 1:10m coast (CC BY-SA 4.0)</text>
 <text x="10" y="266" class="dim">Fit residual: median 0.62 km, p90 1.12 km</text>
-<a href="anabasis.html#3.4.3"><text x="10" y="279" class="k">III · Mentioned only · 3.4.3, 3.4.10</text></a>
-<text x="10" y="292">Larisa and Mespila described as cities of the</text>
-<text x="10" y="305">former Assyrian and Median empire.</text>
-<a href="anabasis.html#7.8.14"><text x="10" y="318" class="k">VII · Troops from here · 7.8.14</text></a>
-<text x="10" y="331">Assyrian hoplites among the forces defending</text>
-<text x="10" y="344">Asidates.</text>
+<a href="anabasis.html#7.8.14"><text x="10" y="279" class="k">VII · Troops from here · 7.8.14</text></a>
+<text x="10" y="292">Assyrian hoplites among the forces defending</text>
+<text x="10" y="305">Asidates.</text>
 </g>
 </g>
 <g id="athens" class="mk off" transform="translate(189.4,407.3)" tabindex="0">
@@ -3086,8 +3083,8 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="201">Laconian perioecus who steals the ship.</text>
 <a href="anabasis.html#6.2.10"><text x="10" y="214" class="k">VI · Home of Cleander · 6.2.10, 6.6.2</text></a>
 <text x="10" y="227">Spartan governor of Byzantium.</text>
-<a href="anabasis.html#7.2.3"><text x="10" y="240" class="k">VII · Home of Aristarchus, Charminus, Polynicus · 7.2.3, 7.6.1</text></a>
-<text x="10" y="253">Spartan harmost and envoys.</text>
+<a href="anabasis.html#7.2.3"><text x="10" y="240" class="k">VII · Home of Aristarchus, Charminus · 7.2.3, 7.6.1</text></a>
+<text x="10" y="253">Spartan governor of Byzantium and envoy.</text>
 <a href="anabasis.html#1.2.21"><text x="10" y="266" class="k">I · Mentioned only · 1.2.21, 1.4.1</text></a>
 <text x="10" y="279">The Spartan authorities&#x27; relations with Cyrus</text>
 <text x="10" y="292">and with Clearchus.</text>
@@ -3665,7 +3662,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <rect class="hit" x="-23.5" y="-8.0" width="47.1" height="12.0"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="317" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="278" rx="2"/>
 <a href="provenance.html#aeolis"><text x="10" y="15" class="name">The Aeolis</text></a>
 <text x="10" y="32" class="dim">Aeolid</text>
 <text x="10" y="45" class="dim">region · north Aegean coast, Turkiye</text>
@@ -3686,9 +3683,6 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <a href="anabasis.html#5.6.20"><text x="10" y="240" class="k">V · Mentioned only · 5.6.20</text></a>
 <text x="10" y="253">Timasion claims to know every corner of it,</text>
 <text x="10" y="266">with Phrygia and the Troad.</text>
-<a href="anabasis.html#7.8"><text x="10" y="279" class="k">VII · Mentioned only · 7.8</text></a>
-<text x="10" y="292">The region of Gongylus&#x27;s and Procles&#x27;</text>
-<text x="10" y="305">holdings.</text>
 </g>
 </g>
 <g id="chersonese" class="mk off recon" transform="translate(300.0,289.3)" tabindex="0">

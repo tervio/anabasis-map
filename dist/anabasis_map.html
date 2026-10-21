@@ -226,7 +226,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     "mention_kinds": {
       "route": "The army physically passed through, camped at, crossed, or fought at this place.",
       "route_nearby": "Adjacent to the line of march but not entered by the army (seen across a river, supplied the camp, raided from a base, refused entry).",
-      "person_origin": "A named individual is identified as being from here.",
+      "person_origin": "A named or singled-out individual is identified as being from here.",
       "contingent_origin": "A body of troops, ships, or allies is identified as coming from here.",
       "referenced": "Named in narrative, speech, digression, or simile without the army being there."
     },
@@ -253,11 +253,11 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         "encountered": 24,
         "mentioned": 26
       },
-      "mentions_total": 234,
+      "mentions_total": 232,
       "mentions_by_kind": {
         "contingent_origin": 16,
         "person_origin": 65,
-        "referenced": 47,
+        "referenced": 45,
         "route": 98,
         "route_nearby": 8
       },
@@ -618,7 +618,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "7.7.43": "7.7.43",
       "7.7.5": "7.7.5",
       "7.7.51": "7.7.51",
-      "7.8": "7.8",
       "7.8.1": "7.8.1",
       "7.8.14": "7.8.14",
       "7.8.20": "7.8.20",
@@ -7094,11 +7093,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "kind": "person_origin",
           "book": 1,
           "detail": "Identified as Persians.",
-          "person": "Orontas, Pategyas, Artagerses, Artapates and others",
+          "person": "Orontas, Pategyas, Artapates and others",
           "refs": [
             "1.6.1",
             "1.8.1",
-            "1.8.21",
             "1.8.27"
           ]
         },
@@ -7819,7 +7817,8 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "detail": "Pharnabazus' cavalry, come to aid the Bithynians, seeks to keep the Greeks out of Phrygia.",
           "refs": [
             "6.4.22"
-          ]
+          ],
+          "ref_note": "This is Hellespontine Phrygia, Pharnabazus' satrapy (5.6.20), not the Great Phrygia of Book I; the dataset has one Phrygia, drawn where Book I puts it."
         }
       ],
       "people": true,
@@ -9766,12 +9765,13 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
         {
           "kind": "person_origin",
           "book": 7,
-          "detail": "Spartan harmost and envoys.",
-          "person": "Aristarchus, Charminus, Polynicus",
+          "detail": "Spartan governor of Byzantium and envoy.",
+          "person": "Aristarchus, Charminus",
           "refs": [
             "7.2.3",
             "7.6.1"
-          ]
+          ],
+          "ref_note": "Charminus is called a Lacedaemonian (7.6.1); Aristarchus is not, but the text implies it from his office, the governorship of Byzantium in succession to Cleander (7.2.3). Polynicus, Charminus' fellow envoy, is given no city."
         },
         {
           "kind": "referenced",
@@ -12582,15 +12582,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "refs": [
             "5.6.20"
           ]
-        },
-        {
-          "kind": "referenced",
-          "book": 7,
-          "detail": "The region of Gongylus's and Procles' holdings.",
-          "refs": [
-            "7.8"
-          ],
-          "ref_note": "Dakyns' Book VII does not name the Aeolis; Gongylus's family and Procles are at 7.8.8 and 7.8.17."
         }
       ],
       "people": true,
@@ -13602,16 +13593,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "coord_confidence": "region",
       "route_sequence": null,
       "mentions": [
-        {
-          "kind": "referenced",
-          "book": 3,
-          "detail": "Larisa and Mespila described as cities of the former Assyrian and Median empire.",
-          "refs": [
-            "3.4.3",
-            "3.4.10"
-          ],
-          "ref_note": "Dakyns, like Xenophon, says the Medes once held Larissa and Mespila; Assyria is not named there."
-        },
         {
           "kind": "contingent_origin",
           "book": 7,

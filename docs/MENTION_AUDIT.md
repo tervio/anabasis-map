@@ -17,7 +17,12 @@ Aristonymus) is cited 4.1.27, where Brownson's section 27 begins with the volunt
 Every other citation was re-read against its new window (`docs/DECISIONS.md`, "The
 text is Dakyns, without the Gutenberg file's quirks"). The same rule corrected 33
 misprints of the transcription, dropped the orphan marker "(3)" and attached the
-continuation of note 4 to VII.5. P1 to P7, P10 and P11 still wait on the owner.
+continuation of note 4 to VII.5.
+
+**The owner's answer to the rest (2026-10-21): every recommendation taken**, P1 by
+widening the definition, P5 by deleting the mention, P10 as one figure of four stages
+over 42 to 44 (`docs/DECISIONS.md`, "The mention audit: the owner's answers"). Like
+every decision of the project, revisable once the first version is published.
 
 ## Method
 

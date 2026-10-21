@@ -398,17 +398,16 @@ LEGS = {
         span=[40, 42],
         clues=[("six desert stages, thirty parasangs, through Media to the villages of Parysatis, given up to plunder", "six desert stages--thirty parasangs--to the villages of Parysatis")]),
     "caenae": dict(
-        figures=[("From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left", {"stathmoi": 1, "parasangs": None})],
         clues=[("four desert stages, twenty parasangs, keeping the Tigris on the left", "four desert stages--twenty parasangs--keeping the Tigris on the left"),
                ("on the first of these stages Caenae lay across the river, sending loaves, cheese and wine over on skin rafts", "it was a well-to-do place named Caenae")],
         constraints=[dict(kind="bank", river="tigris", side="left", clue=0), dict(kind="corridor", river="tigris", max_km=15, clue=0)],
         attested=0,
-        notes=["Caenae lay opposite the first of the four stages, so one stage is counted here and the remaining three on the leg to the Zapatas, with the twenty parasangs over all four (covers [42, 44] on that leg). The dataset's Caenae point is on the army's side of the river."]),
+        notes=["Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). The dataset's Caenae point is on the army's side of the river."]),
     "zapatas_river": dict(
-        figures=[("After this they reached the river Zapatas (1), which is four hundred feet broad, and here they halted three days", {"stathmoi": 3, "parasangs": 20})],
+        figures=[("From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left", {"stathmoi": 4, "parasangs": 20})],
         span=[42, 44],
         halt=("which is four hundred feet broad, and here they halted three days", 3),
-        clues=[("the remaining three of the four desert stages with the Tigris on the left, to the Zapatas, four hundred feet broad", "After this they reached the river Zapatas")],
+        clues=[("the last of the four desert stages with the Tigris on the left, to the Zapatas, four hundred feet broad", "After this they reached the river Zapatas")],
         constraints=[dict(kind="bank", river="tigris", side="left", clue=0), dict(kind="corridor", river="tigris", max_km=15, clue=0)],
         attested=0),
     "larisa": dict(
@@ -535,10 +534,10 @@ LEGS = {
         notes=[]),
     "tibareni": dict(
         figures=[("Through this country, friendly or hostile as the chance might be, the Hellenes marched, eight stages in all, and reached the Chalybes", {})],
-        span=[66, 68],
+        span=[67, 68],
         clues=[("eight stages through the Mossynoeci to the (Pontic) Chalybes, few and subject to the Mossynoeci, then to the Tibareni, whose country is flatter and whose forts lie on the shore", "eight stages in all, and reached the Chalybes")],
         constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
-        notes=["The eight stages run from Cerasus through the Mossynoeci to the Tibareni; the ships still carried the sick (5.4.1)."]),
+        notes=["The eight stages are those through the Mossynoecian country (5.5.1), entered after a march from Cerasus to its frontier that the text does not count (5.4.1), so the figure spans the Mossynoeci's marker to the Tibareni's (the owner's answer to P11 of docs/MENTION_AUDIT.md); the ships still carried the sick (5.4.1)."]),
     "cotyora": dict(
         figures=[("and marching through what was now recognised as a friendly country, in two days reached Cotyora", {})],
         halt=("Here they halted forty-five days, during which they first of all sacrificed to the gods", 45),
