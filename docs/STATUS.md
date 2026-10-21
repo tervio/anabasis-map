@@ -900,6 +900,33 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     they now give the names.
   - Docs: DECISIONS (the answers, the river table, the markers rule, the extents, the
     Pontic labels and the Zab), CLAUDE.md, README, DATA, the three proposal documents.
+- The side findings of `docs/EPISODE_LOCATIONS.md` checked against their sources
+  (2026-10-21, local), and what was wrong fixed:
+  - **Waypoints:** the Fenik waypoint moved to Pleiades 874648 Pinaka/Phaenica
+    (Barrington: "formerly Fenek"), pages 153–155 (Ainsworth's tabled latitude meets the
+    Tigris twice and the wrong reach had been taken, 16.6 km off); the Ilıca spring to
+    Pleiades 874410 Calcidava (Barrington: Ilıca) instead of 15 km from Erzurum, and the
+    underground villages 15 km west of it, as Paradeisopoulos (p. 658) chains them.
+    Rennell's pages corrected against the OCR: Lycaonia p. 36; Harmene and Sinope
+    p. 261, Heraclea p. 262, Calpe and Chrysopolis p. 265; the Colchian mountain
+    pp. 245–247, the Drilae p. 260, Asiatic Thrace and the landing p. 264.
+  - **Legs:** leg 48 counted the Macrones' three days of escort (4.8.8) as three more
+    stages; all three commentators read them as the three of 4.8.1, so the figure spans
+    Theches to the Colchian border (8 stages became 5; 10 parasangs at 4.2 km instead of
+    2.1, no longer disagreeing). Notes added where the integer stage model cannot say it:
+    leg 27 (the trench met mid-march, so half that stage lies on leg 28) and leg 39 (six
+    marching days Xenophon does not count as stages). The notes' stray Greek section
+    numbers and a misreading corrected: 4.1.1 for 4.1.5, 5.2.27 for 5.2.32, Medosades,
+    not Xenophon, visiting at Selybria (7.2.28); in DECISIONS 4.1.1 and 4.3.1.
+  - **Mentions and episodes:** the snow plain's mention gave it the next day's
+    frostbite and snow-blindness (4.5.12), now on the underground villages' mention; the
+    notes of III.12, VI.8 and VI.16 corrected (the opening sixth of the stretch to
+    Zakho; the thirty stades are the villages' only; the seven miles are the way back
+    from the later battle); the leg 39 episodes set to the values the document gives
+    under b3, on exactly the line drawn now.
+  - One more run of `infer_route.py`: no line moved; only leg 48's diagnostic changed.
+  - Recorded, not changed: the Pleiades traps (`docs/SOURCE_REVIEW.md`); Charmande, the
+    Delta and the Drilae, below under "To do".
 
 ## In progress
 
@@ -910,10 +937,13 @@ decisions revisable once it is published and external feedback comes in).
 
 ## To do (not blockers)
 
-- The Fenik waypoint of `data/reconstructions.json` stands 16.6 km from its place
-  (Pleiades 874648), and the other side findings of `docs/EPISODE_LOCATIONS.md`
-  (stathmos counts of legs 39 and 48, Greek section numbers in notes, pages in the
-  reconstructions): check each against its source and fix what is wrong.
+- A question for the owner from the side findings: Charmande stands about 55 km up the
+  Euphrates from Hit, which Ainsworth (p. 84) and Rennell (p. 107) both identify as
+  Charmande (both already waypoints of leg 26). Moving it to Hit would be a sourced
+  correction like Phase 8's, which only the owner makes.
+- Two sourced alternatives nobody has asked for yet: Delkos (Pleiades 511231, Derkos),
+  Dakyns' candidate for the Delta of Thrace, which Rennell (p. 268) rejects; and Pleiades
+  857113 Drilai in the Gümüşhane basin, 57 km from the Drilae label.
 
 - Needing a source before anything can be done, each recorded where it was found:
   Caenae and the villages of Parysatis (`docs/CORRECTIONS.md`, b1′: Ainsworth's ninety

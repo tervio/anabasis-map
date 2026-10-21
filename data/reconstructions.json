@@ -514,14 +514,15 @@
         "centrites_river"
       ],
       "identification": "the pass above Fenik (Finik), where the Jebel Judi meets the Tigris",
-      "lat": 37.456,
-      "lon": 41.86,
+      "lat": 37.4453,
+      "lon": 42.0525,
       "coord_method": {
-        "method": "author",
-        "detail": "Ainsworth's table of positions, p. 237: Fe'nik 37 27 35 N (Ainsworth), no longitude printed (placed on the HydroRIVERS tigris stem of data/geo.json at that latitude)"
+        "method": "gazetteer",
+        "detail": "Pleiades 874648 Pinaka/Phaenica (Barrington Directory: Eski Yapı, formerly Fenek), the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "151-153",
-      "paraphrase": "The Greeks entered Kurdistan where the Jebel Judi comes down to the Tigris, by the pass above the castles of Fenik."
+      "page": "153-155",
+      "paraphrase": "The Greeks entered Kurdistan where the Jebel Judi comes down to the Tigris, by the pass above the castles of Fenik.",
+      "note": "Ainsworth's table of positions (p. 237) gives Fe'nik 37 27 35 N with no longitude; until 2026-10-21 the point was put on the Tigris stem at that latitude, which the river crosses twice, and the wrong reach was taken, 16.6 km west (docs/EPISODE_LOCATIONS.md, observation 1). Pleiades' Phaenica is the name Ainsworth gives (p. 155: Ammianus' Phoenica, whence Fenik), 1.6 km from his latitude."
     },
     {
       "source": "ainsworth1844",
@@ -983,7 +984,7 @@
         "method": "gazetteer",
         "detail": "Natural Earth populated place 'Ereğli' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
       },
-      "page": "32-33",
+      "page": "36",
       "paraphrase": "Lycaonia is the valley now called Kuniyah; thirty parasangs from Iconium bring Cyrus to a point nearly opposite the present Erekli, where the roads fork and Cappadocia begins.",
       "km_from_our_point": 69.6
     },
@@ -1440,7 +1441,7 @@
         "method": "gazetteer",
         "detail": "Pleiades 844865 Armene, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "260-265",
+      "page": "261",
       "paraphrase": "Harmene is Ak-Liman, the white port, four or five miles north of Sinope.",
       "km_from_our_point": 4.5
     },
@@ -1455,7 +1456,7 @@
         "method": "gazetteer",
         "detail": "Pleiades 857321 Sinope, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "260-265",
+      "page": "261",
       "paraphrase": "Sinope is Sinub, on the isthmus of a peninsula about 20 miles south-east of cape Indje.",
       "km_from_our_point": 0.9
     },
@@ -1470,7 +1471,7 @@
         "method": "gazetteer",
         "detail": "Pleiades 844944 Heraclea, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "260-265",
+      "page": "262",
       "paraphrase": "Heraclea is Arakali, also Pendarachy.",
       "km_from_our_point": 0.3
     },
@@ -1485,7 +1486,7 @@
         "method": "gazetteer",
         "detail": "Pleiades 511285 Kalpe, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "260-265",
+      "page": "265",
       "paraphrase": "Calpe is the present port of Kirpe or Garpah, midway between Heraclea and Byzantium.",
       "km_from_our_point": 3.3
     },
@@ -1500,7 +1501,7 @@
         "method": "gazetteer",
         "detail": "Pleiades 520995 Chrysopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
-      "page": "260-265",
+      "page": "265",
       "paraphrase": "Chrysopolis lies opposite Byzantium, six days from Calpe at 13 or 14 British miles a day.",
       "km_from_our_point": 0.6
     },
@@ -1655,11 +1656,11 @@
         "armenian_villages"
       ],
       "identification": "Ilica (Aziziye)",
-      "lat": 39.9204,
-      "lon": 41.1143,
+      "lat": 39.9061,
+      "lon": 41.081,
       "coord_method": {
-        "method": "author",
-        "detail": "Paradeisopoulos: Ilica (Aziziye), 15 km west of Erzurum (from Natural Earth's Erzurum)"
+        "method": "gazetteer",
+        "detail": "Pleiades 874410 Calcidava (Barrington Directory: Ilıca), the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point). Paradeisopoulos' own figure, 15 km west of Erzurum, was used until 2026-10-21; the two lie 3.3 km apart. Pleiades 874461 Elegeia, the spring's ancient name, is at Pekeriç, far to the west, and is not this point"
       },
       "page": 658,
       "paraphrase": "The hot spring where soldiers sat down is at Ilica, 15 km west of Erzurum."
@@ -1685,15 +1686,15 @@
       "what": "the underground villages",
       "stage": "armenian_villages",
       "identification": "the Karasu valley between Erzurum and Askale",
-      "lat": 39.9204,
-      "lon": 40.9386,
+      "lat": 39.9061,
+      "lon": 40.9053,
       "coord_method": {
         "method": "author",
-        "detail": "Paradeisopoulos: the centre of the cluster 15 km west of the Ilica spring, which is 15 km west of Erzurum (from Natural Earth's Erzurum)"
+        "detail": "Paradeisopoulos: the centre of the cluster 15 km west of the Ilica spring (Pleiades 874410, Barrington Directory: Ilıca)"
       },
       "page": 658,
       "paraphrase": "The Armenian villages with subterranean houses lie in the Karasu valley between Erzurum and Askale, their centre about the middle of the 54 km between them.",
-      "km_from_our_point": 30.9
+      "km_from_our_point": 33.7
     },
     {
       "source": "paradeisopoulos2013",
@@ -2411,7 +2412,7 @@
       "source": "rennell1816",
       "what": "the Colchian mountain",
       "stage": "colchis",
-      "page": "246-247",
+      "page": "245-247",
       "paraphrase": "The Colchian mountains are the Mesjidi ridge first ascended by Tournefort, 38 British miles from Trebisonde.",
       "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
     },
@@ -2419,7 +2420,7 @@
       "source": "rennell1816",
       "what": "the Drilae",
       "stage": "drilae",
-      "page": "260-265",
+      "page": "260",
       "paraphrase": "The Drilae are the mountaineers three marches from Trebisonde; no modern name.",
       "why_no_waypoint": "no point"
     },
@@ -2443,7 +2444,7 @@
       "source": "rennell1816",
       "what": "Asiatic Thrace",
       "stage": "bithynian_thrace",
-      "page": "260-265",
+      "page": "264",
       "paraphrase": "Asiatic Thrace is Bithynia, the country of the Asiatic Thynians under Pharnabazus.",
       "why_no_waypoint": "a region; agrees with the extent"
     },
@@ -2454,7 +2455,7 @@
         "acherusian_chersonese",
         "calpe"
       ],
-      "page": "260-265",
+      "page": "264",
       "paraphrase": "Xenophon's division landed on the common frontier of Heraclea and Thrace, supposedly at the Sakarya mouth.",
       "why_no_waypoint": "the other reading of the landing: the line lands where Ainsworth reads it (data/legs.json, leg 55, voyage), and this one is recorded in the voyage's note"
     },

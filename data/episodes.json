@@ -1193,7 +1193,7 @@
       },
       "confidence": "medium",
       "summary": "On the stage beyond Mespila Tissaphernes appears with a great army but only skirmishes; the Rhodians and archers outrange his men, who fall back out of range.",
-      "location_note": "On the single stage of four parasangs beyond Mespila, with Tissaphernes following for the rest of the day until the army camps in villages; the Carduchi marker of this leg lies at 0.66, and the first stage is about a tenth of the march to it."
+      "location_note": "On the single stage of four parasangs beyond Mespila, with Tissaphernes following for the rest of the day until the army camps in villages; it is the first of the six forward stages to the palace villages (Zakho, 0.47 along the drawn line), so it falls in the opening sixth of that stretch."
     },
     {
       "n": "III.13",
@@ -1255,7 +1255,7 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.63
+        "fraction": 0.62
       },
       "confidence": "medium",
       "summary": "The enemy holds the spur above the descent; Xenophon leads 300 picked men up the peak above it, takes Soteridas' shield when taunted, and wins the top first.",
@@ -1271,7 +1271,7 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.65
+        "fraction": 0.64
       },
       "confidence": "medium",
       "summary": "In the Tigris plain the enemy cuts down foragers and fires the villages; Xenophon calls it an admission the land is the Greeks'; Cheirisophus would burn too.",
@@ -1287,7 +1287,7 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.65
+        "fraction": 0.64
       },
       "confidence": "medium",
       "summary": "Hemmed between mountains and a river too deep to sound, a Rhodian offers to bridge it with 2000 inflated skins for a talent; refused, cavalry hold the far bank.",
@@ -1303,7 +1303,7 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.64
+        "fraction": 0.63
       },
       "confidence": "medium",
       "summary": "In the unburnt villages the generals quiz prisoners: roads to Babylon, Susa, Lydia, or north to the Carduchians who beat a royal army; they choose the hills.",
@@ -1320,11 +1320,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.71
+        "fraction": 0.7
       },
       "confidence": "low",
       "summary": "The valley crossed in the last watch and the pass taken unseen; the Carduchians flee, then strike the rearmost at dusk; at dawn baggage and captives are shed.",
-      "location_note": "The valley crossed in the last watch, the summit reached unseen at daybreak, and the first Carduchian villages in the hollows reached only at dark, the whole day spent going up and down; there the rearmost are attacked, and next morning baggage and captives are shed (4.1.1-13). The end of the first of the seven days of 4.3.1, measured from the Carduchi marker (0.66) to the river, a seventh each: 0.66 + 0.34/7. Ainsworth puts the entry where the Jebel Judi meets the Tigris and the villages at Fenik, Phoenica, which lies off the drawn line."
+      "location_note": "The valley crossed in the last watch, the summit reached unseen at daybreak, and the first Carduchian villages in the hollows reached only at dark, the whole day spent going up and down; there the rearmost are attacked, and next morning baggage and captives are shed (4.1.1-13). The end of the first of the seven days of 4.3.1, measured from the Carduchi marker (0.655) to the river, a seventh each: 0.655 + 0.345/7. Ainsworth puts the entry where the Jebel Judi meets the Tigris and the villages at Fenik, Phoenica, which lies off the drawn line."
     },
     {
       "n": "IV.2",
@@ -1336,11 +1336,11 @@
       ],
       "at": {
         "leg": 39,
-        "fraction": 0.79
+        "fraction": 0.78
       },
       "confidence": "low",
       "summary": "Fighting on in a storm, the army loses Cleonymus and Basias; Xenophon rebukes Cheirisophus at the halt; one prisoner is killed, the other reveals a road.",
-      "location_note": "The third day in the mountains, after the day of the ascent and a day of fighting and resting (4.1.6-13): the storm march with the enemy at every narrow place, Cleonymus and Basias killed, and at the halt below the pass Xenophon's reproach and the two prisoners questioned (4.1.13-19). Late in the third of the seven days of 4.3.1, measured from the Carduchi marker (0.66) to the river. Ainsworth puts the storm on the ascent to Finduk and the halt at the villages of Kuwarro and Baravan above the Tigris, in no gazetteer."
+      "location_note": "The third day in the mountains, after the day of the ascent and a day of fighting and resting (4.1.6-13): the storm march with the enemy at every narrow place, Cleonymus and Basias killed, and at the halt below the pass Xenophon's reproach and the two prisoners questioned (4.1.13-19). Late in the third of the seven days of 4.3.1, measured from the Carduchi marker (0.655) to the river. Ainsworth puts the storm on the ascent to Finduk and the halt at the villages of Kuwarro and Baravan above the Tigris, in no gazetteer."
     },
     {
       "n": "IV.3",
@@ -1360,7 +1360,7 @@
       },
       "confidence": "low",
       "summary": "Volunteers circle by the prisoner's road and take the height at dawn; the rearguard storms three crests, loses one, and Eurylochus shields Xenophon.",
-      "location_note": "From the storm-day halt below the pass the volunteers leave in the late afternoon by the prisoner's road and take the height at dawn, while the rearguard feints at the pass under rolling boulders (4.1.19-4.2.6); the army crosses by both ways, Xenophon's rearguard takes three crests and loses the first, and Eurylochus shields him on the way down to the wine-cistern villages (4.2.6-20). Early in the fourth of the seven days of 4.3.1, from the Carduchi marker (0.66). Ainsworth reads the col as the pass of Chelek on the Tigris, in no gazetteer."
+      "location_note": "From the storm-day halt below the pass the volunteers leave in the late afternoon by the prisoner's road and take the height at dawn, while the rearguard feints at the pass under rolling boulders (4.1.19-4.2.6); the army crosses by both ways, Xenophon's rearguard takes three crests and loses the first, and Eurylochus shields him on the way down to the wine-cistern villages (4.2.6-20). Early in the fourth of the seven days of 4.3.1, from the Carduchi marker (0.655). Ainsworth reads the col as the pass of Chelek on the Tigris, in no gazetteer."
     },
     {
       "n": "IV.4",
@@ -1376,7 +1376,7 @@
       },
       "confidence": "low",
       "summary": "Without a guide, every defile is barricaded and van and rear relieve each other in turn; Carduchian bows drawn with the foot pierce shield and cuirass.",
-      "location_note": "From the wine-cistern villages the march goes on without a guide, every narrow place held, van and rear freeing each other in turn, the great bows piercing shield and cuirass (4.2.20-28), and that day ends in the villages above the plain of the Centrites (4.3.1). The text tells one day where its total is seven: the fifth to seventh days, the last three-sevenths of the stretch from the Carduchi marker (0.66) to the river, so 0.93. Ainsworth puts this pass on the Tigris between Chelek and the Botan, in no gazetteer."
+      "location_note": "From the wine-cistern villages the march goes on without a guide, every narrow place held, van and rear freeing each other in turn, the great bows piercing shield and cuirass (4.2.20-28), and that day ends in the villages above the plain of the Centrites (4.3.1). The text tells one day where its total is seven: the fifth to seventh days, the last three-sevenths of the stretch from the Carduchi marker (0.655) to the river, so 0.93. Ainsworth puts this pass on the Tigris between Chelek and the Botan, in no gazetteer."
     },
     {
       "n": "IV.5",
@@ -2224,7 +2224,7 @@
       },
       "confidence": "medium",
       "summary": "Ten companies raid the villages; rallying Thracians destroy Smicres's company at a gorge, then ring the knoll, wound the Greeks and cut off their water.",
-      "location_note": "The Arcadians land by night at Calpe Haven and strike villages about thirty stades from the sea, the knoll being their agreed rendezvous; so the gorge and the knoll lie some five kilometres inland of the harbour, direction unstated."
+      "location_note": "The Arcadians land by night at Calpe Haven and strike villages about thirty stades from the sea, the knoll being their agreed rendezvous; the thirty stades (about 5.6 km) are given for the villages only, and the text gives no distance for the gorge or the knoll, nor a direction."
     },
     {
       "n": "VI.9",
@@ -2346,7 +2346,7 @@
       },
       "confidence": "medium",
       "summary": "Neon leads two thousand hungry men to villages; Pharnabazus's cavalry kill five hundred; Xenophon brings in the rest, and at sunset Bithynians rush the pickets.",
-      "location_note": "Two thousand men go out under Neon to villages a Heracleot calls close by; the text gives no distance, but the battle fought later at the same villages is some sixty stades from the camp at Calpe."
+      "location_note": "Two thousand men go out under Neon to villages a Heracleot calls close by; the text gives no distance, but on the next march the first bodies lie within two miles of the camp, thick along the road out of the villages (6.5.1). The seven miles of 6.5.28 is the way back from the later battlefield beyond them, not the villages' distance."
     },
     {
       "n": "VI.17",

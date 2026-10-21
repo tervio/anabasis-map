@@ -134,6 +134,16 @@ m³/s, and the `NAMED_RIVERS` anchor of `scripts/fetch_geo.py` traced that river
 Great Zab"; the Great Zab joins the Tigris 80 km north, at 35.99 N, 43.34 E, where
 Rennell and Ainsworth put Xenophon's crossing. Nothing was moved; the provenance page
 carries both.
+The owner moved it there on 2026-10-21 (`docs/CORRECTIONS.md`, b1), and the stem with it.
+
+Traps in Pleiades met in Wave 10, for whoever looks names up next: 641191183 "Ḫinis" is in
+northern Iraq, not the Armenian Hınıs of Paradeisopoulos' palace and pass, which neither
+gazetteer has; 884166 "Kapan" is Kafan in Armenia, not Ainsworth's Kapan Tagh; 874373
+(Erzurum) carries "Ilıca" among its name forms, while the village of the hot spring is
+874410 Calcidava (Barrington Directory: Ilıca), and 874461 Elegeia, the spring's ancient
+name, is placed at Pekeriç, far to the west; Ainsworth's tabled latitude for Fenik meets
+the Tigris twice, and the gazetteer's 874648 Pinaka/Phaenica (Directory: "Eski Yapı,
+formerly Fenek") is the place he means.
 
 ## Where the standard sections begin (Wave 10, the text's quirks, 2026-10-16)
 

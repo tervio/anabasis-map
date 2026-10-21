@@ -48,11 +48,11 @@
         "polygon": 2
       },
       "excursions": 1,
-      "figures": 59,
+      "figures": 58,
       "with_stathmoi": 45,
-      "with_parasangs": 32,
-      "stathmoi_total": 201,
-      "parasangs_total": 791,
+      "with_parasangs": 33,
+      "stathmoi_total": 198,
+      "parasangs_total": 808,
       "modes": {
         "march": 68,
         "sail": 6
@@ -1319,7 +1319,9 @@
         }
       ],
       "attested": 2,
-      "notes": []
+      "notes": [
+        "The trench was met in the middle of the day's march, so only half of this stage of three parasangs lies before it and the rest on the next leg; the figure is recorded whole, the model counting whole stages, and the km per parasang over its span is the lower for it (docs/EPISODE_LOCATIONS.md, observation 5)."
+      ]
     },
     {
       "n": 28,
@@ -1370,7 +1372,7 @@
       ],
       "attested": null,
       "notes": [
-        "Two more days of marching after the day of the trench, read from 'on the third day'. The battlefield is not named by Xenophon; Cunaxa is Plutarch's name (places.json meta). The halt of more than twenty days (2.4.1) was spent in villages reached after the truce (2.3.14), not on the field; it is recorded here because the next stage of the dataset is the wall of Media."
+        "The second half of the trench day's stage lies on this leg, uncounted, before the two more days of marching read from 'on the third day'. The battlefield is not named by Xenophon; Cunaxa is Plutarch's name (places.json meta). The halt of more than twenty days (2.4.1) was spent in villages reached after the truce (2.3.14), not on the field; it is recorded here because the next stage of the dataset is the wall of Media."
       ],
       "halt_ref": "2.4.1"
     },
@@ -1936,7 +1938,8 @@
       ],
       "attested": 8,
       "notes": [
-        "The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."
+        "Xenophon counts five stages from Mespila (3.4.10, 3.4.21); the fifth stage after the halt, cut short at the hills, the four marches after the halt in the palace villages and the day back to the unburnt villages are not counted, so the km per stage the diagnostic gives over the five overstates a day's march (docs/EPISODE_LOCATIONS.md, observation 3).",
+        "The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.1) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."
       ],
       "halt_ref": "4.3.6",
       "parasangs_partial": 4
@@ -2531,8 +2534,8 @@
           "note": "No polygon exists (the satrapy map's Colchis is the Rioni vassal, 200 km away). A disc of 20 km about the label, the last two stages before the sea."
         }
       ],
-      "stathmoi": 8,
-      "parasangs": null,
+      "stathmoi": 5,
+      "parasangs": 17,
       "figures": [
         {
           "stathmoi": 3,
@@ -2541,16 +2544,6 @@
           "read": "From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river",
           "span": [
             61,
-            62
-          ]
-        },
-        {
-          "stathmoi": 3,
-          "parasangs": null,
-          "ref": "4.8.5",
-          "read": "and for three days conducted them on their march, until they had brought them safely to the confines of the Colchians",
-          "span": [
-            62,
             63
           ]
         },
@@ -2587,9 +2580,10 @@
       ],
       "constraints": [],
       "attested": 0,
-      "notes": [],
-      "halt_ref": "4.8.22",
-      "parasangs_partial": 17
+      "notes": [
+        "The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trebizond) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."
+      ],
+      "halt_ref": "4.8.22"
     },
     {
       "n": 49,
@@ -2663,7 +2657,7 @@
       ],
       "attested": 1,
       "notes": [
-        "A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing.",
+        "A raid and return: the army came back to Trapezus (5.2.27) and left from there; the Drilae are an excursion and constrain nothing.",
         "The three days are counted from Trapezus, where the ships also left; the Drilae were a sortie from the city and back."
       ],
       "halt_ref": "5.3.3"
@@ -3346,7 +3340,7 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier visit to Seuthes at Selybria (7.2.28) was his own, not the army's."
+        "The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier stay at Selybria, where Medosades came to him (7.2.28), was his own, not the army's."
       ]
     },
     {

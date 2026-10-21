@@ -355,9 +355,9 @@ where Xenophon's people and the satrapy differ.
 Argued from the text (Wave 5, unchanged):
 
 - **The Carduchi** (`argued`): the mountain block between the Tigris, which the army
-  left below the mountains near Cizre (4.1.2–3), and the Centrites, "the frontier river
+  left below the mountains near Cizre (4.1.1), and the Centrites, "the frontier river
   between Armenia and the country of the Carduchians" (4.3.1), seven days of marching
-  apart (4.3.2); the Tigris side is the basemap river, the north side runs through the
+  apart (4.3.1); the Tigris side is the basemap river, the north side runs through the
   dataset's Centrites crossing and up the Botan valley, the south side is the mountain
   front above the plain. The east side is not in the text and is closed at the upper
   Great Zab, the conventional limit of Gordyene, and the note says that side is a
@@ -717,7 +717,7 @@ The per-leg table, from `data/route.json` (run 2026-10-21, 46 s, after the owner
 | 45 | River Phasis (Armenian) → River Harpasus | Phasiani, Taochi, Chalybes | march | uncertain | 107 | 68 | 2 st 10 p [54–55]; 5 st 30 p [55–56]; 7 st 50 p [56–57] | 1.1 ⚑; 1.8 ⚑; 0.6 ⚑ | 0.0 | 0.0 | 0% |
 | 46 | River Harpasus → Gymnias | Scythini | march | uncertain | 77 | 67 | 4 st 20 p [58–59]; 4 st 20 p [59–60] | 3.1 ⚑; 0.7 ⚑ | 0.0 | 0.0 | 0% |
 | 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | – | 0% |
-| 48 | Mount Theches → Trapezus | Macrones, Colchians | march | uncertain | 63 | 55 | 3 st 10 p [61–62]; 3 st [62–63]; 2 st 7 p [63–64] | 2.1 ⚑; 3.0 ⚑ | 0.4 | 0.9 | 35% |
+| 48 | Mount Theches → Trapezus | Macrones, Colchians | march | uncertain | 63 | 55 | 3 st 10 p [61–63]; 2 st 7 p [63–64] | 4.2 ⚑; 3.0 ⚑ | 0.4 | 0.9 | 35% |
 | 49 | Trapezus → Cerasus | Drilae | march | attested | 123 | 112 | 3 st [64–66] |  | 5.2 | 0.5 | 94% |
 | 50 | Cerasus → Cotyora | Mossynoeci, Tibareni | march | inferred | 46 | 44 | 8 st [67–68]; 2 st [68–69] |  | 0.5 | 0.4 | 99% |
 | 51 | Cotyora → Sinope |  | sail | attested | 283 | 254 | 1 st [69–70] |  |  |  |  |
@@ -1043,7 +1043,7 @@ The text says outright that two large bodies went different ways (5.4.1), and Xe
 | --- | --- | --- | --- | --- |
 | The Arcadians and Achaeans | ten generals of their own choosing (6.2.10); Callimachus the Parrhasian and Lycon the Achaean led the secession (6.2.4); Smicres (6.3.1) and Hegesander (6.3.5) are named among the ten | over four thousand five hundred men, all heavy infantry (6.2.10-6.2.16); not a bowman, javelin-man or horseman among them (6.3.5) | sail | Bargained with the Heracleots for vessels and were the first to sail, straight from Heraclea to Calpe Haven, 'pretty nearly at the middle point in Thrace', meaning to fall suddenly on the Bithynians (6.2.16); landed there by night (6.3.1). The voyage's length is not given; the text puts Calpe at the midpoint of a long day's trireme voyage from Byzantium to Heraclea (6.4.1). Ashore, their raid on the villages about thirty stades inland, the siege on the knoll and the return by the road to Calpe (6.3.1-6.3.23) are judged below as a separate borderline sortie out of Calpe and back; the sail branch ends at the landing. |
 | Cheirisophus' division (his hoplites and Clearchus' Thracian peltasts) | Cheirisophus, who left it to his subordinate Neon the Asinaean to do as he liked (6.2.10) | one thousand four hundred heavy infantry and the seven hundred peltasts, Clearchus' Thracians (6.2.16) | march | Set off straight from Heraclea on a land march through the country; once he had entered Thrace he kept to the seaboard, his health failing (6.2.16); marched along the seaboard and reached Calpe Haven without check (6.3.10), evidently first of the three, since Xenophon supposes him already there (6.3.10). No days, distances or places on the way; the text does not say whether his first stretch through the Heracleotid kept to the coast. |
-| Xenophon's division, first segment: by ship to the border | Xenophon | one thousand seven hundred heavy infantry and three hundred peltasts, with the army's only cavalry, about forty troopers (6.2.16) | sail | Took vessels at Heraclea and landed on the confines of Thrace and the Heracleotid (6.2.16). The landing place, the ships and the time are not given. Commentators' identifications, for notes only, never clues: Ainsworth 1844 p. 217, the river of Alabli (Elaeus); Rennell 1816 pp. 260-265, the mouth of the Sakarya (both already notes in data/reconstructions.json). |
+| Xenophon's division, first segment: by ship to the border | Xenophon | one thousand seven hundred heavy infantry and three hundred peltasts, with the army's only cavalry, about forty troopers (6.2.16) | sail | Took vessels at Heraclea and landed on the confines of Thrace and the Heracleotid (6.2.16). The landing place, the ships and the time are not given. Commentators' identifications, for notes only, never clues: Ainsworth 1844 p. 217, the river of Alabli (Elaeus); Rennell 1816 p. 264, the mouth of the Sakarya (both already notes in data/reconstructions.json). |
 | Xenophon's division, second segment: overland through the interior | Xenophon; Timasion leading the cavalry in front (6.3.10) | one thousand seven hundred heavy infantry and three hundred peltasts, with the army's only cavalry, about forty troopers (6.2.16) | march | From the landing pushed through the middle of the country (6.2.16, 6.3.10). His cavalry met old men on the road who told him the Arcadians were besieged on a knoll; he kept them as guides (6.3.10). Reckoning Heraclea a long way back, Chrysopolis a long leap across and Calpe the shortest road (6.3.10), he marched on till supper-time, cavalry ahead, light troops on the flanks and the high tops burning everything, and camped on a knoll with the enemy's watch-fires about forty stades off (6.3.17). At daybreak he marched in order of battle; the cavalry with the guides reached the Arcadians' knoll and found it empty (6.3.17). After breakfast the division marched for Calpe, came on the Arcadians' track along the road to Calpe and reached the same place, bivouacking on the beach by the harbour that day (6.3.23, 6.4.1). Days from the landing to the meeting with the old men are not given; from there it is the rest of that day and the next. The Arcadians' knoll lies by the villages about thirty stades from the sea at Calpe (6.3.1), within a day's round trip of Calpe (6.4.9), so the line comes in to Calpe from inland. |
 
 Three large bodies (over 4,500; 2,100; about 2,040) left Heraclea by different ways and met again at Calpe Haven: the Arcadians and Achaeans by ship straight to Calpe, Cheirisophus by land and then along the seaboard of Thrace, Xenophon by ship to the border of the Heracleotid and then inland through the middle of the country. Each way is told well enough to draw (Calpe and the villages thirty stades inland; the seaboard; the inland road past the Arcadians' knoll onto the road to Calpe), and the parting and the rejoining are point stages, the anchorage off Heraclea and Calpe. It is the only division in Book 6; inside Xenophon's division the cavalry ahead and the light troops on the heights were tactical screens on one march and are not units.
@@ -1073,7 +1073,7 @@ leg and inferred like one; `also_by_sea` is retired. Per case:
   Calpe. The rule of Wave 9 makes Xenophon's way the main line, which today is drawn
   as a march by land (leg 55, with the Arcadians' voyage as `also_by_sea`). His landing
   place is unnamed: Ainsworth 1844 (p. 217) reads the river of Alabli (the Elaeus),
-  Rennell 1816 (pp. 260-265) the mouth of the Sakarya; both are notes in
+  Rennell 1816 (p. 264) the mouth of the Sakarya; both are notes in
   `data/reconstructions.json`.
 
 **Questions for the owner.**

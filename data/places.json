@@ -1359,10 +1359,10 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "Six feet of snow and a killing north wind; frostbite, snow-blindness, men left behind.",
+          "detail": "Six feet of snow and a north wind in their teeth, eased by a sacrifice to Boreas; baggage animals, slaves and about thirty men lost; a night spent kindling fires.",
           "refs": [
             "4.5.1",
-            "4.5.12"
+            "4.5.5"
           ]
         }
       ]
@@ -1380,8 +1380,10 @@
         {
           "kind": "route",
           "book": 4,
-          "detail": "Underground houses entered by ladder, with the livestock indoors and barley wine drunk through reeds; a week's rest, the headman kept as guide.",
+          "detail": "Reached after a day over snow that left men behind, faint with hunger, snow-blind or frostbitten; underground houses entered by ladder, with the livestock indoors and barley wine drunk through reeds; a week's rest, the headman kept as guide.",
           "refs": [
+            "4.5.5",
+            "4.5.12",
             "4.5.19",
             "4.5.26",
             "4.5.33",

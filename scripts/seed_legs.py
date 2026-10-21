@@ -359,14 +359,15 @@ LEGS = {
         clues=[("one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media", "a deep sunk trench was reached, thirty feet broad, and eighteen feet deep"),
                ("the trench left a narrow passage of twenty feet by the Euphrates, through which the army passed", "Between the Euphrates and the trench was a narrow passage")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=1)],
-        attested=1),
+        attested=1,
+        notes=["The trench was met in the middle of the day's march, so only half of this stage of three parasangs lies before it and the rest on the next leg; the figure is recorded whole, the model counting whole stages, and the km per parasang over its span is the lower for it (docs/EPISODE_LOCATIONS.md, observation 5)."]),
     "cunaxa": dict(
         figures=[("On the third day he was conducting the march, seated in his carriage", {"stathmoi": 2})],
         halt=("for more than twenty days they waited, during which time there came visitors to Ariaeus", 20),
         clues=[("Cyrus marched carelessly after the trench; on the third day the king's army appeared about full market time, near the day's halting-place", "On the third day he was conducting the march, seated in his carriage"),
                ("the Hellenes on the right wing close to the Euphrates", "Clearchus, though he could see the compact body at the centre")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=1)],
-        notes=["Two more days of marching after the day of the trench, read from 'on the third day'. The battlefield is not named by Xenophon; Cunaxa is Plutarch's name (places.json meta). The halt of more than twenty days (2.4.1) was spent in villages reached after the truce (2.3.14), not on the field; it is recorded here because the next stage of the dataset is the wall of Media."]),
+        notes=["The second half of the trench day's stage lies on this leg, uncounted, before the two more days of marching read from 'on the third day'. The battlefield is not named by Xenophon; Cunaxa is Plutarch's name (places.json meta). The halt of more than twenty days (2.4.1) was spent in villages reached after the truce (2.3.14), not on the field; it is recorded here because the next stage of the dataset is the wall of Media."]),
     "wall_of_media": dict(
         figures=[("Three stages they had accomplished ere they reached the wall of Media, as it is called, and passed within it", {})],
         clues=[("after the battle, back to the previous halting-place; then a day's march keeping the sun on the right, to villages of Babylonia", "keeping the sun on their right, and calculating that with the westering rays they would have reached villages"),
@@ -430,7 +431,7 @@ LEGS = {
                ("the plain of the Tigris with villages; the river too deep to sound; the roads: east to Susa and Ecbatana, west across the river to Lydia, north through the mountains to the Carduchians", "the road east led to Susa and Ecbatana, where the king is said to spend summer and spring"),
                ("the valley crossed in the last watch of the night, the mountains reached at daybreak, the pass taken unseen", "enough of the night remained to allow them to cross the valley under cover of darkness")],
         constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=1, until="carduchia")],
-        notes=[]),
+        notes=["Xenophon counts five stages from Mespila (3.4.10, 3.4.21); the fifth stage after the halt, cut short at the hills, the four marches after the halt in the palace villages and the day back to the unburnt villages are not counted, so the km per stage the diagnostic gives over the five overstates a day's march (docs/EPISODE_LOCATIONS.md, observation 3)."]),
     "centrites_river": dict(
         figures=[("seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle", {})],
         halt=("Thus for this day and night they halted, sunk in perplexity", 1),
@@ -439,7 +440,7 @@ LEGS = {
                ("the march to the ford, four furlongs along the bank with the river on the left, the enemy's horse keeping pace on the far side", "It was about four furlongs' march to the crossing"),
                ("the first attempt to cross failed, the water more than breast-deep over great slippery stones", "the water proved to be more than breast-deep")],
         attested=2,
-        notes=["The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.5) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."]),
+        notes=["The seven days are the whole crossing of the Carduchian country, from the Tigris (4.1.1) to the Centrites (4.3.1); measured in the diagnostics from the Carduchi marker to the river."]),
     "armenia": dict(
         span=["centrites_river", "teleboas_river"],
         figures=[("The passage effected, they fell into line about mid-day, and marched through Armenian territory, one long plain with smooth rolling hillocks, not less than five parasangs in distance", {"stathmoi": 1})],
@@ -504,12 +505,11 @@ LEGS = {
                ("on the fifth day, the mountain Theches: the sea sighted, the cairn raised; the guide points out a village and the road towards the Macrones", "On the fifth day they reached the mountain, the name of which was Theches")],
         notes=["Gymnias to Theches is the most disputed stretch of the march: where Theches is nobody knows, and candidates run along the Pontic range (docs/DECISIONS.md). The path drawn is one least-cost path between two indicative points, no more."]),
     "macrones": dict(
-        figures=[("From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river", {})],
+        figures=[("From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river", {"span": ["theches", "colchis"]})],
         clues=[("three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees", "through the country of the Macrones three stages--ten parasangs")],
         attested=0,
-        notes=[]),
+        notes=["The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trebizond) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."]),
     "colchis": dict(
-        figures=[("and for three days conducted them on their march, until they had brought them safely to the confines of the Colchians", {"stathmoi": 3})],
         clues=[("the Macrones conduct them three days to the Colchian border; the Colchians drawn up on a great accessible mountain chain, carried in columns", "for three days conducted them on their march, until they had brought them safely to the confines of the Colchians")],
         notes=[]),
     "trapezus": dict(
@@ -518,7 +518,7 @@ LEGS = {
         clues=[("two stages, seven parasangs, from the villages over the mountain to the sea at Trapezus", "two stages--seven parasangs--and reached the sea at Trapezus")]),
     "drilae": dict(
         clues=[("half the army led by Trapezuntine guides up into the mountains against the Drilae, the most warlike people of the Pontus; their stronghold burnt; the descent to Trapezus precipitous and narrow", "Xenophon took some guides from the Trapezuntines and led half the army out against the Drilae")],
-        notes=["A raid and return: the army came back to Trapezus (5.2.32) and left from there; the Drilae are an excursion and constrain nothing."]),
+        notes=["A raid and return: the army came back to Trapezus (5.2.27) and left from there; the Drilae are an excursion and constrain nothing."]),
     "cerasus": dict(
         figures=[("Continuing their march that day and the next, on the third they reached Cerasus", {"stathmoi": 3, "span": ["trapezus", "cerasus"]})],
         halt=("Here they halted ten days, and there was a review and numbering of the troops", 10),
@@ -574,7 +574,7 @@ LEGS = {
                 dict(lat=41.11787, lon=31.29989, what="the landing on the confines of Thrace and the Heracleotid",
                      identification="the river of Alabli, the ancient Elaeus", source="ainsworth1844", page="217",
                      coord_method={"method": "gazetteer", "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"},
-                     note="The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 pp. 260-265 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios.")),
+                     note="The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios.")),
         clues=[("Xenophon's division takes ship at Heraclea, lands on the confines of Thrace and the Heracleotid and pushes through the heart of the country", "Xenophon, lastly, took vessels, and disembarking on the confines of Thrace and the Heracleotid"),
                ("Xenophon advances through the heart of the country, his cavalry in front, and hears from old men on the road that the Arcadians are besieged on a knoll", "Xenophon advanced through the heart of the country; and his cavalry pushing on in front"),
                ("a long step back to Heraclea, a long leap across to Chrysopolis; the shortest road is to Calpe Haven", "it is a long step back to Heraclea and a long leap across to Chrysopolis"),
@@ -599,7 +599,7 @@ LEGS = {
     "selymbria": dict(
         clues=[("having reduced the district of Salmydessus, they turned round and went back", "Having reduced this district, they turned round and went back again"),
                ("the army quartered on the flat country above Selybria, three miles from the sea", "They got into quarters on the flat country above Selybria at about three miles")],
-        notes=["The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier visit to Seuthes at Selybria (7.2.28) was his own, not the army's."]),
+        notes=["The return from Salmydessus: the text names no stage between the shoal and the quarters above Selybria. Xenophon's earlier stay at Selybria, where Medosades came to him (7.2.28), was his own, not the army's."]),
     "thynians": dict(
         clues=[("from Perinthus by night to Seuthes' camp, through the deserted watch-fires", "As they approached, they came upon some deserted watch-fires"),
                ("the night march with Seuthes' guides over the mountains in deep snow by an untrodden road to the villages beyond; the Thynians' lowland", "As soon as he had reached deep snow, he looked to see whether there were footprints"),

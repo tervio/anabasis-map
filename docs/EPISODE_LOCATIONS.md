@@ -2007,7 +2007,11 @@ needed for the episode proposals.
 | VII.21 | "its villages above Selybria" | an inference; the text says only Medosades' villages on the road to the sea |
 | VII.30 | "sums the whole route" | Dakyns' note and Paradeisopoulos 2013 p. 654 say the totals run from Ephesus to Cotyora |
 
-**Beyond the episodes.**
+**Beyond the episodes.** Checked against their sources on 2026-10-21 and the errors
+fixed (`docs/STATUS.md`, "The side findings of `docs/EPISODE_LOCATIONS.md`"): 1, 2, 6, 7,
+8, 9, 10 and 11 corrected in the data; 3 and 5 as notes on the legs; 4 overtaken by b3;
+12 and 15 left as questions for the owner; 13 recorded in `docs/SOURCE_REVIEW.md`; 14 a
+diagnostic on the tower's provenance.
 
 1. **The Fenik waypoint** (`data/reconstructions.json`, Ainsworth "p. 151-153", the
    entry into the Carduchian mountains).
