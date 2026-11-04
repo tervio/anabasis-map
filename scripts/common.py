@@ -1557,6 +1557,34 @@ def validate_reconstructions(recon, places_doc, legs, geo):
     return problems
 
 
+def refresh_reconstructions(recon, places_doc):
+    """The derived fields of data/reconstructions.json, kept honest on every build like
+    places.json's counts: each stage waypoint's km_from_our_point (from the stage's
+    coordinate in places.json, which a sourced correction may have moved) and
+    meta.counts. Everything else in the file is curated by hand."""
+    by_id = {p["id"]: p for p in places_doc["places"]}
+    wps, notes = recon["waypoints"], recon.get("notes", [])
+    for w in wps:
+        p = by_id.get(w.get("stage")) if w.get("stage") else None
+        if p is not None:
+            w["km_from_our_point"] = round(haversine_km(p["lon"], p["lat"], w["lon"], w["lat"]), 1)
+    stage_km = [w["km_from_our_point"] for w in wps if w.get("stage") and "km_from_our_point" in w]
+    recon["meta"]["counts"] = {
+        "sources": len(recon["sources"]),
+        "waypoints": len(wps),
+        "notes": len(notes),
+        "waypoints_by_source": {s["id"]: sum(1 for w in wps if w["source"] == s["id"]) for s in recon["sources"]},
+        "notes_by_source": {s["id"]: sum(1 for n in notes if n["source"] == s["id"]) for s in recon["sources"]},
+        "by_coord_method": {m: sum(1 for w in wps if w["coord_method"]["method"] == m) for m in sorted(COORD_METHODS)},
+        "stage_waypoints": sum(1 for w in wps if w.get("stage")),
+        "leg_waypoints": sum(1 for w in wps if w.get("leg")),
+        "stages_with_a_waypoint": len({w["stage"] for w in wps if w.get("stage")}),
+        "within_15_km_of_our_point": sum(1 for k in stage_km if k <= 15),
+        "beyond_50_km_of_our_point": sum(1 for k in stage_km if k > 50),
+    }
+    return recon
+
+
 # ---- episodes (Wave 10, Phase 3) -----------------------------------------------------
 # data/episodes.json is curated by hand and never seeded: every episode read from the
 # text in Phase 2, each numbered by its book (II.3 is the third of Book II, a number

@@ -958,8 +958,27 @@ made public, Pages switched on and v1.0 tagged.
 Wave 12, research for the first revision (`docs/ROADMAP.md`), from 2026-11-04: GeoNames
 admitted as the third gazetteer (the extract committed, the rules updated); cloud side
 tasks E (the Greek check) and F (sources for the open questions) launched; locally, the
-Wave 9 notes GeoNames can coordinate turned into waypoints; then G (more travellers) in
-the cloud; H (georeferenced maps) to be decided on F's pilot and G's verdicts.
+Wave 9 notes GeoNames can coordinate turned into waypoints (below); then G (more
+travellers) in the cloud; H (georeferenced maps) to be decided on F's pilot and G's
+verdicts.
+
+GeoNames applied, 2026-11-04. Of the 37 notes in `data/reconstructions.json` that had no
+coordinate for want of a gazetteer, 13 became waypoints: 11 from a GeoNames record
+(Ainsworth's Baklan plain for Peltae, Ishakli for Thymbrium, Arkut Khan for Tyriaeum, the
+castle of Hınıs for the underground villages, Tsalka for the Taochi, the Kerasun Dere for
+Cerasus; Rennell's Sandıklı for Celaenae; Paradeisopoulos' Sulukh bridge, Hınıs, a pass
+20 km north of it and Kağızman), one from a HydroRIVERS confluence (Rennell's Sittace
+opposite the Diyala's mouth) and one from Pleiades' Hart (Paradeisopoulos' Theches, the
+point of its alternative). 128 waypoints and 74 notes now, 65 stages with a waypoint.
+The rest stay notes, each now saying what GeoNames has: the name is absent (Janiminiyah,
+the Kapan Tagh, Fay, the Mesjidi ridge, Niebuhr's Karatape, Edrisi's Peloti), ambiguous
+(Comasour: two villages once so called, 90 km apart), or the author gives a district, a
+stretch or a direction, not a point; Köprüköy is found but its author withdrew it in
+2014. Tel Kunus (b1′) is left to task F. One run of `infer_route.py`: no confidence and
+no parasang flag changed; the line moved on six legs, at most 6.6 km (Caystru Pedion to
+Thymbrium), and the reconstructions now move 12 land legs instead of 10. The build now
+recomputes the file's `km_from_our_point` and `meta.counts`, which had drifted after
+Phase 8 (58 waypoints within 15 km of our point recorded, 61 in fact).
 
 ## To do (not blockers)
 

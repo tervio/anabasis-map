@@ -22,31 +22,32 @@
     "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
     "counts": {
       "sources": 4,
-      "waypoints": 115,
-      "notes": 87,
+      "waypoints": 128,
+      "notes": 74,
       "waypoints_by_source": {
-        "ainsworth1844": 52,
-        "rennell1816": 41,
-        "paradeisopoulos2013": 22,
-        "paradeisopoulos2014": 0
+        "ainsworth1844": 58,
+        "rennell1816": 43,
+        "paradeisopoulos2013": 26,
+        "paradeisopoulos2014": 1
       },
       "notes_by_source": {
-        "ainsworth1844": 28,
-        "rennell1816": 44,
-        "paradeisopoulos2013": 10,
-        "paradeisopoulos2014": 5
+        "ainsworth1844": 22,
+        "rennell1816": 42,
+        "paradeisopoulos2013": 6,
+        "paradeisopoulos2014": 4
       },
       "by_coord_method": {
         "author": 20,
-        "gazetteer": 95,
+        "gazetteer": 108,
         "georeferenced": 0
       },
-      "stage_waypoints": 99,
-      "leg_waypoints": 16,
-      "stages_with_a_waypoint": 62,
-      "within_15_km_of_our_point": 58,
-      "beyond_50_km_of_our_point": 24
-    }
+      "stage_waypoints": 109,
+      "leg_waypoints": 19,
+      "stages_with_a_waypoint": 65,
+      "within_15_km_of_our_point": 63,
+      "beyond_50_km_of_our_point": 25
+    },
+    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has"
   },
   "sources": [
     {
@@ -897,6 +898,108 @@
       "note": "A note until Wave 10, Phase 5, when Xenophon's division became the main line of leg 55 (the owner's rule, 2026-10-16); the landing itself is the leg's voyage in data/legs.json."
     },
     {
+      "source": "ainsworth1844",
+      "what": "Peltae",
+      "stage": "peltae",
+      "identification": "the Baklan Ovah",
+      "lat": 38.0864,
+      "lon": 29.6099,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 322247 Çivril Ovası, a plain (T.PLN) whose alternate names include Baklanovasi; its representative point"
+      },
+      "page": "25",
+      "paraphrase": "Peltae is sought in the Baklan Ovah, Hamilton's Campus Peltenus, thirty geographical miles from Dinar.",
+      "note": "Ainsworth seeks Peltae in the plain, not at a site: the coordinate is the plain's point, the one GeoNames gives",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 26.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Thymbrium",
+      "stage": "thymbrium",
+      "identification": "Ishakli at the foot of the Sultan Dagh",
+      "lat": 38.5311,
+      "lon": 31.2281,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 300201 Sultandağı, whose alternate names include İshaklı"
+      },
+      "page": "29",
+      "paraphrase": "Thymbrium is Ishakli at the foot of the Sultan Dagh, its sacred fountain the spring of Midas.",
+      "note": "Ishakli was renamed Sultandağı; the town, not the spring of Midas, is the point",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 26.2
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Tyriaeum",
+      "stage": "tyriaeum",
+      "identification": "Arkut Khan",
+      "lat": 38.2926,
+      "lon": 31.7145,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 323661 Argıthanı"
+      },
+      "page": "33",
+      "paraphrase": "Tyriaeum is Arkut Khan, a small town with a khan of ancient hewn stone; Hamilton's Ilgin is rejected.",
+      "note": "Hamilton's Ilgin, which the dataset follows, is rejected by Ainsworth",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 17.4
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the underground villages",
+      "stage": "armenian_villages",
+      "identification": "Khanus Kal'eh-si",
+      "lat": 39.3507,
+      "lon": 41.7137,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 7493959 Hınıs Kalesi, the castle of Hınıs"
+      },
+      "page": "177",
+      "paraphrase": "The palace is Khanus Kal'eh-si on the Kal'eh-su, a branch of the Bingol-su, and the villages lie about it.",
+      "note": "the palace is the castle of Hınıs; the villages lie about it",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 70.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "identification": "Taochir; the fort in Tzalka",
+      "lat": 41.5982,
+      "lon": 44.0911,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 611548 Tsalka, Georgia"
+      },
+      "page": "182",
+      "paraphrase": "The Taochi are Taochir, a district of Georgia between the Aras and the Kur; the fort is in Tzalka.",
+      "note": "the people's waypoint is the fort's district town; it lies outside every leg's window",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 251.3
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "Cerasus",
+      "stage": "cerasus",
+      "identification": "the valley of the Kerasun Dereh-su",
+      "lat": 41.05,
+      "lon": 39.3167,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 743241 Giresuu Deresi, a stream (H.STM) whose alternate names include Kirazlik Deresi; GeoNames gives a stream at its mouth"
+      },
+      "page": "199",
+      "paraphrase": "Cerasus is Hamilton's valley of the Kerasun Dereh-su, about twenty miles by air from Trebizond, not Kerasun (Giresun).",
+      "note": "the mouth of the stream, 34 km west of Trabzon, which fits his twenty miles by air; the dataset's Cerasus is Giresun",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 79.3
+    },
+    {
       "source": "rennell1816",
       "what": "the crossing of the Maeander",
       "stage": "maeander_river",
@@ -1537,6 +1640,40 @@
       "km_from_our_point": 0.4
     },
     {
+      "source": "rennell1816",
+      "what": "Celaenae",
+      "stage": "celaenae",
+      "identification": "Sandukly",
+      "lat": 38.4647,
+      "lon": 30.2695,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 301911 Sandıklı"
+      },
+      "page": "22-28",
+      "paraphrase": "Celaenae is Sandukly (Sandikli), on one of the heads of the Maeander, Apamea Cibotus being a distinct place.",
+      "note": "disagrees with the dataset's Celaenae at Dinar",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 45.5
+    },
+    {
+      "source": "rennell1816",
+      "what": "Sittace",
+      "stage": "sittace",
+      "identification": "nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris",
+      "lat": 33.215,
+      "lon": 44.502,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "the confluence of the Diyala with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz), the 280 m3/s reach joining the 1140 m3/s Tigris; GeoNames 96964 Nahr Diyālá gives the mouth 0.8 km away"
+      },
+      "page": "82",
+      "paraphrase": "Sitace lay 11 geographical miles below Baghdad, nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris.",
+      "note": "the site stood opposite the mouth, on the west bank, about 3 km from the river: the waypoint marks the confluence he measures from, the nearest point his figures allow",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 9.3
+    },
+    {
       "source": "paradeisopoulos2013",
       "what": "the Araxes",
       "stage": "araxes_river_syria",
@@ -1883,17 +2020,98 @@
       "page": 679,
       "paraphrase": "Cotyora is Ordu.",
       "km_from_our_point": 1.7
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the palace of the first snow",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "identification": "the area of Hinis",
+      "lat": 39.3577,
+      "lon": 41.6925,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 Hınıs"
+      },
+      "page": 657,
+      "paraphrase": "The palace with many villages where snow is first mentioned is in the area of Hinis, 97 km from Mus.",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the pass after Tiribazus' camp",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "identification": "20 km north of Hinis",
+      "lat": 39.5376,
+      "lon": 41.6925,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: 20 km north of Hınıs, which is GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 (39.3577 N, 41.6925 E); placed 20 km due north"
+      },
+      "page": 658,
+      "paraphrase": "The mountain pass crossed after the attack on Tiribazus lies 20 km north of Hinis.",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "the turn at Kagizman",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "identification": "Kagizman",
+      "lat": 40.1567,
+      "lon": 43.1342,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 744873 Kağızman"
+      },
+      "page": 662,
+      "paraphrase": "Seven days along the Araxes bring the army to Kagizman, where it left the river; the pass of the Khaldians, Taochians and Phasians lies 25 km on.",
+      "note": "the dataset's stages run north from the Phasis, not east along the Araxes; the waypoint lies outside the leg's window",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
+    },
+    {
+      "source": "paradeisopoulos2013",
+      "what": "Mount Theches",
+      "stage": "theches",
+      "identification": "approximately 8 km north of present-day Hart (Aydintepe)",
+      "lat": 40.4664,
+      "lon": 40.1616,
+      "coord_method": {
+        "method": "author",
+        "detail": "Paradeisopoulos: about 8 km north of Hart, which is Pleiades 857085 Charton (Barrington Directory: Hart); placed 8 km due north, the same point as Theches' alternative in data/places.json (GeoNames 751475 Aydıntepe lies 1.9 km from Pleiades' Hart)"
+      },
+      "page": 667,
+      "paraphrase": "Mt Theches is approximately 8 km north of present-day Hart (Aydintepe).",
+      "note": "his Theches lies about 16 km from the dataset's",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 15.7
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "the ford of the Murat",
+      "stage": "teleboas_river",
+      "identification": "below the Sulukh bridge, north of Mus",
+      "lat": 38.8439,
+      "lon": 41.5396,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 304119 Muratgören, whose alternate name is Suluk, the village of the fourteenth-century bridge"
+      },
+      "page": 228,
+      "paraphrase": "The Murad was forded north of Mus, west of its confluence with the small Karasu of Mus, below the Sulukh bridge.",
+      "note": "Lynch forded a few kilometres below (west of) the bridge; the village marks the bridge, the ford within a few kilometres of it",
+      "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
+      "km_from_our_point": 13.1
     }
   ],
   "notes": [
-    {
-      "source": "ainsworth1844",
-      "what": "Peltae",
-      "stage": "peltae",
-      "page": "25",
-      "paraphrase": "Peltae is sought in the Baklan Ovah, Hamilton's Campus Peltenus, thirty geographical miles from Dinar.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; the Baklan plain lies north-west of Dinar"
-    },
     {
       "source": "ainsworth1844",
       "what": "Ceramon Agora",
@@ -1901,22 +2119,6 @@
       "page": "26",
       "paraphrase": "Ceramon Agora is the one town of Book I he leaves undetermined, to be sought where a line of 66 miles from Celaenae meets the road.",
       "why_no_waypoint": "the author does not identify it"
-    },
-    {
-      "source": "ainsworth1844",
-      "what": "Thymbrium",
-      "stage": "thymbrium",
-      "page": "29",
-      "paraphrase": "Thymbrium is Ishakli at the foot of the Sultan Dagh, its sacred fountain the spring of Midas.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; Ishakli (Sultandagi) is 10 km west of our Thymbrium"
-    },
-    {
-      "source": "ainsworth1844",
-      "what": "Tyriaeum",
-      "stage": "tyriaeum",
-      "page": "33",
-      "paraphrase": "Tyriaeum is Arkut Khan, a small town with a khan of ancient hewn stone; Hamilton's Ilgin is rejected.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; Arkut Han (Argithani) lies 20 km west of our Tyriaeum at Ilgin"
     },
     {
       "source": "ainsworth1844",
@@ -1967,7 +2169,7 @@
       "stage": "kings_ditch",
       "page": "88",
       "paraphrase": "The trench was reached at the position of the Nahr Melik, the royal canal.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "a canal, not a point; no gazetteer of the three places the Nahr Melik"
     },
     {
       "source": "ainsworth1844",
@@ -1999,7 +2201,7 @@
       "stage": "centrites_river",
       "page": "169",
       "paraphrase": "The Centrites is the Buhtan-chai east of Se'rt, and the ford is where the river is first hemmed in by the hills, at Janiminiyah.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; the river identification agrees with the dataset"
+      "why_no_waypoint": "Janiminiyah is in none of the three gazetteers (Natural Earth populated places, Pleiades, GeoNames) and the author gives no coordinate; the river identification agrees with the dataset's Botan"
     },
     {
       "source": "ainsworth1844",
@@ -2021,7 +2223,7 @@
       ],
       "page": "173",
       "paraphrase": "The palace where the first snow fell is in the district of Perak or Lis north of the Teleboas, towards Nazik Golu.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "a district; Nazik Gölü is GeoNames 303874, but 'towards' it gives no point"
     },
     {
       "source": "ainsworth1844",
@@ -2029,15 +2231,7 @@
       "stage": "armenian_snow_plain",
       "page": "177",
       "paraphrase": "The plain of deep snow is the four marches between Malasgherd and Khanus.",
-      "why_no_waypoint": "a stretch between two towns, Khanus (Hinis) being in no gazetteer"
-    },
-    {
-      "source": "ainsworth1844",
-      "what": "the underground villages",
-      "stage": "armenian_villages",
-      "page": "177",
-      "paraphrase": "The palace is Khanus Kal'eh-si on the Kal'eh-su, a branch of the Bingol-su, and the villages lie about it.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Hinis)"
+      "why_no_waypoint": "a stretch between two towns, not a point; both ends are now in a gazetteer (GeoNames 304916 Malazgirt, 312114 Hınıs), and the Khanus end is a waypoint from p. 177"
     },
     {
       "source": "ainsworth1844",
@@ -2053,15 +2247,7 @@
       "stage": "phasiani",
       "page": "181",
       "paraphrase": "The pass is over the Kapan Tagh, Pliny's Coraxii.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
-    },
-    {
-      "source": "ainsworth1844",
-      "what": "the Taochi",
-      "stage": "taochi",
-      "page": "182",
-      "paraphrase": "The Taochi are Taochir, a district of Georgia between the Aras and the Kur; the fort is in Tzalka.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 250 km east of the dataset's Taochi"
+      "why_no_waypoint": "the Kapan Tagh is in none of the three gazetteers (Pleiades 884166 Kapan is Kafan in Armenia) and the author gives no coordinate"
     },
     {
       "source": "ainsworth1844",
@@ -2085,7 +2271,7 @@
       "stage": "scythini",
       "page": "185",
       "paraphrase": "The Scythini are west of the Harpasus, at the head-waters of the river of Kars under the Soganli Dagh.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "a district at the head-waters of the river of Kars; GeoNames' Soğanlı Dağı (739486) is a mountain's point, not the people's"
     },
     {
       "source": "ainsworth1844",
@@ -2105,14 +2291,6 @@
     },
     {
       "source": "ainsworth1844",
-      "what": "Cerasus",
-      "stage": "cerasus",
-      "page": "199",
-      "paraphrase": "Cerasus is Hamilton's valley of the Kerasun Dereh-su, about twenty miles by air from Trebizond, not Kerasun (Giresun).",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 70 km east of the dataset's Cerasus"
-    },
-    {
-      "source": "ainsworth1844",
       "what": "the Tibareni",
       "stage": "tibareni",
       "page": "184",
@@ -2121,19 +2299,11 @@
     },
     {
       "source": "rennell1816",
-      "what": "Celaenae",
-      "stage": "celaenae",
-      "page": "22-28",
-      "paraphrase": "Celaenae is Sandukly (Sandikli), on one of the heads of the Maeander, Apamea Cibotus being a distinct place.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; disagrees with the dataset's Dinar, 45 km to the south-west"
-    },
-    {
-      "source": "rennell1816",
       "what": "Peltae",
       "stage": "peltae",
       "page": "29-31",
       "paraphrase": "Peltae is probably the Peloti of Edrisi, two marches north of Sandukly towards Kutahiah.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "Edrisi's Peloti has no modern name in any of the three gazetteers, and the author gives no coordinate"
     },
     {
       "source": "rennell1816",
@@ -2149,7 +2319,7 @@
       "stage": "thymbrium",
       "page": "34-35",
       "paraphrase": "Thymbrium is at or near the Karatape of Niebuhr's map, midway between Akshaher and Alguid, eight miles short of Ilgoun.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "Niebuhr's Karatape is in none of the three gazetteers between Akşehir and Ilgın, and the author gives no coordinate"
     },
     {
       "source": "rennell1816",
@@ -2181,7 +2351,7 @@
       "stage": "dardas_river",
       "page": "67",
       "paraphrase": "The Dardas is the fountain and river of Fay, 92 geographical miles from Myriandrus.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "Fay is in none of the three gazetteers, and the author gives no coordinate"
     },
     {
       "source": "rennell1816",
@@ -2238,14 +2408,6 @@
       "page": "96",
       "paraphrase": "The wall ran across the narrow isthmus, ending on the Tigris a little above Baghdad, about 24 British miles long, eight parasangs short of Sitace.",
       "why_no_waypoint": "no point"
-    },
-    {
-      "source": "rennell1816",
-      "what": "Sittace",
-      "stage": "sittace",
-      "page": "82",
-      "paraphrase": "Sitace lay 11 geographical miles below Baghdad, nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris.",
-      "why_no_waypoint": "distances from Baghdad; the Diyala mouth is in no gazetteer"
     },
     {
       "source": "rennell1816",
@@ -2339,7 +2501,7 @@
       "stage": "euphrates_sources",
       "page": "210",
       "paraphrase": "Xenophon's Euphrates is the Murad, the eastern branch, forded upwards of 60 miles south-east by east of Erzerum near Khanoos.",
-      "why_no_waypoint": "a bearing and a loose distance; Khanoos (Hinis) is in no gazetteer"
+      "why_no_waypoint": "a bearing and a loose distance to a ford 'near Khanoos'; Hınıs is now in a gazetteer (GeoNames 312114), but the ford on the Murat is not a point near it"
     },
     {
       "source": "rennell1816",
@@ -2382,7 +2544,7 @@
       "stage": "chalybes",
       "page": "234",
       "paraphrase": "The Chalybes are read as Chaldaeans, in the plain of Chalderan between the Arash and the Kur.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 250 km east of the dataset's Chalybes"
+      "why_no_waypoint": "GeoNames' Çaldıran (319823, Van) lies south of the Aras, not between the Aras and the Kur where he puts the plain: the identification does not fix a point"
     },
     {
       "source": "rennell1816",
@@ -2398,7 +2560,7 @@
       "stage": "gymnias",
       "page": "236",
       "paraphrase": "Gymnias is Comasour on the north bank of the Arash, about 35 miles below the Harpasus.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "two villages were once Komasor in GeoNames, 737457 Cumhuriyet (Kars) and 742749 Kırkgözeler (Erzurum), 90 km apart, and neither stands on the north bank of the Aras where he puts Comasour: no way to choose"
     },
     {
       "source": "rennell1816",
@@ -2406,7 +2568,7 @@
       "stage": "theches",
       "page": "238-239",
       "paraphrase": "Theches is the castle and ridge of Teke in the district of Tekman, not less than 45 geographical miles from the shore.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "GeoNames has the district town, 299413 Tekman, but no castle or ridge of Teke"
     },
     {
       "source": "rennell1816",
@@ -2414,7 +2576,7 @@
       "stage": "colchis",
       "page": "245-247",
       "paraphrase": "The Colchian mountains are the Mesjidi ridge first ascended by Tournefort, 38 British miles from Trebisonde.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "the Mesjidi ridge is in none of the three gazetteers, and the author gives no coordinate"
     },
     {
       "source": "rennell1816",
@@ -2506,42 +2668,12 @@
       "why_no_waypoint": "a date, not a place"
     },
     {
-      "source": "paradeisopoulos2014",
-      "what": "the ford of the Murat",
-      "stage": "teleboas_river",
-      "page": 228,
-      "paraphrase": "The Murad was forded north of Mus, west of its confluence with the small Karasu of Mus, below the Sulukh bridge.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (the Sulukh bridge)"
-    },
-    {
-      "source": "paradeisopoulos2013",
-      "what": "the palace of the first snow",
-      "leg": [
-        "teleboas_river",
-        "euphrates_sources"
-      ],
-      "page": 657,
-      "paraphrase": "The palace with many villages where snow is first mentioned is in the area of Hinis, 97 km from Mus.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Hinis)"
-    },
-    {
-      "source": "paradeisopoulos2013",
-      "what": "the pass after Tiribazus' camp",
-      "leg": [
-        "teleboas_river",
-        "euphrates_sources"
-      ],
-      "page": 658,
-      "paraphrase": "The mountain pass crossed after the attack on Tiribazus lies 20 km north of Hinis.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
-    },
-    {
       "source": "paradeisopoulos2013",
       "what": "the river crossed near its sources",
       "stage": "euphrates_sources",
       "page": 657,
       "paraphrase": "The river crossed near its sources after fifteen parasangs was probably the Araxes at Koprukoy.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Koprukoy); the 2014 paper makes it the Karasu instead"
+      "why_no_waypoint": "Köprüköy is GeoNames 306525 (39.9660 N, 41.8684 E), but the 2014 paper takes the identification back and makes the river the Karasu, so it is not made a waypoint"
     },
     {
       "source": "paradeisopoulos2014",
@@ -2571,23 +2703,12 @@
       "why_no_waypoint": "a direction the dataset's stages do not follow"
     },
     {
-      "source": "paradeisopoulos2013",
-      "what": "the turn at Kagizman",
-      "leg": [
-        "phasis_river_armenia",
-        "harpasus_river"
-      ],
-      "page": 662,
-      "paraphrase": "Seven days along the Araxes bring the army to Kagizman, where it left the river; the pass of the Khaldians, Taochians and Phasians lies 25 km on.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Kagizman); the dataset's stages run north, not east"
-    },
-    {
       "source": "paradeisopoulos2014",
       "what": "the Chalybes",
       "stage": "chalybes",
       "page": 239,
       "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Koroglu and Kecivan north of the Aras.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate; 150 km east of the dataset's Chalybes"
+      "why_no_waypoint": "four castles across a district (Zivin is GeoNames 739232 Süngütaşı); the Chalybes are an open question of docs/CORRECTIONS.md (b2c)"
     },
     {
       "source": "paradeisopoulos2014",
@@ -2610,14 +2731,6 @@
     },
     {
       "source": "paradeisopoulos2013",
-      "what": "Mount Theches",
-      "stage": "theches",
-      "page": 667,
-      "paraphrase": "Mt Theches is approximately 8 km north of present-day Hart (Aydintepe).",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Aydintepe); his point lies within about 25 km of the dataset's Theches"
-    },
-    {
-      "source": "paradeisopoulos2013",
       "what": "the mad honey",
       "leg": [
         "colchis",
@@ -2625,7 +2738,7 @@
       ],
       "page": 668,
       "paraphrase": "The mad-honey episode happened south of Macka, in the villages above the Zigana Pass.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Macka)"
+      "why_no_waypoint": "a direction without a distance from Maçka (GeoNames 741850); the episode's location is in data/episodes.json"
     }
   ]
 }

@@ -116,6 +116,10 @@ def main():
     common.PLACES.write_text(json.dumps(ctx.places, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ctx.episodes["meta"]["counts"] = common.episode_counts(ctx.episodes)
     common.EPISODES.write_text(json.dumps(ctx.episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if ctx.reconstructions is not None:
+        common.refresh_reconstructions(ctx.reconstructions, ctx.places)
+        common.RECONSTRUCTIONS.write_text(json.dumps(ctx.reconstructions, ensure_ascii=False, indent=2) + "\n",
+                                          encoding="utf-8")
 
     ctx.cross_links = True
     ctx.chords = args.chords

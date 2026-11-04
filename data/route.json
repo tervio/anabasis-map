@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-10-21T12:46:16Z",
-  "seconds": 73,
+  "run": "2026-11-04T17:02:55Z",
+  "seconds": 46,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -139,11 +139,11 @@
    "divided_legs": 6,
    "land_legs_compared": 65,
    "moved_by_roads": 27,
-   "land_legs_with_waypoints": 52,
-   "moved_by_reconstructions": 10,
-   "waypoints_considered": 170,
-   "waypoints_in_a_window": 141,
-   "legs_with_a_waypoint_in_window": 52,
+   "land_legs_with_waypoints": 55,
+   "moved_by_reconstructions": 12,
+   "waypoints_considered": 192,
+   "waypoints_in_a_window": 156,
+   "legs_with_a_waypoint_in_window": 55,
    "parasang_figures": 39,
    "parasang_figures_flagged": 27,
    "legs_with_a_flag": 23,
@@ -153,7 +153,7 @@
     "salmydessus": 0.58,
     "selymbria": 0.84
    },
-   "path_km_total": 5239.8,
+   "path_km_total": 5240.2,
    "chord_km_total": 4774.3
   },
   "water_check": {
@@ -290,7 +290,7 @@
    ],
    "leg": 9,
    "vertex": 0,
-   "km_along": 518.3,
+   "km_along": 518.4,
    "km_from_previous": 45.1
   },
   {
@@ -303,7 +303,7 @@
    ],
    "leg": 10,
    "vertex": 0,
-   "km_along": 604.0,
+   "km_along": 604.1,
    "km_from_previous": 85.7
   },
   {
@@ -329,7 +329,7 @@
     34.3246,
     37.9783
    ],
-   "km_along": 789.1,
+   "km_along": 789.2,
    "km_from_previous": 112.6
   },
   {
@@ -342,7 +342,7 @@
    ],
    "leg": 11,
    "vertex": 0,
-   "km_along": 821.6,
+   "km_along": 821.7,
    "km_from_previous": 32.5
   },
   {
@@ -382,7 +382,7 @@
    ],
    "leg": 13,
    "vertex": 0,
-   "km_along": 938.9,
+   "km_along": 939.0,
    "km_from_previous": 21.6
   },
   {
@@ -395,7 +395,7 @@
    ],
    "leg": 14,
    "vertex": 0,
-   "km_along": 979.0,
+   "km_along": 979.1,
    "km_from_previous": 40.1
   },
   {
@@ -408,7 +408,7 @@
    ],
    "leg": 15,
    "vertex": 0,
-   "km_along": 1007.5,
+   "km_along": 1007.6,
    "km_from_previous": 28.5
   },
   {
@@ -486,7 +486,7 @@
    ],
    "leg": 21,
    "vertex": 0,
-   "km_along": 1322.7,
+   "km_along": 1322.8,
    "km_from_previous": 104.5
   },
   {
@@ -499,7 +499,7 @@
    ],
    "leg": 22,
    "vertex": 0,
-   "km_along": 1429.2,
+   "km_along": 1429.3,
    "km_from_previous": 106.5
   },
   {
@@ -512,7 +512,7 @@
    ],
    "leg": 23,
    "vertex": 0,
-   "km_along": 1429.2,
+   "km_along": 1429.3,
    "km_from_previous": 0.0
   },
   {
@@ -553,7 +553,7 @@
     34.8015
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 1689.2,
+   "km_along": 1689.3,
    "km_from_previous": 52.6
   },
   {
@@ -566,7 +566,7 @@
    ],
    "leg": 25,
    "vertex": 0,
-   "km_along": 1742.1,
+   "km_along": 1742.2,
    "km_from_previous": 52.9
   },
   {
@@ -579,7 +579,7 @@
    ],
    "leg": 26,
    "vertex": 0,
-   "km_along": 1742.1,
+   "km_along": 1742.2,
    "km_from_previous": 0.0
   },
   {
@@ -592,7 +592,7 @@
    ],
    "leg": 27,
    "vertex": 0,
-   "km_along": 2017.9,
+   "km_along": 2018.0,
    "km_from_previous": 275.8
   },
   {
@@ -631,7 +631,7 @@
    ],
    "leg": 29,
    "vertex": 0,
-   "km_along": 2134.5,
+   "km_along": 2134.6,
    "km_from_previous": 17.6
   },
   {
@@ -670,8 +670,8 @@
    ],
    "leg": 32,
    "vertex": 0,
-   "km_along": 2202.2,
-   "km_from_previous": 23.8
+   "km_along": 2202.8,
+   "km_from_previous": 24.4
   },
   {
    "sequence": 39,
@@ -683,7 +683,7 @@
    ],
    "leg": 33,
    "vertex": 0,
-   "km_along": 2281.8,
+   "km_along": 2282.5,
    "km_from_previous": 79.6
   },
   {
@@ -696,7 +696,7 @@
    ],
    "leg": 34,
    "vertex": 0,
-   "km_along": 2309.1,
+   "km_along": 2309.7,
    "km_from_previous": 27.2
   },
   {
@@ -710,7 +710,7 @@
     34.0019
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 2350.9,
+   "km_along": 2351.5,
    "km_from_previous": 41.9
   },
   {
@@ -723,7 +723,7 @@
    ],
    "leg": 35,
    "vertex": 0,
-   "km_along": 2392.9,
+   "km_along": 2393.5,
    "km_from_previous": 42.0
   },
   {
@@ -736,7 +736,7 @@
    ],
    "leg": 36,
    "vertex": 0,
-   "km_along": 2428.0,
+   "km_along": 2428.6,
    "km_from_previous": 35.1
   },
   {
@@ -749,7 +749,7 @@
    ],
    "leg": 37,
    "vertex": 0,
-   "km_along": 2603.1,
+   "km_along": 2603.7,
    "km_from_previous": 175.1
   },
   {
@@ -762,7 +762,7 @@
    ],
    "leg": 38,
    "vertex": 0,
-   "km_along": 2615.4,
+   "km_along": 2616.1,
    "km_from_previous": 12.3
   },
   {
@@ -775,7 +775,7 @@
    ],
    "leg": 39,
    "vertex": 0,
-   "km_along": 2648.7,
+   "km_along": 2649.3,
    "km_from_previous": 33.2
   },
   {
@@ -788,7 +788,7 @@
     42.347,
     37.3391
    ],
-   "km_along": 2781.0,
+   "km_along": 2781.6,
    "km_from_previous": 132.3
   },
   {
@@ -801,7 +801,7 @@
    ],
    "leg": 40,
    "vertex": 0,
-   "km_along": 2850.6,
+   "km_along": 2851.3,
    "km_from_previous": 69.7
   },
   {
@@ -815,7 +815,7 @@
     38.2482
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 2908.4,
+   "km_along": 2909.0,
    "km_from_previous": 57.8
   },
   {
@@ -828,7 +828,7 @@
    ],
    "leg": 41,
    "vertex": 0,
-   "km_along": 2966.2,
+   "km_along": 2966.8,
    "km_from_previous": 57.8
   },
   {
@@ -841,7 +841,7 @@
    ],
    "leg": 42,
    "vertex": 0,
-   "km_along": 3025.3,
+   "km_along": 3025.9,
    "km_from_previous": 59.1
   },
   {
@@ -854,7 +854,7 @@
    ],
    "leg": 43,
    "vertex": 0,
-   "km_along": 3092.2,
+   "km_along": 3092.9,
    "km_from_previous": 67.0
   },
   {
@@ -867,7 +867,7 @@
    ],
    "leg": 44,
    "vertex": 0,
-   "km_along": 3122.9,
+   "km_along": 3123.5,
    "km_from_previous": 30.6
   },
   {
@@ -880,7 +880,7 @@
    ],
    "leg": 45,
    "vertex": 0,
-   "km_along": 3149.9,
+   "km_along": 3150.6,
    "km_from_previous": 27.1
   },
   {
@@ -893,7 +893,7 @@
     41.4912,
     40.0073
    ],
-   "km_along": 3161.2,
+   "km_along": 3161.8,
    "km_from_previous": 11.2
   },
   {
@@ -906,7 +906,7 @@
     41.1716,
     40.3937
    ],
-   "km_along": 3213.7,
+   "km_along": 3214.3,
    "km_from_previous": 52.5
   },
   {
@@ -919,7 +919,7 @@
     40.8485,
     40.3273
    ],
-   "km_along": 3243.2,
+   "km_along": 3243.9,
    "km_from_previous": 29.5
   },
   {
@@ -932,7 +932,7 @@
    ],
    "leg": 46,
    "vertex": 0,
-   "km_along": 3256.8,
+   "km_along": 3257.4,
    "km_from_previous": 13.5
   },
   {
@@ -945,7 +945,7 @@
     40.3368,
     40.1835
    ],
-   "km_along": 3319.9,
+   "km_along": 3320.6,
    "km_from_previous": 63.2
   },
   {
@@ -958,7 +958,7 @@
    ],
    "leg": 47,
    "vertex": 0,
-   "km_along": 3333.9,
+   "km_along": 3334.5,
    "km_from_previous": 14.0
   },
   {
@@ -971,8 +971,8 @@
    ],
    "leg": 48,
    "vertex": 0,
-   "km_along": 3374.3,
-   "km_from_previous": 40.4
+   "km_along": 3374.7,
+   "km_from_previous": 40.1
   },
   {
    "sequence": 62,
@@ -984,7 +984,7 @@
     40.0477,
     40.7714
    ],
-   "km_along": 3395.0,
+   "km_along": 3395.4,
    "km_from_previous": 20.7
   },
   {
@@ -997,7 +997,7 @@
     39.9395,
     40.9305
    ],
-   "km_along": 3416.0,
+   "km_along": 3416.4,
    "km_from_previous": 21.0
   },
   {
@@ -1010,7 +1010,7 @@
    ],
    "leg": 49,
    "vertex": 0,
-   "km_along": 3437.1,
+   "km_along": 3437.4,
    "km_from_previous": 21.1
   },
   {
@@ -1024,7 +1024,7 @@
     41.0015
    ],
    "note": "a sortie from the stage before and back: the marker is the point of the line nearest the label",
-   "km_along": 3437.1,
+   "km_along": 3437.4,
    "km_from_previous": 0.0
   },
   {
@@ -1037,8 +1037,8 @@
    ],
    "leg": 50,
    "vertex": 0,
-   "km_along": 3560.3,
-   "km_from_previous": 123.2
+   "km_along": 3560.8,
+   "km_from_previous": 123.3
   },
   {
    "sequence": 67,
@@ -1050,7 +1050,7 @@
     38.1662,
     40.943
    ],
-   "km_along": 3580.4,
+   "km_along": 3580.9,
    "km_from_previous": 20.1
   },
   {
@@ -1063,7 +1063,7 @@
     37.9187,
     40.9812
    ],
-   "km_along": 3602.6,
+   "km_along": 3603.1,
    "km_from_previous": 22.2
   },
   {
@@ -1076,7 +1076,7 @@
    ],
    "leg": 51,
    "vertex": 0,
-   "km_along": 3606.2,
+   "km_along": 3606.6,
    "km_from_previous": 3.6
   },
   {
@@ -1089,7 +1089,7 @@
    ],
    "leg": 52,
    "vertex": 0,
-   "km_along": 3889.4,
+   "km_along": 3889.9,
    "km_from_previous": 283.2
   },
   {
@@ -1102,7 +1102,7 @@
    ],
    "leg": 53,
    "vertex": 0,
-   "km_along": 3910.3,
+   "km_along": 3910.8,
    "km_from_previous": 20.9
   },
   {
@@ -1115,7 +1115,7 @@
    ],
    "leg": 54,
    "vertex": 0,
-   "km_along": 4263.6,
+   "km_along": 4264.1,
    "km_from_previous": 353.3
   },
   {
@@ -1128,7 +1128,7 @@
    ],
    "leg": 55,
    "vertex": 0,
-   "km_along": 4264.1,
+   "km_along": 4264.6,
    "km_from_previous": 0.6
   },
   {
@@ -1142,7 +1142,7 @@
     40.8854
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 4335.2,
+   "km_along": 4335.7,
    "km_from_previous": 71.1
   },
   {
@@ -1155,7 +1155,7 @@
    ],
    "leg": 56,
    "vertex": 0,
-   "km_along": 4406.3,
+   "km_along": 4406.8,
    "km_from_previous": 71.1
   },
   {
@@ -1168,7 +1168,7 @@
    ],
    "leg": 57,
    "vertex": 0,
-   "km_along": 4513.7,
+   "km_along": 4514.2,
    "km_from_previous": 107.3
   },
   {
@@ -1181,7 +1181,7 @@
    ],
    "leg": 58,
    "vertex": 0,
-   "km_along": 4517.5,
+   "km_along": 4518.0,
    "km_from_previous": 3.8
   },
   {
@@ -1194,7 +1194,7 @@
    ],
    "leg": 59,
    "vertex": 0,
-   "km_along": 4579.0,
+   "km_along": 4579.4,
    "km_from_previous": 61.5
   },
   {
@@ -1207,7 +1207,7 @@
    ],
    "leg": 60,
    "vertex": 0,
-   "km_along": 4632.8,
+   "km_along": 4633.3,
    "km_from_previous": 53.8
   },
   {
@@ -1220,7 +1220,7 @@
     28.0896,
     41.4828
    ],
-   "km_along": 4691.9,
+   "km_along": 4692.4,
    "km_from_previous": 59.1
   },
   {
@@ -1234,7 +1234,7 @@
     41.5205
    ],
    "note": "the extent is unknown; the marker is placed midway along the line between the neighbouring markers",
-   "km_along": 4696.1,
+   "km_along": 4696.5,
    "km_from_previous": 4.2
   },
   {
@@ -1247,7 +1247,7 @@
     28.0972,
     41.5574
    ],
-   "km_along": 4700.3,
+   "km_along": 4700.7,
    "km_from_previous": 4.2
   },
   {
@@ -1260,7 +1260,7 @@
    ],
    "leg": 61,
    "vertex": 0,
-   "km_along": 4708.9,
+   "km_along": 4709.4,
    "km_from_previous": 8.6
   },
   {
@@ -1273,7 +1273,7 @@
    ],
    "leg": 62,
    "vertex": 0,
-   "km_along": 4773.9,
+   "km_along": 4774.4,
    "km_from_previous": 65.0
   },
   {
@@ -1286,7 +1286,7 @@
    ],
    "leg": 63,
    "vertex": 0,
-   "km_along": 4933.3,
+   "km_along": 4933.7,
    "km_from_previous": 159.4
   },
   {
@@ -1299,7 +1299,7 @@
    ],
    "leg": 64,
    "vertex": 0,
-   "km_along": 4980.5,
+   "km_along": 4981.0,
    "km_from_previous": 47.2
   },
   {
@@ -1312,7 +1312,7 @@
     26.6169,
     39.8719
    ],
-   "km_along": 5009.7,
+   "km_along": 5010.2,
    "km_from_previous": 29.3
   },
   {
@@ -1325,7 +1325,7 @@
    ],
    "leg": 65,
    "vertex": 0,
-   "km_along": 5040.9,
+   "km_along": 5041.4,
    "km_from_previous": 31.2
   },
   {
@@ -1338,7 +1338,7 @@
    ],
    "leg": 66,
    "vertex": 0,
-   "km_along": 5059.0,
+   "km_along": 5059.5,
    "km_from_previous": 18.1
   },
   {
@@ -1351,7 +1351,7 @@
    ],
    "leg": 67,
    "vertex": 0,
-   "km_along": 5075.9,
+   "km_along": 5076.4,
    "km_from_previous": 16.8
   },
   {
@@ -1364,7 +1364,7 @@
    ],
    "leg": 68,
    "vertex": 0,
-   "km_along": 5083.8,
+   "km_along": 5084.3,
    "km_from_previous": 8.0
   },
   {
@@ -1377,7 +1377,7 @@
    ],
    "leg": 69,
    "vertex": 0,
-   "km_along": 5115.1,
+   "km_along": 5115.5,
    "km_from_previous": 31.2
   },
   {
@@ -1390,7 +1390,7 @@
    ],
    "leg": 70,
    "vertex": 0,
-   "km_along": 5145.7,
+   "km_along": 5146.2,
    "km_from_previous": 30.6
   },
   {
@@ -1403,7 +1403,7 @@
    ],
    "leg": 71,
    "vertex": 0,
-   "km_along": 5156.9,
+   "km_along": 5157.4,
    "km_from_previous": 11.3
   },
   {
@@ -1416,7 +1416,7 @@
    ],
    "leg": 72,
    "vertex": 0,
-   "km_along": 5174.8,
+   "km_along": 5175.2,
    "km_from_previous": 17.8
   },
   {
@@ -1429,7 +1429,7 @@
    ],
    "leg": 73,
    "vertex": 0,
-   "km_along": 5192.0,
+   "km_along": 5192.5,
    "km_from_previous": 17.2
   },
   {
@@ -1442,7 +1442,7 @@
    ],
    "leg": 74,
    "vertex": 0,
-   "km_along": 5211.5,
+   "km_along": 5212.0,
    "km_from_previous": 19.5
   },
   {
@@ -1455,7 +1455,7 @@
    ],
    "leg": 74,
    "vertex": 6,
-   "km_along": 5240.3,
+   "km_along": 5240.8,
    "km_from_previous": 28.8
   }
  ],
@@ -1603,7 +1603,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -1766,7 +1766,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -1906,6 +1906,16 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.5,
       "km_from_our_point": 0.5
+     },
+     {
+      "source": "rennell1816",
+      "what": "Celaenae",
+      "identification": "Sandukly",
+      "stage": "celaenae",
+      "page": "22-28",
+      "in_window": false,
+      "km_from_nearest_endpoint": 45.5,
+      "km_from_our_point": 45.5
      }
     ],
     "reconstruction_waypoints_used": 3,
@@ -1939,7 +1949,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -2050,9 +2060,29 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.9,
       "km_from_our_point": 0.9
+     },
+     {
+      "source": "ainsworth1844",
+      "what": "Peltae",
+      "identification": "the Baklan Ovah",
+      "stage": "peltae",
+      "page": "25",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.3,
+      "km_from_our_point": 26.3
+     },
+     {
+      "source": "rennell1816",
+      "what": "Celaenae",
+      "identification": "Sandukly",
+      "stage": "celaenae",
+      "page": "22-28",
+      "in_window": true,
+      "km_from_nearest_endpoint": 45.5,
+      "km_from_our_point": 45.5
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 3,
     "path_km": 48.2,
     "detour": 1.06,
     "hours": 8.1,
@@ -2083,7 +2113,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2167,6 +2197,16 @@
     "constraints_dropped": [],
     "reconstruction_waypoints": [
      {
+      "source": "ainsworth1844",
+      "what": "Peltae",
+      "identification": "the Baklan Ovah",
+      "stage": "peltae",
+      "page": "25",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.3,
+      "km_from_our_point": 26.3
+     },
+     {
       "source": "rennell1816",
       "what": "Ceramon Agora",
       "identification": "Kutahiah (Kutahya)",
@@ -2177,11 +2217,12 @@
       "km_from_our_point": 79.9
      }
     ],
-    "reconstruction_waypoints_used": 0,
+    "reconstruction_waypoints_used": 1,
     "path_km": 51.7,
     "detour": 1.04,
     "hours": 10.3,
     "road_share": 0.38,
+    "reconstruction_share": 0.0,
     "runs": {
      "no_roads": {
       "path_km": 50.2,
@@ -2206,8 +2247,8 @@
      }
     },
     "moved_by_roads": true,
-    "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "moved_by_reconstructions": false,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2237,7 +2278,7 @@
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Peltae and Ceramon Agora is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Peltae and Ceramon Agora is reconstructed (low confidence)."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Peltae and Ceramon Agora is reconstructed (low confidence)."
   },
   {
    "n": 6,
@@ -2374,7 +2415,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2476,8 +2517,8 @@
      38.5396
     ],
     [
-     31.2437,
-     38.5188
+     31.2688,
+     38.4979
     ],
     [
      31.42,
@@ -2506,27 +2547,37 @@
       "in_window": true,
       "km_from_nearest_endpoint": 32.0,
       "km_from_our_point": 32.0
+     },
+     {
+      "source": "ainsworth1844",
+      "what": "Thymbrium",
+      "identification": "Ishakli at the foot of the Sultan Dagh",
+      "stage": "thymbrium",
+      "page": "29",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.2,
+      "km_from_our_point": 26.2
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 2,
     "path_km": 86.3,
     "detour": 1.13,
-    "hours": 14.1,
+    "hours": 13.9,
     "road_share": 0.94,
-    "reconstruction_share": 0.0,
+    "reconstruction_share": 0.06,
     "runs": {
      "no_roads": {
-      "path_km": 83.2,
-      "hours": 16.6,
+      "path_km": 83.3,
+      "hours": 16.4,
       "moved_max_km": 8.97,
-      "moved_mean_km": 1.9,
+      "moved_mean_km": 1.85,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 86.3,
       "hours": 14.1,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
+      "moved_max_km": 0.37,
+      "moved_mean_km": 0.01,
       "moved": false
      },
      "neither": {
@@ -2539,7 +2590,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -2605,11 +2656,11 @@
      38.3021
     ],
     [
-     31.6646,
+     31.6729,
      38.3021
     ],
     [
-     31.6854,
+     31.6896,
      38.2938
     ],
     [
@@ -2639,6 +2690,26 @@
     "constraints_dropped": [],
     "reconstruction_waypoints": [
      {
+      "source": "ainsworth1844",
+      "what": "Thymbrium",
+      "identification": "Ishakli at the foot of the Sultan Dagh",
+      "stage": "thymbrium",
+      "page": "29",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.2,
+      "km_from_our_point": 26.2
+     },
+     {
+      "source": "ainsworth1844",
+      "what": "Tyriaeum",
+      "identification": "Arkut Khan",
+      "stage": "tyriaeum",
+      "page": "33",
+      "in_window": true,
+      "km_from_nearest_endpoint": 17.4,
+      "km_from_our_point": 17.4
+     },
+     {
       "source": "rennell1816",
       "what": "Tyriaeum",
       "identification": "east of Ilgoun (Ilgin)",
@@ -2649,25 +2720,25 @@
       "km_from_our_point": 0.9
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 3,
     "path_km": 45.1,
     "detour": 1.03,
-    "hours": 7.2,
+    "hours": 6.9,
     "road_share": 1.0,
-    "reconstruction_share": 0.09,
+    "reconstruction_share": 0.24,
     "runs": {
      "no_roads": {
-      "path_km": 44.9,
-      "hours": 8.9,
-      "moved_max_km": 2.78,
-      "moved_mean_km": 0.89,
+      "path_km": 44.8,
+      "hours": 8.6,
+      "moved_max_km": 1.44,
+      "moved_mean_km": 0.5,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 45.1,
       "hours": 7.3,
       "moved_max_km": 0.46,
-      "moved_mean_km": 0.04,
+      "moved_mean_km": 0.09,
       "moved": false
      },
      "neither": {
@@ -2680,33 +2751,33 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        8,
        9
       ],
-      "span_km": 45.1,
+      "span_km": 45.2,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 4.51,
+      "km_per_parasang": 4.52,
       "parasang_flag": false,
-      "km_per_stathmos": 22.5
+      "km_per_stathmos": 22.6
      }
     ],
     "span": [
      8,
      9
     ],
-    "span_km": 45.1,
-    "km_per_parasang": 4.51,
+    "span_km": 45.2,
+    "km_per_parasang": 4.52,
     "parasang_flag": false,
-    "km_per_stathmos": 22.5
+    "km_per_stathmos": 22.6
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Thymbrium is reconstructed (low confidence)",
@@ -2818,6 +2889,16 @@
       "km_from_our_point": 0.2
      },
      {
+      "source": "ainsworth1844",
+      "what": "Tyriaeum",
+      "identification": "Arkut Khan",
+      "stage": "tyriaeum",
+      "page": "33",
+      "in_window": true,
+      "km_from_nearest_endpoint": 17.4,
+      "km_from_our_point": 17.4
+     },
+     {
       "source": "rennell1816",
       "what": "Tyriaeum",
       "identification": "east of Ilgoun (Ilgin)",
@@ -2838,7 +2919,7 @@
       "km_from_our_point": 0.2
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 4,
     "path_km": 85.7,
     "detour": 1.26,
     "hours": 11.9,
@@ -2869,7 +2950,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -3156,21 +3237,21 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 2.5,
+    "seconds": 1.6,
     "figures": [
      {
       "span": [
        10,
        11
       ],
-      "span_km": 72.5,
+      "span_km": 72.4,
       "stathmoi": 5,
       "parasangs": 30,
       "refs": [
        "1.2.15"
       ],
       "figures": 1,
-      "km_per_parasang": 2.42,
+      "km_per_parasang": 2.41,
       "parasang_flag": true,
       "km_per_stathmos": 14.5
      },
@@ -3179,14 +3260,14 @@
        11,
        13
       ],
-      "span_km": 145.1,
+      "span_km": 145.2,
       "stathmoi": 4,
       "parasangs": 25,
       "refs": [
        "1.2.15"
       ],
       "figures": 1,
-      "km_per_parasang": 5.8,
+      "km_per_parasang": 5.81,
       "parasang_flag": false,
       "km_per_stathmos": 36.3
      }
@@ -3201,8 +3282,8 @@
     "km_per_stathmos": 24.2
    },
    "confidence": "uncertain",
-   "why_uncertain": "2.42 km a parasang over stages 10-11 disagrees with the text's 30 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 2.42 km a parasang over stages 10-11 disagrees with the text's 30 parasangs. The army was divided here: Menon's division went by land (the thin line).",
+   "why_uncertain": "2.41 km a parasang over stages 10-11 disagrees with the text's 30 parasangs",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 2.41 km a parasang over stages 10-11 disagrees with the text's 30 parasangs. The army was divided here: Menon's division went by land (the thin line).",
    "divided": [
     "menon-into-cilicia"
    ]
@@ -3368,7 +3449,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -3496,14 +3577,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
        14,
        16
       ],
-      "span_km": 43.2,
+      "span_km": 43.3,
       "stathmoi": 4,
       "parasangs": 25,
       "refs": [
@@ -3519,7 +3600,7 @@
      14,
      16
     ],
-    "span_km": 43.2,
+    "span_km": 43.3,
     "km_per_parasang": 1.73,
     "parasang_flag": true,
     "km_per_stathmos": 10.8
@@ -3624,7 +3705,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -3772,7 +3853,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -3946,7 +4027,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "inferred",
@@ -4077,7 +4158,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -4239,7 +4320,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -4456,7 +4537,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -4613,21 +4694,21 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
        23,
        24
       ],
-      "span_km": 104.5,
+      "span_km": 104.6,
       "stathmoi": 5,
       "parasangs": 30,
       "refs": [
        "1.4.8"
       ],
       "figures": 1,
-      "km_per_parasang": 3.48,
+      "km_per_parasang": 3.49,
       "parasang_flag": true,
       "km_per_stathmos": 20.9
      }
@@ -4636,8 +4717,8 @@
      23,
      24
     ],
-    "span_km": 104.5,
-    "km_per_parasang": 3.48,
+    "span_km": 104.6,
+    "km_per_parasang": 3.49,
     "parasang_flag": true,
     "km_per_stathmos": 20.9
    },
@@ -4822,7 +4903,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -5050,14 +5131,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.9,
+    "seconds": 1.2,
     "figures": [
      {
       "span": [
        26,
        28
       ],
-      "span_km": 207.4,
+      "span_km": 207.3,
       "stathmoi": 9,
       "parasangs": 50,
       "refs": [
@@ -5073,7 +5154,7 @@
      26,
      28
     ],
-    "span_km": 207.4,
+    "span_km": 207.3,
     "km_per_parasang": 4.15,
     "parasang_flag": true,
     "km_per_stathmos": 23.0
@@ -5296,21 +5377,21 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 3.0,
+    "seconds": 1.8,
     "figures": [
      {
       "span": [
        28,
        30
       ],
-      "span_km": 105.5,
+      "span_km": 105.6,
       "stathmoi": 5,
       "parasangs": 35,
       "refs": [
        "1.5.1"
       ],
       "figures": 1,
-      "km_per_parasang": 3.01,
+      "km_per_parasang": 3.02,
       "parasang_flag": true,
       "km_per_stathmos": 21.1
      }
@@ -5319,8 +5400,8 @@
      28,
      30
     ],
-    "span_km": 105.5,
-    "km_per_parasang": 3.01,
+    "span_km": 105.6,
+    "km_per_parasang": 3.02,
     "parasang_flag": true,
     "km_per_stathmos": 21.1
    },
@@ -5569,7 +5650,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 10.5,
+    "seconds": 6.5,
     "figures": [
      {
       "span": [
@@ -5727,23 +5808,23 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 3.2,
+    "seconds": 2.0,
     "figures": [
      {
       "span": [
        32,
        33
       ],
-      "span_km": 80.3,
+      "span_km": 80.2,
       "stathmoi": 3,
       "parasangs": 12,
       "refs": [
        "1.7.1"
       ],
       "figures": 1,
-      "km_per_parasang": 6.69,
+      "km_per_parasang": 6.68,
       "parasang_flag": true,
-      "km_per_stathmos": 26.8
+      "km_per_stathmos": 26.7
      },
      {
       "span": [
@@ -5766,8 +5847,8 @@
      32,
      34
     ],
-    "span_km": 99.1,
-    "km_per_parasang": 6.61,
+    "span_km": 99.0,
+    "km_per_parasang": 6.6,
     "parasang_flag": true,
     "km_per_stathmos": 24.8
    },
@@ -5853,14 +5934,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
        34,
        35
       ],
-      "span_km": 17.5,
+      "span_km": 17.6,
       "stathmoi": 2,
       "parasangs": null,
       "refs": [
@@ -5952,14 +6033,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        35,
        36
       ],
-      "span_km": 29.7,
+      "span_km": 29.6,
       "stathmoi": 3,
       "parasangs": null,
       "refs": [
@@ -6048,7 +6129,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -6094,12 +6175,12 @@
      33.35
     ],
     [
-     44.5312,
-     33.2438
+     44.4937,
+     33.2729
     ],
     [
-     44.5812,
-     33.2188
+     44.5104,
+     33.2396
     ],
     [
      44.6,
@@ -6128,16 +6209,27 @@
       "in_window": false,
       "km_from_nearest_endpoint": 58.7,
       "km_from_our_point": 75.3
+     },
+     {
+      "source": "rennell1816",
+      "what": "Sittace",
+      "identification": "nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris",
+      "stage": "sittace",
+      "page": "82",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.3,
+      "km_from_our_point": 9.3
      }
     ],
-    "reconstruction_waypoints_used": 0,
-    "path_km": 23.8,
-    "detour": 1.01,
+    "reconstruction_waypoints_used": 1,
+    "path_km": 24.4,
+    "detour": 1.03,
     "hours": 8.6,
     "road_share": 0.0,
+    "reconstruction_share": 0.09,
     "runs": {
      "no_roads": {
-      "path_km": 23.8,
+      "path_km": 24.4,
       "hours": 8.6,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
@@ -6146,26 +6238,26 @@
      "no_reconstructions": {
       "path_km": 23.8,
       "hours": 8.6,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "moved_max_km": 1.73,
+      "moved_mean_km": 0.75,
+      "moved": true
      },
      "neither": {
       "path_km": 23.8,
       "hours": 8.6,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "moved_max_km": 1.73,
+      "moved_mean_km": 0.75,
+      "moved": true
      }
     },
     "moved_by_roads": false,
-    "moved_by_reconstructions": null,
-    "seconds": 0.4,
+    "moved_by_reconstructions": true,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Sittace is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Sittace is reconstructed (low confidence)."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Sittace is reconstructed (low confidence)."
   },
   {
    "n": 32,
@@ -6227,9 +6319,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 3.1,
       "km_from_our_point": 75.3
+     },
+     {
+      "source": "rennell1816",
+      "what": "Sittace",
+      "identification": "nearly opposite the mouth of the Diyala, fifteen stadia from the Tigris",
+      "stage": "sittace",
+      "page": "82",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.3,
+      "km_from_our_point": 9.3
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 2,
     "path_km": 79.6,
     "detour": 1.02,
     "hours": 19.4,
@@ -6260,33 +6362,33 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        37,
        39
       ],
-      "span_km": 103.4,
+      "span_km": 104.1,
       "stathmoi": 4,
       "parasangs": 20,
       "refs": [
        "2.4.21"
       ],
       "figures": 1,
-      "km_per_parasang": 5.17,
+      "km_per_parasang": 5.2,
       "parasang_flag": false,
-      "km_per_stathmos": 25.9
+      "km_per_stathmos": 26.0
      }
     ],
     "span": [
      37,
      39
     ],
-    "span_km": 103.4,
-    "km_per_parasang": 5.17,
+    "span_km": 104.1,
+    "km_per_parasang": 5.21,
     "parasang_flag": false,
-    "km_per_stathmos": 25.9
+    "km_per_stathmos": 26.0
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Sittace and River Physcus is reconstructed (low confidence)",
@@ -6387,7 +6489,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6495,7 +6597,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -6616,7 +6718,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6757,7 +6859,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.0,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -6888,14 +6990,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        44,
        45
       ],
-      "span_km": 12.3,
+      "span_km": 12.4,
       "stathmoi": 2,
       "parasangs": null,
       "refs": [
@@ -7021,33 +7123,33 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        45,
        46
       ],
-      "span_km": 33.3,
+      "span_km": 33.2,
       "stathmoi": 1,
       "parasangs": 6,
       "refs": [
        "3.4.10"
       ],
       "figures": 1,
-      "km_per_parasang": 5.55,
+      "km_per_parasang": 5.53,
       "parasang_flag": false,
-      "km_per_stathmos": 33.3
+      "km_per_stathmos": 33.2
      }
     ],
     "span": [
      45,
      46
     ],
-    "span_km": 33.3,
-    "km_per_parasang": 5.55,
+    "span_km": 33.2,
+    "km_per_parasang": 5.53,
     "parasang_flag": false,
-    "km_per_stathmos": 33.3
+    "km_per_stathmos": 33.2
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -7296,7 +7398,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.5,
+    "seconds": 2.4,
     "figures": [
      {
       "span": [
@@ -7319,14 +7421,14 @@
        47,
        48
       ],
-      "span_km": 69.6,
+      "span_km": 69.7,
       "stathmoi": 7,
       "parasangs": null,
       "refs": [
        "4.3.1"
       ],
       "figures": 1,
-      "km_per_stathmos": 9.9
+      "km_per_stathmos": 10.0
      }
     ],
     "km_per_stathmos": 16.8
@@ -7542,9 +7644,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 2.1,
       "km_from_our_point": 2.1
+     },
+     {
+      "source": "paradeisopoulos2014",
+      "what": "the ford of the Murat",
+      "identification": "below the Sulukh bridge, north of Mus",
+      "stage": "teleboas_river",
+      "page": 228,
+      "in_window": true,
+      "km_from_nearest_endpoint": 13.1,
+      "km_from_our_point": 13.1
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 6,
     "path_km": 115.6,
     "detour": 1.03,
     "hours": 26.6,
@@ -7575,14 +7687,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
        48,
        50
       ],
-      "span_km": 115.6,
+      "span_km": 115.5,
       "stathmoi": 6,
       "parasangs": 30,
       "refs": [
@@ -7591,17 +7703,17 @@
       "figures": 3,
       "km_per_parasang": 3.85,
       "parasang_flag": true,
-      "km_per_stathmos": 19.3
+      "km_per_stathmos": 19.2
      }
     ],
     "span": [
      48,
      50
     ],
-    "span_km": 115.6,
+    "span_km": 115.5,
     "km_per_parasang": 3.85,
     "parasang_flag": true,
-    "km_per_stathmos": 19.3
+    "km_per_stathmos": 19.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of River Teleboas is reconstructed (low confidence)",
@@ -7711,9 +7823,39 @@
       "in_window": true,
       "km_from_nearest_endpoint": 2.1,
       "km_from_our_point": 2.1
+     },
+     {
+      "source": "paradeisopoulos2013",
+      "what": "the palace of the first snow",
+      "identification": "the area of Hinis",
+      "stage": null,
+      "page": 657,
+      "in_window": true,
+      "km_from_nearest_endpoint": 38.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "paradeisopoulos2013",
+      "what": "the pass after Tiribazus' camp",
+      "identification": "20 km north of Hinis",
+      "stage": null,
+      "page": 658,
+      "in_window": false,
+      "km_from_nearest_endpoint": 50.5,
+      "km_from_our_point": null
+     },
+     {
+      "source": "paradeisopoulos2014",
+      "what": "the ford of the Murat",
+      "identification": "below the Sulukh bridge, north of Mus",
+      "stage": "teleboas_river",
+      "page": 228,
+      "in_window": true,
+      "km_from_nearest_endpoint": 13.1,
+      "km_from_our_point": 13.1
      }
     ],
-    "reconstruction_waypoints_used": 2,
+    "reconstruction_waypoints_used": 4,
     "path_km": 59.1,
     "detour": 1.07,
     "hours": 13.8,
@@ -7744,7 +7886,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -7761,7 +7903,7 @@
       "figures": 2,
       "km_per_parasang": 1.97,
       "parasang_flag": true,
-      "km_per_stathmos": 9.9
+      "km_per_stathmos": 9.8
      }
     ],
     "span": [
@@ -7771,7 +7913,7 @@
     "span_km": 59.1,
     "km_per_parasang": 1.97,
     "parasang_flag": true,
-    "km_per_stathmos": 9.9
+    "km_per_stathmos": 9.8
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of River Teleboas and Sources of the Euphrates is reconstructed (low confidence); 1.97 km a parasang over stages 50-51 disagrees with the text's 30 parasangs",
@@ -7888,21 +8030,21 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
        51,
        52
       ],
-      "span_km": 66.9,
+      "span_km": 67.0,
       "stathmoi": 3,
       "parasangs": 15,
       "refs": [
        "4.5.1"
       ],
       "figures": 1,
-      "km_per_parasang": 4.46,
+      "km_per_parasang": 4.47,
       "parasang_flag": true,
       "km_per_stathmos": 22.3
      }
@@ -7911,8 +8053,8 @@
      51,
      52
     ],
-    "span_km": 66.9,
-    "km_per_parasang": 4.46,
+    "span_km": 67.0,
+    "km_per_parasang": 4.47,
     "parasang_flag": true,
     "km_per_stathmos": 22.3
    },
@@ -7959,6 +8101,16 @@
     "constraints_applied": [],
     "constraints_dropped": [],
     "reconstruction_waypoints": [
+     {
+      "source": "ainsworth1844",
+      "what": "the underground villages",
+      "identification": "Khanus Kal'eh-si",
+      "stage": "armenian_villages",
+      "page": "177",
+      "in_window": false,
+      "km_from_nearest_endpoint": 70.6,
+      "km_from_our_point": 70.6
+     },
      {
       "source": "rennell1816",
       "what": "the underground villages",
@@ -8031,24 +8183,24 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        52,
        53
       ],
-      "span_km": 30.7,
+      "span_km": 30.6,
       "stathmoi": 1,
       "parasangs": null,
       "refs": [
        "4.5.5"
       ],
       "figures": 1,
-      "km_per_stathmos": 30.7
+      "km_per_stathmos": 30.6
      }
     ],
-    "km_per_stathmos": 30.7
+    "km_per_stathmos": 30.6
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Snowy plain near Erzurum and Underground villages near Erzurum is reconstructed (low confidence)",
@@ -8098,6 +8250,16 @@
     "constraints_applied": [],
     "constraints_dropped": [],
     "reconstruction_waypoints": [
+     {
+      "source": "ainsworth1844",
+      "what": "the underground villages",
+      "identification": "Khanus Kal'eh-si",
+      "stage": "armenian_villages",
+      "page": "177",
+      "in_window": false,
+      "km_from_nearest_endpoint": 67.3,
+      "km_from_our_point": 70.6
+     },
      {
       "source": "rennell1816",
       "what": "the underground villages",
@@ -8170,14 +8332,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        53,
        54
       ],
-      "span_km": 27.0,
+      "span_km": 27.1,
       "stathmoi": 10,
       "parasangs": 35,
       "refs": [
@@ -8334,6 +8496,16 @@
     "constraints_dropped": [],
     "reconstruction_waypoints": [
      {
+      "source": "ainsworth1844",
+      "what": "the Taochi",
+      "identification": "Taochir; the fort in Tzalka",
+      "stage": "taochi",
+      "page": "182",
+      "in_window": false,
+      "km_from_nearest_endpoint": 278.5,
+      "km_from_our_point": 251.3
+     },
+     {
       "source": "rennell1816",
       "what": "the Phasiani",
       "identification": "Passin (Pasinler)",
@@ -8372,6 +8544,16 @@
       "in_window": true,
       "km_from_nearest_endpoint": 62.1,
       "km_from_our_point": 22.9
+     },
+     {
+      "source": "paradeisopoulos2013",
+      "what": "the turn at Kagizman",
+      "identification": "Kagizman",
+      "stage": null,
+      "page": 662,
+      "in_window": false,
+      "km_from_nearest_endpoint": 132.6,
+      "km_from_our_point": null
      }
     ],
     "reconstruction_waypoints_used": 4,
@@ -8405,21 +8587,21 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.6,
+    "seconds": 2.4,
     "figures": [
      {
       "span": [
        54,
        55
       ],
-      "span_km": 11.3,
+      "span_km": 11.2,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "4.6.2"
       ],
       "figures": 1,
-      "km_per_parasang": 1.13,
+      "km_per_parasang": 1.12,
       "parasang_flag": true,
       "km_per_stathmos": 5.6
      },
@@ -8444,7 +8626,7 @@
        56,
        57
       ],
-      "span_km": 29.5,
+      "span_km": 29.6,
       "stathmoi": 7,
       "parasangs": 50,
       "refs": [
@@ -8466,8 +8648,8 @@
     "km_per_stathmos": 6.7
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.13 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.13 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs."
+   "why_uncertain": "the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.12 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.12 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs."
   },
   {
    "n": 46,
@@ -8646,21 +8828,21 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
        58,
        59
       ],
-      "span_km": 63.1,
+      "span_km": 63.2,
       "stathmoi": 4,
       "parasangs": 20,
       "refs": [
        "4.7.13"
       ],
       "figures": 1,
-      "km_per_parasang": 3.15,
+      "km_per_parasang": 3.16,
       "parasang_flag": true,
       "km_per_stathmos": 15.8
      },
@@ -8669,7 +8851,7 @@
        59,
        60
       ],
-      "span_km": 14.0,
+      "span_km": 13.9,
       "stathmoi": 4,
       "parasangs": 20,
       "refs": [
@@ -8708,16 +8890,28 @@
      40.26
     ],
     [
-     40.1021,
-     40.5021
+     40.2104,
+     40.3063
     ],
     [
-     40.0938,
-     40.5104
+     40.1771,
+     40.3813
+    ],
+    [
+     40.1729,
+     40.4063
+    ],
+    [
+     40.1563,
+     40.4396
+    ],
+    [
+     40.1021,
+     40.5188
     ],
     [
      40.1063,
-     40.5313
+     40.5271
     ],
     [
      40.1021,
@@ -8774,17 +8968,28 @@
       "in_window": false,
       "km_from_nearest_endpoint": 77.3,
       "km_from_our_point": null
+     },
+     {
+      "source": "paradeisopoulos2013",
+      "what": "Mount Theches",
+      "identification": "approximately 8 km north of present-day Hart (Aydintepe)",
+      "stage": "theches",
+      "page": 667,
+      "in_window": true,
+      "km_from_nearest_endpoint": 15.7,
+      "km_from_our_point": 15.7
      }
     ],
-    "reconstruction_waypoints_used": 0,
-    "path_km": 40.4,
-    "detour": 1.03,
-    "hours": 8.8,
+    "reconstruction_waypoints_used": 1,
+    "path_km": 40.1,
+    "detour": 1.02,
+    "hours": 8.5,
     "road_share": 0.0,
+    "reconstruction_share": 0.13,
     "runs": {
      "no_roads": {
-      "path_km": 40.4,
-      "hours": 8.8,
+      "path_km": 40.1,
+      "hours": 8.5,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -8792,42 +8997,42 @@
      "no_reconstructions": {
       "path_km": 40.4,
       "hours": 8.8,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "moved_max_km": 2.24,
+      "moved_mean_km": 1.0,
+      "moved": true
      },
      "neither": {
       "path_km": 40.4,
       "hours": 8.8,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "moved_max_km": 2.24,
+      "moved_mean_km": 1.0,
+      "moved": true
      }
     },
     "moved_by_roads": false,
-    "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "moved_by_reconstructions": true,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        60,
        61
       ],
-      "span_km": 40.4,
+      "span_km": 40.2,
       "stathmoi": 5,
       "parasangs": null,
       "refs": [
        "4.7.19"
       ],
       "figures": 1,
-      "km_per_stathmos": 8.1
+      "km_per_stathmos": 8.0
      }
     ],
-    "km_per_stathmos": 8.1
+    "km_per_stathmos": 8.0
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Gymnias and Mount Theches is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Gymnias and Mount Theches is reconstructed (low confidence)."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Gymnias and Mount Theches is reconstructed (low confidence)."
   },
   {
    "n": 48,
@@ -9020,9 +9225,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.6,
       "km_from_our_point": 0.6
+     },
+     {
+      "source": "paradeisopoulos2013",
+      "what": "Mount Theches",
+      "identification": "approximately 8 km north of present-day Hart (Aydintepe)",
+      "stage": "theches",
+      "page": 667,
+      "in_window": true,
+      "km_from_nearest_endpoint": 15.7,
+      "km_from_our_point": 15.7
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 7,
     "path_km": 62.8,
     "detour": 1.14,
     "hours": 12.8,
@@ -9053,7 +9268,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -9076,14 +9291,14 @@
        63,
        64
       ],
-      "span_km": 21.1,
+      "span_km": 21.0,
       "stathmoi": 2,
       "parasangs": 7,
       "refs": [
        "4.8.22"
       ],
       "figures": 1,
-      "km_per_parasang": 3.01,
+      "km_per_parasang": 3.0,
       "parasang_flag": true,
       "km_per_stathmos": 10.5
      }
@@ -9092,10 +9307,10 @@
      61,
      64
     ],
-    "span_km": 62.8,
+    "span_km": 62.7,
     "km_per_parasang": 3.69,
     "parasang_flag": true,
-    "km_per_stathmos": 12.6
+    "km_per_stathmos": 12.5
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Mount Theches is reconstructed (low confidence)",
@@ -9141,7 +9356,7 @@
      41.1062
     ],
     [
-     39.3271,
+     39.3354,
      41.0604
     ],
     [
@@ -9279,6 +9494,16 @@
       "km_from_our_point": 0.6
      },
      {
+      "source": "ainsworth1844",
+      "what": "Cerasus",
+      "identification": "the valley of the Kerasun Dereh-su",
+      "stage": "cerasus",
+      "page": "199",
+      "in_window": true,
+      "km_from_nearest_endpoint": 34.1,
+      "km_from_our_point": 79.3
+     },
+     {
       "source": "rennell1816",
       "what": "Trapezus",
       "identification": "Trebisonde (Trabzon)",
@@ -9319,45 +9544,45 @@
       "km_from_our_point": 1.0
      }
     ],
-    "reconstruction_waypoints_used": 5,
-    "path_km": 123.2,
+    "reconstruction_waypoints_used": 6,
+    "path_km": 123.3,
     "detour": 1.1,
-    "hours": 19.9,
+    "hours": 19.7,
     "road_share": 0.94,
-    "reconstruction_share": 0.08,
+    "reconstruction_share": 0.13,
     "runs": {
      "no_roads": {
       "path_km": 120.1,
-      "hours": 24.3,
+      "hours": 24.0,
       "moved_max_km": 5.22,
-      "moved_mean_km": 0.54,
+      "moved_mean_km": 0.52,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 123.2,
       "hours": 20.4,
       "moved_max_km": 0.46,
-      "moved_mean_km": 0.01,
+      "moved_mean_km": 0.02,
       "moved": false
      },
      "neither": {
       "path_km": 120.0,
       "hours": 24.9,
       "moved_max_km": 5.22,
-      "moved_mean_km": 0.55,
+      "moved_mean_km": 0.53,
       "moved": true
      }
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
        64,
        66
       ],
-      "span_km": 123.2,
+      "span_km": 123.4,
       "stathmoi": 3,
       "parasangs": null,
       "refs": [
@@ -9586,6 +9811,16 @@
       "km_from_our_point": 11.7
      },
      {
+      "source": "ainsworth1844",
+      "what": "Cerasus",
+      "identification": "the valley of the Kerasun Dereh-su",
+      "stage": "cerasus",
+      "page": "199",
+      "in_window": false,
+      "km_from_nearest_endpoint": 79.3,
+      "km_from_our_point": 79.3
+     },
+     {
       "source": "rennell1816",
       "what": "Cerasus",
       "identification": "Kirason (Giresun)",
@@ -9657,7 +9892,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -9678,7 +9913,7 @@
        68,
        69
       ],
-      "span_km": 3.6,
+      "span_km": 3.5,
       "stathmoi": 2,
       "parasangs": null,
       "refs": [
@@ -9839,24 +10074,24 @@
      749
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        69,
        70
       ],
-      "span_km": 283.2,
+      "span_km": 283.3,
       "stathmoi": 1,
       "parasangs": null,
       "refs": [
        "6.1.11"
       ],
       "figures": 1,
-      "km_per_stathmos": 283.2
+      "km_per_stathmos": 283.3
      }
     ],
-    "km_per_stathmos": 283.2
+    "km_per_stathmos": 283.3
    },
    "confidence": "attested",
    "attested_by": {
@@ -9934,7 +10169,7 @@
      260
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.1,
+    "seconds": 0.0,
     "figures": []
    },
    "confidence": "inferred",
@@ -10043,7 +10278,7 @@
      529
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -10336,7 +10571,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -10518,7 +10753,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -10700,7 +10935,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -10863,7 +11098,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11098,7 +11333,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "attested",
@@ -11257,7 +11492,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "inferred",
@@ -11323,7 +11558,7 @@
      525
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.2,
+    "seconds": 0.1,
     "figures": []
    },
    "confidence": "inferred",
@@ -11418,7 +11653,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "inferred",
@@ -11511,7 +11746,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -11618,7 +11853,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -11727,7 +11962,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -11818,7 +12053,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -11931,7 +12166,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12042,7 +12277,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12138,7 +12373,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -12237,7 +12472,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12317,7 +12552,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12401,7 +12636,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12489,7 +12724,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12795,7 +13030,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 3.3
+    "seconds": 2.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
@@ -12918,7 +13153,7 @@
      "from": 1.43,
      "to": 1.4
     },
-    "seconds": 0.1
+    "seconds": 0.0
    },
    "confidence": "inferred",
    "sentence": "The sea party went by sea: the shortest water path, by ship as the text says (5.4.1)."
@@ -13233,7 +13468,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6
+    "seconds": 0.4
    },
    "confidence": "attested",
    "attested_by": {
