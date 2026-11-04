@@ -993,3 +993,139 @@ the legs (a renumbering breaks `#leg-N` links from outside), the web fonts serve
 pages themselves instead of Google's, and a last pass at phone width and with the
 keyboard.
 
+
+### Wave 12: research for the first revision, in the cloud
+
+Planned 2026-11-04 with the owner, who asked what further research could improve and
+chose three tasks for the cloud, a fourth to follow if the first three show it is worth
+it, and GeoNames admitted as a third gazetteer (`docs/DECISIONS.md`; the extract is
+`data/raw/geonames_box.tsv.gz`, searched with `scripts/geonames_lookup.py`). Where the
+data is weakest: 40 of the 98 stages are `low`, 48 of the 74 legs `uncertain`, and the
+115 waypoints of `data/reconstructions.json` come from Rennell 1816, Ainsworth 1844 and
+Paradeisopoulos 2013–14 alone. None of this holds up the first version; what the tasks
+find is proposed to the owner and lands as a revision logged in `docs/CHANGES.md`.
+
+**Rules for E, F and G**, the side tasks' rules of Wave 10 with these changes:
+
+- Branch from `master`, one draft PR each, its description kept current; mark it ready
+  and comment "@tervio" with the task's name and "is ready to inspect" when done. Open no
+  browser tabs. Do **not** edit `docs/STATUS.md`, `docs/DECISIONS.md` or
+  `docs/CHANGES.md`: the record goes into the task's own document and the PR, and the
+  local session folds it in on merge.
+- E and F change nothing in `data/`, `scripts/`, `src/` or `dist/` except new files under
+  `data/raw/` (a source they cite must be readable there; its row for
+  `data/raw/README.md` goes into the task's document, not into that file). G is the one
+  task that edits data, as stated below.
+- Sources: only what can be read in `data/raw/` (or is added there, public domain or
+  openly licensed, with its licence stated), the text, and the three gazetteers:
+  Natural Earth and Pleiades through their GitHub mirrors (pleiades.stoa.org is refused
+  from the cloud; `raw.githubusercontent.com/isawnyu/pleiades-datasets/main/data/gis/places.csv`
+  and `names.csv` work) and GeoNames through the committed extract. Each coordinate by a
+  method `data/reconstructions.json` allows (`author`, `gazetteer`, `georeferenced`).
+  A GeoNames match is taken only where its province and its distance from the place the
+  author describes agree; Pleiades' known traps are listed at the end of the Wave 9
+  section of `docs/SOURCE_REVIEW.md`. The copyrighted reconstructions (Lendle, Manfredi,
+  Mitford, Brennan, the Landmark edition, Reade) stay uncited.
+- Every proposal says what stands now (the value, its source, the diagnostic that flags
+  it), what is proposed, the sources with page or passage, the confidence, and for a
+  coordinate or a figure what it would do to the line: run `scripts/infer_route.py` on a
+  scratch copy and report the affected legs' path length, parasang diagnostic and
+  confidence before and after, never committing that run (E and F). It ends with one
+  line for the owner: approve, decline, or needs a source.
+- Every source looked at gets a verdict line in the task's document in the form of
+  `docs/SOURCE_REVIEW.md` (chosen, second best, poor, dead end, with why), including the
+  ones that turned out empty, so nobody fetches them again.
+- Run the build twice with no diff; never hand-edit a generated file.
+
+- **E: the text checked against the Greek.** Every figure of the route model is Dakyns'
+  English, and Dakyns has already been caught without one (b4: the Greek's two stages
+  and fifteen parasangs from the Pyramus to Issus). Read the Perseus Greek
+  (`PerseusDL/canonical-greekLit`, `data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml`)
+  and Brownson's English (`...perseus-eng2.xml`) beside `data/anabasis_dakyns.json`, by
+  standard section. (1) Every stathmos, parasang, stadion, day and other count the Greek
+  gives on the march, from 1.2.5 to the end: list each with its section, the Greek
+  figure, Dakyns' and Brownson's, and whether `data/legs.json` (the `LEGS` table of
+  `scripts/seed_legs.py`) carries it and with what span; every place where Dakyns omits,
+  adds or alters a figure is a finding, with what recording it would change (a figure
+  is recorded today only in Dakyns' words: say what a rule admitting the Greek's figure
+  would take). (2) Every place name: the Greek form at each passage `data/places.json`
+  cites, and every passage where the Greek names a place Dakyns does not (or the reverse);
+  the forms that would serve `data/name_index.json` and the Pleiades matching.
+  (3) The ancient cross-checks, from public-domain or openly licensed texts: Arrian's
+  *Periplus Ponti Euxini* for the stadia between the Pontic stations (Trapezus, Cerasus,
+  Cotyora, the Thermodon, the Iris, the Halys, Sinope, Harmene, Heraclea, Calpe,
+  Byzantium) set against the distances between the dataset's points along the coast;
+  Diodorus 14.19–31 where his days or figures differ from Xenophon's; Plutarch,
+  *Artaxerxes* 7–8 (Cunaxa and its distance from Babylon); Strabo where he gives
+  distances on the route (Thapsacus, the Euphrates crossing, the Armenian rivers). Writes
+  `docs/GREEK_CHECK.md`: the method, the counts, the table of figures, the findings, the
+  proposals. Closing comment: "@tervio The Greek check is ready to inspect".
+
+- **F: sources for the questions that wait on one.** Each item is recorded where it was
+  found; read that first.
+  (1) b1′ of `docs/CORRECTIONS.md`, the costliest: the villages of Parysatis and Caenae
+  stand about 90 km south of where both commentators put them, so the four desert stages
+  to the Zapatas run at 10.5 km a parasang. Ainsworth (p. 117, a note in
+  `data/reconstructions.json`) puts the villages at "Tel Kunus" on Lynch's map of the
+  Tigris and "Tel Geloos" on Rich's. Find those maps in a public-domain scan (the Indian
+  Navy surveys of the Tigris by H. B. Lynch, F. Jones and their colleagues, 1840s–1850s;
+  C. J. Rich, *Narrative of a Residence in Koordistan*, 1836; archive.org, Wikimedia
+  Commons, the British Library's public-domain images), look the names up in GeoNames,
+  and where a single sheet is the source and no gazetteer has the spot, georeference it
+  as Wave 6 did the satrapy map (control points with residuals, the fit stated; the
+  coordinate method `georeferenced`). That one sheet is also the **pilot for H**: report
+  what it took (finding the scan, its resolution, the control points available, the fit,
+  the hours) so the owner can judge H. Then Caenae itself (Ainsworth's Senn) the same way.
+  (2) The Chalybes on the route (b2c), and whether the place should be split into the
+  Chalybes of Book IV and the Pontic Chalybes of 5.5.1.
+  (3) A finer coast for Perinthus and Selymbria (b5a): GSHHG at full resolution (LGPL),
+  whether the two points then lie on land; if the download is refused from the cloud,
+  say so and the local session does it.
+  (4) The Mardians (`docs/MISSING_PLACES.md`, C11), the Selinus at Ephesus (C16), Locris
+  (C27).
+  (5) The three large disagreements no proposal has taken up: Thapsacus (Pleiades 735 km
+  from the dataset's point), Gymnias (127 km), and Charmande (55 km up the Euphrates from
+  Hit, which Ainsworth p. 84 and Rennell p. 107 both identify as Charmande): what the
+  readable sources argue, a sourced `alternatives` entry for each where one can be had,
+  and whether the point itself should move.
+  Writes `docs/SOURCES_FOUND.md`. Closing comment: "@tervio The sources for the open
+  questions are ready to inspect".
+
+- **G: more travellers on the weakest stretches.** Read public-domain commentators and
+  travellers who discuss the route and are not yet cited, and add what they identify to
+  `data/reconstructions.json` by its rules. Candidates, none read yet: J. Macdonald
+  Kinneir, *Journey through Asia Minor, Armenia, and Koordistan* (1818), whose title
+  names the retreat of the Ten Thousand; F. R. Chesney, *The Expedition for the Survey of
+  the Rivers Euphrates and Tigris* (1850), for Book I and the desert; W. J. Hamilton,
+  *Researches in Asia Minor, Pontus, and Armenia* (1842), cited today only through
+  Ainsworth; H. F. Tozer, *Turkish Armenia and Eastern Asia Minor* (1881); H. F. B.
+  Lynch, *Armenia: Travels and Studies* (1901); K. Koch, *Der Zug der Zehntausend* (1850),
+  whose download failed in Wave 8; G. Grote's notes on the route in his *History of
+  Greece*. First a verdict on each (what it covers, whether a readable OCR text is
+  reachable), recorded in `docs/SOURCE_REVIEW.md` under a new dated section; then the
+  identifications, in this order of need: the 40 `low` stages (Armenia, the desert and
+  Babylonia, the Pontic and Thracian stages), then the `medium` ones. Each source read
+  goes into `data/raw/` (its row in `data/raw/README.md`) and `sources[]`; each
+  identification a waypoint with page and coordinate method, or a note with why not.
+  Then re-run `scripts/infer_route.py` once and report, per leg, what the new waypoints
+  moved (path length, parasang diagnostic, confidence, the with-and-without movement the
+  file records). G may edit `data/reconstructions.json`, `data/raw/`, `data/route.json`
+  by the script, `data/release.json` (a credit per new source), `dist/` by the build,
+  `docs/SOURCE_REVIEW.md` and the reconstructions section of `docs/SOURCES.md`; nothing
+  else in `data/`, and no coordinate of `data/places.json`: a traveller who argues
+  against a point is a diagnostic and a proposal, as always. Writes
+  `docs/TRAVELLERS.md`: the sources with their verdicts, the counts (waypoints and notes
+  added per source and per stage, stages that gained a first waypoint), the line's
+  changes, and the proposals. Closing comment: "@tervio The travellers are ready to
+  inspect".
+
+- **H: the public-domain maps of the march, georeferenced.** To be specified once F's
+  pilot and G's verdicts are in: Kiepert's maps of the march (in Anthon 1848 and Crosby
+  1875), Rennell's and Ainsworth's own maps, and whichever survey sheets F and G found
+  useful; for coordinates of the villages no gazetteer has (the `georeferenced` method)
+  and, if the owner wants it, each author's route as a comparison layer.
+
+E and F start at once (they write only their documents and new raw files). G starts
+after the local session has turned the Wave 9 notes that GeoNames can now coordinate into
+waypoints and re-run the line, since both edit `data/reconstructions.json` and
+`data/route.json`.

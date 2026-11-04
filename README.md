@@ -36,6 +36,8 @@ scripts/build_provenance.py dist/provenance.html     the provenance page
 scripts/build_svg.py        dist/anabasis_map.svg    the static map, CSS only, no script
 scripts/fetch_text.py       parses the Gutenberg file into data/anabasis_dakyns.json (offline; --download to refetch)
 scripts/fetch_pleiades.py   matches places to Pleiades and seeds data/provenance.json (network)
+scripts/fetch_geonames.py   cuts the GeoNames country dumps to the map box: data/raw/geonames_box.tsv.gz (network)
+scripts/geonames_lookup.py  looks a name up in that extract, for coordinating a commentator's identification (offline)
 scripts/fetch_regions.py    georeferences the two Commons region maps and writes the sourced polygons of data/areas.json (network)
 scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth and HydroRIVERS (network)
@@ -97,7 +99,7 @@ build, so a re-run touches `relief.jpg` and two sizes in `terrain.json` without 
 the picture. Re-run a script to change its result; otherwise leave the committed files.
 
 Network: `fetch_geo.py`, `fetch_regions.py`, `fetch_terrain.py` (the Natural Earth land
-polygons) and `fetch_pleiades.py` reach GitHub mirrors; every other script reads
+polygons) and `fetch_pleiades.py` reach GitHub mirrors, `fetch_geonames.py` download.geonames.org; every other script reads
 `data/raw/`. The sources a session may need to read are committed there too.
 
 Dropbox: the folder, `.git/` and the git-ignored `refs/` included, syncs between

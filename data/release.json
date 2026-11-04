@@ -16,6 +16,7 @@
     {"what": "The text", "who": "Xenophon, Anabasis, translated by H. G. Dakyns; Project Gutenberg eBook #1170", "licence": "public domain", "url": "https://www.gutenberg.org/ebooks/1170"},
     {"what": "Where each section begins", "who": "C. L. Brownson's Loeb translation, Perseus Digital Library (canonical-greekLit), consulted", "licence": "CC BY-SA 4.0", "url": "https://github.com/PerseusDL/canonical-greekLit"},
     {"what": "Gazetteer", "who": "Pleiades, the Pleiades contributors, the Ancient World Mapping Center and the Institute for the Study of the Ancient World", "licence": "CC BY 3.0", "url": "https://pleiades.stoa.org/"},
+    {"what": "Modern villages, hills and ruins the commentators name", "who": "GeoNames (geonames.org), an extract of the country dumps", "licence": "CC BY 4.0", "url": "https://www.geonames.org/"},
     {"what": "Basemap and modern towns", "who": "Natural Earth 5.1.2", "licence": "public domain", "url": "https://www.naturalearthdata.com/"},
     {"what": "Relief", "who": "ETOPO 2022 Global Relief Model, NOAA National Centers for Environmental Information", "licence": "public domain", "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"},
     {"what": "Rivers", "who": "HydroRIVERS v1.0, B. Lehner and G. Grill (2013), Hydrological Processes 27(15)", "licence": "HydroSHEDS licence, with attribution", "url": "https://www.hydrosheds.org/products/hydrorivers"},

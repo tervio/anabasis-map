@@ -304,9 +304,12 @@ a river he names, Ainsworth's table of observed positions, p. 237); **Natural Ea
 populated places** (v5.1.2, the GitHub mirror, public domain) for modern towns;
 **Pleiades** (the `places.csv` of the isawnyu/pleiades-datasets mirror, CC BY) for
 ancient sites and the modern places their records name; and three confluences read off
-**HydroRIVERS**. Where none of these reaches a place the author names (Hınıs, Pasinler,
-Kağızman, Aydıntepe, Sandıklı and the like), the identification is a note with the
-reason, never a guessed coordinate. Lendle, Manfredi, Mitford, Brennan, the Landmark
+**HydroRIVERS**. Where none of these reached a place the author names (Hınıs, Pasinler,
+Kağızman, Aydıntepe, Sandıklı and the like), the identification was a note with the
+reason, never a guessed coordinate. On 2026-11-04 the owner admitted a third gazetteer
+for those villages: **GeoNames** (geonames.org, CC BY 4.0), an extract of its country
+dumps for the map box committed as `data/raw/geonames_box.tsv.gz`
+(`scripts/fetch_geonames.py`), cited in a waypoint by its geonameid. Lendle, Manfredi, Mitford, Brennan, the Landmark
 edition and Reade remain uncited: in copyright and unreachable from the session.
 
 **Xenophon's text**, through `data/legs.json`: every stage and parasang figure

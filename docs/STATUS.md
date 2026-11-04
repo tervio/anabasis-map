@@ -955,6 +955,12 @@ Wave 11, the first web version (`docs/RELEASE.md`): steps 2 to 5 prepared; waiti
 the owner's review of the four pages (step 1), and on the go before the repository is
 made public, Pages switched on and v1.0 tagged.
 
+Wave 12, research for the first revision (`docs/ROADMAP.md`), from 2026-11-04: GeoNames
+admitted as the third gazetteer (the extract committed, the rules updated); cloud side
+tasks E (the Greek check) and F (sources for the open questions) launched; locally, the
+Wave 9 notes GeoNames can coordinate turned into waypoints; then G (more travellers) in
+the cloud; H (georeferenced maps) to be decided on F's pilot and G's verdicts.
+
 ## To do (not blockers)
 
 - A question for the owner from the side findings: Charmande stands about 55 km up the

@@ -109,8 +109,10 @@ coordinate can be had. Cite only what can be read from `data/raw/`, with the pag
 author's identification is a fact to cite, an author's drawn line on a copyrighted map
 is never traced, a recollection without a page is a note marked unverified, never a
 waypoint. A coordinate comes from the author's own figures, from a name looked up in
-Natural Earth populated places or Pleiades, or from a georeferenced public-domain map,
-and the waypoint says which. The build validates the file.
+Natural Earth populated places, Pleiades or GeoNames (the committed extract
+`data/raw/geonames_box.tsv.gz`, written by `scripts/fetch_geonames.py`, searched with
+`scripts/geonames_lookup.py`; admitted by the owner on 2026-11-04 for the villages the
+other two lack), or from a georeferenced public-domain map, and the waypoint says which. The build validates the file.
 
 **`data/episodes.json` is curated by hand and never seeded.** The episodes of the story,
 each numbered by its book (`II.3`, a number kept once given), cited, and placed at a

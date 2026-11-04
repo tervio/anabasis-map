@@ -920,6 +920,18 @@ of Thrace (b5e) is left. One run of `infer_route.py` on all of it: 74 legs, 13 a
 the sea (Perinthus, Selymbria, Salmydessus). The episodes measured along the redrawn legs
 (37, 39, 40) were re-measured by the rule each note states.
 
+**GeoNames is the third gazetteer** (the owner, 2026-11-04). Wave 9 coordinated the
+commentators' identifications from Natural Earth populated places and Pleiades only, so
+the villages neither has (Hınıs, Pasinler, Aydıntepe, Tel Kunus and some thirty more)
+stayed notes in `data/reconstructions.json`. GeoNames (CC BY 4.0) has them: its country
+dumps, cut to the map box and to the feature codes a commentator locates a stage by, are
+committed as `data/raw/geonames_box.tsv.gz` so that a lookup needs no network, and a
+waypoint coordinated from it says `gazetteer` and the geonameid. The rule against a
+wrong match is the one Wave 10 learnt from Pleiades' traps: a name is taken only where
+the record's province and its distance from the place the author describes agree with
+him, and a name that recurs nearby without a way to choose stays a note. The credit is on
+the index page; OpenStreetMap stays out, since its ODbL would bind the file.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are

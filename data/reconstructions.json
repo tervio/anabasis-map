@@ -3,10 +3,10 @@
     "title": "What researchers have argued about the places the army passed: cited waypoints, used as attractors by the inference",
     "compiled": "2026-10-01",
     "edited_by": "hand, from the sources listed, each of which can be read from data/raw/; never seeded over",
-    "rule": "a waypoint is an author's identification that can be given a coordinate from the author's own figures (coord_method author), a modern or ancient name looked up in Natural Earth populated places or Pleiades (gazetteer), or a public-domain map georeferenced as in Wave 6 (georeferenced); an identification without a coordinate is a note; an author's drawn line on a copyrighted map is never traced; a recollection without a page is never a waypoint. In the inference a waypoint attracts and never forces: the text constrains, the scholars attract, the terrain decides",
+    "rule": "a waypoint is an author's identification that can be given a coordinate from the author's own figures (coord_method author), a modern or ancient name looked up in Natural Earth populated places, Pleiades or GeoNames (gazetteer; GeoNames admitted by the owner on 2026-11-04), or a public-domain map georeferenced as in Wave 6 (georeferenced); an identification without a coordinate is a note; an author's drawn line on a copyrighted map is never traced; a recollection without a page is never a waypoint. In the inference a waypoint attracts and never forces: the text constrains, the scholars attract, the terrain decides",
     "coord_methods": {
       "author": "the author's own figures: a coordinate, or a distance and direction from a named place, or a point on a river he names",
-      "gazetteer": "a name the author gives looked up in Natural Earth 10m populated places (v5.1.2) or Pleiades (representative point), or a confluence read off HydroRIVERS",
+      "gazetteer": "a name the author gives looked up in Natural Earth 10m populated places (v5.1.2), Pleiades (representative point) or GeoNames (the extract data/raw/geonames_box.tsv.gz, by geonameid), or a confluence read off HydroRIVERS",
       "georeferenced": "a public-domain map georeferenced with its residuals (none yet)"
     },
     "pages": "a page like '22-28' means the OCR lost the running head between those pages and the passage lies within the range",
