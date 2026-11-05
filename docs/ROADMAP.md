@@ -1119,13 +1119,63 @@ find is proposed to the owner and lands as a revision logged in `docs/CHANGES.md
   changes, and the proposals. Closing comment: "@tervio The travellers are ready to
   inspect".
 
-- **H: the public-domain maps of the march, georeferenced.** To be specified once F's
-  pilot and G's verdicts are in: Kiepert's maps of the march (in Anthon 1848 and Crosby
-  1875), Rennell's and Ainsworth's own maps, and whichever survey sheets F and G found
-  useful; for coordinates of the villages no gazetteer has (the `georeferenced` method)
-  and, if the owner wants it, each author's route as a comparison layer.
+- **H: the public-domain maps of the march, georeferenced.** Not run (decided
+  2026-11-05, after E, F and G). Every host of the scans (archive.org, Commons, the
+  British Library, HathiTrust) refuses the cloud, and the Gutenberg mirror carries no
+  plates; its main target, Rich's "Tel Geloos" for the villages of Parysatis, is answered
+  by Rich's own narrative (1836, vol. II, pp. 136–140: a mound near Qayyarah, above Assur
+  and the Lesser Zab, so not Ainsworth's villages 18–20 miles below Senn); and the
+  waypoints added in Wave 12 moved no leg by more than 6.6 km. Kiepert's, Rennell's and
+  Ainsworth's routes as a comparison layer would be a feature, to weigh after the first
+  version's feedback.
+
+- **I: the Gutenberg text collated with the printed Dakyns.** Run instead of H. The
+  owner's rule is that the Gutenberg transcription's quirks do not show in the outputs,
+  and the transcription has dropped words where the eye skipped between two like
+  phrases: three are restored already in `ERRATA` of `scripts/fetch_text.py` (the
+  Pyramus clause of 1.4.1, p. 91; Aristeas the Chian in IV.6, p. 199; "to go the round
+  of Hellas", 7.1.33, p. 279), and a rough word diff suggests about a dozen more. The
+  printed edition is committed: `data/raw/dakyns_1890_vol1_ocr.txt.gz`, the OCR of the
+  Cornell scan of *The Works of Xenophon*, vol. I (Macmillan 1890), Hellenica I–II
+  first, then the Anabasis (from line 10,348); read it with `zcat`. Its running
+  heads ("90 ANABASIS—BK. I." and the like) give the page; the side dates in braces,
+  the footnotes at the foot of each page and the OCR's noise are interleaved with the
+  text. E's G10 (the six altered counts) is already settled: all six are in the print
+  as in Gutenberg, Dakyns' own.
+  (1) Collate the whole Anabasis, every book, the preambles and Dakyns' footnotes,
+  against the parser's text (`data/anabasis_dakyns.json`, which has the existing
+  `ERRATA` applied): normalise both (whitespace, end-of-line hyphenation, "--" against
+  the dash, quotation marks, ligatures), strip the running heads, page numbers and side
+  dates, align the word sequences chapter by chapter (`difflib` on tokens serves), and
+  classify every difference: (a) words the print has and Gutenberg lacks; (b) a word
+  Gutenberg misreads where the print is legible; (c) words Gutenberg has and the print
+  lacks; (d) spelling or punctuation conventions that change no sense; (e) OCR noise.
+  (2) Every (a) and (b) the print shows clearly goes into `ERRATA`, as the three above:
+  the file's words as they stand on **one line** of `data/raw/pg1170.txt` (the parser
+  applies each to a single raw line and fails unless it occurs exactly once), the words
+  read, and a comment with the section and the print's page. Dakyns' own wording,
+  spellings and inconsistencies stay; where the OCR is too garbled to read the print's
+  words with confidence, the difference is listed and not applied. Report every (c), and
+  no more than a count and a few examples of (d) and (e). (3) The footnote marker "(3)"
+  after Cleanor in II.5, whose note the Gutenberg file lost: if the print has the note,
+  restore it by a small table in the parser (its text, the chapter and the number) and
+  say so in the docstring; if not, say that. (4) Then re-run `scripts/fetch_text.py` and
+  the build twice. If an erratum changes words that a `find` phrase of
+  `scripts/seed_legs.py`, a mention's cited passage or an episode depends on, or brings a
+  place name into the text, the build or `docs/NAME_REPORT.md` will show it: a new name
+  goes into the tables of `scripts/seed_name_index.py` by its rules and that script is
+  re-run; an erratum that would break a `find` phrase is left out and listed for the
+  local session. May edit `scripts/fetch_text.py`, `scripts/seed_name_index.py` (its
+  tables), `data/anabasis_dakyns.json` and `data/name_index.json` by those scripts, and
+  `dist/` and `docs/NAME_REPORT.md` by the build; nothing else in `data/` or `scripts/`.
+  The rules for E, F and G above hold otherwise. Writes `docs/COLLATION.md`: the method,
+  the counts by class, a table of every (a), (b) and (c) with its section, page, the two
+  readings and the verdict (applied, or why not), the errata added, the footnote
+  finding, verdict lines for every source looked at, the blockers. Closing comment:
+  "@tervio The collation is ready to inspect".
 
 E and F start at once (they write only their documents and new raw files). G starts
 after the local session has turned the Wave 9 notes that GeoNames can now coordinate into
 waypoints and re-run the line, since both edit `data/reconstructions.json` and
-`data/route.json`.
+`data/route.json`. E, F and G were merged on 2026-11-05 (PRs #11–#13); I starts from the
+master that has them and the three errata.
