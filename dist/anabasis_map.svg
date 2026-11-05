@@ -841,13 +841,14 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="96" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#pyramus_river"><text x="10" y="15" class="name">River Pyramus</text></a>
 <text x="10" y="32" class="dim">river · Ceyhan, Turkiye</text>
 <text x="10" y="45" class="dim">36.950, 35.630 · approximate</text>
 <a href="anabasis.html#1.4.1"><text x="10" y="58" class="k">I · The army passed here · 1.4.1</text></a>
-<text x="10" y="71">A stade wide, one stage of five parasangs from</text>
-<text x="10" y="84">the Psarus.</text>
+<text x="10" y="71">About two hundred yards (a stade) broad; one</text>
+<text x="10" y="84">stage of five parasangs from the Psarus, and</text>
+<text x="10" y="97">two of fifteen on to Issi.</text>
 </g>
 </g>
 <g id="issus" class="mk on" transform="translate(688.0,463.6)" tabindex="0">

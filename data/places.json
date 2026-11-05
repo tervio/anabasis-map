@@ -533,11 +533,10 @@
         {
           "kind": "route",
           "book": 1,
-          "detail": "A stade wide, one stage of five parasangs from the Psarus.",
+          "detail": "About two hundred yards (a stade) broad; one stage of five parasangs from the Psarus, and two of fifteen on to Issi.",
           "refs": [
             "1.4.1"
-          ],
-          "ref_note": "The Gutenberg text of Dakyns runs straight from the Psarus to Issi and does not name the Pyramus (Greek 1.4.1); the Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has the five parasangs to the Pyramus and two stages of fifteen on to Issus."
+          ]
         }
       ]
     },

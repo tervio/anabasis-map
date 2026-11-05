@@ -4,8 +4,8 @@ Written by `scripts/build.py` on every build. It lists the capitalised words in 
 
 ## Summary
 
-- Occurrences of place names linked to the map: 952, across 186 places and 265 surface forms.
-- Named places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, kings_ditch, pyramus_river, selinus_scillus.
+- Occurrences of place names linked to the map: 955, across 187 places and 266 surface forms.
+- Named places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, kings_ditch, selinus_scillus.
 - Context objects (never named, never linked): gambrium, larisa_thessaly, marathon, plataea, salamis, taurus, zacynthus.
 - Ambiguous forms left unlinked: 0 occurrences.
 - Capitalised words set aside as not places (`ignore`): 188.
@@ -24,7 +24,7 @@ Words that may name a place but are not linked, with the reason the question is 
 | Euodean | 1 | 7.4.18 | the ethnic of 'Hieronymus, an Euodean'; Dakyns' note says Euodea may be a town or district of Elis, or the text corrupt, so nothing can be mapped until the reading is settled |
 | Europe | 1 | 7.1.19c | the European shore over against Asia; follows the Asia question: a form of Asia if it is added, ignored if not |
 | Greek | 6 | 1.3.1, 1.8.1, 1.9.28b | Dakyns' English for the Hellenes, and for their language; follows the Hellas question: a form of Hellas if it is added, ignored if not |
-| Hellas | 47 | 1.2.1c, 1.3.1, 1.4.3c | Greece as a whole, the army's home and goal, named throughout; the dataset maps Greek cities and regions but no country-scale Hellas, and whether a broad label belongs on the map is the owner's call (one occurrence is a woman's name, the wife of Gongylus) |
+| Hellas | 48 | 1.2.1c, 1.3.1, 1.4.3c | Greece as a whole, the army's home and goal, named throughout; the dataset maps Greek cities and regions but no country-scale Hellas, and whether a broad label belongs on the map is the owner's call (one occurrence is a woman's name, the wife of Gongylus) |
 | Hellene | 14 | 1.8.16b, 1.9.5c, 2.1.4c | follows the Hellas question: a form of Hellas if it is added, ignored if not |
 | Hellenes | 210 | 1.1.1, 1.1.9, 1.2.1c | the army's own name for itself; follows the Hellas question: a form of Hellas if it is added, ignored if not |
 | Hellenic | 43 | 1.1.1b, 1.2.1, 1.3.1 | follows the Hellas question: a form of Hellas if it is added, ignored if not |

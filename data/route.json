@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-11-04T17:31:29Z",
-  "seconds": 112,
+  "run": "2026-11-05T15:29:40Z",
+  "seconds": 47,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -102,7 +102,7 @@
   },
   "stages_rule": "stages[] has one marker per stage: a point stage its coordinate; a region stage the midpoint of the path's run inside its extent after the previous marker (the entry point when the run is the whole leg), a vertex of its leg's points; an excursion the point of the line nearest its label; an unknown extent midway between its neighbours; km_from_previous along the drawn line",
   "versions": {
-   "python": "3.13.18",
+   "python": "3.12.3",
    "numpy": "2.5.3",
    "scipy": "1.18.1",
    "tifffile": "2026.9.20",
@@ -144,9 +144,9 @@
    "waypoints_considered": 238,
    "waypoints_in_a_window": 193,
    "legs_with_a_waypoint_in_window": 55,
-   "parasang_figures": 39,
-   "parasang_figures_flagged": 27,
-   "legs_with_a_flag": 23,
+   "parasang_figures": 40,
+   "parasang_figures_flagged": 28,
+   "legs_with_a_flag": 24,
    "unroutable": [],
    "endpoints_snapped_km": {
     "perinthus": 0.93,
@@ -1603,7 +1603,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -1766,7 +1766,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -1949,7 +1949,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -2113,7 +2113,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2248,7 +2248,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2415,7 +2415,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2590,7 +2590,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -2751,7 +2751,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -2960,7 +2960,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -3267,7 +3267,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 5.0,
+    "seconds": 1.7,
     "figures": [
      {
       "span": [
@@ -3489,7 +3489,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -3617,7 +3617,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -3745,7 +3745,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -3893,7 +3893,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -3984,8 +3984,8 @@
    ],
    "diagnostics": {
     "chord_km": 51.5,
-    "stathmoi": null,
-    "parasangs": null,
+    "stathmoi": 2,
+    "parasangs": 15,
     "window_cells": [
      299,
      150
@@ -4067,8 +4067,33 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
-    "figures": []
+    "seconds": 0.3,
+    "figures": [
+     {
+      "span": [
+       18,
+       19
+      ],
+      "span_km": 55.5,
+      "stathmoi": 2,
+      "parasangs": 15,
+      "refs": [
+       "1.4.1"
+      ],
+      "figures": 1,
+      "km_per_parasang": 3.7,
+      "parasang_flag": true,
+      "km_per_stathmos": 27.7
+     }
+    ],
+    "span": [
+     18,
+     19
+    ],
+    "span_km": 55.5,
+    "km_per_parasang": 3.7,
+    "parasang_flag": true,
+    "km_per_stathmos": 27.7
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -4198,7 +4223,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -4360,7 +4385,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -4577,7 +4602,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -4734,7 +4759,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -4943,7 +4968,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -5171,7 +5196,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.6,
+    "seconds": 1.3,
     "figures": [
      {
       "span": [
@@ -5417,7 +5442,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 4.5,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -5700,7 +5725,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 14.9,
+    "seconds": 6.7,
     "figures": [
      {
       "span": [
@@ -5886,7 +5911,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 4.5,
+    "seconds": 2.0,
     "figures": [
      {
       "span": [
@@ -6032,7 +6057,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 1.0,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -6141,7 +6166,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -6237,7 +6262,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -6360,7 +6385,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6480,7 +6505,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -6617,7 +6642,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -6735,7 +6760,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -6866,7 +6891,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7017,7 +7042,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 4.4,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -7168,7 +7193,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -7331,7 +7356,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -7706,7 +7731,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 7.7,
+    "seconds": 2.4,
     "figures": [
      {
       "span": [
@@ -8031,7 +8056,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -8250,7 +8275,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -8394,7 +8419,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -8547,7 +8572,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -8696,7 +8721,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -8951,7 +8976,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 6.5,
+    "seconds": 2.4,
     "figures": [
      {
       "span": [
@@ -9202,7 +9227,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.4,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -9395,7 +9420,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -9682,7 +9707,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -10029,7 +10054,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.6,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -10356,7 +10381,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -10538,7 +10563,7 @@
      749
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 1.7,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -10633,7 +10658,7 @@
      260
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.1,
+    "seconds": 0.0,
     "figures": []
    },
    "confidence": "inferred",
@@ -10742,7 +10767,7 @@
      529
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.9,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -10805,7 +10830,7 @@
      260
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.1,
+    "seconds": 0.0,
     "figures": []
    },
    "confidence": "inferred",
@@ -11035,7 +11060,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 1.0,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11237,7 +11262,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -11419,7 +11444,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11582,7 +11607,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -11817,7 +11842,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.8,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "attested",
@@ -11976,7 +12001,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "inferred",
@@ -12042,7 +12067,7 @@
      525
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.5,
+    "seconds": 0.1,
     "figures": []
    },
    "confidence": "inferred",
@@ -12137,7 +12162,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "inferred",
@@ -12230,7 +12255,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -12337,7 +12362,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -12446,7 +12471,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -12537,7 +12562,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -12650,7 +12675,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12761,7 +12786,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.8,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12857,7 +12882,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "attested",
@@ -12956,7 +12981,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13036,7 +13061,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.7,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13120,7 +13145,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13208,7 +13233,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13524,7 +13549,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 8.3
+    "seconds": 2.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
@@ -13647,7 +13672,7 @@
      "from": 1.43,
      "to": 1.4
     },
-    "seconds": 0.1
+    "seconds": 0.0
    },
    "confidence": "inferred",
    "sentence": "The sea party went by sea: the shortest water path, by ship as the text says (5.4.1)."
@@ -13962,7 +13987,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.9
+    "seconds": 0.4
    },
    "confidence": "attested",
    "attested_by": {

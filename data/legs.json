@@ -2,7 +2,7 @@
   "meta": {
     "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
     "seeded_by": "scripts/seed_legs.py",
-    "seeded": "2026-10-21",
+    "seeded": "2026-11-05",
     "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
     "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
     "modes": {
@@ -48,11 +48,11 @@
         "polygon": 2
       },
       "excursions": 1,
-      "figures": 58,
-      "with_stathmoi": 45,
-      "with_parasangs": 33,
-      "stathmoi_total": 198,
-      "parasangs_total": 808,
+      "figures": 59,
+      "with_stathmoi": 46,
+      "with_parasangs": 34,
+      "stathmoi_total": 200,
+      "parasangs_total": 823,
       "modes": {
         "march": 68,
         "sail": 6
@@ -642,7 +642,7 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "two stages, ten parasangs, to the Psarus, two hundred feet broad",
+          "text": "two stages, ten parasangs, to the Psarus, three plethra broad (Dakyns: two hundred feet)",
           "ref": "1.4.1"
         }
       ],
@@ -665,7 +665,7 @@
           "stathmoi": 1,
           "parasangs": 5,
           "ref": "1.4.1",
-          "read": "and from the Psarus he marched a single stage--five parasangs--to Issi",
+          "read": "and from the Psarus he marched a single stage--five parasangs--to the river Pyramus",
           "span": [
             17,
             18
@@ -678,14 +678,14 @@
       "halt_days": 0,
       "clues": [
         {
-          "text": "one stage, five parasangs, from the Psarus; Dakyns' text runs on to Issi without naming the Pyramus",
+          "text": "one stage, five parasangs, from the Psarus to the Pyramus, about two hundred yards broad",
           "ref": "1.4.1"
         }
       ],
       "constraints": [],
       "attested": null,
       "notes": [
-        "Dakyns omits the Pyramus (the dataset's mention says so). The Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has one stage of five parasangs from the Sarus to the Pyramus and two of fifteen from the Pyramus to Issus, so Dakyns' single stage of five parasangs from the Psarus is this one, the eye having skipped to Issi: the figure is put here (the owner's answer to b4 of docs/CORRECTIONS.md, option A). The Greek's two stages to Issus are not recorded as a figure, every figure being Dakyns' own words."
+        "The Gutenberg file drops the words from 'the river Pyramus' to 'fifteen parasangs' (the eye skipped from one 'five parasangs--to' to the next); the printed edition (Macmillan 1890, vol. I, p. 91) has them, and they are restored by the ERRATA of scripts/fetch_text.py (the owner's rule that Gutenberg quirks do not show). The Greek, Rennell (p. 48) and Ainsworth (pp. 52-53) agree: one stage of five parasangs from the Psarus (Sarus) to the Pyramus, two of fifteen on to Issus. The figure stands where the owner's answer to b4 of docs/CORRECTIONS.md (option A) put it."
       ]
     },
     {
@@ -696,23 +696,34 @@
       "to_seq": 19,
       "mode": "march",
       "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
+      "stathmoi": 2,
+      "parasangs": 15,
+      "figures": [
+        {
+          "stathmoi": 2,
+          "parasangs": 15,
+          "ref": "1.4.1",
+          "read": "and from the Pyramus two stages--fifteen parasangs--to Issi",
+          "span": [
+            18,
+            19
+          ]
+        }
+      ],
       "refs": [
         "1.4.1"
       ],
       "halt_days": 3,
       "clues": [
         {
-          "text": "Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins",
+          "text": "two stages, fifteen parasangs, from the Pyramus to Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins",
           "ref": "1.4.1"
         }
       ],
       "constraints": [],
       "attested": null,
       "notes": [
-        "The text gives no figure for this stage (see the Pyramus); the Greek's two stages and fifteen parasangs are not Dakyns' and are not recorded."
+        "The figure is Dakyns' own: the printed edition (1890, vol. I, p. 91) has it, and the Gutenberg file had dropped it with the Pyramus (see there; b4 of docs/CORRECTIONS.md)."
       ],
       "halt_ref": "1.4.1"
     },
@@ -3061,7 +3072,7 @@
           "method": "gazetteer",
           "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"
         },
-        "note": "The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 pp. 260-265 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios."
+        "note": "The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios."
       }
     },
     {

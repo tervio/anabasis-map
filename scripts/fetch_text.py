@@ -39,8 +39,9 @@ What the parser sees in the Gutenberg file:
   * Text in braces is the Gutenberg preparer's transliteration of Greek words; the
     text page prints it in italics, without the braces.
   * `ERRATA` corrects the Gutenberg transcription's evident slips (a misspelt word or
-    name that Dakyns spells right elsewhere), each a phrase that must occur exactly
-    once in the file. Dakyns' own spellings and inconsistencies are kept.
+    name that Dakyns spells right elsewhere, or words the transcription dropped, which
+    the printed edition of 1890 has), each a phrase that must occur exactly once in the
+    file. Dakyns' own spellings and inconsistencies are kept.
 
     python3 scripts/fetch_text.py               # parse the committed raw file
     python3 scripts/fetch_text.py --download    # fetch the raw file first, then parse
@@ -109,6 +110,17 @@ ERRATA = [
     ("mysef", "myself"),
     ("proxmity", "proximity"),
     ("men of Thapascus", "men of Thapsacus"),
+    # Words the transcription dropped, restored from the printed edition: Dakyns, The
+    # Works of Xenophon, vol. I (Macmillan 1890), data/raw/dakyns_1890_vol1_ocr.txt.gz.
+    # Each is an eye-skip between two like phrases; the page is the print's.
+    ("five parasangs--to Issi, the last city",           # 1.4.1, p. 91
+     "five parasangs--to the river Pyramus, which is about two hundred yards broad, "
+     "and from the Pyramus two stages--fifteen parasangs--to Issi, the last city"),
+    ("with some heavy infantry, and Nicomachus the Oetean",   # IV.6 (4.6.20), p. 199
+     "with some heavy infantry, and Aristeas the Chian with some light troops, "
+     "and Nicomachus the Oetean"),
+    ("made it his business to see if any city",           # 7.1.33, p. 279
+     "made it his business to go the round of Hellas to see if any city"),
 ]
 
 # Where each section begins whose number the Gutenberg file prints on a line that
@@ -604,7 +616,8 @@ def main():
                 + "; ".join(dropped) + ".",
                 "Words in braces are the Gutenberg preparer's transliterations of Greek.",
                 f"The Gutenberg transcription's evident slips are corrected ({len(ERRATA)}, "
-                "`ERRATA` in scripts/fetch_text.py); Dakyns' own spellings are kept.",
+                "`ERRATA` in scripts/fetch_text.py), the words it dropped restored from "
+                "the printed edition (Macmillan 1890); Dakyns' own spellings are kept.",
                 "Books II-VII open with Dakyns' recap of the story so far, kept as `preamble`.",
             ],
             "counts": counts(books),

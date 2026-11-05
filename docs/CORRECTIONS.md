@@ -21,6 +21,16 @@ b2b, b3, b5b, b5c, b5d as sourced moves, each old position kept in its provenanc
 Declined: a4, a6, b5e. The leg and stage numbers below are those of 2026-10-16; since
 Ophrynium became a stage, every leg after Lampsacus is one higher.
 
+**Wave 12 (2026-11-05): b4 settled without option B.** Dakyns' printed edition (*The Works
+of Xenophon*, vol. I, Macmillan 1890, p. 91; `data/raw/dakyns_1890_vol1_ocr.txt.gz`) has the
+Pyramus clause: "to the river Pyramus, which is about two hundred yards broad, and from the
+Pyramus two stages--fifteen parasangs--to Issi". The Gutenberg file had dropped it, an
+eye-skip, so the two stages and fifteen parasangs are Dakyns' own words and need no rule
+exception. The clause is restored by the `ERRATA` of `scripts/fetch_text.py`, the owner's
+rule that Gutenberg quirks do not show, and the figure is leg 15's: 15 parasangs over
+55.5 km, 3.71 km a parasang, flagged but inside the agreeing range, the leg still
+`inferred`; 28 of 40 parasang figures flagged.
+
 ## Summary
 
 | # | item | proposal | effect on the line | recommendation |

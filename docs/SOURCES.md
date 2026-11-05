@@ -30,8 +30,12 @@ section boundaries only, nothing copied). The Greek that Dakyns quotes is the
 transcriber's transliteration, in braces, which the text page sets in italics. One
 footnote marker, "(3)" after Cleanor's name in II.5, has no note in the Gutenberg text;
 the parser drops it rather than invent a note. The transcription's evident misprints
-(33, such as "enojoying" and "Syenesis") are corrected by the parser's `ERRATA`, and the
-continuation of note 4 to VII.5 (the Aeschylus lines), unindented in the file, is
+(33, such as "enojoying" and "Syenesis") are corrected by the parser's `ERRATA`; so are
+the words it dropped where the eye skipped between two like phrases (three so far, among
+them the Pyramus clause of 1.4.1), restored from the printed edition the transcription
+was made from: Dakyns, *The Works of Xenophon*, vol. I (Macmillan 1890), the Cornell
+University Library scan on archive.org, public domain (`data/raw/dakyns_1890_vol1_ocr.txt.gz`).
+The continuation of note 4 to VII.5 (the Aeschylus lines), unindented in the file, is
 attached to the note.
 
 Names vary between manuscripts and editions. Where they do, the dataset takes the

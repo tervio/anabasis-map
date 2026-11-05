@@ -276,15 +276,16 @@ LEGS = {
         notes=["Menon's division came to Tarsus by another road: branch D1, menon-into-cilicia."]),
     "psarus_river": dict(
         figures=[("From this point he marched two stages--ten parasangs--to the river Psarus", {})],
-        clues=[("two stages, ten parasangs, to the Psarus, two hundred feet broad", "two stages--ten parasangs--to the river Psarus")]),
+        clues=[("two stages, ten parasangs, to the Psarus, three plethra broad (Dakyns: two hundred feet)", "two stages--ten parasangs--to the river Psarus")]),
     "pyramus_river": dict(
-        figures=[("and from the Psarus he marched a single stage--five parasangs--to Issi", {})],
-        clues=[("one stage, five parasangs, from the Psarus; Dakyns' text runs on to Issi without naming the Pyramus", "and from the Psarus he marched a single stage--five parasangs--to Issi")],
-        notes=["Dakyns omits the Pyramus (the dataset's mention says so). The Greek, as Rennell (p. 48) and Ainsworth (pp. 52-53) read it, has one stage of five parasangs from the Sarus to the Pyramus and two of fifteen from the Pyramus to Issus, so Dakyns' single stage of five parasangs from the Psarus is this one, the eye having skipped to Issi: the figure is put here (the owner's answer to b4 of docs/CORRECTIONS.md, option A). The Greek's two stages to Issus are not recorded as a figure, every figure being Dakyns' own words."]),
+        figures=[("and from the Psarus he marched a single stage--five parasangs--to the river Pyramus", {})],
+        clues=[("one stage, five parasangs, from the Psarus to the Pyramus, about two hundred yards broad", "and from the Psarus he marched a single stage--five parasangs--to the river Pyramus")],
+        notes=["The Gutenberg file drops the words from 'the river Pyramus' to 'fifteen parasangs' (the eye skipped from one 'five parasangs--to' to the next); the printed edition (Macmillan 1890, vol. I, p. 91) has them, and they are restored by the ERRATA of scripts/fetch_text.py (the owner's rule that Gutenberg quirks do not show). The Greek, Rennell (p. 48) and Ainsworth (pp. 52-53) agree: one stage of five parasangs from the Psarus (Sarus) to the Pyramus, two of fifteen on to Issus. The figure stands where the owner's answer to b4 of docs/CORRECTIONS.md (option A) put it."]),
     "issus": dict(
+        figures=[("and from the Pyramus two stages--fifteen parasangs--to Issi", {})],
         halt=("Here they halted three days, and here Cyrus was joined by his fleet", 3),
-        clues=[("Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins", "to Issi, the last city in Cilicia")],
-        notes=["The text gives no figure for this stage (see the Pyramus); the Greek's two stages and fifteen parasangs are not Dakyns' and are not recorded."]),
+        clues=[("two stages, fifteen parasangs, from the Pyramus to Issus, the last city of Cilicia, on the sea, large and prosperous; the fleet joins", "and from the Pyramus two stages--fifteen parasangs--to Issi")],
+        notes=["The figure is Dakyns' own: the printed edition (1890, vol. I, p. 91) has it, and the Gutenberg file had dropped it with the Pyramus (see there; b4 of docs/CORRECTIONS.md)."]),
     "syrian_gates": dict(
         figures=[("From Issi, he marched a single stage--five parasangs--to the gates of Cilicia and Syria", {})],
         clues=[("one stage, five parasangs, to the Gates of Cilicia and Syria: two walls, the inner held by Syennesis, the outer by the king's garrison", "a single stage--five parasangs--to the gates of Cilicia and Syria"),
