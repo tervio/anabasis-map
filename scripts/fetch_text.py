@@ -34,14 +34,20 @@ What the parser sees in the Gutenberg file:
     placed after the paragraph that refers to them with an inline "(n)". They are
     attached to that paragraph and keep his per-chapter numbering. Unindented blocks
     between one note and the next (the Aeschylus lines of note 4 to VII.5) belong to
-    the note before them. An inline marker with no note in the file (one: "(3)" after
-    Cleanor in II.5, a note the Gutenberg text lost) is dropped; no note is invented.
+    the note before them. A note the Gutenberg file lost is restored from the printed
+    edition by `LOST_NOTES` (one: "(3)" after Cleanor in II.5, "Of Orchomenus in
+    Arcadia.", p. 138 of the print); an inline marker with no note in the file or in
+    that table is dropped, and no note is invented.
   * Text in braces is the Gutenberg preparer's transliteration of Greek words; the
     text page prints it in italics, without the braces.
   * `ERRATA` corrects the Gutenberg transcription's evident slips (a misspelt word or
     name that Dakyns spells right elsewhere, or words the transcription dropped, which
     the printed edition of 1890 has), each a phrase that must occur exactly once in the
-    file. Dakyns' own spellings and inconsistencies are kept.
+    file. Dakyns' own spellings and inconsistencies are kept. Wave 12's task I collated
+    the whole text, preambles and footnotes, with the OCR of that print
+    (data/raw/dakyns_1890_vol1_ocr.txt.gz) and added every omission and misreading the
+    print shows clearly; docs/COLLATION.md lists them and what was left alone (words
+    the file adds, the preparer's cuts in the notes, spelling conventions, OCR noise).
 
     python3 scripts/fetch_text.py               # parse the committed raw file
     python3 scripts/fetch_text.py --download    # fetch the raw file first, then parse
@@ -121,6 +127,218 @@ ERRATA = [
      "and Nicomachus the Oetean"),
     ("made it his business to see if any city",           # 7.1.33, p. 279
      "made it his business to go the round of Hellas to see if any city"),
+    # Words the eye skipped, restored from the print (Wave 12, task I; docs/COLLATION.md):
+    ("campaign, along with", "campaign, along with the"),   # 1.1.9, p. 81
+    ("that Cyrus received", "that Cyrus had received"),   # 1.2.10, p. 84
+    ("a penalty on", "a penalty on me for"),   # 1.3.5, p. 89
+    ("no profit whatsoever", "no profit whatsoever either"),   # 1.3.11, p. 89
+    ("may vouchsafe to", "may vouchsafe to give"),   # 1.3.15, p. 90
+    ("is stocked with", "is stocked with large"),   # 1.4.8, p. 93
+    ("crossing, we shall", "crossing, we shall all"),   # 1.4.11, p. 94
+    ("present serving the", "present serving with the"),   # 1.5.12, p. 98
+    ("welcome him as", "welcome him on arrival as"),   # 1.6.1, p. 99
+    ('plot against me?"--"I must needs',   # 1.6.6, p. 100
+     'plot against me?"--"No injury," Orontas replied. And Cyrus asked once more: '
+     '"You plead guilty to having sinned against me?"--"I must needs'),
+    ("held the right", "held the right of the"),   # 1.8.1, p. 105
+    ("lord the king. Now, I counsel",   # 2.3.17, p. 127
+     "lord the king. On hearing my proposals, he promised me to deliberate, and he "
+     "bade me come, to ask you for what cause you marched against him. Now, I counsel"),
+    ("the bridge in spite of all, and there was no",   # 2.4.21, p. 132
+     "the bridge in spite of all; but nothing happened, and there was no"),
+    ("the vanguard came to a standstill, just so often",   # 2.4.21, p. 132
+     "he marched and from time to time he halted. But every time the vanguard came to "
+     "a standstill, just so often"),
+    ("Clearchus accordingly resolved to bring",   # 2.5.1, p. 133
+     "Clearchus accordingly resolved to seek an interview with Tissaphernes, and if "
+     "possible to bring"),
+    ("as to the intended attack upon the king. Then,",   # 3.1.7, p. 147
+     "as to the intended attack upon the king. However, when they reached Cilicia, it "
+     "was pretty plain to all that the expedition was really against the king. Then,"),
+    ("of brigades or", "of brigades or of"),   # 3.1.34, p. 151
+    ("soldiers and speak", "soldiers and to speak"),   # 3.1.34, p. 151
+    ("confusion that ensues. Or, supposing",   # 3.4.16, p. 166
+     "confusion that ensues; and once thrown into disorder that arm is practically "
+     "useless. Or, supposing"),
+    ("a passage by", "a passage by a"),   # 3.4.21, p. 167
+    ("Tissaphernes overtook them,",   # 3.4.26, p. 168
+     "Tissaphernes with his force overtook them,"),
+    ("peltasts to the", "the peltasts to the"),   # 3.4.34, p. 169
+    ("is much better", "is much better then"),   # 4.6.11, p. 198
+    ("who are addicted", "who are most addicted"),   # 4.6.11, p. 198
+    ("summons to his neighbour, Aristonymous,",   # 4.7.6, p. 201
+     "summons to his next neighbour, Aristonymus,"),
+    ("receive them opposite", "receive them immediately opposite"),   # 4.8.1, p. 204
+    ("claiming to be", "claiming to be the"),   # 5.2.12, p. 215
+    ("of the citadel", "of the gates leading to the citadel"),   # 5.2.19, p. 216
+    ("will you in", "will you in your"),   # 5.4.1, p. 220
+    ("seers at last", "seers at last all"),   # 5.5.2, p. 225
+    ("face with rivers,", "face with the rivers,"),   # 5.6.9, p. 229
+    ("front and another", "front and another host"),   # 5.6.9, p. 229
+    ("force split into", "force split into little"),   # 5.6.30, p. 234
+    ("perishing unjustly without", "perishing unjustly without even"),   # 5.7.24, p. 239
+    ("process. But with", "process. But with regard to"),   # 6.1.29, p. 249
+    ("But Cleander, goaded", "But Cleander, goaded on"),   # 6.6.9, p. 268
+    ("army betake itself", "army should betake itself"),   # 7.1.13, p. 276
+    ("the inmates of", "the inmates of the"),   # 7.4.12, p. 296
+    ("you did, you", "you did, you would"),   # 7.5.1, p. 298
+    ("Instead of setting", "Instead of setting to"),   # 7.6.10, p. 302
+    ("the barbarian; who, lastly,",   # 7.6.31, p. 305
+     "the barbarian; who, lastly, to save you from becoming the foes of your own "
+     "countrymen,"),
+    ("to-day you are", "to-day you are a"),   # 7.7.5, p. 308
+    ("delivered the army", "delivered over the army"),   # 7.7.5, p. 308
+    # Words the transcription misread or changed where the print is legible (task I):
+    ("brought slanderous accusations", "brought slanderous accusation"),   # 1.1.1, p. 79
+    ("join him in", "join him on"),   # 1.1.9, p. 81
+    ("while the Megarion", "while the Megarian"),   # 1.2.1, p. 82
+    ("Sosis the Syracusian", "Sosis the Syracusan"),   # 1.2.6, p. 83
+    ("troops of horses", "troops of horse"),   # 1.2.15, p. 85
+    ("the pass on", "the pass in"),   # 1.3.15, p. 90
+    ("for they only take short", "for they take only short"),   # 1.5.3, p. 96
+    ("two Attic choeneces", "two Attic choenices"),   # 1.5.3, p. 96
+    ("satisfied the expectations", "satisfied the expectation"),   # 1.7.4, p. 102
+    ("Cyrus, and cuirasses", "Cyrus, and cuisses"),   # 1.8.1, p. 105
+    ("above the plain.", "over the plain."),   # 1.8.1, p. 105
+    ("necessary rider along", "necessary order along"),   # 1.8.21, p. 108
+    ("that Artapes, the trustiest among his",   # 1.8.27, p. 109
+     "that Artapates, the trustiest esquire among his"),
+    ("wand-wearers, when he saw", "wand-bearers, when he saw"),   # 1.8.27, p. 109
+    ("may live along", "may live long"),   # 1.9.5, p. 110
+    ("bestow them upon", "bestow them on"),   # 1.9.19, p. 112
+    ("receive in turn", "receive in return"),   # 2.1.9, p. 119
+    ("you honour of", "you honour in"),   # 2.1.13, p. 120
+    ("agreeable to us", "agreeable to our"),   # 2.2.3, p. 122
+    ("which are also among the trustiest", "which also are among the trustiest"),   # 2.3.17, p. 127
+    ("good thing on", "good thing in"),   # 2.3.17, p. 127
+    ("we known nothing", "we know nothing"),   # 2.5.6, p. 134
+    ("such service we will render you", "such service will we render you"),   # 2.5.11, p. 135
+    ("with kindliest expression,", "with kindliest expressions,"),   # 2.5.24, p. 137
+    ("party gathering provisions.", "party getting provisions."),   # 2.5.32, p. 138
+    ("to swear to us that you have the same",   # 2.5.39, p. 138
+     "to swear to us you would have the same"),
+    ("A good solder!", "A good soldier!"),   # 2.6.5, p. 140
+    ("his solders by", "his soldiers by"),   # 2.6.23, p. 143
+    ("my friendship with", "any friendship with"),   # 3.1.1, p. 146
+    ("horse only equal ten thousand men",   # 3.2.16, p. 156
+     "horse equal only the ten thousand men"),
+    ("steadily at who", "steadily at whom"),   # 3.2.16, p. 156
+    ("more vigilant ever", "more vigilant even"),   # 3.2.26, p. 158
+    ("a result of", "the result of"),   # 3.4.16, p. 166
+    ("up a squadron", "up a division"),   # 3.4.26, p. 168
+    ("you go to", "you go at"),   # 3.4.39, p. 170
+    ("the shouts of", "the shouts from"),   # 3.4.39, p. 170
+    ("the answering shouts", "the answering shout"),   # 3.4.39, p. 170
+    ("that this race", "that the race"),   # 3.4.39, p. 170
+    ("the mountains must", "the mountains might"),   # 3.5.17, p. 174
+    ("hurry. Under the", "hurry. Under these"),   # 4.1.13, p. 177
+    ('"whereby," he said, "we were forced',   # 4.1.19, p. 177
+     '"whereby," said he, "we were forced'),
+    ("favourable in the", "favourable at the"),   # 4.3.6, p. 184
+    ("out the libation,", "out the libations,"),   # 4.3.10, p. 185
+    ("began kindling fire", "began kindling fires"),   # 4.4.12, p. 190
+    ("late-comers near the", "late-comers near their"),   # 4.5.5, p. 192
+    ("run upon the", "ran upon the"),   # 4.5.12, p. 193
+    ("reposing in such", "reposing in the same"),   # 4.5.19, p. 194
+    ("march forward, and", "march forwards, and"),   # 4.5.19, p. 194
+    ("or sacks around", "or sacks round"),   # 4.5.33, p. 196
+    ("commenced to march,", "commenced the march,"),   # 4.6.1, p. 196
+    ("assailants are at", "assailants are on"),   # 4.6.11, p. 198
+    ("watch-fires blazing throughout", "watch-fires blazing through"),   # 4.6.17, p. 199
+    ("whereupon Cheirisophus halted", "whereupon Cheirisophus hailed"),   # 4.7.1, p. 200
+    ("attempt to pass it by they roll", "attempt to pass by it they roll"),   # 4.7.1, p. 200
+    ("Stymphalian, and Aristonymous", "Stymphalian, and Aristonymus"),   # 4.7.6, p. 201
+    ("the meantime Aristonymous", "the meantime Aristonymus"),   # 4.7.6, p. 201
+    ("and Xenophon, in", "and Xenophon, with"),   # 4.7.19, p. 203
+    ("is with not", "is with no"),   # 4.8.5, p. 205
+    ("good as market", "good a market"),   # 4.8.5, p. 205
+    ("Aeschines, an Arcarnanian,", "Aeschines, an Acarnanian,"),   # 4.8.16, p. 207
+    ("lay plots for", "lay plots against"),   # 5.1.4, p. 211
+    ("should try to", "should try and"),   # 5.1.10, p. 212
+    ("one occasion Cleanetus", "one occasion Cleaenetus"),   # 5.1.16, p. 213
+    ("severally depend on.", "severally depend upon."),   # 5.2.19, p. 216
+    ("which the solders", "which the soldiers"),   # 5.3.1, p. 217
+    ("him Timesitheus the", "them Timesitheus the"),   # 5.4.1, p. 220
+    ("with their barbarians", "with the barbarians"),   # 5.4.16, p. 222
+    ("fain have laid", "fain have lain"),   # 5.4.30, p. 224
+    ("charges Xenophon, on", "charges Xenophon, in"),   # 5.5.10, p. 226
+    ("provide us with the best market", "afford us the best market"),   # 5.5.18, p. 226
+    ("fighting will evolve", "fighting will devolve"),   # 5.6.4, p. 229
+    ("assembly and have", "assembly and say"),   # 5.6.36, p. 235
+    ("policy with regards", "policy with regard"),   # 5.7.6, p. 236
+    ("you, and you,", "you, when you,"),   # 5.8.5, p. 242
+    ("up on the day", "up in the day"),   # 5.8.21, p. 244
+    ("the risk of perhaps", "the risk of losing perhaps"),   # 6.1.17, p. 248
+    ("losing such reputation has he had", "such reputation as he had"),   # 6.1.17, p. 248
+    ("straights, and, not", "straits, and, not"),   # 6.1.17, p. 248
+    ("into a rage because", "in a rage because"),   # 6.1.29, p. 250
+    ("nearly at the", "nearly at a"),   # 6.2.16, p. 254
+    ("their road somewither,", "their road somewhither,"),   # 6.3.10, p. 256
+    ("that had already", "that had lately"),   # 6.3.10, p. 256
+    ("were exceedingly wise,", "were exceeding wise,"),   # 6.3.17, p. 257
+    ("Byzantium and Heraclea.", "Byzantium and Heracleia."),   # 6.4.3, p. 258
+    ("form a city.", "found a city."),   # 6.4.3, p. 259
+    ("or subsistence, but", "of subsistence, but"),   # 6.4.3, p. 259
+    ("but meanwhile, I can see for myself that",   # 6.4.13, p. 261
+     "but meanwhile, as I can see for myself,"),
+    ("fled for the", "fled for their"),   # 6.4.22, p. 262
+    ("expedition into the", "excursion into the"),   # 6.6.2, p. 268
+    ("this point Agasias", "that point Agasias"),   # 6.6.21, p. 270
+    ("them that he", "him that he"),   # 7.1.1, p. 274
+    ("you only chose,", "you only choose,"),   # 7.1.19, p. 277
+    ("Byzantium, where we are now, was", "Byzantium, where we now are, was"),   # 7.1.27, p. 278
+    ("well; but of", "well; but if"),   # 7.1.27, p. 278
+    ("distribution, and began", "distribution, and proceeded"),   # 7.1.33, p. 279
+    ("set out concocting", "set about concocting"),   # 7.2.3, p. 281
+    ("from the necessities", "from the necessaries"),   # 7.2.15, p. 283
+    ("afternoon he would", "afternoon he should"),   # 7.2.15, p. 283
+    ("position thus being a mystery", "position being thus a mystery"),   # 7.2.15, p. 283
+    ("getting to that", "getting to the"),   # 7.3.3, p. 287
+    ("drink you shall", "drink you will"),   # 7.3.9, p. 288
+    ("was given for", "was given to"),   # 7.3.9, p. 288
+    ("whatever he askes", "whatever he asks"),   # 7.3.16, p. 289
+    ("you have it", "you gave it"),   # 7.3.16, p. 289
+    ("a good three-quarters", "a good three-quartern"),   # 7.3.21, p. 290
+    ("side there were", "side there was"),   # 7.4.5, p. 295
+    ("to die on", "to die in"),   # 7.4.5, p. 295
+    ("old men abide", "old men bide"),   # 7.4.18, p. 297
+    ("troops. He could", "troops. He would"),   # 7.6.1, p. 300
+    ("greatest zeal on", "greatest zeal in"),   # 7.6.10, p. 302
+    ("beg you, while", "beg you, whilst"),   # 7.6.31, p. 305
+    ("friends, since this", "friends, since that"),   # 7.7.14, p. 309
+    ("a king, then", "a king, than"),   # 7.7.28, p. 311
+    ("see whose who", "see those who"),   # 7.7.43, p. 313
+    ("this much has", "thus much has"),   # 7.7.51, p. 314
+    ("in the Lycium.", "in the Lyceum."),   # 7.8.1, p. 315
+    ("with their shouting", "with their shoutings"),   # 7.8.14, p. 317
+    ("square and proceed", "square and proceeded"),   # 7.8.14, p. 317
+    ("the Stymphalian, the", "of Stymphalus, the"),   # 7.8.14, p. 317
+    # The same in Dakyns' footnotes (task I):
+    ("and the Scholiast both think that", "and the Scholiast both suppose that"),   # 1.4.11, p. 93
+    ("inspecting the innards of", "inspecting the inwards of"),   # 1.8.16, p. 106
+    ("service of Darios,", "service of Darius,"),   # 1.8.27, p. 108
+    ("a history on Persian", "a history of Persian"),   # 1.8.27, p. 108
+    ("Prof. Jowlett's", "Prof. Jowett's"),   # 2.6.23, p. 142
+    ('xvii. 541: "Even as she', 'xvii. 541: "Even so she'),   # 3.2.11, p. 154
+    ("Larissa, on the side of", "Larissa, on the site of"),   # 3.4.3, p. 164
+    ("In the passage above I have", "In the above passage I have"),   # 3.4.21, p. 167
+    ("the story how they have found themselves able",   # 4.3.6, p. 184
+     "the story how they had found themselves able"),
+    ("to walk cross the river", "to walk across the river"),   # 4.3.6, p. 184
+    ("were probably included", "were perhaps included"),   # 4.8.11, p. 206
+    ("chap. vi.. 161,", "chap. vii. 161,"),   # 6.1.6, p. 246
+    ("possibly at Declus", "possibly at Delcus"),   # 7.1.33, p. 279
+    ("could be 'magidised'", "could be 'magadised'"),   # 7.3.33, p. 291
+    ("rugged Salmudesian jaw", "rugged Salmydesian jaw"),   # 7.5.14, p. 299
+    ("Arbacus, of Media", "Arbacas, of Media"),   # 7.8.20, p. 318
+]
+
+# Footnotes the Gutenberg file lost, restored from the printed edition (Macmillan 1890,
+# data/raw/dakyns_1890_vol1_ocr.txt.gz): (book, chapter, the note's number in the file's
+# per-chapter numbering, its text). Each must answer an inline marker the file prints
+# and no note of the file carries.
+LOST_NOTES = [
+    (2, 5, 3, "Of Orchomenus in Arcadia."),   # after "Cleanor the Orchomenian", 2.5.37, p. 138
 ]
 
 # Where each section begins whose number the Gutenberg file prints on a line that
@@ -269,7 +487,7 @@ SECTION_STARTS = {
     "6.1.6": "and the Paphlagonians screamed out",
     "6.1.11": "After him the Mantineans",
     "6.1.23": "He also recalled to",
-    "6.1.29": "But with your own",
+    "6.1.29": "But with regard to your own",
     "6.1.33": "But,\" continued Cheirisophus, \"since",
     "6.2.4": "The soldiers held a",
     "6.2.10": "The language they held",
@@ -286,7 +504,7 @@ SECTION_STARTS = {
     "6.5.22": "After that the officers",
     "6.5.28": "Timasion with his cavalry",
     "6.6.2": "When the army stayed",
-    "6.6.9": "But Cleander, goaded by",
+    "6.6.9": "But Cleander, goaded on by",
     "6.6.15": "For my own part,",
     "6.6.28": "That was all I",
     "6.6.35": "After this the deputation",
@@ -474,6 +692,23 @@ def parse(text):
     return books, warnings
 
 
+def restore_lost_notes(books):
+    """Attach each note of `LOST_NOTES` to the paragraph that prints its marker, in
+    number order among the paragraph's notes. Returns what was restored."""
+    restored = []
+    for bn, cn, n, text in LOST_NOTES:
+        chapter = books[bn - 1]["chapters"][cn - 1]
+        if any(x["n"] == n for p in chapter["paragraphs"] for x in p["notes"]):
+            raise SystemExit(f"LOST_NOTES: {bn}.{cn} already has a note ({n})")
+        homes = [p for p in chapter["paragraphs"] if f"({n})" in p["text"]]
+        if len(homes) != 1:
+            raise SystemExit(f"LOST_NOTES: marker ({n}) printed {len(homes)} times in {bn}.{cn}")
+        homes[0]["notes"].append({"n": n, "text": text})
+        homes[0]["notes"].sort(key=lambda x: x["n"])
+        restored.append(f"({n}) in {bn}.{cn}")
+    return restored
+
+
 def drop_orphan_markers(books):
     """Remove each inline "(n)" whose chapter has no note n (the Gutenberg text lost
     it), with the space before it; the marks after it shift. Returns what was dropped."""
@@ -579,6 +814,7 @@ def main():
         download(args.raw)
     raw = args.raw.read_bytes()
     books, warnings = parse(raw.decode("utf-8"))
+    restored = restore_lost_notes(books)
     dropped = drop_orphan_markers(books)
     moved = reanchor(books)
     for w in warnings:
@@ -612,12 +848,17 @@ def main():
                 "paragraph begins with it.",
                 "Footnotes are Dakyns', numbered per chapter, attached to the paragraph that "
                 "cites them with an inline (n); unindented blocks between two notes continue "
-                "the first. Dropped, as a marker whose note the Gutenberg text lost: "
-                + "; ".join(dropped) + ".",
+                "the first. "
+                + ("Restored from the printed edition, a note the Gutenberg text lost: "
+                   + "; ".join(restored) + ". " if restored else "")
+                + ("Dropped, as a marker whose note the Gutenberg text lost: "
+                   + "; ".join(dropped) + "." if dropped else
+                   "Every inline marker has its note."),
                 "Words in braces are the Gutenberg preparer's transliterations of Greek.",
                 f"The Gutenberg transcription's evident slips are corrected ({len(ERRATA)}, "
-                "`ERRATA` in scripts/fetch_text.py), the words it dropped restored from "
-                "the printed edition (Macmillan 1890); Dakyns' own spellings are kept.",
+                "`ERRATA` in scripts/fetch_text.py), the words it dropped or misread restored "
+                "from the printed edition (Macmillan 1890), collated in full in "
+                "docs/COLLATION.md; Dakyns' own spellings are kept.",
                 "Books II-VII open with Dakyns' recap of the story so far, kept as `preamble`.",
             ],
             "counts": counts(books),

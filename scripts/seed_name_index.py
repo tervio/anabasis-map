@@ -64,7 +64,7 @@ EXTRA = {
     "larisa_thessaly": [],
     "cerasus": ["Cerasus", "Cerasuntines", "Cerasuntine"],
     "temnos": ["Temenite"],
-    "acarnania": ["Arcarnanian", "Acarnanian"],
+    "acarnania": ["Acarnanian"],
     "elis": ["Elis", "Eleian", "Eleians", "Elean"],
     "miletus": ["Miletus", "Milesian", "Milesians"],
     "chalcedon": ["Chalcedonia", "Chalcedon"],
@@ -77,6 +77,8 @@ EXTRA = {
     "samos": ["Samian", "Samians"],
     "thracian_villages_byzantium": ["Thracian villages"],
     "asidates_tower": ["tower of Asidates"],
+    "heraclea_pontica": ["Heracleia"],      # Dakyns' other spelling, 6.4.3 (the print, docs/COLLATION.md)
+    "syracuse": ["Syracusan"],
 }
 # Text words a stem would catch that are not that place (or not a place at all).
 NOT_FORMS = {
@@ -122,11 +124,11 @@ IGNORE = [
     "Agesilaus", "Agias", "Amazons", "Amphicrates", "Amphidemus", "Anaxibius",
     "Antileon", "Apollo", "Apollonides", "Arbaces", "Archagoras",
     "Arexion", "Argo", "Ariaeus", "Aristarchus", "Aristeas", "Aristippus", "Ariston",
-    "Aristonymous", "Aristonymus", "Artagerses", "Artaozus", "Artapates", "Artapes",
+    "Aristonymus", "Artagerses", "Artaozus", "Artapates",
     "Artaxerxes", "Artemis", "Artuchas", "Arystas", "Asiatics", "Asidates", "Athenaia",
     "Attic", "Ay", "Basias", "Belesys", "Bion", "Boiscus", "Boreas", "Callimachus",
     "Carpaea", "Cephisodorus", "Cephisophon", "Cerberus", "Charminus", "Cheirisophus",
-    "Cleagoras", "Cleander", "Cleanetus", "Cleanor", "Clearchus", "Clearchuses",
+    "Cleaenetus", "Cleagoras", "Cleander", "Cleanor", "Clearchus", "Clearchuses",
     "Clearetus", "Cleonymus", "Coeratadas", "Consequently", "Corylas", "Ctesias",
     "Curiously", "Cyniscus", "Cyreian", "Cyrus", "Damaratus", "Daphnagoras", "Darius",
     "Democrates", "Dercylidas", "Dexippus", "Dracontius", "ENJOYS", "Early",
@@ -162,7 +164,7 @@ OPEN = {
     "Jason": ("'Jason's beach', a place on the Pontic coast, but only in the coasting passage of Book VI, chapter 2, that Dakyns' note marks as suspected by commentators; not linked"),
     "Selinus": ("two rivers of that name in one sentence, one through Xenophon's estate at Scillus (in the dataset, selinus_scillus), one past the temple of Artemis at Ephesus (no coordinate by an allowed method: docs/MISSING_PLACES.md, C16); the word is left unlinked, since a form would link both to the Scillus river"),
     "Euodean": ("the ethnic of 'Hieronymus, an Euodean'; Dakyns' note says Euodea may be a town or district of Elis, or the text corrupt, so nothing can be mapped until the reading is settled"),
-    "Lycium": ("the Lyceum at Athens, where Cleagoras' painting hung; a site within Athens, below the map's scale, declined as a place (docs/MISSING_PLACES.md, C30), and only a form of Athens if the owner wants it linked"),
+    "Lyceum": ("the Lyceum at Athens, where Cleagoras' painting hung; a site within Athens, below the map's scale, declined as a place (docs/MISSING_PLACES.md, C30), and only a form of Athens if the owner wants it linked"),
     "Locrian": ("the ethnic of Theogenes, from one of three Locrides, and the text says not which; needs a source that does before a point can be chosen (docs/MISSING_PLACES.md, C27)"),
     "Mardian": ("a contingent of mercenaries with the Armenians and Chaldaeans; Pleiades has four Mardoi, the nearest queried by Barrington, and nothing ties Xenophon's to one; needs a source that places them (docs/MISSING_PLACES.md, C11)"),
     "Chaldaean": ("follows the Chaldaeans question"),

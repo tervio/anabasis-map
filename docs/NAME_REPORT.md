@@ -4,11 +4,11 @@ Written by `scripts/build.py` on every build. It lists the capitalised words in 
 
 ## Summary
 
-- Occurrences of place names linked to the map: 955, across 187 places and 266 surface forms.
+- Occurrences of place names linked to the map: 956, across 187 places and 266 surface forms.
 - Named places with no linked occurrence: armenian_snow_plain, armenian_villages, asidates_tower, cilician_gates, cunaxa, euphrates_sources, kings_ditch, selinus_scillus.
 - Context objects (never named, never linked): gambrium, larisa_thessaly, marathon, plataea, salamis, taurus, zacynthus.
 - Ambiguous forms left unlinked: 0 occurrences.
-- Capitalised words set aside as not places (`ignore`): 188.
+- Capitalised words set aside as not places (`ignore`): 186.
 - Open questions (`open`): 15 words, each with its note below.
 - Capitalised words matched by nothing: 0 distinct words.
 
@@ -30,7 +30,7 @@ Words that may name a place but are not linked, with the reason the question is 
 | Hellenic | 43 | 1.1.1b, 1.2.1, 1.3.1 | follows the Hellas question: a form of Hellas if it is added, ignored if not |
 | Jason | 1 | 6.2.1 | 'Jason's beach', a place on the Pontic coast, but only in the coasting passage of Book VI, chapter 2, that Dakyns' note marks as suspected by commentators; not linked |
 | Locrian | 1 | 7.4.18 | the ethnic of Theogenes, from one of three Locrides, and the text says not which; needs a source that does before a point can be chosen (docs/MISSING_PLACES.md, C27) |
-| Lycium | 1 | 7.8.1 | the Lyceum at Athens, where Cleagoras' painting hung; a site within Athens, below the map's scale, declined as a place (docs/MISSING_PLACES.md, C30), and only a form of Athens if the owner wants it linked |
+| Lyceum | 1 | 7.8.1 | the Lyceum at Athens, where Cleagoras' painting hung; a site within Athens, below the map's scale, declined as a place (docs/MISSING_PLACES.md, C30), and only a form of Athens if the owner wants it linked |
 | Mardian | 1 | 4.3.1b | a contingent of mercenaries with the Armenians and Chaldaeans; Pleiades has four Mardoi, the nearest queried by Barrington, and nothing ties Xenophon's to one; needs a source that places them (docs/MISSING_PLACES.md, C11) |
 | Selinus | 2 | 5.3.7 | two rivers of that name in one sentence, one through Xenophon's estate at Scillus (in the dataset, selinus_scillus), one past the temple of Artemis at Ephesus (no coordinate by an allowed method: docs/MISSING_PLACES.md, C16); the word is left unlinked, since a form would link both to the Scillus river |
 
