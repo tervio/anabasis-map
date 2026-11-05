@@ -364,17 +364,20 @@ silently drifting.
   `areas.json` are not used as extents because the text puts the march outside them.
   Every region's marker is the midpoint of the path's run inside its extent, even where
   a corridor covers the whole leg (Cilicia, Syria, Arabia, Media, Armenia, Bithynian
-  Thrace: the owner's answer to b6 of `docs/CORRECTIONS.md`).
+  Thrace: the owner's answer to b6 of `docs/CORRECTIONS.md`); where the line leaves the
+  extent and comes back and that midpoint falls outside, the marker is at the middle of
+  the length inside (Media, since the villages of Parysatis moved in Wave 12).
 - The Chalybes' label stands west of the Harpasus the dataset then reaches, so the path
   loops west and back and the diagnostics show what it costs (0.6 to 1.8 km a parasang);
   no source places them on the route (b2c). The Mossynoeci and Tibareni labels stand at
   Pleiades' points since the owner's answers to b2a and b2b, the Tibareni still 28 km
   beyond Cotyora, which the text puts in their country.
 - The Zapatas stands at the Great Zab's mouth and the Centrites crossing at the Botan's
-  (b1, b3). The first makes the four desert stages from the villages of Parysatis run at
-  10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south
-  of where both commentators put them (b1′, which needs a source): the diagnostic says
-  so, and the points are not moved to hide it.
+  (b1, b3). Caenae stands at Senn and the villages of Parysatis at Ainsworth's eighteen to
+  twenty miles below it (b1′, the owner's answer of 2026-11-05), which brings Book II's
+  two figures there into the band; the villages rest on Ainsworth's distances alone, his
+  name for the spot contradicting them (Rich), and Grote's Lesser Zab is an alternative.
+  Don't move them again without a source that places the villages.
 - Three stages lie in the sea on the mask (Perinthus, Selymbria, Salmydessus) and are
   routed from the nearest land cell for the search; the Thracian order of `places.json`
   was corrected in Wave 9 (Selymbria after Salmydessus).
@@ -382,8 +385,9 @@ silently drifting.
   with ETOPO 2022 relief under it: good to orient by, not to measure against. It is
   also modern geography. Miletus and Ephesus sit inland of the drawn coast because their
   gulfs have silted; that is correct, not a data error. Three places lie in the sea on
-  the land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, whose
-  cure is a finer coast, b5a, needing a source; the Delta of Thrace, whose locality is
+  the land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, which
+  GSHHG's full shoreline would cure but which is declined while the drawn coast stays
+  Natural Earth, b5a; the Delta of Thrace, whose locality is
   unknown): the build lists them as warnings and nothing is moved.
 - The coast at the head of the Persian Gulf is a reconstruction, not Natural Earth:
   Geyer and Sauvage 2020, the 700–300 BC line, an atlas-scale synthesis that other

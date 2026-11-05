@@ -137,9 +137,11 @@
     "ceramon_agora": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 614696 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 614696 Keramon Agora (Barrington Atlas 62, unlocated).",
+      "checked": "2026-11-05"
     },
     "caystru_pedion": {
       "method": "stage_count",
@@ -151,9 +153,11 @@
     "thymbrium": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 614857 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 614857 Thymbrion (Barrington Atlas 62, unlocated).",
+      "checked": "2026-11-05"
     },
     "tyriaeum": {
       "method": "pleiades_match",
@@ -501,8 +505,8 @@
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Thapsacus (674270) 735 km away, beyond the 200 km allowed for a match.",
-      "checked": "2026-09-30"
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Thapsacus (674270) 735 km away, beyond the 200 km allowed for a match. The point is not at Dibsi Faraj, as its description once said: Dibsi Faraj (GeoNames 170679; Pleiades 668201 Athis/Neocaesarea) lies 29 km to the west, and no readable source identifies Thapsacus with it, though a trial there would clear two parasang flags (docs/SOURCES_FOUND.md, F5a). Ainsworth's Sura (p. 69) and Rennell's El Dar (pp. 58-60) are alternatives.",
+      "checked": "2026-11-05"
     },
     "euphrates": {
       "method": "pleiades_match",
@@ -583,16 +587,20 @@
     "mascas_river": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 897804 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 897804 Maskas (river) (Barrington Atlas 91, unlocated).",
+      "checked": "2026-11-05"
     },
     "corsote": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 897786 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 897786 Korsote (Barrington Atlas 91, unlocated).",
+      "checked": "2026-11-05"
     },
     "pylae": {
       "method": "stage_count",
@@ -602,11 +610,26 @@
       "checked": "2026-09-30"
     },
     "charmande": {
-      "method": "unsourced",
-      "pleiades": null,
-      "references": [],
-      "reasoning": "Placed from general knowledge as uncertain, west bank of the Euphrates, Iraq; nothing citable behind the point. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "894008",
+        "uri": "https://pleiades.stoa.org/places/894008",
+        "title": "Idu/Diacira/Hit",
+        "lat": 33.6436,
+        "lon": 42.8215,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 894008",
+        "Barrington Atlas 91 D4",
+        "Ainsworth 1844, p. 84",
+        "Rennell 1816, p. 107",
+        "Pleiades 897753 (unlocated)"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 894008 (Idu/Diacira/Hit, precise precision): Ainsworth (p. 84, 'Charmande, across the river, is the modern Hit') and Rennell (p. 107, 'Carmande is Hit, on the Arabian side') both identify it, on the right bank across from the army's march, between Corsote and Pylae as the text has it (1.5.10). Moved on the owner's answer to F5c of docs/SOURCES_FOUND.md (2026-11-05) from 34.0 N, 42.4 E, placed from general knowledge 56 km up the river. Not a stage, so the line does not move. Low. Pleiades also has Xenophon's Charmande unlocated: 897753 Charmande (Barrington Atlas 91, unlocated).",
+      "checked": "2026-11-05",
+      "matched_name": "extra"
     },
     "babylonia": {
       "method": "pleiades_match",
@@ -637,9 +660,12 @@
     "cunaxa": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Plutarch, Artaxerxes 8.2",
+        "Pleiades 897787 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Plutarch (Artaxerxes 8.2) puts Cunaxa 500 stadia from Babylon (94 km at 188 m), the manuscripts' note in Xenophon (2.2.6) 360 stadia (68 km); our point is 72 km from Babylon. Pleiades has the place unlocated: 897787 Kounaxa/Be Kenishta (Barrington Atlas 91, unlocated).",
+      "checked": "2026-11-05"
     },
     "wall_of_media": {
       "method": "pleiades_match",
@@ -700,9 +726,11 @@
     "physcus_river": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Physkos (599888) 1505 km away, beyond the 600 km allowed for a match.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 897831 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. Pleiades has 1 place of this name, the nearest Physkos (599888) 1505 km away, beyond the 600 km allowed for a match. Pleiades has the place unlocated: 897831 Physkos (river) (Barrington Atlas 91, unlocated); the Physkos named above is the Carian town.",
+      "checked": "2026-11-05"
     },
     "opis": {
       "method": "pleiades_match",
@@ -743,18 +771,37 @@
       "matched_name": "media"
     },
     "villages_of_parysatis": {
-      "method": "stage_count",
+      "method": "disputed",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Ainsworth 1844, pp. 117-119",
+        "Grote 1880, pp. 68-69",
+        "Rich 1836, vol. II, pp. 136-140"
+      ],
+      "reasoning": "From Ainsworth's figures: a long march of eighteen to twenty miles from the villages brought the Greeks opposite Caenae, the mounds of Senn (pp. 118, 119; Caenae is Pleiades 894088). The point is where the HydroRIVERS Tigris stem of data/geo.json lies 19 miles (30.6 km) in a straight line below Senn, on the army's bank. Ainsworth also names the spot after Tel Kunus on Lynch's map and Tel Geloos on Rich's (p. 117), but Rich's own narrative (vol. II, pp. 136-140) has Tel Geloos by Qayyarah, above Assur and the Lesser Zab, so the names contradict his distances and only the distances are used. Grote (pp. 68-69) puts the villages on the Lesser Zab, 32 km up the river: an alternative. Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05) from 34.2 N, 44.0 E, reconstructed from the stage counts 88 km to the south; both readings were run, and this one brings both of Xenophon's figures for the stretch inside the band (5.8 and 6.5 km a parasang, Grote's 6.9 and 4.5). No Pleiades place carries the name. Low.",
+      "checked": "2026-11-05"
     },
     "caenae": {
-      "method": "stage_count",
-      "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "method": "pleiades_match",
+      "pleiades": {
+        "id": "894088",
+        "uri": "https://pleiades.stoa.org/places/894088",
+        "title": "Shjara/[al-Sinn?]",
+        "lat": 35.225212,
+        "lon": 43.419369,
+        "precision": "precise",
+        "distance_km": 0.0
+      },
+      "references": [
+        "Pleiades 894088",
+        "Barrington Atlas 91 E2",
+        "Rennell 1816, pp. 129-131",
+        "Ainsworth 1844, p. 118",
+        "Pleiades 897779 (unlocated)"
+      ],
+      "reasoning": "Our point is the representative point of Pleiades 894088 (Shjara/[al-Sinn?], precise precision), the mounds of Senn on the Tigris' right bank opposite the mouth of the Lesser Zab: Rennell's Caenae (pp. 129-131, the Senn of the oriental geographers) and Ainsworth's (p. 118). Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05; F1b of docs/SOURCES_FOUND.md, P1 of docs/TRAVELLERS.md) from 34.5 N, 43.9 E, reconstructed from the stage counts, 92 km to the south. Low: two agreeing identifications, and Pleiades queries the name itself. Pleiades' point falls on the army's side of the drawn river, inside a meander; the text puts the city across it. Pleiades also has Xenophon's Kainai unlocated: 897779 Kainai/Kanai (Barrington Atlas 91, unlocated).",
+      "checked": "2026-11-05",
+      "matched_name": "extra"
     },
     "zapatas_river": {
       "method": "pleiades_match",
@@ -771,8 +818,8 @@
         "Pleiades 894183",
         "Barrington Atlas 91 E1"
       ],
-      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 143 km from our crossing point. Moved on the owner's answer to b1 of docs/CORRECTIONS.md (2026-10-21) from 35.25 N, 43.63 E, which stood on the Lesser Zab although the record named the Great Zab, to the Great Zab's confluence with the Tigris, where both readable reconstructions put the crossing: Rennell (pp. 126-127, near the conflux, about 42 geographical miles below Mosul) and Ainsworth (p. 119, the Great Zab, the ford perhaps forty miles up at Kelek, which no gazetteer has). The point is the confluence in HydroRIVERS v1.0, where the Tigris' discharge steps from 822 to 981 m3/s; where on the river the ford was is open. Knock-on, recorded on the leg: the four desert stages and twenty parasangs from the villages of Parysatis now run at about 10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south of where both authors put them (docs/CORRECTIONS.md, b1', which needs a source).",
-      "checked": "2026-10-21",
+      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 143 km from our crossing point. Moved on the owner's answer to b1 of docs/CORRECTIONS.md (2026-10-21) from 35.25 N, 43.63 E, which stood on the Lesser Zab although the record named the Great Zab, to the Great Zab's confluence with the Tigris, where both readable reconstructions put the crossing: Rennell (pp. 126-127, near the conflux, about 42 geographical miles below Mosul) and Ainsworth (p. 119, the Great Zab, the ford perhaps forty miles up at Kelek, which no gazetteer has). The point is the confluence in HydroRIVERS v1.0, where the Tigris' discharge steps from 822 to 981 m3/s; where on the river the ford was is open. Knock-on, recorded on the leg: the four desert stages and twenty parasangs from the villages of Parysatis now run at about 10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south of where both authors put them (docs/CORRECTIONS.md, b1'); repaired on the owner's answer to b1' (2026-11-05), Caenae moved to Senn and the villages to Ainsworth's distance below it, the four stages now at 6.5 km a parasang. Ainsworth's ferry Kelek Yezidi, thirty miles up the Zab, is probably GeoNames 96833 Xebat (Aski Kalak), 43 km from our point; his ford, Kelek Gopar, ten miles beyond it, is in no gazetteer.",
+      "checked": "2026-11-05",
       "matched_name": "zapatas"
     },
     "larisa": {
@@ -1037,10 +1084,12 @@
       },
       "references": [
         "Pleiades 874492",
-        "Barrington Atlas 89 D1"
+        "Barrington Atlas 89 D1",
+        "Paradeisopoulos 2013, p. 648",
+        "Paradeisopoulos 2014, p. 232 n. 46"
       ],
-      "reasoning": "Pleiades 874492 (Gymnias/Daranissa/Datamisa, precise precision) carries the name and lies 126.7 km from our point, which is placed from the text and the line of march; the identification is uncertain either way.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 874492 (Gymnias/Daranissa/Datamisa, precise precision) carries the name and lies 126.7 km from our point, which is placed from the text and the line of march; the identification is uncertain either way. Bayburt is the conventional Gymnias, Lendle's (Kommentar 260, as Paradeisopoulos 2014, p. 232 n. 46 reports him; Paradeisopoulos 2013, p. 648: 'almost all proposals'). Ainsworth's Erzurum (p. 186), Rennell's Comasour (pp. 236-237), Grote's Gumisch-Khana (p. 118) and Paradeisopoulos' Gyumri (2013, p. 665) are alternatives.",
+      "checked": "2026-11-05",
       "matched_name": "gymnias"
     },
     "theches": {
@@ -1158,10 +1207,11 @@
       },
       "references": [
         "Pleiades 857185",
-        "Barrington Atlas 87 D4"
+        "Barrington Atlas 87 D4",
+        "Arrian, Periplus 16.3-4"
       ],
-      "reasoning": "Pleiades 857185 (Kerasous/Pharnakeia, precise precision) is 1.0 km from our point, which was placed at Giresun, Turkiye from general knowledge.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 857185 (Kerasous/Pharnakeia, precise precision) is 1.0 km from our point, which was placed at Giresun, Turkiye from general knowledge. Arrian (Periplus 16.3-4) identifies Xenophon's Cerasus with Pharnacia (Giresun), 330 stadia from Cotyora and 745 from Trapezus.",
+      "checked": "2026-11-05",
       "matched_name": "cerasus"
     },
     "mossynoeci": {
@@ -1440,9 +1490,11 @@
     "delta_of_thrace": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Pleiades 730105 (unlocated)"
+      ],
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 730105 Delta (Barrington Atlas 74, unlocated).",
+      "checked": "2026-11-05"
     },
     "melinophagi": {
       "method": "stage_count",

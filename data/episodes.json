@@ -1979,8 +1979,8 @@
         "place": "cotyora"
       },
       "confidence": "high",
-      "summary": "A note in the manuscripts sums the land journey from the battlefield near Babylon to Cotyora: 122 stages, 620 parasangs, 18,000 stades, eight months.",
-      "location_note": "The manuscripts' summary stands at the arrival at Cotyora; Dakyns prints it as footnote 1 to the passage."
+      "summary": "A note in the manuscripts sums the land journey from the battlefield near Babylon to Cotyora: 122 stages, 620 parasangs, 18,600 stades, eight months.",
+      "location_note": "The manuscripts' summary stands at the arrival at Cotyora; Dakyns prints it as footnote 1 to the passage. The Greek has 18,600 stades (620 parasangs at thirty); Dakyns' note prints 18,000."
     },
     {
       "n": "V.18",
@@ -2893,7 +2893,7 @@
       "at": null,
       "confidence": "low",
       "summary": "An appended note names the king's governors of each land traversed and counts the march at 215 stages, 1,155 parasangs, 34,650 stades, a year and three months.",
-      "location_note": "An appendix in the manuscripts, printed by Dakyns as a note at the close of 7.8. It lists the king's governors of the lands traversed and gives totals of stages, parasangs and time that, as Dakyns notes, run from Ephesus to Cotyora rather than over the whole march. It belongs to no single place."
+      "location_note": "An appendix in the manuscripts, printed by Dakyns as a note at the close of 7.8. It lists the king's governors of the lands traversed and gives totals of stages, parasangs and time that, as Dakyns notes, run from Ephesus to Cotyora rather than over the whole march. It belongs to no single place. The Oxford text (Marchant) reads 1,150 parasangs and 34,255 stadia."
     }
   ]
 }

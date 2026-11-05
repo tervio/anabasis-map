@@ -7,13 +7,17 @@
     {
       "id": "villages-of-parysatis",
       "title": "Caenae and the villages of Parysatis",
-      "text": "With the Zapatas at the Great Zab's mouth, the four desert stages and twenty parasangs from the villages of Parysatis run at 10.5 km a parasang, far more than the text allows. The dataset's villages and Caenae stand about 90 km south of where Rennell and Ainsworth put them; both place Caenae at Senn, opposite the Lesser Zab, but moving Caenae alone does not mend the stretch, and the villages have no point any gazetteer gives.",
+      "text": "Caenae now stands at Senn, opposite the Lesser Zab, where Rennell and Ainsworth put it, and the villages of Parysatis at Ainsworth's distance below it, eighteen to twenty miles of march; both of Xenophon's figures for the stretch then fall within the usual range. But Ainsworth names the spot after Tel Kunus on Lynch's survey of the Tigris and Tel Geloos on Rich's map, and Rich's own narrative puts Tel Geloos near Qayyarah, above Senn; Grote puts the villages on the Lesser Zab itself. A legible copy of Lynch's survey showing Tel Kunus, or another source that places the villages, would settle it.",
       "places": [
         "villages_of_parysatis",
         "caenae",
         "zapatas_river"
       ],
       "legs": [
+        [
+          "opis",
+          "villages_of_parysatis"
+        ],
         [
           "villages_of_parysatis",
           "caenae"
@@ -26,7 +30,7 @@
       "refs": [
         "2.4.27"
       ],
-      "see": "docs/CORRECTIONS.md, b1 and b1′"
+      "see": "docs/CORRECTIONS.md, b1′; docs/SOURCES_FOUND.md, F1; docs/DECISIONS.md"
     },
     {
       "id": "the-desert-stages",
@@ -149,19 +153,6 @@
       "see": "docs/DECISIONS.md, the extents and the reconstructions"
     },
     {
-      "id": "charmande",
-      "title": "Charmande at Hit?",
-      "text": "Ainsworth and Rennell both identify Charmande, across the Euphrates from the army's camp, with Hit; the dataset's point stands about 55 km up the river from it. Moving it would be a correction the owner has not yet ruled on.",
-      "places": [
-        "charmande"
-      ],
-      "legs": [],
-      "refs": [
-        "1.5.8"
-      ],
-      "see": "docs/EPISODE_LOCATIONS.md, observation 12"
-    },
-    {
       "id": "the-pontic-rivers",
       "title": "The Halys and the Iris",
       "text": "Their points are Pleiades' centres of boxes over the whole course, 92 and 20 km from the drawn rivers. What the text describes is the mouths, which the fleet passed; a citable point for either mouth would put the marker where the text has it.",
@@ -179,14 +170,14 @@
     {
       "id": "perinthus-and-selymbria",
       "title": "The shore at Perinthus and Selymbria",
-      "text": "Both cities, and Pleiades' own points for them, fall just in the sea on the 1:10m Natural Earth coast the map is drawn on. A finer coastline under an open licence would put them on land; the candidates have not been tested.",
+      "text": "Both cities, and Pleiades' own points for them, fall just in the sea on the 1:10m Natural Earth coast the map is drawn on. GSHHG's full-resolution shoreline (LGPL) puts both on land, but adopting it for the land mask alone would leave the drawn coast and the mask disagreeing, and it moves the Thebe plain into the sea instead, so it is not used for now. A finer open coastline that could replace the drawn coast too would settle it.",
       "places": [
         "perinthus",
         "selymbria"
       ],
       "legs": [],
       "refs": [],
-      "see": "docs/CORRECTIONS.md, b5a"
+      "see": "docs/CORRECTIONS.md, b5a; docs/SOURCES_FOUND.md, F3"
     },
     {
       "id": "names-without-a-point",

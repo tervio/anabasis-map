@@ -1679,7 +1679,7 @@
       ],
       "attested": 0,
       "notes": [
-        "Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). The dataset's Caenae point is on the army's side of the river."
+        "Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at Senn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for Senn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."
       ]
     },
     {
@@ -1901,7 +1901,7 @@
           "ref": "3.4.10"
         },
         {
-          "text": "the march continued through the plain of the Tigris; four stages, then hills on the fifth, the spur of the mountain range",
+          "text": "the march continued through the plain; four stages, then hills on the fifth, the spur of the mountain range",
           "ref": "3.4.21"
         },
         {
@@ -1942,9 +1942,9 @@
           "kind": "corridor",
           "river": "tigris",
           "max_km": 30,
-          "clue": 1,
+          "clue": 4,
           "until": "carduchia",
-          "ref": "3.4.21"
+          "ref": "3.5.12"
         }
       ],
       "attested": 8,
@@ -2380,7 +2380,8 @@
       "constraints": [],
       "attested": 1,
       "notes": [
-        "No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md)."
+        "No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md).",
+        "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.1 adds a halt of fifteen days in the captured settlements, which Xenophon does not have."
       ]
     },
     {
@@ -2498,7 +2499,8 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "Gymnias to Theches is the most disputed stretch of the march: where Theches is nobody knows, and candidates run along the Pontic range (docs/DECISIONS.md). The path drawn is one least-cost path between two indicative points, no more."
+        "Gymnias to Theches is the most disputed stretch of the march: where Theches is nobody knows, and candidates run along the Pontic range (docs/DECISIONS.md). The path drawn is one least-cost path between two indicative points, no more.",
+        "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.3 has fifteen days from Gymnias to the mountain (Chenion), against Xenophon's five."
       ]
     },
     {
@@ -2809,7 +2811,8 @@
       ],
       "attested": null,
       "notes": [
-        "The eight stages are those through the Mossynoecian country (5.5.1), entered after a march from Cerasus to its frontier that the text does not count (5.4.1), so the figure spans the Mossynoeci's marker to the Tibareni's (the owner's answer to P11 of docs/MENTION_AUDIT.md); the ships still carried the sick (5.4.1)."
+        "The eight stages are those through the Mossynoecian country (5.5.1), entered after a march from Cerasus to its frontier that the text does not count (5.4.1), so the figure spans the Mossynoeci's marker to the Tibareni's (the owner's answer to P11 of docs/MENTION_AUDIT.md); the ships still carried the sick (5.4.1).",
+        "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.30.7 has three days through Tibarene (Xenophon two) and fifty at Cotyora (forty-five)."
       ],
       "halt_ref": "5.5.2"
     },

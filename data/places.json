@@ -29,7 +29,7 @@
       "named": 195,
       "context": 7,
       "on_route": 98,
-      "with_alternatives": 8,
+      "with_alternatives": 13,
       "peoples": {
         "encountered": 25,
         "mentioned": 26
@@ -670,7 +670,7 @@
       "id": "thapsacus",
       "name": "Thapsacus",
       "feature_type": "city",
-      "modern": "probably Dibsi Faraj, Syria",
+      "modern": "uncertain, on the Euphrates near Tabqa, Syria",
       "lat": 35.88,
       "lon": 38.55,
       "coord_confidence": "low",
@@ -683,6 +683,22 @@
           "refs": [
             "1.4.11"
           ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 35.8974,
+          "lon": 38.7795,
+          "source": "Ainsworth 1844, p. 69",
+          "uri": "https://pleiades.stoa.org/places/668376",
+          "note": "Ainsworth's Thapsacus is the ford of the Anezeh at Suriyeh (Sura), forty-five miles below Balis; the point is Pleiades 668376 Soura, 21 km from the map's point. Which is right is not settled."
+        },
+        {
+          "lat": 35.3304,
+          "lon": 40.13,
+          "source": "Rennell 1816, pp. 58-60",
+          "uri": "https://archive.org/details/10216448bsb",
+          "note": "Rennell's Thapsacus is El Dar (Deir ez-Zor), about two and a half marches above the Khabour; the point is the Natural Earth town, 155 km from the map's point. Which is right is not settled."
         }
       ]
     },
@@ -848,15 +864,24 @@
             "1.5.3"
           ]
         }
+      ],
+      "alternatives": [
+        {
+          "lat": 33.5971,
+          "lon": 42.8788,
+          "source": "Grote 1880, pp. 36, 42",
+          "uri": "https://www.gutenberg.org/ebooks/51182",
+          "note": "Grote's Pylae lie a few miles below Hit, four by his reckoning; the point is 6.4 km down the HydroRIVERS Euphrates from Hit, about 50 km from the map's point. Which is right is not settled."
+        }
       ]
     },
     {
       "id": "charmande",
       "name": "Charmande",
       "feature_type": "city",
-      "modern": "uncertain, west bank of the Euphrates, Iraq",
-      "lat": 34.0,
-      "lon": 42.4,
+      "modern": "Hit, Anbar, Iraq",
+      "lat": 33.6436,
+      "lon": 42.8215,
       "coord_confidence": "low",
       "route_sequence": null,
       "mentions": [
@@ -929,6 +954,15 @@
             "1.8"
           ],
           "ref_note": "Xenophon never names the battlefield; the battle fills chapter I.8. The name Cunaxa is Plutarch's (Artaxerxes 8)."
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 33.3112,
+          "lon": 43.7732,
+          "source": "Grote 1880, p. 42",
+          "uri": "https://www.gutenberg.org/ebooks/51182",
+          "note": "Grote's battlefield lies a little below Felujah (Fallujah), three or four miles by his reckoning, on Plutarch's 500 stadia from Babylon; the point is 5.6 km down the HydroRIVERS Euphrates from Fallujah, about 44 km from the map's point. Which is right is not settled."
         }
       ]
     },
@@ -1101,9 +1135,9 @@
       "id": "villages_of_parysatis",
       "name": "Villages of Parysatis",
       "feature_type": "villages",
-      "modern": "uncertain, middle Tigris, Iraq",
-      "lat": 34.2,
-      "lon": 44.0,
+      "modern": "uncertain, on the Tigris' left bank near Baiji, Salah ad-Din, Iraq",
+      "lat": 34.9674,
+      "lon": 43.5364,
       "coord_confidence": "low",
       "route_sequence": 42,
       "mentions": [
@@ -1115,15 +1149,24 @@
             "2.4.27"
           ]
         }
+      ],
+      "alternatives": [
+        {
+          "lat": 35.244,
+          "lon": 43.427,
+          "source": "Grote 1880, pp. 68-69",
+          "uri": "https://www.gutenberg.org/ebooks/51182",
+          "note": "Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 31 km up the river from the map's point, which follows Ainsworth's distances. Which is right is not settled."
+        }
       ]
     },
     {
       "id": "caenae",
       "name": "Caenae",
       "feature_type": "city",
-      "modern": "uncertain, on the Tigris, Iraq",
-      "lat": 34.5,
-      "lon": 43.9,
+      "modern": "Senn (al-Sinn), on the Tigris' right bank opposite the mouth of the Lesser Zab, Iraq",
+      "lat": 35.2252,
+      "lon": 43.4194,
       "coord_confidence": "low",
       "route_sequence": 43,
       "mentions": [
@@ -1322,6 +1365,15 @@
           "refs": [
             "4.4.1"
           ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 38.394,
+          "lon": 42.123,
+          "source": "Layard 1853, p. 59",
+          "uri": "https://www.gutenberg.org/ebooks/39897",
+          "note": "Layard's Teleboas is the river of Bitlis, reached somewhat below the town; the point is the Natural Earth town, about 65 km from the map's point, the Karasu of Mus, which Ainsworth, Grote and Paradeisopoulos read. Which is right is not settled."
         }
       ]
     },
@@ -1557,6 +1609,34 @@
         }
       ],
       "alternatives": [
+        {
+          "lat": 39.9204,
+          "lon": 41.29,
+          "source": "Ainsworth 1844, p. 186",
+          "uri": "https://archive.org/details/travelsintrackt00ainsgoog",
+          "note": "Ainsworth's Gymnias is Erz-Rum (Erzurum), reached in four marches from the river of Kars; the point is the Natural Earth town, 99 km from the map's point. Which is right is not settled."
+        },
+        {
+          "lat": 39.9982,
+          "lon": 42.035,
+          "source": "Rennell 1816, pp. 236-237",
+          "uri": "https://archive.org/details/10216448bsb",
+          "note": "Rennell's Gymnias is Comasour on the Aras, on the eastern border of Passin; the point is GeoNames 742749 Kirkgozeler (formerly Komasor), Horasan, 157 km from the map's point. Which is right is not settled."
+        },
+        {
+          "lat": 40.464,
+          "lon": 39.484,
+          "source": "Grote 1880, p. 118",
+          "uri": "https://www.gutenberg.org/ebooks/51182",
+          "note": "Grote thinks Gymnias probably Gumisch-Khana (Gumushane), for the name, the situation and the silver mines, as a possible line rather than a proven one; the point is the Natural Earth town, 66 km from the map's point. Which is right is not settled."
+        },
+        {
+          "lat": 40.7894,
+          "lon": 43.8475,
+          "source": "Paradeisopoulos 2013, GRBS 53, p. 665",
+          "uri": "https://grbs.library.duke.edu/",
+          "note": "Paradeisopoulos' Gymnias is Gyumri, after Diodorus' fifteen days to Theches; the point is the Natural Earth town, 312 km from the map's point. Which is right is not settled."
+        },
         {
           "lat": 39.98474,
           "lon": 41.66628,
@@ -4457,7 +4537,7 @@
           "refs": [
             "7.8.8"
           ],
-          "ref_note": "Dakyns' note: Hug omits the words 'by Atarneus' as a gloss."
+          "ref_note": "Dakyns' note: Hug omits the words 'by Atarneus' as a gloss; Marchant's Oxford text and Brownson omit them too."
         }
       ]
     },
@@ -4701,7 +4781,8 @@
           "person": "Philoxenus",
           "refs": [
             "5.2.12"
-          ]
+          ],
+          "ref_note": "Philoxenus of Pellene is in Dakyns' text; the Oxford text (Marchant) and Brownson have Agasias alone at 5.2.15."
         }
       ]
     },

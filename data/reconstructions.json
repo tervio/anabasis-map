@@ -22,13 +22,13 @@
     "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
     "counts": {
       "sources": 9,
-      "waypoints": 155,
-      "notes": 104,
+      "waypoints": 158,
+      "notes": 102,
       "waypoints_by_source": {
-        "ainsworth1844": 58,
-        "rennell1816": 43,
+        "ainsworth1844": 59,
+        "rennell1816": 44,
         "paradeisopoulos2013": 26,
-        "paradeisopoulos2014": 1,
+        "paradeisopoulos2014": 2,
         "grote1880": 12,
         "layard1853": 9,
         "lynch1901": 1,
@@ -37,9 +37,9 @@
       },
       "notes_by_source": {
         "ainsworth1844": 22,
-        "rennell1816": 42,
+        "rennell1816": 41,
         "paradeisopoulos2013": 6,
-        "paradeisopoulos2014": 4,
+        "paradeisopoulos2014": 3,
         "grote1880": 21,
         "layard1853": 6,
         "lynch1901": 1,
@@ -47,17 +47,17 @@
         "talbot1872": 1
       },
       "by_coord_method": {
-        "author": 26,
-        "gazetteer": 129,
+        "author": 27,
+        "gazetteer": 131,
         "georeferenced": 0
       },
-      "stage_waypoints": 130,
+      "stage_waypoints": 133,
       "leg_waypoints": 25,
-      "stages_with_a_waypoint": 68,
-      "within_15_km_of_our_point": 76,
-      "beyond_50_km_of_our_point": 29
+      "stages_with_a_waypoint": 69,
+      "within_15_km_of_our_point": 79,
+      "beyond_50_km_of_our_point": 28
     },
-    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand"
+    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis)"
   },
   "sources": [
     {
@@ -491,7 +491,7 @@
       "page": "118",
       "paraphrase": "Caenae is the mounds and ruins called Senn, with the canal Nahr Senn, opposite the Greeks.",
       "note": "disagrees with the dataset's Caenae 90 km to the south; Senn stands at the Lesser Zab mouth",
-      "km_from_our_point": 91.8
+      "km_from_our_point": 0.0
     },
     {
       "source": "ainsworth1844",
@@ -1373,7 +1373,7 @@
       "page": "129-131",
       "paraphrase": "Caenae is the Senn of the oriental geographers, on the west bank opposite the conflux of the lesser Zab.",
       "note": "disagrees with the dataset's Caenae 90 km to the south",
-      "km_from_our_point": 91.8
+      "km_from_our_point": 0.0
     },
     {
       "source": "rennell1816",
@@ -2258,7 +2258,7 @@
       "paraphrase": "The flourishing villages of Parysatis, six marches beyond the Physcus, probably stood on the Lesser Zab, which Xenophon must have crossed without naming it.",
       "note": "the stage's first waypoint, about 125 km north of the dataset's villages and beside Senn, which Rennell and Ainsworth take for Caenae across the river (docs/CORRECTIONS.md, b1′)",
       "added": "2026-11-04, Wave 12 task G",
-      "km_from_our_point": 127.4
+      "km_from_our_point": 32.3
     },
     {
       "source": "grote1880",
@@ -2615,6 +2615,57 @@
       "paraphrase": "Chrysopolis of Chalcedon is today's Scutari.",
       "added": "2026-11-04, Wave 12 task G",
       "km_from_our_point": 0.6
+    },
+    {
+      "source": "ainsworth1844",
+      "what": "the villages of Parysatis",
+      "stage": "villages_of_parysatis",
+      "identification": "a long march of eighteen to twenty miles below the point opposite Senn",
+      "lat": 34.9674,
+      "lon": 43.5364,
+      "coord_method": {
+        "method": "author",
+        "detail": "Ainsworth: eighteen to twenty miles from the villages to opposite Coenae, which he takes to be Senn (pp. 118, 119); Senn is Pleiades 894088 (35.2252 N, 43.4194 E); placed where the HydroRIVERS tigris stem of data/geo.json lies 19 miles (30.6 km) in a straight line below it"
+      },
+      "page": "118-119",
+      "paraphrase": "A long march of eighteen to twenty miles from the villages would have brought the Greeks opposite Coenae, the mounds and ruins called Senn.",
+      "note": "the name he gives the spot (p. 117) contradicts these distances; see the p. 117 note",
+      "added": "2026-11-05, the owner's answer to b1'",
+      "km_from_our_point": 0.0
+    },
+    {
+      "source": "rennell1816",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "Comasour, on the Arash about 35 miles below its source, on the eastern border of Passin",
+      "lat": 39.9982,
+      "lon": 42.035,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 742749 Kırkgözeler, formerly Komasor, a village (P.PPL) in Horasan, Erzurum, east of Pasinler; its point"
+      },
+      "page": "236-237",
+      "paraphrase": "Gymnias is Comasour on the north bank of the Arash, about 35 miles below the Harpasus.",
+      "note": "3 km south of the Aras where he has the north bank; the other village once Komasor (737457, Kars) lies 60 km from the river and is not taken (docs/SOURCES_FOUND.md, F5b)",
+      "added": "2026-11-05, from a Wave 9 note, after task F",
+      "km_from_our_point": 157.0
+    },
+    {
+      "source": "paradeisopoulos2014",
+      "what": "the Chalybes",
+      "stage": "chalybes",
+      "identification": "the towns of the Khaldians, the castles of Zivin, Micingirt, Köroğlu and Kecivan, first Zivin",
+      "lat": 40.2137,
+      "lon": 42.2431,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739232 Süngütaşı, formerly Zivin, the village the castle stands in (p. 239 n. 75: 35 km south-west of Sarıkamış), Kars; its point"
+      },
+      "page": 239,
+      "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Koroglu and Kecivan north of the Aras.",
+      "note": "the castles lie within 15 km of one another (Micingirt: GeoNames 745161, 738699, 749800); the district is 148 km east of the dataset's Chalybes label and 107 km from its Harpasus, so it attracts no leg (docs/SOURCES_FOUND.md, F2a)",
+      "added": "2026-11-05, from a Wave 9 note, after task F",
+      "km_from_our_point": 148.2
     }
   ],
   "notes": [
@@ -2699,7 +2750,7 @@
       "stage": "villages_of_parysatis",
       "page": "117",
       "paraphrase": "The villages are the position marked Tel Kunus in Lynch's map and Tel Geloos in Rich's, ninety miles from the Adhem.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate"
+      "why_no_waypoint": "neither Tel Kunus nor Tel Geloos is in a gazetteer, and Rich's own narrative (1836, vol. II, pp. 136-140, data/raw/rich_1836_koordistan_vol2_ocr.txt.gz) puts Tel Geloos by Qayyarah, above Assur and the Lesser Zab, against Ainsworth's distances below Senn: the names fix no point. His distances do (the p. 118 waypoint)."
     },
     {
       "source": "ainsworth1844",
@@ -3062,14 +3113,6 @@
     },
     {
       "source": "rennell1816",
-      "what": "Gymnias",
-      "stage": "gymnias",
-      "page": "236",
-      "paraphrase": "Gymnias is Comasour on the north bank of the Arash, about 35 miles below the Harpasus.",
-      "why_no_waypoint": "two villages were once Komasor in GeoNames, 737457 Cumhuriyet (Kars) and 742749 Kırkgözeler (Erzurum), 90 km apart, and neither stands on the north bank of the Aras where he puts Comasour: no way to choose"
-    },
-    {
-      "source": "rennell1816",
       "what": "Mount Theches",
       "stage": "theches",
       "page": "238-239",
@@ -3207,14 +3250,6 @@
       "page": 660,
       "paraphrase": "From the villages the army turned east, following the Araxes in the belief that it was the Phasis of Colchis.",
       "why_no_waypoint": "a direction the dataset's stages do not follow"
-    },
-    {
-      "source": "paradeisopoulos2014",
-      "what": "the Chalybes",
-      "stage": "chalybes",
-      "page": 239,
-      "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Koroglu and Kecivan north of the Aras.",
-      "why_no_waypoint": "four castles across a district (Zivin is GeoNames 739232 Süngütaşı); the Chalybes are an open question of docs/CORRECTIONS.md (b2c)"
     },
     {
       "source": "paradeisopoulos2014",

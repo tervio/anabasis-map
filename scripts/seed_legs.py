@@ -404,7 +404,7 @@ LEGS = {
                ("on the first of these stages Caenae lay across the river, sending loaves, cheese and wine over on skin rafts", "it was a well-to-do place named Caenae")],
         constraints=[dict(kind="bank", river="tigris", side="left", clue=0), dict(kind="corridor", river="tigris", max_km=15, clue=0)],
         attested=0,
-        notes=["Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). The dataset's Caenae point is on the army's side of the river."]),
+        notes=["Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at Senn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for Senn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."]),
     "zapatas_river": dict(
         figures=[("From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left", {"stathmoi": 4, "parasangs": 20})],
         span=[42, 44],
@@ -426,12 +426,12 @@ LEGS = {
         figures=[("From this place they marched one stage--four parasangs", {}),
                  ("In this way they advanced four stages, but ere the fifth was completed", {"parasangs": None})],
         clues=[("one stage, four parasangs; Tissaphernes appears and skirmishes", "From this place they marched one stage--four parasangs"),
-               ("the march continued through the plain of the Tigris; four stages, then hills on the fifth, the spur of the mountain range", "In this way they advanced four stages, but ere the fifth was completed"),
+               ("the march continued through the plain; four stages, then hills on the fifth, the spur of the mountain range", "In this way they advanced four stages, but ere the fifth was completed"),
                ("three days in the hill villages for the wounded, with plentiful provisions", "Here they halted three days for the sake of the wounded chiefly"),
                ("the descent to the plain; the mountain spur above it held by the enemy and taken from the peak", "It was a narrow mountain spur (9) overhanging the descent into the plain"),
                ("the plain of the Tigris with villages; the river too deep to sound; the roads: east to Susa and Ecbatana, west across the river to Lydia, north through the mountains to the Carduchians", "the road east led to Susa and Ecbatana, where the king is said to spend summer and spring"),
                ("the valley crossed in the last watch of the night, the mountains reached at daybreak, the pass taken unseen", "enough of the night remained to allow them to cross the valley under cover of darkness")],
-        constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=1, until="carduchia")],
+        constraints=[dict(kind="corridor", river="tigris", max_km=30, clue=4, until="carduchia")],
         notes=["Xenophon counts five stages from Mespila (3.4.10, 3.4.21); the fifth stage after the halt, cut short at the hills, the four marches after the halt in the palace villages and the day back to the unburnt villages are not counted, so the km per stage the diagnostic gives over the five overstates a day's march (docs/EPISODE_LOCATIONS.md, observation 3)."]),
     "centrites_river": dict(
         figures=[("seeing that the last seven days spent in traversing the country of the Carduchians had been one long continuous battle", {})],
@@ -491,7 +491,8 @@ LEGS = {
         notes=[]),
     "harpasus_river": dict(
         clues=[("the Harpasus, four hundred feet broad", "After this the Hellenes reached the river Harpasus")],
-        notes=["No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md)."]),
+        notes=["No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md).",
+               "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.1 adds a halt of fifteen days in the captured settlements, which Xenophon does not have."]),
     "scythini": dict(
         figures=[("Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages", {})],
         halt=("through a long level country to more villages, among which they halted three days", 3),
@@ -504,7 +505,8 @@ LEGS = {
         figures=[("On the fifth day they reached the mountain, the name of which was Theches", {})],
         clues=[("the governor's guide promises the sea within five days, leading them through a hostile district he urges them to burn", "This guide told them that within five days he would lead them to a place from which they would see the sea"),
                ("on the fifth day, the mountain Theches: the sea sighted, the cairn raised; the guide points out a village and the road towards the Macrones", "On the fifth day they reached the mountain, the name of which was Theches")],
-        notes=["Gymnias to Theches is the most disputed stretch of the march: where Theches is nobody knows, and candidates run along the Pontic range (docs/DECISIONS.md). The path drawn is one least-cost path between two indicative points, no more."]),
+        notes=["Gymnias to Theches is the most disputed stretch of the march: where Theches is nobody knows, and candidates run along the Pontic range (docs/DECISIONS.md). The path drawn is one least-cost path between two indicative points, no more.",
+               "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.3 has fifteen days from Gymnias to the mountain (Chenion), against Xenophon's five."]),
     "macrones": dict(
         figures=[("From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river", {"span": ["theches", "colchis"]})],
         clues=[("three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees", "through the country of the Macrones three stages--ten parasangs")],
@@ -543,7 +545,8 @@ LEGS = {
         figures=[("and marching through what was now recognised as a friendly country, in two days reached Cotyora", {})],
         halt=("Here they halted forty-five days, during which they first of all sacrificed to the gods", 45),
         clues=[("two days through friendly country to Cotyora, a colony of Sinope in the land of the Tibareni", "in two days reached Cotyora")],
-        constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)]),
+        constraints=[dict(kind="corridor", coast=True, max_km=15, clue=0)],
+        notes=["Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.30.7 has three days through Tibarene (Xenophon two) and fifty at Cotyora (forty-five)."]),
     "sinope": dict(
         mode="sail", sail=("cited", "voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left"),
         figures=[("went on board ship, and voyaged a day and a night with a fair breeze, keeping Paphlagonia on their left", {"stathmoi": 1})],

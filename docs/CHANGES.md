@@ -7,6 +7,30 @@ prompted by outside feedback can be traced back to the report that prompted it (
 owner, 2026-10-21: every decision stays open to revision once the first version is on
 the web).
 
+## Unreleased: Wave 12 (2026-11-05)
+
+Research done after the 1.0 pre-release was prepared and before it was published
+(`docs/DECISIONS.md`, "Wave 12: the research folded in"); whether it ships as 1.0 or as
+a revision is the owner's call, and `data/release.json` is unchanged.
+
+- **The text** follows Dakyns' printed edition of 1890 wherever the Gutenberg file
+  departs from it: ten skipped clauses (among them the Pyramus clause of 1.4.1), about
+  two hundred words dropped, misread or added, slips in the notes, and the note lost
+  after Cleanor (2.5.37) restored (`docs/COLLATION.md`). The file's abridgement of the
+  notes is not undone.
+- **Points moved:** Caenae to Senn and the villages of Parysatis to Ainsworth's distance
+  below it (b1′), so Book II's figures from Opis to the Zapatas fall in the band;
+  Charmande to Hit. Each old position is in its provenance.
+- **The line:** leg 15 (to Issus) carries Dakyns' two stages and fifteen parasangs; legs
+  34–36 redrawn; Media's marker placed by a mended rule; 26 of 40 parasang figures
+  flagged (27 at 1.0).
+- **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot),
+  GeoNames as a third gazetteer, the Greek and the ancient cross-checks (Arrian,
+  Diodorus, Plutarch, Strabo); 158 reconstruction waypoints (115 at 1.0); sourced
+  alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa.
+- **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
+  questions say what is still wanted.
+
 ## 1.0 (pre-release of 21 October 2026)
 
 The first version meant for readers outside the project, after ten waves of work

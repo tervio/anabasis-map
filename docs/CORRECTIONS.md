@@ -31,6 +31,15 @@ rule that Gutenberg quirks do not show, and the figure is leg 15's: 15 parasangs
 55.5 km, 3.71 km a parasang, flagged but inside the agreeing range, the leg still
 `inferred`; 28 of 40 parasang figures flagged.
 
+**Wave 12 (2026-11-05): b1′ and b5a answered.** b1′: Caenae moved to Senn (Pleiades
+894088) and the villages of Parysatis to Ainsworth's eighteen to twenty miles below it
+(pp. 118–119), after a trial of both readings against Grote's Lesser Zab; Ainsworth's
+own names for the spot (Tel Kunus, Tel Geloos) do not hold, Rich's narrative putting Tel
+Geloos above Senn. Both of Book II's figures for the stretch are now in the band (5.8 and
+6.5 km a parasang); 26 of 40 flagged. b5a: GSHHG's full shoreline was found (task F) and
+declined for the mask while the drawn coast is Natural Earth. b2c still needs a source.
+`docs/DECISIONS.md` has the record.
+
 ## Summary
 
 | # | item | proposal | effect on the line | recommendation |

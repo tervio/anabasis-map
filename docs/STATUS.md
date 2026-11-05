@@ -10,6 +10,31 @@ Waves 7 and 8: branch `claude/festive-feynman-x7ybgi`, PR tervio/anabasis-map#5,
 Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 
 ## Done
+- Wave 12, research for the first revision (2026-11-04 to 11-05; `docs/ROADMAP.md`;
+  the decisions in `docs/DECISIONS.md`, "Wave 12: the research folded in").
+  - **GeoNames admitted** as the third gazetteer (2026-11-04): the extract committed,
+    13 Wave 9 notes turned into waypoints, the build recomputing the derived counts of
+    `data/reconstructions.json`.
+  - **Four cloud tasks**, merged as PRs #11 to #14: E, the text against the Greek
+    (`docs/GREEK_CHECK.md`); F, sources for the open questions (`docs/SOURCES_FOUND.md`);
+    G, five more travellers and 27 waypoints (`docs/TRAVELLERS.md`); I, the Gutenberg
+    text collated with Dakyns' print of 1890 (`docs/COLLATION.md`). H, the georeferenced
+    maps, was not run: the cloud reaches no scans, and Rich's narrative (committed)
+    answers its main target.
+  - **The text:** 243 errata and the lost note restored from the print, the Pyramus
+    clause among them, so leg 15 has Dakyns' own figure (b4 settled); three `find`
+    phrases follow the print.
+  - **The owner's answers (2026-11-05), every recommendation taken:** Caenae to Senn and
+    the villages of Parysatis to Ainsworth's distance below it, after trial runs against
+    Grote (b1′; Book II's two figures there now in the band); Charmande to Hit; GSHHG
+    declined for the mask (b5a); G's other moves declined and kept as alternatives;
+    sourced alternatives for six places; E's wording, Pleiades' unlocated records,
+    Diodorus' days as notes; three more notes become GeoNames waypoints. Media's marker
+    rule mended where a line leaves its corridor and comes back.
+  - **After it:** 74 legs, 13 attested, 13 inferred, 48 uncertain; 26 of 40 parasang
+    figures flagged; 158 waypoints, 102 notes; nine open questions for readers; the
+    per-leg table of `docs/DECISIONS.md` regenerated. Not decided: splitting the
+    Chalybes (F2b).
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -955,54 +980,33 @@ Wave 11, the first web version (`docs/RELEASE.md`): steps 2 to 5 prepared; waiti
 the owner's review of the four pages (step 1), and on the go before the repository is
 made public, Pages switched on and v1.0 tagged.
 
-Wave 12, research for the first revision (`docs/ROADMAP.md`), from 2026-11-04: GeoNames
-admitted as the third gazetteer (the extract committed, the rules updated); cloud side
-tasks E (the Greek check) and F (sources for the open questions) launched; locally, the
-Wave 9 notes GeoNames can coordinate turned into waypoints (below); then G (more
-travellers) in the cloud; H (georeferenced maps) to be decided on F's pilot and G's
-verdicts.
-
-GeoNames applied, 2026-11-04. Of the 37 notes in `data/reconstructions.json` that had no
-coordinate for want of a gazetteer, 13 became waypoints: 11 from a GeoNames record
-(Ainsworth's Baklan plain for Peltae, Ishakli for Thymbrium, Arkut Khan for Tyriaeum, the
-castle of Hınıs for the underground villages, Tsalka for the Taochi, the Kerasun Dere for
-Cerasus; Rennell's Sandıklı for Celaenae; Paradeisopoulos' Sulukh bridge, Hınıs, a pass
-20 km north of it and Kağızman), one from a HydroRIVERS confluence (Rennell's Sittace
-opposite the Diyala's mouth) and one from Pleiades' Hart (Paradeisopoulos' Theches, the
-point of its alternative). 128 waypoints and 74 notes now, 65 stages with a waypoint.
-The rest stay notes, each now saying what GeoNames has: the name is absent (Janiminiyah,
-the Kapan Tagh, Fay, the Mesjidi ridge, Niebuhr's Karatape, Edrisi's Peloti), ambiguous
-(Comasour: two villages once so called, 90 km apart), or the author gives a district, a
-stretch or a direction, not a point; Köprüköy is found but its author withdrew it in
-2014. Tel Kunus (b1′) is left to task F. One run of `infer_route.py`: no confidence and
-no parasang flag changed; the line moved on six legs, at most 6.6 km (Caystru Pedion to
-Thymbrium), and the reconstructions now move 12 land legs instead of 10. The build now
-recomputes the file's `km_from_our_point` and `meta.counts`, which had drifted after
-Phase 8 (58 waypoints within 15 km of our point recorded, 61 in fact).
+Nothing else in progress. Wave 12 is done (above, under Done); no cloud task is running,
+and the owner has asked that none be started for now (2026-11-05).
 
 ## To do (not blockers)
 
-- A question for the owner from the side findings: Charmande stands about 55 km up the
-  Euphrates from Hit, which Ainsworth (p. 84) and Rennell (p. 107) both identify as
-  Charmande (both already waypoints of leg 26). Moving it to Hit would be a sourced
-  correction like Phase 8's, which only the owner makes.
+- Left by Wave 12 (2026-11-05): read the five travellers only archive.org has, locally
+  (Koch first, then Chesney, Kinneir, Hamilton, Tozer, and Ramsay's *Historical
+  Geography of Asia Minor*; `docs/TRAVELLERS.md`, P6); whether any of the 182 cuts the
+  Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
+  Greek would have to be read from the scan, not the OCR); Strecker's, Kiepert's and
+  Rorit's papers on Theches that Lynch lists (`docs/TRAVELLERS.md`, "For task H").
 - Two sourced alternatives nobody has asked for yet: Delkos (Pleiades 511231, Derkos),
   Dakyns' candidate for the Delta of Thrace, which Rennell (p. 268) rejects; and Pleiades
   857113 Drilai in the Gümüşhane basin, 57 km from the Drilae label.
 
 - Needing a source before anything can be done, each recorded where it was found:
-  Caenae and the villages of Parysatis (`docs/CORRECTIONS.md`, b1′: Ainsworth's ninety
-  miles from the Adhem mouth might be laid along the Tigris stem, a rule to decide);
-  the Chalybes on the route (b2c); a finer coast for Perinthus and Selymbria (b5a: GSHHG
-  full resolution, LGPL, to be fetched and tested); the Mardians (`docs/MISSING_PLACES.md`,
-  C11), the Selinus at Ephesus (C16), Locris (C27).
+  a source that names the villages of Parysatis' spot consistently with Ainsworth's
+  distances (Lynch's survey sheet of the Tigris; b1′ is answered by the distances); the
+  Chalybes on the route (b2c); a finer open coast that could replace the drawn one, not
+  the mask alone (b5a; GSHHG declined for the mask); Thapsacus at Dibsi Faraj; the
+  Mardians (`docs/MISSING_PLACES.md`, C11), the Selinus at Ephesus (C16), Locris (C27).
 - Questions for the owner that no proposal put: whether the place `chalybes` should be
   split into the Chalybes of Book IV and the Pontic Chalybes of 5.5.1 (found under b2c);
-  whether the Greek's two stages and fifteen parasangs from the Pyramus to Issus may be
-  recorded although Dakyns lacks them (b4, option B); whether the Gates and the Carsus
+  whether the Gates and the Carsus
   should move to Pleiades' Kilikiai Pylai (b5c's option); whether the mouths of the
   Halys and the Iris may be taken from the river lines (a new rule; C18–C21); the
-  Lyceum as a form of Athens (C30); Hellas, Asia and Europe as labels, the Chaldaeans
+  Lyceum as a form of Athens (C30; the text now reads "Lyceum", as the print does); Hellas, Asia and Europe as labels, the Chaldaeans
   as the Chalybes, Jason's beach (`docs/MISSING_PLACES.md`, "Not among the 30").
 
 Planned on 2026-10-14 as Wave 10 in `docs/ROADMAP.md` and done by 2026-10-21: the items

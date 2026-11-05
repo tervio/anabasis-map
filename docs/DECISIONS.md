@@ -666,7 +666,7 @@ to Celaenae (15) and Calpe to Chrysopolis (11); none in Mesopotamia, Armenia or 
 Carduchian mountains. The per-leg table follows.
 
 <!-- route-table-start -->
-The per-leg table, from `data/route.json` (run 2026-10-21, 46 s, after the owner's answers to the Phase 8 corrections): the regions passed (`through`); path and chord in km; Xenophon's stages and parasangs with the span of stage numbers a figure covers (a region's marker counts as a stage) and the implied km per parasang over that span (⚑ outside 4.5–6.5; "part" where a count covers only some of the stages); how far the Roman-road attractor moved the path and how far the reconstructions did (the larger of the two one-way nearest-vertex distances; – where no waypoint lay within the leg's window); the share of the path within a kilometre of a road. Totals: 5,240 km of path against 4,774 km of chords; the roads moved 27 of 65 land paths by more than 1 km, the reconstructions 10 of the 52 with a waypoint in reach; 27 of 39 counts flagged; 13 legs attested, 13 inferred, 48 uncertain, all drawn solid.
+The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 and the owner's answers to it): the regions passed (`through`); path and chord in km; Xenophon's stages and parasangs with the span of stage numbers a figure covers (a region's marker counts as a stage) and the implied km per parasang over that span (⚑ outside 4.5–6.5; "part" where a count covers only some of the stages); how far the Roman-road attractor moved the path and how far the reconstructions did (the larger of the two one-way nearest-vertex distances; – where no waypoint lay within the leg's window); the share of the path within a kilometre of a road. Totals: 5,252 km of path against 4,777 km of chords; the roads moved 27 of 65 land paths by more than 1 km, the reconstructions 14 of the 56 with a waypoint in reach; 26 of 40 counts flagged; 13 legs attested, 13 inferred, 48 uncertain, all drawn solid.
 
 | leg | from → to | through | mode | confidence | path km | chord km | Xenophon (span) | km/parasang | roads moved (km) | reconstructions moved (km) | on road |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
@@ -674,17 +674,17 @@ The per-leg table, from `data/route.json` (run 2026-10-21, 46 s, after the owner
 | 2 | River Maeander → Colossae |  | march | uncertain | 43 | 40 | 1 st 8 p [2–3] | 5.3 | 2.6 | 1.2 | 75% |
 | 3 | Colossae → Celaenae |  | march | inferred | 90 | 85 | 3 st 20 p [3–4] | 4.5 | 15.1 | 0.6 | 100% |
 | 4 | Celaenae → Peltae |  | march | uncertain | 48 | 46 | 2 st 10 p [4–5] | 4.8 | 4.7 | 1.6 | 92% |
-| 5 | Peltae → Ceramon Agora |  | march | uncertain | 52 | 50 | 2 st 12 p [5–6] | 4.3 ⚑ | 4.1 | – | 38% |
+| 5 | Peltae → Ceramon Agora |  | march | uncertain | 52 | 50 | 2 st 12 p [5–6] | 4.3 ⚑ | 4.1 | 0.0 | 38% |
 | 6 | Ceramon Agora → Plain of the Cayster |  | march | uncertain | 55 | 53 | 3 st 30 p [6–7] | 1.8 ⚑ | 2.8 | 0.0 | 11% |
-| 7 | Plain of the Cayster → Thymbrium |  | march | uncertain | 86 | 77 | 2 st 10 p [7–8] | 8.6 ⚑ | 9.0 | 0.0 | 94% |
-| 8 | Thymbrium → Tyriaeum |  | march | uncertain | 45 | 44 | 2 st 10 p [8–9] | 4.5 | 2.8 | 0.5 | 100% |
+| 7 | Plain of the Cayster → Thymbrium |  | march | uncertain | 86 | 77 | 2 st 10 p [7–8] | 8.6 ⚑ | 9.0 | 0.4 | 94% |
+| 8 | Thymbrium → Tyriaeum |  | march | uncertain | 45 | 44 | 2 st 10 p [8–9] | 4.5 | 1.4 | 0.5 | 100% |
 | 9 | Tyriaeum → Iconium |  | march | inferred | 86 | 68 | 3 st 20 p [9–10] | 4.3 ⚑ | 23.1 | 0.5 | 99% |
 | 10 | Iconium → Dana | Lycaonia, Cappadocia | march | uncertain | 218 | 186 | 5 st 30 p [10–11]; 4 st 25 p [11–13] | 2.4 ⚑; 5.8 | 35.7 | 1.4 | 96% |
 | 11 | Dana → Cilician Gates |  | march | attested | 74 | 62 |  |  | 7.0 | 7.0 | 88% |
 | 12 | Cilician Gates → Tarsus | Cilicia | march | uncertain | 43 | 42 | 4 st 25 p [14–16] | 1.7 ⚑ | 0.9 | 0.5 | 53% |
 | 13 | Tarsus → River Psarus |  | march | inferred | 40 | 39 | 2 st 10 p [16–17] | 4.0 ⚑ | 1.8 | 0.0 | 100% |
 | 14 | River Psarus → River Pyramus |  | march | inferred | 28 | 28 | 1 st 5 p [17–18] | 5.7 | 0.4 | 0.5 | 99% |
-| 15 | River Pyramus → Issus |  | march | inferred | 56 | 52 |  |  | 5.7 | 0.5 | 90% |
+| 15 | River Pyramus → Issus |  | march | inferred | 56 | 52 | 2 st 15 p [18–19] | 3.7 ⚑ | 5.7 | 0.5 | 90% |
 | 16 | Issus → Gates of Cilicia and Syria |  | march | uncertain | 31 | 30 | 1 st 5 p [19–20] | 6.2 | 0.7 | 2.2 | 88% |
 | 17 | Gates of Cilicia and Syria → River Carsus |  | march | uncertain | 0 | 0 |  |  |  |  |  |
 | 18 | River Carsus → Myriandus |  | march | uncertain | 7 | 7 | 1 st 5 p [21–22] | 1.4 ⚑ | 0.9 | 0.0 | 100% |
@@ -696,27 +696,27 @@ The per-leg table, from `data/route.json` (run 2026-10-21, 46 s, after the owner
 | 24 | River Araxes (Syrian) → River Mascas | Arabia | march | uncertain | 106 | 91 | 5 st 35 p [28–30] | 3.0 ⚑ | 1.5 | 0.6 | 21% |
 | 25 | River Mascas → Corsote |  | march | uncertain | 0 | 0 |  |  |  |  |  |
 | 26 | Corsote → Pylae |  | march | uncertain | 276 | 252 | 13 st 90 p [31–32] | 3.1 ⚑ | 0.0 | 1.6 | 0% |
-| 27 | Pylae → The King's Ditch | Babylonia | march | uncertain | 99 | 97 | 3 st 12 p [32–33]; 1 st 3 p [33–34] | 6.7 ⚑; 6.3 | 0.0 | 3.1 | 0% |
+| 27 | Pylae → The King's Ditch | Babylonia | march | uncertain | 99 | 97 | 3 st 12 p [32–33]; 1 st 3 p [33–34] | 6.7 ⚑; 6.3 | 0.0 | 3.7 | 0% |
 | 28 | The King's Ditch → Battlefield (Cunaxa) |  | march | uncertain | 18 | 17 | 2 st [34–35] |  | 0.0 | – | 0% |
 | 29 | Battlefield (Cunaxa) → Wall of Media |  | march | uncertain | 30 | 29 | 3 st [35–36] |  | 0.0 | – | 0% |
 | 30 | Wall of Media → River Tigris |  | march | uncertain | 14 | 12 | 2 st 8 p [36–37] | 1.8 ⚑ | 0.0 | – | 0% |
-| 31 | River Tigris → Sittace |  | march | uncertain | 24 | 24 |  |  | 0.0 | – | 0% |
+| 31 | River Tigris → Sittace |  | march | uncertain | 24 | 24 |  |  | 0.0 | 1.7 | 0% |
 | 32 | Sittace → River Physcus |  | march | uncertain | 80 | 78 | 4 st 20 p [37–39] | 5.2 | 0.0 | 1.1 | 0% |
 | 33 | River Physcus → Opis |  | march | uncertain | 27 | 27 |  |  | 0.0 | 1.1 | 0% |
-| 34 | Opis → Villages of Parysatis | Media | march | uncertain | 84 | 77 | 6 st 30 p [40–42] | 2.8 ⚑ | 0.0 | 0.5 | 0% |
-| 35 | Villages of Parysatis → Caenae |  | march | uncertain | 35 | 35 |  |  | 0.0 | – | 0% |
-| 36 | Caenae → River Zapatas |  | march | uncertain | 175 | 173 | 4 st 20 p [42–44] | 10.5 ⚑ | 0.0 | 0.9 | 0% |
+| 34 | Opis → Villages of Parysatis | Media | march | uncertain | 175 | 172 | 6 st 30 p [40–42] | 5.8 | 0.0 | 0.6 | 0% |
+| 35 | Villages of Parysatis → Caenae |  | march | uncertain | 43 | 31 |  |  | 0.0 | 4.0 | 0% |
+| 36 | Caenae → River Zapatas |  | march | uncertain | 87 | 85 | 4 st 20 p [42–44] | 6.5 | 0.0 | 0.9 | 0% |
 | 37 | River Zapatas → Larisa (Assyrian) |  | march | inferred | 12 | 12 | 2 st [44–45] |  | 0.0 | 0.0 | 0% |
 | 38 | Larisa (Assyrian) → Mespila |  | march | inferred | 33 | 33 | 1 st 6 p [45–46] | 5.5 | 0.0 | 0.6 | 0% |
-| 39 | Mespila → River Centrites | Carduchi | march | attested | 202 | 197 | 5 st 4 p (part) [46–47]; 7 st [47–48] |  | 0.0 | 0.5 | 0% |
-| 40 | River Centrites → River Teleboas | Armenia | march | uncertain | 116 | 112 | 6 st 30 p [48–50] | 3.9 ⚑ | 0.0 | 0.7 | 0% |
+| 39 | Mespila → River Centrites | Carduchi | march | attested | 203 | 197 | 5 st 4 p (part) [46–47]; 7 st [47–48] |  | 0.0 | 3.1 | 0% |
+| 40 | River Centrites → River Teleboas | Armenia | march | uncertain | 116 | 112 | 6 st 30 p [48–50] | 3.9 ⚑ | 0.0 | 0.5 | 0% |
 | 41 | River Teleboas → Sources of the Euphrates |  | march | uncertain | 59 | 55 | 6 st 30 p [50–51] | 2.0 ⚑ | 0.0 | 0.5 | 0% |
 | 42 | Sources of the Euphrates → Snowy plain near Erzurum |  | march | uncertain | 67 | 66 | 3 st 15 p [51–52] | 4.5 ⚑ | 0.0 | 0.0 | 0% |
 | 43 | Snowy plain near Erzurum → Underground villages near Erzurum |  | march | uncertain | 31 | 31 | 1 st [52–53] |  | 0.0 | 0.9 | 0% |
 | 44 | Underground villages near Erzurum → River Phasis (Armenian) |  | march | uncertain | 27 | 26 | 10 st 35 p (part) [53–54] |  | 0.0 | 0.0 | 0% |
 | 45 | River Phasis (Armenian) → River Harpasus | Phasiani, Taochi, Chalybes | march | uncertain | 107 | 68 | 2 st 10 p [54–55]; 5 st 30 p [55–56]; 7 st 50 p [56–57] | 1.1 ⚑; 1.8 ⚑; 0.6 ⚑ | 0.0 | 0.0 | 0% |
 | 46 | River Harpasus → Gymnias | Scythini | march | uncertain | 77 | 67 | 4 st 20 p [58–59]; 4 st 20 p [59–60] | 3.1 ⚑; 0.7 ⚑ | 0.0 | 0.0 | 0% |
-| 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | – | 0% |
+| 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | 2.2 | 0% |
 | 48 | Mount Theches → Trapezus | Macrones, Colchians | march | uncertain | 63 | 55 | 3 st 10 p [61–63]; 2 st 7 p [63–64] | 4.2 ⚑; 3.0 ⚑ | 0.4 | 0.9 | 35% |
 | 49 | Trapezus → Cerasus | Drilae | march | attested | 123 | 112 | 3 st [64–66] |  | 5.2 | 0.5 | 94% |
 | 50 | Cerasus → Cotyora | Mossynoeci, Tibareni | march | inferred | 46 | 44 | 8 st [67–68]; 2 st [68–69] |  | 0.5 | 0.4 | 99% |
@@ -931,6 +931,61 @@ wrong match is the one Wave 10 learnt from Pleiades' traps: a name is taken only
 the record's province and its distance from the place the author describes agree with
 him, and a name that recurs nearby without a way to choose stays a note. The credit is on
 the index page; OpenStreetMap stays out, since its ODbL would bind the file.
+
+**Wave 12: the research folded in, and the owner's answers** (2026-11-05; the reports are
+`docs/GREEK_CHECK.md` (E), `docs/SOURCES_FOUND.md` (F), `docs/TRAVELLERS.md` (G) and
+`docs/COLLATION.md` (I); the owner took every recommendation, all of it revisable after
+the first version's feedback).
+
+- *The text is the 1890 print's.* The Gutenberg file proved a careless copy of Dakyns'
+  printed *Works*, vol. I (Macmillan 1890), whose OCR is committed: ten clauses skipped
+  between like phrases (the Pyramus clause of 1.4.1 among them), some 200 places where words were dropped,
+  misread or added in the body, slips in the notes, and a lost note (after Cleanor,
+  2.5.37). All are restored by the parser (`ERRATA`, 243 entries; `LOST_NOTES`), under the
+  rule that Gutenberg quirks do not show; the volume's own printed errata, which the
+  transcriber applied, stand. Three restorations changed words `seed_legs.py` cites, and
+  its find phrases follow the print. The transcription also abridges Dakyns' notes (158
+  of about 315 kept, some 4,000 words cut from those); that is listed in the collation
+  and left for now.
+- *Issus has its figure.* The restored clause makes the two stages and fifteen parasangs
+  from the Pyramus to Issi Dakyns' own words, so b4's option B needs no rule for figures
+  from the Greek: leg 15 runs at 3.71 km a parasang, flagged, still `inferred`.
+- *b1′, Caenae and the villages of Parysatis, are moved.* Caenae to Senn (Pleiades
+  894088), where Rennell (pp. 129–131) and Ainsworth (p. 118) put it. The villages to
+  Ainsworth's figures, a long march of eighteen to twenty miles below the point opposite
+  Senn (pp. 118, 119): the Tigris stem 30.6 km in a straight line below Senn, 34.9674 N,
+  43.5364 E. Task F's GeoNames match for Ainsworth's Tel Geloos (Tall ‘Allūs) is not
+  taken: Rich's own narrative (1836, vol. II, pp. 136–140, committed) has Tel Geloos by
+  Qayyarah, above Assur and the Lesser Zab, so Ainsworth's names contradict his distances.
+  Grote's villages on the Lesser Zab (pp. 68–69) were run against them: Grote's leave
+  both figures flagged (6.90 and 4.45 km a parasang), Ainsworth's bring both into the band
+  (5.84 and 6.46), and Grote's point is an alternative. Both stay `low`.
+- *Charmande to Hit* (Pleiades 894008), Ainsworth's (p. 84) and Rennell's (p. 107)
+  identification; not a stage, so no line moves.
+- *Declined:* the GSHHG coast for the land mask (b5a, F3): it would put Perinthus and
+  Selymbria on land, but the mask would then disagree with the drawn Natural Earth coast,
+  the Thebe plain would fall in the sea instead, and the derived mask would carry the
+  LGPL. Task G's moves of Pylae, the King's Ditch and the battlefield (Grote), the
+  Teleboas (Layard) and Gymnias (Grote) are declined as moves and kept as alternatives;
+  Thapsacus at Dibsi Faraj needs a source.
+- *Recorded, no point moved:* sourced alternatives for Thapsacus (Ainsworth's Sura,
+  Rennell's El Dar), Gymnias (Ainsworth, Rennell, Grote, Paradeisopoulos), the villages,
+  the Teleboas, Pylae and Cunaxa; Thapsacus' description corrected (the point is not at
+  Dibsi Faraj); Pleiades' unlocated records for nine places; Plutarch's 500 stadia for
+  Cunaxa and Arrian's Cerasus in their provenance; Pellene and Atarneus noted as Dakyns'
+  readings; the Greek's 18,600 stades in the Cotyora tally; Diodorus' different days as
+  notes on three legs; the Psarus' three plethra beside Dakyns' two hundred feet. Three
+  notes of `data/reconstructions.json` became GeoNames waypoints (Rennell's Comasour,
+  Paradeisopoulos' Zivin, Ainsworth's distances for the villages).
+- *A marker rule mended.* The line from Opis to the new villages cuts across a bend of
+  the Tigris, outside Media's corridor, and comes back, so the middle of its first and
+  last points inside fell outside: where that happens, the marker is at the middle of
+  the length inside (`infer_route.py`, `place_markers`). No other marker moved.
+- *Not decided:* splitting the Chalybes into those of Book IV and the Pontic Chalybes of
+  5.5.1 (F2b), which no one put to the owner. H, the georeferenced maps, was not run.
+
+After all of it: 74 legs, 13 attested, 13 inferred, 48 uncertain; 26 of 40 parasang
+figures flagged (28 before b1′); 158 waypoints and 102 notes.
 
 ## Shaky, and knowingly so
 

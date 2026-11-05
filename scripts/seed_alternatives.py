@@ -23,7 +23,8 @@ import common
 MIN_KM = 15
 
 # place id -> alternatives from the readable sources in data/raw/, each 15 km or more
-# from the map's point (the owner's answers to a1, a2 and a5 of docs/CORRECTIONS.md)
+# from the map's point (the owner's answers to a1, a2 and a5 of docs/CORRECTIONS.md, and to Wave 12's
+# proposals, 2026-11-05)
 HAND = {
     "theches": [{
         "lat": 40.4664, "lon": 40.1616,
@@ -48,6 +49,68 @@ HAND = {
                  "over the Aras 8 geographical miles north-west of where he puts the guide's desertion, 36 east of "
                  "Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 31 km from "
                  "the map's point. He says himself that the crossing cannot be placed."),
+    }],
+    # Wave 12 (docs/SOURCES_FOUND.md F5a and F5b, docs/TRAVELLERS.md P1 and P5), the owner's answer of 2026-11-05
+    "thapsacus": [{
+        "lat": 35.8974, "lon": 38.7795,
+        "source": "Ainsworth 1844, p. 69", "uri": "https://pleiades.stoa.org/places/668376",
+        "note": ("Ainsworth's Thapsacus is the ford of the Anezeh at Suriyeh (Sura), forty-five miles below Balis; "
+                 "the point is Pleiades 668376 Soura, 21 km from the map's point. Which is right is not settled."),
+    }, {
+        "lat": 35.3304, "lon": 40.13,
+        "source": "Rennell 1816, pp. 58-60", "uri": "https://archive.org/details/10216448bsb",
+        "note": ("Rennell's Thapsacus is El Dar (Deir ez-Zor), about two and a half marches above the Khabour; the "
+                 "point is the Natural Earth town, 155 km from the map's point. Which is right is not settled."),
+    }],
+    "gymnias": [{
+        "lat": 39.9204, "lon": 41.29,
+        "source": "Ainsworth 1844, p. 186", "uri": "https://archive.org/details/travelsintrackt00ainsgoog",
+        "note": ("Ainsworth's Gymnias is Erz-Rum (Erzurum), reached in four marches from the river of Kars; the "
+                 "point is the Natural Earth town, 99 km from the map's point. Which is right is not settled."),
+    }, {
+        "lat": 39.9982, "lon": 42.035,
+        "source": "Rennell 1816, pp. 236-237", "uri": "https://archive.org/details/10216448bsb",
+        "note": ("Rennell's Gymnias is Comasour on the Aras, on the eastern border of Passin; the point is GeoNames "
+                 "742749 Kirkgozeler (formerly Komasor), Horasan, 157 km from the map's point. Which is right is not "
+                 "settled."),
+    }, {
+        "lat": 40.464, "lon": 39.484,
+        "source": "Grote 1880, p. 118", "uri": "https://www.gutenberg.org/ebooks/51182",
+        "note": ("Grote thinks Gymnias probably Gumisch-Khana (Gumushane), for the name, the situation and the silver "
+                 "mines, as a possible line rather than a proven one; the point is the Natural Earth town, 66 km "
+                 "from the map's point. Which is right is not settled."),
+    }, {
+        "lat": 40.7894, "lon": 43.8475,
+        "source": "Paradeisopoulos 2013, GRBS 53, p. 665", "uri": "https://grbs.library.duke.edu/",
+        "note": ("Paradeisopoulos' Gymnias is Gyumri, after Diodorus' fifteen days to Theches; the point is the "
+                 "Natural Earth town, 312 km from the map's point. Which is right is not settled."),
+    }],
+    "villages_of_parysatis": [{
+        "lat": 35.244, "lon": 43.427,
+        "source": "Grote 1880, pp. 68-69", "uri": "https://www.gutenberg.org/ebooks/51182",
+        "note": ("Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming "
+                 "it; the point is its confluence with the Tigris in HydroRIVERS, 32 km up the river from the map's "
+                 "point, which follows Ainsworth's distances. Which is right is not settled."),
+    }],
+    "teleboas_river": [{
+        "lat": 38.394, "lon": 42.123,
+        "source": "Layard 1853, p. 59", "uri": "https://www.gutenberg.org/ebooks/39897",
+        "note": ("Layard's Teleboas is the river of Bitlis, reached somewhat below the town; the point is the Natural "
+                 "Earth town, about 65 km from the map's point, the Karasu of Mus, which Ainsworth, Grote and "
+                 "Paradeisopoulos read. Which is right is not settled."),
+    }],
+    "pylae": [{
+        "lat": 33.5971, "lon": 42.8788,
+        "source": "Grote 1880, pp. 36, 42", "uri": "https://www.gutenberg.org/ebooks/51182",
+        "note": ("Grote's Pylae lie a few miles below Hit, four by his reckoning; the point is 6.4 km down the "
+                 "HydroRIVERS Euphrates from Hit, about 50 km from the map's point. Which is right is not settled."),
+    }],
+    "cunaxa": [{
+        "lat": 33.3112, "lon": 43.7732,
+        "source": "Grote 1880, p. 42", "uri": "https://www.gutenberg.org/ebooks/51182",
+        "note": ("Grote's battlefield lies a little below Felujah (Fallujah), three or four miles by his reckoning, "
+                 "on Plutarch's 500 stadia from Babylon; the point is 5.6 km down the HydroRIVERS Euphrates from "
+                 "Fallujah, about 44 km from the map's point. Which is right is not settled."),
     }],
 }
 NOT_SITES = {"river", "river headwaters", "river/city", "region", "district", "plain",

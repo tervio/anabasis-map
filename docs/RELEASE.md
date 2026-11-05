@@ -18,11 +18,13 @@ since the last review:
 
 1. `index.html`: the new sections at the foot, "Corrections and questions" and "Credits
    and licences", and the version line.
-2. `provenance.html#open-questions`: the ten questions put to readers. Is the list the
+2. `provenance.html#open-questions`: the nine questions put to readers (ten until Charmande was answered in Wave 12). Is the list the
    right one, and is the tone right for strangers?
 3. `anabasis_map.html#ophrynium`: the new stage, and the leg from Lampsacus split there.
-4. `anabasis_map.html#zapatas_river`: the Zapatas at the Great Zab's mouth; the leg from
-   Caenae now flagged at 10.5 km a parasang (the cost of b1, open question 1).
+4. `anabasis_map.html#zapatas_river`: the Zapatas at the Great Zab's mouth; with Caenae at
+   Senn and the villages of Parysatis at Ainsworth's distance below it (Wave 12, b1′), the
+   leg from Caenae runs at 6.5 km a parasang and the leg from Opis at 5.8, neither
+   flagged (`#villages_of_parysatis`, `#caenae`).
 5. `anabasis_map.html#centrites_river`: the crossing at the Botan's mouth; the Carduchian
    episodes (III.12 to IV.4) re-placed along the redrawn leg.
 6. `anabasis_map.html#halys_river` and `#iris_river`: the two Pleiades points that stand

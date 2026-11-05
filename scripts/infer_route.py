@@ -1080,11 +1080,18 @@ def place_markers(inf, leg, res, a, b, regions_by_id):
             prev_idx = best
             continue
         first, last = inside[0], inside[-1]
-        whole = first <= step and last >= total - step
+        gap = any(b - a > 1.5 * step for a, b in zip(inside, inside[1:]))
+        whole = first <= step and last >= total - step and not gap
         target = (first + last) / 2
+        note = "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region" if whole else None
+        if gap and not inf.point_in_extent(point_at_km(pts, cum, target)[0], t, r):
+            # the line leaves the extent and comes back, and the middle falls outside:
+            # the marker is at the middle of the length that lies inside
+            target = inside[len(inside) // 2]
+            note = ("the line leaves the extent and comes back: the marker is at the middle of the "
+                    "length inside it")
         pt, after = point_at_km(pts, cum, target)
         idx = insert_vertex(pts, pt, after)
-        note = "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region" if whole else None
         out.append((t["id"], idx, note))
         prev_idx = idx
     # unknown extents: midway between the neighbouring markers along the line
