@@ -343,7 +343,7 @@ LEGS = {
         clues=[("Corsote, a big deserted city ringed by the Mascas", "Here stood a big deserted city called Corsote")],
         notes=["The Mascas and Corsote are the same point in the dataset: a zero-length leg."]),
     "pylae": dict(
-        figures=[("Thence they continued their march thirteen desert stages--ninety parasangs--with the Euphrates still on their right, until they reached the Gates", {})],
+        figures=[("Hence they continued their march thirteen desert stages--ninety parasangs--with the Euphrates still on their right, until they reached the Gates", {})],
         clues=[("thirteen desert stages, ninety parasangs, with the Euphrates still on the right, to the Gates", "thirteen desert stages--ninety parasangs--with the Euphrates still on their right"),
                ("neither grass nor tree; the baggage animals starve; some stages very long, pushing on to water or fodder", "Some of the stages were very long, whenever they had to push on to find water or fodder"),
                ("Charmande across the Euphrates, where the soldiers bought provisions, crossing on skin rafts", "was a large and flourishing city named Charmande")],
@@ -628,7 +628,7 @@ LEGS = {
         clues=[("Xenophon goes on from Lampsacus to Ophrynium the next day and sacrifices there", "The next day Xenophon went on to Ophrynium and sacrificed")],
         notes=["The text names Xenophon only, but the march through the Troad sets out \"from that place\" (7.8.1), so the army is taken to have been with him (case D66 of docs/DECISIONS.md; Ophrynium became a stage on the owner's answer to C3 of docs/MISSING_PLACES.md). The text gives no way from Lampsacus; the Hellespont shore past Abydos and Dardanus is the obvious one."]),
     "troad": dict(
-        clues=[("from Ophrynium through the Troad", "From that place they marched through the Troad")],
+        clues=[("from Ophrynium through the Troad", "From this place they marched through the Troad")],
         attested=0,
         notes=[]),
     "mount_ida": dict(
@@ -808,7 +808,7 @@ BRANCHES = [
     dict(id="menon-into-cilicia", case="D1", name="Menon's division", unit="Menon's division, escorting the Cilician queen", who="Menon the Thessalian",
          size="1,000 hoplites and 500 peltasts when they joined at Colossae (1.2.6); two companies, a hundred hoplites, lost on the way (1.2.21)",
          mode="march", start="iconium", end="tarsus", through=["lycaonia"],
-         clues=[("after the five stages through Lycaonia, Cyrus sends the Cilician queen home by the quickest route with Menon and his soldiers as escort", "At this point Cyrus sent back the Cilician queen to her own country by the quickest route"),
+         clues=[("after the five stages through Lycaonia, Cyrus sends the Cilician queen home by the quickest route with Menon and his soldiers as escort", "At this point Cyrus sent back the Cilician queen into her own country by the quickest route"),
                 ("Syennesis leaves the pass, Menon's army being already in Cilicia on his side of the mountains", "doubtless, after perceiving that Menon's army was already in Cilicia"),
                 ("Epyaxa reaches Tarsus five days before Cyrus", "Epyaxa, Syennesis's queen, had reached Tarsus five days in advance of Cyrus"),
                 ("two companies of Menon's division lost crossing the mountains into the plain", "During their passage over the mountains into the plain, two companies")],

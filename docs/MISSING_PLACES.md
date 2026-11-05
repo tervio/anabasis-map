@@ -1009,6 +1009,8 @@ proposal.
 
 ### C30. The Lyceum
 
+*Since 2026-11-05 the text reads "Lyceum", as the 1890 print does (`docs/COLLATION.md`); "Lycium" was the Gutenberg file's.*
+
 - **Text.** 7.8.1: Eucleides the seer is "the son of Cleagoras, who painted 'the dreams
   (1)' in the Lycium". Dakyns' note 1 discusses the reading (dreams or frescoes), not
   the place.

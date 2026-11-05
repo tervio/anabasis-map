@@ -139,7 +139,7 @@ chapter is `{n, paragraphs[]}`, and each paragraph:
 | --- | --- |
 | `section` | the section the paragraph begins with, or `null` |
 | `marks` | every section whose number the Gutenberg file prints in this paragraph's margin, as `[section, offset]`; the offset is the character position in `text` of the words the section begins with (`SECTION_STARTS` in `scripts/fetch_text.py`, read against Brownson's Loeb translation, places the 196 that do not begin at the start of their printed line) |
-| `text` | the paragraph, lines joined with single spaces, the marginal numbers removed, Dakyns' inline footnote markers `(n)` kept (the one whose note the Gutenberg text lost is dropped), the transcription's evident misprints corrected (`ERRATA`) |
+| `text` | the paragraph, lines joined with single spaces, the marginal numbers removed, Dakyns' inline footnote markers `(n)` kept (the note the Gutenberg text lost is restored from the 1890 print by `LOST_NOTES`), the transcription's departures from the 1890 print corrected (`ERRATA`, `docs/COLLATION.md`) |
 | `notes` | Dakyns' footnotes cited in this paragraph, `{n, text}`, numbered per chapter as he numbered them |
 
 The anchors the text page gives these are described in `docs/ROADMAP.md` (Conventions)

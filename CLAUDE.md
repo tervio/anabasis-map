@@ -23,7 +23,10 @@ the `scripts/build_*.py` that renders the page, or the data, and run
 **Never hand-edit `data/anabasis_dakyns.json`.** It is `scripts/fetch_text.py`'s parse of
 the committed Gutenberg file, `data/raw/pg1170.txt`, which is never edited either. Fix
 the parser and re-run it. The owner's rule: Gutenberg quirks do not show in the outputs.
-A misprint goes into the parser's `ERRATA`; each section number stands at the words its
+Where the transcription departs from the printed edition it was made from (Dakyns, *Works*,
+vol. I, Macmillan 1890, `data/raw/dakyns_1890_vol1_ocr.txt.gz`, collated in full in
+`docs/COLLATION.md`), the print's words go into the parser's `ERRATA` (a misprint, a
+word dropped, misread or added) and a note it lost into `LOST_NOTES`; each section number stands at the words its
 section begins with (`SECTION_STARTS`, read against Brownson's Loeb translation, because
 the file prints the numbers beside nearby lines); the text page gives transliterated
 Greek in italics and curly quotes. Dakyns' own spellings stay.
@@ -400,7 +403,11 @@ silently drifting.
   release adds more, extend the exclusion lists there rather than editing `geo.json`.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset
   says so in `meta.notes`.
-- The Gutenberg text has one footnote marker without a footnote ("(3)" after Cleanor in
-  II.5). The parser drops the marker. Do not "fix" it by inventing a note.
+- The Gutenberg text lost Dakyns' note "(3)" after Cleanor in II.5, restored from the
+  1890 print by `LOST_NOTES`, and abridges his other notes (about 315 in the print, 158
+  in the file, and some 4,000 words cut from those it keeps: page cross-references, Greek,
+  sterling values, readings). The cuts are listed in `docs/COLLATION.md` and left as
+  they are for now (the owner's answer, 2026-11-05). Never write a note the print does
+  not have.
 - Pleiades places Thapsacus 735 km from ours and Gymnias 127 km away. Those are
   recorded on the provenance page, not resolved; do not move the points to match.

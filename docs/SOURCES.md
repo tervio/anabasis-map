@@ -27,14 +27,18 @@ begins, often a line or several after it; the parser places each at the words th
 section begins with, read against Brownson's Loeb translation (Perseus,
 `canonical-greekLit`, `tlg0032.tlg006.perseus-eng2.xml`, CC BY-SA 4.0, consulted for the
 section boundaries only, nothing copied). The Greek that Dakyns quotes is the
-transcriber's transliteration, in braces, which the text page sets in italics. One
-footnote marker, "(3)" after Cleanor's name in II.5, has no note in the Gutenberg text;
-the parser drops it rather than invent a note. The transcription's evident misprints
-(33, such as "enojoying" and "Syenesis") are corrected by the parser's `ERRATA`; so are
-the words it dropped where the eye skipped between two like phrases (three so far, among
-them the Pyramus clause of 1.4.1), restored from the printed edition the transcription
-was made from: Dakyns, *The Works of Xenophon*, vol. I (Macmillan 1890), the Cornell
-University Library scan on archive.org, public domain (`data/raw/dakyns_1890_vol1_ocr.txt.gz`).
+transcriber's transliteration, in braces, which the text page sets in italics. The
+transcription was made from Dakyns' printed edition, *The Works of Xenophon*, vol. I
+(Macmillan 1890; the Cornell University Library scan on archive.org, public domain,
+`data/raw/dakyns_1890_vol1_ocr.txt.gz`), and Wave 12 collated the two in full
+(`docs/COLLATION.md`). The parser's `ERRATA` restore the print's words wherever the file
+departs from them: its evident misprints ("enojoying", "Syenesis"), the clauses the eye
+skipped between two like phrases (the Pyramus clause of 1.4.1 among ten), single words
+dropped, misread or added, and slips inside the notes, 243 entries in all; the volume's
+own printed errata, which the transcriber applied, stand. The note Gutenberg lost after
+Cleanor's name in II.5 ("Of Orchomenus in Arcadia.", p. 138) is restored by `LOST_NOTES`.
+The file abridges Dakyns' notes (158 of about 315, those kept shortened); the cuts are
+listed in the collation and not restored.
 The continuation of note 4 to VII.5 (the Aeschylus lines), unindented in the file, is
 attached to the note.
 

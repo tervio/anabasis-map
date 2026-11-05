@@ -331,6 +331,39 @@ ERRATA = [
     ("could be 'magidised'", "could be 'magadised'"),   # 7.3.33, p. 291
     ("rugged Salmudesian jaw", "rugged Salmydesian jaw"),   # 7.5.14, p. 299
     ("Arbacus, of Media", "Arbacas, of Media"),   # 7.8.20, p. 318
+    # Three misreadings task I left out because seed_legs.py cites the words; applied with
+    # the find phrases changed to the print's words (2026-11-05, the owner's answer):
+    ("Cilician queen to", "Cilician queen into"),   # 1.2.15, p. 85
+    ("provisioned themselves. Thence", "provisioned themselves. Hence"),   # 1.5.3, p. 96
+    ("From that place", "From this place"),   # 7.8.1, p. 315
+    # Words the transcription added that the print lacks, class (c) of docs/COLLATION.md,
+    # removed on the owner's answer (2026-11-05); each read in the OCR, Dakyns' own idiom:
+    ("return home against", "return against"),   # 1.3.15, p. 90
+    ("undertook to the", "undertook the"),   # 1.7.1, p. 101
+    ("were once more", "were more"),   # 1.7.4, p. 102
+    ("asking him whether", "asking whether"),   # 1.8.10, p. 106
+    ("doors. Not long after", "doors. Not long after,"),   # 2.5.32, p. 137
+    ("that, at one and the same", "at one and the same"),   # 2.5.32, p. 137
+    ("give us the", "give the"),   # 2.5.39, p. 139
+    ("least to die", "least die"),   # 3.2.2, p. 153
+    ("right that you", "right you"),   # 3.2.16, p. 155
+    ("next day was", "next was"),   # 3.4.16, p. 166
+    ("yet on the", "yet the"),   # 3.4.34, p. 169
+    ("is a fearful", "is fearful"),   # 4.6.11, p. 198
+    ('he, "that this', 'he, "this'),   # 4.8.1, p. 204
+    ("removed from the Hellenic", "removed from Hellenic"),   # 5.4.30, p. 224
+    ("and for me.", "and me."),   # 5.6.25, p. 233
+    ("went on their", "went their"),   # 6.1.11, p. 247
+    ("he had beheld", "he beheld"),   # 6.1.17, p. 248
+    ("too late. Returning", "late. Returning"),   # 6.5.28, p. 267
+    ("was the same man", "was the man"),   # 6.6.2, p. 268
+    ("of it all,", "of all,"),   # 7.2.28, p. 285
+    ("as seemed to him", "as seemed him"),   # 7.3.21, p. 290
+    ("But the next day Seuthes", "But next day Seuthes"),   # 7.4.1, p. 294
+    ("them to pluck", "them pluck"),   # 7.4.12, p. 296
+    ("of the Maesades,", "of Maesades,"),   # 7.5.1, p. 298
+    ("you have won this", "you won this"),   # 7.7.5, p. 308
+    ("whole army under the", "whole army under"),   # 7.8.20, p. 318
 ]
 
 # Footnotes the Gutenberg file lost, restored from the printed edition (Macmillan 1890,
@@ -391,7 +424,7 @@ SECTION_STARTS = {
     "2.5.11": "\"I coveted the friendship",
     "2.5.17": "I ask you, does",
     "2.5.24": "Throughout this speech he",
-    "2.5.32": "Not long after that,",
+    "2.5.32": "Not long after,",
     "2.5.39": "To this the Hellenes",
     "2.6.5": "Having got this money,",
     "2.6.11": "Accordingly, in any strait,",
