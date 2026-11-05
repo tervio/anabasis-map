@@ -187,3 +187,52 @@ name. The full record, with what each one gave, is `docs/TRAVELLERS.md`.
 | R. Curzon, *Armenia: a Year at Erzeroom* (1854); J. Morier, *A Journey through Persia, Armenia and Asia Minor* (1812); W. E. Curtis, *Around the Black Sea* (1911); E. B. Soane, *To Mesopotamia and Kurdistan in Disguise* (1912); *Journeys to Bagdad*; *Bagdad, Babylon, Ninive*; Gutenberg #58361, #51819, #64843, #70715, #20095, #71601 | allusions to the retreat (the snows of Kurdistan, the caravan road to Trebizond "the same that Xenophon followed", the Karduchi as the Kurds) | public domain | **dead end**: no identification of a place |
 | D. Anastasopoulos, tr., *Κύρου Ἀνάβασις*, vol. II (Athens 1911); Gutenberg #40061 | a translation into modern Greek | public domain | **not read** for notes; a translation, outside the task |
 | Pleiades 857295 Pyxites | Barrington's Pyxites, "near Prytanis", Directory: Değirmendere | CC BY | **a trap**, recorded for whoever looks names up next: Barrington's Pyxites is a river east of Rize; the Pyxitis of the nineteenth-century writers is the Değirmendere at Trabzon, whose valley leads to Bayburt |
+
+## The text checked against the Greek (Wave 12, task E, 2026-11-04)
+
+From `docs/GREEK_CHECK.md`, folded in on merge (2026-11-05).
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| Perseus, Xenophon *Anabasis*, Greek, Marchant (Oxford 1904), `tlg0032.tlg006.perseus-grc2.xml` (canonical-greekLit `282e6f5`) | all 1,469 standard sections; the figures and names read here | CC BY-SA 4.0 (the encoding); the text public domain | **chosen**: `data/raw/perseus_xenophon_anabasis_grc2.xml.gz` |
+| Perseus, Brownson's English (Loeb 1921–22), `…perseus-eng2.xml` | the second witness; translated from Brownson's own Greek, so it records some readings Marchant does not (4.5.3, 4.7.16) | CC BY-SA 4.0 (the encoding); the translation public domain in the US | **chosen**: `data/raw/perseus_xenophon_anabasis_eng2.xml.gz` (the same file as Wave 10's, SHA-256 `f4c88203…`) |
+| Perseus, Arrian *Periplus Ponti Euxini*, Hercher–Eberhard (Teubner 1885), `tlg0074.tlg004.perseus-grc2.xml` | the stadia of the south coast of the Pontus, Byzantium to Trapezus and on to Dioscurias | CC BY-SA 4.0; the text public domain | **chosen**: `data/raw/perseus_arrian_periplus_grc2.xml.gz` |
+| Perseus, Diodorus Books 11–17, Greek of the Loeb (Oldfather, vol. VI, 1954, for Book 14), `tlg0060.tlg001.perseus-grc4.xml` | 14.19–31, the expedition in brief, with days of its own | CC BY-SA 4.0 as Perseus licenses it; the Loeb Greek may be in copyright in the US, which Perseus' licence covers | **chosen**: `data/raw/perseus_diodorus_11-17_grc4.xml.gz`; the only Book 14 in the repository (`grc5` and `grc6` are Books 1–5 and 18–20) |
+| Vogel's Teubner Diodorus, vol. 3 (1893), on archive.org | the public-domain Greek of Book 14 | public domain | **second best**, not fetched: archive.org is refused from the cloud; at hand locally if the Loeb Greek's status matters |
+| Perseus, Plutarch *Artaxerxes*, Perrin (Loeb 1926), Greek and English, `tlg0007.tlg064.perseus-grc2.xml`, `…eng2.xml` | 7.1 the ditch, 8.2 Cunaxa and its distance from Babylon | CC BY-SA 4.0; the 1926 texts public domain in the US | **chosen**: `data/raw/perseus_plutarch_artaxerxes_grc2.xml.gz`, `…_eng2.xml.gz` |
+| Perseus, Strabo *Geographica*, Meineke (Teubner 1877), `tlg0099.tlg001.perseus-grc2.xml` | 2.1.21–24 and 16.1.21–24 (Thapsacus), 11.12.3 (the sources), 12.2.9 (Tyana), 16.1.11 | the repository's CC BY-SA 4.0 (the file itself states none); the text public domain | **chosen**: `data/raw/perseus_strabo_geography_grc2.xml.gz` |
+| Perseus, Strabo in English: Jones (Loeb 1924–29, `eng4`) and Hamilton–Falconer (Bohn 1854–57, `eng3`) | translations | CC BY-SA 4.0 | **second best**: not needed, the Greek read directly; not committed |
+| Perseus, Strabo 12.3 (the Pontic coast in stadia) | a second set of coastal distances | as above | **second best**: Arrian's itinerary is complete station by station and Strabo's is not; not tabled |
+| Pleiades `places.csv`, `names.csv`, the mirror `isawnyu/pleiades-datasets` (HEAD `9277abf`) | Greek attested forms and unlocated records: the nine of §2c, Metropolis (860834), the Zeugma (658636), Tyana (648801), Thapsacus' rough point (674270) | CC BY | **chosen** for the lookups; not committed (the roadmap's rule) |
+| Dakyns' printed *Works of Xenophon*, vol. I (Macmillan 1890), on archive.org | the check of G10: Dakyns' own words or the transcription's | public domain | **dead end** from the cloud: archive.org refused by the proxy (403) |
+| The Perseus catalogue at `api.github.com` | listing the repository's files | — | **dead end**: refused for repositories outside the session; a shallow `git clone` of `PerseusDL/canonical-greekLit` served instead |
+
+## Sources for the open questions (Wave 12, task F, 2026-11-04)
+
+From `docs/SOURCES_FOUND.md`, folded in on merge (2026-11-05), with the local check of Rich.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| C. J. Rich, *Narrative of a Residence in Koordistan* (1836), vol. II, the text (University of Toronto scan on archive.org, read locally 2026-11-05) | ch. XVIII, pp. 136–140: Tel Geloos is a mound by Kyara (Qayyarah), above Assur and the Lesser Zab's mouth | public domain | **chosen** as the check of F1a: Rich's Tel Geloos is not GeoNames' Tall ‘Allūs, 95 km lower, and Ainsworth's naming of the villages contradicts his own distances; committed, `data/raw/rich_1836_koordistan_vol2_ocr.txt.gz` |
+| Lynch's survey of the Tigris (Indian Navy, before 1844), Ainsworth's "Lynch's map" | Tel Kunus | public domain | **dead end** from the cloud: no host with a scan answered (archive.org, Commons, BL, HathiTrust, Google Books); for the local session or H |
+| C. J. Rich, *Narrative of a Residence in Koordistan* (1836), its map | Tel Geloos | public domain | **dead end** from the cloud, as above |
+| GeoNames extract, `data/raw/geonames_box.tsv.gz` | Tall ‘Allūs (417355), Dibsi Faraj (170679), Kırkgözeler/Komasor (742749), Zivin (739232, 750227), Micingirt (745161, 738699, 749800), Çaldıran (319823, 319822), Hīt (95788), Aski Kalak (96833); no Kunus, no Senn, no Gopar | CC BY 4.0 | **chosen**: each match with its province and distance stated |
+| Pleiades `places.csv`, `names.csv` (GitHub mirror, 2026-11-04) | Senn 894088, Hit 894008, Soura 668376, Athis/Neocaesarea (Dibsi Faraj) 668201, Chalybes 857083, the Mardoi records, the Locrides; 674270 Thapsacus is a rough placeholder | CC BY | **chosen** for the points; 674270 **poor** (no location) |
+| `basemap-data-hires` 2.0.0 on PyPI, `gshhs_f.dat` (GSHHG 2.3.6 full, via GMT 5) | the full-resolution shoreline | LGPL-3.0-or-later | **chosen** for b5a: the first route to GSHHG from the cloud; extract committed; the move it made possible was declined on 2026-11-05 |
+| GSHHG at www.soest.hawaii.edu and www.ngdc.noaa.gov | the same, at the source | LGPL | **dead end** from the cloud (403), as in Wave 10 |
+| conda-forge `gshhg-gmt` | GSHHG in GMT's netCDF form | LGPL | **second best**: the host answered, the package was not fetched, since the PyPI copy served |
+| Natural Earth 10m land v5.1.2 (mirror) | the current mask's land | public domain | **kept**, for the comparison |
+| Perseus Greek, `tlg0032.tlg006.perseus-grc2.xml` (Marchant) | Μάρδοι (4.3.4), Σελινοῦς (5.3.8), Λοκρόν (7.4.18), the 2.4.27–28 and 1.5.10 figures | CC BY-SA 4.0 (the encoding); the text public domain | **chosen** for the name forms; committed, kept as task E's gzipped copy |
+| Brownson, `...perseus-eng2.xml` | the note on 5.5.1 (the Pontic Chalybes an outlying tribe of the Book IV people); no note on the Mardians, the Selinus or Locris | CC BY-SA 4.0 (the encoding); the translation public domain in the US | **chosen** for F2b; committed, kept as task E's gzipped copy |
+| Paradeisopoulos 2013 and 2014 (`data/raw/`), re-read | p. 648 (2013) and p. 232 n. 46 (2014): Bayburt the conventional Gymnias, Lendle's; pp. 235–236 (2014): the Khaldians at Zivin, the conventional route Pasinler–Yusufeli with the Chalybes undocumented | CC BY 3.0 | **chosen** for F2a and F5b |
+| Ainsworth 1844 (`data/raw/`), re-read pp. 117–119 | the two distances for the villages; the Zab ferries Kelek Yezidi and Kelek Gopar | public domain | **chosen** for F1a and the side finding |
+| Rennell 1816 (`data/raw/`), re-read pp. 236–237 | Comasour's description | public domain | **chosen** for F5b |
+| Ainsworth, Rennell, Paradeisopoulos on the Mardians, the Ephesian Selinus, Locris | nothing | — | **dead end** |
+| archive.org, Wikimedia Commons, the BL, HathiTrust, Google Books, Gallica, the Library of Congress, David Rumsey, Old Maps Online, the Leventhal Center, the MDZ, Heidelberg, e-rara, the Bodleian, Europeana, Wikipedia, Wikisource, Wikidata (2026-11-04) | scans and their catalogues | various | **not reachable** from this cloud environment (proxy 403); not a verdict on the sources |
+
+## The printed Dakyns (Wave 12, 2026-11-05)
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| Dakyns, *The Works of Xenophon*, vol. I (Macmillan 1890), the Cornell University Library scan on archive.org (`cu31924072144953`) | the printed text the Gutenberg transcription was made from; OCR good enough to read every page, running heads give the page | public domain | **chosen**: `data/raw/dakyns_1890_vol1_ocr.txt.gz`; the source of the `ERRATA` that restore the words the transcription dropped, and of task I |
+| The same volume, the Google scan of the Oxford copy on archive.org (`worksxenophon00xenogoog`) | the same text and pagination | public domain, with Google's usage notice | **second best**: read first (2026-11-04, the six counts of E's G10 all Dakyns' own); the Cornell scan carries no usage notice and was committed instead |

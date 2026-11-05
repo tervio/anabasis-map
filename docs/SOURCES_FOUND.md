@@ -79,8 +79,8 @@ about thirty miles above the mouth, matches GeoNames 96833 Xebat (Aski Kalak); s
 - **The build** (`python3 scripts/build.py`) was run twice on this branch with the three
   new raw files in place: it passes, and neither run changes a generated file.
 - **The Greek and Brownson** were read by standard section in the Perseus files, now
-  committed (`data/raw/tlg0032.tlg006.perseus-grc2.xml`, Marchant's OCT; and
-  `...perseus-eng2.xml`, Brownson's Loeb, the same file Wave 10 read: SHA-256
+  committed (`data/raw/perseus_xenophon_anabasis_grc2.xml.gz`, Marchant's OCT; and
+  `perseus_xenophon_anabasis_eng2.xml.gz`, Brownson's Loeb, the same file Wave 10 read: SHA-256
   f4c88203…). Perseus numbers the sections in the Greek way, which is sometimes one
   off the mark the dataset cites (4.3.4 here is the dataset's 4.3.1, 5.3.8 its 5.3.7,
   2.4.28 the second half of its 2.4.27); both are given.
@@ -189,6 +189,13 @@ the `bank` constraint of legs 35 and 36 is kept, not dropped.
 
 ### F1a. Proposal: the villages of Parysatis
 
+> *On merge (2026-11-05), the local session read Rich's own narrative* (vol. II, ch. XVIII,
+> pp. 136–140, `data/raw/rich_1836_koordistan_vol2_ocr.txt.gz`): his Tel Geloos is a mound
+> by Kyara (Qayyarah, about 35.8 N), passed on the raft before Kalaat Shirgath (Assur) and
+> the mouth of the Lesser Zab. Tall ‘Allūs, 95 km lower, is therefore not Rich's mound, and
+> Ainsworth's naming of the villages contradicts his own distances; only the distances
+> stand. The proposal below was not taken in this form (`docs/DECISIONS.md`).
+
 - **Proposed:** `villages_of_parysatis` to **34.9314 N, 43.6258 E**, GeoNames 417355
   Tall ‘Allūs. `coord_confidence` stays `low`. `modern`: "near Tall ‘Allūs, east of
   Baiji, Salah ad-Din, Iraq". Provenance `reasoning`: Ainsworth pp. 117–119 (Tel Kunus
@@ -264,7 +271,7 @@ the `bank` constraint of legs 35 and 36 is kept, not dropped.
   - The text, 5.5.1: after eight stages through the Mossynoeci "they arrive among the
     Chalybes" (ἀφικνοῦνται εἰς Χάλυβας), then the Tibareni (5.5.2), whose country holds
     Cotyora.
-  - Brownson's note on 5.5.1 (`data/raw/tlg0032.tlg006.perseus-eng2.xml`): "Apparently
+  - Brownson's note on 5.5.1 (`data/raw/perseus_xenophon_anabasis_eng2.xml.gz`): "Apparently
     an outlying tribe of the people whose territory the Greeks had previously passed
     through. cp. Xen. Anab. 4.7.15 ff." One people in two places.
   - Pleiades 857083 *Chalybes*, 40.9931 N, 37.0721 E, precise; Barrington Directory
@@ -621,6 +628,10 @@ questions (Wave 12, F, 2026-11-04)".
 
 Side task E (the Greek check) reads the same two Perseus files. If it commits them
 too, they are byte-identical under the same names, and the merge is a no-op.
+
+*On merge (2026-11-05):* E committed the same two files gzipped under other names
+(`perseus_xenophon_anabasis_grc2.xml.gz`, `…_eng2.xml.gz`), byte-identical once
+uncompressed; the uncompressed copies were removed and the references above point to E's.
 
 ## Blockers
 

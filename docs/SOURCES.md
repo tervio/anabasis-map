@@ -38,6 +38,15 @@ University Library scan on archive.org, public domain (`data/raw/dakyns_1890_vol
 The continuation of note 4 to VII.5 (the Aeschylus lines), unindented in the file, is
 attached to the note.
 
+The Greek and the ancient cross-checks (Wave 12, task E, `docs/GREEK_CHECK.md`): the
+*Anabasis* in E. C. Marchant's Oxford text (1904) and in Brownson's English; Arrian's
+*Periplus Ponti Euxini*, Diodorus 14.19–31, Plutarch's *Artaxerxes* and Strabo, all in
+the Perseus Digital Library's TEI (`PerseusDL/canonical-greekLit`, CC BY-SA 4.0 for the
+encoding; the texts public domain, Diodorus' Loeb Greek as Perseus licenses it),
+committed gzipped in `data/raw/`. They are read, not carried into the data: where a
+note or a clue gives the Greek's reading (the Psarus' three plethra, Diodorus' days,
+Plutarch's 500 stadia), it is a few words of a public-domain text, cited.
+
 Names vary between manuscripts and editions. Where they do, the dataset takes the
 commonest form and records the variant in `alt_names`. The known trouble spots:
 
