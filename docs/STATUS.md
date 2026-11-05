@@ -985,6 +985,12 @@ and the owner has asked that none be started for now (2026-11-05).
 
 ## To do (not blockers)
 
+- Five leftover branches on GitHub, all merged into `master` and unused:
+  `wave12-foldin-wip` and the four `claude/…` branches of PRs #11–#14. GitHub refused to
+  delete them on 2026-11-05 ("remote: fatal error in commit_refs_rules", and the branches
+  page would not load its branch data); nothing protects them and GitHub reported no
+  outage. The owner: leave them for now, try again later or when the repository goes
+  public, and report it to GitHub Support if it persists.
 - Left by Wave 12 (2026-11-05): read the five travellers only archive.org has, locally
   (Koch first, then Chesney, Kinneir, Hamilton, Tozer, and Ramsay's *Historical
   Geography of Asia Minor*; `docs/TRAVELLERS.md`, P6); whether any of the 182 cuts the
