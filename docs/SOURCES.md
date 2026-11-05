@@ -298,6 +298,36 @@ is never traced; a recollection without a page is never a waypoint.
   220–254; CC BY 3.0; the PDFs as `data/raw/paradeisopoulos_2013_grbs.pdf` and
   `_2014_grbs.pdf`. 22 waypoints from the 2013 paper, 15 notes from both.
 
+(The counts above are Wave 9's; `meta.counts` in the file, rewritten by every build, is
+the current tally.) Wave 12's task G (2026-11-04, `docs/TRAVELLERS.md`) added five
+public-domain sources, each Project Gutenberg's file cloned from the GITenberg mirror on
+GitHub and committed unedited (gzipped) under `data/raw/`, cited by the printed page:
+
+- **G. Grote**, *A History of Greece*, vol. IX (New York 1880), chapters LXIX–LXXI and
+  the Appendix to ch. LXX; `data/raw/grote_1880_history_of_greece_vol9_gutenberg51182.htm.gz`.
+  A historian's own identifications (Pylae four miles below Hit, the battlefield below
+  Felujah, the villages of Parysatis on the Lesser Zab, Gymnias at Gümüşhane) and the
+  only reachable record of Chesney, Kinneir, Hamilton and Koch, whose views are notes at
+  second hand. 12 waypoints, 21 notes.
+- **A. H. Layard**, *Discoveries among the Ruins of Nineveh and Babylon* (New York 1853);
+  `data/raw/layard_1853_discoveries_nineveh_babylon_gutenberg39897.htm.gz`. The route
+  from the Zab ford to the Teleboas, walked: Nimrud, Kouyunjik, Batnai, Zakho, Fynyk,
+  Funduk, Tilleh, Bitlis. 9 waypoints, 6 notes.
+- **H. F. B. Lynch**, *Armenia: Travels and Studies* (London 1901), both volumes;
+  `data/raw/lynch_1901_armenia_vol1_gutenberg51492.htm.gz` and `…vol2_gutenberg53568.htm.gz`.
+  1 waypoint (the camp at Trebizond), 1 note.
+- **I. L. Bird**, *Journeys in Persia and Kurdistan*, vol. II (London 1891);
+  `data/raw/bird_1891_journeys_persia_kurdistan_vol2_gutenberg38828.htm.gz`. 1 waypoint
+  (the entry into Armenia by the plain of Rahwan), 1 note.
+- **E. Talbot**, the notes to his translation, *Expédition des dix mille* (Paris 1872);
+  `data/raw/talbot_1872_expedition_des_dix_mille_gutenberg70846.txt.gz`, cited by note
+  number, the file having no pages. 4 waypoints, 1 note.
+
+Their coordinates use the same three gazetteers and the HydroRIVERS stems of
+`data/geo.json` for an author's distance along a river (Grote's Pylae, trench and
+battlefield, Layard's Zab ford). Kinneir (1818), Chesney (1850), Hamilton (1842), Tozer
+(1881) and Koch (1850) could not be reached from the cloud and remain to be read.
+
 The coordinates of the waypoints come from three places, each named in the waypoint's
 `coord_method`: the author's own figures (a distance and bearing from a town, a point on
 a river he names, Ainsworth's table of observed positions, p. 237); **Natural Earth 10m
