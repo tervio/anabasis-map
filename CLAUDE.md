@@ -369,7 +369,8 @@ silently drifting.
   the length inside (Media, since the villages of Parysatis moved in Wave 12).
 - The Chalybes' label stands west of the Harpasus the dataset then reaches, so the path
   loops west and back and the diagnostics show what it costs (0.6 to 1.8 km a parasang);
-  no source places them on the route (b2c). The Mossynoeci and Tibareni labels stand at
+  only Koch places them on the route, his line making the same loop by the Massat's
+  sources, 12 km from the label (b2c, a note). The Mossynoeci and Tibareni labels stand at
   Pleiades' points since the owner's answers to b2a and b2b, the Tibareni still 28 km
   beyond Cotyora, which the text puts in their country.
 - The Zapatas stands at the Great Zab's mouth and the Centrites crossing at the Botan's

@@ -38,7 +38,7 @@ exactly as cloned (gzipped). The unread five remain the work of a local session:
 | Hamilton, *Researches in Asia Minor, Pontus, and Armenia* (1842) | not reachable | dead end from the cloud; two views via Grote | 0 | (2, under Grote) |
 | Tozer, *Turkish Armenia and Eastern Asia Minor* (1881) | not reachable | dead end from the cloud | 0 | 0 |
 | Lynch, *Armenia: Travels and Studies* (1901) | Gutenberg #51492, #53568 | chosen, little in it | 1 | 1 |
-| Koch, *Der Zug der Zehntausend* (1850) | not reachable | dead end from the cloud; a dozen views via Grote, the most valuable book left unread | 0 | (4, under Grote) |
+| Koch, *Der Zug der Zehntausend* (1850) | not reachable; read locally on 2026-11-06 (below) | dead end from the cloud; a dozen views via Grote, the most valuable book left unread; **chosen** once read | 0 (53 locally) | (4, under Grote; 30 locally) |
 | Grote, *A History of Greece*, vol. IX (1880) | Gutenberg #51182 | chosen | 12 | 21 |
 | Layard, *Discoveries among the Ruins of Nineveh and Babylon* (1853) | Gutenberg #39897 | chosen, the best new source | 9 | 6 |
 | Bird, *Journeys in Persia and Kurdistan*, vol. II (1891) | Gutenberg #38828 | chosen, one passage | 1 | 1 |
@@ -93,6 +93,7 @@ is the Değirmendere at Trabzon (Lynch's estuary east of Boz Tepe, whose valley 
 Baiburt). GeoNames has no "Rahwa" or "Kordereh"; Gölbaşı carries Rahove as an alternate
 name. GeoNames' *Kaynarca*, alternate name *Baskan* (308486, Muş province), is very likely
 Koch's warm spring "near the village of Bashkan in Wardo", but Koch is reported, not read.
+(Read locally on 2026-11-06, it is: Koch's waypoint for the spring is Kaynarca, below.)
 
 ## The counts
 
@@ -260,6 +261,7 @@ below Hit, the Mounds of Mohammed, his map of Book I), Kinneir (the Teleboas as 
 Ak-Su, p. 484), Hamilton (Kerasus by the Kerasoun Dere Su; Gymnias' silver mines) and
 Tozer. Ramsay's *Historical Geography of Asia Minor* (1890), which Garstang reports for
 Tyriaeum, belongs with them. **For the owner: approve, as a local task (archive.org).**
+Approved; Koch done locally on 2026-11-06 (below), the other five still to read.
 
 ## For task H
 
@@ -270,3 +272,121 @@ wider network allowance. Lynch's bibliography adds three items to look for: M. P
 "Identification of the Mount Thêchês of Xenophon", *JRGS* 40 (1870) 463–473; W. Strecker
 in *ZGE* 4 (1869) 512 and 549; H. Kiepert, "Nachträgliches über Hocharmenien und den
 Rückzug der Griechen unter Xenophon (nach W. Strecker)", *ZGE* 18 (1883) 388–392.
+
+## Koch, read locally (2026-11-06)
+
+The first book of P6, read in the owner's local session. archive.org's OCR text of the
+Google Books scan (`bub_gb_ewZYAAAAcAAJ_2`) is committed unedited as
+`data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz`. Pages are cited as printed, from the
+running heads; in the main text the printed page is the scan's leaf less 13. Three
+figures the OCR loses (pp. 63, 78, 91) were read off the page images.
+
+Karl Koch was a botanist who crossed Armenia and Pontus in 1843–44, and he is the one
+commentator of his time who knew the country of Books III–V on the ground. He found the
+warm spring at Baskan himself, slept in the earth houses of Gümgüm and saw the Kaçkar
+from its foot. For Books I, II and VII he works from Ainsworth, Hamilton, Layard, Lynch
+and the maps. He warns (p. VI) that the names of the first two sheets, pp. 1–32, were
+printed without his proofs.
+
+**What he gave.** 53 waypoints (38 stages, 15 legs) and 30 notes.
+
+- 51 waypoints are gazetteer points by the file's rules: GeoNames by geonameid with the
+  province checked against his description, Pleiades, and HydroRIVERS confluences.
+- Two are from his own figures:
+  - Thapsacus opposite Raqqa (p. 37), on the right bank;
+  - the Centrites crossing two and a half hours below Siirt (p. 78). His hour is
+    five-sixths of a parasang (5 parasangs = 6 Wegstunden, p. 85), so 4.69 km.
+- Where his point is a name no gazetteer has (Ssifeira, the Massat's sources, the pass
+  of Ulu-Bunar), the entry is a note, or the nearest named place with the gap stated.
+- Tarsus and the Harpasus gained their first waypoint, and 29 of the 40 `low` stages
+  have a Koch entry.
+- `data/reconstructions.json` now holds 10 sources, 211 waypoints and 132 notes (from
+  9, 158 and 102).
+
+**Grote checked against Koch.** Grote's footnotes were the only record of Koch so far,
+and three of them do not match his pages:
+
+- **Thymbrium and Tyriaeum.** Grote (p. 18) has Koch finding no site for either. Koch
+  gives both: Thymbrium near Ulu-Bunar-Derbend, the pass of the great spring (p. 22), and
+  Tyriaeum near Ilgın, with Hamilton.
+- **The Euphrates ford.** Koch's pp. 90–91 give the place, above the mouth of the
+  Tscharbahur. The latitude 39° 3′ and the road by Koili that Grote reports with it are
+  not there; they may come from Koch's other writings, which were not read.
+- **Theches.** The Tekieh-Dagh that Grote weighs is d'Anville's. Koch rejects it,
+  putting the Tekieh above Bayburt (pp. 106–107), and his own Theches is the Kaçkar.
+
+Grote's reports of Pylae, the Centrites and the warm spring are as Koch has them. The
+four Grote notes that stood for Koch now point to his entries.
+
+**Two findings for the open questions.**
+
+- **Caenae (b1′).** Koch puts Caenae at Kala Scherkat (Assur) and the villages of
+  Parysatis about at the Lesser Zab's mouth (pp. 58–59), as Grote does. His case against
+  Ainsworth's Senn rests on a slip: he puts Senn opposite the Great Zab, three days short
+  of where the Greeks reached it. Senn in fact stands at the Lesser Zab's mouth, where
+  Koch himself puts the villages. So his scheme is the villages there and Caenae a day on
+  at Assur, on the right bank as the text has it. It disagrees with the dataset's pair,
+  the villages at Ainsworth's distances below Caenae at Senn.
+- **The Chalybes (b2c).** Koch places the Chalybes on the route (pp. 102–103, 197),
+  south and south-west of the Taochi: the plain of Erzurum and the massif of the
+  Trebisond–Erzurum caravan road. The army went north-west to the first pass at the
+  sources of the Massat, then north-east to near İspir. This is the first source in the
+  dataset that puts them on the line. It is recorded as a note: the passage describes a
+  country, and "the sources of the Massat" fits more than one Masat stream in GeoNames.
+  The label stands where it stood.
+
+**Where he disagrees with the dataset's points.** These are the build's
+`km_from_our_point`, 25 km or more. Nothing was moved.
+
+| stage | Koch's point | km from ours |
+| --- | --- | --- |
+| Gymnias | perhaps Artanudsh (Ardanuç), less probably Artahan | 183 |
+| Mount Theches | the Kaçkar, the Greeks on its west side | 93 |
+| Underground villages | the basin of Gümgüm (Varto) | 82 |
+| River Phasis (Armenian) | the Araxes in the lower Passin plain near Mandshigerd (Aşağı Mecingert) | 71 |
+| Taochi | the people of Daikh (Tao), their fort perhaps Olti | 50 |
+| River Teleboas | the Karasu, in the district of Tschukur (Norşin, Güroymak) | 48 |
+| Thapsacus | opposite Raqqa | 42 |
+| Thynians | the plain of Çorlu | 38 |
+| Villages of Parysatis | about at the Lesser Zab's mouth (Grote's point) | 32 |
+| Caenae | Kala Scherkat (Assur) | 29 |
+| Sources of the Euphrates | the Murat above the Tscharbahur's mouth | 25 |
+
+**What the line did.** `scripts/infer_route.py` was run once (46 s) with the committed
+run's packages. Nine legs moved and nothing else did:
+
+- the legs were 7, 12, 13, 19, 38, 39, 50, 61 and 63;
+- none moved by more than 0.8 km (leg 39 the most, then leg 38 at 0.6 km), and no path
+  changed by more than 0.2 km in length;
+- three region markers moved by a few hundred metres: Cilicia, the Carduchi and the
+  Tibareni (0.3 km).
+
+No confidence changed (13 attested, 13 inferred, 48 uncertain), and neither did any
+parasang flag (26 of 40). The reconstructions still move 14 land legs by more than a
+kilometre, now of 57 with a waypoint in reach.
+
+His far points lie outside their legs' windows and attract nothing: Thapsacus, the
+Teleboas, the warm spring, the villages, the Phasis, Gymnias and Theches. The
+`docs/DECISIONS.md` per-leg table is updated.
+
+**Proposals for the owner.**
+
+- **K1. Sourced alternatives** (lit on hover, no effect on the line), for the sites where
+  Koch's point is 15 km or more from the map's and no existing alternative has it:
+  - `caenae` at Assur (pp. 58–59);
+  - `thapsacus` opposite Raqqa (p. 37);
+  - `gymnias` at Ardanuç (pp. 105–106, 200);
+  - `theches` at the Kaçkar (pp. 106–107, 201);
+  - `armenian_villages` at Varto (pp. 93–94);
+  - `phasis_river_armenia` at Aşağı Mecingert (pp. 98–99);
+  - `euphrates_sources` above the Tscharbahur's mouth (pp. 90–91).
+
+  For `villages_of_parysatis`, Koch's point is Grote's alternative already: add him to
+  its note. The Teleboas is a weaker case, the same river as the dataset's, with a
+  district placed rather than a crossing. The Centrites crossing (14 km) is under the
+  15 km rule. Peoples' labels (the Taochi, the Thynians) are left out, because Koch
+  places countries, not positions for a name. **For the owner: approve or trim.**
+- **K2. The Chalybes' sentence.** `CLAUDE.md` and b2c said no source places them on the
+  route. Both now cite Koch, as a note; the label is not moved. **For the owner: whether
+  Koch's country is reason to revisit the Chalybes' label (the "Chalybes split" left
+  open).**

@@ -236,3 +236,13 @@ From `docs/SOURCES_FOUND.md`, folded in on merge (2026-11-05), with the local ch
 | --- | --- | --- | --- |
 | Dakyns, *The Works of Xenophon*, vol. I (Macmillan 1890), the Cornell University Library scan on archive.org (`cu31924072144953`) | the printed text the Gutenberg transcription was made from; OCR good enough to read every page, running heads give the page | public domain | **chosen**: `data/raw/dakyns_1890_vol1_ocr.txt.gz`; the source of the `ERRATA` that restore the words the transcription dropped, and of task I |
 | The same volume, the Google scan of the Oxford copy on archive.org (`worksxenophon00xenogoog`) | the same text and pagination | public domain, with Google's usage notice | **second best**: read first (2026-11-04, the six counts of E's G10 all Dakyns' own); the Cornell scan carries no usage notice and was committed instead |
+
+## Koch, read locally (Wave 12's P6, 2026-11-06)
+
+The first of the books that the cloud could not reach, read in the owner's local session
+from archive.org. The full record is the last section of `docs/TRAVELLERS.md`.
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| K. Koch, *Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert* (Leipzig 1850), the Google Books scan on archive.org (`bub_gb_ewZYAAAAcAAJ_2`), its OCR text (`…_djvu.txt`); the page images for three figures the OCR loses | the botanist's reconstruction, stage by stage, with his own ground in Armenia and Pontus (1843–44): the warm spring at Baskan, the earth houses of Gümgüm, the Kaçkar as Theches, Gymnias perhaps at Ardanuç, Caenae at Assur, Thapsacus opposite Raqqa, the Centrites crossed below Siirt, the Chalybes on the route | public domain; the OCR text carries no usage notice, only Google's page marks | **chosen**: `data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz`; 53 waypoints, 30 notes. Three of Grote's reports of it do not match its pages (Thymbrium and Tyriaeum, the latitude and Koili at the Euphrates ford, the Tekieh-Dagh), so a view Grote reports from an unread book stays a note. The names on pp. 1–32 were printed without the author's proofs (p. VI). Its overview map is not used |
+| Chesney 1850, Kinneir 1818, Hamilton 1842, Tozer 1881, Ramsay 1890 | the other books of P6 | public domain | **second best**, still to read locally: the route that worked for Koch (the item's `metadata`, then its `_djvu.txt`, page images for what the OCR loses) should serve |

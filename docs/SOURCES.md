@@ -345,6 +345,18 @@ Their coordinates use the same three gazetteers and the HydroRIVERS stems of
 battlefield, Layard's Zab ford). Kinneir (1818), Chesney (1850), Hamilton (1842), Tozer
 (1881) and Koch (1850) could not be reached from the cloud and remain to be read.
 
+Koch was read locally on 2026-11-06 (`docs/TRAVELLERS.md`, the last section):
+
+- **K. Koch**, *Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert*
+  (Leipzig: J. C. Hinrichs 1850); public domain. The OCR text of the Google Books scan on
+  archive.org (`bub_gb_ewZYAAAAcAAJ_2`) is committed unedited as
+  `data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz` and cited by the printed page. Koch
+  was a botanist who crossed Armenia and Pontus in 1843–44. He gives the warm spring at
+  Baskan, the villages in Gümgüm (Varto), Gymnias perhaps at Ardanuç, the Kaçkar for
+  Theches, Caenae at Assur, Thapsacus opposite Raqqa and the Centrites crossed below
+  Siirt, and he puts the Chalybes on the route. 53 waypoints, 30 notes. Chesney, Kinneir,
+  Hamilton, Tozer and Ramsay (1890) remain to be read.
+
 The coordinates of the waypoints come from three places, each named in the waypoint's
 `coord_method`: the author's own figures (a distance and bearing from a town, a point on
 a river he names, Ainsworth's table of observed positions, p. 237); **Natural Earth 10m
@@ -381,7 +393,7 @@ verbatim phrase.
   passage, the location of Theches, and the crossing points on the upper Euphrates:
   Lendle 1995, Manfredi 1986, Brennan 2005 and the Landmark edition would add their
   identifications to `data/reconstructions.json` once a session can read them, with
-  the page; Koch 1850 and Kiepert's maps are public domain and on archive.org.
+  the page; Kiepert's maps are public domain and on archive.org (Koch 1850 is read, above).
 - A gazetteer for the modern villages of eastern Anatolia (Hınıs, Pasinler, Kağızman,
   Aydıntepe) that the two allowed ones lack, so that the reconstructions' notes without
   a coordinate can become waypoints.

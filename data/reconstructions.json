@@ -21,9 +21,9 @@
     },
     "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
     "counts": {
-      "sources": 9,
-      "waypoints": 158,
-      "notes": 102,
+      "sources": 10,
+      "waypoints": 211,
+      "notes": 132,
       "waypoints_by_source": {
         "ainsworth1844": 59,
         "rennell1816": 44,
@@ -33,7 +33,8 @@
         "layard1853": 9,
         "lynch1901": 1,
         "bird1891": 1,
-        "talbot1872": 4
+        "talbot1872": 4,
+        "koch1850": 53
       },
       "notes_by_source": {
         "ainsworth1844": 22,
@@ -44,20 +45,21 @@
         "layard1853": 6,
         "lynch1901": 1,
         "bird1891": 1,
-        "talbot1872": 1
+        "talbot1872": 1,
+        "koch1850": 30
       },
       "by_coord_method": {
-        "author": 27,
-        "gazetteer": 131,
+        "author": 29,
+        "gazetteer": 182,
         "georeferenced": 0
       },
-      "stage_waypoints": 133,
-      "leg_waypoints": 25,
-      "stages_with_a_waypoint": 69,
-      "within_15_km_of_our_point": 79,
-      "beyond_50_km_of_our_point": 28
+      "stage_waypoints": 171,
+      "leg_waypoints": 40,
+      "stages_with_a_waypoint": 71,
+      "within_15_km_of_our_point": 105,
+      "beyond_50_km_of_our_point": 33
     },
-    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis)"
+    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis); 2026-11-06: Koch 1850 read locally (Wave 12's P6): his identifications added as waypoints (each marked added) and notes, Grote's second-hand reports of him pointed to them, and three notes made stale by the moves of b1′ brought up to date"
   },
   "sources": [
     {
@@ -131,6 +133,14 @@
       "file": "data/raw/talbot_1872_expedition_des_dix_mille_gutenberg70846.txt.gz",
       "read": "the Project Gutenberg plain text (eBook #70846), cloned from the GITenberg mirror on GitHub; the file keeps no page numbers, so a passage is cited by Talbot's note number and the book and chapter it annotates",
       "note": "a translator's glosses, mostly modern names; one identification for a stage without any (the Physcus)"
+    },
+    {
+      "id": "koch1850",
+      "citation": "K. Koch, Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert (Leipzig: J. C. Hinrichs 1850)",
+      "licence": "public domain",
+      "file": "data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz",
+      "read": "the OCR text of the Google Books scan on archive.org (bub_gb_ewZYAAAAcAAJ_2), read locally on 2026-11-06; pages as printed, from the running heads; three figures the OCR loses (pp. 63, 78, 91) read off the page images",
+      "note": "a botanist and traveller who crossed Armenia and Pontus in 1843-44, the one commentator of his time who knew the country of Books III-V on the ground: he found the warm spring at Baskan himself, slept in the earth houses of Gümgüm and saw the Kaçkar from its foot; elsewhere he works from Ainsworth, Hamilton, Layard, Lynch and the maps. He warns (p. VI) that the names of the first two sheets, pp. 1-32, were printed without his proofs"
     }
   ],
   "waypoints": [
@@ -490,7 +500,7 @@
       },
       "page": "118",
       "paraphrase": "Caenae is the mounds and ruins called Senn, with the canal Nahr Senn, opposite the Greeks.",
-      "note": "disagrees with the dataset's Caenae 90 km to the south; Senn stands at the Lesser Zab mouth",
+      "note": "the dataset's Caenae since the owner's answer of 2026-11-05 (b1′); Senn stands at the Lesser Zab mouth",
       "km_from_our_point": 0.0
     },
     {
@@ -1372,7 +1382,7 @@
       },
       "page": "129-131",
       "paraphrase": "Caenae is the Senn of the oriental geographers, on the west bank opposite the conflux of the lesser Zab.",
-      "note": "disagrees with the dataset's Caenae 90 km to the south",
+      "note": "the dataset's Caenae since the owner's answer of 2026-11-05 (b1′)",
       "km_from_our_point": 0.0
     },
     {
@@ -2256,7 +2266,7 @@
       },
       "page": "68-69",
       "paraphrase": "The flourishing villages of Parysatis, six marches beyond the Physcus, probably stood on the Lesser Zab, which Xenophon must have crossed without naming it.",
-      "note": "the stage's first waypoint, about 125 km north of the dataset's villages and beside Senn, which Rennell and Ainsworth take for Caenae across the river (docs/CORRECTIONS.md, b1′)",
+      "note": "at the Lesser Zab mouth beside Senn, which Rennell and Ainsworth take for Caenae across the river; 32 km up the Tigris from the dataset's villages, which follow Ainsworth's distances (b1′)",
       "added": "2026-11-04, Wave 12 task G",
       "km_from_our_point": 32.3
     },
@@ -2666,6 +2676,904 @@
       "note": "the castles lie within 15 km of one another (Micingirt: GeoNames 745161, 738699, 749800); the district is 148 km east of the dataset's Chalybes label and 107 km from its Harpasus, so it attracts no leg (docs/SOURCES_FOUND.md, F2a)",
       "added": "2026-11-05, from a Wave 9 note, after task F",
       "km_from_our_point": 148.2
+    },
+    {
+      "source": "koch1850",
+      "what": "the road from Sardis to the Maeander",
+      "leg": [
+        "sardis",
+        "maeander_river"
+      ],
+      "identification": "up the Kogamos valley, Philadelphia (Allah-Scheher) about in its middle",
+      "lat": 38.35083,
+      "lon": 28.51718,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 324172 Alaşehir, its point"
+      },
+      "page": "13-14",
+      "paraphrase": "Cyrus took the direct road to Pisidia up the valley of the Kogamos, past where Philadelphia stands, and over a low pass by Bulladan to the Maeander at Tripolis.",
+      "note": "Philadelphia was founded later; the town marks the road, which Koch describes rather than the army's halts",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the pass between the Kogamos and the Maeander",
+      "leg": [
+        "sardis",
+        "maeander_river"
+      ],
+      "identification": "the pass by Bulladan",
+      "lat": 38.045,
+      "lon": 28.83056,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 320437 Buldan, its point"
+      },
+      "page": "14",
+      "paraphrase": "From the head of the Kogamos the road climbs south-east through a gorge to a pass by Bulladan, some 300 ft lower than the Derwend pass, and goes down to the Maeander.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the crossing of the Maeander",
+      "stage": "maeander_river",
+      "identification": "a little above the mouth of the Lycus (Tschorukssu), where ruins may be Tripolis",
+      "lat": 38.050474,
+      "lon": 28.9608765,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 639152 Tripolis ad Maeandrum/Apollonia ad Maeandrum/Antoniopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "14",
+      "paraphrase": "The Maeander was crossed a little above the mouth of the Lycus, where there are ruins that may be Tripolis.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.0
+    },
+    {
+      "source": "koch1850",
+      "what": "Celaenae",
+      "stage": "celaenae",
+      "identification": "on the heights above the Turkish town of Dineir",
+      "lat": 38.065,
+      "lon": 30.16557,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 316634 Dinar, its point"
+      },
+      "page": "16-17",
+      "paraphrase": "Celaenae spread over the heights above the Turkish town of Dineir, where Apamea later stood.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.1
+    },
+    {
+      "source": "koch1850",
+      "what": "the road from the Ceramon Agora to the Caystru Pedion",
+      "leg": [
+        "ceramon_agora",
+        "caystru_pedion"
+      ],
+      "identification": "past the district of Afium-Karahissar",
+      "lat": 38.75667,
+      "lon": 30.54333,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 325303 Afyonkarahisar, its point"
+      },
+      "page": "19",
+      "paraphrase": "Cyrus reached the King's road before Synnada, which Koch puts at Afium-Karahissar, and in any case passed that district, crossing the plain of Ssytschanli to the pass under its castle.",
+      "note": "Koch's Synnada is the nineteenth century's; the waypoint is the town he names on the road",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "Thymbrium",
+      "stage": "thymbrium",
+      "identification": "near Ulu-Bunar-Derbend, the pass of the great spring",
+      "lat": 38.43639,
+      "lon": 31.33111,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 298394 Ulupınar, its point"
+      },
+      "page": "22",
+      "paraphrase": "By the distance, about twelve hours south-east of the Caystru Pedion, Thymbrium lay near Ulu-Bunar-Derbend, the narrow between the lake of Akscheher and a spur of the Sultan Dagh, and its spring was Midas'.",
+      "note": "the village of Ulupınar, on the shore road between the lake and the Sultan Dağı; the pass Koch names is in no gazetteer. Grote (p. 18) reports Koch as finding no site; his own page gives this one",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 12.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Tyriaeum",
+      "stage": "tyriaeum",
+      "identification": "near Ilgun, with Hamilton",
+      "lat": 38.27917,
+      "lon": 31.91389,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 311553 Ilgın, its point"
+      },
+      "page": "23",
+      "paraphrase": "Tyriaeum lay in a plain broad enough for Cyrus' review, which Ilgun suits better than Ainsworth's Arkutchan.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.1
+    },
+    {
+      "source": "koch1850",
+      "what": "the road from Iconium into Lycaonia",
+      "leg": [
+        "iconium",
+        "dana"
+      ],
+      "identification": "toward Lystra",
+      "lat": 37.588278,
+      "lon": 32.3444725,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648699 Lystra/Col. Iulia Felix Gemina, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "25",
+      "paraphrase": "From Iconium Cyrus went south to the fertile forelands of the Taurus, without doubt toward Lystra, and then south to the foot of the mountains.",
+      "note": "Lystra marks Koch's direction; with Laranda (the next waypoint) it makes up Xenophon's fifty-five parasangs to Dana, about sixty hours, where the direct road would be twenty parasangs (pp. 25-26)",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "where Epyaxa left the army",
+      "leg": [
+        "iconium",
+        "dana"
+      ],
+      "identification": "where Laranda (Karaman) was later founded",
+      "lat": 37.1824925,
+      "lon": 33.2158195,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648693 Laranda, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "25",
+      "paraphrase": "The army reached the foot of the Taurus where Laranda, later Karaman, was founded; Epyaxa left it there, and from there it went without doubt straight to Dana.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "Dana",
+      "stage": "dana",
+      "identification": "Dana or Tyana, if it is Konisse-Hissar",
+      "lat": 37.823151,
+      "lon": 34.57222,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 648801 Tyana/Col. Aurelia Antoniniana, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "26",
+      "paraphrase": "Koch reckons the distances to Dana taking it as Tyana at Konisse-Hissar, some thirty hours from Karaman.",
+      "note": "Kemerhisar today; Koch uses the usual identification without arguing it",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 3.8
+    },
+    {
+      "source": "koch1850",
+      "what": "the road over the Taurus to the Gates",
+      "leg": [
+        "dana",
+        "cilician_gates"
+      ],
+      "identification": "the middle road, along the Kirk-Jetschid",
+      "lat": 37.5247,
+      "lon": 34.81928,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 307603 Kırkgeçit Deresi, its point"
+      },
+      "page": "27",
+      "paraphrase": "Of the three roads over the Taurus Cyrus took the middle one, along the Kirk-Jetschid; the eastern is the trade road from Adana to Kaisarieh.",
+      "note": "the stream's GeoNames point; Koch's road follows the stream",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Cilician Gates",
+      "stage": "cilician_gates",
+      "identification": "Gülek-Boghas",
+      "lat": 37.28346,
+      "lon": 34.78896,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 313737 Gülek Boğazı Geçidi, its point"
+      },
+      "page": "27, 172",
+      "paraphrase": "The narrow that is easiest to hold is the pass now usually called Gülek-Boghas, about 3,600 ft high, under a highest point of some 6,000 ft.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.5
+    },
+    {
+      "source": "koch1850",
+      "what": "Tarsus",
+      "stage": "tarsus",
+      "identification": "Terssus",
+      "lat": 36.91766,
+      "lon": 34.89277,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 299817 Tarsus, its point"
+      },
+      "page": "29",
+      "paraphrase": "Tarsus is Terssus, now about three-quarters of an hour west of the Kydnos (Mesarlyk-tschai), which once ran through it.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.0
+    },
+    {
+      "source": "koch1850",
+      "what": "the crossing of the Pyramus",
+      "stage": "pyramus_river",
+      "identification": "at Missis",
+      "lat": 36.958040495348506,
+      "lon": 35.62237380255513,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 658538 Mopsou(h)estia/Seleukeia pros to Pyramo, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "31",
+      "paraphrase": "The army crossed the Pyramus (Dshihun) at Missis and went over the Dshebel en-Nur to the gulf, not below Missis and round by the coast as Ainsworth has it.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.1
+    },
+    {
+      "source": "koch1850",
+      "what": "the pass over the Amanus",
+      "leg": [
+        "myriandus",
+        "chalus_river"
+      ],
+      "identification": "a gorge near the village of Beilan",
+      "lat": 36.48866,
+      "lon": 36.19489,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 321572 Belen, its point"
+      },
+      "page": "34",
+      "paraphrase": "Xenophon passes over the crossing of the Amanus in silence; its most dangerous point, the real pass, is a gorge near the village of Beilan.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "Thapsacus",
+      "stage": "thapsacus",
+      "identification": "opposite Rakka, on the west side of the Euphrates",
+      "lat": 35.9333,
+      "lon": 39.0079,
+      "coord_method": {
+        "method": "author",
+        "detail": "Koch: without doubt opposite Rakka on the west side of the Euphrates (p. 37); Raqqa is GeoNames 172955 (35.9528 N, 39.0079 E), on the north bank where the river runs east; placed where the HydroRIVERS euphrates stem of data/geo.json passes due south of it, 2.2 km away"
+      },
+      "page": "37",
+      "paraphrase": "Thapsacus lay without doubt opposite Rakka, across the Euphrates, where rows of dams like those at Nineveh are said to be its remains.",
+      "note": "his register (p. 235) has 'jetzt Rakka'; the 'west side' can only be the right, southern bank here",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 41.7
+    },
+    {
+      "source": "koch1850",
+      "what": "the Araxes",
+      "stage": "araxes_river_syria",
+      "identification": "the Chabur, at Abussarai or Kerkissijeh in the ruins of Circesium",
+      "lat": 35.156614,
+      "lon": 40.430045,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893974 Circesium/Qarquza/Habora/Phaliga?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "38-39",
+      "paraphrase": "The Araxes is without doubt the Chabur, at whose mouth the village of Abussarai or Kerkissijeh stands in the ruins of Circesium.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.7
+    },
+    {
+      "source": "koch1850",
+      "what": "the villages of Parysatis",
+      "stage": "villages_of_parysatis",
+      "identification": "about at the mouth of the Lesser Zab",
+      "lat": 35.244,
+      "lon": 43.427,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "the confluence of the Lesser Zab with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz), the 139 m3/s reach joining the 964 m3/s Tigris, the point Grote's waypoint uses"
+      },
+      "page": "58",
+      "paraphrase": "The villages cannot be placed with certainty, but Xenophon's distances put them about at the mouth of the Lesser Zab, a river the narrative does not mention.",
+      "note": "agrees with Grote; disagrees with the dataset's villages, which follow Ainsworth's distances (b1′)",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 32.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Caenae",
+      "stage": "caenae",
+      "identification": "the ruin mound now called Kala Scherkat",
+      "lat": 35.45557316179846,
+      "lon": 43.261301287562404,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 893945 Ashur/'Lamban'?/'Liba(nai)'?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "58-59",
+      "paraphrase": "Caenae is the brick acropolis of Kala Scherkat, its three sides 14,000 ft round, and not Ainsworth's Senn, which Koch puts opposite the Great Zab, three days short of where the Greeks reached it.",
+      "note": "Koch's case against Senn rests on putting it at the Great Zab; Senn stands at the Lesser Zab's mouth, where Koch himself puts the villages, so his scheme is the villages there and Caenae a day on at Assur (Qal'at Sherqat), on the right bank as the text has it; disagrees with the dataset's Caenae at Senn (b1′)",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 29.4
+    },
+    {
+      "source": "koch1850",
+      "what": "Larisa",
+      "stage": "larisa",
+      "identification": "the ruins of Nimrud, with Layard",
+      "lat": 36.09622,
+      "lon": 43.32925,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 93006 Āthār Nimrūd, its point"
+      },
+      "page": "64-65",
+      "paraphrase": "Larissa is the ruins of Nimrud, some hours up the Tigris from the mouth of the Great Zab, and Xenophon's pyramid is the hill Athur.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Mespila",
+      "stage": "mespila",
+      "identification": "the ruins of Koyundshik, Nineveh itself",
+      "lat": 36.36768,
+      "lon": 43.15667,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 92878 Nineveh, its point"
+      },
+      "page": "65-66",
+      "paraphrase": "Mespila is the ruins of Koyundshik opposite Mosul, and Nineveh itself was the city.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.0
+    },
+    {
+      "source": "koch1850",
+      "what": "the villages a stage beyond Mespila",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "about near the Chaldaean village of Tel-Keif",
+      "lat": 36.49118,
+      "lon": 43.12114,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 90353 Tallkayf, its point"
+      },
+      "page": "67",
+      "paraphrase": "The villages one stage beyond Mespila were about near the Chaldaean village of Tel-Keif, on the caravan road toward Diyarbekir.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the plain beyond the White Mountain",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "the fertile valley plain of the Sachu",
+      "lat": 37.14246,
+      "lon": 42.68187,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 9797125 Zaxu, its point"
+      },
+      "page": "69",
+      "paraphrase": "After crossing the White Mountain (Tscha-Spid) the Greeks were in the fertile plain of the Sachu, and on 7 November marched west-north-west toward the Tigris.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "where the Greeks left the Tigris",
+      "leg": [
+        "mespila",
+        "centrites_river"
+      ],
+      "identification": "near the island of Dshesireh",
+      "lat": 37.33024,
+      "lon": 42.18484,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 318253 Cizre, its point"
+      },
+      "page": "72",
+      "paraphrase": "The Greeks turned off near the Tigris island of Dshesireh, the usual crossing, and climbed a spur of the Jebel Judi northward into the Carduchian mountains.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the crossing of the Centrites",
+      "stage": "centrites_river",
+      "identification": "below Ssört, about 2½ hours from the town",
+      "lat": 37.8353,
+      "lon": 41.881,
+      "coord_method": {
+        "method": "author",
+        "detail": "Koch: below Ssört, about 2½ Stunden from it (p. 78; the figure read off the scan, the OCR loses it); Koch's hour is five-sixths of a parasang (5 parasangs = 6 Wegstunden, p. 85), 4.69 km at PARASANG_KM, so 11.7 km; Siirt is GeoNames 300822 (37.9293 N, 41.9413 E); placed on the HydroRIVERS centrites_river stem of data/geo.json downstream of its nearest approach to Siirt, where it lies 11.7 km from the town"
+      },
+      "page": "78-79",
+      "paraphrase": "The crossing can only have been below Siirt, about two and a half hours from it, and not near the Botan's junction with the western Tigris, where Ainsworth puts it at Till.",
+      "note": "disagrees with the dataset's crossing at the Botan's mouth (Ainsworth's Till, b3), about 14 km downstream",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 13.6
+    },
+    {
+      "source": "koch1850",
+      "what": "the watershed between the Tigris and the Teleboas",
+      "leg": [
+        "centrites_river",
+        "teleboas_river"
+      ],
+      "identification": "above Basch-Karawansserai (Basch-Chan)",
+      "lat": 38.47177,
+      "lon": 42.15245,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 303804 Başhan, its point"
+      },
+      "page": "83",
+      "paraphrase": "From Bakijah, or further east from Ülek, the army crossed the watershed above Basch-Chan, a saddle between the Ali Dagh and the mountains round Lake Van.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Teleboas",
+      "stage": "teleboas_river",
+      "identification": "the Karassu, in the district of Tschukur, whose chief seat is Norschen",
+      "lat": 38.5758,
+      "lon": 42.01558,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 313331 Güroymak (alternate names Norşin, Çukur), its point"
+      },
+      "page": "84",
+      "paraphrase": "The Teleboas is the Karasu, rising on the Basch-Chan saddle, and the pleasant country of many villages Xenophon describes is the district of Tschukur, whose chief resides at Norschen.",
+      "note": "Koch places the district, not a crossing; the Ak-Su, the water of Muş, he finds too small, and Rennell's Teleboas, he says, does not exist",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 47.9
+    },
+    {
+      "source": "koch1850",
+      "what": "the crossing of the Euphrates",
+      "stage": "euphrates_sources",
+      "identification": "above the mouth of the Tscharbahur",
+      "lat": 39.065,
+      "lon": 41.535,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "the junction of the Tscharbahur, the 17 m3/s reach from the west that data/geo.json draws for this stage, with the Murat (83 m3/s) in HydroRIVERS v1.0, where the river turns south; Koch's crossing is just above it"
+      },
+      "page": "90-91",
+      "paraphrase": "The eastern Euphrates (Murad) was probably crossed above the mouth of the Tscharbahur, where the Murad turns south; its sources lie at least eighteen hours further.",
+      "note": "Koch saw the Murad in upper Bulanık and forded it below the Karasu in October; he was not at this spot",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 25.2
+    },
+    {
+      "source": "koch1850",
+      "what": "the warm spring",
+      "leg": [
+        "armenian_snow_plain",
+        "armenian_villages"
+      ],
+      "identification": "the mineral spring by the village of Baskan, in Wardo",
+      "lat": 39.1802,
+      "lon": 41.25396,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 308486 Kaynarca (alternate names Baskan, Bazikan), its point"
+      },
+      "page": "90, 93",
+      "paraphrase": "Xenophon's warm spring is the mineral spring by the village of Baskan, up the Tscharbahur, the only one south and east of the Bingöl Dagh; Koch found it himself, at 28° Réaumur in October.",
+      "note": "Koch's own find; his snow march runs up the Tscharbahur, not toward Erzurum, so the spring lies 4.5 km from the dataset's Sources of the Euphrates and 67 km from its snowy plain",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the villages",
+      "stage": "armenian_villages",
+      "identification": "in the basin of Gümgüm",
+      "lat": 39.17375,
+      "lon": 41.45402,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 298088 Varto (alternate names Gumgum, Gümgüm), its point"
+      },
+      "page": "93-94",
+      "paraphrase": "Turned east by the Bingöl, the army came into the basin of Gümgüm, where the fortified village probably lay; Koch often slept in such earth houses there.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 81.8
+    },
+    {
+      "source": "koch1850",
+      "what": "the road from the villages toward the Phasis",
+      "leg": [
+        "armenian_villages",
+        "phasis_river_armenia"
+      ],
+      "identification": "the terrace of Chynys, reached on the third day",
+      "lat": 39.35766,
+      "lon": 41.69253,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 Hınıs, its point"
+      },
+      "page": "98",
+      "paraphrase": "From Gümgüm the army crossed the Arp-dere saddle and the ravines from the Bingöl and reached the terrace of Chynys on the third day.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Phasis",
+      "stage": "phasis_river_armenia",
+      "identification": "the Araxes, reached in the lower Passin plain near Mandshigerd",
+      "lat": 40.19507,
+      "lon": 42.36651,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 738699 Topkaya (alternate name Aşağı Mecingert), its point"
+      },
+      "page": "98-99",
+      "paraphrase": "The Phasis is the Araxes, whose true source is the Passin-Ssu; from Chynys the army took the road to Hassankaleh and went down the Araxes to the lower Passin plain, near Mandshigerd.",
+      "note": "the same name as Paradeisopoulos' Micingirt, a castle of the Chalybes in his scheme",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 70.7
+    },
+    {
+      "source": "koch1850",
+      "what": "the Phasiani",
+      "stage": "phasiani",
+      "identification": "the people of Passin",
+      "lat": 39.95266,
+      "lon": 41.65183,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 10206420 Pasinler Ovası, its point"
+      },
+      "page": "96, 190",
+      "paraphrase": "The Phasiani are the people of Passin, the upper Araxes.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 16.9
+    },
+    {
+      "source": "koch1850",
+      "what": "the pass the Chalybes, Taochi and Phasiani held",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "identification": "the Kiretschli Dagh, by the road up the Chan-tschai into Nariman",
+      "lat": 40.32028,
+      "lon": 41.71472,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 866206 Kireçli Geçidi, its point"
+      },
+      "page": "100",
+      "paraphrase": "The mountain held against the Greeks was the Kiretschli Dagh, crossed by the road up the Chan-tschai into the district of Nariman; the villages beyond were not yet Taochian.",
+      "note": "the pass that bears the mountain's name",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "identification": "the people of Daikh (Tao); their fort perhaps the castle of Olti",
+      "lat": 40.53945,
+      "lon": 41.98722,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 741160 Oltu, its point"
+      },
+      "page": "101-102",
+      "paraphrase": "The Taochi lived in the old Georgian district of Daikh or Taoss, and the castle of Olti agrees fairly well with Xenophon's Taochian stronghold.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 50.1
+    },
+    {
+      "source": "koch1850",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "identification": "the Tschoruk, reached near Sber (Ispir)",
+      "lat": 40.47981,
+      "lon": 40.99373,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 745047 İspir (alternate name Sper), its point"
+      },
+      "page": "103, 200",
+      "paraphrase": "The Harpasus is probably the Tschoruk, which the army reached near Sber (Ispir), though Xenophon's four plethra cannot fit the river there; the Arpatschai resembles it in name only.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 14.4
+    },
+    {
+      "source": "koch1850",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "perhaps Artanudsh, less probably Artahan",
+      "lat": 41.11955,
+      "lon": 42.06882,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 751950 Ardanuç, its point"
+      },
+      "page": "105-106, 200",
+      "paraphrase": "Gymnias may have been Artanudsh, the capital of Klardshethi, less probably Artahan; Ainsworth's Erzurum and Le Cointe's spot between Erzurum and Baiburt he rejects.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 182.8
+    },
+    {
+      "source": "koch1850",
+      "what": "Theches",
+      "stage": "theches",
+      "identification": "the Khatschkhar-Dagh, the Greeks on its west side",
+      "lat": 40.8355,
+      "lon": 41.1613,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 744945 Kaçkar Dağı, its point"
+      },
+      "page": "106-107, 201",
+      "paraphrase": "Theches is the Khatschkhar-Dagh, which the people of the whole range hold holy; the Greeks were on its west side when they saw the sea, a few hours away.",
+      "note": "the summit's point; Koch saw the mountain twice from its foot, and rejects d'Anville's Tekieh-Dagh and Ainsworth's Kop-Dagh",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 93.2
+    },
+    {
+      "source": "koch1850",
+      "what": "the valley down from Theches",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "the valley of the Dshimil-Ssu, the eastern source of the Kalopotamos",
+      "lat": 40.77314,
+      "lon": 40.56285,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 749084 Cimil Deresi, its point"
+      },
+      "page": "107",
+      "paraphrase": "From Theches the army went down the valley of the Dshimil-Ssu, the eastern source of the Kalopotamos, which is the river between the Macrones and the Scythini.",
+      "note": "the stream's GeoNames point",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)"
+    },
+    {
+      "source": "koch1850",
+      "what": "Trapezus",
+      "stage": "trapezus",
+      "identification": "Trebisond or Tarabosan",
+      "lat": 41.005,
+      "lon": 39.72694,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 738648 Trabzon, its point"
+      },
+      "page": "112-113",
+      "paraphrase": "Trapezus is Trebisond, a colony of Sinope named after the table-like plateau it stands on.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "koch1850",
+      "what": "Cotyora",
+      "stage": "cotyora",
+      "identification": "the present Ordu",
+      "lat": 40.97782,
+      "lon": 37.89047,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 741100 Ordu, its point"
+      },
+      "page": "118",
+      "paraphrase": "Cotyora, the present Ordu, was a small town in the country of the Tibareni, placed some hours east of Cape Jason.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.4
+    },
+    {
+      "source": "koch1850",
+      "what": "Sinope",
+      "stage": "sinope",
+      "identification": "Ssinup",
+      "lat": 42.02683,
+      "lon": 35.16253,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739600 Sinop, its point"
+      },
+      "page": "122",
+      "paraphrase": "Sinope is now Ssinup, a town of some 10,000 with a wall across its isthmus.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.9
+    },
+    {
+      "source": "koch1850",
+      "what": "Heraclea",
+      "stage": "heraclea_pontica",
+      "identification": "Eregli",
+      "lat": 41.28261,
+      "lon": 31.41806,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 747471 Ereğli, its point"
+      },
+      "page": "124",
+      "paraphrase": "Heraclea survives as Eregli, with under 3,000 inhabitants and its walls.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.4
+    },
+    {
+      "source": "koch1850",
+      "what": "the Acherusian Chersonese",
+      "stage": "acherusian_chersonese",
+      "identification": "Baba-Burun",
+      "lat": 41.30515,
+      "lon": 31.39267,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 751378 Ortakaya Burnu (alternate name Baba Burnu), its point"
+      },
+      "page": "124",
+      "paraphrase": "The cape Acherusia, behind which Heraclea lies, is now called Baba-Burun.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 2.8
+    },
+    {
+      "source": "koch1850",
+      "what": "Calpe Haven",
+      "stage": "calpe",
+      "identification": "Kerpeh, between the Kefken- and the Kandra-Dagh",
+      "lat": 41.1591,
+      "lon": 30.19544,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 743454 Kerpe, its point"
+      },
+      "page": "125",
+      "paraphrase": "A few wretched houses called Kerpeh mark the site of Calpe, where a small river forces its way between the Kefken- and the Kandra-Dagh; Ainsworth confuses the headland with the Kefken islands.",
+      "note": "not the Kefken Adası of GeoNames, whose alternate name Kerpe Adasi is the confusion Koch warns of (p. 127)",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 4.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Chrysopolis",
+      "stage": "chrysopolis",
+      "identification": "the present Skutari",
+      "lat": 41.02274,
+      "lon": 29.01366,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 738329 Üsküdar, its point"
+      },
+      "page": "130",
+      "paraphrase": "The army arrived safely at Chrysopolis, the present Skutari.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Perinthus",
+      "stage": "perinthus",
+      "identification": "the present Eregli",
+      "lat": 40.96907,
+      "lon": 27.95503,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 741725 Marmara Ereğlisi, its point"
+      },
+      "page": "133",
+      "paraphrase": "The army followed Seuthes willingly to Perinthus, the present Eregli.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.2
+    },
+    {
+      "source": "koch1850",
+      "what": "the Thynian plain",
+      "stage": "thynians",
+      "identification": "the plain of Tschorlu, the Thynians fleeing into the Istrandsha Dagh",
+      "lat": 41.16069,
+      "lon": 27.80093,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 748893 Çorlu, its point"
+      },
+      "page": "134",
+      "paraphrase": "Seuthes and Xenophon camped in the Thynian plain, without doubt the plain of Tschorlu, and the mountains the Thynians fled to are the outer foothills of the Istrandsha Dagh.",
+      "note": "the town for the plain it names (his register: 'Tschorlu, Ort und Ebene'); disagrees with Rennell's plains toward Thynias, 45 km north of the dataset's label",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 37.7
+    },
+    {
+      "source": "koch1850",
+      "what": "Salmydessus",
+      "stage": "salmydessus",
+      "identification": "the present Midia",
+      "lat": 41.63373,
+      "lon": 28.09484,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 743093 Kıyıköy, its point"
+      },
+      "page": "135",
+      "paraphrase": "Salmydessus is the present Midia, the cape north of it now Ssermes Burun.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.4
+    },
+    {
+      "source": "koch1850",
+      "what": "Selymbria",
+      "stage": "selymbria",
+      "identification": "the present Ssiliwri",
+      "lat": 41.07393,
+      "lon": 28.24644,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739634 Silivri, its point"
+      },
+      "page": "135",
+      "paraphrase": "The army wintered in a plain above Selymbria, the present Ssiliwri.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.1
+    },
+    {
+      "source": "koch1850",
+      "what": "Lampsacus",
+      "stage": "lampsacus",
+      "identification": "the present Lapssaki",
+      "lat": 40.34417,
+      "lon": 26.68556,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 741878 Lapseki, its point"
+      },
+      "page": "137",
+      "paraphrase": "From Lampsacus, the present Lapssaki, the army went into the Troad.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 0.1
+    },
+    {
+      "source": "koch1850",
+      "what": "Certonus",
+      "stage": "certonus",
+      "identification": "perhaps the Kytonion of Stephanus of Byzantium",
+      "lat": 39.291562,
+      "lon": 27.092562,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "Pleiades 550675 Kytonion?/Kertonos?, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
+      },
+      "page": "138",
+      "paraphrase": "Certonus is named only by Xenophon and may be the Kytonion of Stephanus of Byzantium, to be placed between Lydia and Mysia; the army went inland and then back to the sea at Atarneus.",
+      "note": "Pleiades' own title pairs Koch's two names, each with a query; disagrees with Ainsworth's Karene",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 11.3
+    },
+    {
+      "source": "koch1850",
+      "what": "Pergamum",
+      "stage": "pergamum",
+      "identification": "now Berghama",
+      "lat": 39.12074,
+      "lon": 27.18052,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 321426 Bergama, its point"
+      },
+      "page": "138",
+      "paraphrase": "Pergamum is now Berghama, in the broad lower valley of the Bakyr-tschai.",
+      "added": "2026-11-06, Koch read locally (Wave 12, P6)",
+      "km_from_our_point": 1.3
     }
   ],
   "notes": [
@@ -3370,7 +4278,7 @@
       "stage": "euphrates_sources",
       "page": "116",
       "paraphrase": "Koch's ford, a little above the Murad's confluence with the Tscharbahur about latitude 39° 3′, on the only winter road from Mush to Erzerum by Khinnis and Koili, seems to him preferable to Ainsworth's and Chesney's.",
-      "why_no_waypoint": "Koch's point at second hand: his book was not read (no copy reachable from the cloud session), and a reported view is a note, never a waypoint; the Tscharbahur is in no gazetteer under that name"
+      "why_no_waypoint": "Koch's point at second hand: Grote's report; Koch's own pages, read on 2026-11-06, are recorded under koch1850, and a reported view is a note, never a waypoint; the Tscharbahur is in no gazetteer under that name"
     },
     {
       "source": "grote1880",
@@ -3413,7 +4321,7 @@
       "stage": "pylae",
       "page": "36",
       "paraphrase": "Chesney places Pylae twenty-five miles below Hit and Koch lower still (Zug der Zehn Tausend, p. 44).",
-      "why_no_waypoint": "Chesney's and Koch's views at second hand: his book was not read (no copy reachable from the cloud session), and a reported view is a note, never a waypoint"
+      "why_no_waypoint": "Chesney's and Koch's views at second hand: Grote's report; Koch's own pages, read on 2026-11-06, are recorded under koch1850, and a reported view is a note, never a waypoint"
     },
     {
       "source": "grote1880",
@@ -3429,7 +4337,7 @@
       "stage": "centrites_river",
       "page": "116",
       "paraphrase": "Koch crosses the Kentrites well above the confluence, near Sert, then takes the Sert-Bitlis road round the head of the Bitlis-Su and over the saddle between Lake Van and the Ali-Dagh (Zug der Zehn Tausend, pp. 82-84).",
-      "why_no_waypoint": "Koch's view at second hand: his book was not read (no copy reachable from the cloud session), and a reported view is a note, never a waypoint"
+      "why_no_waypoint": "Koch's view at second hand: Grote's report; Koch's own pages, read on 2026-11-06, are recorded under koch1850, and a reported view is a note, never a waypoint"
     },
     {
       "source": "grote1880",
@@ -3448,7 +4356,7 @@
       ],
       "page": "116",
       "paraphrase": "Koch identifies Xenophon's warm spring, the only one south of the Bingöl Dagh, in the district of Wardo near the village of Bashkan (Zug der Zehn Tausend, pp. 90-93).",
-      "why_no_waypoint": "Koch's view at second hand: his book was not read (no copy reachable from the cloud session), and a reported view is a note, never a waypoint; GeoNames has Kaynarca, alternate name Baskan (308486, Muş province, 39.180 N, 41.254 E, 17 km west of Varto), which would coordinate it once Koch is read"
+      "why_no_waypoint": "Koch's view at second hand; his own pages (90, 93), read on 2026-11-06, are recorded under koch1850, whose waypoint is GeoNames' Kaynarca (alternate name Baskan, 308486)"
     },
     {
       "source": "grote1880",
@@ -3541,6 +4449,261 @@
       "page": "note 31 (IV.3)",
       "paraphrase": "After D'Anville, the Centrites is the Khabour, not the Chaboras of Book I.",
       "why_no_waypoint": "D'Anville's view at second hand, and a river without a point; Ainsworth showed it to be the Botan (Grote, p. 115)"
+    },
+    {
+      "source": "koch1850",
+      "what": "Peltae",
+      "stage": "peltae",
+      "page": "18",
+      "paraphrase": "If Hamilton is right, Peltae lay in the middle of the plain on the Maeander's left bank, a little east of where the river of Eumenia (Ischakli) joins it; Celaenae to Peltae is now under six parasangs.",
+      "why_no_waypoint": "Hamilton's site at second hand, accepted with a condition, and no name a gazetteer has"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Ceramon Agora",
+      "stage": "ceramon_agora",
+      "page": "19-20",
+      "paraphrase": "Where the Ceramon Agora lay can no longer be fixed: at the south foot of the Murad Dagh on the Mysian border, not at Rennell's Kutahieh nor Hamilton's Ushak.",
+      "why_no_waypoint": "Koch says it cannot be fixed; a mountain foot, not a point"
+    },
+    {
+      "source": "koch1850",
+      "what": "the plain of the Cayster",
+      "stage": "caystru_pedion",
+      "page": "20-22",
+      "paraphrase": "The Caystru Pedion lay some six hours east of Ainsworth's Ssürmeneh, in the plain with Polybotus (Bulwuden) to the north and Byzantine Julia to the south, at the head of the valley between the Sultan and Emir Dagh; the Cayster is the Akkarssu.",
+      "why_no_waypoint": "the six hours east of Ainsworth's point and the plain south of Bolvadin do not meet in one point, and Julia has no coordinate"
+    },
+    {
+      "source": "koch1850",
+      "what": "the crossing of the Psarus",
+      "stage": "psarus_river",
+      "page": "31",
+      "paraphrase": "The Saros (Sseihun) was probably crossed above Adana, which did not yet exist; the road by Adana is several hours shorter.",
+      "why_no_waypoint": "'above Adana' is no point"
+    },
+    {
+      "source": "koch1850",
+      "what": "Issus",
+      "stage": "issus",
+      "page": "32",
+      "paraphrase": "Of Issus one knows only that it lay on the Pinaros (Klitschai); the coastal pass on the gulf, Temir- or Kara-Kapu, had to be passed either way.",
+      "why_no_waypoint": "Koch gives no site"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Gates of Cilicia and Syria",
+      "stage": "syrian_gates",
+      "page": "32-33, 173",
+      "paraphrase": "The Gates are the coastal pass on the border of Cilicia and Syria, a narrow valley 200 ft wide at the mouth between limestone cliffs, its river the Kersos, now the Merkes.",
+      "why_no_waypoint": "the Merkes is in no gazetteer"
+    },
+    {
+      "source": "koch1850",
+      "what": "Myriandus",
+      "stage": "myriandus",
+      "page": "33",
+      "paraphrase": "One searches the shore in vain for a trace of Myriandus.",
+      "why_no_waypoint": "Koch says no trace survives"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Chalus",
+      "stage": "chalus_river",
+      "page": "34-35",
+      "paraphrase": "The Chalus is probably the Kuweih, the river of Aleppo; the crossing need not have been at Aleppo, and by the direction was more likely further south, perhaps near Chalcis, as some believe.",
+      "why_no_waypoint": "a river, and the crossing near Chalcis is hedged and reported ('wie Einige glauben')"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Dardas",
+      "stage": "dardas_river",
+      "page": "34-37",
+      "paraphrase": "No river now runs between the Kuweih and the Euphrates; the Daradax is the dry bed under the Dshebel edh-Dhahak, the western Bischri hills south of Rakka, not Ainsworth's canal round Balis.",
+      "why_no_waypoint": "a dry bed under hills no gazetteer names; GeoNames' Jabal al-Bishrī is a ridge point 161 km off"
+    },
+    {
+      "source": "koch1850",
+      "what": "Corsote and the Maskas",
+      "stage": "corsote",
+      "page": "41",
+      "paraphrase": "The Maskas was a canal of the Euphrates, not a river, and Corsote, ringed by it, stood near Werdi, where Koch follows Ainsworth.",
+      "why_no_waypoint": "Ainsworth's identification, adopted: Ainsworth's waypoint carries the point"
+    },
+    {
+      "source": "koch1850",
+      "what": "Pylae",
+      "stage": "pylae",
+      "page": "42, 44, 177",
+      "paraphrase": "Pylae was not a town but the pass from upper Mesopotamia into Babylonia, an hour north of the hill Ssifeira, where the Median Wall begins in the west.",
+      "why_no_waypoint": "the hill Ssifeira is in neither GeoNames nor Pleiades"
+    },
+    {
+      "source": "koch1850",
+      "what": "Charmande",
+      "leg": [
+        "corsote",
+        "pylae"
+      ],
+      "page": "42",
+      "paraphrase": "Charmande is very hard to place, since Xenophon gives no distances from Corsote or to Pylae; Rennell's Hit has no ground at all.",
+      "why_no_waypoint": "Koch gives no site, and doubts the one the dataset uses"
+    },
+    {
+      "source": "koch1850",
+      "what": "Cunaxa",
+      "stage": "cunaxa",
+      "page": "48-49",
+      "paraphrase": "The battlefield was 360 stadia, ten geographical miles, north of Babylon at Hilleh, below the middle of the stretch from Hilleh to Ssifeira and some hours north of Mussejib; the village of Kunaxa, Plutarch's, was 500 stadia away.",
+      "why_no_waypoint": "his figures do not meet: ten miles north of Hilleh is off the river, the river point at that distance lies above the middle he names, and Ssifeira has no coordinate"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Wall of Media",
+      "stage": "wall_of_media",
+      "page": "53-55, 177",
+      "paraphrase": "Xenophon's wall, twenty parasangs long and reaching nearly to Babylon, ran roughly north and south, as d'Anville held; the ruined wall Ainsworth describes runs from Ssifeira, and the Greeks may have passed through it level with Sittace.",
+      "why_no_waypoint": "an argument about the wall's line, with no point beyond Ssifeira, which has none"
+    },
+    {
+      "source": "koch1850",
+      "what": "Sittace",
+      "stage": "sittace",
+      "page": "55-57",
+      "paraphrase": "Sittace stood on a large island between the Tigris and a canal, 15 stadia from the river; Koch leaves it between Ainsworth's Akbara and Lynch's Scheriat el-Beidha.",
+      "why_no_waypoint": "Koch is undecided, and Scheriat el-Beidha is in no gazetteer"
+    },
+    {
+      "source": "koch1850",
+      "what": "Opis and the Physcus",
+      "stage": "opis",
+      "page": "57",
+      "paraphrase": "The Physcus is usually the Adhem, with Opis at its mouth; Ainsworth's later view, the Nahr-Katur canal with Opis near Eski Baghdad, seems more probable for the four days' march.",
+      "why_no_waypoint": "reported views, with at most a hedged preference"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Zapatas",
+      "stage": "zapatas_river",
+      "page": "58-59, 63",
+      "paraphrase": "The Zapatas is the Great Zab, crossed at low water at the end of October; Ainsworth's march up one bank before the crossing has no ground in the text.",
+      "why_no_waypoint": "Koch names the river, not a crossing"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Carduchian mountains",
+      "stage": "carduchia",
+      "page": "72-77, 183",
+      "paraphrase": "The Carduchi are the Kurds; the first villages lay in the valley of the Mar Juhanna, the army went up it to the upper mountain road to Ssört, and the rear-guard fight was on the height between the sources of the Mar Juhanna and the Awe brook.",
+      "why_no_waypoint": "the valleys are in no gazetteer, and Koch works from the map"
+    },
+    {
+      "source": "koch1850",
+      "what": "the satrap's palace beyond the Centrites",
+      "leg": [
+        "centrites_river",
+        "teleboas_river"
+      ],
+      "page": "81",
+      "paraphrase": "The village with the satrap's palace is to be sought six or seven hours north-east of Ssört, perhaps where the map marks Schirwan-Kaleh; the army in any case took the road from Ssört to Bitlis.",
+      "why_no_waypoint": "GeoNames' Şirvan lies 16.5 km from Siirt, not the six or seven hours Koch gives, and his 'perhaps' rests on a name on a map"
+    },
+    {
+      "source": "koch1850",
+      "what": "the palace and villages beyond the Teleboas",
+      "leg": [
+        "teleboas_river",
+        "euphrates_sources"
+      ],
+      "page": "85-86",
+      "paraphrase": "The palace and villages stood in the plain of Müsch, north of the Karasu, at a spot that can no longer be found; Ainsworth's road north past Lake Nazik is wrong.",
+      "why_no_waypoint": "Koch says the spot cannot be found"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Chalybes on the route",
+      "stage": "chalybes",
+      "page": "102-103, 197",
+      "paraphrase": "The Chalybes' country lay south and south-west of the Taochi: the plain of Erzurum and the massif of the Trebisond-Erzurum caravan road, east to the plateau of the Euphrates sources; the army went north-west to the first pass at the sources of the Massat, then north-east to near Ispir.",
+      "why_no_waypoint": "a country, and 'the sources of the Massat' fits more than one Masat stream in GeoNames (741716, 741717; the village Masat is 741718); the passage places the Chalybes on the route (b2c), and his line makes the loop the dataset's path makes: the village Masat lies 12 km from the dataset's label, the Masat Deresi 15 km and the Masat Çayı 22 km"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Scythini",
+      "stage": "scythini",
+      "page": "103-104, 198",
+      "paraphrase": "The Scythini are the Georgians; a plain of any size is found only toward the Kur, and the three days' halt was perhaps in Dshawachethi.",
+      "why_no_waypoint": "a people, and Koch's region lies 200 km and more from the dataset's label"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Colchians",
+      "stage": "colchis",
+      "page": "109-112",
+      "paraphrase": "The Colchians were a single tribe around Trebisond; the height they held was perhaps west of the Karadere and the honey camp perhaps near Jomura, the army crossing the districts of Ssürmeneh and Jomura.",
+      "why_no_waypoint": "two 'perhaps', and Yomra lies 13 km from Trabzon where two days and seven parasangs remained"
+    },
+    {
+      "source": "koch1850",
+      "what": "Cerasus",
+      "stage": "cerasus",
+      "page": "114-115",
+      "paraphrase": "Kerassun, usually taken for Kerasus, is about twenty parasangs from Trebisond, too far for three marches and too near Ordu for ten; Hamilton's site at the Kerassun-Dereh and Mannert's six miles from Trebisond do not mend the second.",
+      "why_no_waypoint": "Koch argues against the usual site and offers none"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Drilae",
+      "stage": "drilae",
+      "page": "114, 202",
+      "paraphrase": "The Drilae lived in the higher mountains and were a tribe of the Sanni or Tzani, whose country lay south of Trebisond; their chief place was very strong.",
+      "why_no_waypoint": "no site"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Mossynoeci",
+      "stage": "mossynoeci",
+      "page": "116-117",
+      "paraphrase": "The Mossynoeci were a small tribe whose frontier was a day from Kerasus; their capital, which Hecataeus calls Choerades, fell the next day, and the eight days in their country are best explained by a long halt there.",
+      "why_no_waypoint": "Choerades is in no gazetteer"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Chalybes by the sea",
+      "leg": [
+        "cerasus",
+        "cotyora"
+      ],
+      "page": "118, 142",
+      "paraphrase": "The Chalybes by the sea were few and subject to the Mossynoeci, and their passage took less than a day.",
+      "why_no_waypoint": "no place"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Tibareni",
+      "stage": "tibareni",
+      "page": "118",
+      "paraphrase": "The Tibareni lived east beyond Cotyora, which lay in their country, along a coast less level than Xenophon says.",
+      "why_no_waypoint": "a people; Cotyora (Ordu, Koch's waypoint) is the one point he gives, 29 km east of the dataset's label"
+    },
+    {
+      "source": "koch1850",
+      "what": "where Xenophon's division landed",
+      "leg": [
+        "acherusian_chersonese",
+        "calpe"
+      ],
+      "page": "125",
+      "paraphrase": "Xenophon went with his men to the border of Heraclea's territory, so to the mouth of the Sangarius (Ssakarija-Tschai), and struck through the interior.",
+      "why_no_waypoint": "the other reading of the landing, Rennell's too: the line lands where Ainsworth reads it (data/legs.json, leg 55, voyage)"
+    },
+    {
+      "source": "koch1850",
+      "what": "the Delta of Thrace",
+      "stage": "delta_of_thrace",
+      "page": "132, 135, 214",
+      "paraphrase": "The Delta, the most fertile part of Thrace, is the whole Thracian peninsula between the Black Sea and the Sea of Marmara, the tribes beyond the mountain obeying Teres; Koch nowhere mentions Derkos.",
+      "why_no_waypoint": "a region"
     }
   ]
 }

@@ -23,10 +23,12 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   Charmande to Hit. Each old position is in its provenance.
 - **The line:** leg 15 (to Issus) carries Dakyns' two stages and fifteen parasangs; legs
   34–36 redrawn; Media's marker placed by a mended rule; 26 of 40 parasang figures
-  flagged (27 at 1.0).
-- **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot),
-  GeoNames as a third gazetteer, the Greek and the ancient cross-checks (Arrian,
-  Diodorus, Plutarch, Strabo); 158 reconstruction waypoints (115 at 1.0); sourced
+  flagged (27 at 1.0). Koch's waypoints move nine legs, none by as much as a kilometre.
+- **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot)
+  and, on 2026-11-06, Koch's *Zug der Zehntausend* (1850), read from archive.org, with
+  53 waypoints and 30 notes; GeoNames as a third gazetteer; the Greek and the ancient
+  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 211 reconstruction waypoints (115 at
+  1.0); sourced
   alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
   and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
   a people's or district's label now lights its alternatives as a point does.

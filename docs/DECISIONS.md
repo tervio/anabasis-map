@@ -666,12 +666,12 @@ to Celaenae (15) and Calpe to Chrysopolis (11); none in Mesopotamia, Armenia or 
 Carduchian mountains. The per-leg table follows.
 
 <!-- route-table-start -->
-The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 and the owner's answers to it): the regions passed (`through`); path and chord in km; Xenophon's stages and parasangs with the span of stage numbers a figure covers (a region's marker counts as a stage) and the implied km per parasang over that span (⚑ outside 4.5–6.5; "part" where a count covers only some of the stages); how far the Roman-road attractor moved the path and how far the reconstructions did (the larger of the two one-way nearest-vertex distances; – where no waypoint lay within the leg's window); the share of the path within a kilometre of a road. Totals: 5,252 km of path against 4,777 km of chords; the roads moved 27 of 65 land paths by more than 1 km, the reconstructions 14 of the 56 with a waypoint in reach; 26 of 40 counts flagged; 13 legs attested, 13 inferred, 48 uncertain, all drawn solid.
+The per-leg table, from `data/route.json` (run 2026-11-06, 46 s, after Wave 12, the owner's answers to it and Koch 1850 read locally): the regions passed (`through`); path and chord in km; Xenophon's stages and parasangs with the span of stage numbers a figure covers (a region's marker counts as a stage) and the implied km per parasang over that span (⚑ outside 4.5–6.5; "part" where a count covers only some of the stages); how far the Roman-road attractor moved the path and how far the reconstructions did (the larger of the two one-way nearest-vertex distances; – where no waypoint lay within the leg's window); the share of the path within a kilometre of a road. Totals: 5,252 km of path against 4,777 km of chords; the roads moved 27 of 65 land paths by more than 1 km, the reconstructions 14 of the 57 with a waypoint in reach; 26 of 40 counts flagged; 13 legs attested, 13 inferred, 48 uncertain, all drawn solid.
 
 | leg | from → to | through | mode | confidence | path km | chord km | Xenophon (span) | km/parasang | roads moved (km) | reconstructions moved (km) | on road |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
 | 1 | Sardis → River Maeander |  | march | uncertain | 99 | 93 | 3 st 22 p [1–2] | 4.5 | 7.5 | 0.0 | 95% |
-| 2 | River Maeander → Colossae |  | march | uncertain | 43 | 40 | 1 st 8 p [2–3] | 5.3 | 2.6 | 1.2 | 75% |
+| 2 | River Maeander → Colossae |  | march | uncertain | 43 | 40 | 1 st 8 p [2–3] | 5.3 | 5.2 | 1.2 | 75% |
 | 3 | Colossae → Celaenae |  | march | inferred | 90 | 85 | 3 st 20 p [3–4] | 4.5 | 15.1 | 0.6 | 100% |
 | 4 | Celaenae → Peltae |  | march | uncertain | 48 | 46 | 2 st 10 p [4–5] | 4.8 | 4.7 | 1.6 | 92% |
 | 5 | Peltae → Ceramon Agora |  | march | uncertain | 52 | 50 | 2 st 12 p [5–6] | 4.3 ⚑ | 4.1 | 0.0 | 38% |
@@ -681,14 +681,14 @@ The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 a
 | 9 | Tyriaeum → Iconium |  | march | inferred | 86 | 68 | 3 st 20 p [9–10] | 4.3 ⚑ | 23.1 | 0.5 | 99% |
 | 10 | Iconium → Dana | Lycaonia, Cappadocia | march | uncertain | 218 | 186 | 5 st 30 p [10–11]; 4 st 25 p [11–13] | 2.4 ⚑; 5.8 | 35.7 | 1.4 | 96% |
 | 11 | Dana → Cilician Gates |  | march | attested | 74 | 62 |  |  | 7.0 | 7.0 | 88% |
-| 12 | Cilician Gates → Tarsus | Cilicia | march | uncertain | 43 | 42 | 4 st 25 p [14–16] | 1.7 ⚑ | 0.9 | 0.5 | 53% |
-| 13 | Tarsus → River Psarus |  | march | inferred | 40 | 39 | 2 st 10 p [16–17] | 4.0 ⚑ | 1.8 | 0.0 | 100% |
+| 12 | Cilician Gates → Tarsus | Cilicia | march | uncertain | 43 | 42 | 4 st 25 p [14–16] | 1.7 ⚑ | 0.9 | 0.6 | 55% |
+| 13 | Tarsus → River Psarus |  | march | inferred | 40 | 39 | 2 st 10 p [16–17] | 4.0 ⚑ | 1.6 | 0.5 | 100% |
 | 14 | River Psarus → River Pyramus |  | march | inferred | 28 | 28 | 1 st 5 p [17–18] | 5.7 | 0.4 | 0.5 | 99% |
 | 15 | River Pyramus → Issus |  | march | inferred | 56 | 52 | 2 st 15 p [18–19] | 3.7 ⚑ | 5.7 | 0.5 | 90% |
 | 16 | Issus → Gates of Cilicia and Syria |  | march | uncertain | 31 | 30 | 1 st 5 p [19–20] | 6.2 | 0.7 | 2.2 | 88% |
 | 17 | Gates of Cilicia and Syria → River Carsus |  | march | uncertain | 0 | 0 |  |  |  |  |  |
-| 18 | River Carsus → Myriandus |  | march | uncertain | 7 | 7 | 1 st 5 p [21–22] | 1.4 ⚑ | 0.9 | 0.0 | 100% |
-| 19 | Myriandus → River Chalus |  | march | uncertain | 117 | 98 | 4 st 20 p [22–23] | 5.8 | 22.3 | 0.0 | 88% |
+| 18 | River Carsus → Myriandus |  | march | uncertain | 7 | 7 | 1 st 5 p [21–22] | 1.5 ⚑ | 0.9 | 0.0 | 100% |
+| 19 | Myriandus → River Chalus |  | march | uncertain | 117 | 98 | 4 st 20 p [22–23] | 5.8 | 22.3 | 0.5 | 88% |
 | 20 | River Chalus → River Dardas |  | march | uncertain | 104 | 100 | 5 st 30 p [23–24] | 3.5 ⚑ | 3.3 | 0.0 | 72% |
 | 21 | River Dardas → Thapsacus |  | march | uncertain | 106 | 76 | 3 st 15 p [24–25] | 7.1 ⚑ | 4.2 | 0.0 | 88% |
 | 22 | Thapsacus → River Euphrates |  | march | uncertain | 0 | 0 |  |  |  |  |  |
@@ -707,7 +707,7 @@ The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 a
 | 35 | Villages of Parysatis → Caenae |  | march | uncertain | 43 | 31 |  |  | 0.0 | 4.0 | 0% |
 | 36 | Caenae → River Zapatas |  | march | uncertain | 87 | 85 | 4 st 20 p [42–44] | 6.5 | 0.0 | 0.9 | 0% |
 | 37 | River Zapatas → Larisa (Assyrian) |  | march | inferred | 12 | 12 | 2 st [44–45] |  | 0.0 | 0.0 | 0% |
-| 38 | Larisa (Assyrian) → Mespila |  | march | inferred | 33 | 33 | 1 st 6 p [45–46] | 5.5 | 0.0 | 0.6 | 0% |
+| 38 | Larisa (Assyrian) → Mespila |  | march | inferred | 33 | 33 | 1 st 6 p [45–46] | 5.5 | 0.0 | 0.7 | 0% |
 | 39 | Mespila → River Centrites | Carduchi | march | attested | 203 | 197 | 5 st 4 p (part) [46–47]; 7 st [47–48] |  | 0.0 | 3.1 | 0% |
 | 40 | River Centrites → River Teleboas | Armenia | march | uncertain | 116 | 112 | 6 st 30 p [48–50] | 3.9 ⚑ | 0.0 | 0.5 | 0% |
 | 41 | River Teleboas → Sources of the Euphrates |  | march | uncertain | 59 | 55 | 6 st 30 p [50–51] | 2.0 ⚑ | 0.0 | 0.5 | 0% |
@@ -719,7 +719,7 @@ The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 a
 | 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | 2.2 | 0% |
 | 48 | Mount Theches → Trapezus | Macrones, Colchians | march | uncertain | 63 | 55 | 3 st 10 p [61–63]; 2 st 7 p [63–64] | 4.2 ⚑; 3.0 ⚑ | 0.4 | 0.9 | 35% |
 | 49 | Trapezus → Cerasus | Drilae | march | attested | 123 | 112 | 3 st [64–66] |  | 5.2 | 0.5 | 94% |
-| 50 | Cerasus → Cotyora | Mossynoeci, Tibareni | march | inferred | 46 | 44 | 8 st [67–68]; 2 st [68–69] |  | 0.5 | 0.4 | 99% |
+| 50 | Cerasus → Cotyora | Mossynoeci, Tibareni | march | inferred | 46 | 44 | 8 st [67–68]; 2 st [68–69] |  | 0.4 | 0.5 | 98% |
 | 51 | Cotyora → Sinope |  | sail | attested | 283 | 254 | 1 st [69–70] |  |  |  |  |
 | 52 | Sinope → Harmene |  | sail | inferred | 21 | 6 |  |  |  |  |  |
 | 53 | Harmene → Heraclea |  | sail | attested | 353 | 315 | 2 st [71–72] |  |  |  |  |
@@ -730,15 +730,15 @@ The per-leg table, from `data/route.json` (run 2026-11-05, 47 s, after Wave 12 a
 | 58 | Byzantium → Thracian villages above Byzantium |  | march | uncertain | 62 | 58 |  |  | 8.8 | – | 62% |
 | 59 | Thracian villages above Byzantium → Perinthus |  | march | uncertain | 54 | 52 |  |  | 1.7 | 0.5 | 64% |
 | 60 | Perinthus → Salmydessus | Thynians, Delta of Thrace, Melinophagi | march | attested | 76 | 75 |  |  | 1.2 | 0.5 | 21% |
-| 61 | Salmydessus → Selymbria |  | march | inferred | 65 | 63 |  |  | 4.8 | 0.0 | 32% |
+| 61 | Salmydessus → Selymbria |  | march | inferred | 65 | 63 |  |  | 4.8 | 0.5 | 32% |
 | 62 | Selymbria → Lampsacus |  | sail | inferred | 159 | 154 |  |  |  |  |  |
-| 63 | Lampsacus → Ophrynium |  | march | inferred | 47 | 46 |  |  | 2.6 | 0.5 | 81% |
+| 63 | Lampsacus → Ophrynium |  | march | inferred | 47 | 46 |  |  | 2.6 | 0.4 | 81% |
 | 64 | Ophrynium → Mount Ida | Troad | march | attested | 60 | 60 |  |  | 1.2 | – | 27% |
 | 65 | Mount Ida → Antandrus |  | march | attested | 18 | 17 |  |  | 0.6 | 0.6 | 11% |
 | 66 | Antandrus → Plain of Thebe |  | march | attested | 17 | 14 |  |  | 0.0 | 0.5 | 80% |
 | 67 | Plain of Thebe → Adramyttium |  | march | attested | 8 | 8 |  |  | 0.9 | 0.0 | 75% |
 | 68 | Adramyttium → Certonus |  | march | uncertain | 31 | 31 |  |  | 0.5 | 0.0 | 9% |
-| 69 | Certonus → Plain of the Caicus |  | march | uncertain | 31 | 29 |  |  | 2.6 | – | 26% |
+| 69 | Certonus → Plain of the Caicus |  | march | uncertain | 31 | 29 |  |  | 2.6 | 0.0 | 26% |
 | 70 | Plain of the Caicus → Pergamum |  | march | attested | 11 | 11 |  |  | 0.5 | 0.5 | 96% |
 | 71 | Pergamum → Tower of Asidates |  | march | uncertain | 18 | 17 |  |  | 1.8 | 0.5 | 84% |
 | 72 | Tower of Asidates → Halisarna |  | march | uncertain | 17 | 17 |  |  | 0.4 | – | 25% |

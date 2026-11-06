@@ -39,6 +39,14 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     Wave 10 added, Dakyns' Delcus (Derkos) for the Delta of Thrace and Pleiades' Drilai
     in the Gümüşhane basin. Both places are labels, so both maps now draw a label's
     alternatives as they draw a point's, from the middle of the label.
+  - **Koch read locally (2026-11-06, P6's first book; `docs/TRAVELLERS.md`, the last
+    section):** *Der Zug der Zehntausend* (1850) from archive.org, its OCR text committed
+    under `data/raw/`. 53 waypoints and 30 notes: 211 waypoints and 132 notes in all,
+    from 10 sources. Three of Grote's reports of Koch turned out not to match his pages.
+    The line moved on nine legs, by 0.8 km at most; no confidence and no parasang flag
+    changed; the per-leg table was patched. Koch is the first source to put the
+    Chalybes on the route (b2c, a note). For the owner: the alternatives of K1 and the
+    Chalybes question of K2. Nothing in `data/places.json` was changed.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -989,16 +997,17 @@ and the owner has asked that none be started for now (2026-11-05).
 
 ## To do (not blockers)
 
-- Left by Wave 12 (2026-11-05): read the five travellers only archive.org has, locally
-  (Koch first, then Chesney, Kinneir, Hamilton, Tozer, and Ramsay's *Historical
-  Geography of Asia Minor*; `docs/TRAVELLERS.md`, P6); whether any of the 182 cuts the
+- Left by Wave 12 (2026-11-05): read the travellers only archive.org has, locally
+  (Koch done on 2026-11-06; Chesney, Kinneir, Hamilton, Tozer and Ramsay's *Historical
+  Geography of Asia Minor* remain; `docs/TRAVELLERS.md`, P6); the owner's answers to
+  Koch's proposals K1 (seven alternatives) and K2 (the Chalybes); whether any of the 182 cuts the
   Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
   Greek would have to be read from the scan, not the OCR); Strecker's, Kiepert's and
   Rorit's papers on Theches that Lynch lists (`docs/TRAVELLERS.md`, "For task H").
 - Needing a source before anything can be done, each recorded where it was found:
   a source that names the villages of Parysatis' spot consistently with Ainsworth's
   distances (Lynch's survey sheet of the Tigris; b1′ is answered by the distances); the
-  Chalybes on the route (b2c); a finer open coast that could replace the drawn one, not
+  Chalybes on the route (b2c; Koch's country is a note, not a point); a finer open coast that could replace the drawn one, not
   the mask alone (b5a; GSHHG declined for the mask); Thapsacus at Dibsi Faraj; the
   Mardians (`docs/MISSING_PLACES.md`, C11), the Selinus at Ephesus (C16), Locris (C27).
 - Questions for the owner that no proposal put: whether the place `chalybes` should be

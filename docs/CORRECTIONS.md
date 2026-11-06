@@ -54,7 +54,7 @@ declined for the mask while the drawn coast is Natural Earth. b2c still needs a 
 | b1′ | Caenae and the villages of Parysatis (outside the list) | Caenae at Senn would not repair the knock-on; the villages have no coordinate | legs 35–37 | needs a source |
 | b2a | Mossynoeci label | move to Pleiades 857239, between Cerasus and Cotyora | none | approve |
 | b2b | Tibareni label | move to Pleiades 857356, 28 km west of Cotyora instead of 57 | none | approve |
-| b2c | Chalybes label | no source on the dataset's route; the extent change tested makes things worse | leg 45 (tested) | needs a source |
+| b2c | Chalybes label | no source on the dataset's route until Koch 1850 (read 2026-11-06), whose line passes 12 km from the label; the extent change tested makes things worse | leg 45 (tested) | needs a source; Koch's is a note |
 | b3 | Centrites 40 km off the Botan | move the point to Paradeisopoulos' crossing | legs 39–40: Carduchian days 30 → 70 km; Armenian leg 5.3 → 3.9 km/p | approve |
 | b4 | Pyramus stage | (A) put Dakyns' "single stage, five parasangs" on Psarus → Pyramus; (B) also add the Greek's two stages, fifteen parasangs | leg 15 uncertain → inferred; flagged figures 26 → 25 (A) | approve A; B needs the owner's ruling |
 | b5a | Perinthus, Selymbria | a finer coast needs a new source; none reachable from the cloud | — | needs a source |
@@ -360,6 +360,17 @@ Mossynoeci and Tibareni are coast corridors that do not depend on the labels. Th
   whom Pleiades places on the coast west of Ordu. Splitting them is a question for the
   owner, not a correction proposed here.
 - **Owner:** needs a source.
+- **Since (2026-11-06):** Koch 1850, read locally (`docs/TRAVELLERS.md`, the last
+  section), is the first source that places the Chalybes on the dataset's route
+  (pp. 102–103, 197).
+  - His Chalybes lie south and south-west of the Taochi: the plain of Erzurum and the
+    massif of the Trebisond–Erzurum caravan road.
+  - His army goes north-west to the first pass at the sources of the Massat, then
+    north-east to near İspir, his Harpasus, 14 km from the dataset's.
+  - GeoNames' village Masat (741718) lies 12 km from the label, and the Masat Deresi
+    (741716) 15 km. So his line makes the loop west that the dataset's path makes.
+  - It is a note, not a waypoint, because the passage describes a country and names no
+    one stream. The label and the extent are unchanged.
 
 ### b3. The Centrites 40 km off the Botan
 
