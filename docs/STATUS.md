@@ -35,6 +35,10 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     figures flagged; 158 waypoints, 102 notes; nine open questions for readers; the
     per-leg table of `docs/DECISIONS.md` regenerated. Not decided: splitting the
     Chalybes (F2b).
+  - **After it (2026-11-06, the owner's answer):** the two alternatives left over from
+    Wave 10 added, Dakyns' Delcus (Derkos) for the Delta of Thrace and Pleiades' Drilai
+    in the Gümüşhane basin. Both places are labels, so both maps now draw a label's
+    alternatives as they draw a point's, from the middle of the label.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -991,10 +995,6 @@ and the owner has asked that none be started for now (2026-11-05).
   Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
   Greek would have to be read from the scan, not the OCR); Strecker's, Kiepert's and
   Rorit's papers on Theches that Lynch lists (`docs/TRAVELLERS.md`, "For task H").
-- Two sourced alternatives nobody has asked for yet: Delkos (Pleiades 511231, Derkos),
-  Dakyns' candidate for the Delta of Thrace, which Rennell (p. 268) rejects; and Pleiades
-  857113 Drilai in the Gümüşhane basin, 57 km from the Drilae label.
-
 - Needing a source before anything can be done, each recorded where it was found:
   a source that names the villages of Parysatis' spot consistently with Ainsworth's
   distances (Lynch's survey sheet of the Tigris; b1′ is answered by the distances); the

@@ -40,7 +40,7 @@ in their `meta` blocks.
 | `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
 | `note` | context objects only | why the place is here and where the text alludes to it |
 | `see` | context objects only | citations of the allusion, each resolving in the text; may be empty |
-| `alternatives` | no | sourced alternative locations for a disputed place, `[{lat, lon, source, uri, note}]`; the maps light them up on hover or selection. Seeded by `scripts/seed_alternatives.py`: its `HAND` table first (a readable source's point with the page cited, Wave 10 Phase 8), then Pleiades (a Pleiades point 15 km or more from ours, for settlement-like places); other hand-added entries with a non-Pleiades `source` survive a re-seed |
+| `alternatives` | no | sourced alternative locations for a disputed place, `[{lat, lon, source, uri, note}]`; the maps light them up on hover or selection, joined to the dot or, for a people, region or district, to the middle of its label (a rival position for the label). Seeded by `scripts/seed_alternatives.py`: its `HAND` table first (a readable source's point with the page cited, Wave 10 Phase 8), then Pleiades (a Pleiades point 15 km or more from ours, for settlement-like places); other hand-added entries with a non-Pleiades `source` survive a re-seed |
 
 #### coord_confidence
 

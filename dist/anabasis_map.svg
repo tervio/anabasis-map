@@ -1371,7 +1371,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Villages of Parysatis</text>
-<g class="alt"><line x1="0" y1="0" x2="-4.4" y2="-14.0"/><circle class="adot" cx="-4.4" cy="-14.0" r="4"><title>Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 31 km up the river from the map&#x27;s point, which follows Ainsworth&#x27;s distances. Which is right is not settled.</title></circle><text class="alab" x="2.6" y="-10.4">Grote 1880, pp. 68-69</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-4.4" y2="-14.0"/><circle class="adot" cx="-4.4" cy="-14.0" r="4"><title>Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 32 km up the river from the map&#x27;s point, which follows Ainsworth&#x27;s distances. Which is right is not settled.</title></circle><text class="alab" x="2.6" y="-10.4">Grote 1880, pp. 68-69</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
@@ -1383,7 +1383,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="71">Grote puts the villages probably on the Lesser</text>
 <text x="10" y="84">Zab, which Xenophon must have crossed without</text>
 <text x="10" y="97">naming it; the point is its confluence with</text>
-<text x="10" y="110">the Tigris in HydroRIVERS, 31 km up the river</text>
+<text x="10" y="110">the Tigris in HydroRIVERS, 32 km up the river</text>
 <text x="10" y="123">from the map&#x27;s point, which follows</text>
 <text x="10" y="136">Ainsworth&#x27;s distances. Which is right is not</text>
 <text x="10" y="149">settled.</text>
@@ -1931,18 +1931,27 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <title>Country of the Drilae</title>
 <rect class="ring" x="-28.0" y="-9.1" width="56.0" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">DRILAE</text>
+<g class="alt"><line x1="0" y1="-2.4" x2="-22.8" y2="53.2"/><circle class="adot" cx="-22.8" cy="53.2" r="4"><title>Pleiades puts the Drilai in the Gumushane basin, at the middle of the Barrington Atlas&#x27; label for them: a position for the people&#x27;s name, not a located site, 57 km south-west of the map&#x27;s label, which the dataset places from the text in the hinterland of Trapezus. Which is right is not settled.</title></circle><text class="alab" x="-15.8" y="56.8">Pleiades 857113 (Barrington Atlas 87 E4)</text></g>
 <rect class="hit" x="-28.0" y="-9.1" width="56.0" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
 <a href="provenance.html#drilae"><text x="10" y="15" class="name">Country of the Drilae</text></a>
 <text x="10" y="32" class="dim">people/territory · hinterland of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.850, 39.900 · reconstructed</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#5.2.1"><text x="10" y="71" class="k">V · The army passed here · 5.2.1</text></a>
-<text x="10" y="84">The most warlike people of the Pontus; their</text>
-<text x="10" y="97">stronghold stormed and burnt on a plundering</text>
-<text x="10" y="110">raid from Trapezus.</text>
+<a href="https://pleiades.stoa.org/places/857113"><text x="10" y="71" class="k">Alternative: Pleiades 857113 (Barrington Atlas 87 E4), lit on the map</text></a>
+<text x="10" y="84">Pleiades puts the Drilai in the Gumushane</text>
+<text x="10" y="97">basin, at the middle of the Barrington Atlas&#x27;</text>
+<text x="10" y="110">label for them: a position for the people&#x27;s</text>
+<text x="10" y="123">name, not a located site, 57 km south-west of</text>
+<text x="10" y="136">the map&#x27;s label, which the dataset places from</text>
+<text x="10" y="149">the text in the hinterland of Trapezus. Which</text>
+<text x="10" y="162">is right is not settled.</text>
+<a href="anabasis.html#5.2.1"><text x="10" y="175" class="k">V · The army passed here · 5.2.1</text></a>
+<text x="10" y="188">The most warlike people of the Pontus; their</text>
+<text x="10" y="201">stronghold stormed and burnt on a plundering</text>
+<text x="10" y="214">raid from Trapezus.</text>
 </g>
 </g>
 <g id="cerasus" class="mk on" transform="translate(775.6,258.2)" tabindex="0">
@@ -2229,18 +2238,31 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <title>The Delta of Thrace</title>
 <rect class="ring" x="-66.9" y="-9.1" width="133.8" height="13.5" rx="2"/>
 <text class="plab" x="0" y="0">DELTA OF THRACE</text>
+<g class="alt"><line x1="0" y1="-2.4" x2="11.1" y2="33.6"/><circle class="adot" cx="11.1" cy="33.6" r="4"><title>Dakyns&#x27; note puts the Delta somewhere between Byzantium and Salmydessus, possibly at Delcus (modern Derkos), or takes it for the narrow part of Thrace between the Euxine, the Bosphorus and the Propontis; the point is Pleiades 511231 Delkos (Barrington Atlas 52 D2), 29 km from the map&#x27;s point. Rennell (p. 268) rejects D&#x27;Anville&#x27;s point at Dercon, since the text calls the Delta a country, and takes it for that whole neck of land, as Grote does. Which is right is not settled.</title></circle><text class="alab" x="18.1" y="37.2">Dakyns 1890, note at 7.1.33</text></g>
 <rect class="hit" x="-66.9" y="-9.1" width="133.8" height="13.5"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="278" rx="2"/>
 <a href="provenance.html#delta_of_thrace"><text x="10" y="15" class="name">The Delta of Thrace</text></a>
 <text x="10" y="32" class="dim">district · eastern Thrace, Turkiye</text>
 <text x="10" y="45" class="dim">41.450, 28.400 · reconstructed</text>
 <text x="10" y="58" class="k">Met on the march, on its own ground</text>
-<a href="anabasis.html#7.1.33"><text x="10" y="71" class="k">VII · The army passed here · 7.1.33, 7.5.1</text></a>
-<text x="10" y="84">The land of plenty Coeratadas offers to lead</text>
-<text x="10" y="97">them to; reached in Seuthes&#x27; campaign, in the</text>
-<text x="10" y="110">country of Teres the Odrysian.</text>
+<a href="https://pleiades.stoa.org/places/511231"><text x="10" y="71" class="k">Alternative: Dakyns 1890, note at 7.1.33, lit on the map</text></a>
+<text x="10" y="84">Dakyns&#x27; note puts the Delta somewhere between</text>
+<text x="10" y="97">Byzantium and Salmydessus, possibly at Delcus</text>
+<text x="10" y="110">(modern Derkos), or takes it for the narrow</text>
+<text x="10" y="123">part of Thrace between the Euxine, the</text>
+<text x="10" y="136">Bosphorus and the Propontis; the point is</text>
+<text x="10" y="149">Pleiades 511231 Delkos (Barrington Atlas 52</text>
+<text x="10" y="162">D2), 29 km from the map&#x27;s point. Rennell (p.</text>
+<text x="10" y="175">268) rejects D&#x27;Anville&#x27;s point at Dercon,</text>
+<text x="10" y="188">since the text calls the Delta a country, and</text>
+<text x="10" y="201">takes it for that whole neck of land, as Grote</text>
+<text x="10" y="214">does. Which is right is not settled.</text>
+<a href="anabasis.html#7.1.33"><text x="10" y="227" class="k">VII · The army passed here · 7.1.33, 7.5.1</text></a>
+<text x="10" y="240">The land of plenty Coeratadas offers to lead</text>
+<text x="10" y="253">them to; reached in Seuthes&#x27; campaign, in the</text>
+<text x="10" y="266">country of Teres the Odrysian.</text>
 </g>
 </g>
 <g id="melinophagi" class="mk people enc on" transform="translate(360.0,184.3)" tabindex="0">

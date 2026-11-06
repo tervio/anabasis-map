@@ -223,6 +223,19 @@ def place_people(people, taken):
     return out, crowded
 
 
+def alt_marks(p, X, Y, x, y, y0=0.0):
+    """The place's alternative locations inside its marker group, whose origin is at
+    (x, y): a dashed line from (0, y0), the dot or the middle of a people's label, to a
+    dashed ring with its source, shown by the CSS while the marker is hovered or focused."""
+    out, y1 = [], f"{y0:.1f}" if y0 else "0"
+    for a in p.get("alternatives", []):
+        dx, dy = X(a["lon"]) - x, Y(a["lat"]) - y
+        out.append(f'<g class="alt"><line x1="0" y1="{y1}" x2="{dx:.1f}" y2="{dy:.1f}"/>'
+                   f'<circle class="adot" cx="{dx:.1f}" cy="{dy:.1f}" r="4"><title>{esc(a["note"])}</title></circle>'
+                   f'<text class="alab" x="{dx + 7:.1f}" y="{dy + 3.6:.1f}">{esc(a["source"])}</text></g>')
+    return out
+
+
 def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
     """A <g class="tip"> beside the marker: name, modern name, confidence, mentions.
     mention_lines: [(label, [wrapped detail lines], href or None)]. With cross links
@@ -478,6 +491,7 @@ def build(ctx):
                     out.append(f'<path class="altarea" d="{d}Z"/>')
             out.append(f'<rect class="ring" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}" rx="2"/>')
             out.append(f'<text class="plab" x="0" y="0">{esc(common.people_label(p["name"]))}</text>')
+            out += alt_marks(p, X, Y, x + dx, y + dy, y0=-h / 4)
             out.append(f'<rect class="hit" x="{-w / 2 - 3:.1f}" y="{-h * 0.75 - 2:.1f}" width="{w + 6:.1f}" height="{h + 4:.1f}"/>')
             extra = [("k", "Met on the march, on its own ground" if enc else "Only mentioned")]
             if a:
@@ -500,11 +514,7 @@ def build(ctx):
         out.append('<circle class="ring" r="8"/>')
         out.append(f'<circle class="dot" r="{r}"/>')
         out.append(f'<text class="lab" x="8" y="3.6">{esc(p["name"])}</text>')
-        for a in p.get("alternatives", []):
-            dx, dy = X(a["lon"]) - x, Y(a["lat"]) - y
-            out.append(f'<g class="alt"><line x1="0" y1="0" x2="{dx:.1f}" y2="{dy:.1f}"/>'
-                       f'<circle class="adot" cx="{dx:.1f}" cy="{dy:.1f}" r="4"><title>{esc(a["note"])}</title></circle>'
-                       f'<text class="alab" x="{dx + 7:.1f}" y="{dy + 3.6:.1f}">{esc(a["source"])}</text></g>')
+        out += alt_marks(p, X, Y, x, y)
         out.append('<circle class="hit" r="9"/>')
         out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p), cross))
         out.append("</g>")

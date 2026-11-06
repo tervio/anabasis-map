@@ -250,7 +250,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       "named": 195,
       "context": 7,
       "on_route": 98,
-      "with_alternatives": 13,
+      "with_alternatives": 15,
       "peoples": {
         "encountered": 25,
         "mentioned": 26
@@ -4760,7 +4760,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "lon": 43.427,
           "source": "Grote 1880, pp. 68-69",
           "uri": "https://www.gutenberg.org/ebooks/51182",
-          "note": "Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 31 km up the river from the map's point, which follows Ainsworth's distances. Which is right is not settled."
+          "note": "Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 32 km up the river from the map's point, which follows Ainsworth's distances. Which is right is not settled."
         }
       ],
       "stage_kind": "point"
@@ -6274,6 +6274,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           ]
         }
       ],
+      "alternatives": [
+        {
+          "lat": 40.5695,
+          "lon": 39.3295,
+          "source": "Pleiades 857113 (Barrington Atlas 87 E4)",
+          "uri": "https://pleiades.stoa.org/places/857113",
+          "note": "Pleiades puts the Drilai in the Gumushane basin, at the middle of the Barrington Atlas' label for them: a position for the people's name, not a located site, 57 km south-west of the map's label, which the dataset places from the text in the hinterland of Trapezus. Which is right is not settled."
+        }
+      ],
       "stage_kind": "region",
       "through_label": "through the Drilae",
       "people": true,
@@ -6714,6 +6723,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
             "7.1.33",
             "7.5.1"
           ]
+        }
+      ],
+      "alternatives": [
+        {
+          "lat": 41.2999,
+          "lon": 28.6784,
+          "source": "Dakyns 1890, note at 7.1.33",
+          "uri": "https://pleiades.stoa.org/places/511231",
+          "note": "Dakyns' note puts the Delta somewhere between Byzantium and Salmydessus, possibly at Delcus (modern Derkos), or takes it for the narrow part of Thrace between the Euxine, the Bosphorus and the Propontis; the point is Pleiades 511231 Delkos (Barrington Atlas 52 D2), 29 km from the map's point. Rennell (p. 268) rejects D'Anville's point at Dercon, since the text calls the Delta a country, and takes it for that whole neck of land, as Grote does. Which is right is not settled."
         }
       ],
       "stage_kind": "region",
@@ -20112,6 +20130,34 @@ if(GEO.meta && GEO.meta.paleo){
   pl.querySelector("span:last-child").textContent=GEO.meta.paleo.legend; pl.hidden=false;
 }
 
+/* alternative locations (p.alternatives): a dashed line from the marker to a dashed
+   ring with its source, lit while the place is hovered or selected; drawn under the
+   marker's group, for a settlement's dot and for a people's label alike */
+function altNodes(p,o,onRoute){
+  (p.alternatives||[]).forEach(function(a){
+    var ag = el("g",{class:"alt",opacity:0});
+    var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
+    var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
+    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    at.textContent = a.source;
+    var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
+    ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
+    ag.addEventListener("mouseenter",function(){hovered=p.id;draw();});
+    ag.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
+    overlay.insertBefore(ag, o.g);
+    o.alts.push({a:a,g:ag,line:line,dot:ad,lab:at});
+  });
+}
+function placeAlts(n,x,y,lit){
+  n.alts.forEach(function(al){
+    var ax=k*px(al.a.lon)+tx, ay=k*py(al.a.lat)+ty;
+    al.g.setAttribute("opacity", lit?1:0); al.g.style.pointerEvents = lit?"":"none";
+    al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
+    al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
+    al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
+    al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
+  });
+}
 /* markers. A people, region or district (p.people, decided by the build from its
    feature type) is a territory, not a settlement: no ring, a label in spaced capitals
    is its marker, at full weight if the army met it on its own ground (p.prominence
@@ -20129,6 +20175,7 @@ function peopleNode(p){
   g.appendChild(ring); g.appendChild(lab); g.appendChild(hit);
   overlay.appendChild(g);
   var o = {p:p,g:g,dot:null,ring:ring,lab:lab,hit:hit,onRoute:onRoute,enc:enc,alts:[],people:true,dx:0,dy:0,w:0,h:0,bx:0,by:0,mark:null};
+  altNodes(p,o,onRoute);
   /* a region stage's marker: a small open mark on the line where the march entered
      its extent (data/route.json stages[]), the label staying where it is */
   var mk = onRoute && markBySeq[p.route_sequence];
@@ -20180,20 +20227,7 @@ var nodes = places.map(function(p){
   g.appendChild(ring); g.appendChild(dot); g.appendChild(lab); g.appendChild(hit);
   overlay.appendChild(g);
   var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute,alts:[]};
-  /* alternative locations: dashed, lit while the place is hovered or selected */
-  (p.alternatives||[]).forEach(function(a){
-    var ag = el("g",{class:"alt",opacity:0});
-    var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
-    var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
-    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
-    at.textContent = a.source;
-    var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
-    ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
-    ag.addEventListener("mouseenter",function(){hovered=p.id;draw();});
-    ag.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
-    overlay.insertBefore(ag, g);
-    o.alts.push({a:a,g:ag,line:line,dot:ad,lab:at});
-  });
+  altNodes(p,o,onRoute);
   g.addEventListener("click",function(e){e.stopPropagation();select(p.id,false);});
   g.addEventListener("mouseenter",function(){if(o.alts.length){hovered=p.id;draw();}});
   g.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
@@ -20373,17 +20407,7 @@ function draw(){
     var labOn = vis && (showLab || ANCHORS[n.p.id] || n.p.id===selected);
     n.lab.setAttribute("opacity", labOn ? 1 : 0);
     if(labOn) taken.push({x:x+n.bx, y:y+n.by, w:n.w, h:n.h});
-    if(n.alts.length){
-      var lit = vis && (hovered===n.p.id || selected===n.p.id);
-      n.alts.forEach(function(al){
-        var ax=k*px(al.a.lon)+tx, ay=k*py(al.a.lat)+ty;
-        al.g.setAttribute("opacity", lit?1:0); al.g.style.pointerEvents = lit?"":"none";
-        al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
-        al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
-        al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
-        al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
-      });
-    }
+    placeAlts(n, x, y, vis && (hovered===n.p.id || selected===n.p.id));
   });
   /* people labels: each takes the first offset that keeps it clear of every label
      already placed; one that finds none is hidden until the zoom makes room, unless
@@ -20395,7 +20419,7 @@ function draw(){
   });
   order.forEach(function(n){
     var must = n.p.id===selected || n.p.id===hovered;
-    if(!n.vis){ n.g.style.display="none"; if(n.area){n.area.style.display="none"; (n.altAreas||[]).forEach(function(b){b.style.display="none";});} return; }
+    if(!n.vis){ n.g.style.display="none"; placeAlts(n, n.x, n.y, false); if(n.area){n.area.style.display="none"; (n.altAreas||[]).forEach(function(b){b.style.display="none";});} return; }
     var box=null, dx=0, dy=0;
     for(var i=0;i<OFFSETS.length;i++){
       var ox=OFFSETS[i][0], oy=OFFSETS[i][1];
@@ -20409,6 +20433,8 @@ function draw(){
     n.dx=dx; n.dy=dy;
     n.g.setAttribute("transform","translate("+(n.x+dx).toFixed(2)+","+(n.y+dy).toFixed(2)+")");
     if(show) taken.push(box || {x:n.x+n.bx, y:n.y+n.by, w:n.w, h:n.h});
+    /* an alternative is drawn from the middle of the label, wherever the label went */
+    placeAlts(n, n.x+dx+n.bx+n.w/2, n.y+dy+n.by+n.h/2, show && must);
     if(n.area){
       var lit = n.p.id===selected || n.p.id===hovered;
       n.area.style.display = "";

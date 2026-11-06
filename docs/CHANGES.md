@@ -27,7 +27,9 @@ a revision is the owner's call, and `data/release.json` is unchanged.
 - **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot),
   GeoNames as a third gazetteer, the Greek and the ancient cross-checks (Arrian,
   Diodorus, Plutarch, Strabo); 158 reconstruction waypoints (115 at 1.0); sourced
-  alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa.
+  alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
+  and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
+  a people's or district's label now lights its alternatives as a point does.
 - **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
   questions say what is still wanted.
 

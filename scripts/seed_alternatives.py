@@ -112,6 +112,25 @@ HAND = {
                  "on Plutarch's 500 stadia from Babylon; the point is 5.6 km down the HydroRIVERS Euphrates from "
                  "Fallujah, about 44 km from the map's point. Which is right is not settled."),
     }],
+    # the two left over from Wave 10 (docs/EPISODE_LOCATIONS.md, VII.17 and the Drilae), the owner's
+    # answer of 2026-11-06; both are labels, so the alternative is a rival position for the label
+    "delta_of_thrace": [{
+        "lat": 41.2999, "lon": 28.6784,
+        "source": "Dakyns 1890, note at 7.1.33", "uri": "https://pleiades.stoa.org/places/511231",
+        "note": ("Dakyns' note puts the Delta somewhere between Byzantium and Salmydessus, possibly at Delcus "
+                 "(modern Derkos), or takes it for the narrow part of Thrace between the Euxine, the Bosphorus and "
+                 "the Propontis; the point is Pleiades 511231 Delkos (Barrington Atlas 52 D2), 29 km from the map's "
+                 "point. Rennell (p. 268) rejects D'Anville's point at Dercon, since the text calls the Delta a "
+                 "country, and takes it for that whole neck of land, as Grote does. Which is right is not settled."),
+    }],
+    "drilae": [{
+        "lat": 40.5695, "lon": 39.3295,
+        "source": "Pleiades 857113 (Barrington Atlas 87 E4)", "uri": "https://pleiades.stoa.org/places/857113",
+        "note": ("Pleiades puts the Drilai in the Gumushane basin, at the middle of the Barrington Atlas' label "
+                 "for them: a position for the people's name, not a located site, 57 km south-west of the map's "
+                 "label, which the dataset places from the text in the hinterland of Trapezus. Which is right is "
+                 "not settled."),
+    }],
 }
 NOT_SITES = {"river", "river headwaters", "river/city", "region", "district", "plain",
              "mountain range", "sea", "strait", "peninsula", "region/city", "legendary place",
