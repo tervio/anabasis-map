@@ -295,7 +295,7 @@ def build_index(ctx):
 body{{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}}
 .page{{max-width:680px;margin:0 auto;padding:56px 24px 96px}}
 h1{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 10px}}
-p.lede{{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}}
+.page>p.lede{{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}}
 ul{{list-style:none;margin:0;padding:0}}
 li{{border-top:1px solid var(--edge);padding:18px 0}}
 li a.t{{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}}

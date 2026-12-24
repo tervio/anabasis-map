@@ -314,6 +314,10 @@ order:
   stadia on 1, 2, 3, 5); above the pan hint, hidden under 420 px. `PARASANG_KM` and
   `STADIA_PER_PARASANG` sit beside the projection constants and `build_svg.py` reads
   them for the SVG's fixed bar, in its own box beside the legend (`docs/DECISIONS.md`).
+- **The legend** — a `<details>`, closed at first unless the fitted march clears it
+  (`openLegendIfClear()`, measured against the line, not a window size). `fit()` leaves
+  a strip at the foot for the scale bar (`scaleRoom()`), and `MIN_ZOOM` is low enough
+  for the march to fit a phone.
 - **`EPISODES`** — the episodes (`DATA.episodes`, `DATA.meta.books`): one diamond per
   location in the overlay, above and to the left of the place's marker; the highlights at
   every zoom, every drawn one above `EP_ZOOM` (where the labels appear) or when its book

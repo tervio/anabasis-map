@@ -68,9 +68,10 @@ section.place h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:22
 section.place h2 .stage{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--route);margin-left:10px;font-weight:600;vertical-align:middle}
 section.place .sub{color:var(--ink-dim);font-size:13.5px;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;align-content:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13.5px;align-content:start}
 dt{color:var(--ink-dim)}
 dd{margin:0;font-variant-numeric:tabular-nums}
+dd,li,p,code{overflow-wrap:anywhere}
 dd.method{color:var(--route)}
 dd.reason{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5}
 dd.far{color:var(--route)}
@@ -746,9 +747,12 @@ def questions_section(ctx):
             links += [esc(r) for r in q.get("refs", [])]
         see = ""
         if q.get("see"):
-            path, sep, rest = q["see"].partition(", ")
-            doc = f'<a href="{GITHUB}{esc(path)}">{esc(path)}</a>' if path.endswith(".md") else esc(path)
-            see = f'<p class="refs">Working notes: {doc}{esc(sep + rest)}</p>'
+            docs = []
+            for one in q["see"].split("; "):
+                path, sep, rest = one.partition(", ")
+                doc = f'<a href="{GITHUB}{esc(path)}">{esc(path)}</a>' if path.endswith(".md") else esc(path)
+                docs.append(doc + esc(sep + rest))
+            see = f'<p class="refs">Working notes: {"; ".join(docs)}</p>'
         h.append(f'<li id="q-{q["id"]}"><p class="hd"><b>{esc(q["title"])}</b></p>'
                  f'<p class="why">{esc(q["text"])}</p>'
                  f'<p class="nums">{" · ".join(links)}</p>{see}</li>')

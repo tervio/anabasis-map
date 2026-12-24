@@ -1043,7 +1043,7 @@ unhelpful in a list.
 **Stage granularity is uneven.** Some `route_sequence` entries are a single named city,
 others a whole region crossed over many days (Lycaonia, the Carduchian mountains). Since
 Wave 9 the regions are passed through rather than visited, each with a marker on the
-line where the path enters its extent, so the sequence is an ordering of points and
+line at the middle of the path's run inside its extent, so the sequence is an ordering of points and
 regions, not a measure of distance or time. Xenophon's own stage-and-parasang figures
 are carried per leg in `data/legs.json`, each with the span of markers it is measured
 between, which would let the slider move in days rather than in names; it does not yet.

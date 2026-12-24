@@ -47,6 +47,11 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     changed; the per-leg table was patched. Koch is the first source to put the
     Chalybes on the route (b2c, a note). For the owner: the alternatives of K1 and the
     Chalybes question of K2. Nothing in `data/places.json` was changed.
+  - **The four pages checked in Chrome (2026-12-25)** at phone, laptop and desktop sizes,
+    dark and light, and the faults mended (`docs/CHANGES.md`): the legend, the fit, the
+    phone widths, the link colours, the region markers' wording, the Chalybes' question.
+    Not checked: Firefox, Safari, a real phone. The owner's review (Wave 11, step 1)
+    still stands.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into

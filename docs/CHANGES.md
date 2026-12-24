@@ -32,6 +32,13 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
   and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
   a people's or district's label now lights its alternatives as a point does.
+- **The pages (2026-12-25),** after a check in a browser at phone, laptop and desktop
+  sizes: the map's legend folds away and starts open only where it hides none of the
+  march; the march and every place now fit a phone, and a fit keeps clear of the scale
+  bar; the version line's links are legible on the dark ground; a short window shows more
+  of the place list; the provenance page no longer overflows a phone; a region's panel
+  says its marker stands at the middle of the line's run inside the region, as it does;
+  the Chalybes' question cites Koch; every working note cited is a link.
 - **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
   questions say what is still wanted.
 

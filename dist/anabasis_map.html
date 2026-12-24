@@ -102,8 +102,11 @@ svg#map.dragging{cursor:grabbing}
 .legend{
   position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--panel) 86%,transparent);
   border:1px solid var(--edge);border-radius:2px;padding:9px 12px;font-size:12.5px;color:var(--ink-dim);
-  display:flex;flex-direction:column;gap:5px;max-width:250px;backdrop-filter:blur(3px);
+  max-width:250px;max-height:calc(100% - 28px);overflow-y:auto;backdrop-filter:blur(3px);
 }
+.legend summary{cursor:pointer;color:var(--ink);font-size:13px}
+.legend summary:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+.legend .rows{display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .legend .row{display:flex;align-items:center;gap:8px}
 .legend .sw{width:14px;height:14px;flex:none;display:grid;place-items:center}
 .legend .note{margin-top:2px;line-height:1.35}
@@ -140,8 +143,8 @@ svg#map.dragging{cursor:grabbing}
 .detail .mention.ep h3{font-family:Spectral,Georgia,serif;font-weight:500;font-size:16px;margin:0 0 2px;line-height:1.25}
 .masthead .more{margin-top:8px;font-size:12.5px}
 .masthead .ver{margin-top:4px;font-size:11.5px;color:var(--ink-dim)}
-.masthead .more a{color:var(--coast);text-decoration:none}
-.masthead .more a:hover{text-decoration:underline}
+.masthead .more a,.masthead .ver a{color:var(--coast);text-decoration:none}
+.masthead .more a:hover,.masthead .ver a:hover{text-decoration:underline}
 .close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:17px;line-height:1}
 .hint{
   position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--ink-dim);
@@ -159,8 +162,18 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
   .mapwrap{order:2;min-height:58vh}
   .detail{position:static;width:auto;max-width:none;margin:0;border:0;border-top:1px solid var(--edge);
     border-radius:0;max-height:none;order:3;background:var(--panel)}
-  .legend{left:10px;bottom:10px;font-size:12px;max-width:200px}
+  .legend{left:10px;bottom:10px;font-size:12px;max-width:min(250px,calc(100% - 20px));max-height:calc(100% - 20px)}
   .hint{display:none}
+}
+/* a short window beside the map: the heading gives its room to the place list */
+@media (min-width:861px) and (max-height:860px){
+  .masthead{padding:12px 20px 9px}
+  .masthead h1{font-size:21px}
+  .masthead p{font-size:13px;line-height:1.35}
+  .masthead .more{margin-top:5px}
+  .masthead .extra{display:none}
+  .controls{padding:9px 20px;gap:8px}
+  .search{padding:9px 20px 6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -170,7 +183,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
   <aside class="rail">
     <div class="masthead">
       <h1>The march of the Ten Thousand</h1>
-      <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it. Peoples and nations are labels, not points: in capitals where the army met them on their own ground. Diamonds mark episodes of the story: the highlights at first, every placed one as you zoom in or choose a book.</p>
+      <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it.<span class="extra"> Peoples and nations are labels, not points: in capitals where the army met them on their own ground. Diamonds mark episodes of the story: the highlights at first, every placed one as you zoom in or choose a book.</span></p>
       <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="anabasis_map.svg">As an SVG</a> · <a href="index.html">About</a></p>
       <p class="ver" id="ver"></p>
     </div>
@@ -197,7 +210,9 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
   </aside>
   <div class="mapwrap">
     <svg id="map" role="img" aria-label="Map of the route of the Ten Thousand"></svg>
-    <div class="legend">
+    <details class="legend" id="legend">
+      <summary>Legend</summary>
+      <div class="rows">
       <div class="row"><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--route)" stroke-width="2"/></svg></span> <span id="routeLegend">Line of march, inferred from the text, the terrain and the reconstructions</span></div>
       <div class="row"><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg></span> By sea</div>
       <div class="row"><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--route)" stroke-width="1.4" opacity=".7"/></svg></span> Where the army divided: another body's way, thin (dotted by sea); the full line is Xenophon's</div>
@@ -213,7 +228,8 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="row" id="paleoLegend" hidden><span class="sw"><svg width="14" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="var(--coast)" stroke-width="1" stroke-dasharray="1.2 2.6" stroke-linecap="round"/></svg></span> <span></span></div>
       <p class="note">The line is the most likely route, drawn solid however uncertain; each stage says in words how its leg was inferred. Hollow rings mark places whose position is reconstructed from Xenophon's day-counts and may be out by a good deal. Finer coasts and rivers appear as you zoom in; the basemap is for orientation, not measurement.</p>
       <p class="credit" id="credit">Coasts, lakes and the main rivers: Natural Earth.</p>
-    </div>
+      </div>
+    </details>
     <div class="hint">Drag to pan, scroll to zoom</div>
     <aside class="detail" id="detail" hidden aria-live="polite"></aside>
   </div>
@@ -20176,8 +20192,8 @@ function peopleNode(p){
   overlay.appendChild(g);
   var o = {p:p,g:g,dot:null,ring:ring,lab:lab,hit:hit,onRoute:onRoute,enc:enc,alts:[],people:true,dx:0,dy:0,w:0,h:0,bx:0,by:0,mark:null};
   altNodes(p,o,onRoute);
-  /* a region stage's marker: a small open mark on the line where the march entered
-     its extent (data/route.json stages[]), the label staying where it is */
+  /* a region stage's marker: a small open mark on the line in the middle of the
+     path's run inside its extent (data/route.json stages[]), the label staying where it is */
   var mk = onRoute && markBySeq[p.route_sequence];
   if(mk && mk.point){
     var mg = el("g",{class:"rmk",cursor:"pointer"});
@@ -20298,24 +20314,39 @@ var gScale = el("g",{class:"scale","aria-hidden":"true"}); overlay.appendChild(g
 var scaleKey = null;
 var hintEl = document.querySelector(".hint"), legendEl = document.querySelector(".legend");
 
+/* the legend covers part of the map, so it starts open only where the fitted march clears it */
+function openLegendIfClear(){
+  legendEl.open=true;
+  var r=svg.getBoundingClientRect(), l=legendEl.getBoundingClientRect(), m=10;
+  legendEl.open=!allLegPts.concat(routePts).some(function(p){
+    var x=r.left+k*px(p[0])+tx, y=r.top+k*py(p[1])+ty;
+    return x>l.left-m && x<l.right+m && y>l.top-m && y<l.bottom+m;
+  });
+}
+legendEl.addEventListener("toggle",function(){ scaleKey=null; draw(); });   /* the scale bar's room depends on it */
+
 /* ---- transform ---- */
 var VB = {w:1000,h:700};
 var tx=0,ty=0,k=1;
+var MIN_ZOOM=0.1;   /* low enough for the march, and for every place, to fit a phone */
 function bbox(pts){
   var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
   pts.forEach(function(p){var x=px(p[0]),y=py(p[1]);
     if(x<x1)x1=x; if(x>x2)x2=x; if(y<y1)y1=y; if(y>y2)y2=y;});
   return {x1:x1,y1:y1,x2:x2,y2:y2};
 }
+/* the strip at the foot of the map that a fit leaves to the scale bar (none where it is hidden) */
+function scaleRoom(){ return VB.w<420 ? 0 : (hintEl.offsetHeight ? 150 : 120); }
 function fit(pts,pad,animate){
   var b=bbox(pts), bw=Math.max(b.x2-b.x1,1), bh=Math.max(b.y2-b.y1,1);
-  var nk=Math.min(VB.w/bw, VB.h/bh)*(pad||0.88);
+  var vh=VB.h-scaleRoom();
+  var nk=Math.min(VB.w/bw, vh/bh)*(pad||0.88);
   var cx=(b.x1+b.x2)/2, cy=(b.y1+b.y2)/2;
-  setT(VB.w/2-nk*cx, VB.h/2-nk*cy, nk, animate);
+  setT(VB.w/2-nk*cx, vh/2-nk*cy, nk, animate);
 }
 var raf=null;
 function setT(nx,ny,nk,animate){
-  nk=Math.max(0.25,Math.min(60,nk)); tx=nx; ty=ny; k=nk;
+  nk=Math.max(MIN_ZOOM,Math.min(60,nk)); tx=nx; ty=ny; k=nk;
   if(raf)return; raf=requestAnimationFrame(function(){raf=null;draw();});
 }
 /* ---- the scale bar: constant size in the overlay, following the zoom and the window.
@@ -20676,7 +20707,7 @@ function renderDetail(p){
   var h='<button class="close" aria-label="Close">×</button>';
   h+='<h2></h2><p class="sub"></p><dl>';
   if(p.route_sequence){
-    h+='<dt>Stage</dt><dd>'+p.route_sequence+' of '+route.length+(p.stage_kind==="region"?' · a region the march passed through, not a point it reached; the marker on the line is where the inferred path enters its extent':'')+'</dd>';
+    h+='<dt>Stage</dt><dd>'+p.route_sequence+' of '+route.length+(p.stage_kind==="region"?' · a region the march passed through, not a point it reached; '+((markBySeq[p.route_sequence]||{}).note||"the marker is at the middle of the line's run inside its extent").replace(/</g,"&lt;"):'')+'</dd>';
     var lg = legFor(p);
     if(lg && lg.sentence) h+='<dt>The line</dt><dd><span class="legline"></span> <a href="provenance.html#leg-'+lg.n+'">The leg\'s card</a></dd>';
   }
@@ -20826,6 +20857,7 @@ function runIntro(){
 /* ---- go ---- */
 resize();
 fit(routePts,0.88);
+openLegendIfClear();
 renderList();
 setStage(route.length);
 runIntro();

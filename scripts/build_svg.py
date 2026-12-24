@@ -567,11 +567,11 @@ def build(ctx):
     dy = 13 * (len(route_lines) - 1) + 15
     out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="34" y="{43 + dy}">By sea</text>')
     dy += 15
-    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" class="route branch"/><text x="34" y="{43 + dy}">Where the army divided: the other bodies</text>')
+    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" class="route branch"/><text x="34" y="{43 + dy}">Army divided: the other bodies</text>')
     out.append(f'<circle cx="19" cy="{55 + dy}" r="4" fill="var(--pt-route)"/><text x="34" y="{59 + dy}">Stage of the march</text>')
-    out.append(f'<circle cx="19" cy="{70 + dy}" r="2.6" class="rmk"/><text x="34" y="{74 + dy}">Region passed through: marker on the line</text>')
+    out.append(f'<circle cx="19" cy="{70 + dy}" r="2.6" class="rmk"/><text x="34" y="{74 + dy}">Region passed through: its marker</text>')
     dy += 15
-    out.append(f'<circle cx="19" cy="{70 + dy}" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="{74 + dy}">Named, not visited · hollow: reconstructed</text>')
+    out.append(f'<circle cx="19" cy="{70 + dy}" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="{74 + dy}">Named only · hollow: reconstructed</text>')
     out.append(f'<circle cx="19" cy="{85 + dy}" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="{89 + dy}">Alternative location, on hover</text>')
     out.append(f'<text class="ctx" x="19" y="{104 + dy}">Ab</text><text x="34" y="{104 + dy}">Context only, never named</text>')
     out.append(f'<text x="12" y="{119 + dy}" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="{119 + dy}">People or nation met on the march</text>')
