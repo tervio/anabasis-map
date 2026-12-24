@@ -23,7 +23,7 @@ import common
 MIN_KM = 15
 
 # place id -> alternatives from the readable sources in data/raw/, each 15 km or more
-# from the map's point (the owner's answers to a1, a2 and a5 of docs/CORRECTIONS.md, and to Wave 12's
+# from the map's point unless a comment says otherwise (the owner's answers to a1, a2 and a5 of docs/CORRECTIONS.md, and to Wave 12's
 # proposals, 2026-11-05)
 HAND = {
     "theches": [{
@@ -33,6 +33,45 @@ HAND = {
                  "march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington "
                  "Directory: Hart); the point is 8 km due north of it, 16 km from the map's point. Which is right "
                  "is not settled."),
+    },
+    # the papers on Theches read on 2026-12-25 (docs/TRAVELLERS.md), the owner's answer of that day; Madur and
+    # Polut are under 15 km from the map's point and are given all the same, by that answer
+    {
+        "lat": 40.652, "lon": 40.041,
+        "source": "Brennan and Tuplin 2023, p. 138", "uri": "https://doi.org/10.1017/S0066154623000054",
+        "note": ("Brennan and Tuplin give the ridge about the Madur peak (Madur Dagi) as one viable site: the sea "
+                 "comes suddenly into view on reaching it. The point is their coordinate for the peak, 8 km from the"
+                 " map's point. They hold that no site can be proved."),
+    },
+    {
+        "lat": 40.673, "lon": 39.963,
+        "source": "Brennan and Tuplin 2023, p. 139", "uri": "https://doi.org/10.1017/S0066154623000054",
+        "note": ("Brennan and Tuplin give the north-west spur of Polut Dagi, 2,315 m, as another viable site, "
+                 "neither demonstrated nor demonstrable (p. 142). The point is their coordinate, 14 km from the "
+                 "map's point."),
+    },
+    {
+        "lat": 40.685, "lon": 39.691,
+        "source": "Brennan and Tuplin 2023, p. 134", "uri": "https://doi.org/10.1017/S0066154623000054",
+        "note": ("Iskobel, a plateau on an old caravan way south of Macka, is held locally to be the place, and "
+                 "Brennan and Tuplin count it among the viable sites. The point is their coordinate, 36 km from the "
+                 "map's point."),
+    },
+    {
+        "lat": 40.58739, "lon": 39.59956,
+        "source": "Strecker 1870, pp. 13-14", "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
+        "note": ("Strecker's Theches is the Kolat-Dagh, one of the highest summits of the range; Kiepert objects "
+                 "that the army must then turn back south (pp. 18-19). The point is GeoNames 742765 Kolat Daglari, "
+                 "42 km from the map's point. Mitford's site, the one most favoured today, is on the same range "
+                 "(Brennan and Tuplin 2023, pp. 133-134, 147). Which is right is not settled."),
+    },
+    {
+        "lat": 40.3188, "lon": 39.8271,
+        "source": "Briot 1870, JRGS 40, pp. 465-468", "uri": "https://archive.org/details/in.ernet.dli.2015.70706",
+        "note": ("Briot found a mound of stones on a summit about 6 km south of the Vavuk pass and took it for the "
+                 "Greeks' cairn; Strecker (1883, p. 389) holds that the sea cannot be seen from there. The point is "
+                 "the highest summit there, from his figures, 39 km from the map's point. Which is right is not "
+                 "settled."),
     }],
     "certonus": [{
         "lat": 39.1790, "lon": 26.8423,
@@ -84,6 +123,13 @@ HAND = {
         "source": "Paradeisopoulos 2013, GRBS 53, p. 665", "uri": "https://grbs.library.duke.edu/",
         "note": ("Paradeisopoulos' Gymnias is Gyumri, after Diodorus' fifteen days to Theches; the point is the "
                  "Natural Earth town, 312 km from the map's point. Which is right is not settled."),
+    },
+    {
+        "lat": 40.26667, "lon": 39.9,
+        "source": "Strecker 1870, p. 13", "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
+        "note": ("Strecker looks for Gymnias near Sinnur (Sunur), west of Bayburt, and Kiepert agrees with that edge"
+                 " of the plain (p. 21). The point is GeoNames 739224 Sunur, 27 km from the map's point. Which is "
+                 "right is not settled."),
     }],
     "villages_of_parysatis": [{
         "lat": 35.244, "lon": 43.427,

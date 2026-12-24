@@ -357,6 +357,17 @@ Koch was read locally on 2026-11-06 (`docs/TRAVELLERS.md`, the last section):
   Siirt, and he puts the Chalybes on the route. 53 waypoints, 30 notes. Chesney, Kinneir,
   Hamilton, Tozer and Ramsay (1890) remain to be read.
 
+The papers on Theches were read locally on 2026-12-25 (`docs/TRAVELLERS.md`, the last
+section); the files and their links are in `data/raw/README.md`:
+
+- **W. Strecker** and **H. Kiepert**, *Beiträge zur geographischen Erklärung des Rückzuges
+  der Zehntausend* (Berlin 1870), public domain. Strecker 7 waypoints and 4 notes, Kiepert
+  2 and 2. Their later notes (*ZGE* 5, 1870; 18, 1883) are cited in the entries.
+- **M. P. Briot**, *JRGS* 40 (1870) 463–473, where he is misprinted Rorit; public domain.
+  3 waypoints, 2 notes.
+- **S. G. Brennan and C. J. Tuplin**, "Theches: an elusive mountain", *Anatolian Studies*
+  73 (2023) 129–149, doi:10.1017/S0066154623000054, CC BY 4.0. 6 waypoints, 1 note.
+
 The coordinates of the waypoints come from three places, each named in the waypoint's
 `coord_method`: the author's own figures (a distance and bearing from a town, a point on
 a river he names, Ainsworth's table of observed positions, p. 237); **Natural Earth 10m

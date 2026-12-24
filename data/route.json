@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-11-06T11:12:59Z",
-  "seconds": 46,
+  "run": "2026-12-24T23:36:37Z",
+  "seconds": 47,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -82,7 +82,7 @@
   "sources": {
    "rivers": "HydroRIVERS v1.0 (Lehner and Grill 2013), data/raw/hydrorivers_v10_box.geojson.gz, reaches of at least 1 m3/s; HydroSHEDS licence, attribution required",
    "roads": "Itiner-e, static version 2024 (de Soto, Pazout, Brughmans et al. 2025), data/raw/itinere_roads_2024_box.geojson.gz, CC BY 4.0",
-   "reconstructions": "data/reconstructions.json: W. F. Ainsworth, Travels in the Track of the Ten Thousand Greeks (London 1844); J. Rennell, Illustrations (chiefly geographical) of the History of the Expedition of Cyrus (London 1816); I. K. Paradeisopoulos, 'A Chronology Model for Xenophon's Anabasis', GRBS 53 (2013) 645-686; I. K. Paradeisopoulos, 'Route and Parasangs in Xenophon's Anabasis', GRBS 54 (2014) 220-254; G. Grote, A History of Greece, vol. IX (New York 1880, reprinted from the London edition); A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (New York 1853, abridged from the London edition); H. F. B. Lynch, Armenia: Travels and Studies, 2 vols (London 1901); I. L. Bird, Journeys in Persia and Kurdistan, vol. II (London 1891); E. Talbot, Xénophon, Expédition des dix mille, translated with notes, ed. C. Rousset (Paris 1872); K. Koch, Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert (Leipzig: J. C. Hinrichs 1850)",
+   "reconstructions": "data/reconstructions.json: W. F. Ainsworth, Travels in the Track of the Ten Thousand Greeks (London 1844); J. Rennell, Illustrations (chiefly geographical) of the History of the Expedition of Cyrus (London 1816); I. K. Paradeisopoulos, 'A Chronology Model for Xenophon's Anabasis', GRBS 53 (2013) 645-686; I. K. Paradeisopoulos, 'Route and Parasangs in Xenophon's Anabasis', GRBS 54 (2014) 220-254; G. Grote, A History of Greece, vol. IX (New York 1880, reprinted from the London edition); A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (New York 1853, abridged from the London edition); H. F. B. Lynch, Armenia: Travels and Studies, 2 vols (London 1901); I. L. Bird, Journeys in Persia and Kurdistan, vol. II (London 1891); E. Talbot, Xénophon, Expédition des dix mille, translated with notes, ed. C. Rousset (Paris 1872); K. Koch, Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert (Leipzig: J. C. Hinrichs 1850); W. Strecker, Beiträge zur geographischen Erklärung des Rückzuges der Zehntausend durch das armenische Hochland (Berlin: D. Reimer 1870), pp. 3-17, offprint from Zeitschrift der Gesellschaft für Erdkunde zu Berlin 4 (1869); H. Kiepert, Gegenbemerkungen, in Strecker, Beiträge (Berlin 1870), pp. 17-28; M. P. Briot, Identification of the Mount Thêchês of Xenophon, translated by T. K. Lynch, Journal of the Royal Geographical Society 40 (1870) 463-473 (the name misprinted Rorit); S. G. Brennan and C. J. Tuplin, Theches: an elusive mountain, Anatolian Studies 73 (2023) 129-149, doi:10.1017/S0066154623000054",
    "legs": "data/legs.json (scripts/seed_legs.py): Xenophon's stages, parasangs, clues and the regions passed, cited",
    "stages": "data/places.json, coordinates unchanged",
    "areas": "data/areas.json: the region polygons used as extents"
@@ -141,8 +141,8 @@
    "moved_by_roads": 27,
    "land_legs_with_waypoints": 57,
    "moved_by_reconstructions": 14,
-   "waypoints_considered": 320,
-   "waypoints_in_a_window": 265,
+   "waypoints_considered": 349,
+   "waypoints_in_a_window": 286,
    "legs_with_a_waypoint_in_window": 57,
    "parasang_figures": 40,
    "parasang_figures_flagged": 26,
@@ -3658,7 +3658,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -4992,7 +4992,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -5449,7 +5449,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 1.3,
     "figures": [
      {
       "span": [
@@ -5705,7 +5705,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.8,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -5988,7 +5988,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 6.5,
+    "seconds": 6.7,
     "figures": [
      {
       "span": [
@@ -7043,7 +7043,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 1.2,
     "figures": [
      {
       "span": [
@@ -7241,7 +7241,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.4,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7390,7 +7390,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -8753,7 +8753,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
@@ -8907,7 +8907,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -9047,6 +9047,26 @@
       "in_window": false,
       "km_from_nearest_endpoint": 75.0,
       "km_from_our_point": 81.8
+     },
+     {
+      "source": "strecker1870",
+      "what": "the villages of the seven days' rest",
+      "identification": "the plain of Boghlan",
+      "stage": "armenian_villages",
+      "page": "6-7",
+      "in_window": false,
+      "km_from_nearest_endpoint": 87.4,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kiepert1870",
+      "what": "the villages of the seven days' rest",
+      "identification": "the plain of Chnus",
+      "stage": "armenian_villages",
+      "page": "24-25",
+      "in_window": false,
+      "km_from_nearest_endpoint": 69.0,
+      "km_from_our_point": null
      }
     ],
     "reconstruction_waypoints_used": 3,
@@ -9226,6 +9246,26 @@
       "in_window": false,
       "km_from_nearest_endpoint": 70.7,
       "km_from_our_point": 70.7
+     },
+     {
+      "source": "strecker1870",
+      "what": "the villages of the seven days' rest",
+      "identification": "the plain of Boghlan",
+      "stage": "armenian_villages",
+      "page": "6-7",
+      "in_window": false,
+      "km_from_nearest_endpoint": 106.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kiepert1870",
+      "what": "the villages of the seven days' rest",
+      "identification": "the plain of Chnus",
+      "stage": "armenian_villages",
+      "page": "24-25",
+      "in_window": false,
+      "km_from_nearest_endpoint": 66.3,
+      "km_from_our_point": null
      }
     ],
     "reconstruction_waypoints_used": 1,
@@ -9541,9 +9581,29 @@
       "in_window": true,
       "km_from_nearest_endpoint": 14.4,
       "km_from_our_point": 14.4
+     },
+     {
+      "source": "strecker1870",
+      "what": "the height held against the Greeks",
+      "identification": "the Köschmür-Dagh",
+      "stage": null,
+      "page": "9-10",
+      "in_window": false,
+      "km_from_nearest_endpoint": 113.9,
+      "km_from_our_point": null
+     },
+     {
+      "source": "strecker1870",
+      "what": "the Harpasus",
+      "identification": "the western Euphrates, crossed in the lower plain of Terdjan",
+      "stage": "harpasus_river",
+      "page": "11-12",
+      "in_window": true,
+      "km_from_nearest_endpoint": 89.1,
+      "km_from_our_point": null
      }
     ],
-    "reconstruction_waypoints_used": 10,
+    "reconstruction_waypoints_used": 11,
     "path_km": 106.8,
     "detour": 1.58,
     "hours": 22.8,
@@ -9574,7 +9634,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 2.4,
+    "seconds": 2.5,
     "figures": [
      {
       "span": [
@@ -9822,9 +9882,49 @@
       "in_window": false,
       "km_from_nearest_endpoint": 124.2,
       "km_from_our_point": 182.8
+     },
+     {
+      "source": "strecker1870",
+      "what": "the Harpasus",
+      "identification": "the western Euphrates, crossed in the lower plain of Terdjan",
+      "stage": "harpasus_river",
+      "page": "11-12",
+      "in_window": true,
+      "km_from_nearest_endpoint": 49.7,
+      "km_from_our_point": null
+     },
+     {
+      "source": "strecker1870",
+      "what": "Gymnias",
+      "identification": "near Sinnur and Örenschehr, in the district of Baiburt",
+      "stage": "gymnias",
+      "page": "13",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kiepert1870",
+      "what": "Gymnias",
+      "identification": "the western edge of the plain of Baiburt, about Sünnur",
+      "stage": "gymnias",
+      "page": "21",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "briot1870",
+      "what": "Gymnias",
+      "identification": "in the neighbourhood of Ispir",
+      "stage": "gymnias",
+      "page": "463, 472",
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.4,
+      "km_from_our_point": null
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 7,
     "path_km": 77.1,
     "detour": 1.15,
     "hours": 15.3,
@@ -10045,9 +10145,109 @@
       "in_window": false,
       "km_from_nearest_endpoint": 93.2,
       "km_from_our_point": 93.2
+     },
+     {
+      "source": "strecker1870",
+      "what": "Gymnias",
+      "identification": "near Sinnur and Örenschehr, in the district of Baiburt",
+      "stage": "gymnias",
+      "page": "13",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "strecker1870",
+      "what": "the road to Theches",
+      "identification": "by the village of Chadrak",
+      "stage": null,
+      "page": "13",
+      "in_window": true,
+      "km_from_nearest_endpoint": 28.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "strecker1870",
+      "what": "Theches",
+      "identification": "the Kolat-Dagh",
+      "stage": "theches",
+      "page": "13-14",
+      "in_window": false,
+      "km_from_nearest_endpoint": 42.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kiepert1870",
+      "what": "Gymnias",
+      "identification": "the western edge of the plain of Baiburt, about Sünnur",
+      "stage": "gymnias",
+      "page": "21",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "briot1870",
+      "what": "Theches",
+      "identification": "a summit about 6 km south of the Vavoug-Dagh pass, 500 m above it",
+      "stage": "theches",
+      "page": "465-468",
+      "in_window": true,
+      "km_from_nearest_endpoint": 34.0,
+      "km_from_our_point": null
+     },
+     {
+      "source": "briot1870",
+      "what": "Gymnias",
+      "identification": "in the neighbourhood of Ispir",
+      "stage": "gymnias",
+      "page": "463, 472",
+      "in_window": false,
+      "km_from_nearest_endpoint": 70.0,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "the ridge of Madur Dağı",
+      "stage": "theches",
+      "page": "138",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.6,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "the north-west spur of Polut Dağı",
+      "stage": "theches",
+      "page": "139",
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "İskobel yaylası",
+      "stage": "theches",
+      "page": "134-135",
+      "in_window": false,
+      "km_from_nearest_endpoint": 35.8,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "the way up to the eastern sites",
+      "identification": "by Bahçecik and Alçakdere",
+      "stage": null,
+      "page": "138",
+      "in_window": true,
+      "km_from_nearest_endpoint": 8.2,
+      "km_from_our_point": null
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 8,
     "path_km": 40.1,
     "detour": 1.02,
     "hours": 8.5,
@@ -10362,9 +10562,99 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.9,
       "km_from_our_point": 0.9
+     },
+     {
+      "source": "strecker1870",
+      "what": "Theches",
+      "identification": "the Kolat-Dagh",
+      "stage": "theches",
+      "page": "13-14",
+      "in_window": true,
+      "km_from_nearest_endpoint": 42.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "strecker1870",
+      "what": "the Colchian mountain",
+      "identification": "the Zigana-Dagh",
+      "stage": null,
+      "page": "15-16",
+      "in_window": true,
+      "km_from_nearest_endpoint": 46.6,
+      "km_from_our_point": null
+     },
+     {
+      "source": "briot1870",
+      "what": "Theches",
+      "identification": "a summit about 6 km south of the Vavoug-Dagh pass, 500 m above it",
+      "stage": "theches",
+      "page": "465-468",
+      "in_window": true,
+      "km_from_nearest_endpoint": 38.9,
+      "km_from_our_point": null
+     },
+     {
+      "source": "briot1870",
+      "what": "the very steep mountain",
+      "identification": "Kaledjik",
+      "stage": null,
+      "page": "465, 467",
+      "in_window": true,
+      "km_from_nearest_endpoint": 42.5,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "the ridge of Madur Dağı",
+      "stage": "theches",
+      "page": "138",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.6,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "the north-west spur of Polut Dağı",
+      "stage": "theches",
+      "page": "139",
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "identification": "İskobel yaylası",
+      "stage": "theches",
+      "page": "134-135",
+      "in_window": true,
+      "km_from_nearest_endpoint": 35.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "the border river of the Macrones",
+      "identification": "a stream's junction with the Karadere",
+      "stage": null,
+      "page": "139-141",
+      "in_window": true,
+      "km_from_nearest_endpoint": 21.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "brennantuplin2023",
+      "what": "the border river of the Macrones",
+      "identification": "the junction of the Değirmendere and the Sumela at Maçka",
+      "stage": null,
+      "page": "136-137",
+      "in_window": true,
+      "km_from_nearest_endpoint": 23.2,
+      "km_from_our_point": null
      }
     ],
-    "reconstruction_waypoints_used": 12,
+    "reconstruction_waypoints_used": 21,
     "path_km": 62.8,
     "detour": 1.14,
     "hours": 12.6,
@@ -10752,7 +11042,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -11782,7 +12072,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -12004,7 +12294,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -14408,7 +14698,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 2.2
+    "seconds": 2.3
    },
    "confidence": "uncertain",
    "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",

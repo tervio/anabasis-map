@@ -6105,6 +6105,13 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "note": "Paradeisopoulos' Gymnias is Gyumri, after Diodorus' fifteen days to Theches; the point is the Natural Earth town, 312 km from the map's point. Which is right is not settled."
         },
         {
+          "lat": 40.26667,
+          "lon": 39.9,
+          "source": "Strecker 1870, p. 13",
+          "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
+          "note": "Strecker looks for Gymnias near Sinnur (Sunur), west of Bayburt, and Kiepert agrees with that edge of the plain (p. 21). The point is GeoNames 739224 Sunur, 27 km from the map's point. Which is right is not settled."
+        },
+        {
           "lat": 39.98474,
           "lon": 41.66628,
           "source": "Pleiades 874492",
@@ -6140,6 +6147,41 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
           "source": "Paradeisopoulos 2013, GRBS 53, p. 667",
           "uri": "https://grbs.library.duke.edu/",
           "note": "Paradeisopoulos puts Theches about 8 km north of Hart (Aydintepe), at the end of a fifteen-day march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington Directory: Hart); the point is 8 km due north of it, 16 km from the map's point. Which is right is not settled."
+        },
+        {
+          "lat": 40.652,
+          "lon": 40.041,
+          "source": "Brennan and Tuplin 2023, p. 138",
+          "uri": "https://doi.org/10.1017/S0066154623000054",
+          "note": "Brennan and Tuplin give the ridge about the Madur peak (Madur Dagi) as one viable site: the sea comes suddenly into view on reaching it. The point is their coordinate for the peak, 8 km from the map's point. They hold that no site can be proved."
+        },
+        {
+          "lat": 40.673,
+          "lon": 39.963,
+          "source": "Brennan and Tuplin 2023, p. 139",
+          "uri": "https://doi.org/10.1017/S0066154623000054",
+          "note": "Brennan and Tuplin give the north-west spur of Polut Dagi, 2,315 m, as another viable site, neither demonstrated nor demonstrable (p. 142). The point is their coordinate, 14 km from the map's point."
+        },
+        {
+          "lat": 40.685,
+          "lon": 39.691,
+          "source": "Brennan and Tuplin 2023, p. 134",
+          "uri": "https://doi.org/10.1017/S0066154623000054",
+          "note": "Iskobel, a plateau on an old caravan way south of Macka, is held locally to be the place, and Brennan and Tuplin count it among the viable sites. The point is their coordinate, 36 km from the map's point."
+        },
+        {
+          "lat": 40.58739,
+          "lon": 39.59956,
+          "source": "Strecker 1870, pp. 13-14",
+          "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
+          "note": "Strecker's Theches is the Kolat-Dagh, one of the highest summits of the range; Kiepert objects that the army must then turn back south (pp. 18-19). The point is GeoNames 742765 Kolat Daglari, 42 km from the map's point. Mitford's site, the one most favoured today, is on the same range (Brennan and Tuplin 2023, pp. 133-134, 147). Which is right is not settled."
+        },
+        {
+          "lat": 40.3188,
+          "lon": 39.8271,
+          "source": "Briot 1870, JRGS 40, pp. 465-468",
+          "uri": "https://archive.org/details/in.ernet.dli.2015.70706",
+          "note": "Briot found a mound of stones on a summit about 6 km south of the Vavuk pass and took it for the Greeks' cairn; Strecker (1883, p. 389) holds that the sea cannot be seen from there. The point is the highest summit there, from his figures, 39 km from the map's point. Which is right is not settled."
         },
         {
           "lat": 40.5,
@@ -20154,7 +20196,7 @@ function altNodes(p,o,onRoute){
     var ag = el("g",{class:"alt",opacity:0});
     var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
     var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
-    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    var at = el("text",{x:0,y:0,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
     at.textContent = a.source;
     var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
     ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
@@ -20171,7 +20213,26 @@ function placeAlts(n,x,y,lit){
     al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
     al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
     al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
-    al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
+    al.x=ax; al.y=ay;
+  });
+  n.altsLit=lit;
+}
+/* the lit alternatives' source labels, last of all: each goes to the first
+   spot beside, above or below its ring that is clear of the labels on show, of the rings and of each
+   other; one with no room is left out until the zoom makes some (its ring stays, and
+   the panel lists every source) */
+function placeAltLabels(n,taken){
+  var boxes=taken.concat(n.alts.map(function(al){return {x:al.x-5,y:al.y-5,w:10,h:10};}));
+  if(!n.people) boxes.push({x:n.x-7,y:n.y-7,w:14,h:14});
+  n.alts.forEach(function(al){
+    var w=al.w, h=al.h, spot=null;
+    [[7,3.6],[-7-w,3.6],[-w/2,-9],[-w/2,16],[7,-8],[7,15],[-7-w,-8],[-7-w,15],[7,-20],[7,27],[-7-w,-20],[-7-w,27]].some(function(o){
+      var b={x:al.x+o[0]+al.bx, y:al.y+o[1]+al.by, w:w, h:h};
+      if(boxes.some(function(t){return overlaps(b,t);})) return false;
+      spot=o; boxes.push(b); return true;
+    });
+    al.lab.style.display = spot?"":"none";
+    if(spot){ al.lab.setAttribute("x",(al.x+spot[0]).toFixed(2)); al.lab.setAttribute("y",(al.y+spot[1]).toFixed(2)); }
   });
 }
 /* markers. A people, region or district (p.people, decided by the build from its
@@ -20257,6 +20318,13 @@ function measure(){
   nodes.forEach(function(n){
     var bb; try{ bb=n.lab.getBBox(); }catch(e){ bb={x:0,y:-7,width:n.p.name.length*5.5,height:10}; }
     n.w=bb.width; n.h=bb.height; n.bx=bb.x; n.by=bb.y;
+    n.alts.forEach(function(al){
+      var ab, X=+al.lab.getAttribute("x"), Y=+al.lab.getAttribute("y"), d=al.lab.style.display;
+      al.lab.style.display="";
+      try{ ab=al.lab.getBBox(); }catch(e){ ab={x:X,y:Y-8,width:al.a.source.length*4.6,height:11}; }
+      al.lab.style.display=d;
+      al.w=ab.width; al.h=ab.height; al.bx=ab.x-X; al.by=ab.y-Y;
+    });
     if(n.people){
       [n.ring,n.hit].forEach(function(r){r.setAttribute("x",(bb.x-3).toFixed(1));r.setAttribute("y",(bb.y-2).toFixed(1));
         r.setAttribute("width",(bb.width+6).toFixed(1));r.setAttribute("height",(bb.height+4).toFixed(1));});
@@ -20475,6 +20543,7 @@ function draw(){
       (n.altAreas||[]).forEach(function(b){ b.style.display=""; b.setAttribute("opacity", lit ? 0.9 : 0); });
     }
   });
+  nodes.forEach(function(n){ if(n.altsLit) placeAltLabels(n,taken); });
   spots.forEach(function(s){
     var on = s.eps.some(epShown);
     s.g.style.display = on?"":"none";

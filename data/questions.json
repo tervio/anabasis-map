@@ -131,7 +131,7 @@
     {
       "id": "gymnias-and-theches",
       "title": "Gymnias and Mount Theches",
-      "text": "The most disputed stretch of the march: where Gymnias stood and from which height the sea was sighted. Pleiades puts Gymnias 127 km from the dataset's point; Paradeisopoulos puts Theches 8 km north of Hart, shown as an alternative. The line between them is one least-cost path between two indicative points.",
+      "text": "The most disputed stretch of the march: where Gymnias stood and from which height the sea was sighted. Pleiades puts Gymnias 127 km from the dataset's point; Strecker and Kiepert (1870) looked for it on the western edge of the Bayburt plain. For Theches the map shows seven other places as alternatives. Brennan and Tuplin, who visited the ground, conclude (2023) that several summits fit Xenophon's words, each only if the army came by a certain road, and that nothing we have says which road it took. The line drawn is one least-cost path between two indicative points. Evidence for the road between Bayburt and the coast, or for the river junction where the Macrones stood, would narrow the choice.",
       "places": [
         "gymnias",
         "theches"
@@ -150,7 +150,7 @@
         "4.7.19",
         "4.7.24"
       ],
-      "see": "docs/DECISIONS.md, the extents and the reconstructions"
+      "see": "docs/TRAVELLERS.md, the Theches papers; docs/DECISIONS.md, the extents and the reconstructions"
     },
     {
       "id": "the-pontic-rivers",

@@ -458,7 +458,7 @@ function altNodes(p,o,onRoute){
     var ag = el("g",{class:"alt",opacity:0});
     var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
     var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
-    var at = el("text",{x:7,y:3.6,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    var at = el("text",{x:0,y:0,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
     at.textContent = a.source;
     var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
     ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
@@ -475,7 +475,26 @@ function placeAlts(n,x,y,lit){
     al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
     al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
     al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
-    al.lab.setAttribute("x",(ax+7).toFixed(2)); al.lab.setAttribute("y",(ay+3.6).toFixed(2));
+    al.x=ax; al.y=ay;
+  });
+  n.altsLit=lit;
+}
+/* the lit alternatives' source labels, last of all: each goes to the first
+   spot beside, above or below its ring that is clear of the labels on show, of the rings and of each
+   other; one with no room is left out until the zoom makes some (its ring stays, and
+   the panel lists every source) */
+function placeAltLabels(n,taken){
+  var boxes=taken.concat(n.alts.map(function(al){return {x:al.x-5,y:al.y-5,w:10,h:10};}));
+  if(!n.people) boxes.push({x:n.x-7,y:n.y-7,w:14,h:14});
+  n.alts.forEach(function(al){
+    var w=al.w, h=al.h, spot=null;
+    [[7,3.6],[-7-w,3.6],[-w/2,-9],[-w/2,16],[7,-8],[7,15],[-7-w,-8],[-7-w,15],[7,-20],[7,27],[-7-w,-20],[-7-w,27]].some(function(o){
+      var b={x:al.x+o[0]+al.bx, y:al.y+o[1]+al.by, w:w, h:h};
+      if(boxes.some(function(t){return overlaps(b,t);})) return false;
+      spot=o; boxes.push(b); return true;
+    });
+    al.lab.style.display = spot?"":"none";
+    if(spot){ al.lab.setAttribute("x",(al.x+spot[0]).toFixed(2)); al.lab.setAttribute("y",(al.y+spot[1]).toFixed(2)); }
   });
 }
 /* markers. A people, region or district (p.people, decided by the build from its
@@ -561,6 +580,13 @@ function measure(){
   nodes.forEach(function(n){
     var bb; try{ bb=n.lab.getBBox(); }catch(e){ bb={x:0,y:-7,width:n.p.name.length*5.5,height:10}; }
     n.w=bb.width; n.h=bb.height; n.bx=bb.x; n.by=bb.y;
+    n.alts.forEach(function(al){
+      var ab, X=+al.lab.getAttribute("x"), Y=+al.lab.getAttribute("y"), d=al.lab.style.display;
+      al.lab.style.display="";
+      try{ ab=al.lab.getBBox(); }catch(e){ ab={x:X,y:Y-8,width:al.a.source.length*4.6,height:11}; }
+      al.lab.style.display=d;
+      al.w=ab.width; al.h=ab.height; al.bx=ab.x-X; al.by=ab.y-Y;
+    });
     if(n.people){
       [n.ring,n.hit].forEach(function(r){r.setAttribute("x",(bb.x-3).toFixed(1));r.setAttribute("y",(bb.y-2).toFixed(1));
         r.setAttribute("width",(bb.width+6).toFixed(1));r.setAttribute("height",(bb.height+4).toFixed(1));});
@@ -779,6 +805,7 @@ function draw(){
       (n.altAreas||[]).forEach(function(b){ b.style.display=""; b.setAttribute("opacity", lit ? 0.9 : 0); });
     }
   });
+  nodes.forEach(function(n){ if(n.altsLit) placeAltLabels(n,taken); });
   spots.forEach(function(s){
     var on = s.eps.some(epShown);
     s.g.style.display = on?"":"none";

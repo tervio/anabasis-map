@@ -27,11 +27,17 @@ a revision is the owner's call, and `data/release.json` is unchanged.
 - **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot)
   and, on 2026-11-06, Koch's *Zug der Zehntausend* (1850), read from archive.org, with
   53 waypoints and 30 notes; GeoNames as a third gazetteer; the Greek and the ancient
-  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 211 reconstruction waypoints (115 at
+  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 229 reconstruction waypoints (115 at
   1.0); sourced
   alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
   and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
   a people's or district's label now lights its alternatives as a point does.
+- **Mount Theches (2026-12-25):** the papers of Strecker, Kiepert and Briot (1870) and
+  Brennan and Tuplin (2023) read, with 18 waypoints and 9 notes; five more alternatives
+  for Theches and one for Gymnias; the open question rewritten from them. The line and
+  both points are where they were. The source labels of a place's alternatives no longer
+  overlap on either map: one with no room is left out (on the interactive map, until the
+  zoom makes room), its ring still drawn and its source in the panel or tooltip.
 - **The pages (2026-12-25),** after a check in a browser at phone, laptop and desktop
   sizes: the map's legend folds away and starts open only where it hides none of the
   march; the march and every place now fit a phone, and a fit keeps clear of the scale

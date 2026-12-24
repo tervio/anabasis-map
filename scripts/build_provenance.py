@@ -828,10 +828,10 @@ def extent_words(ext):
 
 
 def source_names(ctx):
-    """'Ainsworth 1844' from a source's citation."""
+    """'Ainsworth 1844' from a source's citation, 'Brennan and Tuplin 2023' for two authors."""
     out = {}
     for s in (ctx.reconstructions or {}).get("sources", []):
-        author = s["citation"].split(",")[0].split()[-1]
+        author = " and ".join(a.split()[-1] for a in s["citation"].split(",")[0].split(" and "))
         year = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", s["citation"])
         out[s["id"]] = f"{author} {year.group(1) if year else ''}".strip()
     return out

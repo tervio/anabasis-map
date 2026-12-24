@@ -52,6 +52,12 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     phone widths, the link colours, the region markers' wording, the Chalybes' question.
     Not checked: Firefox, Safari, a real phone. The owner's review (Wave 11, step 1)
     still stands.
+  - **The Theches papers read locally (2026-12-25; `docs/TRAVELLERS.md`, the last
+    section):** Strecker and Kiepert 1870, Briot 1870 (printed Rorit), Kiepert's reports
+    of 1870 and 1883, Brennan and Tuplin 2023. 18 waypoints and 9 notes: 229 and 141 in
+    all, from 14 sources. By the owner's answer, five alternatives for Theches and one
+    for Gymnias, and the open question updated; no point moved. The inference was re-run
+    and no leg, marker or confidence changed.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -1007,8 +1013,8 @@ and the owner has asked that none be started for now (2026-11-05).
   Geography of Asia Minor* remain; `docs/TRAVELLERS.md`, P6); the owner's answers to
   Koch's proposals K1 (seven alternatives) and K2 (the Chalybes); whether any of the 182 cuts the
   Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
-  Greek would have to be read from the scan, not the OCR); Strecker's, Kiepert's and
-  Rorit's papers on Theches that Lynch lists (`docs/TRAVELLERS.md`, "For task H").
+  Greek would have to be read from the scan, not the OCR); Mitford's paper on
+  Theches (*Anatolian Studies* 50, 2000), in copyright, so far reported at second hand.
 - Needing a source before anything can be done, each recorded where it was found:
   a source that names the villages of Parysatis' spot consistently with Ainsworth's
   distances (Lynch's survey sheet of the Tigris; b1′ is answered by the distances); the

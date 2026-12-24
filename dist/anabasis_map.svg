@@ -960,7 +960,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Thapsacus</text>
-<g class="alt"><line x1="0" y1="0" x2="9.2" y2="-0.9"/><circle class="adot" cx="9.2" cy="-0.9" r="4"><title>Ainsworth&#x27;s Thapsacus is the ford of the Anezeh at Suriyeh (Sura), forty-five miles below Balis; the point is Pleiades 668376 Soura, 21 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="16.2" y="2.7">Ainsworth 1844, p. 69</text></g>
+<g class="alt"><line x1="0" y1="0" x2="9.2" y2="-0.9"/><circle class="adot" cx="9.2" cy="-0.9" r="4"><title>Ainsworth&#x27;s Thapsacus is the ford of the Anezeh at Suriyeh (Sura), forty-five miles below Balis; the point is Pleiades 668376 Soura, 21 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="16.2" y="-20.9">Ainsworth 1844, p. 69</text></g>
 <g class="alt"><line x1="0" y1="0" x2="63.2" y2="27.9"/><circle class="adot" cx="63.2" cy="27.9" r="4"><title>Rennell&#x27;s Thapsacus is El Dar (Deir ez-Zor), about two and a half marches above the Khabour; the point is the Natural Earth town, 155 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="70.2" y="31.5">Rennell 1816, pp. 58-60</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
@@ -1119,7 +1119,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Pylae</text>
-<g class="alt"><line x1="0" y1="0" x2="-20.8" y2="-4.9"/><circle class="adot" cx="-20.8" cy="-4.9" r="4"><title>Grote&#x27;s Pylae lie a few miles below Hit, four by his reckoning; the point is 6.4 km down the HydroRIVERS Euphrates from Hit, about 50 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-13.8" y="-1.3">Grote 1880, pp. 36, 42</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-20.8" y2="-4.9"/><circle class="adot" cx="-20.8" cy="-4.9" r="4"><title>Grote&#x27;s Pylae lie a few miles below Hit, four by his reckoning; the point is 6.4 km down the HydroRIVERS Euphrates from Hit, about 50 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-135.6" y="-1.3">Grote 1880, pp. 36, 42</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
@@ -1196,7 +1196,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Battlefield (Cunaxa)</text>
-<g class="alt"><line x1="0" y1="0" x2="-17.1" y2="-8.2"/><circle class="adot" cx="-17.1" cy="-8.2" r="4"><title>Grote&#x27;s battlefield lies a little below Felujah (Fallujah), three or four miles by his reckoning, on Plutarch&#x27;s 500 stadia from Babylon; the point is 5.6 km down the HydroRIVERS Euphrates from Fallujah, about 44 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-10.1" y="-4.6">Grote 1880, p. 42</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-17.1" y2="-8.2"/><circle class="adot" cx="-17.1" cy="-8.2" r="4"><title>Grote&#x27;s battlefield lies a little below Felujah (Fallujah), three or four miles by his reckoning, on Plutarch&#x27;s 500 stadia from Babylon; the point is 5.6 km down the HydroRIVERS Euphrates from Fallujah, about 44 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-107.4" y="-4.6">Grote 1880, p. 42</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
@@ -1371,7 +1371,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Villages of Parysatis</text>
-<g class="alt"><line x1="0" y1="0" x2="-4.4" y2="-14.0"/><circle class="adot" cx="-4.4" cy="-14.0" r="4"><title>Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 32 km up the river from the map&#x27;s point, which follows Ainsworth&#x27;s distances. Which is right is not settled.</title></circle><text class="alab" x="2.6" y="-10.4">Grote 1880, pp. 68-69</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-4.4" y2="-14.0"/><circle class="adot" cx="-4.4" cy="-14.0" r="4"><title>Grote puts the villages probably on the Lesser Zab, which Xenophon must have crossed without naming it; the point is its confluence with the Tigris in HydroRIVERS, 32 km up the river from the map&#x27;s point, which follows Ainsworth&#x27;s distances. Which is right is not settled.</title></circle><text class="alab" x="-114.3" y="-10.4">Grote 1880, pp. 68-69</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(-262,-14)">
 <rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
@@ -1666,7 +1666,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">River Phasis (Armenian)</text>
-<g class="alt"><line x1="0" y1="0" x2="13.9" y2="-3.3"/><circle class="adot" cx="13.9" cy="-3.3" r="4"><title>Rennell would have the Phasis (the Aras) crossed &#x27;in the quarter of Koban-kupri&#x27;, the bridge over the Aras 8 geographical miles north-west of where he puts the guide&#x27;s desertion, 36 east of Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 31 km from the map&#x27;s point. He says himself that the crossing cannot be placed.</title></circle><text class="alab" x="20.9" y="0.3">Rennell 1816, pp. 225, 232</text></g>
+<g class="alt"><line x1="0" y1="0" x2="13.9" y2="-3.3"/><circle class="adot" cx="13.9" cy="-3.3" r="4"><title>Rennell would have the Phasis (the Aras) crossed &#x27;in the quarter of Koban-kupri&#x27;, the bridge over the Aras 8 geographical miles north-west of where he puts the guide&#x27;s desertion, 36 east of Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 31 km from the map&#x27;s point. He says himself that the crossing cannot be placed.</title></circle><text class="alab" x="-49.8" y="-12.3">Rennell 1816, pp. 225, 232</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
@@ -1789,15 +1789,16 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Gymnias</text>
-<g class="alt"><line x1="0" y1="0" x2="42.8" y2="17.2"/><circle class="adot" cx="42.8" cy="17.2" r="4"><title>Ainsworth&#x27;s Gymnias is Erz-Rum (Erzurum), reached in four marches from the river of Kars; the point is the Natural Earth town, 99 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="49.8" y="20.8">Ainsworth 1844, p. 186</text></g>
+<g class="alt"><line x1="0" y1="0" x2="42.8" y2="17.2"/><circle class="adot" cx="42.8" cy="17.2" r="4"><title>Ainsworth&#x27;s Gymnias is Erz-Rum (Erzurum), reached in four marches from the river of Kars; the point is the Natural Earth town, 99 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-72.0" y="20.8">Ainsworth 1844, p. 186</text></g>
 <g class="alt"><line x1="0" y1="0" x2="72.6" y2="13.3"/><circle class="adot" cx="72.6" cy="13.3" r="4"><title>Rennell&#x27;s Gymnias is Comasour on the Aras, on the eastern border of Passin; the point is GeoNames 742749 Kirkgozeler (formerly Komasor), Horasan, 157 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="79.6" y="16.9">Rennell 1816, pp. 236-237</text></g>
-<g class="alt"><line x1="0" y1="0" x2="-29.4" y2="-10.4"/><circle class="adot" cx="-29.4" cy="-10.4" r="4"><title>Grote thinks Gymnias probably Gumisch-Khana (Gumushane), for the name, the situation and the silver mines, as a possible line rather than a proven one; the point is the Natural Earth town, 66 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-22.4" y="-6.8">Grote 1880, p. 118</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-29.4" y2="-10.4"/><circle class="adot" cx="-29.4" cy="-10.4" r="4"><title>Grote thinks Gymnias probably Gumisch-Khana (Gumushane), for the name, the situation and the silver mines, as a possible line rather than a proven one; the point is the Natural Earth town, 66 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-124.6" y="-6.8">Grote 1880, p. 118</text></g>
 <g class="alt"><line x1="0" y1="0" x2="145.1" y2="-26.9"/><circle class="adot" cx="145.1" cy="-26.9" r="4"><title>Paradeisopoulos&#x27; Gymnias is Gyumri, after Diodorus&#x27; fifteen days to Theches; the point is the Natural Earth town, 312 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="152.1" y="-23.3">Paradeisopoulos 2013, GRBS 53, p. 665</text></g>
-<g class="alt"><line x1="0" y1="0" x2="57.9" y2="14.0"/><circle class="adot" cx="57.9" cy="14.0" r="4"><title>Pleiades puts Gymnias/Daranissa/Datamisa here, 127 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="64.9" y="17.6">Pleiades 874492</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-12.8" y2="-0.3"/><circle class="adot" cx="-12.8" cy="-0.3" r="4"><title>Strecker looks for Gymnias near Sinnur (Sunur), west of Bayburt, and Kiepert agrees with that edge of the plain (p. 21). The point is GeoNames 739224 Sunur, 27 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-5.8" y="-20.3">Strecker 1870, p. 13</text></g>
+<g class="alt"><line x1="0" y1="0" x2="57.9" y2="14.0"/><circle class="adot" cx="57.9" cy="14.0" r="4"><title>Pleiades puts Gymnias/Daranissa/Datamisa here, 127 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="64.9" y="29.0">Pleiades 874492</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="473" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="551" rx="2"/>
 <a href="provenance.html#gymnias"><text x="10" y="15" class="name">Gymnias</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near Bayburt, Turkiye</text>
 <text x="10" y="45" class="dim">40.260, 40.220 · reconstructed</text>
@@ -1825,14 +1826,20 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="331">Diodorus&#x27; fifteen days to Theches; the point</text>
 <text x="10" y="344">is the Natural Earth town, 312 km from the</text>
 <text x="10" y="357">map&#x27;s point. Which is right is not settled.</text>
-<a href="https://pleiades.stoa.org/places/874492"><text x="10" y="370" class="k">Alternative: Pleiades 874492, lit on the map</text></a>
-<text x="10" y="383">Pleiades puts Gymnias/Daranissa/Datamisa here,</text>
-<text x="10" y="396">127 km from the point the map uses (precise</text>
-<text x="10" y="409">precision). The map&#x27;s point is reconstructed</text>
-<text x="10" y="422">from the text; which is right is not settled.</text>
-<a href="anabasis.html#4.7.19"><text x="10" y="435" class="k">IV · The army passed here · 4.7.19</text></a>
-<text x="10" y="448">Large and prosperous; its ruler provides the</text>
-<text x="10" y="461">guide who promises the sea within five days.</text>
+<a href="https://archive.org/details/bub_gb_RDBPAAAAYAAJ"><text x="10" y="370" class="k">Alternative: Strecker 1870, p. 13, lit on the map</text></a>
+<text x="10" y="383">Strecker looks for Gymnias near Sinnur</text>
+<text x="10" y="396">(Sunur), west of Bayburt, and Kiepert agrees</text>
+<text x="10" y="409">with that edge of the plain (p. 21). The point</text>
+<text x="10" y="422">is GeoNames 739224 Sunur, 27 km from the map&#x27;s</text>
+<text x="10" y="435">point. Which is right is not settled.</text>
+<a href="https://pleiades.stoa.org/places/874492"><text x="10" y="448" class="k">Alternative: Pleiades 874492, lit on the map</text></a>
+<text x="10" y="461">Pleiades puts Gymnias/Daranissa/Datamisa here,</text>
+<text x="10" y="474">127 km from the point the map uses (precise</text>
+<text x="10" y="487">precision). The map&#x27;s point is reconstructed</text>
+<text x="10" y="500">from the text; which is right is not settled.</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="513" class="k">IV · The army passed here · 4.7.19</text></a>
+<text x="10" y="526">Large and prosperous; its ruler provides the</text>
+<text x="10" y="539">guide who promises the sea within five days.</text>
 </g>
 </g>
 <g id="theches" class="mk on recon" transform="translate(844.0,274.1)" tabindex="0">
@@ -1840,12 +1847,17 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Mount Theches</text>
-<g class="alt"><line x1="0" y1="0" x2="2.5" y2="6.8"/><circle class="adot" cx="2.5" cy="6.8" r="4"><title>Paradeisopoulos puts Theches about 8 km north of Hart (Aydintepe), at the end of a fifteen-day march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington Directory: Hart); the point is 8 km due north of it, 16 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="9.5" y="10.4">Paradeisopoulos 2013, GRBS 53, p. 667</text></g>
-<g class="alt"><line x1="0" y1="0" x2="-24.0" y2="5.1"/><circle class="adot" cx="-24.0" cy="5.1" r="4"><title>Pleiades puts Theches (mountain) here, 52 km from the point the map uses (rough precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="-17.0" y="8.7">Pleiades 857349</text></g>
+<g class="alt"><line x1="0" y1="0" x2="2.5" y2="6.8"/><circle class="adot" cx="2.5" cy="6.8" r="4"><title>Paradeisopoulos puts Theches about 8 km north of Hart (Aydintepe), at the end of a fifteen-day march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington Directory: Hart); the point is 8 km due north of it, 16 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="9.5" y="21.8">Paradeisopoulos 2013, GRBS 53, p. 667</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-2.4" y2="-2.6"/><circle class="adot" cx="-2.4" cy="-2.6" r="4"><title>Brennan and Tuplin give the ridge about the Madur peak (Madur Dagi) as one viable site: the sea comes suddenly into view on reaching it. The point is their coordinate for the peak, 8 km from the map&#x27;s point. They hold that no site can be proved.</title></circle><text class="alab" x="4.6" y="-22.6">Brennan and Tuplin 2023, p. 138</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-5.5" y2="-3.7"/><circle class="adot" cx="-5.5" cy="-3.7" r="4"><title>Brennan and Tuplin give the north-west spur of Polut Dagi, 2,315 m, as another viable site, neither demonstrated nor demonstrable (p. 142). The point is their coordinate, 14 km from the map&#x27;s point.</title></circle><text class="alab" x="-164.4" y="-23.7">Brennan and Tuplin 2023, p. 139</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-16.4" y2="-4.3"/><circle class="adot" cx="-16.4" cy="-4.3" r="4"><title>Iskobel, a plateau on an old caravan way south of Macka, is held locally to be the place, and Brennan and Tuplin count it among the viable sites. The point is their coordinate, 36 km from the map&#x27;s point.</title></circle><text class="alab" x="-175.3" y="22.7">Brennan and Tuplin 2023, p. 134</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-20.0" y2="0.6"/><circle class="adot" cx="-20.0" cy="0.6" r="4"><title>Strecker&#x27;s Theches is the Kolat-Dagh, one of the highest summits of the range; Kiepert objects that the army must then turn back south (pp. 18-19). The point is GeoNames 742765 Kolat Daglari, 42 km from the map&#x27;s point. Mitford&#x27;s site, the one most favoured today, is on the same range (Brennan and Tuplin 2023, pp. 133-134, 147). Which is right is not settled.</title></circle><text class="alab" x="-144.6" y="-7.4">Strecker 1870, pp. 13-14</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-10.9" y2="14.3"/><circle class="adot" cx="-10.9" cy="14.3" r="4"><title>Briot found a mound of stones on a summit about 6 km south of the Vavuk pass and took it for the Greeks&#x27; cairn; Strecker (1883, p. 389) holds that the sea cannot be seen from there. The point is the highest summit there, from his figures, 39 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-3.9" y="41.3">Briot 1870, JRGS 40, pp. 465-468</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-24.0" y2="5.1"/><circle class="adot" cx="-24.0" cy="5.1" r="4"><title>Pleiades puts Theches (mountain) here, 52 km from the point the map uses (rough precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="-104.5" y="8.7">Pleiades 857349</text></g>
 <circle class="hit" r="9"/>
-<g class="tip" transform="translate(12,-14)">
-<rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="278" rx="2"/>
+<g class="tip" transform="translate(12,-178.10793445567697)">
+<rect class="bridge" x="-24" y="166.10793445567697" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="759" rx="2"/>
 <a href="provenance.html#theches"><text x="10" y="15" class="name">Mount Theches</text></a>
 <text x="10" y="32" class="dim">mountain · uncertain, Pontic range south of Trabzon, Turkiye</text>
 <text x="10" y="45" class="dim">40.600, 40.100 · reconstructed</text>
@@ -1857,15 +1869,52 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="123">(Barrington Directory: Hart); the point is 8</text>
 <text x="10" y="136">km due north of it, 16 km from the map&#x27;s</text>
 <text x="10" y="149">point. Which is right is not settled.</text>
-<a href="https://pleiades.stoa.org/places/857349"><text x="10" y="162" class="k">Alternative: Pleiades 857349, lit on the map</text></a>
-<text x="10" y="175">Pleiades puts Theches (mountain) here, 52 km</text>
-<text x="10" y="188">from the point the map uses (rough precision).</text>
-<text x="10" y="201">The map&#x27;s point is reconstructed from the</text>
-<text x="10" y="214">text; which is right is not settled.</text>
-<a href="anabasis.html#4.7.19"><text x="10" y="227" class="k">IV · The army passed here · 4.7.19</text></a>
-<text x="10" y="240">The summit from which the sea is sighted:</text>
-<text x="10" y="253">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
-<text x="10" y="266">raised there.</text>
+<a href="https://doi.org/10.1017/S0066154623000054"><text x="10" y="162" class="k">Alternative: Brennan and Tuplin 2023, p. 138, lit on the map</text></a>
+<text x="10" y="175">Brennan and Tuplin give the ridge about the</text>
+<text x="10" y="188">Madur peak (Madur Dagi) as one viable site:</text>
+<text x="10" y="201">the sea comes suddenly into view on reaching</text>
+<text x="10" y="214">it. The point is their coordinate for the</text>
+<text x="10" y="227">peak, 8 km from the map&#x27;s point. They hold</text>
+<text x="10" y="240">that no site can be proved.</text>
+<a href="https://doi.org/10.1017/S0066154623000054"><text x="10" y="253" class="k">Alternative: Brennan and Tuplin 2023, p. 139, lit on the map</text></a>
+<text x="10" y="266">Brennan and Tuplin give the north-west spur of</text>
+<text x="10" y="279">Polut Dagi, 2,315 m, as another viable site,</text>
+<text x="10" y="292">neither demonstrated nor demonstrable (p.</text>
+<text x="10" y="305">142). The point is their coordinate, 14 km</text>
+<text x="10" y="318">from the map&#x27;s point.</text>
+<a href="https://doi.org/10.1017/S0066154623000054"><text x="10" y="331" class="k">Alternative: Brennan and Tuplin 2023, p. 134, lit on the map</text></a>
+<text x="10" y="344">Iskobel, a plateau on an old caravan way south</text>
+<text x="10" y="357">of Macka, is held locally to be the place, and</text>
+<text x="10" y="370">Brennan and Tuplin count it among the viable</text>
+<text x="10" y="383">sites. The point is their coordinate, 36 km</text>
+<text x="10" y="396">from the map&#x27;s point.</text>
+<a href="https://archive.org/details/bub_gb_RDBPAAAAYAAJ"><text x="10" y="409" class="k">Alternative: Strecker 1870, pp. 13-14, lit on the map</text></a>
+<text x="10" y="422">Strecker&#x27;s Theches is the Kolat-Dagh, one of</text>
+<text x="10" y="435">the highest summits of the range; Kiepert</text>
+<text x="10" y="448">objects that the army must then turn back</text>
+<text x="10" y="461">south (pp. 18-19). The point is GeoNames</text>
+<text x="10" y="474">742765 Kolat Daglari, 42 km from the map&#x27;s</text>
+<text x="10" y="487">point. Mitford&#x27;s site, the one most favoured</text>
+<text x="10" y="500">today, is on the same range (Brennan and</text>
+<text x="10" y="513">Tuplin 2023, pp. 133-134, 147). Which is right</text>
+<text x="10" y="526">is not settled.</text>
+<a href="https://archive.org/details/in.ernet.dli.2015.70706"><text x="10" y="539" class="k">Alternative: Briot 1870, JRGS 40, pp. 465-468, lit on the map</text></a>
+<text x="10" y="552">Briot found a mound of stones on a summit</text>
+<text x="10" y="565">about 6 km south of the Vavuk pass and took it</text>
+<text x="10" y="578">for the Greeks&#x27; cairn; Strecker (1883, p. 389)</text>
+<text x="10" y="591">holds that the sea cannot be seen from there.</text>
+<text x="10" y="604">The point is the highest summit there, from</text>
+<text x="10" y="617">his figures, 39 km from the map&#x27;s point. Which</text>
+<text x="10" y="630">is right is not settled.</text>
+<a href="https://pleiades.stoa.org/places/857349"><text x="10" y="643" class="k">Alternative: Pleiades 857349, lit on the map</text></a>
+<text x="10" y="656">Pleiades puts Theches (mountain) here, 52 km</text>
+<text x="10" y="669">from the point the map uses (rough precision).</text>
+<text x="10" y="682">The map&#x27;s point is reconstructed from the</text>
+<text x="10" y="695">text; which is right is not settled.</text>
+<a href="anabasis.html#4.7.19"><text x="10" y="708" class="k">IV · The army passed here · 4.7.19</text></a>
+<text x="10" y="721">The summit from which the sea is sighted:</text>
+<text x="10" y="734">&#x27;Thalatta, thalatta&#x27;; the cairn of stones</text>
+<text x="10" y="747">raised there.</text>
 </g>
 </g>
 <g id="macrones" class="mk people enc on" transform="translate(840.0,240.5)" tabindex="0">
@@ -2455,7 +2504,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Certonus</text>
-<g class="alt"><line x1="0" y1="0" x2="-14.3" y2="8.7"/><circle class="adot" cx="-14.3" cy="8.7" r="4"><title>Ainsworth reads Certonus as the Karene of Herodotus and Pliny, the ruins in Kelles liman (p. 230); the point is Pleiades 550621 Karene? (Barrington Directory: Assar Kaya/Tasagil), 36 km from the map&#x27;s point, and 12 km from Atarneus, by which the text has the army pass. Which is right is not settled.</title></circle><text class="alab" x="-7.3" y="12.3">Ainsworth 1844, p. 230</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-14.3" y2="8.7"/><circle class="adot" cx="-14.3" cy="8.7" r="4"><title>Ainsworth reads Certonus as the Karene of Herodotus and Pliny, the ruins in Kelles liman (p. 230); the point is Pleiades 550621 Karene? (Barrington Directory: Assar Kaya/Tasagil), 36 km from the map&#x27;s point, and 12 km from Atarneus, by which the text has the army pass. Which is right is not settled.</title></circle><text class="alab" x="-129.1" y="12.3">Ainsworth 1844, p. 230</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
@@ -2556,7 +2605,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Parthenium</text>
-<g class="alt"><line x1="0" y1="0" x2="-2.6" y2="-11.1"/><circle class="adot" cx="-2.6" cy="-11.1" r="4"><title>Pleiades puts Parthenion here, 25 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="4.4" y="-7.5">Pleiades 550804</text></g>
+<g class="alt"><line x1="0" y1="0" x2="-2.6" y2="-11.1"/><circle class="adot" cx="-2.6" cy="-11.1" r="4"><title>Pleiades puts Parthenion here, 25 km from the point the map uses (precise precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="-83.1" y="-7.5">Pleiades 550804</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>

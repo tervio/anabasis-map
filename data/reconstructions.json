@@ -21,9 +21,9 @@
     },
     "notes_rule": "notes[] are identifications and views read on the page that could not be given a coordinate under the rule, with why; they enter the record and the provenance page, never the cost surface",
     "counts": {
-      "sources": 10,
-      "waypoints": 211,
-      "notes": 132,
+      "sources": 14,
+      "waypoints": 229,
+      "notes": 141,
       "waypoints_by_source": {
         "ainsworth1844": 59,
         "rennell1816": 44,
@@ -34,7 +34,11 @@
         "lynch1901": 1,
         "bird1891": 1,
         "talbot1872": 4,
-        "koch1850": 53
+        "koch1850": 53,
+        "strecker1870": 7,
+        "kiepert1870": 2,
+        "briot1870": 3,
+        "brennantuplin2023": 6
       },
       "notes_by_source": {
         "ainsworth1844": 22,
@@ -46,20 +50,24 @@
         "lynch1901": 1,
         "bird1891": 1,
         "talbot1872": 1,
-        "koch1850": 30
+        "koch1850": 30,
+        "strecker1870": 4,
+        "kiepert1870": 2,
+        "briot1870": 2,
+        "brennantuplin2023": 1
       },
       "by_coord_method": {
-        "author": 29,
-        "gazetteer": 182,
+        "author": 34,
+        "gazetteer": 195,
         "georeferenced": 0
       },
-      "stage_waypoints": 171,
-      "leg_waypoints": 40,
+      "stage_waypoints": 182,
+      "leg_waypoints": 47,
       "stages_with_a_waypoint": 71,
-      "within_15_km_of_our_point": 105,
-      "beyond_50_km_of_our_point": 33
+      "within_15_km_of_our_point": 107,
+      "beyond_50_km_of_our_point": 37
     },
-    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis); 2026-11-06: Koch 1850 read locally (Wave 12's P6): his identifications added as waypoints (each marked added) and notes, Grote's second-hand reports of him pointed to them, and three notes made stale by the moves of b1′ brought up to date"
+    "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis); 2026-11-06: Koch 1850 read locally (Wave 12's P6): his identifications added as waypoints (each marked added) and notes, Grote's second-hand reports of him pointed to them, and three notes made stale by the moves of b1′ brought up to date; 2026-12-25: the papers on Theches read locally (Strecker and Kiepert 1870, Briot 1870, Brennan and Tuplin 2023): their identifications added as waypoints (each marked added) and notes"
   },
   "sources": [
     {
@@ -141,6 +149,38 @@
       "file": "data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz",
       "read": "the OCR text of the Google Books scan on archive.org (bub_gb_ewZYAAAAcAAJ_2), read locally on 2026-11-06; pages as printed, from the running heads; three figures the OCR loses (pp. 63, 78, 91) read off the page images",
       "note": "a botanist and traveller who crossed Armenia and Pontus in 1843-44, the one commentator of his time who knew the country of Books III-V on the ground: he found the warm spring at Baskan himself, slept in the earth houses of Gümgüm and saw the Kaçkar from its foot; elsewhere he works from Ainsworth, Hamilton, Layard, Lynch and the maps. He warns (p. VI) that the names of the first two sheets, pp. 1-32, were printed without his proofs"
+    },
+    {
+      "id": "strecker1870",
+      "citation": "W. Strecker, Beiträge zur geographischen Erklärung des Rückzuges der Zehntausend durch das armenische Hochland (Berlin: D. Reimer 1870), pp. 3-17, offprint from Zeitschrift der Gesellschaft für Erdkunde zu Berlin 4 (1869)",
+      "licence": "public domain",
+      "file": "data/raw/strecker_kiepert_1870_rueckzug_zehntausend_ocr.txt.gz",
+      "read": "the OCR text of the Google Books scan on archive.org (bub_gb_RDBPAAAAYAAJ), read locally on 2026-12-25; pages of the offprint",
+      "note": "a colonel in Turkish service who crossed the Pontic range more than ten times. He takes the army west of the Bingöl, against every other commentator, and keeps the Kolat-Dagh for Theches in a letter of 1883 (Zeitschrift 18, pp. 388-392, data/raw/strecker_1883_nachtraegliches_zge18_ocr.txt.gz)"
+    },
+    {
+      "id": "kiepert1870",
+      "citation": "H. Kiepert, Gegenbemerkungen, in Strecker, Beiträge (Berlin 1870), pp. 17-28",
+      "licence": "public domain",
+      "file": "data/raw/strecker_kiepert_1870_rueckzug_zehntausend_ocr.txt.gz",
+      "read": "the same scan, read locally on 2026-12-25; pages of the offprint",
+      "note": "the cartographer's reply to Strecker: the usual line east of the Bingöl, and Theches not on the main ridge but nearer the coast"
+    },
+    {
+      "id": "briot1870",
+      "citation": "M. P. Briot, Identification of the Mount Thêchês of Xenophon, translated by T. K. Lynch, Journal of the Royal Geographical Society 40 (1870) 463-473 (the name misprinted Rorit)",
+      "licence": "public domain",
+      "file": "data/raw/briot_1870_theches_jrgs40_ocr.txt.gz",
+      "read": "the article's pages from the OCR text of the volume on archive.org (in.ernet.dli.2015.70706), read locally on 2026-12-25",
+      "note": "chief engineer of the roads at Trebizond; he found a stone mound on a summit south of the Vavuk pass on 5 September 1867. Kiepert reported the memoir as Borit's (Zeitschrift 5, 1870, 456-460, data/raw/kiepert_1870_berg_theches_zge5_wikisource.txt.gz) and gave the right name, Briot, in 1883. Both Kiepert and Strecker doubt that the sea can be seen from there"
+    },
+    {
+      "id": "brennantuplin2023",
+      "citation": "S. G. Brennan and C. J. Tuplin, Theches: an elusive mountain, Anatolian Studies 73 (2023) 129-149, doi:10.1017/S0066154623000054",
+      "licence": "CC BY 4.0",
+      "file": "data/raw/brennan_tuplin_2023_theches.pdf",
+      "read": "the open-access PDF, read locally on 2026-12-25; pages as printed",
+      "note": "the authors visited the sites in 2017 and give coordinates. They hold that Theches cannot be identified, because every site depends on an assumed route; what they propose are viable sites, not a solution"
     }
   ],
   "waypoints": [
@@ -3574,6 +3614,318 @@
       "paraphrase": "Pergamum is now Berghama, in the broad lower valley of the Bakyr-tschai.",
       "added": "2026-11-06, Koch read locally (Wave 12, P6)",
       "km_from_our_point": 1.3
+    },
+    {
+      "source": "strecker1870",
+      "what": "the villages of the seven days' rest",
+      "stage": "armenian_villages",
+      "identification": "the plain of Boghlan",
+      "lat": 38.96525,
+      "lon": 41.05443,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 300377 Solhan, formerly Boğlan, its point"
+      },
+      "page": "6-7",
+      "paraphrase": "On the fourth day the army reached the fertile plain of Boghlan, watered by the Tachtaköprü-Su, with its villages.",
+      "note": "far south-west of the dataset's villages: his army goes round the west of the Bingöl",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 106.1
+    },
+    {
+      "source": "strecker1870",
+      "what": "the height held against the Greeks",
+      "leg": [
+        "phasis_river_armenia",
+        "harpasus_river"
+      ],
+      "identification": "the Köschmür-Dagh",
+      "lat": 39.41667,
+      "lon": 40.45,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 306267 Köşmür Dağı, its point"
+      },
+      "page": "9-10",
+      "paraphrase": "After the Phasis the army left the river and came into the mountains, the Köschmür-Dagh, where the Chalybes, Taochi and Phasiani held the height.",
+      "note": "far west of the drawn leg: his army goes round the west of the Bingöl",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "strecker1870",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "identification": "the western Euphrates, crossed in the lower plain of Terdjan",
+      "lat": 39.81321,
+      "lon": 40.22208,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 299265 Tercan Ovası (the plain), its point"
+      },
+      "page": "11-12",
+      "paraphrase": "The Harpasus is the western Euphrates, crossed in the lower plain of Terdjan.",
+      "note": "the plain's point, not a ford; Kiepert had once held the view and gave it up (p. 12 n.)",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 89.1
+    },
+    {
+      "source": "strecker1870",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "near Sinnur and Örenschehr, in the district of Baiburt",
+      "lat": 40.26667,
+      "lon": 39.9,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739224 Sünür, its point"
+      },
+      "page": "13",
+      "paraphrase": "Gymnias is to be sought near the villages of Sinnur, the old Synoria, and Örenschehr.",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 27.2
+    },
+    {
+      "source": "strecker1870",
+      "what": "the road to Theches",
+      "leg": [
+        "gymnias",
+        "theches"
+      ],
+      "identification": "by the village of Chadrak",
+      "lat": 40.35383,
+      "lon": 39.91147,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 751118 Balkaynak, formerly Hadrak, its point"
+      },
+      "page": "13",
+      "paraphrase": "The guide led the army along the Tschoruk to near Chadrak, then across the caravan road to the foot of the Kolat-Dagh.",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "strecker1870",
+      "what": "Theches",
+      "stage": "theches",
+      "identification": "the Kolat-Dagh",
+      "lat": 40.58739,
+      "lon": 39.59956,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 742765 Kolat Dağları, its point"
+      },
+      "page": "13-14",
+      "paraphrase": "Theches is the Kolat-Dagh, one of the highest summits of the range, from which the Greeks could without doubt see the sea.",
+      "note": "the range's point. Kept in his letter of 1883 (Zeitschrift 18, pp. 389-392). Brennan and Tuplin (p. 147) list Mitford's site under the same name",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 42.3
+    },
+    {
+      "source": "strecker1870",
+      "what": "the Colchian mountain",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "the Zigana-Dagh",
+      "lat": 40.61667,
+      "lon": 39.5,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 737058 Zigana Dağları, its point"
+      },
+      "page": "15-16",
+      "paraphrase": "From the Gümüschchane valley the army crossed the range by the Zigana-Dagh, open all the year.",
+      "note": "the range's point; his army goes back south from Theches to reach the road, which Kiepert finds absurd (pp. 18-19)",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "kiepert1870",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "the western edge of the plain of Baiburt, about Sünnur",
+      "lat": 40.26667,
+      "lon": 39.9,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739224 Sünür, its point"
+      },
+      "page": "21",
+      "paraphrase": "Gymnias is to be sought in the plain of the upper Tschoruk, and Strecker is right to look at its western edge, about Sünnur, not at Baiburt.",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 27.2
+    },
+    {
+      "source": "kiepert1870",
+      "what": "the villages of the seven days' rest",
+      "stage": "armenian_villages",
+      "identification": "the plain of Chnus",
+      "lat": 39.35766,
+      "lon": 41.69253,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 Hınıs, its point"
+      },
+      "page": "24-25",
+      "paraphrase": "The only plain large enough for the villages and the king's horses is that of Chnus, whose horses are still famed; Rennell had seen it.",
+      "note": "he infers the warm spring there too, unvisited",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 69.0
+    },
+    {
+      "source": "briot1870",
+      "what": "Theches",
+      "stage": "theches",
+      "identification": "a summit about 6 km south of the Vavoug-Dagh pass, 500 m above it",
+      "lat": 40.3188,
+      "lon": 39.8271,
+      "coord_method": {
+        "method": "author",
+        "detail": "Briot: about 6 km south of the pass of Vavoug-Dagh (GeoNames 738199 Vavuk Dağı, 40.36667 N, 39.85 E), 500 m above its 1,900 m, over the village of Tarkanas (GeoNames 742817 Kocayokuş, formerly Tarhanas); the highest summit there on the ETOPO grid, 2,409 m, 5.7 km from the pass and 3.4 km from the village"
+      },
+      "page": "465-468",
+      "paraphrase": "Theches is a summit south of the Vavoug-Dagh pass with a mound of rough stones 10 m across; the sea seemed to him visible down the Khorshat valley.",
+      "note": "Kiepert (Zeitschrift 5, 1870, pp. 457-458) finds the claim of a sea view too vague; Strecker (Zeitschrift 18, 1883, p. 389) holds the sea cannot be seen from there",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 38.9
+    },
+    {
+      "source": "briot1870",
+      "what": "Gymnias",
+      "stage": "gymnias",
+      "identification": "in the neighbourhood of Ispir",
+      "lat": 40.47981,
+      "lon": 40.99373,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 745047 İspir, its point"
+      },
+      "page": "463, 472",
+      "paraphrase": "Gymnias was in the neighbourhood of Ispir, on one side or the other of the Tchorouk-su.",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 70.0
+    },
+    {
+      "source": "briot1870",
+      "what": "the very steep mountain",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "Kaledjik",
+      "lat": 40.38688,
+      "lon": 39.68332,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 744827 Kale, its point"
+      },
+      "page": "465, 467",
+      "paraphrase": "The steep place on the right before the river of the Macrones is the height of Kaledjik, with its ruined castle over the road.",
+      "note": "he has the castle 5 km from the river and explains the gap by Xenophon's noting his march at the halts",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "stage": "theches",
+      "identification": "the ridge of Madur Dağı",
+      "lat": 40.652,
+      "lon": 40.041,
+      "coord_method": {
+        "method": "author",
+        "detail": "their coordinates for the Madur peak, 40.652 N 40.041 E"
+      },
+      "page": "138",
+      "paraphrase": "The ridge on either side of the Madur peak gives a fine and sudden view of the sea.",
+      "note": "after Bilgin 2000 and Winfield 1977, reported and not read; the peak's point, the crossings being 700 and 1,700 m west of it",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 7.6
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "stage": "theches",
+      "identification": "the north-west spur of Polut Dağı",
+      "lat": 40.673,
+      "lon": 39.963,
+      "coord_method": {
+        "method": "author",
+        "detail": "their coordinates for the spur, 40.673 N 39.963 E, 2,315 m"
+      },
+      "page": "139",
+      "paraphrase": "A spur 3 km north of the western side of Polut Dağı opens a view over valleys, coast and sea; stones lie ready for a cairn.",
+      "note": "they call it a viable hypothesis, neither demonstrated nor demonstrable (p. 142)",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 14.1
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "a viable site for Theches",
+      "stage": "theches",
+      "identification": "İskobel yaylası",
+      "lat": 40.685,
+      "lon": 39.691,
+      "coord_method": {
+        "method": "author",
+        "detail": "their coordinates for the triangulation point on the ridge, 40.685 N 39.691 E"
+      },
+      "page": "134-135",
+      "paraphrase": "İskobel, a plateau on an old caravan way 17 km south-southeast of Maçka, is locally held to be the place, and the sea is visible from it.",
+      "added": "2026-12-25, the Theches papers read locally",
+      "km_from_our_point": 35.8
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "the way up to the eastern sites",
+      "leg": [
+        "gymnias",
+        "theches"
+      ],
+      "identification": "by Bahçecik and Alçakdere",
+      "lat": 40.61226,
+      "lon": 40.00473,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 752168 Alçakdere, its point"
+      },
+      "page": "138",
+      "paraphrase": "The way from the south goes up from Bahçecik to Alçakdere, then right to the Madur ridge or left round Polut.",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "the border river of the Macrones",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "a stream's junction with the Karadere",
+      "lat": 40.737,
+      "lon": 39.927,
+      "coord_method": {
+        "method": "author",
+        "detail": "their coordinates for the junction, 40.737 N 39.927 E"
+      },
+      "page": "139-141",
+      "paraphrase": "From Polut the way descends to a stream's junction with the Karadere, which fits the Macronian border.",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "the border river of the Macrones",
+      "leg": [
+        "theches",
+        "trapezus"
+      ],
+      "identification": "the junction of the Değirmendere and the Sumela at Maçka",
+      "lat": 40.81072,
+      "lon": 39.60465,
+      "coord_method": {
+        "method": "gazetteer",
+        "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 741850 Maçka, its point"
+      },
+      "page": "136-137",
+      "paraphrase": "From İskobel or from Mitford's site the way comes down to the junction of the Değirmendere and the Sumela at Maçka.",
+      "added": "2026-12-25, the Theches papers read locally"
     }
   ],
   "notes": [
@@ -4704,6 +5056,87 @@
       "page": "132, 135, 214",
       "paraphrase": "The Delta, the most fertile part of Thrace, is the whole Thracian peninsula between the Black Sea and the Sea of Marmara, the tribes beyond the mountain obeying Teres; Koch nowhere mentions Derkos.",
       "why_no_waypoint": "a region"
+    },
+    {
+      "source": "strecker1870",
+      "what": "the Phasis",
+      "stage": "phasis_river_armenia",
+      "page": "8-9",
+      "paraphrase": "The Phasis is the Peri-Su, the largest northern tributary of the Murad, reached on the second of the seven days and followed upstream for five.",
+      "why_no_waypoint": "a river followed for days, no crossing named",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "strecker1870",
+      "what": "the warm spring",
+      "stage": "armenian_snow_plain",
+      "page": "6",
+      "paraphrase": "The warm spring is by the village of Hatschigan, on the summer road from Erzurum to Diyarbakır, near the plain of Boghlan.",
+      "why_no_waypoint": "GeoNames has Boğlan (300377 Solhan) but no Hatschigan; the spring is not placed from it",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "strecker1870",
+      "what": "the Taochi",
+      "stage": "taochi",
+      "page": "10-11",
+      "paraphrase": "The Taochi lived west of the Chalybes, on the watershed between the Litschig-Su and the western Euphrates.",
+      "why_no_waypoint": "a country, not a point",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "strecker1870",
+      "what": "the Chalybes",
+      "stage": "chalybes",
+      "page": "10-11",
+      "paraphrase": "The land of the Chalybes was, it seems, the basin of the Tuzla-Tschai.",
+      "why_no_waypoint": "a river basin, not a point; far south of the dataset's route",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "kiepert1870",
+      "what": "Mount Theches",
+      "stage": "theches",
+      "page": "19-21",
+      "paraphrase": "Theches is not in the high watershed range, where winter mists make the view uncertain, but well in front of it, nearer the coast, on a valley between the plain of Baiburt and Sürmene.",
+      "why_no_waypoint": "a stretch of country; he says it remains to be found on the ground",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "kiepert1870",
+      "what": "the Colchian mountain",
+      "stage": "colchis",
+      "page": "20",
+      "paraphrase": "The mountain the Colchians held is the height of Sürmene, four German miles from Trebizond in a straight line.",
+      "why_no_waypoint": "a height with no name of its own; Sürmene the town is on the coast",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "briot1870",
+      "what": "the river of the Macrones",
+      "stage": "macrones",
+      "page": "464-465",
+      "paraphrase": "The river of the Macrones is that of Yezernik, which joins the Khorshat between Sabrau Khan and Mourad Khan, 19 km above Gümüşhane.",
+      "why_no_waypoint": "neither the khans nor Yezernik (Vezernik) is in GeoNames",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "briot1870",
+      "what": "the Harpasus",
+      "stage": "harpasus_river",
+      "page": "472",
+      "paraphrase": "The Harpasus is the river Olti.",
+      "why_no_waypoint": "a river, no crossing named",
+      "added": "2026-12-25, the Theches papers read locally"
+    },
+    {
+      "source": "brennantuplin2023",
+      "what": "Mitford's site for Theches",
+      "stage": "theches",
+      "page": "133-134",
+      "paraphrase": "Mitford's site, the leading contender, lies on the Roman road over the Kolat range; it is a palmary solution if the army followed the line of that road, and impossible if it did not.",
+      "why_no_waypoint": "reported at second hand, Mitford 2000 (Anatolian Studies 50) not being read; their distances, 20 km south-southwest of Maçka and some 12 km west-southwest of İskobel, meet near 40.63 N, 39.57 E",
+      "added": "2026-12-25, the Theches papers read locally"
     }
   ]
 }

@@ -223,16 +223,32 @@ def place_people(people, taken):
     return out, crowded
 
 
+ALT_CHAR_W = 4.9   # px a character of a 9px source label, a little generous
+
+
 def alt_marks(p, X, Y, x, y, y0=0.0):
     """The place's alternative locations inside its marker group, whose origin is at
     (x, y): a dashed line from (0, y0), the dot or the middle of a people's label, to a
-    dashed ring with its source, shown by the CSS while the marker is hovered or focused."""
+    dashed ring with its source, shown by the CSS while the marker is hovered or focused.
+    A source label goes to the first spot by its ring clear of the rings and the labels
+    already placed; one with no room is left out (the tooltip lists every source)."""
     out, y1 = [], f"{y0:.1f}" if y0 else "0"
-    for a in p.get("alternatives", []):
-        dx, dy = X(a["lon"]) - x, Y(a["lat"]) - y
+    alts = [(a, X(a["lon"]) - x, Y(a["lat"]) - y) for a in p.get("alternatives", [])]
+    taken = [(dx - 5, dy - 5, dx + 5, dy + 5) for _, dx, dy in alts] + [(-7, -7, 7, 7)]
+    if y0 == 0:   # the settlement's own label, right of its dot
+        taken.append((7, -8, 14 + 6.6 * len(p["name"]), 8))
+    for a, dx, dy in alts:
+        w, label = ALT_CHAR_W * len(a["source"]), ""
+        for ox, oy in ((7, 3.6), (-7 - w, 3.6), (-w / 2, -9), (-w / 2, 16), (7, -8), (7, 15), (-7 - w, -8),
+                       (-7 - w, 15), (7, -20), (7, 27), (-7 - w, -20), (-7 - w, 27)):
+            b = (dx + ox, dy + oy - 9, dx + ox + w, dy + oy + 3)
+            if not any(b[0] < t[2] and t[0] < b[2] and b[1] < t[3] and t[1] < b[3] for t in taken):
+                taken.append(b)
+                label = f'<text class="alab" x="{b[0]:.1f}" y="{dy + oy:.1f}">{esc(a["source"])}</text>'
+                break
         out.append(f'<g class="alt"><line x1="0" y1="{y1}" x2="{dx:.1f}" y2="{dy:.1f}"/>'
                    f'<circle class="adot" cx="{dx:.1f}" cy="{dy:.1f}" r="4"><title>{esc(a["note"])}</title></circle>'
-                   f'<text class="alab" x="{dx + 7:.1f}" y="{dy + 3.6:.1f}">{esc(a["source"])}</text></g>')
+                   f'{label}</g>')
     return out
 
 

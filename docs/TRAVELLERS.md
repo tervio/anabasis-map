@@ -268,7 +268,8 @@ Approved; Koch done locally on 2026-11-06 (below), the other five still to read.
 None of the Gutenberg files carries the books' maps (Lynch's and Layard's plates and
 plans, Chesney's and Kiepert's maps that Grote measures on). The maps H would
 georeference must come from archive.org scans, so H too needs the local session or a
-wider network allowance. Lynch's bibliography adds three items to look for: M. P. Rorit,
+wider network allowance. Lynch's bibliography adds three items to look for (all read on 2026-12-25, the last
+section below): M. P. Briot, whom the journal and Lynch print as Rorit,
 "Identification of the Mount Thêchês of Xenophon", *JRGS* 40 (1870) 463–473; W. Strecker
 in *ZGE* 4 (1869) 512 and 549; H. Kiepert, "Nachträgliches über Hocharmenien und den
 Rückzug der Griechen unter Xenophon (nach W. Strecker)", *ZGE* 18 (1883) 388–392.
@@ -390,3 +391,49 @@ Teleboas, the warm spring, the villages, the Phasis, Gymnias and Theches. The
   route. Both now cite Koch, as a note; the label is not moved. **For the owner: whether
   Koch's country is reason to revisit the Chalybes' label (the "Chalybes split" left
   open).**
+
+## The Theches papers, read locally (2026-12-25)
+
+The items under "For task H", and the study of 2023 that reviews them all. The files are
+in `data/raw/` (its README has the links); pages are cited as printed.
+
+**The name.** The French engineer who found the mound is Briot. The *JRGS* prints Rorit
+throughout, Kiepert's report of 1870 Borit; Kiepert gives the right name in 1883
+(*ZGE* 18, p. 388 n.), and Brennan and Tuplin confirm it.
+
+**What they gave.** 18 waypoints and 9 notes: 229 waypoints and 141 notes in all, from 14
+sources.
+
+| who | Theches | km from ours | Gymnias |
+| --- | --- | ---: | --- |
+| Strecker 1870 | the Kolat range (pp. 13–14) | 42 | near Sünür, west of Bayburt (p. 13) |
+| Kiepert 1870 | nearer the coast than the main ridge, towards Sürmene (pp. 19–21), a note | – | the same edge of the plain (p. 21) |
+| Briot 1870 | a summit about 6 km south of the Vavuk pass (pp. 465–468) | 39 | near İspir (pp. 463, 472) |
+| Brennan and Tuplin 2023 | viable: the Madur ridge (p. 138) | 8 | in the Gümüşhane–Bayburt region, as usually held (p. 131) |
+| | viable: the north-west spur of Polut (p. 139) | 14 | |
+| | viable: İskobel (pp. 134–135) | 36 | |
+| Mitford 2000, in Brennan and Tuplin | on the Roman road over the Kolat range (pp. 133–134), a note | – | |
+
+- Briot's point is not his own coordinate. It is the highest summit of the relief grid
+  that fits his figures: 2,409 m, 5.7 km from the pass, 3.4 km from the village of
+  Tarhanas (now Kocayokuş).
+- The Vavuk summit is where Briot stood, not the pass GeoNames gives; the alternative on
+  the map stands at the summit.
+- Strecker takes the army west of the Bingöl, against every other commentator read here.
+  His Phasis is the Peri-Su and his Harpasus the western Euphrates. Kiepert answers him
+  point by point (pp. 17–25) and keeps the line by Hınıs and the Araxes.
+- Brennan and Tuplin conclude that Theches cannot be demonstrated: each site is right
+  only if the army came by a certain road, and nothing we have says which (p. 142).
+
+**What the line did.** Nothing. `infer_route.py` was run again with the new waypoints:
+every leg's path, every marker, every confidence and every parasang figure is as it was.
+Of the 18 waypoints, those within a leg's window rose from 1 to 8 for Gymnias to Theches
+and from 12 to 21 for Theches to Trapezus. But a waypoint
+pulls only within 3 km (`RECON_KM`), and the nearest of them to its own leg, the Madur
+peak, is 3.5 km from the path.
+
+**What was changed, by the owner's answer of 2026-12-25.** Theches gains five
+alternatives (Madur, Polut, İskobel, Kolat, Briot's summit) and Gymnias one (Sünür), in
+`scripts/seed_alternatives.py`; Madur and Polut are under the table's 15 km and are given
+all the same. The open question on the two places cites the papers. The points of
+Theches and Gymnias are not moved.
