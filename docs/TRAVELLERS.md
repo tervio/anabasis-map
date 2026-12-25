@@ -27,16 +27,17 @@ cloned, its HTML turned into text with the printed page numbers kept, and search
 Xenophon, the Ten Thousand, the commentators and every stage's name; the passages found
 were read in full. The five that gave identifications are committed under `data/raw/`
 exactly as cloned (gzipped). The unread five remain the work of a local session:
-**the owner's local copy can fetch them from archive.org**.
+**the owner's local copy can fetch them from archive.org** (all read since: the last
+three sections).
 
 ## The sources
 
 | source | read from | verdict | waypoints | notes |
 | --- | --- | --- | --- | --- |
-| Kinneir, *Journey through Asia Minor, Armenia, and Koordistan* (1818) | not reachable | dead end from the cloud; two views via Grote | 0 | (2, under Grote) |
-| Chesney, *Expedition for the Survey of the Rivers Euphrates and Tigris* (1850) | not reachable | dead end from the cloud; four views via Grote | 0 | (2, under Grote) |
-| Hamilton, *Researches in Asia Minor, Pontus, and Armenia* (1842) | not reachable | dead end from the cloud; two views via Grote | 0 | (2, under Grote) |
-| Tozer, *Turkish Armenia and Eastern Asia Minor* (1881) | not reachable | dead end from the cloud | 0 | 0 |
+| Kinneir, *Journey through Asia Minor, Armenia, and Koordistan* (1818) | not reachable | dead end from the cloud; two views via Grote; **chosen** once read (below) | 0 (19 locally) | (2, under Grote; 9 locally) |
+| Chesney, *Expedition for the Survey of the Rivers Euphrates and Tigris* (1850) | not reachable | dead end from the cloud; four views via Grote; **chosen** once read (below) | 0 (40 locally) | (2, under Grote; 11 locally) |
+| Hamilton, *Researches in Asia Minor, Pontus, and Armenia* (1842) | not reachable | dead end from the cloud; two views via Grote; **chosen** once read (below) | 0 (11 locally) | (2, under Grote; 3 locally) |
+| Tozer, *Turkish Armenia and Eastern Asia Minor* (1881) | not reachable | dead end from the cloud; **chosen** once read (below) | 0 (4 locally) | 0 (5 locally) |
 | Lynch, *Armenia: Travels and Studies* (1901) | Gutenberg #51492, #53568 | chosen, little in it | 1 | 1 |
 | Koch, *Der Zug der Zehntausend* (1850) | not reachable; read locally on 2026-11-06 (below) | dead end from the cloud; a dozen views via Grote, the most valuable book left unread; **chosen** once read | 0 (53 locally) | (4, under Grote; 30 locally) |
 | Grote, *A History of Greece*, vol. IX (1880) | Gutenberg #51182 | chosen | 12 | 21 |
@@ -261,7 +262,7 @@ below Hit, the Mounds of Mohammed, his map of Book I), Kinneir (the Teleboas as 
 Ak-Su, p. 484), Hamilton (Kerasus by the Kerasoun Dere Su; Gymnias' silver mines) and
 Tozer. Ramsay's *Historical Geography of Asia Minor* (1890), which Garstang reports for
 Tyriaeum, belongs with them. **For the owner: approve, as a local task (archive.org).**
-Approved; Koch done locally on 2026-11-06 (below), the other five still to read.
+Approved; Koch done locally on 2026-11-06, the other five on 2026-12-25 (both below).
 
 ## For task H
 
@@ -437,3 +438,83 @@ alternatives (Madur, Polut, İskobel, Kolat, Briot's summit) and Gymnias one (S�
 `scripts/seed_alternatives.py`; Madur and Polut are under the table's 15 km and are given
 all the same. The open question on the two places cites the papers. The points of
 Theches and Gymnias are not moved.
+
+## The remaining travellers, read locally (2026-12-25)
+
+The rest of P6: Chesney, Kinneir, Hamilton, Tozer and Ramsay's *Historical Geography*.
+80 waypoints and 28 notes: 309 waypoints and 169 notes in all, from 19 sources. Pages
+are cited as printed; Chesney's and Hamilton's with the volume.
+
+**What each is good for.**
+
+- **Chesney** measured the Euphrates, and his river stages can be checked against each
+  other. Pylae, 27 geographical miles below Hit, falls 23.7 from Falluja on our map, where
+  he has about 24 to the wall's end near there. The mounds of Muhammed, 37 miles down the
+  river from Falluja, fall 64 km from Babylon, where he has about 36 miles (67 km). For
+  Phrygia he follows Hamilton, for the Carduchian mountains Ainsworth, so his agreement
+  there is not a second witness.
+- **Kinneir** wrote before Rich, Ainsworth and Layard. His Larissa is Nineveh and his
+  Mespila Tel Skuf, one stage too far north, and he takes the army by Amadia, as no one
+  else does. His Euphrates ford near Malazgirt is Ainsworth's, a generation earlier.
+- **Hamilton** and **Ramsay** are the sources Phrygia lacked. They agree on Tyriaeum at
+  Ilgın, and on the plain of Caystrus by Çay and Bolvadin. They differ on the Ceramon
+  Agora (Uşak or İslamköy) and on Thymbrium (by Akşehir or near Doğanhisar).
+- **Tozer** confirms the usual rivers and says which of his identifications are guesses.
+
+**Grote's reports checked.** Chesney has Pylae about 27 miles below Hit, not the 25 Grote
+gives (p. 36). Kinneir calls the Teleboas the river that flows through Mush and names no
+Ak-Su. The other reports (Thapsacus, the mounds, Cerasus) match. Grote's notes now point
+to the books.
+
+**Where they disagreed with the dataset's points** (15 km or more, before the two moves of
+T1 below):
+
+| stage | author | his point | km from ours |
+| --- | --- | --- | ---: |
+| Euphrates sources | Kinneir | about the meridian of Malazgirt | 107 |
+| Cerasus | Chesney, Hamilton | the Kerasun Dere, 34 km west of Trebizond | 79 |
+| Caenae | Kinneir | Tikrit, a question | 72 |
+| Caenae | Chesney | below Assur | 25 |
+| River Dardas | Chesney | the Nahr el-Dhahab at El Bab | 63 |
+| River Chalus | Chesney | the upper Quwayq (Balık Suyu) | 54 |
+| Ceramon Agora | Chesney | Uşak | 52 |
+| Ceramon Agora | Hamilton | north-east of Uşak | 49 |
+| Ceramon Agora | Ramsay | İslamköy (Banaz) | 22 |
+| Plain of the Cayster | Ramsay | between Çay, İshaklı and Bolvadin | 44 |
+| Plain of the Cayster | Chesney, Hamilton | Çay | 37 |
+| Sittace | Chesney | 10 miles north-west of Baghdad | 43 |
+| Villages of Parysatis | Chesney | 3 miles above the Lesser Zab | 36 |
+| Larissa, Mespila | Kinneir | Nineveh, Tel Skuf | 34, 27 |
+| Drilae | Kinneir | Akçaabat | 34 |
+| Thymbrium | Ramsay | near Doğanhisar | 32 |
+| River Phasis | Chesney | Köprüköy | 23 |
+| River Centrites | Kinneir | the Botan by Siirt | 22 |
+| Phasiani | Tozer | the plain of Pasin | 20 |
+| Thapsacus | Chesney | the ford of Al Hammam | 18 |
+
+**What the line did.** Three legs moved by more than a kilometre and a half. Mespila to the
+Centrites now goes by Fındık, Chesney's road through the mountains (15 km at most, 203 →
+207 km), and with it the Carduchi marker moves 11 km. Celaenae to Peltae goes by Işıklı,
+where Hamilton and Chesney look for Peltae (12 km, 48 → 51 km). Peltae to the Ceramon
+Agora moved 1.6 km. Eight more legs moved by 0.3 to 1.2 km. No confidence changed, and
+26 of 40 parasang figures are flagged as before. Total path 5,252 → 5,260 km.
+
+**The owner's answers (2026-12-25): both yes.** T1 is done: the two points are moved, their
+old positions in `data/provenance.json`; the line re-run gives the figures of the trial, 25 of
+40 flagged, and changes no leg but the three. T2 is done, in `scripts/seed_alternatives.py`.
+
+- **T1. Move the Ceramon Agora and the plain of Caystrus.** *Before*, both were "uncertain" in
+  the dataset and stood 53 km apart, for thirty parasangs in the text; the next leg had 86 km for
+  ten. *Proposed*: the Ceramon Agora at İslamköy (Ramsay pp. 41–42, 138; GeoNames 322051,
+  38.7371 N, 29.7519 E) and the plain of Caystrus at Çay (Hamilton II 202–203, Chesney II
+  206, Ramsay pp. 140 and 435 for the plain; GeoNames 319104, 38.5917 N, 31.0286 E).
+  *Tried on a scratch copy*: the thirty parasangs go from 1.83 to 4.12 km each, the ten
+  to Thymbrium from 8.61 to 4.53, and the twelve from Peltae from 4.38 to 4.20. The band
+  begins at 4.5, so one of the three comes inside it and the flagged figures go from 26 to
+  25; the two worst of Phrygia are cured or nearly so. **Recommended.** The alternative is
+  to give the points as alternatives and move nothing.
+- **T2. Alternatives**, sourced and 15 km or more from our points: Uşak for the Ceramon
+  Agora (Hamilton), Doğanhisar for Thymbrium (Ramsay), El Bab for the Dardas (Chesney),
+  north-west of Baghdad for Sittace (Chesney), the Kerasun Dere for Cerasus (Hamilton,
+  Ainsworth, Chesney). **Recommended.** Koch's list (K1) is still open and overlaps this
+  one in places.

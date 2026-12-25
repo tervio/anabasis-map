@@ -343,7 +343,8 @@ GitHub and committed unedited (gzipped) under `data/raw/`, cited by the printed 
 Their coordinates use the same three gazetteers and the HydroRIVERS stems of
 `data/geo.json` for an author's distance along a river (Grote's Pylae, trench and
 battlefield, Layard's Zab ford). Kinneir (1818), Chesney (1850), Hamilton (1842), Tozer
-(1881) and Koch (1850) could not be reached from the cloud and remain to be read.
+(1881) and Koch (1850) could not be reached from the cloud; all were read locally since
+(below).
 
 Koch was read locally on 2026-11-06 (`docs/TRAVELLERS.md`, the last section):
 
@@ -354,8 +355,7 @@ Koch was read locally on 2026-11-06 (`docs/TRAVELLERS.md`, the last section):
   was a botanist who crossed Armenia and Pontus in 1843–44. He gives the warm spring at
   Baskan, the villages in Gümgüm (Varto), Gymnias perhaps at Ardanuç, the Kaçkar for
   Theches, Caenae at Assur, Thapsacus opposite Raqqa and the Centrites crossed below
-  Siirt, and he puts the Chalybes on the route. 53 waypoints, 30 notes. Chesney, Kinneir,
-  Hamilton, Tozer and Ramsay (1890) remain to be read.
+  Siirt, and he puts the Chalybes on the route. 53 waypoints, 30 notes.
 
 The papers on Theches were read locally on 2026-12-25 (`docs/TRAVELLERS.md`, the last
 section); the files and their links are in `data/raw/README.md`:
@@ -367,6 +367,21 @@ section); the files and their links are in `data/raw/README.md`:
   3 waypoints, 2 notes.
 - **S. G. Brennan and C. J. Tuplin**, "Theches: an elusive mountain", *Anatolian Studies*
   73 (2023) 129–149, doi:10.1017/S0066154623000054, CC BY 4.0. 6 waypoints, 1 note.
+
+The remaining travellers were read locally on 2026-12-25 (`docs/TRAVELLERS.md`, the last
+section), from the OCR text of archive.org's scans; all are public domain:
+
+- **F. R. Chesney**, *The Expedition for the Survey of the Rivers Euphrates and Tigris*
+  (2 vols, London 1850): the whole march, on his own survey of the two rivers.
+  40 waypoints, 11 notes.
+- **J. M. Kinneir**, *Journey through Asia Minor, Armenia, and Koordistan* (London 1818).
+  19 waypoints, 9 notes.
+- **W. J. Hamilton**, *Researches in Asia Minor, Pontus, and Armenia* (2 vols, London
+  1842): Phrygia and the Pontic coast. 11 waypoints, 3 notes.
+- **H. F. Tozer**, *Turkish Armenia and Eastern Asia Minor* (London 1881).
+  4 waypoints, 5 notes.
+- **W. M. Ramsay**, *The Historical Geography of Asia Minor* (London 1890): Cyrus' detour
+  through Phrygia. 6 waypoints, 0 notes.
 
 The coordinates of the waypoints come from three places, each named in the waypoint's
 `coord_method`: the author's own figures (a distance and bearing from a town, a point on

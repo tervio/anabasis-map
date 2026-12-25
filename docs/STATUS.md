@@ -58,6 +58,14 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     all, from 14 sources. By the owner's answer, five alternatives for Theches and one
     for Gymnias, and the open question updated; no point moved. The inference was re-run
     and no leg, marker or confidence changed.
+  - **The remaining travellers read locally (2026-12-25, the rest of P6;
+    `docs/TRAVELLERS.md`, the last section):** Chesney 1850, Kinneir 1818, Hamilton 1842,
+    Tozer 1881, Ramsay 1890. 80 waypoints and 28 notes: 309 and 169 in all, from 19
+    sources. Two legs moved visibly (Celaenae to Peltae 12 km, Mespila to the Centrites
+    15 km); no confidence and no count of flagged figures changed. By the owner's
+    answers (T1, T2) the Ceramon Agora is moved to İslamköy by Banaz and the plain of Caystrus
+    to Çay, and five alternatives are added (Ceramon Agora, Thymbrium, the Dardas, Sittace,
+    Cerasus); 25 of 40 parasang figures are flagged now, 26 before.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -1008,10 +1016,7 @@ and the owner has asked that none be started for now (2026-11-05).
 
 ## To do (not blockers)
 
-- Left by Wave 12 (2026-11-05): read the travellers only archive.org has, locally
-  (Koch done on 2026-11-06; Chesney, Kinneir, Hamilton, Tozer and Ramsay's *Historical
-  Geography of Asia Minor* remain; `docs/TRAVELLERS.md`, P6); the owner's answers to
-  Koch's proposals K1 (seven alternatives) and K2 (the Chalybes); whether any of the 182 cuts the
+- Left by Wave 12 (2026-11-05): the owner's answers to Koch's proposals K1 (seven alternatives) and K2 (the Chalybes); whether any of the 182 cuts the
   Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
   Greek would have to be read from the scan, not the OCR); Mitford's paper on
   Theches (*Anatolian Studies* 50, 2000), in copyright, so far reported at second hand.

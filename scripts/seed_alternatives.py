@@ -177,6 +177,44 @@ HAND = {
                  "label, which the dataset places from the text in the hinterland of Trapezus. Which is right is "
                  "not settled."),
     }],
+    # the remaining travellers (docs/TRAVELLERS.md, T2), the owner's answer of 2026-12-25
+    "ceramon_agora": [{
+        "lat": 38.697, "lon": 29.436,
+        "source": "Hamilton 1842, vol. II, pp. 203-204", "uri": "https://archive.org/details/researchesinasia02hami",
+        "note": ("Hamilton's Ceramon Agora is two miles north-east of Ushak (Usak), a place of trade where many roads "
+                 "pass, and where his distances from Isikli and Afyonkarahisar meet; Chesney follows him. The point is"
+                 " from his figures, 28 km from the map's point, which is Ramsay's; Ramsay (p. 138) rejects Ushak. "
+                 "Which is right is not settled."),
+    }],
+    "thymbrium": [{
+        "lat": 38.1463, "lon": 31.6765,
+        "source": "Ramsay 1890, pp. 42, 140", "uri": "https://archive.org/details/bub_gb_Y0sZAAAAYAAJ",
+        "note": ("Ramsay thinks Thymbrium the older name of Hadrianopolis, near Doghan Hisar (Doganhisar), on the "
+                 "direct road to Iconium; the point is GeoNames 316475 Doganhisar, 32 km from the map's point by "
+                 "Aksehir, where Hamilton and Chesney look for it. Which is right is not settled."),
+    }],
+    "dardas_river": [{
+        "lat": 36.3705, "lon": 37.5157,
+        "source": "Chesney 1850, vol. II, p. 213", "uri": "https://archive.org/details/b30455121_0002",
+        "note": ("Chesney's Daradax is probably the Nahr el-Dhahab, the palace of Belesys standing on its banks, "
+                 "possibly by El Bab or Taidif; the point is GeoNames 174018 Al Bab, 63 km from the map's point. "
+                 "Ainsworth (p. 66) takes the Dardas for a canal at Balis instead. Which is right is not settled."),
+    }],
+    "sittace": [{
+        "lat": 33.458, "lon": 44.26,
+        "source": "Chesney 1850, vol. II, p. 221", "uri": "https://archive.org/details/b30455121_0002",
+        "note": ("Chesney counts twenty parasangs back from Opis along the old bed of the Tigris and puts Sittace "
+                 "about ten miles north-west of Baghdad, near Sherfat el Beidha; the point is from his figures, 43 km "
+                 "from the map's point. Which is right is not settled."),
+    }],
+    "cerasus": [{
+        "lat": 41.05, "lon": 39.3167,
+        "source": "Hamilton 1842, vol. I, pp. 250-251", "uri": "https://archive.org/details/researchesinasia01hami",
+        "note": ("Hamilton puts Cerasus on the Kerasoun Dere Su, since Giresun is too far from Trebizond for three "
+                 "days' march; he saw no ruins there. Ainsworth (p. 199) and Chesney (vol. II, p. 235) agree. The "
+                 "point is the stream's mouth, GeoNames 743241, 79 km from the map's point, Giresun, which Arrian "
+                 "(Periplus 16.3-4) supports. Which is right is not settled."),
+    }],
 }
 NOT_SITES = {"river", "river headwaters", "river/city", "region", "district", "plain",
              "mountain range", "sea", "strait", "peninsula", "region/city", "legendary place",

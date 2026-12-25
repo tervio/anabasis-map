@@ -245,7 +245,7 @@ from archive.org. The full record is the last section of `docs/TRAVELLERS.md`.
 | source | what it gives | licence | verdict |
 | --- | --- | --- | --- |
 | K. Koch, *Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert* (Leipzig 1850), the Google Books scan on archive.org (`bub_gb_ewZYAAAAcAAJ_2`), its OCR text (`…_djvu.txt`); the page images for three figures the OCR loses | the botanist's reconstruction, stage by stage, with his own ground in Armenia and Pontus (1843–44): the warm spring at Baskan, the earth houses of Gümgüm, the Kaçkar as Theches, Gymnias perhaps at Ardanuç, Caenae at Assur, Thapsacus opposite Raqqa, the Centrites crossed below Siirt, the Chalybes on the route | public domain; the OCR text carries no usage notice, only Google's page marks | **chosen**: `data/raw/koch_1850_zug_der_zehntausend_ocr.txt.gz`; 53 waypoints, 30 notes. Three of Grote's reports of it do not match its pages (Thymbrium and Tyriaeum, the latitude and Koili at the Euphrates ford, the Tekieh-Dagh), so a view Grote reports from an unread book stays a note. The names on pp. 1–32 were printed without the author's proofs (p. VI). Its overview map is not used |
-| Chesney 1850, Kinneir 1818, Hamilton 1842, Tozer 1881, Ramsay 1890 | the other books of P6 | public domain | **second best**, still to read locally: the route that worked for Koch (the item's `metadata`, then its `_djvu.txt`, page images for what the OCR loses) should serve |
+| Chesney 1850, Kinneir 1818, Hamilton 1842, Tozer 1881, Ramsay 1890 | the other books of P6 | public domain | read on 2026-12-25: the last section of this file |
 
 ## The Theches papers, read locally (2026-12-25)
 
@@ -260,3 +260,16 @@ section of `docs/TRAVELLERS.md`.
 | H. Kiepert after W. Strecker, "Nachträgliches über Hocharmenien", *ZGE* 18 (1883) 388–392, archive.org `zeitschriftdergesellschafterdku18` | Strecker keeps Kolat; Briot's right name | public domain | **chosen**, for the notes only |
 | S. G. Brennan and C. J. Tuplin, "Theches: an elusive mountain", *Anatolian Studies* 73 (2023) 129–149 | the sites visited, with coordinates; a list of all proposals; the finding that none can be proved | CC BY 4.0 | **chosen**: the PDF committed |
 | T. B. Mitford, "Thalatta, thalatta", *Anatolian Studies* 50 (2000) | the site on the Roman road over the Kolat range, the leading contender | in copyright | **not read**; reported from Brennan and Tuplin, a note |
+
+## The remaining travellers, read locally (Wave 12's P6, 2026-12-25)
+
+The record is the last section of `docs/TRAVELLERS.md`; the files, links and checksums are
+in `data/raw/README.md`. All from archive.org's OCR texts, all public domain.
+
+| source | what it gives | verdict |
+| --- | --- | --- |
+| F. R. Chesney, *Expedition for the Survey of the Rivers Euphrates and Tigris* (London 1850), `b30455121_0001`, `b30455121_0002` | the whole march in chapter VIII of vol. II, with measured distances on the Euphrates; volume I describes the ground | **chosen**: 40 waypoints, 11 notes. The best single source for Book I's river stages. His index and route maps are separate sheets, not in the text and not used |
+| J. M. Kinneir, *Journey through Asia Minor, Armenia, and Koordistan* (London 1818), `journeythrougha00kinngoog` | a ride from Trebizond to Mosul, and a chapter on the retreat | **chosen**, early and often superseded: 19 waypoints, 9 notes. The OCR is poor; the pages were counted where the heads are misread |
+| W. J. Hamilton, *Researches in Asia Minor, Pontus, and Armenia* (London 1842), `researchesinasia01hami`, `researchesinasia02hami` | Celaenae to Iconium argued from the distances; Cerasus; the honey country | **chosen**: 11 waypoints, 3 notes |
+| H. F. Tozer, *Turkish Armenia and Eastern Asia Minor* (London 1881), `turkisharmeniaea00tozeuoft` | Bitlis to Trebizond compared with the text | **chosen**, mostly agreement: 4 waypoints, 5 notes |
+| W. M. Ramsay, *The Historical Geography of Asia Minor* (London 1890), `bub_gb_Y0sZAAAAYAAJ` | the Phrygian stages from his own surveys | **chosen**, the best source for them: 6 waypoints, 0 notes |

@@ -20,14 +20,15 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   notes is not undone.
 - **Points moved:** Caenae to Senn and the villages of Parysatis to Ainsworth's distance
   below it (b1′), so Book II's figures from Opis to the Zapatas fall in the band;
-  Charmande to Hit. Each old position is in its provenance.
+  Charmande to Hit; and (2026-12-25) the Ceramon Agora to İslamköy by Banaz (Ramsay) and the
+  plain of Caystrus to Çay (Hamilton, Chesney, Ramsay for the plain). Each old position is in its provenance.
 - **The line:** leg 15 (to Issus) carries Dakyns' two stages and fifteen parasangs; legs
-  34–36 redrawn; Media's marker placed by a mended rule; 26 of 40 parasang figures
+  34–36 redrawn; Media's marker placed by a mended rule; 25 of 40 parasang figures
   flagged (27 at 1.0). Koch's waypoints move nine legs, none by as much as a kilometre.
 - **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot)
   and, on 2026-11-06, Koch's *Zug der Zehntausend* (1850), read from archive.org, with
   53 waypoints and 30 notes; GeoNames as a third gazetteer; the Greek and the ancient
-  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 229 reconstruction waypoints (115 at
+  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 309 reconstruction waypoints (115 at
   1.0); sourced
   alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
   and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
@@ -38,6 +39,13 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   both points are where they were. The source labels of a place's alternatives no longer
   overlap on either map: one with no room is left out (on the interactive map, until the
   zoom makes room), its ring still drawn and its source in the panel or tooltip.
+- **The remaining travellers (2026-12-25):** Chesney (1850), Kinneir (1818), Hamilton
+  (1842), Tozer (1881) and Ramsay (1890) read, with 80 waypoints and 28 notes. The line
+  from Mespila to the Centrites now goes by Fındık and the one from Celaenae to Peltae by
+  Işıklı. The two points moved in Phrygia bring the thirty parasangs between them from 1.8
+  to 4.1 km each and the ten to Thymbrium from 8.6 to 4.5. Alternatives added for the
+  Ceramon Agora (Hamilton), Thymbrium (Ramsay), the Dardas and Sittace (Chesney) and
+  Cerasus (Hamilton).
 - **The pages (2026-12-25),** after a check in a browser at phone, laptop and desktop
   sizes: the map's legend folds away and starts open only where it hides none of the
   march; the march and every place now fit a phone, and a fit keeps clear of the scale

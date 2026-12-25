@@ -359,23 +359,23 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="route" d="M361.6 381.3 L363.3 381.9 L368.6 381.9 L368.9 382.1 L370.1 382.1 L371.2 382.7 L371.9 382.7 L372.8 383.1 L383.1 389.7 L385.4 392.2 L392.9 396.9 L393.8 399.2 L393.8 400.5 L394.1 401.3 L394.8 402.2 L397.1 403.7 L398.0 403.5"><title>Leg 1: sardis to maeander river (march, uncertain; the position of River Maeander is reconstructed (low confidence))</title></path>
 <path class="route" d="M398.0 403.5 L398.4 406.0 L401.6 410.0 L402.1 411.3 L403.3 412.1 L404.4 414.0 L407.6 415.7 L408.3 415.7 L410.5 417.1"><title>Leg 2: maeander river to colossae (march, uncertain; the position of River Maeander is reconstructed (low confidence))</title></path>
 <path class="route" d="M410.5 417.1 L411.4 417.0 L412.1 416.6 L413.1 416.6 L416.1 414.9 L418.9 414.0 L420.4 414.0 L422.4 414.9 L429.7 414.9 L430.4 414.4 L431.7 412.8 L440.4 407.2 L441.6 406.0 L446.6 402.8"><title>Leg 3: colossae to celaenae (march, inferred)</title></path>
-<path class="route" d="M446.6 402.8 L446.1 401.5 L442.8 399.4 L441.6 399.2 L440.3 398.4 L437.9 397.9 L436.6 397.1 L435.1 396.5 L434.3 396.5 L433.3 395.8 L430.9 393.9 L429.6 390.9"><title>Leg 4: celaenae to peltae (march, uncertain; the position of Peltae is reconstructed (low confidence))</title></path>
-<path class="route" d="M429.6 390.9 L430.2 390.1 L433.3 388.2 L435.4 384.6 L435.8 383.6 L435.8 381.9 L440.0 370.6"><title>Leg 5: peltae to ceramon agora (march, uncertain; the position of Peltae and Ceramon Agora is reconstructed (low confidence))</title></path>
-<path class="route" d="M440.0 370.6 L441.1 370.7 L442.3 371.3 L444.1 371.3 L445.6 372.1 L446.6 372.4 L448.3 373.4 L449.3 373.6 L456.6 373.6 L457.4 373.8 L458.4 374.5 L460.3 374.7 L462.1 375.7 L462.6 375.5 L464.0 375.6"><title>Leg 6: ceramon agora to caystru pedion (march, uncertain; the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence); 1.83 km a parasang over stages 6-7 disagrees with the text&#x27;s 30 parasangs)</title></path>
-<path class="route" d="M464.0 375.6 L465.4 375.3 L468.9 372.8 L470.1 372.8 L471.1 373.4 L472.8 373.6 L474.7 374.9 L476.7 375.7 L477.6 375.9 L482.4 375.9 L483.9 376.6 L484.7 376.6 L485.8 377.2 L486.2 377.2 L488.6 378.7 L490.3 380.4 L496.8 388.3"><title>Leg 7: caystru pedion to thymbrium (march, uncertain; the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence); 8.63 km a parasang over stages 7-8 disagrees with the text&#x27;s 10 parasangs)</title></path>
+<path class="route" d="M446.6 402.8 L446.1 401.5 L443.4 398.4 L441.9 396.0 L438.1 393.5 L436.1 391.0 L434.4 389.9 L433.6 389.7 L431.6 389.7 L429.6 390.9"><title>Leg 4: celaenae to peltae (march, uncertain; the position of Peltae is reconstructed (low confidence))</title></path>
+<path class="route" d="M429.6 390.9 L430.1 389.1 L427.7 382.9 L427.7 382.3 L427.9 380.6 L429.2 377.0 L430.2 371.9 L430.1 368.7"><title>Leg 5: peltae to ceramon agora (march, uncertain; the position of Peltae and Ceramon Agora is reconstructed (low confidence))</title></path>
+<path class="route" d="M430.1 368.7 L430.3 368.8 L431.6 367.9 L433.4 366.0 L435.3 364.7 L440.1 364.7 L442.9 366.2 L443.8 366.2 L445.6 367.3 L446.4 367.3 L447.1 367.7 L451.1 367.7 L453.3 366.6 L454.6 366.6 L455.6 366.0 L457.6 366.0 L458.8 366.6 L459.9 366.6 L461.9 367.9 L463.8 370.0 L465.1 371.1 L468.1 371.1 L471.2 373.0 L471.7 373.0 L474.8 374.9 L476.7 375.7 L481.1 376.1"><title>Leg 6: ceramon agora to caystru pedion (march, uncertain; the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence))</title></path>
+<path class="route" d="M481.1 376.1 L482.9 375.9 L484.6 376.4 L488.1 378.3 L490.3 380.4 L496.8 388.3"><title>Leg 7: caystru pedion to thymbrium (march, uncertain; the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence))</title></path>
 <path class="route" d="M496.8 388.3 L500.4 388.2 L501.1 388.6 L501.6 388.6 L504.4 390.3 L505.6 390.8 L506.9 390.8 L507.6 391.2 L514.6 391.4 L515.6 392.0 L516.5 391.9"><title>Leg 8: thymbrium to tyriaeum (march, uncertain; the position of Thymbrium is reconstructed (low confidence))</title></path>
 <path class="route" d="M516.5 391.9 L518.9 391.4 L521.6 391.4 L524.3 392.2 L525.4 392.9 L526.1 392.9 L530.6 394.8 L531.6 394.8 L532.2 395.2 L533.8 395.2 L535.3 395.8 L536.8 396.0 L538.1 396.9 L539.3 398.6 L539.6 400.5 L540.6 403.2 L540.9 409.6 L539.7 412.5"><title>Leg 9: tyriaeum to iconium (march, inferred)</title></path>
 <path class="route" d="M539.7 412.5 L540.3 411.3 L547.1 402.6 L549.6 400.9 L552.1 400.9 L558.1 403.4 L565.7 403.4 L566.7 403.9 L566.7 403.9 L567.2 402.6 L570.9 400.3 L571.4 400.3 L572.6 399.6 L573.4 399.4 L582.1 399.2 L584.1 397.9 L584.7 397.9 L585.4 397.5 L590.9 397.5 L593.2 398.6 L595.3 399.8 L596.9 400.1 L600.6 402.4 L601.6 403.7 L602.6 404.3 L603.1 404.5 L604.4 404.5 L605.1 404.1 L605.9 404.1 L607.6 404.9 L610.4 405.6 L613.0 407.2 L616.4 409.4 L619.1 409.8 L621.7 411.5 L622.9 414.2 L624.6 415.1"><title>Leg 10: iconium to dana (march, uncertain; 2.41 km a parasang over stages 10-11 disagrees with the text&#x27;s 30 parasangs)</title></path>
 <path class="route" d="M624.6 415.1 L623.4 416.3 L622.9 417.6 L622.8 418.7 L623.1 419.5 L624.2 421.0 L624.6 421.8 L625.7 423.1 L628.9 424.8 L630.4 428.4 L632.1 429.7 L632.6 430.7 L634.4 432.8 L634.7 433.7 L634.6 435.8 L633.1 438.6 L632.1 439.8 L631.2 441.9 L631.3 442.5"><title>Leg 11: dana to cilician gates (march, attested)</title></path>
-<path class="route" d="M631.3 442.5 L631.7 443.4 L631.9 444.9 L631.7 445.3 L632.1 446.2 L632.1 447.0 L633.2 450.4 L633.4 451.0 L633.2 451.5 L633.4 451.9 L633.7 453.1 L633.1 455.3 L634.6 458.0 L635.7 461.0"><title>Leg 12: cilician gates to tarsus (march, uncertain; 1.73 km a parasang over stages 14-16 disagrees with the text&#x27;s 25 parasangs)</title></path>
-<path class="route" d="M635.7 461.0 L637.6 460.8 L642.4 457.8 L643.9 457.8 L645.3 457.4 L652.8 457.4"><title>Leg 13: tarsus to psarus river (march, inferred)</title></path>
-<path class="route" d="M652.8 457.4 L654.4 457.8 L658.9 457.8 L659.9 458.4 L660.7 458.4 L661.6 458.9 L664.7 459.1 L665.2 459.4"><title>Leg 14: psarus river to pyramus river (march, inferred)</title></path>
+<path class="route" d="M631.3 442.5 L631.7 443.4 L631.9 444.9 L631.7 445.3 L632.1 446.2 L632.1 447.0 L633.2 450.4 L633.4 451.0 L633.2 451.5 L633.4 451.9 L633.7 453.1 L633.1 455.3 L634.6 458.0 L635.7 461.0"><title>Leg 12: cilician gates to tarsus (march, uncertain; 1.74 km a parasang over stages 14-16 disagrees with the text&#x27;s 25 parasangs)</title></path>
+<path class="route" d="M635.7 461.0 L637.6 460.8 L642.4 457.8 L643.9 457.8 L645.3 457.4 L651.6 457.4 L651.9 457.2 L652.8 457.4"><title>Leg 13: tarsus to psarus river (march, inferred)</title></path>
+<path class="route" d="M652.8 457.4 L653.6 457.6 L658.9 457.8 L659.7 458.2 L661.1 458.2 L662.1 458.6 L663.2 458.6 L665.2 459.4"><title>Leg 14: psarus river to pyramus river (march, inferred)</title></path>
 <path class="route" d="M665.2 459.4 L666.1 459.3 L668.4 457.6 L669.1 457.6 L670.1 458.2 L670.6 458.2 L672.9 459.7 L673.9 459.7 L675.4 460.5 L681.9 460.5 L686.1 463.3 L688.0 463.6"><title>Leg 15: pyramus river to issus (march, inferred)</title></path>
-<path class="route" d="M688.0 463.6 L687.1 465.2 L688.2 468.6 L688.2 471.8 L688.6 473.0 L688.6 474.5 L688.0 477.2"><title>Leg 16: issus to syrian gates (march, uncertain; the position of Gates of Cilicia and Syria is reconstructed (low confidence))</title></path>
+<path class="route" d="M688.0 463.6 L687.1 465.2 L688.2 468.6 L688.4 470.3 L688.6 474.5 L688.0 477.2"><title>Leg 16: issus to syrian gates (march, uncertain; the position of Gates of Cilicia and Syria is reconstructed (low confidence))</title></path>
 <path class="route" d="M688.0 477.2 L688.0 477.2"><title>Leg 17: syrian gates to carsus river (march, uncertain; the position of Gates of Cilicia and Syria and River Carsus is reconstructed (low confidence))</title></path>
-<path class="route" d="M688.0 477.2 L686.9 478.1 L686.0 479.7"><title>Leg 18: carsus river to myriandus (march, uncertain; the position of River Carsus and Myriandus is reconstructed (low confidence); 1.46 km a parasang over stages 21-22 disagrees with the text&#x27;s 5 parasangs)</title></path>
+<path class="route" d="M688.0 477.2 L686.9 478.1 L686.0 479.7"><title>Leg 18: carsus river to myriandus (march, uncertain; the position of River Carsus and Myriandus is reconstructed (low confidence); 1.44 km a parasang over stages 21-22 disagrees with the text&#x27;s 5 parasangs)</title></path>
 <path class="route" d="M686.0 479.7 L686.1 480.2 L687.1 481.7 L688.6 483.2 L689.9 486.6 L689.6 488.0 L690.6 491.2 L692.9 492.7 L694.4 494.8 L695.1 495.0 L703.1 495.0 L703.4 495.2 L706.2 495.4 L706.9 495.7 L711.2 498.4 L713.4 500.5 L714.4 500.9 L717.2 500.7 L718.4 500.1 L719.7 499.9 L721.2 499.0 L722.6 498.6 L723.6 498.6 L725.6 497.3 L726.0 497.5"><title>Leg 19: myriandus to chalus river (march, uncertain; the position of Myriandus and River Chalus is reconstructed (low confidence))</title></path>
-<path class="route" d="M726.0 497.5 L730.6 494.4 L731.9 493.3 L732.6 492.5 L738.3 488.9 L740.3 488.3 L741.6 487.4 L743.3 487.4 L750.3 483.2 L750.8 483.2 L752.9 482.1 L755.6 481.5 L758.3 481.3 L759.3 482.1 L768.0 482.2"><title>Leg 20: chalus river to dardas river (march, uncertain; the position of River Chalus and River Dardas is reconstructed (low confidence))</title></path>
+<path class="route" d="M726.0 497.5 L730.6 494.4 L731.9 493.3 L732.6 492.5 L737.9 489.1 L738.9 489.1 L740.6 488.0 L741.6 488.0 L742.3 487.6 L743.3 487.4 L750.3 483.2 L750.8 483.2 L752.9 482.1 L755.6 481.5 L758.3 481.3 L759.3 482.1 L768.0 482.2"><title>Leg 20: chalus river to dardas river (march, uncertain; the position of River Chalus and River Dardas is reconstructed (low confidence))</title></path>
 <path class="route" d="M768.0 482.2 L767.4 487.0 L766.7 489.5 L766.9 491.2 L765.9 493.3 L764.7 494.8 L764.2 496.1 L763.4 497.1 L762.1 500.5 L762.1 503.5 L762.7 505.2 L765.9 509.2 L766.4 510.5 L767.7 511.3 L769.7 511.5 L775.4 514.5 L776.9 514.7 L777.6 515.1 L778.1 515.1 L779.4 514.3 L780.6 514.3 L781.6 513.6 L782.0 513.7"><title>Leg 21: dardas river to thapsacus (march, uncertain; the position of River Dardas and Thapsacus is reconstructed (low confidence))</title></path>
 <path class="route" d="M782.0 513.7 L782.0 513.7"><title>Leg 22: thapsacus to euphrates (march, uncertain; the position of Thapsacus is reconstructed (low confidence))</title></path>
 <path class="route" d="M782.0 513.7 L785.4 511.5 L788.1 511.5 L788.8 511.1 L791.3 510.5 L815.8 510.5 L825.6 516.6 L826.3 517.0 L828.3 517.9 L831.6 520.0 L833.1 521.9 L835.6 524.2 L838.8 527.8 L840.8 529.1 L841.9 530.1 L844.3 532.9 L845.3 533.7 L856.6 548.1 L857.6 549.7"><title>Leg 23: euphrates to araxes river syria (march, uncertain; the position of River Araxes (Syrian) is reconstructed (low confidence))</title></path>
@@ -394,7 +394,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="route" d="M976.8 546.9 L977.4 545.8 L977.4 544.1 L977.1 542.6 L976.9 518.1 L973.8 508.1"><title>Leg 36: caenae to zapatas river (march, uncertain; the position of Caenae is reconstructed (low confidence))</title></path>
 <path class="route" d="M973.8 508.1 L973.8 504.3 L973.1 502.6"><title>Leg 37: zapatas river to larisa (march, inferred)</title></path>
 <path class="route" d="M973.1 502.6 L972.9 501.2 L971.9 498.8 L968.6 493.1 L966.9 491.0 L966.1 489.3"><title>Leg 38: larisa to mespila (march, inferred)</title></path>
-<path class="route" d="M966.1 489.3 L965.8 487.6 L965.6 484.5 L963.8 479.6 L962.1 477.5 L960.3 474.5 L958.9 471.8 L957.2 469.4 L956.1 466.7 L954.7 464.8 L953.9 462.7 L949.7 457.0 L948.1 454.2 L943.1 448.7 L939.4 444.3 L935.6 441.3 L933.9 439.6 L931.9 437.7 L930.8 435.6 L929.3 433.9 L927.4 430.5 L924.4 428.6 L923.1 426.9 L921.9 426.1 L921.8 425.6 L919.7 424.4 L919.6 424.0 L917.9 423.3 L916.2 422.3 L915.4 422.3 L911.1 419.0"><title>Leg 39: mespila to centrites river (march, attested)</title></path>
+<path class="route" d="M966.1 489.3 L965.8 487.6 L965.6 484.5 L964.4 481.5 L964.1 478.9 L963.3 476.8 L957.2 469.0 L956.1 466.7 L954.7 464.8 L953.9 462.7 L949.7 457.0 L948.1 454.2 L943.4 448.9 L934.1 443.0 L931.9 441.7 L931.4 441.7 L928.7 440.0 L927.8 439.4 L927.2 438.8 L926.6 438.6 L926.1 437.5 L925.6 437.1 L924.6 437.1 L922.8 436.0 L922.2 435.2 L920.6 433.9 L920.3 433.3 L919.1 432.4 L918.6 431.4 L917.9 430.9 L917.8 429.7 L916.6 428.2 L916.1 426.9 L915.4 426.7 L915.1 425.9 L913.4 424.0 L912.8 421.8 L913.1 421.0 L912.9 420.4 L911.1 419.0"><title>Leg 39: mespila to centrites river (march, attested)</title></path>
 <path class="route" d="M911.1 419.0 L909.3 412.3 L908.6 410.6 L908.6 407.5 L908.3 406.6 L908.3 405.6 L908.8 403.7 L908.6 401.8 L908.1 400.7 L907.9 397.1 L906.9 394.3 L907.1 393.5 L907.1 393.3 L906.8 392.0 L906.9 391.4 L905.9 389.1 L904.7 387.6 L903.8 385.5 L903.9 384.8 L903.3 383.4 L903.4 382.9 L902.8 381.0 L902.4 379.1 L901.9 377.9 L901.4 377.4 L900.3 374.0 L900.6 373.0 L899.7 370.0 L900.0 369.0"><title>Leg 40: centrites river to teleboas river (march, uncertain; the position of River Teleboas is reconstructed (low confidence))</title></path>
 <path class="route" d="M900.0 369.0 L899.9 368.1 L899.3 366.4 L897.9 364.7 L897.6 363.9 L897.6 359.5 L896.8 356.7 L896.8 355.4 L895.1 351.0 L893.9 349.1 L891.8 347.4 L890.9 346.3 L892.0 345.2"><title>Leg 41: teleboas river to euphrates sources (march, uncertain; the position of River Teleboas and Sources of the Euphrates is reconstructed (low confidence); 1.97 km a parasang over stages 50-51 disagrees with the text&#x27;s 30 parasangs)</title></path>
 <path class="route" d="M892.0 345.2 L889.1 338.7 L884.7 326.2 L883.4 324.5 L882.2 322.0 L881.2 320.7 L880.1 318.2 L880.3 317.8 L880.0 317.3"><title>Leg 42: euphrates sources to armenian snow plain (march, uncertain; the position of Sources of the Euphrates and Snowy plain near Erzurum is reconstructed (low confidence))</title></path>
@@ -403,9 +403,9 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <path class="route" d="M904.0 307.1 L899.6 304.2 L899.4 304.0 L898.3 302.6 L896.2 300.9 L895.1 298.3 L894.1 296.8 L892.1 295.2 L890.3 292.8 L889.3 290.9 L888.6 290.3 L887.2 287.5 L887.4 286.7 L886.9 285.4 L886.9 284.6 L886.9 284.6 L885.4 284.8 L883.8 286.3 L882.2 286.5 L881.1 287.3 L879.3 287.3 L877.6 287.7 L874.4 287.7 L873.9 288.0 L873.9 288.0 L874.6 287.7 L878.9 287.5 L880.0 286.8"><title>Leg 45: phasis river armenia to harpasus river (march, uncertain; the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.13 km a parasang over stages 54-55 disagrees with the text&#x27;s 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text&#x27;s 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text&#x27;s 50 parasangs)</title></path>
 <path class="route" d="M880.0 286.8 L879.6 286.7 L877.6 287.8 L874.6 287.8 L873.6 288.4 L872.1 290.1 L869.9 291.6 L868.8 291.6 L866.2 292.8 L864.9 294.5 L861.6 294.5 L860.8 294.9 L858.3 294.9 L856.9 295.4 L854.1 295.6 L853.5 295.2 L852.1 294.5 L851.1 294.5 L850.8 294.3 L848.8 291.4"><title>Leg 46: harpasus river to gymnias (march, uncertain; the position of River Harpasus and Gymnias is reconstructed (low confidence); 0.7 km a parasang over stages 59-60 disagrees with the text&#x27;s 20 parasangs)</title></path>
 <path class="route" d="M848.8 291.4 L848.4 289.0 L847.1 285.2 L846.9 283.9 L846.3 282.2 L844.1 278.2 L844.3 277.8 L844.1 275.9 L844.4 275.1 L844.0 274.1"><title>Leg 47: gymnias to theches (march, uncertain; the position of Gymnias and Mount Theches is reconstructed (low confidence))</title></path>
-<path class="route" d="M844.0 274.1 L844.3 274.0 L843.2 271.0 L843.4 270.4 L842.6 268.5 L842.8 267.2 L842.4 267.0 L841.9 265.4 L841.8 264.9 L841.1 263.6 L841.2 261.5 L840.3 259.8 L837.6 257.3 L837.1 256.9 L835.7 256.0 L834.7 256.0 L832.8 254.8 L829.7 253.5 L828.7 253.7"><title>Leg 48: theches to trapezus (march, uncertain; the position of Mount Theches is reconstructed (low confidence))</title></path>
-<path class="route" d="M828.7 253.7 L825.8 253.7 L825.3 253.5 L821.9 251.6 L821.4 251.0 L818.4 248.8 L816.9 248.4 L813.4 250.7 L812.1 250.7 L811.4 251.2 L809.6 251.2 L808.8 251.0 L807.8 250.3 L806.6 250.3 L804.6 251.4 L803.3 251.4 L802.4 251.8 L797.4 251.8 L795.1 253.1 L794.1 253.1 L793.6 253.5 L792.6 253.5 L788.3 256.4 L787.1 256.4 L785.3 255.6 L781.4 257.7 L778.8 257.7 L778.4 257.9 L778.3 257.9 L778.1 257.9 L777.9 257.9 L777.8 257.9 L777.6 257.9 L777.2 258.1 L775.6 258.2"><title>Leg 49: trapezus to cerasus (march, attested)</title></path>
-<path class="route" d="M775.6 258.2 L774.9 258.4 L774.1 257.9 L773.1 257.9 L771.1 256.7 L770.9 256.7 L770.7 256.7 L770.6 256.7 L770.4 256.7 L770.3 256.7 L769.9 256.9 L769.7 256.9 L769.6 256.9 L769.4 256.9 L769.2 256.9 L769.1 256.9 L768.9 256.9 L768.8 256.9 L768.6 256.9 L768.4 256.9 L768.2 256.9 L768.1 256.9 L767.9 256.9 L767.8 256.9 L767.6 256.9 L767.4 256.9 L767.2 256.9 L767.1 256.9 L766.9 256.9 L766.6 256.7 L765.9 256.2 L764.7 256.2 L763.1 255.6 L762.1 255.6 L760.4 254.8 L759.2 254.8 L757.4 254.3 L756.7 254.6 L756.2 254.8 L755.1 254.6"><title>Leg 50: cerasus to cotyora (march, inferred)</title></path>
+<path class="route" d="M844.0 274.1 L844.3 274.0 L843.2 271.0 L843.4 270.4 L842.6 268.5 L842.8 267.2 L842.4 267.0 L841.9 265.4 L841.8 264.9 L841.1 263.6 L841.2 261.5 L840.3 259.8 L837.6 257.3 L837.1 256.9 L835.7 256.0 L834.7 256.0 L832.8 254.8 L831.4 254.3 L830.4 253.7 L829.1 253.5 L828.7 253.7"><title>Leg 48: theches to trapezus (march, uncertain; the position of Mount Theches is reconstructed (low confidence))</title></path>
+<path class="route" d="M828.7 253.7 L825.8 253.7 L824.6 253.3 L822.2 251.8 L818.8 249.0 L816.9 248.4 L813.4 250.7 L812.1 250.7 L811.4 251.2 L809.6 251.2 L808.8 251.0 L807.8 250.3 L806.6 250.3 L804.6 251.4 L803.3 251.4 L802.4 251.8 L797.4 251.8 L795.1 253.1 L794.1 253.1 L793.6 253.5 L792.6 253.5 L788.3 256.4 L787.1 256.4 L785.3 255.6 L781.4 257.7 L778.8 257.7 L778.4 257.9 L778.3 257.9 L778.1 257.9 L777.9 257.9 L777.8 257.9 L777.6 257.9 L777.2 258.1 L775.6 258.2"><title>Leg 49: trapezus to cerasus (march, attested)</title></path>
+<path class="route" d="M775.6 258.2 L774.9 258.4 L774.1 257.9 L773.1 257.9 L771.1 256.7 L770.9 256.7 L770.7 256.7 L770.6 256.7 L770.4 256.7 L770.3 256.7 L769.9 256.9 L769.7 256.9 L769.6 256.9 L769.4 256.9 L769.2 256.9 L769.1 256.9 L768.9 256.9 L768.8 256.9 L768.6 256.9 L768.4 256.9 L768.2 256.9 L768.1 256.9 L767.9 256.9 L767.8 256.9 L767.6 256.9 L767.4 256.9 L767.2 256.9 L767.1 256.9 L766.9 256.9 L766.6 256.7 L765.9 256.2 L764.7 256.2 L763.1 255.6 L762.1 255.6 L760.7 255.0 L759.7 255.0 L758.9 254.5 L757.2 254.3 L756.7 254.6 L756.2 254.8 L755.1 254.6"><title>Leg 50: cerasus to cotyora (march, inferred)</title></path>
 <path class="route sail" d="M755.1 254.6 L755.7 254.5 L755.8 252.8 L741.9 235.3 L739.9 235.3 L737.2 234.0 L734.6 233.2 L733.9 233.2 L733.8 233.0 L732.9 233.0 L730.8 230.2 L728.2 228.1 L726.6 227.0 L723.2 225.4 L722.4 225.1 L720.2 223.9 L717.4 222.8 L714.6 222.4 L713.4 222.0 L699.8 222.0 L688.1 207.2 L663.6 207.2 L662.4 206.5 L659.1 202.3 L648.6 202.3 L648.4 202.1 L646.1 202.1 L646.1 201.9"><title>Leg 51: cotyora to sinope (sail, attested)</title></path>
 <path class="route sail" d="M646.1 201.9 L646.1 202.1 L648.2 202.1 L648.6 202.3 L648.8 201.9 L648.1 201.0 L647.4 200.6 L644.8 200.6 L643.4 201.5 L643.2 202.0"><title>Leg 52: sinope to harmene (sail, inferred)</title></path>
 <path class="route sail" d="M643.2 202.0 L643.4 201.2 L640.8 197.9 L541.4 197.9 L541.2 198.1 L540.6 198.1 L534.6 200.6 L531.8 202.3 L529.9 202.7 L527.1 204.2 L524.2 205.1 L520.9 207.2 L517.8 211.0 L516.8 211.8 L516.4 211.8 L495.6 238.3 L495.9 239.1 L496.6 239.3"><title>Leg 53: harmene to heraclea pontica (sail, attested)</title></path>
@@ -454,7 +454,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="rmk" cx="865.0" cy="568.4" r="2.6"><title>Stage 29, through Arabia: the march enters the region here</title></circle>
 <circle class="rmk" cx="1004.7" cy="653.3" r="2.6"><title>Stage 33, through Babylonia: the march enters the region here</title></circle>
 <circle class="rmk" cx="1009.2" cy="595.6" r="2.6"><title>Stage 41, through Media: the line leaves the extent and comes back: the marker is at the middle of the length inside it</title></circle>
-<circle class="rmk" cx="933.9" cy="439.6" r="2.6"><title>Stage 47, through Country of the Carduchi: the march enters the region here</title></circle>
+<circle class="rmk" cx="928.7" cy="440.0" r="2.6"><title>Stage 47, through Country of the Carduchi: the march enters the region here</title></circle>
 <circle class="rmk" cx="907.1" cy="393.5" r="2.6"><title>Stage 49, through Armenia: the whole leg lies inside the extent: the marker is at the middle of the run, as for any region</title></circle>
 <circle class="rmk" cx="899.6" cy="304.2" r="2.6"><title>Stage 55, through Country of the Phasiani: the march enters the region here</title></circle>
 <circle class="rmk" cx="886.9" cy="284.6" r="2.6"><title>Stage 56, through Country of the Taochi: the march enters the region here</title></circle>
@@ -564,25 +564,35 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="10" y="84">with games.</text>
 </g>
 </g>
-<g id="ceramon_agora" class="mk on recon" transform="translate(440.0,370.6)" tabindex="0">
+<g id="ceramon_agora" class="mk on recon" transform="translate(430.1,368.7)" tabindex="0">
 <title>Ceramon Agora</title>
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Ceramon Agora</text>
+<g class="alt"><line x1="0" y1="0" x2="-12.6" y2="2.0"/><circle class="adot" cx="-12.6" cy="2.0" r="4"><title>Hamilton&#x27;s Ceramon Agora is two miles north-east of Ushak (Usak), a place of trade where many roads pass, and where his distances from Isikli and Afyonkarahisar meet; Chesney follows him. The point is from his figures, 28 km from the map&#x27;s point, which is Ramsay&#x27;s; Ramsay (p. 138) rejects Ushak. Which is right is not settled.</title></circle><text class="alab" x="-191.1" y="5.6">Hamilton 1842, vol. II, pp. 203-204</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="226" rx="2"/>
 <a href="provenance.html#ceramon_agora"><text x="10" y="15" class="name">Ceramon Agora</text></a>
 <text x="10" y="32" class="dim">Ceramon-agora, Potters&#x27; Market</text>
-<text x="10" y="45" class="dim">town · uncertain, upper Maeander basin, Turkiye</text>
-<text x="10" y="58" class="dim">38.700, 30.000 · reconstructed</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="71" class="k">I · The army passed here · 1.2.10</text></a>
-<text x="10" y="84">Last inhabited town on the Mysian border;</text>
-<text x="10" y="97">5-day halt.</text>
+<text x="10" y="45" class="dim">town · İslamköy by Banaz, Uşak Province, Turkiye</text>
+<text x="10" y="58" class="dim">38.737, 29.752 · reconstructed</text>
+<a href="https://archive.org/details/researchesinasia02hami"><text x="10" y="71" class="k">Alternative: Hamilton 1842, vol. II, pp. 203-204, lit on the map</text></a>
+<text x="10" y="84">Hamilton&#x27;s Ceramon Agora is two miles north-</text>
+<text x="10" y="97">east of Ushak (Usak), a place of trade where</text>
+<text x="10" y="110">many roads pass, and where his distances from</text>
+<text x="10" y="123">Isikli and Afyonkarahisar meet; Chesney</text>
+<text x="10" y="136">follows him. The point is from his figures, 28</text>
+<text x="10" y="149">km from the map&#x27;s point, which is Ramsay&#x27;s;</text>
+<text x="10" y="162">Ramsay (p. 138) rejects Ushak. Which is right</text>
+<text x="10" y="175">is not settled.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="188" class="k">I · The army passed here · 1.2.10</text></a>
+<text x="10" y="201">Last inhabited town on the Mysian border;</text>
+<text x="10" y="214">5-day halt.</text>
 </g>
 </g>
-<g id="caystru_pedion" class="mk on recon" transform="translate(464.0,375.6)" tabindex="0">
+<g id="caystru_pedion" class="mk on recon" transform="translate(481.1,376.1)" tabindex="0">
 <title>Plain of the Cayster</title>
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
@@ -593,8 +603,8 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
 <a href="provenance.html#caystru_pedion"><text x="10" y="15" class="name">Plain of the Cayster</text></a>
 <text x="10" y="32" class="dim">Caystru-pedion, Caystrou Pedion</text>
-<text x="10" y="45" class="dim">plain · uncertain, central Anatolia, Turkiye</text>
-<text x="10" y="58" class="dim">38.600, 30.600 · reconstructed</text>
+<text x="10" y="45" class="dim">plain · the plain by Çay, Afyonkarahisar Province, Turkiye</text>
+<text x="10" y="58" class="dim">38.592, 31.029 · reconstructed</text>
 <a href="anabasis.html#1.2.10"><text x="10" y="71" class="k">I · The army passed here · 1.2.10</text></a>
 <text x="10" y="84">5-day halt; the troops&#x27; arrears of pay are</text>
 <text x="10" y="97">demanded and Epyaxa&#x27;s money settles them.</text>
@@ -605,17 +615,26 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Thymbrium</text>
+<g class="alt"><line x1="0" y1="0" x2="10.3" y2="10.3"/><circle class="adot" cx="10.3" cy="10.3" r="4"><title>Ramsay thinks Thymbrium the older name of Hadrianopolis, near Doghan Hisar (Doganhisar), on the direct road to Iconium; the point is GeoNames 316475 Doganhisar, 32 km from the map&#x27;s point by Aksehir, where Hamilton and Chesney look for it. Which is right is not settled.</title></circle><text class="alab" x="-48.5" y="26.3">Ramsay 1890, pp. 42, 140</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="213" rx="2"/>
 <a href="provenance.html#thymbrium"><text x="10" y="15" class="name">Thymbrium</text></a>
 <text x="10" y="32" class="dim">city · near Aksehir, Konya Province, Turkiye</text>
 <text x="10" y="45" class="dim">38.350, 31.420 · reconstructed</text>
-<a href="anabasis.html#1.2.10"><text x="10" y="58" class="k">I · The army passed here · 1.2.10</text></a>
-<text x="10" y="71">By the road, the spring said to be Midas&#x27;s,</text>
-<text x="10" y="84">where he caught the satyr by drugging it with</text>
-<text x="10" y="97">wine.</text>
+<a href="https://archive.org/details/bub_gb_Y0sZAAAAYAAJ"><text x="10" y="58" class="k">Alternative: Ramsay 1890, pp. 42, 140, lit on the map</text></a>
+<text x="10" y="71">Ramsay thinks Thymbrium the older name of</text>
+<text x="10" y="84">Hadrianopolis, near Doghan Hisar (Doganhisar),</text>
+<text x="10" y="97">on the direct road to Iconium; the point is</text>
+<text x="10" y="110">GeoNames 316475 Doganhisar, 32 km from the</text>
+<text x="10" y="123">map&#x27;s point by Aksehir, where Hamilton and</text>
+<text x="10" y="136">Chesney look for it. Which is right is not</text>
+<text x="10" y="149">settled.</text>
+<a href="anabasis.html#1.2.10"><text x="10" y="162" class="k">I · The army passed here · 1.2.10</text></a>
+<text x="10" y="175">By the road, the spring said to be Midas&#x27;s,</text>
+<text x="10" y="188">where he caught the satyr by drugging it with</text>
+<text x="10" y="201">wine.</text>
 </g>
 </g>
 <g id="tyriaeum" class="mk on" transform="translate(516.5,391.9)" tabindex="0">
@@ -942,17 +961,26 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">River Dardas</text>
+<g class="alt"><line x1="0" y1="0" x2="-27.4" y2="6.6"/><circle class="adot" cx="-27.4" cy="6.6" r="4"><title>Chesney&#x27;s Daradax is probably the Nahr el-Dhahab, the palace of Belesys standing on its banks, possibly by El Bab or Taidif; the point is GeoNames 174018 Al Bab, 63 km from the map&#x27;s point. Ainsworth (p. 66) takes the Dardas for a canal at Balis instead. Which is right is not settled.</title></circle><text class="alab" x="-176.5" y="10.2">Chesney 1850, vol. II, p. 213</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="109" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="213" rx="2"/>
 <a href="provenance.html#dardas_river"><text x="10" y="15" class="name">River Dardas</text></a>
 <text x="10" y="32" class="dim">Daradax</text>
 <text x="10" y="45" class="dim">river · uncertain, northern Syria</text>
 <text x="10" y="58" class="dim">36.500, 38.200 · reconstructed</text>
-<a href="anabasis.html#1.4.8"><text x="10" y="71" class="k">I · The army passed here · 1.4.8</text></a>
-<text x="10" y="84">Its sources lie beside Belesys&#x27;s palace and</text>
-<text x="10" y="97">great park, which Cyrus cuts down and burns.</text>
+<a href="https://archive.org/details/b30455121_0002"><text x="10" y="71" class="k">Alternative: Chesney 1850, vol. II, p. 213, lit on the map</text></a>
+<text x="10" y="84">Chesney&#x27;s Daradax is probably the Nahr el-</text>
+<text x="10" y="97">Dhahab, the palace of Belesys standing on its</text>
+<text x="10" y="110">banks, possibly by El Bab or Taidif; the point</text>
+<text x="10" y="123">is GeoNames 174018 Al Bab, 63 km from the</text>
+<text x="10" y="136">map&#x27;s point. Ainsworth (p. 66) takes the</text>
+<text x="10" y="149">Dardas for a canal at Balis instead. Which is</text>
+<text x="10" y="162">right is not settled.</text>
+<a href="anabasis.html#1.4.8"><text x="10" y="175" class="k">I · The army passed here · 1.4.8</text></a>
+<text x="10" y="188">Its sources lie beside Belesys&#x27;s palace and</text>
+<text x="10" y="201">great park, which Cyrus cuts down and burns.</text>
 </g>
 </g>
 <g id="thapsacus" class="mk on recon anchor" transform="translate(782.0,513.7)" tabindex="0">
@@ -1266,23 +1294,31 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Sittace</text>
+<g class="alt"><line x1="0" y1="0" x2="-13.6" y2="-13.1"/><circle class="adot" cx="-13.6" cy="-13.1" r="4"><title>Chesney counts twenty parasangs back from Opis along the old bed of the Tigris and puts Sittace about ten miles north-west of Baghdad, near Sherfat el Beidha; the point is from his figures, 43 km from the map&#x27;s point. Which is right is not settled.</title></circle><text class="alab" x="-162.7" y="-9.5">Chesney 1850, vol. II, p. 221</text></g>
 <g class="alt"><line x1="0" y1="0" x2="-5.8" y2="-45.1"/><circle class="adot" cx="-5.8" cy="-45.1" r="4"><title>Pleiades puts Sittace here, 100 km from the point the map uses (rough precision). The map&#x27;s point is reconstructed from the text; which is right is not settled.</title></circle><text class="alab" x="1.2" y="-41.5">Pleiades 897847</text></g>
 <circle class="hit" r="9"/>
-<g class="tip" transform="translate(-262,-14)">
-<rect class="bridge" x="248" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="174" rx="2"/>
+<g class="tip" transform="translate(-262,-59.73732611716014)">
+<rect class="bridge" x="248" y="47.73732611716014" width="26" height="24" fill="transparent"/>
+<rect class="box" x="0" y="0" width="250" height="265" rx="2"/>
 <a href="provenance.html#sittace"><text x="10" y="15" class="name">Sittace</text></a>
 <text x="10" y="32" class="dim">city · uncertain, near the Tigris, Iraq</text>
 <text x="10" y="45" class="dim">33.200, 44.600 · reconstructed</text>
-<a href="https://pleiades.stoa.org/places/897847"><text x="10" y="58" class="k">Alternative: Pleiades 897847, lit on the map</text></a>
-<text x="10" y="71">Pleiades puts Sittace here, 100 km from the</text>
-<text x="10" y="84">point the map uses (rough precision). The</text>
-<text x="10" y="97">map&#x27;s point is reconstructed from the text;</text>
-<text x="10" y="110">which is right is not settled.</text>
-<a href="anabasis.html#2.4.13"><text x="10" y="123" class="k">II · The army passed here · 2.4.13</text></a>
-<text x="10" y="136">Large, populous, fifteen stades from the</text>
-<text x="10" y="149">Tigris; camp in a fine park; the anonymous</text>
-<text x="10" y="162">warning about the bridge.</text>
+<a href="https://archive.org/details/b30455121_0002"><text x="10" y="58" class="k">Alternative: Chesney 1850, vol. II, p. 221, lit on the map</text></a>
+<text x="10" y="71">Chesney counts twenty parasangs back from Opis</text>
+<text x="10" y="84">along the old bed of the Tigris and puts</text>
+<text x="10" y="97">Sittace about ten miles north-west of Baghdad,</text>
+<text x="10" y="110">near Sherfat el Beidha; the point is from his</text>
+<text x="10" y="123">figures, 43 km from the map&#x27;s point. Which is</text>
+<text x="10" y="136">right is not settled.</text>
+<a href="https://pleiades.stoa.org/places/897847"><text x="10" y="149" class="k">Alternative: Pleiades 897847, lit on the map</text></a>
+<text x="10" y="162">Pleiades puts Sittace here, 100 km from the</text>
+<text x="10" y="175">point the map uses (rough precision). The</text>
+<text x="10" y="188">map&#x27;s point is reconstructed from the text;</text>
+<text x="10" y="201">which is right is not settled.</text>
+<a href="anabasis.html#2.4.13"><text x="10" y="214" class="k">II · The army passed here · 2.4.13</text></a>
+<text x="10" y="227">Large, populous, fifteen stades from the</text>
+<text x="10" y="240">Tigris; camp in a fine park; the anonymous</text>
+<text x="10" y="253">warning about the bridge.</text>
 </g>
 </g>
 <g id="physcus_river" class="mk on recon" transform="translate(1020.0,614.2)" tabindex="0">
@@ -2008,18 +2044,28 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <circle class="ring" r="8"/>
 <circle class="dot" r="4"/>
 <text class="lab" x="8" y="3.6">Cerasus</text>
+<g class="alt"><line x1="0" y1="0" x2="37.1" y2="-7.0"/><circle class="adot" cx="37.1" cy="-7.0" r="4"><title>Hamilton puts Cerasus on the Kerasoun Dere Su, since Giresun is too far from Trebizond for three days&#x27; march; he saw no ruins there. Ainsworth (p. 199) and Chesney (vol. II, p. 235) agree. The point is the stream&#x27;s mouth, GeoNames 743241, 79 km from the map&#x27;s point, Giresun, which Arrian (Periplus 16.3-4) supports. Which is right is not settled.</title></circle><text class="alab" x="-46.2" y="-16.0">Hamilton 1842, vol. I, pp. 250-251</text></g>
 <circle class="hit" r="9"/>
 <g class="tip" transform="translate(12,-14)">
 <rect class="bridge" x="-24" y="2" width="26" height="24" fill="transparent"/>
-<rect class="box" x="0" y="0" width="250" height="122" rx="2"/>
+<rect class="box" x="0" y="0" width="250" height="239" rx="2"/>
 <a href="provenance.html#cerasus"><text x="10" y="15" class="name">Cerasus</text></a>
 <text x="10" y="32" class="dim">city · Giresun, Turkiye</text>
 <text x="10" y="45" class="dim">40.913, 38.389 · approximate</text>
-<a href="anabasis.html#5.3.1"><text x="10" y="58" class="k">V · The army passed here · 5.3.1, 5.7.11, 5.7.17</text></a>
-<text x="10" y="71">Colony of Sinope; 10-day stay, the muster</text>
-<text x="10" y="84">counting 8,600 survivors and the division of</text>
-<text x="10" y="97">spoil; later, the stoning there of three</text>
-<text x="10" y="110">envoys from the hill forts.</text>
+<a href="https://archive.org/details/researchesinasia01hami"><text x="10" y="58" class="k">Alternative: Hamilton 1842, vol. I, pp. 250-251, lit on the map</text></a>
+<text x="10" y="71">Hamilton puts Cerasus on the Kerasoun Dere Su,</text>
+<text x="10" y="84">since Giresun is too far from Trebizond for</text>
+<text x="10" y="97">three days&#x27; march; he saw no ruins there.</text>
+<text x="10" y="110">Ainsworth (p. 199) and Chesney (vol. II, p.</text>
+<text x="10" y="123">235) agree. The point is the stream&#x27;s mouth,</text>
+<text x="10" y="136">GeoNames 743241, 79 km from the map&#x27;s point,</text>
+<text x="10" y="149">Giresun, which Arrian (Periplus 16.3-4)</text>
+<text x="10" y="162">supports. Which is right is not settled.</text>
+<a href="anabasis.html#5.3.1"><text x="10" y="175" class="k">V · The army passed here · 5.3.1, 5.7.11, 5.7.17</text></a>
+<text x="10" y="188">Colony of Sinope; 10-day stay, the muster</text>
+<text x="10" y="201">counting 8,600 survivors and the division of</text>
+<text x="10" y="214">spoil; later, the stoning there of three</text>
+<text x="10" y="227">envoys from the hill forts.</text>
 </g>
 </g>
 <g id="mossynoeci" class="mk people enc on" transform="translate(765.5,289.4)" tabindex="0">

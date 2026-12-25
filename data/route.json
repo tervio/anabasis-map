@@ -2,7 +2,7 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-12-24T23:36:37Z",
+  "run": "2026-12-25T05:07:48Z",
   "seconds": 47,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
@@ -82,7 +82,7 @@
   "sources": {
    "rivers": "HydroRIVERS v1.0 (Lehner and Grill 2013), data/raw/hydrorivers_v10_box.geojson.gz, reaches of at least 1 m3/s; HydroSHEDS licence, attribution required",
    "roads": "Itiner-e, static version 2024 (de Soto, Pazout, Brughmans et al. 2025), data/raw/itinere_roads_2024_box.geojson.gz, CC BY 4.0",
-   "reconstructions": "data/reconstructions.json: W. F. Ainsworth, Travels in the Track of the Ten Thousand Greeks (London 1844); J. Rennell, Illustrations (chiefly geographical) of the History of the Expedition of Cyrus (London 1816); I. K. Paradeisopoulos, 'A Chronology Model for Xenophon's Anabasis', GRBS 53 (2013) 645-686; I. K. Paradeisopoulos, 'Route and Parasangs in Xenophon's Anabasis', GRBS 54 (2014) 220-254; G. Grote, A History of Greece, vol. IX (New York 1880, reprinted from the London edition); A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (New York 1853, abridged from the London edition); H. F. B. Lynch, Armenia: Travels and Studies, 2 vols (London 1901); I. L. Bird, Journeys in Persia and Kurdistan, vol. II (London 1891); E. Talbot, Xénophon, Expédition des dix mille, translated with notes, ed. C. Rousset (Paris 1872); K. Koch, Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert (Leipzig: J. C. Hinrichs 1850); W. Strecker, Beiträge zur geographischen Erklärung des Rückzuges der Zehntausend durch das armenische Hochland (Berlin: D. Reimer 1870), pp. 3-17, offprint from Zeitschrift der Gesellschaft für Erdkunde zu Berlin 4 (1869); H. Kiepert, Gegenbemerkungen, in Strecker, Beiträge (Berlin 1870), pp. 17-28; M. P. Briot, Identification of the Mount Thêchês of Xenophon, translated by T. K. Lynch, Journal of the Royal Geographical Society 40 (1870) 463-473 (the name misprinted Rorit); S. G. Brennan and C. J. Tuplin, Theches: an elusive mountain, Anatolian Studies 73 (2023) 129-149, doi:10.1017/S0066154623000054",
+   "reconstructions": "data/reconstructions.json: W. F. Ainsworth, Travels in the Track of the Ten Thousand Greeks (London 1844); J. Rennell, Illustrations (chiefly geographical) of the History of the Expedition of Cyrus (London 1816); I. K. Paradeisopoulos, 'A Chronology Model for Xenophon's Anabasis', GRBS 53 (2013) 645-686; I. K. Paradeisopoulos, 'Route and Parasangs in Xenophon's Anabasis', GRBS 54 (2014) 220-254; G. Grote, A History of Greece, vol. IX (New York 1880, reprinted from the London edition); A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (New York 1853, abridged from the London edition); H. F. B. Lynch, Armenia: Travels and Studies, 2 vols (London 1901); I. L. Bird, Journeys in Persia and Kurdistan, vol. II (London 1891); E. Talbot, Xénophon, Expédition des dix mille, translated with notes, ed. C. Rousset (Paris 1872); K. Koch, Der Zug der Zehntausend nach Xenophons Anabasis, geographisch erläutert (Leipzig: J. C. Hinrichs 1850); W. Strecker, Beiträge zur geographischen Erklärung des Rückzuges der Zehntausend durch das armenische Hochland (Berlin: D. Reimer 1870), pp. 3-17, offprint from Zeitschrift der Gesellschaft für Erdkunde zu Berlin 4 (1869); H. Kiepert, Gegenbemerkungen, in Strecker, Beiträge (Berlin 1870), pp. 17-28; M. P. Briot, Identification of the Mount Thêchês of Xenophon, translated by T. K. Lynch, Journal of the Royal Geographical Society 40 (1870) 463-473 (the name misprinted Rorit); S. G. Brennan and C. J. Tuplin, Theches: an elusive mountain, Anatolian Studies 73 (2023) 129-149, doi:10.1017/S0066154623000054; F. R. Chesney, The Expedition for the Survey of the Rivers Euphrates and Tigris, 2 vols (London 1850); J. M. Kinneir, Journey through Asia Minor, Armenia, and Koordistan, in the Years 1813 and 1814; with Remarks on the Marches of Alexander, and Retreat of the Ten Thousand (London 1818); W. J. Hamilton, Researches in Asia Minor, Pontus, and Armenia, 2 vols (London 1842); H. F. Tozer, Turkish Armenia and Eastern Asia Minor (London 1881); W. M. Ramsay, The Historical Geography of Asia Minor (London 1890)",
    "legs": "data/legs.json (scripts/seed_legs.py): Xenophon's stages, parasangs, clues and the regions passed, cited",
    "stages": "data/places.json, coordinates unchanged",
    "areas": "data/areas.json: the region polygons used as extents"
@@ -139,22 +139,22 @@
    "divided_legs": 6,
    "land_legs_compared": 65,
    "moved_by_roads": 27,
-   "land_legs_with_waypoints": 57,
-   "moved_by_reconstructions": 14,
-   "waypoints_considered": 349,
-   "waypoints_in_a_window": 286,
-   "legs_with_a_waypoint_in_window": 57,
+   "land_legs_with_waypoints": 59,
+   "moved_by_reconstructions": 15,
+   "waypoints_considered": 483,
+   "waypoints_in_a_window": 413,
+   "legs_with_a_waypoint_in_window": 59,
    "parasang_figures": 40,
-   "parasang_figures_flagged": 26,
-   "legs_with_a_flag": 22,
+   "parasang_figures_flagged": 25,
+   "legs_with_a_flag": 21,
    "unroutable": [],
    "endpoints_snapped_km": {
     "perinthus": 0.93,
     "salmydessus": 0.58,
     "selymbria": 0.84
    },
-   "path_km_total": 5252.0,
-   "chord_km_total": 4776.6
+   "path_km_total": 5285.4,
+   "chord_km_total": 4800.8
   },
   "water_check": {
    "rule": "every 100 m along every march path sampled against the mask, the joins to a snapped endpoint excepted; two consecutive samples on water are a crossing and fail the run; a single sample is the corner of a water cell grazed by a diagonal step between two land cells, counted here",
@@ -238,34 +238,34 @@
    ],
    "leg": 5,
    "vertex": 0,
-   "km_along": 280.3,
-   "km_from_previous": 48.2
+   "km_along": 282.9,
+   "km_from_previous": 50.9
   },
   {
    "sequence": 6,
    "id": "ceramon_agora",
    "kind": "point",
    "point": [
-    30.0,
-    38.7
+    29.7519,
+    38.7371
    ],
    "leg": 6,
    "vertex": 0,
-   "km_along": 331.9,
-   "km_from_previous": 51.7
+   "km_along": 333.3,
+   "km_from_previous": 50.4
   },
   {
    "sequence": 7,
    "id": "caystru_pedion",
    "kind": "point",
    "point": [
-    30.6,
-    38.6
+    31.0286,
+    38.5917
    ],
    "leg": 7,
    "vertex": 0,
-   "km_along": 386.9,
-   "km_from_previous": 55.0
+   "km_along": 456.9,
+   "km_from_previous": 123.5
   },
   {
    "sequence": 8,
@@ -277,8 +277,8 @@
    ],
    "leg": 8,
    "vertex": 0,
-   "km_along": 473.2,
-   "km_from_previous": 86.3
+   "km_along": 502.2,
+   "km_from_previous": 45.4
   },
   {
    "sequence": 9,
@@ -290,7 +290,7 @@
    ],
    "leg": 9,
    "vertex": 0,
-   "km_along": 518.3,
+   "km_along": 547.4,
    "km_from_previous": 45.1
   },
   {
@@ -303,7 +303,7 @@
    ],
    "leg": 10,
    "vertex": 0,
-   "km_along": 604.1,
+   "km_along": 633.1,
    "km_from_previous": 85.7
   },
   {
@@ -316,7 +316,7 @@
     33.1681,
     38.044
    ],
-   "km_along": 676.5,
+   "km_along": 705.5,
    "km_from_previous": 72.5
   },
   {
@@ -329,7 +329,7 @@
     34.3246,
     37.9783
    ],
-   "km_along": 789.2,
+   "km_along": 818.2,
    "km_from_previous": 112.6
   },
   {
@@ -342,7 +342,7 @@
    ],
    "leg": 11,
    "vertex": 0,
-   "km_along": 821.7,
+   "km_along": 850.7,
    "km_from_previous": 32.5
   },
   {
@@ -355,7 +355,7 @@
    ],
    "leg": 12,
    "vertex": 0,
-   "km_along": 895.7,
+   "km_along": 924.7,
    "km_from_previous": 74.0
   },
   {
@@ -369,7 +369,7 @@
     37.0983
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 917.3,
+   "km_along": 946.3,
    "km_from_previous": 21.6
   },
   {
@@ -382,7 +382,7 @@
    ],
    "leg": 13,
    "vertex": 0,
-   "km_along": 939.0,
+   "km_along": 968.1,
    "km_from_previous": 21.7
   },
   {
@@ -395,8 +395,8 @@
    ],
    "leg": 14,
    "vertex": 0,
-   "km_along": 979.0,
-   "km_from_previous": 40.0
+   "km_along": 1008.2,
+   "km_from_previous": 40.2
   },
   {
    "sequence": 18,
@@ -408,8 +408,8 @@
    ],
    "leg": 15,
    "vertex": 0,
-   "km_along": 1007.5,
-   "km_from_previous": 28.5
+   "km_along": 1036.5,
+   "km_from_previous": 28.3
   },
   {
    "sequence": 19,
@@ -421,7 +421,7 @@
    ],
    "leg": 16,
    "vertex": 0,
-   "km_along": 1063.1,
+   "km_along": 1092.1,
    "km_from_previous": 55.5
   },
   {
@@ -434,8 +434,8 @@
    ],
    "leg": 17,
    "vertex": 0,
-   "km_along": 1093.9,
-   "km_from_previous": 30.9
+   "km_along": 1122.9,
+   "km_from_previous": 30.8
   },
   {
    "sequence": 21,
@@ -447,7 +447,7 @@
    ],
    "leg": 18,
    "vertex": 0,
-   "km_along": 1093.9,
+   "km_along": 1122.9,
    "km_from_previous": 0.0
   },
   {
@@ -460,7 +460,7 @@
    ],
    "leg": 19,
    "vertex": 0,
-   "km_along": 1101.2,
+   "km_along": 1130.1,
    "km_from_previous": 7.2
   },
   {
@@ -473,7 +473,7 @@
    ],
    "leg": 20,
    "vertex": 0,
-   "km_along": 1218.2,
+   "km_along": 1247.1,
    "km_from_previous": 117.0
   },
   {
@@ -486,8 +486,8 @@
    ],
    "leg": 21,
    "vertex": 0,
-   "km_along": 1322.7,
-   "km_from_previous": 104.5
+   "km_along": 1351.7,
+   "km_from_previous": 104.6
   },
   {
    "sequence": 25,
@@ -499,7 +499,7 @@
    ],
    "leg": 22,
    "vertex": 0,
-   "km_along": 1429.2,
+   "km_along": 1458.2,
    "km_from_previous": 106.5
   },
   {
@@ -512,7 +512,7 @@
    ],
    "leg": 23,
    "vertex": 0,
-   "km_along": 1429.2,
+   "km_along": 1458.2,
    "km_from_previous": 0.0
   },
   {
@@ -526,7 +526,7 @@
     35.8229
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 1532.9,
+   "km_along": 1561.9,
    "km_from_previous": 103.6
   },
   {
@@ -539,7 +539,7 @@
    ],
    "leg": 24,
    "vertex": 0,
-   "km_along": 1636.6,
+   "km_along": 1665.6,
    "km_from_previous": 103.7
   },
   {
@@ -552,7 +552,7 @@
     40.6261,
     34.8015
    ],
-   "km_along": 1689.2,
+   "km_along": 1718.3,
    "km_from_previous": 52.6
   },
   {
@@ -565,7 +565,7 @@
    ],
    "leg": 25,
    "vertex": 0,
-   "km_along": 1742.1,
+   "km_along": 1771.1,
    "km_from_previous": 52.9
   },
   {
@@ -578,7 +578,7 @@
    ],
    "leg": 26,
    "vertex": 0,
-   "km_along": 1742.1,
+   "km_along": 1771.1,
    "km_from_previous": 0.0
   },
   {
@@ -591,7 +591,7 @@
    ],
    "leg": 27,
    "vertex": 0,
-   "km_along": 2017.9,
+   "km_along": 2047.0,
    "km_from_previous": 275.8
   },
   {
@@ -604,7 +604,7 @@
     44.1182,
     33.1295
    ],
-   "km_along": 2098.2,
+   "km_along": 2127.2,
    "km_from_previous": 80.2
   },
   {
@@ -617,7 +617,7 @@
    ],
    "leg": 28,
    "vertex": 0,
-   "km_along": 2117.1,
+   "km_along": 2146.1,
    "km_from_previous": 18.9
   },
   {
@@ -630,7 +630,7 @@
    ],
    "leg": 29,
    "vertex": 0,
-   "km_along": 2134.7,
+   "km_along": 2163.7,
    "km_from_previous": 17.6
   },
   {
@@ -643,7 +643,7 @@
    ],
    "leg": 30,
    "vertex": 0,
-   "km_along": 2164.3,
+   "km_along": 2193.3,
    "km_from_previous": 29.6
   },
   {
@@ -656,7 +656,7 @@
    ],
    "leg": 31,
    "vertex": 0,
-   "km_along": 2178.5,
+   "km_along": 2207.5,
    "km_from_previous": 14.2
   },
   {
@@ -669,7 +669,7 @@
    ],
    "leg": 32,
    "vertex": 0,
-   "km_along": 2202.9,
+   "km_along": 2232.0,
    "km_from_previous": 24.4
   },
   {
@@ -682,7 +682,7 @@
    ],
    "leg": 33,
    "vertex": 0,
-   "km_along": 2282.5,
+   "km_along": 2311.6,
    "km_from_previous": 79.6
   },
   {
@@ -695,7 +695,7 @@
    ],
    "leg": 34,
    "vertex": 0,
-   "km_along": 2309.8,
+   "km_along": 2338.8,
    "km_from_previous": 27.2
   },
   {
@@ -709,7 +709,7 @@
     34.2657
    ],
    "note": "the line leaves the extent and comes back: the marker is at the middle of the length inside it",
-   "km_along": 2384.5,
+   "km_along": 2413.5,
    "km_from_previous": 74.7
   },
   {
@@ -722,7 +722,7 @@
    ],
    "leg": 35,
    "vertex": 0,
-   "km_along": 2485.1,
+   "km_along": 2514.2,
    "km_from_previous": 100.6
   },
   {
@@ -735,7 +735,7 @@
    ],
    "leg": 36,
    "vertex": 0,
-   "km_along": 2527.7,
+   "km_along": 2556.7,
    "km_from_previous": 42.6
   },
   {
@@ -748,7 +748,7 @@
    ],
    "leg": 37,
    "vertex": 0,
-   "km_along": 2614.3,
+   "km_along": 2643.4,
    "km_from_previous": 86.6
   },
   {
@@ -761,7 +761,7 @@
    ],
    "leg": 38,
    "vertex": 0,
-   "km_along": 2626.7,
+   "km_along": 2655.7,
    "km_from_previous": 12.3
   },
   {
@@ -774,7 +774,7 @@
    ],
    "leg": 39,
    "vertex": 0,
-   "km_along": 2660.0,
+   "km_along": 2689.1,
    "km_from_previous": 33.4
   },
   {
@@ -784,11 +784,11 @@
    "leg": 39,
    "vertex": 16,
    "point": [
-    42.3466,
-    37.3395
+    42.217,
+    37.3322
    ],
-   "km_along": 2793.2,
-   "km_from_previous": 133.2
+   "km_along": 2831.4,
+   "km_from_previous": 142.4
   },
   {
    "sequence": 48,
@@ -800,8 +800,8 @@
    ],
    "leg": 40,
    "vertex": 0,
-   "km_along": 2862.8,
-   "km_from_previous": 69.6
+   "km_along": 2896.1,
+   "km_from_previous": 64.7
   },
   {
    "sequence": 49,
@@ -814,7 +814,7 @@
     38.2484
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 2920.6,
+   "km_along": 2953.9,
    "km_from_previous": 57.7
   },
   {
@@ -827,7 +827,7 @@
    ],
    "leg": 41,
    "vertex": 0,
-   "km_along": 2978.4,
+   "km_along": 3011.7,
    "km_from_previous": 57.8
   },
   {
@@ -840,7 +840,7 @@
    ],
    "leg": 42,
    "vertex": 0,
-   "km_along": 3037.4,
+   "km_along": 3070.7,
    "km_from_previous": 59.1
   },
   {
@@ -853,7 +853,7 @@
    ],
    "leg": 43,
    "vertex": 0,
-   "km_along": 3104.4,
+   "km_along": 3137.7,
    "km_from_previous": 67.0
   },
   {
@@ -866,7 +866,7 @@
    ],
    "leg": 44,
    "vertex": 0,
-   "km_along": 3135.1,
+   "km_along": 3168.4,
    "km_from_previous": 30.6
   },
   {
@@ -879,7 +879,7 @@
    ],
    "leg": 45,
    "vertex": 0,
-   "km_along": 3162.1,
+   "km_along": 3195.4,
    "km_from_previous": 27.1
   },
   {
@@ -892,7 +892,7 @@
     41.4912,
     40.0073
    ],
-   "km_along": 3173.4,
+   "km_along": 3206.7,
    "km_from_previous": 11.2
   },
   {
@@ -905,7 +905,7 @@
     41.1716,
     40.3937
    ],
-   "km_along": 3225.9,
+   "km_along": 3259.2,
    "km_from_previous": 52.5
   },
   {
@@ -918,7 +918,7 @@
     40.8485,
     40.3273
    ],
-   "km_along": 3255.4,
+   "km_along": 3288.7,
    "km_from_previous": 29.5
   },
   {
@@ -931,7 +931,7 @@
    ],
    "leg": 46,
    "vertex": 0,
-   "km_along": 3269.0,
+   "km_along": 3302.3,
    "km_from_previous": 13.5
   },
   {
@@ -944,7 +944,7 @@
     40.3368,
     40.1835
    ],
-   "km_along": 3332.1,
+   "km_along": 3365.4,
    "km_from_previous": 63.2
   },
   {
@@ -957,7 +957,7 @@
    ],
    "leg": 47,
    "vertex": 0,
-   "km_along": 3346.1,
+   "km_along": 3379.4,
    "km_from_previous": 14.0
   },
   {
@@ -970,7 +970,7 @@
    ],
    "leg": 48,
    "vertex": 0,
-   "km_along": 3386.2,
+   "km_along": 3419.5,
    "km_from_previous": 40.1
   },
   {
@@ -983,7 +983,7 @@
     40.0477,
     40.7714
    ],
-   "km_along": 3406.9,
+   "km_along": 3440.2,
    "km_from_previous": 20.7
   },
   {
@@ -996,7 +996,7 @@
     39.9395,
     40.9305
    ],
-   "km_along": 3427.9,
+   "km_along": 3461.2,
    "km_from_previous": 21.0
   },
   {
@@ -1009,8 +1009,8 @@
    ],
    "leg": 49,
    "vertex": 0,
-   "km_along": 3449.0,
-   "km_from_previous": 21.1
+   "km_along": 3482.4,
+   "km_from_previous": 21.2
   },
   {
    "sequence": 65,
@@ -1023,7 +1023,7 @@
     41.0015
    ],
    "note": "a sortie from the stage before and back: the marker is the point of the line nearest the label",
-   "km_along": 3449.0,
+   "km_along": 3482.4,
    "km_from_previous": 0.0
   },
   {
@@ -1036,7 +1036,7 @@
    ],
    "leg": 50,
    "vertex": 0,
-   "km_along": 3572.3,
+   "km_along": 3605.7,
    "km_from_previous": 123.3
   },
   {
@@ -1049,7 +1049,7 @@
     38.1662,
     40.943
    ],
-   "km_along": 3592.4,
+   "km_along": 3625.8,
    "km_from_previous": 20.1
   },
   {
@@ -1057,12 +1057,12 @@
    "id": "tibareni",
    "kind": "region",
    "leg": 50,
-   "vertex": 37,
+   "vertex": 38,
    "point": [
-    37.9167,
-    40.9842
+    37.9169,
+    40.9848
    ],
-   "km_along": 3614.6,
+   "km_along": 3648.0,
    "km_from_previous": 22.2
   },
   {
@@ -1075,7 +1075,7 @@
    ],
    "leg": 51,
    "vertex": 0,
-   "km_along": 3618.1,
+   "km_along": 3651.5,
    "km_from_previous": 3.5
   },
   {
@@ -1088,7 +1088,7 @@
    ],
    "leg": 52,
    "vertex": 0,
-   "km_along": 3901.3,
+   "km_along": 3934.7,
    "km_from_previous": 283.2
   },
   {
@@ -1101,7 +1101,7 @@
    ],
    "leg": 53,
    "vertex": 0,
-   "km_along": 3922.2,
+   "km_along": 3955.6,
    "km_from_previous": 20.9
   },
   {
@@ -1114,7 +1114,7 @@
    ],
    "leg": 54,
    "vertex": 0,
-   "km_along": 4275.5,
+   "km_along": 4308.9,
    "km_from_previous": 353.3
   },
   {
@@ -1127,7 +1127,7 @@
    ],
    "leg": 55,
    "vertex": 0,
-   "km_along": 4276.1,
+   "km_along": 4309.5,
    "km_from_previous": 0.6
   },
   {
@@ -1141,7 +1141,7 @@
     40.8854
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 4347.2,
+   "km_along": 4380.6,
    "km_from_previous": 71.1
   },
   {
@@ -1154,7 +1154,7 @@
    ],
    "leg": 56,
    "vertex": 0,
-   "km_along": 4418.3,
+   "km_along": 4451.7,
    "km_from_previous": 71.1
   },
   {
@@ -1167,7 +1167,7 @@
    ],
    "leg": 57,
    "vertex": 0,
-   "km_along": 4525.6,
+   "km_along": 4559.0,
    "km_from_previous": 107.3
   },
   {
@@ -1180,7 +1180,7 @@
    ],
    "leg": 58,
    "vertex": 0,
-   "km_along": 4529.4,
+   "km_along": 4562.8,
    "km_from_previous": 3.8
   },
   {
@@ -1193,7 +1193,7 @@
    ],
    "leg": 59,
    "vertex": 0,
-   "km_along": 4590.9,
+   "km_along": 4624.3,
    "km_from_previous": 61.5
   },
   {
@@ -1206,7 +1206,7 @@
    ],
    "leg": 60,
    "vertex": 0,
-   "km_along": 4644.7,
+   "km_along": 4678.1,
    "km_from_previous": 53.8
   },
   {
@@ -1219,7 +1219,7 @@
     28.0896,
     41.4828
    ],
-   "km_along": 4703.8,
+   "km_along": 4737.2,
    "km_from_previous": 59.1
   },
   {
@@ -1233,7 +1233,7 @@
     41.5205
    ],
    "note": "the extent is unknown; the marker is placed midway along the line between the neighbouring markers",
-   "km_along": 4708.0,
+   "km_along": 4741.4,
    "km_from_previous": 4.2
   },
   {
@@ -1246,7 +1246,7 @@
     28.0972,
     41.5574
    ],
-   "km_along": 4712.2,
+   "km_along": 4745.6,
    "km_from_previous": 4.2
   },
   {
@@ -1259,7 +1259,7 @@
    ],
    "leg": 61,
    "vertex": 0,
-   "km_along": 4720.8,
+   "km_along": 4754.3,
    "km_from_previous": 8.6
   },
   {
@@ -1272,7 +1272,7 @@
    ],
    "leg": 62,
    "vertex": 0,
-   "km_along": 4785.9,
+   "km_along": 4819.3,
    "km_from_previous": 65.1
   },
   {
@@ -1285,7 +1285,7 @@
    ],
    "leg": 63,
    "vertex": 0,
-   "km_along": 4945.2,
+   "km_along": 4978.7,
    "km_from_previous": 159.4
   },
   {
@@ -1298,7 +1298,7 @@
    ],
    "leg": 64,
    "vertex": 0,
-   "km_along": 4992.5,
+   "km_along": 5025.9,
    "km_from_previous": 47.3
   },
   {
@@ -1311,7 +1311,7 @@
     26.6169,
     39.8719
    ],
-   "km_along": 5021.8,
+   "km_along": 5055.2,
    "km_from_previous": 29.3
   },
   {
@@ -1324,7 +1324,7 @@
    ],
    "leg": 65,
    "vertex": 0,
-   "km_along": 5053.0,
+   "km_along": 5086.4,
    "km_from_previous": 31.2
   },
   {
@@ -1337,7 +1337,7 @@
    ],
    "leg": 66,
    "vertex": 0,
-   "km_along": 5071.1,
+   "km_along": 5104.5,
    "km_from_previous": 18.1
   },
   {
@@ -1350,7 +1350,7 @@
    ],
    "leg": 67,
    "vertex": 0,
-   "km_along": 5087.9,
+   "km_along": 5121.3,
    "km_from_previous": 16.8
   },
   {
@@ -1363,7 +1363,7 @@
    ],
    "leg": 68,
    "vertex": 0,
-   "km_along": 5095.9,
+   "km_along": 5129.3,
    "km_from_previous": 8.0
   },
   {
@@ -1376,7 +1376,7 @@
    ],
    "leg": 69,
    "vertex": 0,
-   "km_along": 5127.1,
+   "km_along": 5160.5,
    "km_from_previous": 31.2
   },
   {
@@ -1389,7 +1389,7 @@
    ],
    "leg": 70,
    "vertex": 0,
-   "km_along": 5157.7,
+   "km_along": 5191.2,
    "km_from_previous": 30.6
   },
   {
@@ -1402,7 +1402,7 @@
    ],
    "leg": 71,
    "vertex": 0,
-   "km_along": 5169.0,
+   "km_along": 5202.4,
    "km_from_previous": 11.3
   },
   {
@@ -1415,7 +1415,7 @@
    ],
    "leg": 72,
    "vertex": 0,
-   "km_along": 5186.8,
+   "km_along": 5220.2,
    "km_from_previous": 17.8
   },
   {
@@ -1428,7 +1428,7 @@
    ],
    "leg": 73,
    "vertex": 0,
-   "km_along": 5204.1,
+   "km_along": 5237.5,
    "km_from_previous": 17.2
   },
   {
@@ -1441,7 +1441,7 @@
    ],
    "leg": 74,
    "vertex": 0,
-   "km_along": 5223.5,
+   "km_along": 5256.9,
    "km_from_previous": 19.5
   },
   {
@@ -1454,7 +1454,7 @@
    ],
    "leg": 74,
    "vertex": 6,
-   "km_along": 5252.3,
+   "km_along": 5285.8,
    "km_from_previous": 28.8
   }
  ],
@@ -1772,18 +1772,38 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.0,
       "km_from_our_point": 1.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "Colossae",
+      "identification": "near Chonos",
+      "stage": "colossae",
+      "page": "II 205",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Colossae",
+      "identification": "the ruins by Chonos",
+      "stage": "colossae",
+      "page": "I 510-511",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 7,
     "path_km": 42.8,
     "detour": 1.06,
-    "hours": 7.8,
+    "hours": 7.7,
     "road_share": 0.75,
     "reconstruction_share": 0.27,
     "runs": {
      "no_roads": {
       "path_km": 40.5,
-      "hours": 8.8,
+      "hours": 8.6,
       "moved_max_km": 5.17,
       "moved_mean_km": 3.29,
       "moved": true
@@ -1965,18 +1985,58 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.1,
       "km_from_our_point": 0.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Colossae",
+      "identification": "near Chonos",
+      "stage": "colossae",
+      "page": "II 205",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
+     },
+     {
+      "source": "chesney1850",
+      "what": "Celaenae",
+      "identification": "near the present town of Dineir",
+      "stage": "celaenae",
+      "page": "II 205",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Colossae",
+      "identification": "the ruins by Chonos",
+      "stage": "colossae",
+      "page": "I 510-511",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Celaenae",
+      "identification": "Deenair",
+      "stage": "celaenae",
+      "page": "I 499-500",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
      }
     ],
-    "reconstruction_waypoints_used": 4,
+    "reconstruction_waypoints_used": 8,
     "path_km": 89.9,
     "detour": 1.06,
-    "hours": 14.1,
+    "hours": 13.9,
     "road_share": 1.0,
     "reconstruction_share": 0.07,
     "runs": {
      "no_roads": {
       "path_km": 87.7,
-      "hours": 17.6,
+      "hours": 17.4,
       "moved_max_km": 15.13,
       "moved_mean_km": 6.97,
       "moved": true
@@ -2047,40 +2107,32 @@
      38.0896
     ],
     [
-     30.0688,
-     38.1313
-    ],
-    [
-     30.0396,
-     38.1354
-    ],
-    [
-     30.0063,
+     30.0854,
      38.1521
     ],
     [
-     29.9479,
-     38.1604
+     30.0479,
+     38.1979
     ],
     [
-     29.9146,
-     38.1771
+     29.9521,
+     38.2479
     ],
     [
-     29.8771,
-     38.1896
+     29.9021,
+     38.2979
     ],
     [
-     29.8563,
-     38.1896
+     29.8604,
+     38.3188
     ],
     [
-     29.8313,
-     38.2021
+     29.8396,
+     38.3229
     ],
     [
-     29.7729,
-     38.2396
+     29.7896,
+     38.3229
     ],
     [
      29.74,
@@ -2139,34 +2191,84 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.1,
       "km_from_our_point": 0.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Celaenae",
+      "identification": "near the present town of Dineir",
+      "stage": "celaenae",
+      "page": "II 205",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Peltae",
+      "identification": "a little way westward of Ishekli, or Eumenia",
+      "stage": "peltae",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.7,
+      "km_from_our_point": 9.7
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Celaenae",
+      "identification": "Deenair",
+      "stage": "celaenae",
+      "page": "I 499-500",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Peltae",
+      "identification": "very near Ishekli",
+      "stage": "peltae",
+      "page": "II 203",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.7,
+      "km_from_our_point": 9.7
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Peltae",
+      "identification": "between Kara Agatchlar (pronounced Karayashilar) and Yaka Keui",
+      "stage": "peltae",
+      "page": "41, 136",
+      "in_window": true,
+      "km_from_nearest_endpoint": 8.9,
+      "km_from_our_point": 8.9
      }
     ],
-    "reconstruction_waypoints_used": 4,
-    "path_km": 48.2,
-    "detour": 1.06,
-    "hours": 8.1,
-    "road_share": 0.92,
-    "reconstruction_share": 0.07,
+    "reconstruction_waypoints_used": 9,
+    "path_km": 50.9,
+    "detour": 1.12,
+    "hours": 7.7,
+    "road_share": 0.94,
+    "reconstruction_share": 0.23,
     "runs": {
      "no_roads": {
       "path_km": 45.7,
-      "hours": 8.9,
-      "moved_max_km": 4.72,
-      "moved_mean_km": 2.13,
+      "hours": 8.8,
+      "moved_max_km": 7.64,
+      "moved_mean_km": 4.13,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 48.0,
       "hours": 8.2,
-      "moved_max_km": 1.57,
-      "moved_mean_km": 0.14,
+      "moved_max_km": 11.96,
+      "moved_mean_km": 5.99,
       "moved": true
      },
      "neither": {
       "path_km": 45.7,
       "hours": 9.0,
-      "moved_max_km": 4.72,
-      "moved_mean_km": 2.13,
+      "moved_max_km": 7.64,
+      "moved_mean_km": 4.13,
       "moved": true
      }
     },
@@ -2179,26 +2281,26 @@
        4,
        5
       ],
-      "span_km": 48.3,
+      "span_km": 50.9,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 4.83,
+      "km_per_parasang": 5.09,
       "parasang_flag": false,
-      "km_per_stathmos": 24.2
+      "km_per_stathmos": 25.4
      }
     ],
     "span": [
      4,
      5
     ],
-    "span_km": 48.3,
-    "km_per_parasang": 4.83,
+    "span_km": 50.9,
+    "km_per_parasang": 5.09,
     "parasang_flag": false,
-    "km_per_stathmos": 24.2
+    "km_per_stathmos": 25.4
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Peltae is reconstructed (low confidence)",
@@ -2218,37 +2320,41 @@
      38.3
     ],
     [
+     29.7521,
+     38.3354
+    ],
+    [
+     29.6937,
+     38.4562
+    ],
+    [
+     29.6937,
+     38.4688
+    ],
+    [
+     29.6979,
+     38.5021
+    ],
+    [
+     29.7312,
+     38.5729
+    ],
+    [
      29.7562,
-     38.3146
+     38.6729
     ],
     [
-     29.8313,
-     38.3521
-    ],
-    [
-     29.8854,
-     38.4229
-    ],
-    [
-     29.8938,
-     38.4438
-    ],
-    [
-     29.8938,
-     38.4771
-    ],
-    [
-     30.0,
-     38.7
+     29.7519,
+     38.7371
     ]
    ],
    "diagnostics": {
-    "chord_km": 49.9,
+    "chord_km": 48.6,
     "stathmoi": 2,
     "parasangs": 12,
     "window_cells": [
-     229,
-     226
+     170,
+     235
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
@@ -2272,36 +2378,96 @@
       "stage": "ceramon_agora",
       "page": "22-28",
       "in_window": false,
-      "km_from_nearest_endpoint": 79.9,
+      "km_from_nearest_endpoint": 78.3,
       "km_from_our_point": 79.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "Peltae",
+      "identification": "a little way westward of Ishekli, or Eumenia",
+      "stage": "peltae",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.7,
+      "km_from_our_point": 9.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Ceramon Agora",
+      "identification": "a little east of Ushak",
+      "stage": "ceramon_agora",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 30.9,
+      "km_from_our_point": 51.7
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Peltae",
+      "identification": "very near Ishekli",
+      "stage": "peltae",
+      "page": "II 203",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.7,
+      "km_from_our_point": 9.7
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the Ceramon Agora",
+      "identification": "two miles north-east of Ushak",
+      "stage": "ceramon_agora",
+      "page": "II 203-204",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.8,
+      "km_from_our_point": 48.9
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Peltae",
+      "identification": "between Kara Agatchlar (pronounced Karayashilar) and Yaka Keui",
+      "stage": "peltae",
+      "page": "41, 136",
+      "in_window": true,
+      "km_from_nearest_endpoint": 8.9,
+      "km_from_our_point": 8.9
+     },
+     {
+      "source": "ramsay1890",
+      "what": "the Ceramon Agora",
+      "identification": "Islam Keui",
+      "stage": "ceramon_agora",
+      "page": "41-42, 138",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 21.9
      }
     ],
-    "reconstruction_waypoints_used": 1,
-    "path_km": 51.7,
+    "reconstruction_waypoints_used": 7,
+    "path_km": 50.4,
     "detour": 1.04,
-    "hours": 10.3,
-    "road_share": 0.38,
-    "reconstruction_share": 0.0,
+    "hours": 8.4,
+    "road_share": 0.82,
+    "reconstruction_share": 0.08,
     "runs": {
      "no_roads": {
-      "path_km": 50.2,
-      "hours": 10.6,
-      "moved_max_km": 4.1,
-      "moved_mean_km": 1.86,
+      "path_km": 49.3,
+      "hours": 9.8,
+      "moved_max_km": 2.19,
+      "moved_mean_km": 1.25,
       "moved": true
      },
      "no_reconstructions": {
-      "path_km": 51.7,
-      "hours": 10.3,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
+      "path_km": 50.4,
+      "hours": 8.5,
+      "moved_max_km": 0.46,
+      "moved_mean_km": 0.03,
       "moved": false
      },
      "neither": {
-      "path_km": 50.2,
-      "hours": 10.6,
-      "moved_max_km": 4.1,
-      "moved_mean_km": 1.86,
+      "path_km": 49.3,
+      "hours": 10.0,
+      "moved_max_km": 2.19,
+      "moved_mean_km": 1.19,
       "moved": true
      }
     },
@@ -2314,26 +2480,26 @@
        5,
        6
       ],
-      "span_km": 51.6,
+      "span_km": 50.4,
       "stathmoi": 2,
       "parasangs": 12,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 4.3,
+      "km_per_parasang": 4.2,
       "parasang_flag": true,
-      "km_per_stathmos": 25.8
+      "km_per_stathmos": 25.2
      }
     ],
     "span": [
      5,
      6
     ],
-    "span_km": 51.6,
-    "km_per_parasang": 4.3,
+    "span_km": 50.4,
+    "km_per_parasang": 4.2,
     "parasang_flag": true,
-    "km_per_stathmos": 25.8
+    "km_per_stathmos": 25.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Peltae and Ceramon Agora is reconstructed (low confidence)",
@@ -2349,73 +2515,121 @@
    "through": [],
    "points": [
     [
-     30.0,
-     38.7
+     29.7519,
+     38.7371
     ],
     [
-     30.0271,
-     38.6979
+     29.7563,
+     38.7354
     ],
     [
-     30.0563,
-     38.6854
+     29.7896,
+     38.7521
     ],
     [
-     30.1021,
-     38.6854
+     29.8354,
+     38.7896
+    ],
+    [
+     29.8813,
+     38.8146
+    ],
+    [
+     30.0021,
+     38.8146
+    ],
+    [
+     30.0729,
+     38.7854
+    ],
+    [
+     30.0938,
+     38.7854
     ],
     [
      30.1396,
-     38.6687
+     38.7646
     ],
     [
-     30.1646,
-     38.6646
+     30.1604,
+     38.7646
     ],
     [
-     30.2063,
-     38.6437
+     30.1771,
+     38.7563
     ],
     [
-     30.2313,
-     38.6396
+     30.2771,
+     38.7563
     ],
     [
-     30.4146,
-     38.6396
+     30.3313,
+     38.7771
     ],
     [
-     30.4354,
-     38.6354
+     30.3646,
+     38.7771
     ],
     [
-     30.4604,
-     38.6229
+     30.3896,
+     38.7896
     ],
     [
-     30.5063,
-     38.6187
+     30.4396,
+     38.7896
     ],
     [
-     30.5521,
+     30.4688,
+     38.7771
+    ],
+    [
+     30.4979,
+     38.7771
+    ],
+    [
+     30.5479,
+     38.7521
+    ],
+    [
+     30.5938,
+     38.7104
+    ],
+    [
+     30.6271,
+     38.6896
+    ],
+    [
+     30.7021,
+     38.6896
+    ],
+    [
+     30.7812,
+     38.6521
+    ],
+    [
+     30.7937,
+     38.6521
+    ],
+    [
+     30.8688,
+     38.6146
+    ],
+    [
+     30.9187,
      38.5979
     ],
     [
-     30.5646,
-     38.6021
-    ],
-    [
-     30.6,
-     38.6
+     31.0286,
+     38.5917
     ]
    ],
    "diagnostics": {
-    "chord_km": 53.3,
+    "chord_km": 112.0,
     "stathmoi": 3,
     "parasangs": 30,
     "window_cells": [
-     310,
-     154
+     553,
+     165
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
@@ -2429,7 +2643,7 @@
       "stage": "caystru_pedion",
       "page": "27",
       "in_window": true,
-      "km_from_nearest_endpoint": 32.0,
+      "km_from_nearest_endpoint": 38.5,
       "km_from_our_point": 32.0
      },
      {
@@ -2439,7 +2653,7 @@
       "stage": "ceramon_agora",
       "page": "22-28",
       "in_window": false,
-      "km_from_nearest_endpoint": 79.9,
+      "km_from_nearest_endpoint": 78.3,
       "km_from_our_point": 79.9
      },
      {
@@ -2449,72 +2663,132 @@
       "stage": null,
       "page": "19",
       "in_window": true,
-      "km_from_nearest_endpoint": 18.1,
+      "km_from_nearest_endpoint": 45.9,
       "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Ceramon Agora",
+      "identification": "a little east of Ushak",
+      "stage": "ceramon_agora",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 30.9,
+      "km_from_our_point": 51.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the plain of Caystrus",
+      "identification": "about Chai Keui, near Eber Gol",
+      "stage": "caystru_pedion",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 37.3
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the Ceramon Agora",
+      "identification": "two miles north-east of Ushak",
+      "stage": "ceramon_agora",
+      "page": "II 203-204",
+      "in_window": true,
+      "km_from_nearest_endpoint": 27.8,
+      "km_from_our_point": 48.9
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the plain of Caystrus",
+      "identification": "close to Chai Kieui, near the Eber lake",
+      "stage": "caystru_pedion",
+      "page": "II 202-203",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 37.3
+     },
+     {
+      "source": "ramsay1890",
+      "what": "the Ceramon Agora",
+      "identification": "Islam Keui",
+      "stage": "ceramon_agora",
+      "page": "41-42, 138",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 21.9
+     },
+     {
+      "source": "ramsay1890",
+      "what": "the plain of Caystrus",
+      "identification": "the plain between Tchai, Sakli and Bolowodun",
+      "stage": "caystru_pedion",
+      "page": "140, 435",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.7,
+      "km_from_our_point": 43.6
      }
     ],
-    "reconstruction_waypoints_used": 2,
-    "path_km": 55.0,
-    "detour": 1.03,
-    "hours": 11.4,
-    "road_share": 0.11,
-    "reconstruction_share": 0.0,
+    "reconstruction_waypoints_used": 8,
+    "path_km": 123.5,
+    "detour": 1.1,
+    "hours": 20.2,
+    "road_share": 0.95,
+    "reconstruction_share": 0.1,
     "runs": {
      "no_roads": {
-      "path_km": 55.2,
-      "hours": 11.5,
-      "moved_max_km": 2.78,
-      "moved_mean_km": 0.85,
+      "path_km": 118.8,
+      "hours": 23.2,
+      "moved_max_km": 6.47,
+      "moved_mean_km": 2.8,
       "moved": true
      },
      "no_reconstructions": {
-      "path_km": 55.0,
-      "hours": 11.4,
+      "path_km": 123.5,
+      "hours": 20.7,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "neither": {
-      "path_km": 55.2,
-      "hours": 11.5,
-      "moved_max_km": 2.78,
-      "moved_mean_km": 0.85,
+      "path_km": 116.4,
+      "hours": 23.7,
+      "moved_max_km": 8.35,
+      "moved_mean_km": 3.36,
       "moved": true
      }
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
        6,
        7
       ],
-      "span_km": 55.0,
+      "span_km": 123.6,
       "stathmoi": 3,
       "parasangs": 30,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 1.83,
+      "km_per_parasang": 4.12,
       "parasang_flag": true,
-      "km_per_stathmos": 18.3
+      "km_per_stathmos": 41.2
      }
     ],
     "span": [
      6,
      7
     ],
-    "span_km": 55.0,
-    "km_per_parasang": 1.83,
+    "span_km": 123.6,
+    "km_per_parasang": 4.12,
     "parasang_flag": true,
-    "km_per_stathmos": 18.3
+    "km_per_stathmos": 41.2
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence); 1.83 km a parasang over stages 6-7 disagrees with the text's 30 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence); 1.83 km a parasang over stages 6-7 disagrees with the text's 30 parasangs."
+   "why_uncertain": "the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence)",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Ceramon Agora and Plain of the Cayster is reconstructed (low confidence)."
   },
   {
    "n": 7,
@@ -2526,68 +2800,24 @@
    "through": [],
    "points": [
     [
-     30.6,
-     38.6
+     31.0286,
+     38.5917
     ],
     [
-     30.6354,
-     38.6063
-    ],
-    [
-     30.7229,
-     38.6563
-    ],
-    [
-     30.7521,
-     38.6563
-    ],
-    [
-     30.7771,
-     38.6438
-    ],
-    [
-     30.8188,
-     38.6396
-    ],
-    [
-     30.8687,
-     38.6146
-    ],
-    [
-     30.9187,
-     38.5979
-    ],
-    [
-     30.9396,
+     31.0729,
      38.5938
     ],
     [
-     31.0604,
-     38.5938
+     31.1146,
+     38.5854
     ],
     [
-     31.0979,
-     38.5813
-    ],
-    [
-     31.1187,
-     38.5813
-    ],
-    [
-     31.1438,
-     38.5688
-    ],
-    [
-     31.1562,
-     38.5688
-    ],
-    [
-     31.2146,
-     38.5396
+     31.2021,
+     38.5479
     ],
     [
      31.2563,
-     38.5063
+     38.5062
     ],
     [
      31.42,
@@ -2595,12 +2825,12 @@
     ]
    ],
    "diagnostics": {
-    "chord_km": 76.6,
+    "chord_km": 43.4,
     "stathmoi": 2,
     "parasangs": 10,
     "window_cells": [
-     363,
-     190
+     260,
+     188
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
@@ -2614,7 +2844,7 @@
       "stage": "caystru_pedion",
       "page": "27",
       "in_window": true,
-      "km_from_nearest_endpoint": 32.0,
+      "km_from_nearest_endpoint": 38.5,
       "km_from_our_point": 32.0
      },
      {
@@ -2624,7 +2854,7 @@
       "stage": "thymbrium",
       "page": "29",
       "in_window": true,
-      "km_from_nearest_endpoint": 26.2,
+      "km_from_nearest_endpoint": 18.6,
       "km_from_our_point": 26.2
      },
      {
@@ -2636,70 +2866,140 @@
       "in_window": true,
       "km_from_nearest_endpoint": 12.3,
       "km_from_our_point": 12.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "the plain of Caystrus",
+      "identification": "about Chai Keui, near Eber Gol",
+      "stage": "caystru_pedion",
+      "page": "II 206",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 37.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Thymbrium",
+      "identification": "at, or a little south-eastward of, Ak-Shehr",
+      "stage": "thymbrium",
+      "page": "II 208",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.9,
+      "km_from_our_point": 0.9
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the plain of Caystrus",
+      "identification": "close to Chai Kieui, near the Eber lake",
+      "stage": "caystru_pedion",
+      "page": "II 202-203",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 37.3
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the fountain of Midas",
+      "identification": "Olou Bounar Debrent",
+      "stage": null,
+      "page": "II 184, 202",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Thymbrium",
+      "identification": "between the fountain of Midas and Ak Sheher",
+      "stage": "thymbrium",
+      "page": "II 201-202",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.6,
+      "km_from_our_point": 6.6
+     },
+     {
+      "source": "ramsay1890",
+      "what": "the plain of Caystrus",
+      "identification": "the plain between Tchai, Sakli and Bolowodun",
+      "stage": "caystru_pedion",
+      "page": "140, 435",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.7,
+      "km_from_our_point": 43.6
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Thymbrium",
+      "identification": "Hadrianopolis, near Doghan Hissar",
+      "stage": "thymbrium",
+      "page": "42, 140, 399",
+      "in_window": true,
+      "km_from_nearest_endpoint": 31.9,
+      "km_from_our_point": 31.9
      }
     ],
-    "reconstruction_waypoints_used": 3,
-    "path_km": 86.3,
-    "detour": 1.13,
-    "hours": 13.7,
-    "road_share": 0.94,
-    "reconstruction_share": 0.14,
+    "reconstruction_waypoints_used": 10,
+    "path_km": 45.4,
+    "detour": 1.05,
+    "hours": 6.1,
+    "road_share": 1.0,
+    "reconstruction_share": 0.67,
     "runs": {
      "no_roads": {
-      "path_km": 83.3,
-      "hours": 16.2,
-      "moved_max_km": 8.97,
-      "moved_mean_km": 1.79,
-      "moved": true
+      "path_km": 45.2,
+      "hours": 7.6,
+      "moved_max_km": 0.59,
+      "moved_mean_km": 0.11,
+      "moved": false
      },
      "no_reconstructions": {
-      "path_km": 86.3,
-      "hours": 14.1,
-      "moved_max_km": 0.37,
-      "moved_mean_km": 0.06,
+      "path_km": 45.5,
+      "hours": 7.3,
+      "moved_max_km": 0.59,
+      "moved_mean_km": 0.23,
       "moved": false
      },
      "neither": {
-      "path_km": 83.2,
-      "hours": 16.6,
-      "moved_max_km": 8.97,
-      "moved_mean_km": 1.86,
+      "path_km": 44.9,
+      "hours": 9.0,
+      "moved_max_km": 1.44,
+      "moved_mean_km": 0.54,
       "moved": true
      }
     },
-    "moved_by_roads": true,
+    "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        7,
        8
       ],
-      "span_km": 86.3,
+      "span_km": 45.3,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 8.63,
-      "parasang_flag": true,
-      "km_per_stathmos": 43.2
+      "km_per_parasang": 4.53,
+      "parasang_flag": false,
+      "km_per_stathmos": 22.7
      }
     ],
     "span": [
      7,
      8
     ],
-    "span_km": 86.3,
-    "km_per_parasang": 8.63,
-    "parasang_flag": true,
-    "km_per_stathmos": 43.2
+    "span_km": 45.3,
+    "km_per_parasang": 4.53,
+    "parasang_flag": false,
+    "km_per_stathmos": 22.7
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence); 8.63 km a parasang over stages 7-8 disagrees with the text's 10 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence); 8.63 km a parasang over stages 7-8 disagrees with the text's 10 parasangs."
+   "why_uncertain": "the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence)",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Plain of the Cayster and Thymbrium is reconstructed (low confidence)."
   },
   {
    "n": 8,
@@ -2817,20 +3117,90 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.1,
       "km_from_our_point": 0.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Thymbrium",
+      "identification": "at, or a little south-eastward of, Ak-Shehr",
+      "stage": "thymbrium",
+      "page": "II 208",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.9,
+      "km_from_our_point": 0.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "Tyriaeum",
+      "identification": "probably Ilghun",
+      "stage": "tyriaeum",
+      "page": "II 208",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Tyriaeum",
+      "identification": "Eilgoun",
+      "stage": "tyriaeum",
+      "page": "225",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Thymbrium",
+      "identification": "between the fountain of Midas and Ak Sheher",
+      "stage": "thymbrium",
+      "page": "II 201-202",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.6,
+      "km_from_our_point": 6.6
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Tyriaeum",
+      "identification": "at or very near Ilghun",
+      "stage": "tyriaeum",
+      "page": "II 200-201",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Thymbrium",
+      "identification": "Hadrianopolis, near Doghan Hissar",
+      "stage": "thymbrium",
+      "page": "42, 140, 399",
+      "in_window": true,
+      "km_from_nearest_endpoint": 25.4,
+      "km_from_our_point": 31.9
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Tyriaeum",
+      "identification": "Ilghin",
+      "stage": "tyriaeum",
+      "page": "42, 140",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 12,
     "path_km": 45.1,
     "detour": 1.03,
-    "hours": 6.8,
+    "hours": 6.7,
     "road_share": 1.0,
-    "reconstruction_share": 0.24,
+    "reconstruction_share": 0.31,
     "runs": {
      "no_roads": {
-      "path_km": 44.8,
-      "hours": 8.5,
+      "path_km": 45.0,
+      "hours": 8.3,
       "moved_max_km": 1.44,
-      "moved_mean_km": 0.38,
+      "moved_mean_km": 0.42,
       "moved": true
      },
      "no_reconstructions": {
@@ -2857,26 +3227,26 @@
        8,
        9
       ],
-      "span_km": 45.1,
+      "span_km": 45.2,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "1.2.10"
       ],
       "figures": 1,
-      "km_per_parasang": 4.51,
+      "km_per_parasang": 4.52,
       "parasang_flag": false,
-      "km_per_stathmos": 22.5
+      "km_per_stathmos": 22.6
      }
     ],
     "span": [
      8,
      9
     ],
-    "span_km": 45.1,
-    "km_per_parasang": 4.51,
+    "span_km": 45.2,
+    "km_per_parasang": 4.52,
     "parasang_flag": false,
-    "km_per_stathmos": 22.5
+    "km_per_stathmos": 22.6
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Thymbrium is reconstructed (low confidence)",
@@ -3036,18 +3406,58 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.1,
       "km_from_our_point": 0.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Tyriaeum",
+      "identification": "probably Ilghun",
+      "stage": "tyriaeum",
+      "page": "II 208",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Tyriaeum",
+      "identification": "Eilgoun",
+      "stage": "tyriaeum",
+      "page": "225",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Tyriaeum",
+      "identification": "at or very near Ilghun",
+      "stage": "tyriaeum",
+      "page": "II 200-201",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Tyriaeum",
+      "identification": "Ilghin",
+      "stage": "tyriaeum",
+      "page": "42, 140",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.1,
+      "km_from_our_point": 0.1
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 10,
     "path_km": 85.7,
     "detour": 1.26,
-    "hours": 11.8,
+    "hours": 11.7,
     "road_share": 0.99,
     "reconstruction_share": 0.07,
     "runs": {
      "no_roads": {
       "path_km": 68.8,
-      "hours": 13.5,
+      "hours": 13.4,
       "moved_max_km": 23.11,
       "moved_mean_km": 12.75,
       "moved": true
@@ -3076,7 +3486,7 @@
        9,
        10
       ],
-      "span_km": 85.8,
+      "span_km": 85.7,
       "stathmoi": 3,
       "parasangs": 20,
       "refs": [
@@ -3092,7 +3502,7 @@
      9,
      10
     ],
-    "span_km": 85.8,
+    "span_km": 85.7,
     "km_per_parasang": 4.29,
     "parasang_flag": true,
     "km_per_stathmos": 28.6
@@ -3373,9 +3783,49 @@
       "in_window": true,
       "km_from_nearest_endpoint": 3.8,
       "km_from_our_point": 3.8
+     },
+     {
+      "source": "chesney1850",
+      "what": "where Epyaxa left the army",
+      "identification": "near or westward of Kara Bunar",
+      "stage": null,
+      "page": "II 209",
+      "in_window": true,
+      "km_from_nearest_endpoint": 94.4,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "Dana",
+      "identification": "presumed to be Tyana",
+      "stage": "dana",
+      "page": "II 209",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.9,
+      "km_from_our_point": 3.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Dana",
+      "identification": "Tyana, the ruins he saw",
+      "stage": "dana",
+      "page": "114",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.8,
+      "km_from_our_point": 3.8
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Dana",
+      "identification": "Kiz Hissar",
+      "stage": "dana",
+      "page": "42, 346",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.9,
+      "km_from_our_point": 3.9
      }
     ],
-    "reconstruction_waypoints_used": 10,
+    "reconstruction_waypoints_used": 14,
     "path_km": 217.6,
     "detour": 1.17,
     "hours": 32.7,
@@ -3625,18 +4075,58 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.5,
       "km_from_our_point": 0.5
+     },
+     {
+      "source": "chesney1850",
+      "what": "Dana",
+      "identification": "presumed to be Tyana",
+      "stage": "dana",
+      "page": "II 209",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.9,
+      "km_from_our_point": 3.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Dana",
+      "identification": "Tyana, the ruins he saw",
+      "stage": "dana",
+      "page": "114",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.8,
+      "km_from_our_point": 3.8
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Cilician Gates",
+      "identification": "the defile between Tyana and Tarsus",
+      "stage": "cilician_gates",
+      "page": "119-120",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.3,
+      "km_from_our_point": 0.3
+     },
+     {
+      "source": "ramsay1890",
+      "what": "Dana",
+      "identification": "Kiz Hissar",
+      "stage": "dana",
+      "page": "42, 346",
+      "in_window": true,
+      "km_from_nearest_endpoint": 3.9,
+      "km_from_our_point": 3.9
      }
     ],
-    "reconstruction_waypoints_used": 7,
+    "reconstruction_waypoints_used": 11,
     "path_km": 74.0,
     "detour": 1.2,
-    "hours": 10.7,
+    "hours": 10.6,
     "road_share": 0.88,
     "reconstruction_share": 0.2,
     "runs": {
      "no_roads": {
       "path_km": 67.6,
-      "hours": 13.5,
+      "hours": 13.4,
       "moved_max_km": 7.01,
       "moved_mean_km": 1.88,
       "moved": true
@@ -3781,9 +4271,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
       "km_from_our_point": 0.0
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Cilician Gates",
+      "identification": "the defile between Tyana and Tarsus",
+      "stage": "cilician_gates",
+      "page": "119-120",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.3,
+      "km_from_our_point": 0.3
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 4,
     "path_km": 43.3,
     "detour": 1.04,
     "hours": 6.8,
@@ -3792,7 +4292,7 @@
     "runs": {
      "no_roads": {
       "path_km": 43.1,
-      "hours": 7.8,
+      "hours": 7.7,
       "moved_max_km": 0.87,
       "moved_mean_km": 0.16,
       "moved": false
@@ -3814,21 +4314,21 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "figures": [
      {
       "span": [
        14,
        16
       ],
-      "span_km": 43.3,
+      "span_km": 43.4,
       "stathmoi": 4,
       "parasangs": 25,
       "refs": [
        "1.2.21"
       ],
       "figures": 1,
-      "km_per_parasang": 1.73,
+      "km_per_parasang": 1.74,
       "parasang_flag": true,
       "km_per_stathmos": 10.8
      }
@@ -3837,14 +4337,14 @@
      14,
      16
     ],
-    "span_km": 43.3,
-    "km_per_parasang": 1.73,
+    "span_km": 43.4,
+    "km_per_parasang": 1.74,
     "parasang_flag": true,
     "km_per_stathmos": 10.8
    },
    "confidence": "uncertain",
-   "why_uncertain": "1.73 km a parasang over stages 14-16 disagrees with the text's 25 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 1.73 km a parasang over stages 14-16 disagrees with the text's 25 parasangs. The army was divided here: Menon's division went by land (the thin line).",
+   "why_uncertain": "1.74 km a parasang over stages 14-16 disagrees with the text's 25 parasangs",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because 1.74 km a parasang over stages 14-16 disagrees with the text's 25 parasangs. The army was divided here: Menon's division went by land (the thin line).",
    "divided": [
     "menon-into-cilicia"
    ]
@@ -3877,6 +4377,14 @@
     [
      35.1313,
      36.9896
+    ],
+    [
+     35.2896,
+     36.9896
+    ],
+    [
+     35.2979,
+     36.9938
     ],
     [
      35.32,
@@ -3915,34 +4423,54 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
       "km_from_our_point": 0.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "the crossing of the Psarus",
+      "identification": "about the city of Adanah",
+      "stage": "psarus_river",
+      "page": "II 210-211",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.6,
+      "km_from_our_point": 0.6
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Psarus",
+      "identification": "the Sehoun at Adana",
+      "stage": "psarus_river",
+      "page": "132",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.6,
+      "km_from_our_point": 0.6
      }
     ],
-    "reconstruction_waypoints_used": 2,
-    "path_km": 40.0,
+    "reconstruction_waypoints_used": 4,
+    "path_km": 40.2,
     "detour": 1.03,
-    "hours": 7.2,
+    "hours": 7.1,
     "road_share": 1.0,
-    "reconstruction_share": 0.16,
+    "reconstruction_share": 0.17,
     "runs": {
      "no_roads": {
       "path_km": 40.2,
-      "hours": 8.9,
+      "hours": 8.7,
       "moved_max_km": 1.57,
-      "moved_mean_km": 1.11,
+      "moved_mean_km": 0.82,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 40.1,
       "hours": 7.3,
       "moved_max_km": 0.46,
-      "moved_mean_km": 0.04,
+      "moved_mean_km": 0.07,
       "moved": false
      },
      "neither": {
       "path_km": 40.2,
       "hours": 9.1,
       "moved_max_km": 1.77,
-      "moved_mean_km": 0.52,
+      "moved_mean_km": 0.55,
       "moved": true
      }
     },
@@ -3955,26 +4483,26 @@
        16,
        17
       ],
-      "span_km": 40.0,
+      "span_km": 40.1,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "1.4.1"
       ],
       "figures": 1,
-      "km_per_parasang": 4.0,
+      "km_per_parasang": 4.01,
       "parasang_flag": true,
-      "km_per_stathmos": 20.0
+      "km_per_stathmos": 20.1
      }
     ],
     "span": [
      16,
      17
     ],
-    "span_km": 40.0,
-    "km_per_parasang": 4.0,
+    "span_km": 40.1,
+    "km_per_parasang": 4.01,
     "parasang_flag": true,
-    "km_per_stathmos": 20.0
+    "km_per_stathmos": 20.1
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -3993,28 +4521,28 @@
      36.99
     ],
     [
-     35.3604,
-     36.9813
+     35.3396,
+     36.9854
     ],
     [
      35.4729,
      36.9813
     ],
     [
-     35.4979,
-     36.9688
+     35.4937,
+     36.9729
     ],
     [
-     35.5187,
-     36.9688
+     35.5271,
+     36.9729
     ],
     [
-     35.5396,
-     36.9604
+     35.5521,
+     36.9646
     ],
     [
-     35.6187,
-     36.9563
+     35.5812,
+     36.9646
     ],
     [
      35.63,
@@ -4073,38 +4601,78 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.1,
       "km_from_our_point": 1.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "the crossing of the Psarus",
+      "identification": "about the city of Adanah",
+      "stage": "psarus_river",
+      "page": "II 210-211",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.6,
+      "km_from_our_point": 0.6
+     },
+     {
+      "source": "chesney1850",
+      "what": "the crossing of the Pyramus",
+      "identification": "in the vicinity of Misis",
+      "stage": "pyramus_river",
+      "page": "II 211",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.7,
+      "km_from_our_point": 2.7
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Psarus",
+      "identification": "the Sehoun at Adana",
+      "stage": "psarus_river",
+      "page": "132",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.6,
+      "km_from_our_point": 0.6
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Pyramus",
+      "identification": "the Gehoun at Messis",
+      "stage": "pyramus_river",
+      "page": "133",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.7,
+      "km_from_our_point": 2.7
      }
     ],
-    "reconstruction_waypoints_used": 3,
-    "path_km": 28.5,
+    "reconstruction_waypoints_used": 7,
+    "path_km": 28.3,
     "detour": 1.02,
-    "hours": 9.0,
+    "hours": 8.8,
     "road_share": 0.99,
     "reconstruction_share": 0.28,
     "runs": {
      "no_roads": {
-      "path_km": 28.4,
-      "hours": 11.1,
-      "moved_max_km": 0.37,
-      "moved_mean_km": 0.01,
-      "moved": false
+      "path_km": 28.6,
+      "hours": 10.7,
+      "moved_max_km": 1.39,
+      "moved_mean_km": 0.53,
+      "moved": true
      },
      "no_reconstructions": {
       "path_km": 28.5,
       "hours": 9.3,
-      "moved_max_km": 0.46,
-      "moved_mean_km": 0.15,
+      "moved_max_km": 0.93,
+      "moved_mean_km": 0.17,
       "moved": false
      },
      "neither": {
       "path_km": 28.6,
       "hours": 11.6,
       "moved_max_km": 0.93,
-      "moved_mean_km": 0.51,
+      "moved_mean_km": 0.46,
       "moved": false
      }
     },
-    "moved_by_roads": false,
+    "moved_by_roads": true,
     "moved_by_reconstructions": false,
     "seconds": 0.3,
     "figures": [
@@ -4113,26 +4681,26 @@
        17,
        18
       ],
-      "span_km": 28.5,
+      "span_km": 28.3,
       "stathmoi": 1,
       "parasangs": 5,
       "refs": [
        "1.4.1"
       ],
       "figures": 1,
-      "km_per_parasang": 5.7,
+      "km_per_parasang": 5.66,
       "parasang_flag": false,
-      "km_per_stathmos": 28.5
+      "km_per_stathmos": 28.3
      }
     ],
     "span": [
      17,
      18
     ],
-    "span_km": 28.5,
-    "km_per_parasang": 5.7,
+    "span_km": 28.3,
+    "km_per_parasang": 5.66,
     "parasang_flag": false,
-    "km_per_stathmos": 28.5
+    "km_per_stathmos": 28.3
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -4257,9 +4825,39 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.1,
       "km_from_our_point": 1.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "the crossing of the Pyramus",
+      "identification": "in the vicinity of Misis",
+      "stage": "pyramus_river",
+      "page": "II 211",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.7,
+      "km_from_our_point": 2.7
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Pyramus",
+      "identification": "the Gehoun at Messis",
+      "stage": "pyramus_river",
+      "page": "133",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.7,
+      "km_from_our_point": 2.7
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Issus",
+      "identification": "Pias",
+      "stage": "issus",
+      "page": "140",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.4,
+      "km_from_our_point": 12.4
      }
     ],
-    "reconstruction_waypoints_used": 4,
+    "reconstruction_waypoints_used": 7,
     "path_km": 55.5,
     "detour": 1.08,
     "hours": 8.0,
@@ -4343,12 +4941,8 @@
      36.7688
     ],
     [
-     36.2062,
-     36.7063
-    ],
-    [
-     36.2146,
-     36.6813
+     36.2104,
+     36.7354
     ],
     [
      36.2146,
@@ -4413,34 +5007,54 @@
       "in_window": true,
       "km_from_nearest_endpoint": 6.9,
       "km_from_our_point": 6.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Gates of Cilicia and Syria",
+      "identification": "the Merkez-su, south of the castle of Merkez",
+      "stage": "syrian_gates",
+      "page": "II 211-212",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.9,
+      "km_from_our_point": 6.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Issus",
+      "identification": "Pias",
+      "stage": "issus",
+      "page": "140",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.4,
+      "km_from_our_point": 12.4
      }
     ],
-    "reconstruction_waypoints_used": 4,
-    "path_km": 30.9,
+    "reconstruction_waypoints_used": 6,
+    "path_km": 30.8,
     "detour": 1.04,
-    "hours": 4.6,
+    "hours": 4.2,
     "road_share": 0.88,
-    "reconstruction_share": 0.31,
+    "reconstruction_share": 0.52,
     "runs": {
      "no_roads": {
-      "path_km": 31.0,
-      "hours": 5.5,
+      "path_km": 30.9,
+      "hours": 5.1,
       "moved_max_km": 0.73,
-      "moved_mean_km": 0.22,
+      "moved_mean_km": 0.09,
       "moved": false
      },
      "no_reconstructions": {
       "path_km": 30.1,
       "hours": 5.1,
       "moved_max_km": 2.19,
-      "moved_mean_km": 0.34,
+      "moved_mean_km": 0.41,
       "moved": true
      },
      "neither": {
       "path_km": 30.1,
       "hours": 6.0,
       "moved_max_km": 2.19,
-      "moved_mean_km": 0.48,
+      "moved_mean_km": 0.54,
       "moved": true
      }
     },
@@ -4575,9 +5189,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 3.9,
       "km_from_our_point": 3.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Carsus",
+      "identification": "the Merkez-su, south of the castle of Merkez",
+      "stage": "carsus_river",
+      "page": "II 211-212",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.9,
+      "km_from_our_point": 6.9
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 4,
     "path_km": 7.2,
     "detour": 1.01,
     "hours": 1.3,
@@ -4615,30 +5239,30 @@
        21,
        22
       ],
-      "span_km": 7.3,
+      "span_km": 7.2,
       "stathmoi": 1,
       "parasangs": 5,
       "refs": [
        "1.4.3"
       ],
       "figures": 1,
-      "km_per_parasang": 1.46,
+      "km_per_parasang": 1.44,
       "parasang_flag": true,
-      "km_per_stathmos": 7.3
+      "km_per_stathmos": 7.2
      }
     ],
     "span": [
      21,
      22
     ],
-    "span_km": 7.3,
-    "km_per_parasang": 1.46,
+    "span_km": 7.2,
+    "km_per_parasang": 1.44,
     "parasang_flag": true,
-    "km_per_stathmos": 7.3
+    "km_per_stathmos": 7.2
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of River Carsus and Myriandus is reconstructed (low confidence); 1.46 km a parasang over stages 21-22 disagrees with the text's 5 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Carsus and Myriandus is reconstructed (low confidence); 1.46 km a parasang over stages 21-22 disagrees with the text's 5 parasangs."
+   "why_uncertain": "the position of River Carsus and Myriandus is reconstructed (low confidence); 1.44 km a parasang over stages 21-22 disagrees with the text's 5 parasangs",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Carsus and Myriandus is reconstructed (low confidence); 1.44 km a parasang over stages 21-22 disagrees with the text's 5 parasangs."
   },
   {
    "n": 19,
@@ -4802,9 +5426,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 7.9,
       "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Chalus",
+      "identification": "the upper part of the Baluk-su, the Fish River",
+      "stage": "chalus_river",
+      "page": "II 212; I 414",
+      "in_window": true,
+      "km_from_nearest_endpoint": 54.3,
+      "km_from_our_point": 54.3
      }
     ],
-    "reconstruction_waypoints_used": 4,
+    "reconstruction_waypoints_used": 5,
     "path_km": 117.0,
     "detour": 1.2,
     "hours": 20.2,
@@ -4893,16 +5527,24 @@
      36.2979
     ],
     [
-     37.4563,
-     36.3688
+     37.4479,
+     36.3646
     ],
     [
-     37.5063,
-     36.3813
+     37.4729,
+     36.3646
+    ],
+    [
+     37.5146,
+     36.3854
     ],
     [
      37.5396,
-     36.3979
+     36.3854
+    ],
+    [
+     37.5563,
+     36.3938
     ],
     [
      37.5813,
@@ -4959,39 +5601,59 @@
       "in_window": true,
       "km_from_nearest_endpoint": 53.6,
       "km_from_our_point": 53.6
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Chalus",
+      "identification": "the upper part of the Baluk-su, the Fish River",
+      "stage": "chalus_river",
+      "page": "II 212; I 414",
+      "in_window": true,
+      "km_from_nearest_endpoint": 54.3,
+      "km_from_our_point": 54.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Daradax and the park of Belesys",
+      "identification": "the Nahr el-Dhahab, near El Bab or Taidif",
+      "stage": "dardas_river",
+      "page": "II 213; I 415-416",
+      "in_window": true,
+      "km_from_nearest_endpoint": 37.9,
+      "km_from_our_point": 62.9
      }
     ],
-    "reconstruction_waypoints_used": 1,
-    "path_km": 104.5,
+    "reconstruction_waypoints_used": 3,
+    "path_km": 104.6,
     "detour": 1.05,
-    "hours": 14.3,
+    "hours": 14.2,
     "road_share": 0.72,
-    "reconstruction_share": 0.0,
+    "reconstruction_share": 0.06,
     "runs": {
      "no_roads": {
-      "path_km": 103.1,
-      "hours": 20.6,
+      "path_km": 102.9,
+      "hours": 20.3,
       "moved_max_km": 3.33,
-      "moved_mean_km": 1.18,
+      "moved_mean_km": 1.14,
       "moved": true
      },
      "no_reconstructions": {
       "path_km": 104.5,
       "hours": 14.3,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "moved_max_km": 1.18,
+      "moved_mean_km": 0.06,
+      "moved": true
      },
      "neither": {
       "path_km": 103.1,
       "hours": 20.6,
       "moved_max_km": 3.33,
-      "moved_mean_km": 1.18,
+      "moved_mean_km": 1.16,
       "moved": true
      }
     },
     "moved_by_roads": true,
-    "moved_by_reconstructions": false,
+    "moved_by_reconstructions": true,
     "seconds": 0.5,
     "figures": [
      {
@@ -4999,14 +5661,14 @@
        23,
        24
       ],
-      "span_km": 104.5,
+      "span_km": 104.6,
       "stathmoi": 5,
       "parasangs": 30,
       "refs": [
        "1.4.8"
       ],
       "figures": 1,
-      "km_per_parasang": 3.48,
+      "km_per_parasang": 3.49,
       "parasang_flag": true,
       "km_per_stathmos": 20.9
      }
@@ -5015,8 +5677,8 @@
      23,
      24
     ],
-    "span_km": 104.5,
-    "km_per_parasang": 3.48,
+    "span_km": 104.6,
+    "km_per_parasang": 3.49,
     "parasang_flag": true,
     "km_per_stathmos": 20.9
    },
@@ -5178,9 +5840,29 @@
       "in_window": false,
       "km_from_nearest_endpoint": 41.7,
       "km_from_our_point": 41.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Daradax and the park of Belesys",
+      "identification": "the Nahr el-Dhahab, near El Bab or Taidif",
+      "stage": "dardas_river",
+      "page": "II 213; I 415-416",
+      "in_window": false,
+      "km_from_nearest_endpoint": 62.9,
+      "km_from_our_point": 62.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "Thapsacus",
+      "identification": "the ford of Al Hammam",
+      "stage": "thapsacus",
+      "page": "I 48, 416-417; II 213",
+      "in_window": true,
+      "km_from_nearest_endpoint": 17.9,
+      "km_from_our_point": 17.9
      }
     ],
-    "reconstruction_waypoints_used": 2,
+    "reconstruction_waypoints_used": 3,
     "path_km": 106.5,
     "detour": 1.41,
     "hours": 25.7,
@@ -5416,9 +6098,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.7,
       "km_from_our_point": 1.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Araxes",
+      "identification": "the Khabur",
+      "stage": "araxes_river_syria",
+      "page": "I 49; II 207, 214",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.7,
+      "km_from_our_point": 1.7
      }
     ],
-    "reconstruction_waypoints_used": 4,
+    "reconstruction_waypoints_used": 5,
     "path_km": 207.4,
     "detour": 1.1,
     "hours": 42.2,
@@ -5672,9 +6364,29 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.7,
       "km_from_our_point": 1.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Araxes",
+      "identification": "the Khabur",
+      "stage": "araxes_river_syria",
+      "page": "I 49; II 207, 214",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.7,
+      "km_from_our_point": 1.7
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Mascas",
+      "identification": "the ruins of Al Erzi",
+      "stage": "mascas_river",
+      "page": "II 214; I 52",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.3,
+      "km_from_our_point": 7.3
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 7,
     "path_km": 105.5,
     "detour": 1.16,
     "hours": 27.9,
@@ -5955,18 +6667,48 @@
       "in_window": true,
       "km_from_nearest_endpoint": 49.5,
       "km_from_our_point": 49.5
+     },
+     {
+      "source": "chesney1850",
+      "what": "Corsote",
+      "identification": "the ruins of Al Erzi",
+      "stage": "corsote",
+      "page": "II 214; I 52",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.3,
+      "km_from_our_point": 7.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Charmande",
+      "identification": "near Jibbah",
+      "stage": null,
+      "page": "II 214",
+      "in_window": true,
+      "km_from_nearest_endpoint": 91.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "Pylae",
+      "identification": "about twenty-seven miles below Hit, nearly opposite the village of Jarrah",
+      "stage": "pylae",
+      "page": "II 214",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.2,
+      "km_from_our_point": 7.2
      }
     ],
-    "reconstruction_waypoints_used": 9,
+    "reconstruction_waypoints_used": 12,
     "path_km": 275.8,
     "detour": 1.09,
-    "hours": 63.4,
+    "hours": 63.2,
     "road_share": 0.0,
     "reconstruction_share": 0.03,
     "runs": {
      "no_roads": {
       "path_km": 275.8,
-      "hours": 63.4,
+      "hours": 63.2,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -5995,14 +6737,14 @@
        31,
        32
       ],
-      "span_km": 275.8,
+      "span_km": 275.9,
       "stathmoi": 13,
       "parasangs": 90,
       "refs": [
        "1.5.3"
       ],
       "figures": 1,
-      "km_per_parasang": 3.06,
+      "km_per_parasang": 3.07,
       "parasang_flag": true,
       "km_per_stathmos": 21.2
      }
@@ -6011,8 +6753,8 @@
      31,
      32
     ],
-    "span_km": 275.8,
-    "km_per_parasang": 3.06,
+    "span_km": 275.9,
+    "km_per_parasang": 3.07,
     "parasang_flag": true,
     "km_per_stathmos": 21.2
    },
@@ -6141,9 +6883,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 7.8,
       "km_from_our_point": 89.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Pylae",
+      "identification": "about twenty-seven miles below Hit, nearly opposite the village of Jarrah",
+      "stage": "pylae",
+      "page": "II 214",
+      "in_window": true,
+      "km_from_nearest_endpoint": 7.2,
+      "km_from_our_point": 7.2
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 4,
     "path_km": 99.2,
     "detour": 1.03,
     "hours": 20.7,
@@ -6181,16 +6933,16 @@
        32,
        33
       ],
-      "span_km": 80.3,
+      "span_km": 80.2,
       "stathmoi": 3,
       "parasangs": 12,
       "refs": [
        "1.7.1"
       ],
       "figures": 1,
-      "km_per_parasang": 6.69,
+      "km_per_parasang": 6.68,
       "parasang_flag": true,
-      "km_per_stathmos": 26.8
+      "km_per_stathmos": 26.7
      },
      {
       "span": [
@@ -6213,7 +6965,7 @@
      32,
      34
     ],
-    "span_km": 99.2,
+    "span_km": 99.1,
     "km_per_parasang": 6.61,
     "parasang_flag": true,
     "km_per_stathmos": 24.8
@@ -6288,13 +7040,24 @@
       "in_window": false,
       "km_from_nearest_endpoint": 43.6,
       "km_from_our_point": 43.6
+     },
+     {
+      "source": "chesney1850",
+      "what": "the battlefield",
+      "identification": "near the mounds of Muhammed",
+      "stage": "cunaxa",
+      "page": "II 207-208, 217; I 55-56",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.8,
+      "km_from_our_point": 12.8
      }
     ],
-    "reconstruction_waypoints_used": 0,
+    "reconstruction_waypoints_used": 1,
     "path_km": 17.6,
     "detour": 1.01,
     "hours": 3.5,
     "road_share": 0.0,
+    "reconstruction_share": 0.0,
     "runs": {
      "no_roads": {
       "path_km": 17.6,
@@ -6319,7 +7082,7 @@
      }
     },
     "moved_by_roads": false,
-    "moved_by_reconstructions": null,
+    "moved_by_reconstructions": false,
     "seconds": 0.5,
     "figures": [
      {
@@ -6341,7 +7104,7 @@
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of The King's Ditch and Battlefield (Cunaxa) is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of The King's Ditch and Battlefield (Cunaxa) is reconstructed (low confidence)."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of The King's Ditch and Battlefield (Cunaxa) is reconstructed (low confidence)."
   },
   {
    "n": 29,
@@ -6397,13 +7160,24 @@
       "in_window": false,
       "km_from_nearest_endpoint": 43.6,
       "km_from_our_point": 43.6
+     },
+     {
+      "source": "chesney1850",
+      "what": "the battlefield",
+      "identification": "near the mounds of Muhammed",
+      "stage": "cunaxa",
+      "page": "II 207-208, 217; I 55-56",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.8,
+      "km_from_our_point": 12.8
      }
     ],
-    "reconstruction_waypoints_used": 0,
+    "reconstruction_waypoints_used": 1,
     "path_km": 29.6,
     "detour": 1.01,
     "hours": 5.9,
     "road_share": 0.0,
+    "reconstruction_share": 0.0,
     "runs": {
      "no_roads": {
       "path_km": 29.6,
@@ -6428,7 +7202,7 @@
      }
     },
     "moved_by_roads": false,
-    "moved_by_reconstructions": null,
+    "moved_by_reconstructions": false,
     "seconds": 0.3,
     "figures": [
      {
@@ -6450,7 +7224,7 @@
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Battlefield (Cunaxa) and Wall of Media is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Battlefield (Cunaxa) and Wall of Media is reconstructed (low confidence)."
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Battlefield (Cunaxa) and Wall of Media is reconstructed (low confidence)."
   },
   {
    "n": 30,
@@ -6615,9 +7389,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 9.3,
       "km_from_our_point": 9.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Sittace",
+      "identification": "about ten miles north-west of Baghdad, near Sherfat el Beidha",
+      "stage": "sittace",
+      "page": "II 221",
+      "in_window": true,
+      "km_from_nearest_endpoint": 19.1,
+      "km_from_our_point": 42.7
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 2,
     "path_km": 24.4,
     "detour": 1.03,
     "hours": 8.6,
@@ -6735,9 +7519,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 22.1,
       "km_from_our_point": 22.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "Sittace",
+      "identification": "about ten miles north-west of Baghdad, near Sherfat el Beidha",
+      "stage": "sittace",
+      "page": "II 221",
+      "in_window": true,
+      "km_from_nearest_endpoint": 42.7,
+      "km_from_our_point": 42.7
      }
     ],
-    "reconstruction_waypoints_used": 3,
+    "reconstruction_waypoints_used": 4,
     "path_km": 79.6,
     "detour": 1.02,
     "hours": 19.4,
@@ -6775,7 +7569,7 @@
        37,
        39
       ],
-      "span_km": 104.0,
+      "span_km": 104.1,
       "stathmoi": 4,
       "parasangs": 20,
       "refs": [
@@ -6791,8 +7585,8 @@
      37,
      39
     ],
-    "span_km": 104.0,
-    "km_per_parasang": 5.2,
+    "span_km": 104.1,
+    "km_per_parasang": 5.21,
     "parasang_flag": false,
     "km_per_stathmos": 26.0
    },
@@ -7010,9 +7804,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 32.3,
       "km_from_our_point": 32.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "the villages of Parysatis",
+      "identification": "about three miles beyond the Lesser Zab",
+      "stage": "villages_of_parysatis",
+      "page": "II 222",
+      "in_window": true,
+      "km_from_nearest_endpoint": 35.8,
+      "km_from_our_point": 35.8
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 6,
     "path_km": 175.4,
     "detour": 1.02,
     "hours": 48.0,
@@ -7050,14 +7854,14 @@
        40,
        42
       ],
-      "span_km": 175.3,
+      "span_km": 175.4,
       "stathmoi": 6,
       "parasangs": 30,
       "refs": [
        "2.4.27"
       ],
       "figures": 1,
-      "km_per_parasang": 5.84,
+      "km_per_parasang": 5.85,
       "parasang_flag": false,
       "km_per_stathmos": 29.2
      }
@@ -7066,8 +7870,8 @@
      40,
      42
     ],
-    "span_km": 175.3,
-    "km_per_parasang": 5.84,
+    "span_km": 175.4,
+    "km_per_parasang": 5.85,
     "parasang_flag": false,
     "km_per_stathmos": 29.2
    },
@@ -7208,9 +8012,39 @@
       "in_window": true,
       "km_from_nearest_endpoint": 29.4,
       "km_from_our_point": 29.4
+     },
+     {
+      "source": "chesney1850",
+      "what": "the villages of Parysatis",
+      "identification": "about three miles beyond the Lesser Zab",
+      "stage": "villages_of_parysatis",
+      "page": "II 222",
+      "in_window": true,
+      "km_from_nearest_endpoint": 5.2,
+      "km_from_our_point": 35.8
+     },
+     {
+      "source": "chesney1850",
+      "what": "Caenae",
+      "identification": "the ruins of Ur, three or four miles below Sherkat",
+      "stage": "caenae",
+      "page": "II 222",
+      "in_window": true,
+      "km_from_nearest_endpoint": 24.9,
+      "km_from_our_point": 24.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Caenae",
+      "identification": "Tekrit",
+      "stage": "caenae",
+      "page": "478",
+      "in_window": false,
+      "km_from_nearest_endpoint": 41.2,
+      "km_from_our_point": 71.8
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 8,
     "path_km": 42.6,
     "detour": 1.39,
     "hours": 18.3,
@@ -7357,9 +8191,29 @@
       "in_window": true,
       "km_from_nearest_endpoint": 29.4,
       "km_from_our_point": 29.4
+     },
+     {
+      "source": "chesney1850",
+      "what": "Caenae",
+      "identification": "the ruins of Ur, three or four miles below Sherkat",
+      "stage": "caenae",
+      "page": "II 222",
+      "in_window": true,
+      "km_from_nearest_endpoint": 24.9,
+      "km_from_our_point": 24.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Caenae",
+      "identification": "Tekrit",
+      "stage": "caenae",
+      "page": "478",
+      "in_window": false,
+      "km_from_nearest_endpoint": 71.8,
+      "km_from_our_point": 71.8
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 7,
     "path_km": 86.6,
     "detour": 1.02,
     "hours": 30.0,
@@ -7390,7 +8244,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -7518,9 +8372,29 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.3,
       "km_from_our_point": 0.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Larissa",
+      "identification": "Nimrud",
+      "stage": "larisa",
+      "page": "II 222-223",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.3,
+      "km_from_our_point": 0.3
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Larissa",
+      "identification": "the ruins opposite Mosul",
+      "stage": "larisa",
+      "page": "479",
+      "in_window": true,
+      "km_from_nearest_endpoint": 33.6,
+      "km_from_our_point": 33.6
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 8,
     "path_km": 12.3,
     "detour": 1.02,
     "hours": 1.9,
@@ -7558,17 +8432,17 @@
        44,
        45
       ],
-      "span_km": 12.4,
+      "span_km": 12.3,
       "stathmoi": 2,
       "parasangs": null,
       "refs": [
        "3.4.3"
       ],
       "figures": 1,
-      "km_per_stathmos": 6.2
+      "km_per_stathmos": 6.1
      }
     ],
-    "km_per_stathmos": 6.2
+    "km_per_stathmos": 6.1
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -7701,9 +8575,49 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.0,
       "km_from_our_point": 1.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "Larissa",
+      "identification": "Nimrud",
+      "stage": "larisa",
+      "page": "II 222-223",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.3,
+      "km_from_our_point": 0.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Mespila",
+      "identification": "Nineveh",
+      "stage": "mespila",
+      "page": "II 223",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.0,
+      "km_from_our_point": 1.0
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Larissa",
+      "identification": "the ruins opposite Mosul",
+      "stage": "larisa",
+      "page": "479",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.0,
+      "km_from_our_point": 33.6
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Mespila",
+      "identification": "Teltcoff, twenty-two miles from Mosul",
+      "stage": "mespila",
+      "page": "480",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.9,
+      "km_from_our_point": 26.9
      }
     ],
-    "reconstruction_waypoints_used": 8,
+    "reconstruction_waypoints_used": 12,
     "path_km": 33.4,
     "detour": 1.01,
     "hours": 6.0,
@@ -7741,26 +8655,26 @@
        45,
        46
       ],
-      "span_km": 33.3,
+      "span_km": 33.4,
       "stathmoi": 1,
       "parasangs": 6,
       "refs": [
        "3.4.10"
       ],
       "figures": 1,
-      "km_per_parasang": 5.55,
+      "km_per_parasang": 5.57,
       "parasang_flag": false,
-      "km_per_stathmos": 33.3
+      "km_per_stathmos": 33.4
      }
     ],
     "span": [
      45,
      46
     ],
-    "span_km": 33.3,
-    "km_per_parasang": 5.55,
+    "span_km": 33.4,
+    "km_per_parasang": 5.57,
     "parasang_flag": false,
-    "km_per_stathmos": 33.3
+    "km_per_stathmos": 33.4
    },
    "confidence": "inferred",
    "sentence": "Inferred from the terrain and the reconstructions; the least-cost path meets no contradiction in the text."
@@ -7789,24 +8703,20 @@
      36.4562
     ],
     [
-     43.0938,
-     36.5521
+     43.1104,
+     36.5146
     ],
     [
-     43.0521,
-     36.5938
+     43.1021,
+     36.5646
     ],
     [
-     43.0063,
-     36.6521
-    ],
-    [
-     42.9729,
-     36.7062
+     43.0813,
+     36.6062
     ],
     [
      42.9312,
-     36.7521
+     36.7604
     ],
     [
      42.9021,
@@ -7829,72 +8739,112 @@
      37.0521
     ],
     [
-     42.5771,
-     37.1604
+     42.5854,
+     37.1562
     ],
     [
-     42.4854,
-     37.2479
-    ],
-    [
-     42.3896,
-     37.3062
-    ],
-    [
-     42.3466,
-     37.3395
+     42.3521,
+     37.2729
     ],
     [
      42.2979,
-     37.3771
+     37.2979
     ],
     [
-     42.2688,
-     37.4187
+     42.2854,
+     37.2979
     ],
     [
-     42.2313,
+     42.217,
+     37.3322
+    ],
+    [
+     42.1938,
+     37.3438
+    ],
+    [
+     42.1812,
+     37.3562
+    ],
+    [
+     42.1646,
+     37.3604
+    ],
+    [
+     42.1521,
+     37.3812
+    ],
+    [
+     42.1396,
+     37.3896
+    ],
+    [
+     42.1146,
+     37.3896
+    ],
+    [
+     42.0688,
+     37.4104
+    ],
+    [
+     42.0562,
+     37.4271
+    ],
+    [
+     42.0146,
      37.4521
     ],
     [
-     42.1854,
-     37.5187
+     42.0063,
+     37.4646
     ],
     [
-     42.1104,
-     37.5562
+     41.9771,
+     37.4812
     ],
     [
-     42.0771,
-     37.5896
-    ],
-    [
-     42.0479,
-     37.6062
-    ],
-    [
-     42.0438,
-     37.6146
-    ],
-    [
-     41.9937,
-     37.6396
-    ],
-    [
-     41.9896,
-     37.6479
+     41.9646,
+     37.5021
     ],
     [
      41.9479,
-     37.6604
+     37.5104
     ],
     [
-     41.9062,
-     37.6812
+     41.9438,
+     37.5354
+    ],
+    [
+     41.9146,
+     37.5646
+    ],
+    [
+     41.9021,
+     37.5896
     ],
     [
      41.8854,
-     37.6812
+     37.5938
+    ],
+    [
+     41.8771,
+     37.6104
+    ],
+    [
+     41.8354,
+     37.6479
+    ],
+    [
+     41.8188,
+     37.6896
+    ],
+    [
+     41.8271,
+     37.7062
+    ],
+    [
+     41.8229,
+     37.7188
     ],
     [
      41.777,
@@ -8126,18 +9076,108 @@
       "in_window": true,
       "km_from_nearest_endpoint": 13.6,
       "km_from_our_point": 13.6
+     },
+     {
+      "source": "chesney1850",
+      "what": "Mespila",
+      "identification": "Nineveh",
+      "stage": "mespila",
+      "page": "II 223",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.0,
+      "km_from_our_point": 1.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "the villages a stage beyond Mespila",
+      "identification": "Tel Keif",
+      "stage": null,
+      "page": "II 223",
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.9,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the palace among villages",
+      "identification": "Zakhu, on the Khabur",
+      "stage": null,
+      "page": "II 224",
+      "in_window": true,
+      "km_from_nearest_endpoint": 97.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the plain where the Tigris could not be crossed",
+      "identification": "the tract round Jezireh-ibn-Omar",
+      "stage": null,
+      "page": "II 225",
+      "in_window": true,
+      "km_from_nearest_endpoint": 58.5,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the road through the Carduchian mountains",
+      "identification": "the highlands of Finduk",
+      "stage": null,
+      "page": "II 226",
+      "in_window": true,
+      "km_from_nearest_endpoint": 30.6,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Mespila",
+      "identification": "Teltcoff, twenty-two miles from Mosul",
+      "stage": "mespila",
+      "page": "480",
+      "in_window": true,
+      "km_from_nearest_endpoint": 26.9,
+      "km_from_our_point": 26.9
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the hills before the palace",
+      "identification": "the ranges about Zaku",
+      "stage": null,
+      "page": "480-482",
+      "in_window": true,
+      "km_from_nearest_endpoint": 97.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the pass into the Carduchian mountains",
+      "identification": "the pass that leads to Amadia",
+      "stage": null,
+      "page": "482",
+      "in_window": true,
+      "km_from_nearest_endpoint": 86.7,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Centrites",
+      "identification": "the Khabour in the neighbourhood of Sert",
+      "stage": "centrites_river",
+      "page": "412, 483",
+      "in_window": true,
+      "km_from_nearest_endpoint": 22.4,
+      "km_from_our_point": 22.4
      }
     ],
-    "reconstruction_waypoints_used": 21,
-    "path_km": 202.8,
-    "detour": 1.03,
-    "hours": 45.3,
+    "reconstruction_waypoints_used": 30,
+    "path_km": 207.1,
+    "detour": 1.05,
+    "hours": 44.7,
     "road_share": 0.0,
-    "reconstruction_share": 0.08,
+    "reconstruction_share": 0.21,
     "runs": {
      "no_roads": {
-      "path_km": 202.8,
-      "hours": 45.3,
+      "path_km": 207.1,
+      "hours": 44.7,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -8145,28 +9185,28 @@
      "no_reconstructions": {
       "path_km": 202.0,
       "hours": 46.2,
-      "moved_max_km": 3.07,
-      "moved_mean_km": 0.31,
+      "moved_max_km": 15.12,
+      "moved_mean_km": 4.25,
       "moved": true
      },
      "neither": {
       "path_km": 202.0,
       "hours": 46.2,
-      "moved_max_km": 3.07,
-      "moved_mean_km": 0.31,
+      "moved_max_km": 15.12,
+      "moved_mean_km": 4.25,
       "moved": true
      }
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 2.4,
+    "seconds": 2.5,
     "figures": [
      {
       "span": [
        46,
        47
       ],
-      "span_km": 133.2,
+      "span_km": 142.3,
       "stathmoi": 5,
       "parasangs": 4,
       "refs": [
@@ -8175,24 +9215,24 @@
       ],
       "figures": 2,
       "parasangs_partial": true,
-      "km_per_stathmos": 26.6
+      "km_per_stathmos": 28.5
      },
      {
       "span": [
        47,
        48
       ],
-      "span_km": 69.6,
+      "span_km": 64.7,
       "stathmoi": 7,
       "parasangs": null,
       "refs": [
        "4.3.1"
       ],
       "figures": 1,
-      "km_per_stathmos": 9.9
+      "km_per_stathmos": 9.2
      }
     ],
-    "km_per_stathmos": 16.9
+    "km_per_stathmos": 17.2
    },
    "confidence": "attested",
    "attested_by": {
@@ -8481,9 +9521,79 @@
       "in_window": true,
       "km_from_nearest_endpoint": 47.9,
       "km_from_our_point": 47.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "the village with the satrap's palace",
+      "identification": "the town of Se'rt",
+      "stage": null,
+      "page": "II 227",
+      "in_window": true,
+      "km_from_nearest_endpoint": 25.1,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the springs of the Tigris",
+      "identification": "near Bitlis",
+      "stage": null,
+      "page": "II 227",
+      "in_window": true,
+      "km_from_nearest_endpoint": 64.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Teleboas",
+      "identification": "the Kara-su, at the village of Arisban near Mush",
+      "stage": "teleboas_river",
+      "page": "II 227",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Centrites",
+      "identification": "the Khabour in the neighbourhood of Sert",
+      "stage": "centrites_river",
+      "page": "412, 483",
+      "in_window": true,
+      "km_from_nearest_endpoint": 22.4,
+      "km_from_our_point": 22.4
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Teleboas",
+      "identification": "the river that flows through the city of Moush",
+      "stage": "teleboas_river",
+      "page": "484",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
+     },
+     {
+      "source": "tozer1881",
+      "what": "the sources of the Tigris",
+      "identification": "above Bitlis",
+      "stage": null,
+      "page": "299",
+      "in_window": true,
+      "km_from_nearest_endpoint": 64.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "tozer1881",
+      "what": "the Teleboas",
+      "identification": "the Kara-su",
+      "stage": "teleboas_river",
+      "page": "299-300",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
      }
     ],
-    "reconstruction_waypoints_used": 11,
+    "reconstruction_waypoints_used": 18,
     "path_km": 115.5,
     "detour": 1.03,
     "hours": 26.5,
@@ -8720,9 +9830,49 @@
       "in_window": true,
       "km_from_nearest_endpoint": 25.2,
       "km_from_our_point": 25.2
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Teleboas",
+      "identification": "the Kara-su, at the village of Arisban near Mush",
+      "stage": "teleboas_river",
+      "page": "II 227",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Teleboas",
+      "identification": "the river that flows through the city of Moush",
+      "stage": "teleboas_river",
+      "page": "484",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Euphrates",
+      "identification": "the Morad, about the meridian of Aklat and Malazgherd",
+      "stage": "euphrates_sources",
+      "page": "485, 488-489",
+      "in_window": false,
+      "km_from_nearest_endpoint": 101.2,
+      "km_from_our_point": 107.1
+     },
+     {
+      "source": "tozer1881",
+      "what": "the Teleboas",
+      "identification": "the Kara-su",
+      "stage": "teleboas_river",
+      "page": "299-300",
+      "in_window": true,
+      "km_from_nearest_endpoint": 2.1,
+      "km_from_our_point": 2.1
      }
     ],
-    "reconstruction_waypoints_used": 6,
+    "reconstruction_waypoints_used": 9,
     "path_km": 59.1,
     "detour": 1.07,
     "hours": 13.7,
@@ -8874,6 +10024,16 @@
       "in_window": true,
       "km_from_nearest_endpoint": 25.2,
       "km_from_our_point": 25.2
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the crossing of the Euphrates",
+      "identification": "the Morad, about the meridian of Aklat and Malazgherd",
+      "stage": "euphrates_sources",
+      "page": "485, 488-489",
+      "in_window": false,
+      "km_from_nearest_endpoint": 107.1,
+      "km_from_our_point": 107.1
      }
     ],
     "reconstruction_waypoints_used": 2,
@@ -9056,7 +10216,7 @@
       "page": "6-7",
       "in_window": false,
       "km_from_nearest_endpoint": 87.4,
-      "km_from_our_point": null
+      "km_from_our_point": 106.1
      },
      {
       "source": "kiepert1870",
@@ -9066,7 +10226,7 @@
       "page": "24-25",
       "in_window": false,
       "km_from_nearest_endpoint": 69.0,
-      "km_from_our_point": null
+      "km_from_our_point": 69.0
      }
     ],
     "reconstruction_waypoints_used": 3,
@@ -9255,7 +10415,7 @@
       "page": "6-7",
       "in_window": false,
       "km_from_nearest_endpoint": 106.1,
-      "km_from_our_point": null
+      "km_from_our_point": 106.1
      },
      {
       "source": "kiepert1870",
@@ -9265,10 +10425,20 @@
       "page": "24-25",
       "in_window": false,
       "km_from_nearest_endpoint": 66.3,
-      "km_from_our_point": null
+      "km_from_our_point": 69.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Phasis",
+      "identification": "near Kopri Keui, at the junction of the Hasan Kaleh-su and the Bingol-su",
+      "stage": "phasis_river_armenia",
+      "page": "II 229-230",
+      "in_window": true,
+      "km_from_nearest_endpoint": 22.9,
+      "km_from_our_point": 22.9
      }
     ],
-    "reconstruction_waypoints_used": 1,
+    "reconstruction_waypoints_used": 2,
     "path_km": 27.1,
     "detour": 1.03,
     "hours": 5.4,
@@ -9600,10 +10770,30 @@
       "page": "11-12",
       "in_window": true,
       "km_from_nearest_endpoint": 89.1,
-      "km_from_our_point": null
+      "km_from_our_point": 89.1
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Phasis",
+      "identification": "near Kopri Keui, at the junction of the Hasan Kaleh-su and the Bingol-su",
+      "stage": "phasis_river_armenia",
+      "page": "II 229-230",
+      "in_window": true,
+      "km_from_nearest_endpoint": 22.9,
+      "km_from_our_point": 22.9
+     },
+     {
+      "source": "tozer1881",
+      "what": "the Phasiani",
+      "identification": "the plain of Pasin",
+      "stage": "phasiani",
+      "page": "406-407",
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.0,
+      "km_from_our_point": 19.8
      }
     ],
-    "reconstruction_waypoints_used": 11,
+    "reconstruction_waypoints_used": 13,
     "path_km": 106.8,
     "detour": 1.58,
     "hours": 22.8,
@@ -9650,7 +10840,7 @@
       "figures": 1,
       "km_per_parasang": 1.13,
       "parasang_flag": true,
-      "km_per_stathmos": 5.7
+      "km_per_stathmos": 5.6
      },
      {
       "span": [
@@ -9891,7 +11081,7 @@
       "page": "11-12",
       "in_window": true,
       "km_from_nearest_endpoint": 49.7,
-      "km_from_our_point": null
+      "km_from_our_point": 89.1
      },
      {
       "source": "strecker1870",
@@ -9901,7 +11091,7 @@
       "page": "13",
       "in_window": true,
       "km_from_nearest_endpoint": 27.2,
-      "km_from_our_point": null
+      "km_from_our_point": 27.2
      },
      {
       "source": "kiepert1870",
@@ -9911,7 +11101,7 @@
       "page": "21",
       "in_window": true,
       "km_from_nearest_endpoint": 27.2,
-      "km_from_our_point": null
+      "km_from_our_point": 27.2
      },
      {
       "source": "briot1870",
@@ -9921,19 +11111,39 @@
       "page": "463, 472",
       "in_window": true,
       "km_from_nearest_endpoint": 14.4,
+      "km_from_our_point": 70.0
+     },
+     {
+      "source": "chesney1850",
+      "what": "the villages of the Scythini",
+      "identification": "near Baiburt",
+      "stage": null,
+      "page": "II 232",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
       "km_from_our_point": null
+     },
+     {
+      "source": "tozer1881",
+      "what": "Gymnias",
+      "identification": "at no great distance from Baiburt",
+      "stage": "gymnias",
+      "page": "432",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
      }
     ],
-    "reconstruction_waypoints_used": 7,
+    "reconstruction_waypoints_used": 9,
     "path_km": 77.1,
     "detour": 1.15,
-    "hours": 15.3,
+    "hours": 15.0,
     "road_share": 0.0,
-    "reconstruction_share": 0.0,
+    "reconstruction_share": 0.04,
     "runs": {
      "no_roads": {
       "path_km": 77.1,
-      "hours": 15.3,
+      "hours": 15.0,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -10154,7 +11364,7 @@
       "page": "13",
       "in_window": true,
       "km_from_nearest_endpoint": 27.2,
-      "km_from_our_point": null
+      "km_from_our_point": 27.2
      },
      {
       "source": "strecker1870",
@@ -10174,7 +11384,7 @@
       "page": "13-14",
       "in_window": false,
       "km_from_nearest_endpoint": 42.3,
-      "km_from_our_point": null
+      "km_from_our_point": 42.3
      },
      {
       "source": "kiepert1870",
@@ -10184,7 +11394,7 @@
       "page": "21",
       "in_window": true,
       "km_from_nearest_endpoint": 27.2,
-      "km_from_our_point": null
+      "km_from_our_point": 27.2
      },
      {
       "source": "briot1870",
@@ -10194,7 +11404,7 @@
       "page": "465-468",
       "in_window": true,
       "km_from_nearest_endpoint": 34.0,
-      "km_from_our_point": null
+      "km_from_our_point": 38.9
      },
      {
       "source": "briot1870",
@@ -10204,7 +11414,7 @@
       "page": "463, 472",
       "in_window": false,
       "km_from_nearest_endpoint": 70.0,
-      "km_from_our_point": null
+      "km_from_our_point": 70.0
      },
      {
       "source": "brennantuplin2023",
@@ -10214,7 +11424,7 @@
       "page": "138",
       "in_window": true,
       "km_from_nearest_endpoint": 7.6,
-      "km_from_our_point": null
+      "km_from_our_point": 7.6
      },
      {
       "source": "brennantuplin2023",
@@ -10224,7 +11434,7 @@
       "page": "139",
       "in_window": true,
       "km_from_nearest_endpoint": 14.1,
-      "km_from_our_point": null
+      "km_from_our_point": 14.1
      },
      {
       "source": "brennantuplin2023",
@@ -10234,7 +11444,7 @@
       "page": "134-135",
       "in_window": false,
       "km_from_nearest_endpoint": 35.8,
-      "km_from_our_point": null
+      "km_from_our_point": 35.8
      },
      {
       "source": "brennantuplin2023",
@@ -10245,18 +11455,28 @@
       "in_window": true,
       "km_from_nearest_endpoint": 8.2,
       "km_from_our_point": null
+     },
+     {
+      "source": "tozer1881",
+      "what": "Gymnias",
+      "identification": "at no great distance from Baiburt",
+      "stage": "gymnias",
+      "page": "432",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
      }
     ],
-    "reconstruction_waypoints_used": 8,
+    "reconstruction_waypoints_used": 9,
     "path_km": 40.1,
     "detour": 1.02,
-    "hours": 8.5,
+    "hours": 8.4,
     "road_share": 0.0,
-    "reconstruction_share": 0.13,
+    "reconstruction_share": 0.22,
     "runs": {
      "no_roads": {
       "path_km": 40.1,
-      "hours": 8.5,
+      "hours": 8.4,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -10382,7 +11602,15 @@
      40.9813
     ],
     [
-     39.7437,
+     39.7854,
+     40.9896
+    ],
+    [
+     39.7604,
+     41.0021
+    ],
+    [
+     39.7271,
      41.0063
     ],
     [
@@ -10571,7 +11799,7 @@
       "page": "13-14",
       "in_window": true,
       "km_from_nearest_endpoint": 42.3,
-      "km_from_our_point": null
+      "km_from_our_point": 42.3
      },
      {
       "source": "strecker1870",
@@ -10591,7 +11819,7 @@
       "page": "465-468",
       "in_window": true,
       "km_from_nearest_endpoint": 38.9,
-      "km_from_our_point": null
+      "km_from_our_point": 38.9
      },
      {
       "source": "briot1870",
@@ -10611,7 +11839,7 @@
       "page": "138",
       "in_window": true,
       "km_from_nearest_endpoint": 7.6,
-      "km_from_our_point": null
+      "km_from_our_point": 7.6
      },
      {
       "source": "brennantuplin2023",
@@ -10621,7 +11849,7 @@
       "page": "139",
       "in_window": true,
       "km_from_nearest_endpoint": 14.1,
-      "km_from_our_point": null
+      "km_from_our_point": 14.1
      },
      {
       "source": "brennantuplin2023",
@@ -10631,7 +11859,7 @@
       "page": "134-135",
       "in_window": true,
       "km_from_nearest_endpoint": 35.3,
-      "km_from_our_point": null
+      "km_from_our_point": 35.8
      },
      {
       "source": "brennantuplin2023",
@@ -10652,17 +11880,47 @@
       "in_window": true,
       "km_from_nearest_endpoint": 23.2,
       "km_from_our_point": null
+     },
+     {
+      "source": "chesney1850",
+      "what": "the Colchian mountain",
+      "identification": "Karakaban, near Zigani",
+      "stage": null,
+      "page": "II 234",
+      "in_window": true,
+      "km_from_nearest_endpoint": 50.5,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Colchian mountain",
+      "identification": "the Koat Dag",
+      "stage": null,
+      "page": "345",
+      "in_window": true,
+      "km_from_nearest_endpoint": 42.3,
+      "km_from_our_point": null
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Trapezus",
+      "identification": "Trebisond",
+      "stage": "trapezus",
+      "page": "339, 494",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.9,
+      "km_from_our_point": 0.9
      }
     ],
-    "reconstruction_waypoints_used": 21,
-    "path_km": 62.8,
+    "reconstruction_waypoints_used": 24,
+    "path_km": 62.9,
     "detour": 1.14,
     "hours": 12.6,
     "road_share": 0.35,
     "reconstruction_share": 0.16,
     "runs": {
      "no_roads": {
-      "path_km": 62.8,
+      "path_km": 62.9,
       "hours": 13.1,
       "moved_max_km": 0.37,
       "moved_mean_km": 0.02,
@@ -10672,7 +11930,7 @@
       "path_km": 62.5,
       "hours": 13.1,
       "moved_max_km": 0.93,
-      "moved_mean_km": 0.05,
+      "moved_mean_km": 0.06,
       "moved": false
      },
      "neither": {
@@ -10708,24 +11966,24 @@
        63,
        64
       ],
-      "span_km": 21.1,
+      "span_km": 21.2,
       "stathmoi": 2,
       "parasangs": 7,
       "refs": [
        "4.8.22"
       ],
       "figures": 1,
-      "km_per_parasang": 3.01,
+      "km_per_parasang": 3.03,
       "parasang_flag": true,
-      "km_per_stathmos": 10.5
+      "km_per_stathmos": 10.6
      }
     ],
     "span": [
      61,
      64
     ],
-    "span_km": 62.8,
-    "km_per_parasang": 3.69,
+    "span_km": 62.9,
+    "km_per_parasang": 3.7,
     "parasang_flag": true,
     "km_per_stathmos": 12.6
    },
@@ -10753,20 +12011,16 @@
      41.0021
     ],
     [
-     39.6313,
-     41.0063
+     39.6146,
+     41.0104
     ],
     [
-     39.5479,
-     41.0437
+     39.5562,
+     41.0396
     ],
     [
-     39.5354,
-     41.0562
-    ],
-    [
-     39.4604,
-     41.0979
+     39.4688,
+     41.0938
     ],
     [
      39.4229,
@@ -11009,18 +12263,68 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.9,
       "km_from_our_point": 0.9
+     },
+     {
+      "source": "chesney1850",
+      "what": "Cerasus",
+      "identification": "on the Kerasun Dereh-su",
+      "stage": "cerasus",
+      "page": "II 235",
+      "in_window": true,
+      "km_from_nearest_endpoint": 34.1,
+      "km_from_our_point": 79.3
+     },
+     {
+      "source": "kinneir1818",
+      "what": "the Drilae",
+      "identification": "about Platana",
+      "stage": "drilae",
+      "page": "334",
+      "in_window": true,
+      "km_from_nearest_endpoint": 12.5,
+      "km_from_our_point": 33.5
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Cerasus",
+      "identification": "Keresoun",
+      "stage": "cerasus",
+      "page": "324, 328, 495",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Trapezus",
+      "identification": "Trebisond",
+      "stage": "trapezus",
+      "page": "339, 494",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.9,
+      "km_from_our_point": 0.9
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Cerasus",
+      "identification": "the Kerasoun Dere Su",
+      "stage": "cerasus",
+      "page": "I 250-251",
+      "in_window": true,
+      "km_from_nearest_endpoint": 34.1,
+      "km_from_our_point": 79.3
      }
     ],
-    "reconstruction_waypoints_used": 11,
+    "reconstruction_waypoints_used": 16,
     "path_km": 123.3,
     "detour": 1.1,
-    "hours": 19.6,
+    "hours": 19.1,
     "road_share": 0.94,
-    "reconstruction_share": 0.13,
+    "reconstruction_share": 0.16,
     "runs": {
      "no_roads": {
       "path_km": 120.1,
-      "hours": 23.9,
+      "hours": 23.3,
       "moved_max_km": 5.22,
       "moved_mean_km": 0.52,
       "moved": true
@@ -11029,14 +12333,14 @@
       "path_km": 123.2,
       "hours": 20.4,
       "moved_max_km": 0.46,
-      "moved_mean_km": 0.02,
+      "moved_mean_km": 0.03,
       "moved": false
      },
      "neither": {
       "path_km": 120.0,
       "hours": 24.9,
       "moved_max_km": 5.22,
-      "moved_mean_km": 0.53,
+      "moved_mean_km": 0.55,
       "moved": true
      }
     },
@@ -11220,20 +12524,24 @@
      40.9646
     ],
     [
-     38.0104,
-     40.9812
+     38.0187,
+     40.9771
     ],
     [
-     37.9812,
-     40.9812
+     37.9937,
+     40.9771
     ],
     [
-     37.9354,
+     37.9729,
+     40.9854
+    ],
+    [
+     37.9312,
      40.9896
     ],
     [
-     37.9167,
-     40.9842
+     37.9169,
+     40.9848
     ],
     [
      37.9062,
@@ -11350,18 +12658,88 @@
       "in_window": true,
       "km_from_nearest_endpoint": 1.4,
       "km_from_our_point": 1.4
+     },
+     {
+      "source": "chesney1850",
+      "what": "Cerasus",
+      "identification": "on the Kerasun Dereh-su",
+      "stage": "cerasus",
+      "page": "II 235",
+      "in_window": false,
+      "km_from_nearest_endpoint": 79.3,
+      "km_from_our_point": 79.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Cotyora",
+      "identification": "probably Ordou",
+      "stage": "cotyora",
+      "page": "II 237",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.4,
+      "km_from_our_point": 1.4
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Cerasus",
+      "identification": "Keresoun",
+      "stage": "cerasus",
+      "page": "324, 328, 495",
+      "in_window": true,
+      "km_from_nearest_endpoint": 0.5,
+      "km_from_our_point": 0.5
+     },
+     {
+      "source": "kinneir1818",
+      "what": "Cotyora",
+      "identification": "somewhere near Ordu",
+      "stage": "cotyora",
+      "page": "323, 496",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.4,
+      "km_from_our_point": 1.4
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Cerasus",
+      "identification": "the Kerasoun Dere Su",
+      "stage": "cerasus",
+      "page": "I 250-251",
+      "in_window": false,
+      "km_from_nearest_endpoint": 79.3,
+      "km_from_our_point": 79.3
+     },
+     {
+      "source": "hamilton1842",
+      "what": "the border of the Mossynoeci and Tibareni",
+      "identification": "the Melet Irmak",
+      "stage": null,
+      "page": "I 267",
+      "in_window": true,
+      "km_from_nearest_endpoint": 6.2,
+      "km_from_our_point": null
+     },
+     {
+      "source": "hamilton1842",
+      "what": "Cotyora",
+      "identification": "perhaps Ordou",
+      "stage": "cotyora",
+      "page": "I 267-268",
+      "in_window": true,
+      "km_from_nearest_endpoint": 1.4,
+      "km_from_our_point": 1.4
      }
     ],
-    "reconstruction_waypoints_used": 7,
+    "reconstruction_waypoints_used": 12,
     "path_km": 45.8,
-    "detour": 1.04,
-    "hours": 8.6,
+    "detour": 1.05,
+    "hours": 8.2,
     "road_share": 0.98,
-    "reconstruction_share": 0.15,
+    "reconstruction_share": 0.29,
     "runs": {
      "no_roads": {
-      "path_km": 45.7,
-      "hours": 9.9,
+      "path_km": 45.8,
+      "hours": 9.4,
       "moved_max_km": 0.37,
       "moved_mean_km": 0.0,
       "moved": false
@@ -11370,14 +12748,14 @@
       "path_km": 46.0,
       "hours": 9.1,
       "moved_max_km": 0.46,
-      "moved_mean_km": 0.02,
+      "moved_mean_km": 0.05,
       "moved": false
      },
      "neither": {
       "path_km": 45.9,
       "hours": 10.4,
-      "moved_max_km": 0.37,
-      "moved_mean_km": 0.01,
+      "moved_max_km": 0.46,
+      "moved_mean_km": 0.04,
       "moved": false
      }
     },
@@ -11783,10 +13161,10 @@
        "6.2.1"
       ],
       "figures": 1,
-      "km_per_stathmos": 176.7
+      "km_per_stathmos": 176.6
      }
     ],
-    "km_per_stathmos": 176.7
+    "km_per_stathmos": 176.6
    },
    "confidence": "attested",
    "attested_by": {
@@ -12039,9 +13417,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 4.3,
       "km_from_our_point": 4.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Calpe",
+      "identification": "Kiepe, or Kefken Adasi",
+      "stage": "calpe",
+      "page": "II 239",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.5,
+      "km_from_our_point": 9.5
      }
     ],
-    "reconstruction_waypoints_used": 4,
+    "reconstruction_waypoints_used": 5,
     "path_km": 142.2,
     "detour": 1.41,
     "hours": 29.4,
@@ -12261,9 +13649,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 0.3,
       "km_from_our_point": 0.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Calpe",
+      "identification": "Kiepe, or Kefken Adasi",
+      "stage": "calpe",
+      "page": "II 239",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.5,
+      "km_from_our_point": 9.5
      }
     ],
-    "reconstruction_waypoints_used": 8,
+    "reconstruction_waypoints_used": 9,
     "path_km": 107.3,
     "detour": 1.04,
     "hours": 19.1,
@@ -15123,9 +16521,19 @@
       "in_window": true,
       "km_from_nearest_endpoint": 4.3,
       "km_from_our_point": 4.3
+     },
+     {
+      "source": "chesney1850",
+      "what": "Calpe",
+      "identification": "Kiepe, or Kefken Adasi",
+      "stage": "calpe",
+      "page": "II 239",
+      "in_window": true,
+      "km_from_nearest_endpoint": 9.5,
+      "km_from_our_point": 9.5
      }
     ],
-    "reconstruction_waypoints_used": 5,
+    "reconstruction_waypoints_used": 6,
     "path_km": 116.1,
     "detour": 1.15,
     "hours": 21.9,

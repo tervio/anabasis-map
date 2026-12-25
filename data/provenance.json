@@ -135,20 +135,28 @@
       "checked": "2026-09-30"
     },
     "ceramon_agora": {
-      "method": "stage_count",
+      "method": "disputed",
       "pleiades": null,
       "references": [
+        "Ramsay 1890, pp. 41-42, 138",
+        "Hamilton 1842, vol. II, pp. 203-204",
+        "Chesney 1850, vol. II, p. 206",
         "Pleiades 614696 (unlocated)"
       ],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No located Pleiades place carries this name. Pleiades has the place unlocated: 614696 Keramon Agora (Barrington Atlas 62, unlocated).",
-      "checked": "2026-11-05"
+      "reasoning": "Ramsay's site: an open market in the plain beside Islam Keui (İslamköy), at the mouth of the Hamam Su valley, where the roads north, north-east and east meet (pp. 41-42); he calls it as certain as an identification of this kind can be (p. 138). The point is GeoNames 322051, Banaz, which lists İslamköy among its other names. Hamilton (vol. II, pp. 203-204) and after him Chesney (vol. II, p. 206) look by Uşak instead, which Ramsay rejects for the distances and the canyon of the Banaz: an alternative. Moved on the owner's answer to T1 of docs/TRAVELLERS.md (2026-12-25) from 38.7 N, 30.0 E, reconstructed from the stage counts 22 km to the east. Low. No located Pleiades place carries this name; Pleiades has it unlocated: 614696 Keramon Agora (Barrington Atlas 62, unlocated).",
+      "checked": "2026-12-25"
     },
     "caystru_pedion": {
-      "method": "stage_count",
+      "method": "disputed",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. The only Pleiades namesake is the river, Cayster (river) (550492) 249 km away, which is not the place named after it.",
-      "checked": "2026-09-30"
+      "references": [
+        "Hamilton 1842, vol. II, pp. 202-203",
+        "Chesney 1850, vol. II, p. 206",
+        "Ramsay 1890, pp. 140, 435",
+        "Ainsworth 1844, p. 27"
+      ],
+      "reasoning": "Hamilton (vol. II, pp. 202-203) counts Xenophon's ten parasangs back from Thymbrium to the neighbourhood of Chai Kieui (Çay), in the plain between it and Polybotum (Bolvadin); Chesney (vol. II, p. 206) follows him, and Ramsay (pp. 140, 435) has the plain between Çay, İshaklı and Bolvadin. The point is GeoNames 319104 Çay. Hamilton's distance is Xenophon's own figure, so its fit with the leg to Thymbrium is no independent proof. Ainsworth (p. 27) puts the plain by Docimium, to the north-west. Moved on the owner's answer to T1 of docs/TRAVELLERS.md (2026-12-25) from 38.6 N, 30.6 E, reconstructed from the stage counts 37 km to the west. Low. The only Pleiades namesake is the river, Cayster (river) (550492), which is not the place named after it.",
+      "checked": "2026-12-25"
     },
     "thymbrium": {
       "method": "stage_count",
