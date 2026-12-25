@@ -986,7 +986,8 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 - Wave 11, the first web version, prepared (2026-10-21, local; `docs/RELEASE.md`). Steps
   2 to 5 of the owner's outline are done; step 1, the owner's review, decides whether to
   publish, and nothing is published until then.
-  - **Version:** `data/release.json` (1.0, a pre-release of 21 October 2026); every page
+  - **Version:** `data/release.json` (1.0, a pre-release, dated 21 October 2026 then and 25
+    December 2026 now); every page
     states it (the map's sidebar, the text's contents, the provenance header, the
     index's foot, the SVG's description and credits). `docs/CHANGES.md` logs revisions.
   - **Licences:** `LICENSE` (MIT, the code) and `LICENSE-DATA.md` (CC BY-SA 4.0, the data,
@@ -1010,6 +1011,9 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
 Wave 11, the first web version (`docs/RELEASE.md`): steps 2 to 5 prepared; waiting on
 the owner's review of the four pages (step 1), and on the go before the repository is
 made public, Pages switched on and v1.0 tagged.
+
+Everything done since October, Wave 12 and the reading after it, is part of 1.0 (the owner,
+2026-12-25; `docs/CHANGES.md`): there is one version to publish.
 
 Nothing else in progress. Wave 12 is done (above, under Done); no cloud task is running,
 and the owner has asked that none be started for now (2026-11-05).

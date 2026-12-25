@@ -7,11 +7,30 @@ prompted by outside feedback can be traced back to the report that prompted it (
 owner, 2026-10-21: every decision stays open to revision once the first version is on
 the web).
 
-## Unreleased: Wave 12 (2026-11-05)
+## 1.0 (pre-release of 25 December 2026)
 
-Research done after the 1.0 pre-release was prepared and before it was published
-(`docs/DECISIONS.md`, "Wave 12: the research folded in"); whether it ships as 1.0 or as
-a revision is the owner's call, and `data/release.json` is unchanged.
+The first version meant for readers outside the project, after twelve waves of work
+(`docs/ROADMAP.md`, `docs/STATUS.md`). It was first prepared on 21 October 2026 and not
+published then; the research done since is part of it (the owner, 2026-12-25).
+
+- **The dataset:** 195 places Xenophon names and 7 drawn for context, 263 mentions, each
+  cited to its section of Dakyns' translation; 98 stages of the march, 75 points and 23
+  regions; 51 peoples and nations, 23 with an argued extent; 183 episodes of the story,
+  107 drawn; sourced alternative locations for 19 places.
+- **The line of march:** 74 legs inferred from the text, the terrain, the Roman roads and
+  309 cited waypoints from 19 sources, Rennell (1816) to Brennan and Tuplin (2023); 13
+  attested by the text, 13 inferred, 48 uncertain, each saying why; 25 of 40 parasang
+  figures flagged; five branches where the army divided.
+- **The text:** Dakyns' translation as printed in 1890, with every printed section number
+  at the words its section begins with; the Gutenberg file's abridgement of his notes is
+  left.
+- **Provenance:** a card for every place, leg, branch and episode, and nine open questions
+  where the data stops for want of a source.
+
+### What changed between the October pre-release and this one
+
+For anyone who saw the October pages; the decisions are in `docs/DECISIONS.md` ("Wave 12:
+the research folded in" and after).
 
 - **The text** follows Dakyns' printed edition of 1890 wherever the Gutenberg file
   departs from it: ten skipped clauses (among them the Pyramus clause of 1.4.1), about
@@ -24,12 +43,12 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   plain of Caystrus to Çay (Hamilton, Chesney, Ramsay for the plain). Each old position is in its provenance.
 - **The line:** leg 15 (to Issus) carries Dakyns' two stages and fifteen parasangs; legs
   34–36 redrawn; Media's marker placed by a mended rule; 25 of 40 parasang figures
-  flagged (27 at 1.0). Koch's waypoints move nine legs, none by as much as a kilometre.
+  flagged (27 in October). Koch's waypoints move nine legs, none by as much as a kilometre.
 - **Sources:** five more travellers and historians (Grote, Layard, Lynch, Bird, Talbot)
   and, on 2026-11-06, Koch's *Zug der Zehntausend* (1850), read from archive.org, with
   53 waypoints and 30 notes; GeoNames as a third gazetteer; the Greek and the ancient
-  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 309 reconstruction waypoints (115 at
-  1.0); sourced
+  cross-checks (Arrian, Diodorus, Plutarch, Strabo); 309 reconstruction waypoints (115 in
+  October); sourced
   alternatives for Thapsacus, Gymnias, the villages, the Teleboas, Pylae and Cunaxa,
   and (2026-11-06) for the Delta of Thrace (Dakyns' Delcus) and the Drilae (Pleiades);
   a people's or district's label now lights its alternatives as a point does.
@@ -55,21 +74,3 @@ a revision is the owner's call, and `data/release.json` is unchanged.
   the Chalybes' question cites Koch; every working note cited is a link.
 - **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
   questions say what is still wanted.
-
-## 1.0 (pre-release of 21 October 2026)
-
-The first version meant for readers outside the project, after ten waves of work
-(`docs/ROADMAP.md`, `docs/STATUS.md`).
-
-- **The dataset:** 195 places Xenophon names and 7 drawn for context, 263 mentions, each
-  cited to its section of Dakyns' translation; 98 stages of the march, 75 points and 23
-  regions; 51 peoples and nations, 23 with an argued extent; 183 episodes of the story,
-  107 drawn.
-- **The line of march:** 74 legs inferred from the text, the terrain, the Roman roads and
-  the cited reconstructions of Rennell (1816), Ainsworth (1844) and Paradeisopoulos (2013,
-  2014); 13 attested by the text, 13 inferred, 48 uncertain, each saying why; five
-  branches where the army divided.
-- **The text:** Dakyns' translation with every printed section number at the words its
-  section begins with, the transcription's misprints corrected.
-- **Provenance:** a card for every place, leg, branch and episode, and the open questions
-  where the data stops for want of a source.

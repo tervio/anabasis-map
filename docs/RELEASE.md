@@ -36,7 +36,12 @@ since the last review:
    labels; the stage slider's region markers (Syria, Arabia, Media) now mid-leg.
 9. `anabasis.html#4.7.24`: the text page's version line, and the new links (5.6.9, the
    Pontic rivers).
-10. On a phone, or a narrow window: the four pages at phone width.
+10. On a phone, or a narrow window: the four pages at phone width (checked in Chrome on
+    2026-12-25; not in Firefox, Safari or on a real phone).
+11. `anabasis_map.html#ceramon_agora` and `#caystru_pedion`: the two points moved in
+    Phrygia, and the line between them.
+12. `anabasis_map.html#theches` and `#gymnias`: the alternatives from the papers on
+    Theches, and the rewritten open question.
 
 ## Before going public
 
@@ -44,7 +49,7 @@ since the last review:
   redistributed: every file in `data/raw/` is public domain or under a licence that
   allows it (`data/raw/README.md`), `refs/` is ignored and was never committed, and no
   file was ever deleted from the history (checked 2026-10-21). But the commit metadata
-  carries two of the owner's e-mail addresses (a personal one, 46 commits, and a
+  carries two of the owner's e-mail addresses (a personal one, most commits, and a
   university one, 2 commits). Public commits show them. If that is not wanted, the
   history must be rewritten before the switch (a decision for the owner, not a default).
 - The Pages workflow uses actions/checkout v4, setup-python v5, configure-pages v5,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 863" width="1200" height="863" role="img" aria-labelledby="title desc">
 <title id="title">The march of the Ten Thousand</title>
-<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 188 of 195 places drawn, 98 on the march, 48 of them peoples and nations drawn as labels in capitals, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. 24 highlights among the episodes of the story are marked with a diamond. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse, Thurii. Version 1.0, a pre-release of 21 October 2026; the data CC BY-SA 4.0, the code MIT; credits and corrections: https://github.com/tervio/anabasis-map.</desc>
+<desc id="desc">The route of Cyrus and the Ten Thousand from Sardis to Pergamum, 401-399 BC, with every place Xenophon names in the Anabasis: 188 of 195 places drawn, 98 on the march, 48 of them peoples and nations drawn as labels in capitals, and 7 places drawn as background context only, which he does not name. Equirectangular projection, standard parallel 38N, framed to 19.0-49.0E, 29.0-46.0N. 24 highlights among the episodes of the story are marked with a diamond. Hover or focus a marker for its record; anabasis_map.svg#&lt;place id&gt; highlights a place. Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline. Outside the frame and not drawn: Egypt, Hyrcania, Land of the Lotus-eaters, Leontini, Persia, Syracuse, Thurii. Version 1.0, a pre-release of 25 December 2026; the data CC BY-SA 4.0, the code MIT; credits and corrections: https://github.com/tervio/anabasis-map.</desc>
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
@@ -5061,7 +5061,7 @@ text{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;fil
 <text x="12" y="96" font-size="10">Coasts, lakes and the main rivers: Natural</text>
 <text x="12" y="108" font-size="10">Earth; relief: ETOPO 2022 (NOAA NCEI); rivers:</text>
 <text x="12" y="120" font-size="10">HydroRIVERS (Lehner and Grill 2013). Version</text>
-<text x="12" y="132" font-size="10">1.0, a pre-release of 21 October 2026; data CC</text>
-<text x="12" y="144" font-size="10">BY-SA 4.0</text>
+<text x="12" y="132" font-size="10">1.0, a pre-release of 25 December 2026; data</text>
+<text x="12" y="144" font-size="10">CC BY-SA 4.0</text>
 </g>
 </svg>
