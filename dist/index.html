@@ -32,7 +32,7 @@
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
   --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --lake-label:#7FB4C6; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
-  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
+  --measure:234mm;   /* the widest a line of prose gets on any page: an A4 page less 20 mm margins (170 mm), enlarged until its 12 pt type is the text page's 22 px */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -74,9 +74,16 @@ body{
 }
 .masthead p{margin:0;color:var(--ink-dim);font-size:17.5px;max-width:42ch}
 .controls{padding:14px 20px;border-bottom:1px solid var(--edge);display:flex;flex-direction:column;gap:12px}
-.stage-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.stage-name{font-size:18px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stage-num{color:var(--route);font-variant-numeric:tabular-nums;font-weight:600;flex:none}
+.stage-row{display:flex;align-items:center;gap:8px}
+.stage-name{font-size:18px;line-height:28px;color:var(--ink);flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-num{color:var(--route);font-variant-numeric:tabular-nums;font-weight:600;flex:none;min-width:3em;text-align:right;white-space:nowrap}
+.play{position:relative;flex:none;width:28px;height:28px;padding:0;display:grid;place-items:center;border-color:var(--route);color:var(--route)}
+.play::after{content:"";position:absolute;inset:-8px -6px}   /* a finger's worth of target */
+.speed{position:relative;flex:none;width:32px;height:28px;padding:0;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink-dim)}
+.speed::after{content:"";position:absolute;inset:-8px -2px}
+.play svg{width:14px;height:14px;fill:currentColor}
+.play .pa,.play[aria-pressed=true] .pl{display:none}
+.play[aria-pressed=true] .pa{display:block}
 input[type=range]{width:100%;accent-color:var(--route);margin:0}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
 button{
@@ -144,6 +151,10 @@ svg#map.dragging{cursor:grabbing}
 }
 .detail.west{right:auto;left:14px}   /* when the place chosen would lie under it */
 .detail[hidden]{display:none}
+/* the last place the march has reached while it plays: the head of the card a pause would
+   open, in the card's own place, and a button that does it */
+button.now{text-align:left;overflow:hidden;color:var(--ink);font-family:Spectral,Georgia,serif;font-weight:500;font-size:27.5px;line-height:1.15;cursor:pointer}
+button.now:hover{border-color:var(--route)}
 .detail h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:27.5px;margin:0 0 2px;line-height:1.15}
 .detail .sub{color:var(--ink-dim);font-size:17px;margin:0 0 12px}
 .detail dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:17px}
@@ -236,6 +247,8 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="controls">
       <div class="stage-row">
         <span class="stage-name" id="stageName">&nbsp;</span>
+        <button class="speed" id="speed" hidden></button>
+        <button class="play" id="play" aria-pressed="false" aria-label="Play the march" title="Play the march"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="pl" d="M3 1l10 6-10 6z"/><path class="pa" d="M2.5 1.5h3.2v11H2.5zM8.3 1.5h3.2v11H8.3z"/></svg></button>
         <span class="stage-num" id="stageNum"></span>
       </div>
       <input type="range" id="stage" min="1" max="1" value="1" aria-label="Stage of the march">
@@ -243,7 +256,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="btns">
         <button id="fitRoute">Fit the march</button>
         <button id="fitAll">Widest view</button>
-        <button id="replay">Replay</button>
       </div>
       <label class="check"><input type="checkbox" id="showOther" checked> Show places he only mentions</label>
       <label class="check"><input type="checkbox" id="showUnc"> Show uncertainty: dash the uncertain legs</label>
@@ -279,6 +291,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="hint">Drag to pan, scroll to zoom</div>
     <p class="fallback" id="fallback">The map needs JavaScript, and it is a large page, so it may take a moment to load. If it doesn't appear, you can still read <a href="anabasis.html">the text</a>, which needs none.</p>
     <aside class="detail" id="detail" hidden aria-live="polite"></aside>
+    <button class="detail now" id="now" hidden title="Pause, and open its card"></button>
   </div>
 </div>
 
@@ -21033,6 +21046,7 @@ function draw(){
     n.t.style.display = n.show?"":"none";
     if(n.show) n.t.setAttribute("transform",at(n.X+n.o[0]*Z+tx, n.Y+n.o[1]*Z+ty));
   });
+  placeHead();
   scaleBar();
 }
 function resize(){
@@ -21104,7 +21118,6 @@ function zoomAt(sx,sy,f,dx,dy){
 /* ---- stage slider ---- */
 var stage=document.getElementById("stage"), stageVal=route.length;
 stage.max=route.length; stage.value=route.length;
-document.getElementById("stageNum").textContent=route.length+" / "+route.length;
 document.getElementById("stageName").textContent=route[route.length-1].name;
 var introOn = false;
 function setStage(v){
@@ -21126,9 +21139,12 @@ function setStage(v){
     x.el.style.display="";
     x.el.setAttribute("d", path(stageVal>=b.to_seq ? b.points : cutAt(b.points, x.cum, x.rv[stageVal]||0)));
   });
-  document.getElementById("stageNum").textContent=stageVal+" / "+route.length;
+  document.getElementById("stageNum").textContent=stageVal+"\u202f/\u202f"+route.length;
   var sp=route[stageVal-1];
-  document.getElementById("stageName").textContent=sp.through_label||sp.name;
+  var sn=document.getElementById("stageName");
+  sn.textContent=sp.through_label||sp.name;
+  if(!playStep) dropHead();
+  fitName(); showNow();
   draw();
 }
 stage.addEventListener("input",function(){setStage(this.value);});
@@ -21216,6 +21232,7 @@ function markSelected(){
 }
 function select(id,recentre){
   var n=byId[id]; if(!n)return;
+  setPlaying(false);
   if(selected&&byId[selected]) byId[selected].ring.setAttribute("opacity",0);
   selected=id; selEp=null; n.ring.setAttribute("opacity",1);
   if(stageOf(n.p)>stageVal){ stage.value=stageOf(n.p); setStage(stageOf(n.p)); }
@@ -21227,6 +21244,7 @@ function select(id,recentre){
    stage slider moved on if it has not reached it; panned to if drawn, never zoomed. */
 function selectEpisode(id,recentre){
   var e=epById[id]; if(!e) return;
+  setPlaying(false);
   if(selected&&byId[selected]) byId[selected].ring.setAttribute("opacity",0);
   selected=null; selEp=id;
   if(e.stage>stageVal){ stage.value=e.stage; setStage(e.stage); }
@@ -21392,8 +21410,9 @@ svg.addEventListener("click",function(){ /* clicks on empty map keep selection *
 
 /* ---- buttons ---- */
 document.getElementById("fitRoute").addEventListener("click",function(){chooseBook(0,true);fit(routePts,0.88);});
-document.getElementById("fitAll").addEventListener("click",function(){
-  chooseBook(0,true); setT(VB.w/2-minZoom()*(MAP.x1+MAP.x2)/2, VB.h/2-minZoom()*(MAP.y1+MAP.y2)/2, minZoom());});
+function widestView(){
+  chooseBook(0,true); setT(VB.w/2-minZoom()*(MAP.x1+MAP.x2)/2, VB.h/2-minZoom()*(MAP.y1+MAP.y2)/2, minZoom());}
+document.getElementById("fitAll").addEventListener("click",widestView);
 /* the book menu: the one control that sets the zoom, because the viewer asks it to.
    A book fits the view to the stretch of the march it tells and shows every drawn
    episode of that book; the stage slider moves on to the book's last stage if it has
@@ -21407,6 +21426,7 @@ var bookBtns=[];
   document.getElementById("books").appendChild(bt); bookBtns.push(bt);
 });
 function chooseBook(n,nofit){
+  if(n) setPlaying(false);
   bookSel=n;
   bookBtns.forEach(function(bt){ bt.setAttribute("aria-pressed", +bt.dataset.book===n ? "true":"false"); });
   if(!nofit){
@@ -21419,13 +21439,156 @@ function chooseBook(n,nofit){
   if(tab==="eps") renderList();
   draw();
 }
-document.getElementById("replay").addEventListener("click",runIntro);
+
+/* ---- play: the march at its own pace over the whole map ----
+   The line grows from stage to stage with a dot at its head, the slider in step. Every
+   stage takes a share of PLAY_MS that grows only slowly with its length, half fixed and
+   half by the square root of the distance: the shortest take half the time of a middling
+   one, the longest twice it, and within a stage the speed is even. Pausing opens the card
+   of the last place reached, its episodes' where it has any; a click on a place or an
+   episode, or the choice of a book, pauses too. The slider moves the march, playing or not.
+   Where the viewer asks for less motion the line goes on stage by stage. While it plays the
+   last place reached stands where its card would open, and a click on it pauses. The speed
+   button, there once the march is under way, goes round SPEEDS. */
+var PLAY_MS=90000, SPEEDS=[[1,"1×"],[2,"2×"],[0.5,"½×"]], speedAt=0, speedBtn=document.getElementById("speed"), nowBtn=document.getElementById("now"), playBtn=document.getElementById("play");
+var playing=false, playStep=false, playClock=0, playLast=0, head=null;   /* head {i, f}: past stage i by the share f */
+var trackPts=[], trackSail=[], trackConf=[], trackKm=[], stageAt=[], stageMs=[];
+(function(){
+  var base={};
+  (ROUTE.legs||[]).forEach(function(l){
+    base[l.n]=trackPts.length;
+    l.points.forEach(function(q,j){
+      var a=trackPts[trackPts.length-1];
+      trackKm.push(a ? trackKm[trackKm.length-1]+111.2*Math.sqrt(Math.pow((q[0]-a[0])*Math.cos((q[1]+a[1])*Math.PI/360),2)+Math.pow(q[1]-a[1],2)) : 0);
+      trackPts.push(q); trackConf.push(l.confidence);
+      trackSail.push(l.mode==="sail" || (l.landing_vertex!=null && j<=l.landing_vertex));   /* the piece that ends at this point */
+    });
+  });
+  /* where each stage's marker stands on the track; --chords gives no vertex, so there a
+     point stage is its leg's end and a region stays where the last stage was */
+  STAGE_MARKS.forEach(function(m){
+    var at=stageAt.length ? stageAt[stageAt.length-1] : 0;
+    if(m.leg!=null && m.vertex!=null) at=Math.max(at, base[m.leg]+m.vertex);
+    else (ROUTE.legs||[]).forEach(function(l){ if(l.to===m.id) at=Math.max(at, base[l.n]+l.points.length-1); });
+    stageAt.push(at);
+  });
+  var km=[], i; for(i=1;i<stageAt.length;i++) km.push(trackKm[stageAt[i]]-trackKm[stageAt[i-1]]);
+  var mid=km.slice().sort(function(a,b){return a-b;})[Math.floor(km.length/2)]||1;
+  stageMs=km.map(function(d){ return 0.5+0.5*Math.sqrt(d/mid); });
+  var sum=stageMs.reduce(function(a,b){return a+b;},0);
+  stageMs=stageMs.map(function(d){ return d*PLAY_MS/sum; });
+})();
+var headLand=el("path",{fill:"none",stroke:"var(--route)","stroke-width":"2.2","stroke-linejoin":"round","stroke-linecap":"round","vector-effect":"non-scaling-stroke"});
+var headSail=el("path",{fill:"none",stroke:"var(--route)","stroke-width":"2.4","stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":"1 5","vector-effect":"non-scaling-stroke"});
+gRoute.appendChild(headLand); gRoute.appendChild(headSail);
+var headDot=el("circle",{r:6,fill:"var(--route)",stroke:"var(--land)","stroke-width":2,"pointer-events":"none"}), headPt=null;
+headDot.style.display="none"; overlay.insertBefore(headDot,gScale);
+/* the longest stage names are set a little smaller rather than cut off */
+function fitName(){
+  var sn=document.getElementById("stageName");
+  sn.style.fontSize="";
+  for(var fs=17.5; fs>=13 && sn.scrollWidth>sn.clientWidth; fs-=0.5) sn.style.fontSize=fs+"px";
+}
+/* the side of the card at a stage: as panelSide() has it, a stage or two between two that
+   want the left going with them, so that the name does not hop across and back */
+function marchWest(v){
+  function hid(i){ var w=panelRoom(), p=route[i-1]; return !!p && w>0 && k*px(p.lon)+tx>VB.w-w; }
+  return hid(v) || ((hid(v-1)||hid(v-2)) && (hid(v+1)||hid(v+2)));
+}
+function showNow(){
+  nowBtn.hidden=!playing;
+  if(!playing) return;
+  nowBtn.textContent=route[stageVal-1].name;
+  nowBtn.classList.toggle("west", marchWest(stageVal));
+}
+function lessMotion(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+/* the line from the marker of the stage reached to the head, land and sea apart, and the
+   other bodies' ways at the same share of theirs */
+function showHead(){
+  if(!head) return;
+  var a=stageAt[head.i-1], b=head.i<stageAt.length ? stageAt[head.i] : a, f=lessMotion()?0:head.f;
+  var goal=trackKm[a]+f*(trackKm[b]-trackKm[a]), land="", sea="", prev=trackPts[a], j;
+  for(j=a+1; j<=b && trackKm[j-1]<goal; j++){
+    var q=trackPts[j];
+    if(trackKm[j]>goal){ var t=(goal-trackKm[j-1])/(trackKm[j]-trackKm[j-1]); q=[prev[0]+t*(q[0]-prev[0]), prev[1]+t*(q[1]-prev[1])]; }
+    if(trackSail[j]) sea+=path([prev,q])+" "; else land+=path([prev,q])+" ";
+    prev=q;
+  }
+  headLand.setAttribute("d",land); headSail.setAttribute("d",sea);
+  headLand.setAttribute("stroke-dasharray",legDash(false,trackConf[Math.min(b,a+1)]));
+  headPt=prev;
+  branchLines.forEach(function(x){
+    var s=x.b; if(s.via || head.i<s.from_seq || head.i>=s.to_seq) return;
+    var f0=head.i===s.from_seq?0:x.rv[head.i]||0, f1=head.i+1===s.to_seq?1:x.rv[head.i+1]||f0;
+    x.el.style.display=""; x.el.setAttribute("d",path(cutAt(x.b.points,x.cum,f0+f*(f1-f0))));
+  });
+  placeHead();
+}
+function placeHead(){
+  if(!headPt) return;
+  headDot.style.display="";
+  headDot.setAttribute("transform","translate("+(k*px(headPt[0])+tx).toFixed(2)+","+(k*py(headPt[1])+ty).toFixed(2)+") scale("+overlaySize().toFixed(4)+")");
+}
+function clearHead(){
+  head=null; headPt=null; playClock=0; speedBtn.hidden=!playing; fitName();
+  headLand.setAttribute("d",""); headSail.setAttribute("d",""); headDot.style.display="none";
+}
+/* the stage was set by something other than the march itself: go on from there */
+function dropHead(){
+  if(!head) return;
+  clearHead();
+  if(playing){ head={i:stageVal,f:0}; showHead(); }
+}
+function setPlaying(on){
+  if(playing===on) return;
+  playing=on; playLast=0;
+  playBtn.setAttribute("aria-pressed", on?"true":"false");
+  playBtn.setAttribute("aria-label", on?"Pause the march":"Play the march"); playBtn.title=playBtn.getAttribute("aria-label");
+  if(on){ speedBtn.hidden=false; requestAnimationFrame(playTick); }
+  fitName(); showNow();
+}
+function play(){
+  introOn=false; intro.style.display="none";
+  if(!detail.hidden) closeDetail();
+  widestView();
+  if(!head){
+    var from=stageVal>=route.length ? 1 : stageVal;
+    stage.value=from; setStage(from);
+    head={i:from,f:0}; playClock=0;
+  }
+  setPlaying(true); showHead();
+}
+function pause(){
+  setPlaying(false);
+  var p=route[stageVal-1], e=EPISODES.filter(function(x){ return x.place===p.id && x.drawn && x.point; })[0];
+  if(e) selectEpisode(e.id,false); else select(p.id,false);
+  detail.classList.toggle("west", marchWest(stageVal));
+}
+function setSpeed(i){
+  speedAt=i; speedBtn.textContent=SPEEDS[i][1];
+  speedBtn.title="Speed "+SPEEDS[i][1]+": press for "+SPEEDS[(i+1)%SPEEDS.length][1]; speedBtn.setAttribute("aria-label",speedBtn.title);
+}
+setSpeed(0);
+speedBtn.addEventListener("click",function(){ setSpeed((speedAt+1)%SPEEDS.length); });
+nowBtn.addEventListener("click",function(){ pause(); playBtn.focus({preventScroll:true}); });
+function playTick(t){
+  if(!playing) return;
+  /* a frame long in coming (a tab in the background) does not make the march jump */
+  playClock+=playLast ? Math.min(t-playLast,250)*SPEEDS[speedAt][0] : 0; playLast=t;
+  var was=head.i;
+  while(head.i<route.length && playClock>=stageMs[head.i-1]){ playClock-=stageMs[head.i-1]; head.i++; }
+  if(head.i!==was){ playStep=true; stage.value=head.i; setStage(head.i); playStep=false; }
+  if(head.i>=route.length){ setPlaying(false); clearHead(); return; }
+  head.f=playClock/stageMs[head.i-1];
+  showHead();
+  requestAnimationFrame(playTick);
+}
+playBtn.addEventListener("click",function(){ if(playing) pause(); else play(); });
 
 /* ---- intro: draw the line once ---- */
 function runIntro(){
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   stage.value=route.length;
-  if(reduce){ introOn=false; setStage(route.length); return; }
+  if(lessMotion()){ introOn=false; setStage(route.length); return; }
   /* one solid path draws itself along the whole polyline in scene units (its stroke
      scaled to the zoom, so the dash lengths are in the same units as its length),
      the legs hidden meanwhile, then shown with their own dashes */
@@ -21435,6 +21598,7 @@ function runIntro(){
   intro.style.strokeDasharray=len+" "+len; intro.style.strokeDashoffset=len;
   var t0=null, dur=2600;
   function step(t){
+    if(!introOn) return;          /* Play was pressed meanwhile */
     if(!t0)t0=t;
     var u=Math.min((t-t0)/dur,1), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     intro.style.strokeDashoffset=len*(1-e);

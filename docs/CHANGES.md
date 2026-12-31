@@ -75,7 +75,7 @@ the research folded in" and after).
 - **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
   questions say what is still wanted.
 - **The look (2026-12-31):** both maps draw the land in an earth colour and the sea in the
-  lakes' colour; lines of prose run to 170 mm, the text width of an A4 page, where the
+  lakes' colour; lines of prose run to 234 mm, an A4 page's 170 mm enlarged as the type is, where the
   window allows; the line with the version, the credits and the corrections link is gone
   from the map, the text and the provenance page (the About page keeps all three).
   The text, the provenance and the About page are justified, with hyphens, where the column is wide enough.
@@ -138,6 +138,9 @@ the research folded in" and after).
 - **Lakes (2026-12-31):** named on the map, a modern name always in parentheses, and seventeen added that the
   basemap lacked, among them Copais by Thebes and Boebeis, both since drained; the Dead Sea is whole. The
   lake of Antioch is left out, because it was very small or absent about 400 BC. No leg changes.
+- **Play (2026-12-31):** a button beside the stage counter plays the march over the whole map in a minute and a
+  half; pausing opens the card of the place or the episode reached, whose name stands there while
+  it plays; a second button changes the speed. It takes the place of "Replay".
 - **The end of the march (2026-12-31):** the line stops at Pergamum, stage 94, where the army was handed over; the
   Tower of Asidates and Parthenium are on the raid from there and back, a thin line, and Halisarna and
   Apollonia, where the army never was, are only mentioned. No other stage or leg changes its number.

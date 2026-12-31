@@ -50,7 +50,7 @@ nav.toc .ch a{color:var(--ink-dim);padding:0 3px;min-width:1.6em;text-align:cent
 nav.toc .ch a:hover{background:color-mix(in srgb,var(--coast) 16%,transparent);text-decoration:none;color:var(--ink)}
 nav.toc .links{margin-top:18px;padding-top:14px;border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:4px}
 nav.toc .links a{color:var(--ink-dim)}
-main{padding:36px 40px 120px;max-width:1180px}
+main{padding:36px 40px 120px;max-width:1422px}
 .front{max-width:calc(var(--measure) + var(--gutter));margin:0 0 44px;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink-dim)}
 .front p{margin:0 0 8px}
 h2.book{
@@ -61,7 +61,7 @@ h2.book:first-of-type{margin-top:0;border-top:0;padding-top:0}
 h2 small,h3 small{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;letter-spacing:.08em;color:var(--ink-dim);text-transform:uppercase;display:block;margin-bottom:2px}
 h3.chapter{font-weight:500;font-size:27.5px;margin:44px 0 14px;color:var(--ink)}
 .preamble{max-width:calc(var(--measure) + var(--gutter));color:var(--ink-dim);font-style:italic;margin:0 0 20px}
-.para{display:grid;grid-template-columns:minmax(0,calc(var(--measure) + var(--gutter))) clamp(200px,calc(100vw - 1140px),350px);column-gap:36px;align-items:start;margin:0 0 1.1em}
+.para{display:grid;grid-template-columns:minmax(0,calc(var(--measure) + var(--gutter))) clamp(200px,calc(35vw - 255px),350px);column-gap:36px;align-items:start;margin:0 0 1.1em}
 .para p{margin:0;position:relative;padding-left:var(--gutter);text-indent:0}
 .sec{
   position:absolute;left:0;width:2.6em;text-align:right;

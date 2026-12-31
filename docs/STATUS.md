@@ -70,7 +70,7 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     to Çay, and five alternatives are added (Ceramon Agora, Thymbrium, the Dardas, Sittace,
     Cerasus); 25 of 40 parasang figures are flagged now, 26 before.
   - **The look (2026-12-31, the owner's requests):** land in an earth colour and sea in the
-    lakes' colour on both maps; prose up to 170 mm wide; the version line removed from the
+    lakes' colour on both maps; prose up to 170 mm wide (234 mm since 2026-12-31, when the larger type was allowed for); the version line removed from the
     map, the text and the provenance page. The right margin: justified
     with hyphens in a wide column, ragged below about 600 px. The interactive map ends at its
     basemap's edge, Egypt's label is in the Delta, and marker clicks work again. Checked in

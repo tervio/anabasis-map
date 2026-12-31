@@ -332,6 +332,11 @@ order:
   path and then hands over to the legs. A region stage's marker is a small open mark in
   the overlay at `stages[].point`, its label staying where it is. The page infers
   nothing: the sentence it shows for a stage is the leg's `sentence`.
+- **Play** (`play()`, `pause()`, `playTick()`, `showHead()`) — the button left of the stage counter: the march over
+  the widest view in `PLAY_MS`, each stage's time half fixed and half by the square root of its length, the slider
+  in step; `head` is the place between two stages, shown by its own two paths and a dot, and `setStage()` drops it
+  unless `playStep` says the march itself moved on. Pausing opens the card of the last place or its episodes;
+  while it plays the place's name stands where that card will open (`showNow()`, `marchWest()`), and `SPEEDS` is the speed button's round.
 - **`SEAS`** — hand-placed sea labels. Still hand-placed on purpose.
 - **`scaleBar()`** — the scale bar: the last group in the overlay, rebuilt from `draw()`
   only when the zoom or the viewport changes; kilometres over one baseline, parasangs
@@ -389,7 +394,7 @@ silently drifting.
   spelling, except where the named source is the subject. The `modern` line of a place puts
   "modern" before the first name that differs from 400 BC; Turkey, not Turkiye; Turkish letters
   except Istanbul and Izmir; Euxine (Black Sea) (`docs/DECISIONS.md`, "Ancient names, modern names").
-- Lines of prose run to `--measure` (170 mm), hyphenated, and are justified only where the
+- Lines of prose run to `--measure` (234 mm: the 170 mm of an A4 text column, enlarged until 12 pt is our 22 px; change the two together), hyphenated, and are justified only where the
   column is about 600 px or wider; notes, lists and panels stay ragged.
 - Theme tokens on `:root`, redefined for `prefers-color-scheme: light` and
   `[data-theme="light"]`. Colors come from tokens, never literals.
