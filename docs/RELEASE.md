@@ -62,7 +62,7 @@ since the last review:
 2. Make it public and turn on Pages from Actions:
 
    ```
-   gh repo edit tervio/anabasis-map --visibility public --accept-visibility-change-consequences
+   gh api -X PATCH repos/tervio/anabasis-map -f visibility=public
    gh api -X POST repos/tervio/anabasis-map/pages -f build_type=workflow
    gh workflow run pages.yml && gh run watch
    ```
