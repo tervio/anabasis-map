@@ -167,9 +167,10 @@ version the About page states (the other pages carry no version line, the
 owner's choice of 2026-12-31), the issues URL, the licence (CC BY-SA 4.0 for everything of the project's own, by "tervio", never the owner's name) and the credits; the second the
 open questions the provenance page puts to readers, legs named by their two stages so a
 renumbering never breaks them. Publishing a version follows `docs/RELEASE.md`, and every
-revision gets an entry in `docs/CHANGES.md`. The repository is private until the owner
-says otherwise; `.github/workflows/pages.yml` publishes `dist/` only once it is public.
-Never change its visibility, switch on Pages or push a tag without the owner's word.
+revision gets an entry in `docs/CHANGES.md`. The repository is public since
+31 December 2026, and every push to `master` publishes `dist/` at https://tervio.github.io/anabasis-map/ through
+`.github/workflows/pages.yml`, which refuses pages that `data/` does not build. The archive with the old history
+(`tervio/anabasis-map-archive`) stays private. Never change a visibility or push a tag without the owner's word.
 
 **Run the build before saying you're done.** It validates as well as builds, checks
 every link in every output, and rewrites `meta.counts` so the numbers in the file can't

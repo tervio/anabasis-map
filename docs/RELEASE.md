@@ -1,12 +1,12 @@
 # The first web version: review and publication
 
-The steps from the owner's outline of 2026-10-21 (Part B), in order. Everything that does
-not publish is done; publishing waits on the owner's go after the review below.
+The steps from the owner's outline of 2026-10-21 (Part B), in order. Published as version 1.0
+on 31 December 2026.
 
 | step | what | state |
 | --- | --- | --- |
-| 1 | the owner's review of the pages, the go or no-go | **waiting on the owner**: the tour below |
-| 2 | hosting: a public repository with a clean history, `dist/` on GitHub Pages | history cleaned; `.github/workflows/pages.yml` prepared, idle while the repository is private; the steps are below |
+| 1 | the owner's review of the pages, the go or no-go | the owner's go given on 2026-12-31; the tour below stays as a checklist |
+| 2 | hosting: a public repository with a clean history, `dist/` on GitHub Pages | done on 2026-12-31: https://tervio.github.io/anabasis-map/, published by `.github/workflows/pages.yml` on every push to `master` |
 | 3 | licence: CC BY-SA 4.0 for everything of the project's own, by tervio | done: `LICENSE` (its text), `LICENSE-DATA.md` (credit, exceptions), `data/release.json`; credits on `about.html#credits` |
 | 4 | a way to send corrections | done: GitHub issues (live once public) with a template; the open questions on `provenance.html#open-questions` (`data/questions.json`); the About page links both |
 | 5 | versions | done: the About page states the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
@@ -44,7 +44,7 @@ since the last review:
 13. `index.html#pergamum`: the march ends here, stage 94; the raid on Asidates after it in the list
     and as a thin line on the map (`#asidates_tower`, `provenance.html#branch-raid-on-asidates`).
 
-## Before going public
+## Before going public (done)
 
 - **The clean history (the owner, 2026-12-31).** This repository was made on that day from the earlier
   one, which stays private as the archive (`tervio/anabasis-map-archive`). `git filter-repo` left out the HydroRIVERS
@@ -54,10 +54,8 @@ since the last review:
   repository's own `user.name` and `user.email`.
 - Everything else in `data/raw/` is public domain or under a licence that allows it
   (`data/raw/README.md`); `refs/` is ignored and was never committed.
-- The workflow has not run yet: it is skipped while the repository is private. Its actions were
-  brought to their current versions on 2026-12-31.
 
-## Publishing (on the owner's go)
+## Publishing (done on 2026-12-31, as follows)
 
 1. In `data/release.json` set `status` to `release` and `date` to the day; head the 1.0
    entry of `docs/CHANGES.md` with the same; build twice, commit.

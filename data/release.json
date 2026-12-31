@@ -4,8 +4,8 @@
     "rule": "Every decision recorded in docs/DECISIONS.md stays open to revision once the first version is on the web and outside readers send corrections (the owner, 2026-10-21); docs/CHANGES.md logs each revision by version."
   },
   "version": "1.0",
-  "status": "pre-release",
-  "date": "2026-12-25",
+  "status": "release",
+  "date": "2026-12-31",
   "repository": "https://github.com/tervio/anabasis-map",
   "issues": "https://github.com/tervio/anabasis-map/issues",
   "site": "https://tervio.github.io/anabasis-map/",

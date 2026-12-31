@@ -7,7 +7,7 @@ prompted by outside feedback can be traced back to the report that prompted it (
 owner, 2026-10-21: every decision stays open to revision once the first version is on
 the web).
 
-## 1.0 (pre-release of 25 December 2026)
+## 1.0 (31 December 2026)
 
 The first version meant for readers outside the project, after twelve waves of work
 (`docs/ROADMAP.md`, `docs/STATUS.md`). It was first prepared on 21 October 2026 and not

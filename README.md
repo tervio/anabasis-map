@@ -1,5 +1,7 @@
 # Anabasis Map
 
+**The map: https://tervio.github.io/anabasis-map/**
+
 An interactive map of every place Xenophon names in the *Anabasis* — 195 of them, 94 on
 the line of march from Sardis to Pergamum — with the mentions that attach to each, and
 seven more places drawn as background for context; the
