@@ -149,7 +149,13 @@ button.now:hover{border-color:var(--route)}
 .detail a{color:var(--coast);text-decoration:none}
 .detail a:hover{text-decoration:underline}
 .detail .links{font-size:16px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
-.detail .alts{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:16px;color:var(--ink-dim)}
+/* pinned to the foot of a card too long for the map, the text scrolling behind it */
+.detail .trail{position:sticky;bottom:-16px;background:var(--panel);display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:1.3;margin:12px -18px 0;padding:4px 18px;border-top:1px solid var(--edge)}
+.detail:has(.trail){scroll-padding-bottom:64px}
+.detail .trail a{padding:7px 0}
+.detail .trail a:last-child{text-align:right;margin-left:auto}
+.detail .trail + .links{margin-top:0}
+.detail .alts{overflow-wrap:anywhere;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:16px;color:var(--ink-dim)}
 .detail .alts b{color:var(--ink);font-weight:500}
 .detail .eps{border-top:1px solid var(--edge);margin:12px 0 0;padding-top:9px;font-size:17px}
 .detail .eps b{font-weight:500}
@@ -162,10 +168,6 @@ button.now:hover{border-color:var(--route)}
 .masthead .more a{color:var(--coast);text-decoration:none}
 .masthead .more a:hover{text-decoration:underline}
 .close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:22px;line-height:1}
-.hint{
-  position:absolute;right:14px;bottom:14px;font-size:15.5px;color:var(--ink-dim);
-  background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 8px;border-radius:2px;
-}
 text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 /* under the pointer a place or a people says that a click opens its record: underlined, ringed */
 .mk .lab{pointer-events:none}
@@ -194,7 +196,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
   .masthead{order:1;padding:12px 20px 10px}
   .masthead p{max-width:none}
   .mapwrap{order:2}
-  .hint{display:none}   /* its room goes to the scale bar, clear of Babylon */
   .controls{order:3;flex-flow:row wrap;gap:8px 18px;padding:10px 20px;border-top:1px solid var(--edge)}
   .stage-row,.controls input[type=range]{flex:1 1 100%}
   .books{flex:1 1 300px}
@@ -214,7 +215,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 @media (min-width:861px) and (max-height:760px){.masthead p:not(.more):not(.small){display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<noscript><style>.controls,.search,.list,.legend,.hint{display:none!important}</style></noscript>
+<noscript><style>.controls,.search,.list,.legend{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="app">
@@ -269,7 +270,6 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <p class="credit" id="credit">Coasts, lakes and the main rivers: Natural Earth.</p>
       </div>
     </details>
-    <div class="hint">Drag to pan, scroll to zoom</div>
     <p class="fallback" id="fallback">The map needs JavaScript, and it is a large page, so it may take a moment to load. If it doesn't appear, you can still read <a href="anabasis.html">the text</a>, which needs none.</p>
     <aside class="detail" id="detail" hidden aria-live="polite"></aside>
     <button class="detail now" id="now" hidden title="Pause, and open its card"></button>
@@ -328,7 +328,7 @@ var SEAS = [
  {t:"EUXINE (BLACK SEA)", lon:34.2, lat:42.9, s:19.5},
  {t:"PROPONTIS (MARMARA SEA)", lon:28.33, lat:40.69, s:12.5, sp:1.5, room:1.7},   /* small: named once its water, this many degrees wide, holds the name */
  {t:"AEGEAN", lon:25.2, lat:38.4, s:15.5},
- {t:"THE SEA (MEDITERRANEAN)", lon:31.7, lat:34.0, s:17},
+ {t:"THE SEA (MEDITERRANEAN)", lon:30.3, lat:34.0, s:17, sp:2},   /* between the map's edge and the Levant on every iPad, upright and lying */
  {t:"PERSIAN", lon:48.95, lat:30.28, s:13, a:"end"},   /* in the reconstructed water of c. 400 BC, over what is */
  {t:"GULF", lon:48.95, lat:30.06, s:13, a:"end"}        /* now the Faw peninsula; ended at the edge of the map */
 ];
@@ -838,8 +838,10 @@ spots.forEach(function(s){
 /* the scale bar: the last thing in the overlay, laid out by scaleBar() from draw() */
 var gScale = el("g",{class:"scale","aria-hidden":"true"}); overlay.appendChild(gScale);
 var scaleKey = null;
-var hintEl = document.querySelector(".hint"), legendEl = document.querySelector(".legend");
-if(window.matchMedia("(pointer: coarse)").matches) hintEl.textContent="Drag to pan, pinch to zoom";
+var legendEl = document.querySelector(".legend");
+/* an upright tablet has no scale bar: its map is too low for one (the owner, 2027-01-01) */
+var upright = window.matchMedia("(max-width:860px), (orientation:portrait) and (pointer:coarse)");
+function noScale(){ return VB.w<420 || upright.matches; }
 
 /* the legend covers part of the map, so it starts open only where the fitted march clears it */
 function openLegendIfClear(){
@@ -878,14 +880,19 @@ function bbox(pts){
   return {x1:x1,y1:y1,x2:x2,y2:y2};
 }
 /* the strip at the foot of the map that a fit leaves to the scale bar (none where it is hidden) */
-function scaleRoom(){ return VB.w<420 ? 0 : (hintEl.offsetHeight ? 204 : 168)-(VB.h<860 ? 52 : 0); }
-function fitZoom(b,pad){
-  return Math.min(VB.w/Math.max(b.x2-b.x1,1), (VB.h-scaleRoom())/Math.max(b.y2-b.y1,1))*(pad||0.88);
+function scaleRoom(){ return noScale() ? 0 : VB.h<860 ? 116 : 168; }
+function fitZoom(b,pad,room){
+  return Math.min(VB.w/Math.max(b.x2-b.x1,1), (VB.h-room)/Math.max(b.y2-b.y1,1))*(pad||0.88);
 }
 function fit(pts,pad){
-  var b=bbox(pts), vh=VB.h-scaleRoom(), nk=Math.max(fitZoom(b,pad),minZoom());
-  var cx=(b.x1+b.x2)/2, cy=(b.y1+b.y2)/2;
-  setT(VB.w/2-nk*cx, vh/2-nk*cy, nk);
+  var b=bbox(pts), room=scaleRoom(), nk=Math.max(fitZoom(b,pad,room),minZoom());
+  setT(VB.w/2-nk*(b.x1+b.x2)/2, hold(VB.h,b.y1,b.y2,nk,(VB.h-room)/2-nk*(b.y1+b.y2)/2), nk);
+}
+/* the translation t, held so that [a,b] lies inside [0,size] with a margin. The least zoom can leave a low
+   map no room for the strip: then the strip gives way, never the top of the march */
+function hold(size,a,b,z,t){
+  var m=Math.max(0,Math.min(36,(size-z*(b-a))/2));
+  return Math.max(m-z*a, Math.min(size-m-z*b, t));
 }
 var raf=null;
 /* the one writer of the view: the zoom held between its limits, the box over the window */
@@ -901,8 +908,8 @@ function setT(nx,ny,nk){
    kilometre ladder (1, 1.5, 2, 3, 5, 7.5 times a power of ten) never steps by more
    than 5/3, so the kilometre bar is always between a fifth and a third of the width;
    the book's units count whole parasangs and stadia (1, 2, 3, 5 times a power of
-   ten). The budget shrinks where the legend leaves less room. Right-aligned above the pan hint, or at the bottom where
-   the hint is hidden; hidden under 420 px. Rebuilt only when the zoom or the viewport
+   ten). The budget shrinks where the legend leaves less room. At the bottom right; none where
+   noScale() says so. Rebuilt only when the zoom or the viewport
    changes, not on every pan. ---- */
 function pxPerKm(){ return k*(px(1)-px(0))/(KM_PER_DEG*K); }   /* screen pixels per kilometre at 38N */
 var KM_LADDER = [1,1.5,2,3,5,7.5], COUNT_LADDER = [1,2,3,5];
@@ -917,12 +924,12 @@ function nice(unitPx, budget, m){
 }
 function fmt(n){ var s=(Math.round(n*100)/100).toString(); return s.replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function scaleBar(){
-  if(VB.w<420){ gScale.style.display="none"; scaleKey=null; return; }
+  if(noScale()){ gScale.style.display="none"; scaleKey=null; return; }
   var key=k.toFixed(5)+"|"+VB.w+"|"+VB.h;
   if(key===scaleKey) return;
   scaleKey=key; gScale.style.display="";
   while(gScale.firstChild) gScale.removeChild(gScale.firstChild);
-  var r=svg.getBoundingClientRect(), lr=legendEl.getBoundingClientRect(), hr=hintEl.getBoundingClientRect();
+  var r=svg.getBoundingClientRect(), lr=legendEl.getBoundingClientRect();
   var room=(VB.w-14)-(lr.width?lr.right-r.left+12:0)-104;   /* clear of the legend, less the unit words */
   var budget=Math.max(60, Math.min(VB.w/3, room));
   var ppk=pxPerKm(), km=nice(ppk,budget,KM_LADDER);
@@ -956,8 +963,7 @@ function scaleBar(){
   var bb; try{ bb=c.getBBox(); }catch(e){ bb={x:0,y:0,width:Math.max(Lkm,Llo)+80,height:y+4}; }
   var pad=8, W=bb.width+2*pad, H=bb.height+2*pad, bx=bb.x-pad, by=bb.y-pad;
   box.setAttribute("x",bx.toFixed(1)); box.setAttribute("y",by.toFixed(1)); box.setAttribute("width",W.toFixed(1)); box.setAttribute("height",H.toFixed(1));
-  var bottom = (hr.width && hr.height) ? (hr.top-r.top)-8 : VB.h-14;
-  gScale.setAttribute("transform","translate("+((VB.w-14)-(bx+W)).toFixed(1)+","+(bottom-(by+H)).toFixed(1)+")");
+  gScale.setAttribute("transform","translate("+((VB.w-14)-(bx+W)).toFixed(1)+","+((VB.h-14)-(by+H)).toFixed(1)+")");
 }
 function draw(){
   scene.setAttribute("transform","translate("+tx.toFixed(3)+","+ty.toFixed(3)+") scale("+k.toFixed(5)+")");
@@ -1278,6 +1284,27 @@ function legFor(p){
   (ROUTE.legs||[]).forEach(function(l){ if(seqOf[l.from]<sq && sq<=seqOf[l.to]) found=l; });
   return found;
 }
+/* the way along the march from card to card: the stages in order, then the places of a sortie, as in the list */
+var TRAIL=route.concat(places.filter(function(p){return p.raid;}).sort(function(x,y){return x.raid.order-y.raid.order;}));
+function trailRow(p){
+  var i=TRAIL.indexOf(p); if(i<0) return "";
+  function to(d,label){ return TRAIL[i+d] ? '<a href="#'+TRAIL[i+d].id+'" data-step="'+d+'" aria-label="'+label+'"></a>' : ""; }
+  return '<nav class="trail" aria-label="Along the march">'+to(-1,"Previous")+to(1,"Next")+'</nav>';
+}
+function wireTrail(p){
+  var i=TRAIL.indexOf(p);
+  Array.prototype.forEach.call(detail.querySelectorAll(".trail a"),function(a){
+    var d=+a.dataset.step, q=TRAIL[i+d];
+    a.textContent = d<0 ? "← "+q.name : q.name+" →";
+    a.setAttribute("aria-label",a.getAttribute("aria-label")+": "+q.name);
+    a.addEventListener("click",function(ev){
+      if(ev.ctrlKey||ev.metaKey||ev.shiftKey) return;
+      ev.preventDefault(); select(q.id,true); detail.scrollTop=0;
+      var again=detail.querySelector('.trail a[data-step="'+d+'"]')||detail.querySelector(".trail a");
+      if(again) again.focus({preventScroll:true});
+    });
+  });
+}
 function renderDetail(p){
   var h='<button class="close" aria-label="Close">×</button>';
   h+='<h2></h2><p class="sub"></p><dl>';
@@ -1325,7 +1352,7 @@ function renderDetail(p){
     h+='</div>';
   }
   if(OUTSIDE[p.id]) h+='<div class="alts"><b>Not on the map</b>: it lies beyond the '+edgeOf(p)+' edge.</div>';
-  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a></p>';
+  h+=trailRow(p)+'<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a></p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
@@ -1341,6 +1368,7 @@ function renderDetail(p){
     var altEls=detail.querySelectorAll(".areaalt");
     (p.area.alternatives||[]).forEach(function(a,i){ altEls[i].textContent="Alternative outline, dotted on the map ("+a.confidence+"): "+a.note+" Source: "+a.source; });
   }
+  wireTrail(p);
   detail.hidden=false;
   detail.querySelector(".close").addEventListener("click",closeDetail);
 }
@@ -1364,6 +1392,7 @@ function renderEpisodes(focus){
        (focus.spot?'<h3></h3>':'')+'<p class="txt"></p><p class="refs">In the text: '+epRefs(e)+'</p></div>';
   });
   if(!focus.drawn) h+='<div class="alts"><b>Not on the map</b>: its location is '+focus.confidence+', <span class="where"></span>. <span class="note"></span></div>';
+  if(p && focus.spot) h+=trailRow(p);
   h+='<p class="links"><a href="provenance.html#ep-'+focus.id+'">How it is placed</a>';
   if(p) h+=' · <a class="toplace" href="#'+p.id+'"></a>';
   if(focus.leg) h+=' · <a href="provenance.html#leg-'+focus.leg+'">Leg '+focus.leg+'</a>';
@@ -1375,7 +1404,7 @@ function renderEpisodes(focus){
   var ms=detail.querySelectorAll(".mention.ep");
   eps.forEach(function(e,i){ var t=ms[i].querySelector("h3"); if(t) t.textContent=e.title; ms[i].querySelector(".txt").textContent=e.summary; });
   if(!focus.drawn){ detail.querySelector(".where").textContent=focus.where; detail.querySelector(".note").textContent=focus.note; }
-  if(p) detail.querySelector(".toplace").textContent="The place: "+p.name;
+  if(p){ detail.querySelector(".toplace").textContent="The place: "+p.name; wireTrail(p); }
   detail.hidden=false;
   detail.querySelector(".close").addEventListener("click",closeDetail);
   var f=detail.querySelector(".mention.ep.focus");
@@ -1386,7 +1415,10 @@ svg.addEventListener("click",function(){ /* clicks on empty map keep selection *
 /* ---- buttons ---- */
 document.getElementById("fitRoute").addEventListener("click",function(){chooseBook(0,true);fit(routePts,0.88);});
 function widestView(){
-  chooseBook(0,true); setT(VB.w/2-minZoom()*(MAP.x1+MAP.x2)/2, VB.h/2-minZoom()*(MAP.y1+MAP.y2)/2, minZoom());}
+  var z=minZoom(), b=bbox(routePts);
+  chooseBook(0,true);
+  setT(hold(VB.w,b.x1,b.x2,z,VB.w/2-z*(MAP.x1+MAP.x2)/2), hold(VB.h,b.y1,b.y2,z,VB.h/2-z*(MAP.y1+MAP.y2)/2), z);
+}
 document.getElementById("fitAll").addEventListener("click",widestView);
 /* the book menu: the one control that sets the zoom, because the viewer asks it to.
    A book fits the view to the stretch of the march it tells and shows every drawn

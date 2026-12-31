@@ -344,12 +344,13 @@ order:
   and their stadia under it (stadia alone once a parasang no longer fits), each unit the
   largest value of its ladder no longer than a third of the viewport (kilometres on
   1, 1.5, 2, 3, 5, 7.5, so always between a fifth and a third; whole parasangs and
-  stadia on 1, 2, 3, 5); above the pan hint, hidden under 420 px. `PARASANG_KM` and
+  stadia on 1, 2, 3, 5); at the bottom right, hidden under 420 px. `PARASANG_KM` and
   `STADIA_PER_PARASANG` sit beside the projection constants (`docs/DECISIONS.md`).
 - **The legend** — a `<details>`, closed at first unless the fitted march clears it
   (`openLegendIfClear()`, measured against the line, not a window size). `fit()` leaves
   a strip at the foot for the scale bar (`scaleRoom()`), whose caption becomes a tooltip on
-  a map under 860 px high.
+  a map under 860 px high. An upright tablet has no scale bar (`noScale()`; the owner, 2027-01-01),
+  and the march has the full height; `hold()` keeps the march in view at the least zoom.
 - **`EPISODES`** — the episodes (`DATA.episodes`, `DATA.meta.books`): one diamond per
   location in the overlay, above and to the left of the place's marker; the highlights at
   every zoom, every drawn one above `EP_ZOOM` or when its book
@@ -370,6 +371,8 @@ order:
   mentioned, context). A label is a target like its marker; the class `hot` underlines and
   rings what is under the pointer, to say that a click opens its record. Anything new in the overlay that a label
   must avoid goes into `markBoxes`.
+- **`TRAIL`** — the stages in order, then the sortie's places: `trailRow()` puts links to the previous and the next at the foot
+  of a place's card (and of an episode card headed by its place), pinned there while a long card scrolls, and `wireTrail()` makes them work.
 - **`peopleNode()`** — a people or nation is a label in the overlay, its rect the hit
   and selection target; `layoutLabels()` places the people labels at the nearest clear one of `OFFSETS`, and hides a label that
   finds no room (never the selected or hovered one). `measure()` reads the label boxes once and

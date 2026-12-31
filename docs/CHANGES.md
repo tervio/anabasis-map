@@ -7,6 +7,13 @@ prompted by outside feedback can be traced back to the report that prompted it (
 owner, 2026-10-21: every decision stays open to revision once the first version is on
 the web).
 
+## Since 1.0
+
+- The name of the Mediterranean stands further west, clear of the Levant coast on an iPad (the owner, 2027-01-01).
+- On an upright iPad "Fit the march" shows the whole march, centred, and there is no scale bar.
+- The note "Drag to pan, scroll to zoom" is gone from the map.
+- The card of a place on the march has links to the place before and the place after it, always in sight at its foot.
+
 ## 1.0 (31 December 2026)
 
 The first version meant for readers outside the project, after twelve waves of work
