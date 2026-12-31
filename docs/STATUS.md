@@ -3,6 +3,9 @@
 Recovery point for the roadmap session (`docs/ROADMAP.md`). Updated at every step that
 finishes, skips or blocks something.
 
+Pull requests and commit ids named here and in the other documents before 2026-12-31 are those of the
+private archive, `tervio/anabasis-map-archive` (`docs/RELEASE.md`, the clean history).
+
 Waves 1 to 3: branch `claude/loving-dijkstra-961un9`, PR tervio/anabasis-map#2, merged.
 Waves 4 and 5: branch `claude/amazing-hawking-e5d2cd`, PR tervio/anabasis-map#3, merged.
 Wave 6: branch `claude/brave-ritchie-n8424o`, PR tervio/anabasis-map#4, merged.
@@ -91,6 +94,11 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     where there is room (`docs/DECISIONS.md`, "A label goes where there is room"). All type
     about 30% larger, with the layouts refitted ("All type about 30% larger").
     Labels at every zoom where there is room, with a hover that says there is a record to open.
+  - **The march ends at Pergamum (2026-12-31, the owner's decision):** 94 stages, 70 legs, the raid on Asidates a sortie
+    drawn thin; one licence, CC BY-SA 4.0, by tervio (`docs/DECISIONS.md`).
+  - **Ready for a public repository (2026-12-31, the owner's request):** clean history (`docs/RELEASE.md`); the
+    HydroRIVERS extract out of the repository (`scripts/fetch_rivers.py`; without it `fetch_geo.py` keeps the lines it has);
+    the sentence on Claude, icon and preview picture.
   - **Lakes (2026-12-31, the owner's request):** 17 lakes the basemap lacked, Copais among them, the
     Dead Sea whole, and names on 29; the Mediterranean is "The Sea (Mediterranean)"
     (`docs/DECISIONS.md`, "Lakes: names, and those the map lacked"). Open: no source dates the

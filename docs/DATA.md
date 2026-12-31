@@ -35,7 +35,7 @@ in their `meta` blocks.
 | `modern` | yes | where it is today, or an honest "uncertain, <area>"; the word `modern` stands before the first name that differs from that of 400 BC ("modern Trabzon, Turkey", but "Athens, Greece"). Turkey, never Turkiye (the build refuses it); Turkish letters, except where English has its own form (Istanbul, Izmir) |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
-| `route_sequence` | yes | integer 1–98, or `null` for places never reached. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
+| `route_sequence` | yes | integer 1–94, or `null` for places that are no stage of the march. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
 | `mentions` | yes | at least one, unless the place is a context object (then exactly none) |
 | `context` | no | `true` for a place Xenophon never names, drawn as background only: no mentions, no route stage, not listed or selectable on the map |
 | `note` | context objects only | why the place is here and where the text alludes to it |
@@ -333,7 +333,7 @@ centroid and the Delta of Thrace.
 
 ## legs.json
 
-The 74 legs between the 75 point stages (Waves 8–9), one per consecutive pair of point
+The 70 legs between the 71 point stages (Waves 8–9), one per consecutive pair of point
 stages, with the 23 region stages between them as `through`: what Xenophon says about
 each, cited, and the extent each region's path must enter. Seeded by
 `scripts/seed_legs.py`; hand edits survive only until it is re-run, so every lasting
@@ -342,7 +342,7 @@ decision goes into the script's `LEGS`, `REGIONS` and `BRANCHES` tables.
 
 | field | what |
 | --- | --- |
-| `n` | 1 to 73, the leg's number |
+| `n` | 1 to 70, the leg's number |
 | `from`, `to`, `from_seq`, `to_seq` | the two point stages' ids and `route_sequence` numbers |
 | `through[]` | the region stages between the ends, in march order: `{id, seq, extent, note, excursion?}`. `extent.kind` is `polygon` (the region's `areas.json` polygon, `source: "data/areas.json"`), `argued` (`shape` `disc` with `radius_km` about the label, `corridor` with `river` or `coast: true`, `max_km` and `between` two points given as stage ids or `[lon, lat]`, or `polygon` with a closed `ring`; `confidence: argued`, `sources[]`, `refs[]` resolving, and `why_not_polygon` where an `areas.json` polygon exists and is not used) or `unknown` (a `note`; constrains nothing). `excursion: true` marks a sortie from the stage before and back (the Drilae), which constrains nothing |
 | `mode` | `march` (the path never touches water) or `sail` (the body whose line is drawn went by ship, or no land path exists) |
@@ -367,6 +367,7 @@ from the `BRANCHES` table.
 | `name`, `unit`, `who`, `size` | a short name for sentences ("Menon's division"), the body as the text describes it, its leader, its size where the text gives it |
 | `mode`, `sail` | `march` or `sail`, a sail branch cited as a sail leg is |
 | `from`, `to`, `from_seq`, `to_seq`, `legs` | the point stages where it parted from and rejoined the line, and the legs between them |
+| `via`, `summary` | only on a sortie (D29, the raid on Asidates), which leaves and returns to one stage and spans no leg: the places it reached, in order, which are not stages, and what the line stands for |
 | `through`, `clues`, `constraints`, `attested`, `refs`, `notes` | as on a leg; `through` names the region stages it passes, with the legs' extents |
 | `why_uncertain` | where the text gives no way at all (Menon's road over the Taurus): the branch is uncertain whatever the search finds |
 | `notes[]` | everything that is not Xenophon: a commentator's view with its citation, what was dropped or changed |
@@ -483,8 +484,8 @@ every episode, and every highlight an episode that is drawn.
 Curated by hand; read by every output. `version` and `status` (`pre-release` until the
 owner says the version is published, then `release`) and `date` (YYYY-MM-DD) make the
 line the About page states (`common.release_line`); `repository` and `issues` are where the
-source lives and corrections go; `licences.code` and `licences.data` name the licence and
-its file, which must exist; `credits[]` is `{what, who, licence, url}` for every source
+source lives and corrections go; `licence` is `{name, url, by, file, notes, covers}`, the one licence of
+everything of the project's own, its text (`LICENSE`) and the exceptions (`LICENSE-DATA.md`), both of which must exist; `credits[]` is `{what, who, licence, url}` for every source
 the pages draw on, rendered on `about.html#credits`. Validated by
 `common.validate_release`.
 

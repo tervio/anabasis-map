@@ -10,7 +10,7 @@
       "sail": "that body went by ship (sail.why cited, with the passage) or no land path joins the stages (sail.why 'must have been'); the path is over water"
     },
     "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a march leg whose body first went by ship has a voyage to its landing, cited, the landing argued with its source; a march path never touches water",
-    "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md)",
+    "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md); a sortie is a branch that leaves and returns to one stage, by the places in `via` (D29, the raid on Asidates)",
     "constraints": {
       "bank": "the river named (a river place id of data/geo.json's named rivers) stayed on the given side of the marchers",
       "corridor": "the march followed the river named, or the coast, within max_km of it",
@@ -33,8 +33,8 @@
       "Every sail leg says why (`sail.why`, cited); the Wave 8 sail legs are kept except Salmydessus-Lampsacus."
     ],
     "counts": {
-      "legs": 74,
-      "point_stages": 75,
+      "legs": 70,
+      "point_stages": 71,
       "region_stages": 23,
       "regions_passed": 23,
       "extents_by_kind": {
@@ -54,7 +54,7 @@
       "stathmoi_total": 200,
       "parasangs_total": 823,
       "modes": {
-        "march": 68,
+        "march": 64,
         "sail": 6
       },
       "sail_why": {
@@ -62,15 +62,15 @@
         "must have been": 0
       },
       "with_voyage": 1,
-      "branches": 5,
+      "branches": 6,
       "branches_by_mode": {
-        "march": 2,
+        "march": 3,
         "sail": 3
       },
       "zero_length": 3,
-      "clues": 141,
+      "clues": 136,
       "constraints": 29,
-      "attested": 29
+      "attested": 28
     }
   },
   "legs": [
@@ -3632,117 +3632,6 @@
       "constraints": [],
       "attested": 0,
       "notes": []
-    },
-    {
-      "n": 71,
-      "from": "pergamum",
-      "to": "asidates_tower",
-      "from_seq": 94,
-      "to_seq": 95,
-      "mode": "march",
-      "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.8.8",
-        "7.8.14"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "by night from Pergamum, with Hellas' cousin and Daphnagoras as guides, to Asidates' tower; the arrival about midnight",
-          "ref": "7.8.8"
-        },
-        {
-          "text": "the retreat in a hollow square, the Carcasus barely crossed, half the party wounded",
-          "ref": "7.8.14"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "A night raid by a few hundred men, not the army."
-      ]
-    },
-    {
-      "n": 72,
-      "from": "asidates_tower",
-      "to": "halisarna",
-      "from_seq": 95,
-      "to_seq": 96,
-      "mode": "march",
-      "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.8.14"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "Procles from Halisarna and Teuthrania joins the rescue of Xenophon's party",
-          "ref": "7.8.14"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "In the text Halisarna sends a rescue party to the tower; the army does not go there. The dataset's sequence has it as a stage and the leg is drawn as such."
-      ]
-    },
-    {
-      "n": 73,
-      "from": "halisarna",
-      "to": "parthenium",
-      "from_seq": 96,
-      "to_seq": 97,
-      "mode": "march",
-      "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.8.20"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "Asidates moves to villages under Parthenium, where Xenophon's party takes him",
-          "ref": "7.8.20"
-        }
-      ],
-      "constraints": [],
-      "attested": 0,
-      "notes": []
-    },
-    {
-      "n": 74,
-      "from": "parthenium",
-      "to": "apollonia_mysia",
-      "from_seq": 97,
-      "to_seq": 98,
-      "mode": "march",
-      "through": [],
-      "stathmoi": null,
-      "parasangs": null,
-      "figures": [],
-      "refs": [
-        "7.8.14"
-      ],
-      "halt_days": 0,
-      "clues": [
-        {
-          "text": "troops from Parthenium, Apollonia and the neighbouring places came to the tower",
-          "ref": "7.8.14"
-        }
-      ],
-      "constraints": [],
-      "attested": null,
-      "notes": [
-        "In the text Apollonia sends troops to the tower; the army does not go there, and after the raid it returned to Pergamum (7.8.23). The dataset's sequence ends here and the leg is drawn as such."
-      ]
     }
   ],
   "branches": [
@@ -4030,6 +3919,59 @@
       "notes": [
         "The text does not say whether his first stretch through the Heracleotid kept to the coast; the corridor is applied to the whole way."
       ]
+    },
+    {
+      "id": "raid-on-asidates",
+      "case": "D29",
+      "name": "the raid on Asidates",
+      "unit": "Xenophon with the officers who had been his staunchest friends; the next night the whole army",
+      "who": "Xenophon",
+      "size": "the first party not counted in the text, six hundred who wished to join it being turned away (7.8.8); then the whole army",
+      "mode": "march",
+      "from": "pergamum",
+      "to": "pergamum",
+      "from_seq": 94,
+      "to_seq": 94,
+      "legs": [],
+      "through": [],
+      "clues": [
+        {
+          "text": "by night from Pergamum, with Hellas' cousin and Daphnagoras as guides, to Asidates' tower; the arrival about midnight",
+          "ref": "7.8.8"
+        },
+        {
+          "text": "the retreat in a hollow square, the Carcasus barely crossed, nearly half the party wounded",
+          "ref": "7.8.14"
+        },
+        {
+          "text": "the next day the whole army is led out under cover of night, as if into Lydia",
+          "ref": "7.8.20"
+        },
+        {
+          "text": "Asidates moves to villages under Parthenium, where Xenophon's party takes him",
+          "ref": "7.8.20"
+        },
+        {
+          "text": "back to Pergamum, where Thibron takes over the army",
+          "ref": "7.8.20"
+        }
+      ],
+      "constraints": [],
+      "attested": null,
+      "refs": [
+        "7.8.8",
+        "7.8.14",
+        "7.8.20"
+      ],
+      "notes": [
+        "The two outings are merged: the way from the tower to Parthenium stands for the return to Pergamum and the second setting out, of which the text gives no road.",
+        "Until 2026-12-31 the dataset had the tower, Halisarna, Parthenium and Apollonia as stages 95 to 98. The army was never at Halisarna, from which Procles came to help, or at Apollonia, which sent troops against it; the march ends at Pergamum (7.8.20)."
+      ],
+      "via": [
+        "asidates_tower",
+        "parthenium"
+      ],
+      "summary": "Two outings from Pergamum drawn as one thin line: by night to the tower of Asidates, which was not taken, and back; then with the whole army to the villages under Parthenium, where Asidates was captured, and back to Pergamum"
     }
   ]
 }

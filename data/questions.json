@@ -59,7 +59,7 @@
         "1.5.3",
         "2.4.7"
       ],
-      "see": "CLAUDE.md, known weak points"
+      "see": "docs/DECISIONS.md"
     },
     {
       "id": "the-centrites-ford",

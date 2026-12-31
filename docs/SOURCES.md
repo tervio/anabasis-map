@@ -161,7 +161,8 @@ systems", *Hydrological Processes* 27(15): 2171–2186; https://www.hydrosheds.o
 Licence: the HydroSHEDS licence, free for non-commercial and commercial use with
 attribution and the citation. The Europe and Middle East shapefile was clipped to the
 box and cut to reaches of mean discharge of at least 1 m³/s (`ORD_FLOW` ≤ 6, 33,940
-reaches) as `data/raw/hydrorivers_v10_box.geojson.gz`. `scripts/fetch_geo.py` draws the
+reaches) as `data/raw/hydrorivers_v10_box.geojson.gz`, which the licence does not let us
+pass on by itself: `scripts/fetch_rivers.py` makes it and git ignores it. `scripts/fetch_geo.py` draws the
 reaches of at least 10 m³/s at the fine level (geometry only) and, from its
 `NAMED_RIVERS` table, one main stem per river place Xenophon names, identified by hand
 against the discharge and the modern course; the route inference (Wave 8) prices the

@@ -880,10 +880,6 @@ The per-leg table, from `data/route.json` (run 2026-12-25, after Wave 12, the ow
 | 68 | Adramyttium → Certonus |  | march | uncertain | 31 | 31 |  |  | 0.5 | 0.0 | 9% |
 | 69 | Certonus → Plain of the Caicus |  | march | uncertain | 31 | 29 |  |  | 2.6 | 0.0 | 26% |
 | 70 | Plain of the Caicus → Pergamum |  | march | attested | 11 | 11 |  |  | 0.5 | 0.5 | 96% |
-| 71 | Pergamum → Tower of Asidates |  | march | uncertain | 18 | 17 |  |  | 1.8 | 0.5 | 84% |
-| 72 | Tower of Asidates → Halisarna |  | march | uncertain | 17 | 17 |  |  | 0.4 | – | 25% |
-| 73 | Halisarna → Parthenium |  | march | uncertain | 20 | 18 |  |  | 0.0 | – | 16% |
-| 74 | Parthenium → Apollonia (Mysian) |  | march | uncertain | 29 | 28 |  |  | 0.5 | – | 15% |
 <!-- route-table-end -->
 
 **The scale bar: a parasang of 30 stadia at 5.63 km, true at 38°N.** Both maps carry a
@@ -1177,6 +1173,30 @@ trench first and two more days of advance before the battle (1.7.14-1.8.1).
 - **Not read:** J. Reade, "Xenophon's route through Babylonia and Assyria", *Iraq* 77 (2015), closed;
   O. Lendle, *RhM* 129 (1986), whose server did not answer; both are in
   `docs/SOURCES_WANTED.md`.
+
+## The march ends at Pergamum (2026-12-31)
+
+The dataset had four stages after Pergamum: the Tower of Asidates, Halisarna, Parthenium and Apollonia, joined
+by legs 71 to 74. The text has no such march. The army reached Pergamum (7.8.8); Xenophon went out by night with
+picked men against the tower and came back; the next day he led out the whole army, took Asidates in the villages under
+Parthenium and "returned again to Pergamus", where Thibron took the army over (7.8.20). Procles came from Halisarna to help, and
+Apollonia sent troops against them: the army was at neither. So (the owner's decision):
+
+- The march ends at stage 94, Pergamum, after 70 legs. Nothing before it is renumbered, and legs 1 to 70 are unchanged.
+- The raid (D29) is a sortie: one thin line from Pergamum by the tower and Parthenium and back, two outings merged into
+  one, as its card says. It is the only sortie drawn, because it is the only one with places of its own that
+  would otherwise hang in the air after the last stage; the others stay episodes.
+- The tower and Parthenium have no number and stand after Pergamum in the lists under the raid's name. Halisarna and
+  Apollonia are places he only mentions, with Comania; their mentions are now "home of" and "troops from here".
+- The retreat across the Carcasus (VII.27), a placeholder midway along the old leg 71, is on the raid's line at the same spot.
+
+## One licence, by tervio (2026-12-31)
+
+Everything of the project's own is under CC BY-SA 4.0, credited to "tervio", the owner's choice; the code had been
+under MIT. No copyright notice is stated beside it: the licence asks for credit, not for a notice, and
+allows a pseudonym. Creative Commons advises a software licence for code, chiefly because CC licences say nothing of patents or
+source code; for scripts that serve one dataset the owner prefers a single licence. Third parties' parts keep
+their own terms (`LICENSE-DATA.md`).
 
 ## Shaky, and knowingly so
 
@@ -1484,7 +1504,7 @@ under the last leg it spans.
 - **D26. The night deputation from Perinthus to Seuthes' tower and back** (Book VII). A real separate movement, but a handful of men out and back to camp in one night. Xenophon took Phryniscus, Polycrates, a trusted man from each of the other generals except Neon, and the interpreter sixty furlongs to Seuthes' tower, and they were back before day (7.2.15, 7.3.1).
 - **D27. The night raid on the villages at the foot of the hills with the youngest hoplites, the rest following** (Book VII). A real separate movement, but short and inside one region. Seuthes took Xenophon and the youngest hoplites by night from the camp in the Thynian lowland to the villages at the foot of the hills, reached by daybreak (7.4.5).
 - **D28. Xenophon's errands from Medosades' villages: to the Lacedaemonians and Medosades, then to Seuthes' camp** (Book VII). A small party out and back. From the army's quarters in Medosades' villages, Xenophon went with picked men to the Lacedaemonians and with them to Medosades.
-- **D29. The raid on Asidates' tower from Pergamum and back** (Book VII). A sortie that returned to its base. Xenophon and the officers who had been his staunchest friends went by night from Pergamum to Asidates' tower, failed to take it, and fought their way back across the Carcasus to Pergamum with about two hundred captives (7.8.8-7.8.14), while the army stayed at Pergamum.
+- **D29. The raid on Asidates' tower from Pergamum and back** (Book VII). A sortie that returned to its base; drawn since 2026-12-31 ("The march ends at Pergamum"). Xenophon and the officers who had been his staunchest friends went by night from Pergamum to Asidates' tower, failed to take it, and fought their way back across the Carcasus to Pergamum with about two hundred captives (7.8.8-7.8.14), while the army stayed at Pergamum.
 
 ### Not divisions of the march
 

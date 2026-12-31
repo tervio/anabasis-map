@@ -22,6 +22,7 @@ data/episodes.json, data/provenance.json and data/reconstructions.json so the nu
 there cannot drift from the data.
 """
 
+import re
 import argparse
 import json
 import sys
@@ -137,6 +138,11 @@ def main():
         common.OUTPUTS["provenance"]: build_provenance.build(ctx),
     }
     outputs[common.OUTPUTS["about"]] = build_about(ctx)
+    outputs = {name: common.with_card(doc, name, ctx.release) for name, doc in outputs.items()}
+    left = [f"{name}: the placeholder {m} was not filled" for name, doc in outputs.items()
+            for m in sorted(set(re.findall(r"__[A-Z]+__", re.sub(r"base64,[^\")]+", "", doc))))]
+    if not report("placeholders", left):
+        return 1
     # the map selects its hash in script: a place id, or ep- and an episode id
     virtual = {common.OUTPUTS["map"]: {p["id"] for p in common.named(ctx.places["places"])}
                | {"ep-" + e["id"] for e in ctx.episodes["episodes"]}}
@@ -181,6 +187,7 @@ def main():
     for name, doc in outputs.items():
         (common.DIST / name).write_text(doc, encoding="utf-8")
         print(f"built dist/{name}  {len(doc.encode('utf-8')) // 1024} KB")
+    (common.DIST / common.PREVIEW.name).write_bytes(common.PREVIEW.read_bytes())
     NAME_REPORT.write_text(names["text"], encoding="utf-8")
     print(f"wrote {NAME_REPORT.relative_to(common.ROOT)}")
     return 0
@@ -288,7 +295,7 @@ def build_about(ctx):
     credits = "\n".join(
         f'<li><b>{common.esc(c["what"])}</b>: '
         + (f'<a href="{common.esc(c["url"])}">{common.esc(c["who"])}</a>' if c.get("url") else common.esc(c["who"]))
-        + f'; {common.esc(c["licence"])}.</li>' for c in r["credits"])
+        + f'; {common.esc(c["licence"])}.{" <small>" + common.esc(c["notice"]) + "</small>" if c.get("notice") else ""}</li>' for c in r["credits"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,10 +303,8 @@ def build_about(ctx):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · The march of the Ten Thousand, 401–399 BC</title>
 <meta name="description" content="About a set of pages on Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, and the provenance of every coordinate.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{common.FONTS}" rel="stylesheet">
 <style>
+{common.font_css()}
 {common.theme_css()}
 *,*::before,*::after{{box-sizing:border-box}}
 body{{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.5;-webkit-font-smoothing:antialiased}}
@@ -338,11 +343,13 @@ code{{-webkit-hyphens:manual;hyphens:manual}}
 </ul>
 <h2 id="feedback">Corrections and questions</h2>
 <p>This is a first version, and every decision in it is open to revision. Where the data stops for want of a source, the provenance page says so: its <a href="{o['provenance']}#open-questions">open questions</a> ({len(ctx.questions['questions'])} of them) name what would settle each. A correction is most useful with its source, a page or a coordinate: <a href="{common.esc(r['issues'])}">open an issue</a> on the <a href="{common.esc(r['repository'])}">repository</a>, where the data, the scripts that build these pages and the record of every decision are kept.</p>
+<h2 id="made-with">How it was made</h2>
+<p>{common.esc(r['made_with'])}</p>
 <h2 id="credits">Credits and licences</h2>
 <ul class="credits">
 {credits}
 </ul>
-<p class="foot">{common.esc(common.release_line(r))}. The dataset, the documentation and these pages' content are {common.esc(r['licences']['data']['name'])} (<a href="{common.esc(r['licences']['data']['url'])}">licence</a>), the share-alike because ten of the region outlines derive from a CC BY-SA map; the code is {common.esc(r['licences']['code']['name'])}. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+<p class="foot">{common.esc(common.release_line(r))}. By {common.esc(r['licence']['by'])}, under the licence {common.esc(r['licence']['name'])} (<a href="{common.esc(r['licence']['url'])}">its terms</a>): it covers {common.esc(r['licence']['covers'].replace(' below', ' above'))}. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
 </div>
 </body>
 </html>

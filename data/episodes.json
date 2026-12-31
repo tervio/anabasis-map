@@ -20,8 +20,8 @@
       },
       "located": {
         "place": 118,
-        "leg": 50,
-        "branch": 1,
+        "leg": 49,
+        "branch": 2,
         "region": 10,
         "none": 4
       },
@@ -2838,7 +2838,7 @@
       },
       "confidence": "high",
       "summary": "At midnight the raiders fail to storm the high tower and tunnel through a wall eight bricks thick; at dawn a defender spits a man through the thigh.",
-      "location_note": "The raiders reach the tower itself about midnight; the dataset carries the tower as a stage, its coordinate of low confidence."
+      "location_note": "The raiders reach the tower itself about midnight; the dataset's point for the tower is of low confidence."
     },
     {
       "n": "VII.27",
@@ -2848,12 +2848,12 @@
         "7.8.14"
       ],
       "at": {
-        "leg": 71,
-        "fraction": 0.5
+        "branch": "raid-on-asidates",
+        "fraction": 0.177
       },
       "confidence": "low",
       "summary": "Driving stock and slaves in a hollow square under arrows and slingstones, helped by Gongylus and Procles, they recross the Carcasus with half the men wounded.",
-      "location_note": "The raiders retreat from the tower to Pergamum and barely cross the river Carcasus. The dataset's Carcasus is Pleiades' Karkasos, a label point north-east of Pergamum 17 km off this leg rather than the crossing, while Ainsworth (p. 232) reads the crossing as the Caicus. No source places the tower or the crossing, so the midpoint of the raid's leg is a placeholder."
+      "location_note": "The raiders retreat from the tower to Pergamum and barely cross the river Carcasus. The dataset's Carcasus is Pleiades' Karkasos, a label point north-east of Pergamum 17 km off this line rather than the crossing, while Ainsworth (p. 232) reads the crossing as the Caicus. No source places the tower or the crossing, so the midpoint of the raid's way to the tower is a placeholder."
     },
     {
       "n": "VII.28",

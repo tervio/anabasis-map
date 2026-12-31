@@ -4,7 +4,7 @@ data/episodes.json, data/geo.json, the relief of data/terrain.json (as a data UR
 and the line of march of data/route.json inlined into src/map.template.html.
 
 The page is deliberately a single self-contained file: no bundler, no runtime fetch,
-no network at view time (the only external request is the Google Fonts stylesheet).
+no network at view time.
 Importable (build(ctx) returns the page) and runnable on its own:
 
     python3 scripts/build_map.py
@@ -31,6 +31,7 @@ def build(ctx):
     doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}
     # peoples and nations: prominence, the map label and the argued extent are derived
     # here, in the build, so the page derives nothing
+    raids = common.sortie_places(ctx)
     for p in doc["places"]:
         if p.get("alt_names"):
             p["alt_names"] = common.also_names(p)
@@ -40,6 +41,9 @@ def build(ctx):
             p["stage_kind"] = common.stage_kind(p)
             if p["stage_kind"] == "region":
                 p["through_label"] = through_label(p["name"])
+        if p["id"] in raids:
+            br = raids[p["id"]]
+            p["raid"] = {"branch": br["id"], "seq": br["from_seq"], "order": br["via"].index(p["id"])}
         if common.is_people(p):
             p["people"] = True
             p["prominence"] = common.prominence(p)
@@ -71,13 +75,13 @@ def build(ctx):
                             "branches": common.branches_for_drawing(ctx)}, ensure_ascii=False, separators=(",", ":"))
 
     tpl = common.TEMPLATE.read_text(encoding="utf-8")
-    for slot in ("__DATA__", "__GEO__", "__TERRAIN__", "__ROUTE__"):
+    for slot in ("__FONTS__", "__DATA__", "__GEO__", "__TERRAIN__", "__ROUTE__"):
         if tpl.count(slot) != 1:
             raise ValueError(f"template must contain exactly one {slot} placeholder")
     for name, text in ((common.PLACES.name, raw), (common.GEO.name, geo_raw), (common.TERRAIN.name, terrain_raw), (common.ROUTE.name, route_raw)):
         if "</script" in text.lower():
             raise ValueError(f"{name} contains a </script sequence and cannot be inlined safely")
-    return (tpl.replace("__DATA__", raw).replace("__GEO__", geo_raw).replace("__TERRAIN__", terrain_raw)
+    return (tpl.replace("__FONTS__", common.font_css()).replace("__DATA__", raw).replace("__GEO__", geo_raw).replace("__TERRAIN__", terrain_raw)
             .replace("__ROUTE__", route_raw))
 
 

@@ -8,10 +8,10 @@
   "date": "2026-12-25",
   "repository": "https://github.com/tervio/anabasis-map",
   "issues": "https://github.com/tervio/anabasis-map/issues",
-  "licences": {
-    "code": {"name": "MIT", "file": "LICENSE", "covers": "the scripts, the page template and the code in the built pages"},
-    "data": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "LICENSE-DATA.md", "covers": "the dataset, the documentation and the content of the built pages, except what is public domain or under its own licence below"}
-  },
+  "site": "https://tervio.github.io/anabasis-map/",
+  "made_with": "Claude, the AI model of Anthropic (Claude Opus 5, Opus 5.5, Opus 5.6 and Fable 5.1), wrote the code and most of the notes and did most of the searching and reading of sources, under the direction of tervio, who made the decisions. Sources are cited throughout so that any statement can be checked.",
+  "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/", "by": "tervio", "file": "LICENSE", "notes": "LICENSE-DATA.md",
+    "covers": "the pages, the dataset, the documentation and the code, except what is public domain or under its own licence below"},
   "credits": [
     {"what": "The text", "who": "Xenophon, Anabasis, translated by H. G. Dakyns; Project Gutenberg eBook #1170", "licence": "public domain", "url": "https://www.gutenberg.org/ebooks/1170"},
     {"what": "Where each section begins", "who": "C. L. Brownson's Loeb translation, Perseus Digital Library (canonical-greekLit), consulted", "licence": "CC BY-SA 4.0", "url": "https://github.com/PerseusDL/canonical-greekLit"},
@@ -19,7 +19,7 @@
     {"what": "Modern villages, hills and ruins the commentators name", "who": "GeoNames (geonames.org), an extract of the country dumps", "licence": "CC BY 4.0", "url": "https://www.geonames.org/"},
     {"what": "Basemap and modern towns", "who": "Natural Earth 5.1.2", "licence": "public domain", "url": "https://www.naturalearthdata.com/"},
     {"what": "Relief", "who": "ETOPO 2022 Global Relief Model, NOAA National Centers for Environmental Information", "licence": "public domain", "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"},
-    {"what": "Rivers", "who": "HydroRIVERS v1.0, B. Lehner and G. Grill (2013), Hydrological Processes 27(15)", "licence": "HydroSHEDS licence, with attribution", "url": "https://www.hydrosheds.org/products/hydrorivers"},
+    {"what": "Rivers", "who": "HydroRIVERS v1.0, B. Lehner and G. Grill (2013), Hydrological Processes 27(15)", "licence": "HydroSHEDS licence, with attribution", "url": "https://www.hydrosheds.org/products/hydrorivers", "notice": "This product, the Anabasis map, incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within the Anabasis map, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org."},
     {"what": "Roman roads", "who": "Itiner-e, P. de Soto, A. Pažout, T. Brughmans et al. (2025), Scientific Data", "licence": "CC BY 4.0", "url": "https://doi.org/10.5281/zenodo.17122148"},
     {"what": "The head of the Persian Gulf c. 400 BC", "who": "after B. Geyer and M. Sauvage (2020), digitised by A. de Graauw, Ancient Ports Antiques", "licence": "CC BY 4.0", "url": "https://www.ancientportsantiques.com/"},
     {"what": "The gulfs of Miletus and Ephesus in the Classical period", "who": "Ancient World Mapping Center, geodata, after the Barrington Atlas; contains information from its open-water database and from OpenStreetMap", "licence": "ODbL 1.0", "url": "https://github.com/AWMC/geodata"},
@@ -43,6 +43,6 @@
     {"what": "Reconstructions of the route", "who": "W. J. Hamilton, Researches in Asia Minor, Pontus, and Armenia, 2 vols (1842), archive.org scans", "licence": "public domain", "url": "https://archive.org/details/researchesinasia02hami"},
     {"what": "Reconstructions of the route", "who": "H. F. Tozer, Turkish Armenia and Eastern Asia Minor (1881), archive.org scan", "licence": "public domain", "url": "https://archive.org/details/turkisharmeniaea00tozeuoft"},
     {"what": "Reconstructions of the route", "who": "W. M. Ramsay, The Historical Geography of Asia Minor (1890), archive.org scan", "licence": "public domain", "url": "https://archive.org/details/bub_gb_Y0sZAAAAYAAJ"},
-    {"what": "Typefaces", "who": "IBM Plex Sans Condensed and Spectral, served by Google Fonts", "licence": "SIL Open Font License", "url": "https://fonts.google.com/"}
+    {"what": "Typefaces", "who": "IBM Plex Sans Condensed (© 2017 IBM Corp., Reserved Font Name \"Plex\") and Spectral (© 2017 The Spectral Project Authors), from Google Fonts", "licence": "SIL Open Font License", "url": "https://fonts.google.com/"}
   ]
 }

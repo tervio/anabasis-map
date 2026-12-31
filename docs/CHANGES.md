@@ -13,14 +13,14 @@ The first version meant for readers outside the project, after twelve waves of w
 (`docs/ROADMAP.md`, `docs/STATUS.md`). It was first prepared on 21 October 2026 and not
 published then; the research done since is part of it (the owner, 2026-12-25).
 
-- **The dataset:** 195 places Xenophon names and 7 drawn for context, 263 mentions, each
-  cited to its section of Dakyns' translation; 98 stages of the march, 75 points and 23
+- **The dataset:** 195 places Xenophon names and 7 drawn for context, 262 mentions, each
+  cited to its section of Dakyns' translation; 94 stages of the march, 71 points and 23
   regions; 51 peoples and nations, 23 with an argued extent; 183 episodes of the story,
   107 drawn; sourced alternative locations for 19 places.
-- **The line of march:** 74 legs inferred from the text, the terrain, the Roman roads and
+- **The line of march:** 70 legs inferred from the text, the terrain, the Roman roads and
   309 cited waypoints from 19 sources, Rennell (1816) to Brennan and Tuplin (2023); 13
-  attested by the text, 13 inferred, 48 uncertain, each saying why; 25 of 40 parasang
-  figures flagged; five branches where the army divided.
+  attested by the text, 13 inferred, 44 uncertain, each saying why; 25 of 39 parasang
+  figures flagged; five branches where the army divided, and the raid on Asidates.
 - **The text:** Dakyns' translation as printed in 1890, with every printed section number
   at the words its section begins with; the Gutenberg file's abridgement of his notes is
   left.
@@ -138,6 +138,12 @@ the research folded in" and after).
 - **Lakes (2026-12-31):** named on the map, a modern name always in parentheses, and seventeen added that the
   basemap lacked, among them Copais by Thebes and Boebeis, both since drained; the Dead Sea is whole. The
   lake of Antioch is left out, because it was very small or absent about 400 BC. No leg changes.
+- **The end of the march (2026-12-31):** the line stops at Pergamum, stage 94, where the army was handed over; the
+  Tower of Asidates and Parthenium are on the raid from there and back, a thin line, and Halisarna and
+  Apollonia, where the army never was, are only mentioned. No other stage or leg changes its number.
+- **Licence (2026-12-31):** CC BY-SA 4.0 for all of it, by tervio; the code was under MIT.
+- **Before publication (2026-12-31):** the About page says how the site was made; every page has an icon and
+  a picture for shared links; the typefaces are in the pages, which now ask no other server for anything; the HydroRIVERS extract is no longer in the repository, and its notice is in the credits.
 - **Seas (2026-12-31):** the Mediterranean is "The Sea (Mediterranean)", and the Propontis (Marmara Sea) is named
   once one zooms in a little.
 - **Mount Taurus is "Mountains of Cilicia" (2026-12-31):** the name Taurus is not found before Theophrastus.

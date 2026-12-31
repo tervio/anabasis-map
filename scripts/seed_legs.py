@@ -658,19 +658,6 @@ clues=[("one stage, three parasangs, in order of battle; in the middle of the da
     "pergamum": dict(
         clues=[("and so to Pergamum in Mysia", "and so reached Pergamus in Mysia")],
         attested=0),
-    "asidates_tower": dict(
-        clues=[("by night from Pergamum, with Hellas' cousin and Daphnagoras as guides, to Asidates' tower; the arrival about midnight", "About midnight they arrived"),
-               ("the retreat in a hollow square, the Carcasus barely crossed, half the party wounded", "barely crossed the river Carcasus")],
-        notes=["A night raid by a few hundred men, not the army."]),
-    "halisarna": dict(
-        clues=[("Procles from Halisarna and Teuthrania joins the rescue of Xenophon's party", "Procles, from Halisarna and Teuthrania, a descendant of Damaratus")],
-        notes=["In the text Halisarna sends a rescue party to the tower; the army does not go there. The dataset's sequence has it as a stage and the leg is drawn as such."]),
-    "parthenium": dict(
-        clues=[("Asidates moves to villages under Parthenium, where Xenophon's party takes him", "took up quarters in some villages lying under the town of Parthenium")],
-        attested=0),
-    "apollonia_mysia": dict(
-        clues=[("troops from Parthenium, Apollonia and the neighbouring places came to the tower", "and more from Parthenium, and more again from Apollonia")],
-        notes=["In the text Apollonia sends troops to the tower; the army does not go there, and after the raid it returned to Pergamum (7.8.23). The dataset's sequence ends here and the leg is drawn as such."]),
 }
 
 
@@ -850,6 +837,16 @@ BRANCHES = [
          constraints=[dict(kind="corridor", coast=True, max_km=25, clue=1)],
          attested=1,
          notes=["The text does not say whether his first stretch through the Heracleotid kept to the coast; the corridor is applied to the whole way."]),
+    dict(id="raid-on-asidates", case="D29", name="the raid on Asidates", unit="Xenophon with the officers who had been his staunchest friends; the next night the whole army", who="Xenophon",
+         size="the first party not counted in the text, six hundred who wished to join it being turned away (7.8.8); then the whole army", mode="march", start="pergamum", via=["asidates_tower", "parthenium"], end="pergamum",
+         summary="Two outings from Pergamum drawn as one thin line: by night to the tower of Asidates, which was not taken, and back; then with the whole army to the villages under Parthenium, where Asidates was captured, and back to Pergamum",
+         clues=[("by night from Pergamum, with Hellas' cousin and Daphnagoras as guides, to Asidates' tower; the arrival about midnight", "About midnight they arrived"),
+                ("the retreat in a hollow square, the Carcasus barely crossed, nearly half the party wounded", "barely crossed the river Carcasus"),
+                ("the next day the whole army is led out under cover of night, as if into Lydia", "led out the whole army under cover of night"),
+                ("Asidates moves to villages under Parthenium, where Xenophon's party takes him", "took up quarters in some villages lying under the town of Parthenium"),
+                ("back to Pergamum, where Thibron takes over the army", "After that they returned again to Pergamus")],
+         notes=["The two outings are merged: the way from the tower to Parthenium stands for the return to Pergamum and the second setting out, of which the text gives no road.",
+                "Until 2026-12-31 the dataset had the tower, Halisarna, Parthenium and Apollonia as stages 95 to 98. The army was never at Halisarna, from which Procles came to help, or at Apollonia, which sent troops against it; the march ends at Pergamum (7.8.20)."]),
 ]
 
 # What Wave 9 dropped or changed from the Wave 8 file, written to meta.changes_from_wave8
@@ -898,12 +895,17 @@ def build_branches(ctx, text, legs):
             raise SystemExit(f"branch {bid}: duplicate id")
         ids.add(bid)
         a, b = spec["start"], spec["end"]
-        if a not in seq_of or b not in seq_of or seq_of[a] >= seq_of[b]:
-            raise SystemExit(f"branch {bid}: {a} and {b} must be stages in march order")
+        if a not in seq_of or b not in seq_of or (a != b if spec.get("via") else seq_of[a] >= seq_of[b]):
+            raise SystemExit(f"branch {bid}: {a} and {b} must be stages in march order, or one stage for a sortie (via)")
         br = {"id": bid, "case": spec["case"], "name": spec["name"], "unit": spec["unit"], "who": spec["who"], "size": spec["size"], "mode": spec["mode"],
               "from": a, "to": b, "from_seq": seq_of[a], "to_seq": seq_of[b],
               "legs": [l["n"] for l in legs if l["from_seq"] >= seq_of[a] and l["to_seq"] <= seq_of[b]],
               "through": [], "clues": [], "constraints": [], "attested": None, "refs": [], "notes": list(spec.get("notes", []))}
+        if spec.get("via"):
+            unknown = [v for v in spec["via"] if v not in {p["id"] for p in places}]
+            if unknown:
+                raise SystemExit(f"branch {bid}: via names no place: {unknown}")
+            br["via"], br["summary"] = list(spec["via"]), spec["summary"]
         refs = []
         for rid in spec.get("through", []):
             if rid not in through_of or not seq_of[a] < seq_of[rid] < seq_of[b]:
@@ -1110,7 +1112,7 @@ def main():
             "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
             "modes": MODES,
             "sea_rule": "a leg is sail only where the text says the body whose line is drawn went by ship (sail.why cited) or no land path joins the stages (must have been); a march leg whose body first went by ship has a voyage to its landing, cited, the landing argued with its source; a march path never touches water",
-            "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md)",
+            "branches": "a body that went its own way between two point stages while the line drawn is another's (Xenophon's where he was with a unit, else the larger body): one entry per body, cited like a leg, sail only where the text says it went by ship; the owner's cases D1 to D4 (docs/DECISIONS.md); a sortie is a branch that leaves and returns to one stage, by the places in `via` (D29, the raid on Asidates)",
             "constraints": CONSTRAINT_KINDS,
             "extents": EXTENT_KINDS,
             "parasang": "a diagnostic, not a target: Herodotus' parasang is 30 stadia, about 5.3 km; Paradeisopoulos (GRBS 54, 2014) reads Xenophon's as also an hour's march of about 3 km on rough ground",

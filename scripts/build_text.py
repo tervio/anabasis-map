@@ -305,10 +305,8 @@ def build(ctx):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xenophon, Anabasis: the text</title>
 <meta name="description" content="The Anabasis of Xenophon in H. G. Dakyns' translation, every paragraph and section anchored, place names linked to the map.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{common.FONTS}" rel="stylesheet">
 <style>
+{common.font_css()}
 {common.theme_css()}
 {CSS.strip()}
 </style>

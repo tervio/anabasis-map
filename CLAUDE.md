@@ -52,6 +52,9 @@ re-run it; the river identifications live in its `NAMED_RIVERS` table (anchor re
 what it was made with. The build warns for a river place more than 5 km from its line
 and for one with no line; the point is never moved to meet the line.
 
+**The HydroRIVERS extract is never committed.** `data/raw/hydrorivers_v10_box.geojson.gz` is git-ignored:
+its licence forbids passing the data on by itself. `scripts/fetch_rivers.py` makes it; the build does not need it.
+
 **`data/terrain.json`, `data/relief.webp`, `data/relief.jpg` and `data/terrain_mask.png`
 are generated** by `python3 scripts/fetch_terrain.py` (network for the Natural Earth
 land polygons; numpy, tifffile, Pillow, shapely) from the committed ETOPO DEM and never
@@ -84,9 +87,9 @@ reconstruction run `fetch_terrain.py` (the mask), then `infer_route.py`.
 
 **Stages are points or regions, and the line runs between the points.**
 `common.stage_kind()` derives it from the feature type: a `people/territory`, `region` or
-`district` is a region (23 of 98 stages), everything else a point. A region stage keeps
+`district` is a region (23 of 94 stages), everything else a point. A region stage keeps
 its number, mentions and label but is never an endpoint, a via point or a snapped point
-of the inference: a leg runs between consecutive point stages (74 legs) and the regions
+of the inference: a leg runs between consecutive point stages (70 legs) and the regions
 between them are constraints the path must enter, in order, each with an extent in
 `legs.json` `through` (the `areas.json` polygon where the text does not contradict it,
 else an argued disc, corridor or polygon with its sources, else `unknown`, which
@@ -110,7 +113,10 @@ that went its own way between two point stages is a **branch** (`legs.json`
 `branches[]`, from the `BRANCHES` table of `seed_legs.py`, the cases D1 to D4 of
 `docs/DECISIONS.md`), cited like a leg, run like a leg, drawn thin on both maps (dotted
 by sea); a small party out and back from a camp is not a branch, though it may be an
-episode. A march leg whose body first went by ship has a `voyage` to its landing, cited,
+episode. The one exception is the raid on Asidates (D29; the owner, 2026-12-31): the march ends at Pergamum,
+stage 94, and the raid is a **sortie**, a branch that leaves and returns to one stage by the places in
+its `via` (`common.is_sortie()`, `sortie_places()`): they have no number, and stand after the last
+stage in the lists under the raid's name. A march leg whose body first went by ship has a `voyage` to its landing, cited,
 the landing argued with its source (leg 55). A march path or branch never touches
 a water cell of the mask: `infer_route.py` fails if one does. A stage that lies in the
 sea on the mask is routed from the nearest land cell for the search only, the distance
@@ -158,7 +164,7 @@ map's "show uncertainty" toggle dashes the uncertain legs, off by default.
 
 **`data/release.json` and `data/questions.json` are curated by hand.** The first is the
 version the About page states (the other pages carry no version line, the
-owner's choice of 2026-12-31), the issues URL, the licences and the credits; the second the
+owner's choice of 2026-12-31), the issues URL, the licence (CC BY-SA 4.0 for everything of the project's own, by "tervio", never the owner's name) and the credits; the second the
 open questions the provenance page puts to readers, legs named by their two stages so a
 renumbering never breaks them. Publishing a version follows `docs/RELEASE.md`, and every
 revision gets an entry in `docs/CHANGES.md`. The repository is private until the owner
@@ -170,8 +176,8 @@ every link in every output, and rewrites `meta.counts` so the numbers in the fil
 drift from the data. Running it twice must give no diff.
 
 **Keep every output self-contained.** One file each, no bundler, no framework, no
-runtime fetch, no local storage. The only external request is the Google Fonts
-stylesheet.
+runtime fetch, no local storage. No external request at all: the fonts are
+inlined from `src/fonts/` by `common.font_css()` (`__FONTS__` in the template), the files as Google serves them.
 
 **The SVG map is set aside (the owner, 2026-12-31).** `scripts/build_svg.py OUT.svg` still
 makes it, but it is not built, published or linked, and it need not follow changes to the
@@ -244,7 +250,7 @@ Gutenberg text, most of which sit mid-paragraph; see `docs/ROADMAP.md`.
   "modern": "Trabzon, Turkiye",
   "lat": 41.0015, "lon": 39.7178,
   "coord_confidence": "high",    // high | medium | low | region
-  "route_sequence": 65,          // 1..98 position on the march, or null
+  "route_sequence": 65,          // 1..94 position on the march, or null
   "context": true,               // only on the seven places Xenophon never names: background labels,
   "note": "...", "see": ["3.2.11"],   //   no mentions, no route stage; note says why, see cites the allusion
   "alternatives": [{"lat": 41.67, "lon": 39.98, "source": "Pleiades 874492", "uri": "...", "note": "..."}],

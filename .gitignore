@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 .venv/
 refs/
+# not ours to pass on alone: scripts/fetch_rivers.py makes it (LICENSE-DATA.md)
+data/raw/hydrorivers_v10_box.geojson.gz

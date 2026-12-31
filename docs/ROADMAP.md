@@ -8,8 +8,7 @@ disagree, fix this file rather than working around it.
 ## Outputs
 
 All in `dist/`, all produced by `python3 scripts/build.py`, all self-contained: no
-framework, no runtime fetch, no local storage. The only external request any of them
-makes is the Google Fonts stylesheet.
+framework, no runtime fetch, no local storage. None of them makes an external request.
 
 | file | what | script |
 | --- | --- | --- |
@@ -66,7 +65,7 @@ mention it or "both maps" record how it was made.
 | `data/paleo.json` | reconstructed ancient geography drawn in place of the modern basemap where it matters (Wave 4) | hand-digitised, each line with a source | yes |
 | `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued or sourced (Waves 5–6) | hand-digitised or seeded by `scripts/fetch_regions.py`, each with a source | yes |
 | `data/raw/etopo2022_15s_box.tif` | ETOPO 2022 surface elevation, 15 arc-seconds, cut to the map box, Int16 metres (Wave 7) | download, cut with `gdal_translate`; the command is in `data/raw/README.md` | never |
-| `data/raw/hydrorivers_v10_box.geojson.gz` | HydroRIVERS reaches of at least 1 m³/s in the box, with discharge and network ids (Waves 7–8) | download, clipped | never |
+| `data/raw/hydrorivers_v10_box.geojson.gz` | HydroRIVERS reaches of at least 1 m³/s in the box, with discharge and network ids (Waves 7–8); not in the repository | `scripts/fetch_rivers.py` | never |
 | `data/raw/itinere_roads_2024_box.geojson.gz` | Itiner-e roads of the Roman Empire in the box (Wave 8) | download, clipped and simplified to 50 m | never |
 | `data/terrain.json` and the relief image beside it | the greyscale relief the pages blend onto the land colour, water masked from vectors (Wave 7) | `scripts/fetch_terrain.py` | never |
 | `data/legs.json` | the legs between consecutive point stages (96 in Wave 8, 73 after Wave 9): Xenophon's stages and parasangs, clues from the text, constraints on the path, the regions crossed in `through` with their extents (Waves 8–9) | hand, seeded by `scripts/seed_legs.py` | yes |
@@ -989,13 +988,12 @@ and branches, the cards, the report's counts, and the corrections approved.
 Planned 2026-10-21 with the owner, after Wave 10: (1) the owner's review of the four
 pages, the go or no-go; (2) hosting, the repository public and `dist/` on GitHub Pages by
 a workflow that rebuilds from `data/` and refuses to deploy a difference; (3) licences,
-MIT for the code and CC BY-SA 4.0 for the data and docs, the share-alike inherited from
+MIT for the code and CC BY-SA 4.0 for the data and docs (since 2026-12-31 CC BY-SA 4.0 for all of it, by tervio), the share-alike inherited from
 the satrapy polygons, with full credits; (4) corrections by the repository's issues and
 an open-questions section on the provenance page; (5) a version on every page, a log of
 revisions, a tag per version. Steps 2 to 5 are prepared and step 1 waits on the owner;
 `docs/RELEASE.md` is the checklist and the commands. Not yet planned: stable anchors for
-the legs (a renumbering breaks `#leg-N` links from outside), the web fonts served from the
-pages themselves instead of Google's, and a last pass at phone width and with the
+the legs (a renumbering breaks `#leg-N` links from outside), and a last pass at phone width and with the
 keyboard.
 
 

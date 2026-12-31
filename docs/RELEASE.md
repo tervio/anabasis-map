@@ -6,9 +6,9 @@ not publish is done; publishing waits on the owner's go after the review below.
 | step | what | state |
 | --- | --- | --- |
 | 1 | the owner's review of the pages, the go or no-go | **waiting on the owner**: the tour below |
-| 2 | hosting: the repository public, `dist/` on GitHub Pages | prepared: `.github/workflows/pages.yml`, idle while the repository is private; the switch is the commands below |
-| 3 | licences: MIT for the code, CC BY-SA 4.0 for the data and docs | done: `LICENSE`, `LICENSE-DATA.md`, `data/release.json`; credits on `about.html#credits` |
-| 4 | a way to send corrections | done: GitHub issues (live once public) with a template; the open questions on `provenance.html#open-questions` (`data/questions.json`); every page links both |
+| 2 | hosting: a public repository with a clean history, `dist/` on GitHub Pages | history cleaned; `.github/workflows/pages.yml` prepared, idle while the repository is private; the steps are below |
+| 3 | licence: CC BY-SA 4.0 for everything of the project's own, by tervio | done: `LICENSE` (its text), `LICENSE-DATA.md` (credit, exceptions), `data/release.json`; credits on `about.html#credits` |
+| 4 | a way to send corrections | done: GitHub issues (live once public) with a template; the open questions on `provenance.html#open-questions` (`data/questions.json`); the About page links both |
 | 5 | versions | done: the About page states the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
 
 ## The review tour (step 1)
@@ -16,7 +16,7 @@ not publish is done; publishing waits on the owner's go after the review below.
 Open `dist/` in a browser (any of the files; they need no server) and look at what changed
 since the last review:
 
-1. `about.html`: the new sections at the foot, "Corrections and questions" and "Credits
+1. `about.html`: "Corrections and questions", "How it was made" (the sentence on Claude), "Credits
    and licences", and the version line.
 2. `provenance.html#open-questions`: the nine questions put to readers (ten until Charmande was answered in Wave 12). Is the list the
    right one, and is the tone right for strangers?
@@ -27,9 +27,8 @@ since the last review:
    flagged (`#villages_of_parysatis`, `#caenae`).
 5. `index.html#centrites_river`: the crossing at the Botan's mouth; the Carduchian
    episodes (III.12 to IV.4) re-placed along the redrawn leg.
-6. `index.html#halys_river` and `#iris_river`: the two Pleiades points that stand
-   92 and 20 km off their rivers. Acceptable for a first version, or should the mouths be
-   taken from the river lines (a new rule)?
+6. `index.html#halys_river` and `#iris_river`, moved to their mouths, and `#kings_ditch`,
+   moved to near Falluja; the lakes, with Copais by Thebes, and the names of seas and lakes.
 7. `index.html#mariandyni`, `#atarneus`, `#parium`, `#thurii`: some of the 26 new
    places, with "Show places he only mentions" ticked.
 8. `index.html#antandrus`, `#carsus_river`, `#mossynoeci`: the corrected points and
@@ -42,24 +41,27 @@ since the last review:
     Phrygia, and the line between them.
 12. `index.html#theches` and `#gymnias`: the alternatives from the papers on
     Theches, and the rewritten open question.
+13. `index.html#pergamum`: the march ends here, stage 94; the raid on Asidates after it in the list
+    and as a thin line on the map (`#asidates_tower`, `provenance.html#branch-raid-on-asidates`).
 
 ## Before going public
 
-- **The history goes public with the repository.** It holds nothing that cannot be
-  redistributed: every file in `data/raw/` is public domain or under a licence that
-  allows it (`data/raw/README.md`), `refs/` is ignored and was never committed, and no
-  file was ever deleted from the history (checked 2026-10-21). But the commit metadata
-  carries two of the owner's e-mail addresses (a personal one, most commits, and a
-  university one, 2 commits). Public commits show them. If that is not wanted, the
-  history must be rewritten before the switch (a decision for the owner, not a default).
-- The Pages workflow uses actions/checkout v4, setup-python v5, configure-pages v5,
-  upload-pages-artifact v3 and deploy-pages v4; check for newer majors at publication.
+- **The clean history (the owner, 2026-12-31).** This repository was made on that day from the earlier
+  one, which stays private as the archive (`tervio/anabasis-map-archive`). `git filter-repo` left out the HydroRIVERS
+  extract, which its licence does not let us pass on by itself, and put `tervio` and the GitHub no-reply address for the
+  owner's name and private addresses. Rewriting the old one in place was not enough: on GitHub its old commits stay
+  reachable through the pull requests. Commit as `tervio` with the no-reply address, set in the
+  repository's own `user.name` and `user.email`.
+- Everything else in `data/raw/` is public domain or under a licence that allows it
+  (`data/raw/README.md`); `refs/` is ignored and was never committed.
+- The workflow has not run yet: it is skipped while the repository is private. Its actions were
+  brought to their current versions on 2026-12-31.
 
 ## Publishing (on the owner's go)
 
 1. In `data/release.json` set `status` to `release` and `date` to the day; head the 1.0
-   entry of `docs/CHANGES.md` with the same; build twice, commit, push.
-2. Make the repository public and turn on Pages from Actions:
+   entry of `docs/CHANGES.md` with the same; build twice, commit.
+2. Make it public and turn on Pages from Actions:
 
    ```
    gh repo edit tervio/anabasis-map --visibility public --accept-visibility-change-consequences
@@ -69,7 +71,8 @@ since the last review:
 
 3. Tag the version: `git tag -a v1.0 -m "Version 1.0"` and `git push origin v1.0`.
 4. Check the live site, https://tervio.github.io/anabasis-map/: every page loads, the
-   links between them work, the fonts arrive, the issue link opens the template.
+   links between them work, the issue link opens the template, and a shared
+   link shows its picture (`src/preview.jpg`).
 
 A revision after feedback: change the data, add an entry to `docs/CHANGES.md` under a
 new version, set it in `data/release.json`, build twice, commit and push; the workflow

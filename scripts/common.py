@@ -28,6 +28,7 @@ PALEO_AEGEAN = DATA_DIR / "paleo_aegean.json"
 PALEO_RIVERS = DATA_DIR / "paleo_rivers.json"
 PALEO_LAKES = DATA_DIR / "paleo_lakes.json"
 LAKES = DATA_DIR / "lakes.json"
+PREVIEW = ROOT / "src" / "preview.jpg"      # the picture a shared link shows, copied to dist/
 AREAS = DATA_DIR / "areas.json"
 TERRAIN = DATA_DIR / "terrain.json"
 LEGS = DATA_DIR / "legs.json"
@@ -55,8 +56,28 @@ VALID_KINDS = {"route", "route_nearby", "person_origin", "contingent_origin", "r
 VALID_CONFIDENCE = {"high", "medium", "low", "region"}
 VALID_METHODS = {"pleiades_match", "modern_site", "stage_count", "centroid", "disputed", "unsourced"}
 
-FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600"
-         "&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap")
+# The typefaces, as Google Fonts serves them (woff2, the Latin and extended Latin subsets),
+# unchanged, with their licences beside them. Each page carries them, so that it asks no
+# other server for anything.
+FONTS = ROOT / "src" / "fonts"
+FACES = [("IBM Plex Sans Condensed", 400, "normal"), ("IBM Plex Sans Condensed", 500, "normal"), ("IBM Plex Sans Condensed", 600, "normal"),
+         ("Spectral", 400, "normal"), ("Spectral", 500, "normal"), ("Spectral", 400, "italic")]
+SUBSETS = {"latin-ext": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF",
+           "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"}
+
+
+def font_css():
+    """The @font-face rules with the font files inlined."""
+    import base64
+    out = ['/* IBM Plex Sans Condensed, Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"; Spectral, Copyright 2017 The Spectral '
+           'Project Authors (https://github.com/productiontype/Spectral). Both under the SIL Open Font License 1.1, https://openfontlicense.org */']
+    for family, weight, style in FACES:
+        for subset, span in SUBSETS.items():
+            name = f"{family.lower().replace(' ', '-')}-{weight}{'i' if style == 'italic' else ''}-{subset}.woff2"
+            data = base64.b64encode((FONTS / name).read_bytes()).decode("ascii")
+            out.append(f'@font-face{{font-family:"{family}";font-style:{style};font-weight:{weight};font-display:swap;'
+                       f'src:url(data:font/woff2;base64,{data}) format("woff2");unicode-range:{span}}}')
+    return "\n".join(out)
 
 
 # ---- projection ------------------------------------------------------------------
@@ -1696,6 +1717,17 @@ def _voyage_problems(where, l, text_index):
     return problems
 
 
+def is_sortie(br):
+    """A branch that leaves the line at a stage and comes back to it, by the places of `via`."""
+    return bool(br.get("via"))
+
+
+def sortie_places(ctx):
+    """{place id: its sortie} for the places a sortie reached: no stages, but shown with the
+    march once the stage it set out from is reached, in the sortie's order."""
+    return {v: br for br in (ctx.legs or {}).get("branches", []) if is_sortie(br) for v in br["via"]}
+
+
 def _branch_problems(legs, places, text_index, areas):
     """Every branch: a unique id, a case number, its unit and leader, march or sail (sail
     cited), its ends point stages in march order with the legs between them listed, its
@@ -1720,7 +1752,16 @@ def _branch_problems(legs, places, text_index, areas):
         if not a or not b or stage_kind(a) != "point" or stage_kind(b) != "point":
             problems.append(f"{where}: from and to must be point stages")
             continue
-        if not (br.get("from_seq") == a["route_sequence"] < b["route_sequence"] == br.get("to_seq")):
+        if is_sortie(br):
+            by_id = {p["id"]: p for p in places}
+            if a is not b or br.get("from_seq") != a["route_sequence"] or br.get("to_seq") != a["route_sequence"]:
+                problems.append(f"{where}: a sortie leaves and returns to one stage")
+            if br.get("mode") != "march" or br.get("through") or not br.get("summary"):
+                problems.append(f"{where}: a sortie is a march with a summary and no regions")
+            for v in br["via"]:
+                if v not in by_id or by_id[v].get("route_sequence"):
+                    problems.append(f"{where}: via {v} must be a place that is not a stage")
+        elif not (br.get("from_seq") == a["route_sequence"] < b["route_sequence"] == br.get("to_seq")):
             problems.append(f"{where}: from_seq and to_seq must be its stages' numbers, in march order")
         spanned = [l["n"] for l in legs["legs"] if l["from_seq"] >= a["route_sequence"] and l["to_seq"] <= b["route_sequence"]]
         if br.get("legs") != spanned:
@@ -1885,6 +1926,11 @@ def validate_route(route, legs, places_doc, geo, areas=None):
             for what, pt, p in (("first", pts[0], by_id[w["from"]]), ("last", pts[-1], by_id[w["to"]])):
                 if haversine_km(pt[0], pt[1], p["lon"], p["lat"]) > ROUTE_END_KM:
                     problems.append(f"{where}: {what} point is not at {p['id']}")
+            if b.get("via") != w.get("via"):
+                problems.append(f"{where}: via must be legs.json's")
+            for v in w.get("via", []):
+                if min(haversine_km(x, y, by_id[v]["lon"], by_id[v]["lat"]) for x, y in pts) > ROUTE_END_KM:
+                    problems.append(f"{where}: the line does not reach {v}")
             if any(not (x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9) for x, y in pts):
                 problems.append(f"{where}: a vertex outside the map box")
     # the markers
@@ -2272,7 +2318,7 @@ def route_for_drawing(ctx):
 def branches_for_drawing(ctx):
     """The branches both maps draw (data/route.json branches[]), each with `reveal`:
     for every stage strictly between its ends, the share of the main line's length
-    between them that the stage's marker has reached, so that the stage slider shows
+    between them (none for a sortie, shown whole at its stage) that the stage's marker has reached, so that the stage slider shows
     the same share of the branch. Empty with --chords."""
     if ctx.chords or ctx.route is None:
         return []
@@ -2285,7 +2331,7 @@ def branches_for_drawing(ctx):
             if None not in (k0, k1, km.get(sq)) and k1 > k0:
                 reveal.append([sq, round(max(0.0, min(1.0, (km[sq] - k0) / (k1 - k0))), 3)])
         out.append({k: b[k] for k in ("id", "case", "name", "unit", "mode", "from", "to", "from_seq", "to_seq", "confidence", "sentence", "points")}
-                   | {"reveal": reveal})
+                   | {"reveal": reveal} | ({"via": b["via"]} if is_sortie(b) else {}))
     return out
 
 
@@ -2302,7 +2348,7 @@ def theme_css():
     tpl = TEMPLATE.read_text(encoding="utf-8")
     start = tpl.index("<style>") + len("<style>")
     end = tpl.index("*,*::before,*::after")
-    block = tpl[start:end].strip()
+    block = tpl[start:end].replace("__FONTS__", "").strip()
     if ":root{" not in block or 'data-theme="light"' not in block:
         raise ValueError("could not find the theme tokens in the map template")
     return block
@@ -2402,9 +2448,9 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 
 def validate_release(doc):
     """The version and status the About page states, a date, the repository and the issues
-    URL, both licences, and credits each saying what, who and under which licence."""
+    URL, the licence, and credits each saying what, who and under which licence."""
     problems = []
-    for k in ("version", "status", "date", "repository", "issues", "licences", "credits"):
+    for k in ("version", "status", "date", "repository", "issues", "site", "made_with", "licence", "credits"):
         if not doc.get(k):
             problems.append(f"release.json: missing {k}")
     if problems:
@@ -2413,20 +2459,40 @@ def validate_release(doc):
         problems.append(f"release.json: status must be one of {sorted(RELEASE_STATUS)}")
     if not RE_ISO_DATE.match(doc["date"]):
         problems.append("release.json: date must be YYYY-MM-DD")
-    for k in ("repository", "issues"):
+    for k in ("repository", "issues", "site"):
         if not doc[k].startswith("https://"):
             problems.append(f"release.json: {k} must be an https URL")
-    for k in ("code", "data"):
-        lic = doc["licences"].get(k)
-        if not lic or not lic.get("name") or not lic.get("file"):
-            problems.append(f"release.json: licences.{k} needs a name and a file")
-        elif not (ROOT / lic["file"]).exists():
-            problems.append(f"release.json: licences.{k}.file {lic['file']} does not exist")
+    lic = doc["licence"]
+    for k in ("name", "url", "file", "notes", "by", "covers"):
+        if not lic.get(k):
+            problems.append(f"release.json: licence needs {k}")
+    for k in ("file", "notes"):
+        if lic.get(k) and not (ROOT / lic[k]).exists():
+            problems.append(f"release.json: licence.{k} {lic[k]} does not exist")
     for i, c in enumerate(doc["credits"]):
         for k in ("what", "who", "licence"):
             if not c.get(k):
                 problems.append(f"release.json: credit {i} needs {k}")
     return problems
+
+
+# a small sea, the line of march and its last stage, in the colours of the dark theme
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310303C'/%3E"
+        "%3Cpath d='M5 21 L11 24 L18 18 L25 21 L23 11 L12 8' fill='none' stroke='%23E4A93C' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E"
+        "%3Ccircle cx='12' cy='8' r='3.4' fill='%23F0C979'/%3E%3C/svg%3E")
+
+
+def with_card(doc, name, release):
+    """A page with its icon and the title, description and picture that a shared link shows,
+    taken from the page's own title and description."""
+    title = re.search(r"<title>(.*?)</title>", doc).group(1)
+    m = re.search(r'<meta name="description" content="([^"]*)">\n', doc)
+    site = release["site"]
+    url = site if name == OUTPUTS["map"] else site + name
+    tags = (f'<link rel="icon" href="{ICON}">\n<meta property="og:type" content="website">\n<meta property="og:title" content="{title}">\n'
+            f'<meta property="og:description" content="{m.group(1)}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{site}{PREVIEW.name}">\n<meta name="twitter:card" content="summary_large_image">\n')
+    return doc[:m.end()] + tags + doc[m.end():]
 
 
 def release_line(doc):

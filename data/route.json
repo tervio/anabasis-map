@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-12-31T19:47:54Z",
-  "seconds": 80,
+  "run": "2026-12-31T20:49:38Z",
+  "seconds": 74,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -110,40 +110,41 @@
    "pillow": "12.3.0"
   },
   "counts": {
-   "legs": 74,
-   "stages": 98,
+   "legs": 70,
+   "stages": 94,
    "stages_by_kind": {
-    "point": 75,
+    "point": 71,
     "region": 23
    },
    "by_confidence": {
     "attested": 13,
     "inferred": 13,
-    "uncertain": 48
+    "uncertain": 44
    },
    "by_mode": {
-    "march": 68,
+    "march": 64,
     "sail": 6
    },
    "with_voyage": 1,
-   "branches": 5,
+   "branches": 6,
+   "sorties": 1,
    "branches_by_mode": {
-    "march": 2,
+    "march": 3,
     "sail": 3
    },
    "branches_by_confidence": {
     "attested": 1,
     "inferred": 3,
-    "uncertain": 1
+    "uncertain": 2
    },
    "divided_legs": 6,
-   "land_legs_compared": 65,
-   "moved_by_roads": 27,
-   "land_legs_with_waypoints": 59,
+   "land_legs_compared": 61,
+   "moved_by_roads": 26,
+   "land_legs_with_waypoints": 58,
    "moved_by_reconstructions": 16,
-   "waypoints_considered": 483,
-   "waypoints_in_a_window": 416,
-   "legs_with_a_waypoint_in_window": 59,
+   "waypoints_considered": 481,
+   "waypoints_in_a_window": 414,
+   "legs_with_a_waypoint_in_window": 58,
    "parasang_figures": 39,
    "parasang_figures_flagged": 25,
    "legs_with_a_flag": 21,
@@ -153,8 +154,8 @@
     "salmydessus": 0.58,
     "selymbria": 0.84
    },
-   "path_km_total": 5292.9,
-   "chord_km_total": 4811.6
+   "path_km_total": 5209.6,
+   "chord_km_total": 4731.1
   },
   "water_check": {
    "rule": "every 100 m along every march path sampled against the mask, the joins to a snapped endpoint excepted; two consecutive samples on water are a crossing and fail the run; a single sample is the corner of a water cell grazed by a diagonal step between two land cells, counted here",
@@ -1401,62 +1402,10 @@
     27.1839,
     39.1325
    ],
-   "leg": 71,
-   "vertex": 0,
+   "leg": 70,
+   "vertex": 5,
    "km_along": 5209.9,
    "km_from_previous": 11.3
-  },
-  {
-   "sequence": 95,
-   "id": "asidates_tower",
-   "kind": "point",
-   "point": [
-    27.35,
-    39.05
-   ],
-   "leg": 72,
-   "vertex": 0,
-   "km_along": 5227.7,
-   "km_from_previous": 17.8
-  },
-  {
-   "sequence": 96,
-   "id": "halisarna",
-   "kind": "point",
-   "point": [
-    27.2,
-    38.95
-   ],
-   "leg": 73,
-   "vertex": 0,
-   "km_along": 5245.0,
-   "km_from_previous": 17.2
-  },
-  {
-   "sequence": 97,
-   "id": "parthenium",
-   "kind": "point",
-   "point": [
-    27.4,
-    39.0
-   ],
-   "leg": 74,
-   "vertex": 0,
-   "km_along": 5264.4,
-   "km_from_previous": 19.5
-  },
-  {
-   "sequence": 98,
-   "id": "apollonia_mysia",
-   "kind": "point",
-   "point": [
-    27.6,
-    39.2
-   ],
-   "leg": 74,
-   "vertex": 6,
-   "km_along": 5293.3,
-   "km_from_previous": 28.8
   }
  ],
  "legs": [
@@ -1633,7 +1582,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -2059,7 +2008,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -2275,7 +2224,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2759,7 +2708,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -2970,7 +2919,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -3221,7 +3170,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -3480,7 +3429,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -3857,7 +3806,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 2.8,
+    "seconds": 2.4,
     "figures": [
      {
       "span": [
@@ -4149,7 +4098,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.7,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -5061,7 +5010,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -5233,7 +5182,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -5655,7 +5604,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -6142,7 +6091,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.9,
+    "seconds": 1.8,
     "figures": [
      {
       "span": [
@@ -6418,7 +6367,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 3.1,
+    "seconds": 2.9,
     "figures": [
      {
       "span": [
@@ -6731,7 +6680,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 11.7,
+    "seconds": 11.1,
     "figures": [
      {
       "span": [
@@ -6931,7 +6880,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 1.9,
+    "seconds": 1.8,
     "figures": [
      {
       "span": [
@@ -7073,7 +7022,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -7193,7 +7142,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -7289,7 +7238,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -7422,7 +7371,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7552,7 +7501,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -7689,7 +7638,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7837,7 +7786,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.8,
+    "seconds": 1.7,
     "figures": [
      {
       "span": [
@@ -8234,7 +8183,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -8415,7 +8364,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -9189,7 +9138,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 3.7,
+    "seconds": 3.5,
     "figures": [
      {
       "span": [
@@ -9614,7 +9563,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.0,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -9893,7 +9842,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -10842,7 +10791,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 3.5,
+    "seconds": 3.3,
     "figures": [
      {
       "span": [
@@ -11183,7 +11132,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.1,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -11516,7 +11465,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -11961,7 +11910,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.9,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -12364,7 +12313,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
@@ -12779,7 +12728,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -13478,7 +13427,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13710,7 +13659,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -13892,7 +13841,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -14065,7 +14014,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -14330,7 +14279,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 1.2,
     "figures": []
    },
    "confidence": "attested",
@@ -14769,7 +14718,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.6,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -14876,7 +14825,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -15076,7 +15025,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.4,
     "figures": []
    },
    "confidence": "attested",
@@ -15436,364 +15385,6 @@
     "ref": "7.8.8"
    },
    "sentence": "The text gives the way: and so to Pergamum in Mysia (7.8.8)."
-  },
-  {
-   "n": 71,
-   "from": "pergamum",
-   "to": "asidates_tower",
-   "from_seq": 94,
-   "to_seq": 95,
-   "mode": "march",
-   "through": [],
-   "points": [
-    [
-     27.1839,
-     39.1325
-    ],
-    [
-     27.2062,
-     39.1187
-    ],
-    [
-     27.2604,
-     39.1146
-    ],
-    [
-     27.2854,
-     39.1021
-    ],
-    [
-     27.3187,
-     39.0688
-    ],
-    [
-     27.35,
-     39.05
-    ]
-   ],
-   "diagnostics": {
-    "chord_km": 17.0,
-    "stathmoi": null,
-    "parasangs": null,
-    "window_cells": [
-     208,
-     150
-    ],
-    "resolution_arcsec": 15.0,
-    "neighbours": 16,
-    "constraints_applied": [],
-    "constraints_dropped": [],
-    "reconstruction_waypoints": [
-     {
-      "source": "ainsworth1844",
-      "what": "Pergamum",
-      "identification": "Bergma (Bergama)",
-      "stage": "pergamum",
-      "page": "230",
-      "in_window": true,
-      "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 0.0
-     },
-     {
-      "source": "koch1850",
-      "what": "Pergamum",
-      "identification": "now Berghama",
-      "stage": "pergamum",
-      "page": "138",
-      "in_window": true,
-      "km_from_nearest_endpoint": 1.3,
-      "km_from_our_point": 1.3
-     }
-    ],
-    "reconstruction_waypoints_used": 2,
-    "path_km": 17.8,
-    "detour": 1.05,
-    "hours": 4.6,
-    "road_share": 0.84,
-    "reconstruction_share": 0.19,
-    "runs": {
-     "no_roads": {
-      "path_km": 17.0,
-      "hours": 5.0,
-      "moved_max_km": 1.77,
-      "moved_mean_km": 0.74,
-      "moved": true
-     },
-     "no_reconstructions": {
-      "path_km": 17.9,
-      "hours": 4.7,
-      "moved_max_km": 0.46,
-      "moved_mean_km": 0.04,
-      "moved": false
-     },
-     "neither": {
-      "path_km": 17.0,
-      "hours": 5.2,
-      "moved_max_km": 1.77,
-      "moved_mean_km": 0.74,
-      "moved": true
-     }
-    },
-    "moved_by_roads": true,
-    "moved_by_reconstructions": false,
-    "seconds": 0.5,
-    "figures": []
-   },
-   "confidence": "uncertain",
-   "why_uncertain": "the position of Tower of Asidates is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Tower of Asidates is reconstructed (low confidence)."
-  },
-  {
-   "n": 72,
-   "from": "asidates_tower",
-   "to": "halisarna",
-   "from_seq": 95,
-   "to_seq": 96,
-   "mode": "march",
-   "through": [],
-   "points": [
-    [
-     27.35,
-     39.05
-    ],
-    [
-     27.3021,
-     39.0229
-    ],
-    [
-     27.2771,
-     38.9979
-    ],
-    [
-     27.2271,
-     38.9729
-    ],
-    [
-     27.2,
-     38.95
-    ]
-   ],
-   "diagnostics": {
-    "chord_km": 17.1,
-    "stathmoi": null,
-    "parasangs": null,
-    "window_cells": [
-     204,
-     154
-    ],
-    "resolution_arcsec": 15.0,
-    "neighbours": 16,
-    "constraints_applied": [],
-    "constraints_dropped": [],
-    "reconstruction_waypoints": [],
-    "reconstruction_waypoints_used": 0,
-    "path_km": 17.2,
-    "detour": 1.01,
-    "hours": 3.5,
-    "road_share": 0.25,
-    "runs": {
-     "no_roads": {
-      "path_km": 17.2,
-      "hours": 3.6,
-      "moved_max_km": 0.37,
-      "moved_mean_km": 0.03,
-      "moved": false
-     },
-     "no_reconstructions": {
-      "path_km": 17.2,
-      "hours": 3.5,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
-     },
-     "neither": {
-      "path_km": 17.2,
-      "hours": 3.6,
-      "moved_max_km": 0.37,
-      "moved_mean_km": 0.03,
-      "moved": false
-     }
-    },
-    "moved_by_roads": false,
-    "moved_by_reconstructions": null,
-    "seconds": 0.5,
-    "figures": []
-   },
-   "confidence": "uncertain",
-   "why_uncertain": "the position of Tower of Asidates and Halisarna is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Tower of Asidates and Halisarna is reconstructed (low confidence)."
-  },
-  {
-   "n": 73,
-   "from": "halisarna",
-   "to": "parthenium",
-   "from_seq": 96,
-   "to_seq": 97,
-   "mode": "march",
-   "through": [],
-   "points": [
-    [
-     27.2,
-     38.95
-    ],
-    [
-     27.2479,
-     38.9521
-    ],
-    [
-     27.2938,
-     38.9438
-    ],
-    [
-     27.3104,
-     38.9479
-    ],
-    [
-     27.3896,
-     38.9896
-    ],
-    [
-     27.4,
-     39.0
-    ]
-   ],
-   "diagnostics": {
-    "chord_km": 18.2,
-    "stathmoi": null,
-    "parasangs": null,
-    "window_cells": [
-     216,
-     142
-    ],
-    "resolution_arcsec": 15.0,
-    "neighbours": 16,
-    "constraints_applied": [],
-    "constraints_dropped": [],
-    "reconstruction_waypoints": [],
-    "reconstruction_waypoints_used": 0,
-    "path_km": 19.5,
-    "detour": 1.07,
-    "hours": 4.0,
-    "road_share": 0.16,
-    "runs": {
-     "no_roads": {
-      "path_km": 19.5,
-      "hours": 4.1,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
-     },
-     "no_reconstructions": {
-      "path_km": 19.5,
-      "hours": 4.0,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
-     },
-     "neither": {
-      "path_km": 19.5,
-      "hours": 4.1,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
-     }
-    },
-    "moved_by_roads": false,
-    "moved_by_reconstructions": null,
-    "seconds": 0.5,
-    "figures": []
-   },
-   "confidence": "uncertain",
-   "why_uncertain": "the position of Halisarna and Parthenium is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Halisarna and Parthenium is reconstructed (low confidence)."
-  },
-  {
-   "n": 74,
-   "from": "parthenium",
-   "to": "apollonia_mysia",
-   "from_seq": 97,
-   "to_seq": 98,
-   "mode": "march",
-   "through": [],
-   "points": [
-    [
-     27.4,
-     39.0
-    ],
-    [
-     27.4438,
-     39.0437
-    ],
-    [
-     27.4938,
-     39.1271
-    ],
-    [
-     27.5063,
-     39.1396
-    ],
-    [
-     27.5271,
-     39.1521
-    ],
-    [
-     27.5563,
-     39.1812
-    ],
-    [
-     27.6,
-     39.2
-    ]
-   ],
-   "diagnostics": {
-    "chord_km": 28.2,
-    "stathmoi": null,
-    "parasangs": null,
-    "window_cells": [
-     216,
-     178
-    ],
-    "resolution_arcsec": 15.0,
-    "neighbours": 16,
-    "constraints_applied": [],
-    "constraints_dropped": [],
-    "reconstruction_waypoints": [],
-    "reconstruction_waypoints_used": 0,
-    "path_km": 28.8,
-    "detour": 1.02,
-    "hours": 5.5,
-    "road_share": 0.15,
-    "runs": {
-     "no_roads": {
-      "path_km": 28.7,
-      "hours": 5.7,
-      "moved_max_km": 0.46,
-      "moved_mean_km": 0.06,
-      "moved": false
-     },
-     "no_reconstructions": {
-      "path_km": 28.8,
-      "hours": 5.5,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
-     },
-     "neither": {
-      "path_km": 28.7,
-      "hours": 5.7,
-      "moved_max_km": 0.46,
-      "moved_mean_km": 0.06,
-      "moved": false
-     }
-    },
-    "moved_by_roads": false,
-    "moved_by_reconstructions": null,
-    "seconds": 0.5,
-    "figures": []
-   },
-   "confidence": "uncertain",
-   "why_uncertain": "the position of Parthenium and Apollonia (Mysian) is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain; uncertain because the position of Parthenium and Apollonia (Mysian) is reconstructed (low confidence)."
   }
  ],
  "branches": [
@@ -16114,7 +15705,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 3.3
+    "seconds": 3.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
@@ -16590,6 +16181,277 @@
     "ref": "6.3.10"
    },
    "sentence": "Cheirisophus' division went by land; the text gives the way: Cheirisophus marches along the seaboard and reaches Calpe Haven without check (6.3.10)."
+  },
+  {
+   "id": "raid-on-asidates",
+   "case": "D29",
+   "name": "the raid on Asidates",
+   "unit": "Xenophon with the officers who had been his staunchest friends; the next night the whole army",
+   "who": "Xenophon",
+   "mode": "march",
+   "from": "pergamum",
+   "to": "pergamum",
+   "from_seq": 94,
+   "to_seq": 94,
+   "legs": [],
+   "via": [
+    "asidates_tower",
+    "parthenium"
+   ],
+   "points": [
+    [
+     27.1839,
+     39.1325
+    ],
+    [
+     27.2062,
+     39.1187
+    ],
+    [
+     27.2604,
+     39.1146
+    ],
+    [
+     27.2854,
+     39.1021
+    ],
+    [
+     27.3187,
+     39.0688
+    ],
+    [
+     27.35,
+     39.05
+    ],
+    [
+     27.4,
+     39.0
+    ],
+    [
+     27.3854,
+     39.0146
+    ],
+    [
+     27.3312,
+     39.0396
+    ],
+    [
+     27.3271,
+     39.0521
+    ],
+    [
+     27.3104,
+     39.0646
+    ],
+    [
+     27.2854,
+     39.1021
+    ],
+    [
+     27.2604,
+     39.1146
+    ],
+    [
+     27.2062,
+     39.1187
+    ],
+    [
+     27.1854,
+     39.1271
+    ],
+    [
+     27.1839,
+     39.1325
+    ]
+   ],
+   "diagnostics": {
+    "chord_km": 47.8,
+    "path_km": 50.3,
+    "hours": 11.4,
+    "parts": [
+     {
+      "from": "pergamum",
+      "to": "asidates_tower",
+      "chord_km": 17.0,
+      "window_cells": [
+       208,
+       150
+      ],
+      "resolution_arcsec": 15.0,
+      "neighbours": 16,
+      "constraints_applied": [],
+      "constraints_dropped": [],
+      "reconstruction_waypoints": [
+       {
+        "source": "ainsworth1844",
+        "what": "Pergamum",
+        "identification": "Bergma (Bergama)",
+        "stage": "pergamum",
+        "page": "230",
+        "in_window": true,
+        "km_from_nearest_endpoint": 0.0,
+        "km_from_our_point": 0.0
+       },
+       {
+        "source": "koch1850",
+        "what": "Pergamum",
+        "identification": "now Berghama",
+        "stage": "pergamum",
+        "page": "138",
+        "in_window": true,
+        "km_from_nearest_endpoint": 1.3,
+        "km_from_our_point": 1.3
+       }
+      ],
+      "reconstruction_waypoints_used": 2,
+      "path_km": 17.8,
+      "detour": 1.05,
+      "hours": 4.6,
+      "road_share": 0.84,
+      "reconstruction_share": 0.19,
+      "runs": {
+       "no_roads": {
+        "path_km": 17.0,
+        "hours": 5.0,
+        "moved_max_km": 1.77,
+        "moved_mean_km": 0.74,
+        "moved": true
+       },
+       "no_reconstructions": {
+        "path_km": 17.9,
+        "hours": 4.7,
+        "moved_max_km": 0.46,
+        "moved_mean_km": 0.04,
+        "moved": false
+       },
+       "neither": {
+        "path_km": 17.0,
+        "hours": 5.2,
+        "moved_max_km": 1.77,
+        "moved_mean_km": 0.74,
+        "moved": true
+       }
+      },
+      "moved_by_roads": true,
+      "moved_by_reconstructions": false
+     },
+     {
+      "from": "asidates_tower",
+      "to": "parthenium",
+      "chord_km": 7.0,
+      "window_cells": [
+       180,
+       142
+      ],
+      "resolution_arcsec": 15.0,
+      "neighbours": 16,
+      "constraints_applied": [],
+      "constraints_dropped": [],
+      "reconstruction_waypoints": [],
+      "reconstruction_waypoints_used": 0,
+      "path_km": 7.0,
+      "detour": 1.0,
+      "hours": 1.4,
+      "road_share": 0.0,
+      "runs": {
+       "no_roads": {
+        "path_km": 7.0,
+        "hours": 1.4,
+        "moved_max_km": 0.0,
+        "moved_mean_km": 0.0,
+        "moved": false
+       },
+       "no_reconstructions": {
+        "path_km": 7.0,
+        "hours": 1.4,
+        "moved_max_km": 0.0,
+        "moved_mean_km": 0.0,
+        "moved": false
+       },
+       "neither": {
+        "path_km": 7.0,
+        "hours": 1.4,
+        "moved_max_km": 0.0,
+        "moved_mean_km": 0.0,
+        "moved": false
+       }
+      },
+      "moved_by_roads": false,
+      "moved_by_reconstructions": null
+     },
+     {
+      "from": "parthenium",
+      "to": "pergamum",
+      "chord_km": 23.8,
+      "window_cells": [
+       220,
+       162
+      ],
+      "resolution_arcsec": 15.0,
+      "neighbours": 16,
+      "constraints_applied": [],
+      "constraints_dropped": [],
+      "reconstruction_waypoints": [
+       {
+        "source": "ainsworth1844",
+        "what": "Pergamum",
+        "identification": "Bergma (Bergama)",
+        "stage": "pergamum",
+        "page": "230",
+        "in_window": true,
+        "km_from_nearest_endpoint": 0.0,
+        "km_from_our_point": 0.0
+       },
+       {
+        "source": "koch1850",
+        "what": "Pergamum",
+        "identification": "now Berghama",
+        "stage": "pergamum",
+        "page": "138",
+        "in_window": true,
+        "km_from_nearest_endpoint": 1.3,
+        "km_from_our_point": 1.3
+       }
+      ],
+      "reconstruction_waypoints_used": 2,
+      "path_km": 25.5,
+      "detour": 1.07,
+      "hours": 5.4,
+      "road_share": 0.68,
+      "reconstruction_share": 0.17,
+      "runs": {
+       "no_roads": {
+        "path_km": 24.1,
+        "hours": 5.7,
+        "moved_max_km": 2.6,
+        "moved_mean_km": 0.87,
+        "moved": true
+       },
+       "no_reconstructions": {
+        "path_km": 25.6,
+        "hours": 5.7,
+        "moved_max_km": 0.46,
+        "moved_mean_km": 0.02,
+        "moved": false
+       },
+       "neither": {
+        "path_km": 24.1,
+        "hours": 6.1,
+        "moved_max_km": 2.6,
+        "moved_mean_km": 0.87,
+        "moved": true
+       }
+      },
+      "moved_by_roads": true,
+      "moved_by_reconstructions": false
+     }
+    ],
+    "reconstruction_waypoints_used": 4,
+    "seconds": 1.4
+   },
+   "confidence": "uncertain",
+   "why_uncertain": "the position of Tower of Asidates and Parthenium is reconstructed (low confidence)",
+   "sentence": "Two outings from Pergamum drawn as one thin line: by night to the tower of Asidates, which was not taken, and back; then with the whole army to the villages under Parthenium, where Asidates was captured, and back to Pergamum (7.8.8, 7.8.20); uncertain because the position of Tower of Asidates and Parthenium is reconstructed (low confidence)."
   }
  ]
 }

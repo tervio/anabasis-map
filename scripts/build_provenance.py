@@ -139,7 +139,11 @@ def build(ctx):
     if prov is None:
         raise ValueError(f"{common.PROVENANCE.name} is missing; run scripts/fetch_pleiades.py")
     entries = prov["places"]
+    raids = common.sortie_places(ctx)
+    # the places a sortie reached stand after the stages, in its order
     places = common.in_page_order(ctx.places["places"])
+    n_st = len(common.route_of(ctx.places["places"]))
+    places = places[:n_st] + [ctx.by_id[v] for v in raids] + [p for p in places[n_st:] if p["id"] not in raids]
     route_len = len(common.route_of(ctx.places["places"]))
     cross = getattr(ctx, "cross_links", False)   # Wave 3: links to the map and the text
 
@@ -155,9 +159,12 @@ def build(ctx):
     idx_route = "".join(
         f'<li><span class="seq">{p["route_sequence"]}</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
         for p in places if p.get("route_sequence"))
+    idx_route += "".join(
+        f'<li><span class="off">·</span><a href="#{v}">{esc(ctx.by_id[v]["name"])}</a> (<a href="#branch-{br["id"]}">{esc(br["name"])}</a>)</li>'
+        for v, br in raids.items())
     idx_rest = "".join(
         f'<li><span class="off">·</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
-        for p in places if not p.get("route_sequence") and not p.get("context"))
+        for p in places if not p.get("route_sequence") and not p.get("context") and p["id"] not in raids)
     idx_ctx = "".join(
         f'<li><span class="off">·</span><a href="#{p["id"]}">{esc(p["name"])}</a></li>'
         for p in places if p.get("context"))
@@ -198,6 +205,8 @@ def build(ctx):
                      'carry no mentions; their coordinates have provenance like any other.</p>')
         h.append(f'<section class="place{" context" if p.get("context") else ""}" id="{p["id"]}">')
         stage = f'<span class="stage">stage {p["route_sequence"]} of {route_len}</span>' if p.get("route_sequence") else ""
+        if p["id"] in raids:
+            stage = f'<span class="stage">{esc(raids[p["id"]]["name"])}, from {esc(ctx.by_id[raids[p["id"]]["from"]]["name"])} and back</span>'
         h.append(f'<h2>{esc(p["name"])}{stage}</h2>')
         sub = p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")
         if common.also_names(p):
@@ -217,6 +226,9 @@ def build(ctx):
             lg = leg_reaching.get(p["route_sequence"])
             if lg:
                 h.append(f'<dt>The line</dt><dd>leg {lg["n"]} <a href="#leg-{lg["n"]}">{esc(ctx.by_id[lg["from"]]["name"])} → {esc(ctx.by_id[lg["to"]]["name"])}</a> ({lg["mode"]}, {lg["confidence"]}): {esc(lg.get("sentence", ""))}</dd>')
+        if p["id"] in raids and ctx.route:
+            ob = next(b for b in ctx.route["branches"] if b["id"] == raids[p["id"]]["id"])
+            h.append(f'<dt>The line</dt><dd><a href="#branch-{ob["id"]}">{esc(ob["case"])}, {esc(ob["name"])}</a> ({ob["confidence"]}): {esc(ob["sentence"])}</dd>')
         rw = recon_by_stage.get(p["id"], [])
         if rw:
             items = []
@@ -303,10 +315,8 @@ def build(ctx):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anabasis map: where the coordinates come from</title>
 <meta name="description" content="Provenance for every place on the Anabasis map: method, Pleiades match, distance, references and reasoning.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{common.FONTS}" rel="stylesheet">
 <style>
+{common.font_css()}
 {common.theme_css()}
 {CSS.strip()}
 </style>
@@ -469,7 +479,7 @@ TERMS = {
     "cited": ("sail, cited", "The text says the body whose line is drawn went by ship. The path is the shortest water path, kept near the coast where the text implies coasting."),
     "must": ("sail, must have been", "No land path joins the stages, so the body went by sea. No leg needs this today."),
     "voyage": ("voyage", "A march leg whose body went first by ship: the water path to the landing, then the march from it. A landing the text does not name is argued from a cited source and makes the leg uncertain."),
-    "branch": ("branch", "Another large body's way where the army divided, run like a leg between the stages where it parted and rejoined, drawn thin on the maps. The line is the way of the body Xenophon was with (docs/DECISIONS.md, the divided marches D1 to D4)."),
+    "branch": ("branch", "Another large body's way where the army divided, run like a leg between the stages where it parted and rejoined, drawn thin on the maps. The line is the way of the body Xenophon was with (docs/DECISIONS.md, the divided marches D1 to D4). The raid on Asidates from Pergamum and back is drawn the same way (D29)."),
     "divided": ("divided", "A leg a branch spans: the army was more than one body there."),
 }
 
@@ -501,7 +511,9 @@ def march_section(ctx):
     branch_src = {x["id"]: x for x in ctx.legs.get("branches", [])}
     branches_at = {}
     for ob in ctx.route.get("branches", []):
-        branches_at.setdefault(ob["legs"][-1], []).append(ob)
+        # a sortie spans no leg: its card follows the leg that ends where it set out
+        n = ob["legs"][-1] if ob["legs"] else next(l["n"] for l in ctx.legs["legs"] if l["to_seq"] == ob["from_seq"])
+        branches_at.setdefault(n, []).append(ob)
     cards = []
     for l in ctx.route["legs"]:
         cards.append(leg_card(ctx, l, T))
@@ -528,7 +540,7 @@ def march_section(ctx):
          f'<b>{c["legs"]}</b> legs, {c["path_km_total"]:,.0f} km of path against {c["chord_km_total"]:,.0f} km of chords</span>',
          f'<span><b>{c["by_confidence"]["attested"]}</b> attested, <b>{c["by_confidence"]["inferred"]}</b> inferred, <b>{c["by_confidence"]["uncertain"]}</b> uncertain</span>',
          f'<span><b>{c["by_mode"]["sail"]}</b> legs by sea and <b>{c["with_voyage"]}</b> by ship to a landing, each cited; '
-         f'<b>{c["branches"]}</b> branches over <b>{c["divided_legs"]}</b> divided legs</span>',
+         f'<b>{c["branches"] - c["sorties"]}</b> branches over <b>{c["divided_legs"]}</b> divided legs, and <b>{c["sorties"]}</b> raid out and back</span>',
          f'<span>the roads moved <b>{c["moved_by_roads"]}</b> of {c["land_legs_compared"]} land paths; '
          f'the reconstructions <b>{c["moved_by_reconstructions"]}</b> of the {c["land_legs_with_waypoints"]} with a waypoint in reach '
          f'({recon_meta.get("waypoints", 0)} waypoints from {recon_meta.get("sources", 0)} sources)</span>',
@@ -710,11 +722,14 @@ def branch_card(ctx, ob, br, T):
     by_id = ctx.by_id
     d = ob["diagnostics"]
     a, b = by_id[ob["from"]], by_id[ob["to"]]
-    span = f'legs {ob["legs"][0]} to {ob["legs"][-1]}' if len(ob["legs"]) > 1 else f'leg {ob["legs"][0]}'
+    raid = common.is_sortie(ob)
+    span = "" if raid else f'legs {ob["legs"][0]} to {ob["legs"][-1]}' if len(ob["legs"]) > 1 else f'leg {ob["legs"][0]}'
     rows = [("Body", f'{esc(br["unit"])}; led by {esc(br["who"])}; {esc(br["size"])}'),
             ("Stages", f'parted from the line at {_plink(a)} (stage {ob["from_seq"]}), rejoined it at {_plink(b)} (stage {ob["to_seq"]}); '
                        + ", ".join(f'<a href="#leg-{n}">leg {n}</a>' for n in ob["legs"])
                        + ("; through " + ", ".join(_plink(by_id[t["id"]]) for t in br["through"]) if br["through"] else ""))]
+    if raid:
+        rows[1] = ("Way", " → ".join(_plink(by_id[x]) for x in (ob["from"], *ob["via"], ob["to"])) + f' (stage {ob["from_seq"]}, the end of the march)')
     if ob["mode"] == "sail":
         rows.append(("Mode", T("cited", "by sea, cited") + f' ({_refs(ctx, [br["sail"]["ref"]])})'))
     else:
@@ -733,12 +748,12 @@ def branch_card(ctx, ob, br, T):
     notes = "".join(f'<li><p class="kind">Note</p><p class="txt">{esc(n)}</p></li>' for n in br.get("notes", []))
     return "\n".join([
         f'<section class="place leg branch" id="branch-{ob["id"]}">',
-        f'<h2>{esc(ob["case"])}: {esc(ob["name"][0].upper() + ob["name"][1:])}, {esc(a["name"])} to {esc(b["name"])}'
-        f'<span class="stage">{T("branch")} over {span} · {"by sea" if ob["mode"] == "sail" else "march"} · {T(ob["confidence"])}</span></h2>',
+        f'<h2>{esc(ob["case"])}: {esc(ob["name"][0].upper() + ob["name"][1:])}, ' + (f'from {esc(a["name"])} and back' if raid else f'{esc(a["name"])} to {esc(b["name"])}')
+        + f'<span class="stage">{T("branch", "drawn as a branch") if raid else T("branch") + " over " + span} · {"by sea" if ob["mode"] == "sail" else "march"} · {T(ob["confidence"])}</span></h2>',
         f'<p class="sub">{esc(ob["sentence"])}</p>',
         '<div class="cols"><dl>' + "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows) + '</dl>',
         f'<ul class="mentions">{clues}{notes}</ul></div>',
-        f'<p class="links">{_plink(a)}{_plink(b)}</p>',
+        f'<p class="links">{_plink(a)}{"".join(_plink(by_id[v]) for v in ob["via"]) if raid else _plink(b)}</p>',
         '</section>'])
 
 

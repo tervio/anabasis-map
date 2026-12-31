@@ -1,6 +1,6 @@
 # Anabasis Map
 
-An interactive map of every place Xenophon names in the *Anabasis* — 195 of them, 98 on
+An interactive map of every place Xenophon names in the *Anabasis* — 195 of them, 94 on
 the line of march from Sardis to Pergamum — with the mentions that attach to each, and
 seven more places drawn as background for context; the
 text of the *Anabasis* in Dakyns' translation, anchored by section; and a provenance page saying where every coordinate came from.
@@ -21,7 +21,7 @@ data/paleo_rivers.json      the Tigris above Baghdad and the Euphrates by Babylo
 data/paleo_lakes.json       lakes of c. 400 BC the basemap lacks, Copais among them (ODbL; scripts/seed_paleo_lakes.py)
 data/lakes.json             the names of the lakes on the map, each with its earliest witness (hand-curated)
 data/areas.json             territories of peoples and nations: a polygon where a cited map draws the region (scripts/fetch_regions.py) or the text lets an extent be argued (hand)
-data/legs.json              the 74 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited, and the branches where the army divided (seeded by scripts/seed_legs.py, curated in its tables)
+data/legs.json              the 70 legs between the point stages, the regions each passes with their extents, Xenophon's stages and parasangs, clues and constraints, cited, and the branches where the army divided (seeded by scripts/seed_legs.py, curated in its tables)
 data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulos 2013/2014 identify, as cited waypoints and notes (hand-curated, never seeded over)
 data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
@@ -29,7 +29,9 @@ data/questions.json         the open questions put to readers where the data sto
 data/release.json           the version the About page states, where corrections go, the licences and the credits (hand-curated)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
-data/raw/etopo2022_15s_box.tif, hydrorivers_v10_box.geojson.gz, itinere_roads_2024_box.geojson.gz   the DEM, the rivers and the Roman roads, cut to the map box
+data/raw/etopo2022_15s_box.tif, itinere_roads_2024_box.geojson.gz   the DEM and the Roman roads, cut to the map box
+src/fonts/                  the two typefaces and their licences, inlined into every page by the build
+src/preview.jpg             the picture a shared link shows, copied to dist/ by the build
 src/map.template.html       the interactive map: markup, CSS, and the map code, with __DATA__ and __GEO__ slots
 scripts/build.py            validates everything, builds every output and the About page, checks every link, writes docs/NAME_REPORT.md
 scripts/common.py           what the outputs share: projection, loading, validation, citations, link checking
@@ -43,6 +45,7 @@ scripts/fetch_geonames.py   cuts the GeoNames country dumps to the map box: data
 scripts/geonames_lookup.py  looks a name up in that extract, for coordinating a commentator's identification (offline)
 scripts/fetch_regions.py    georeferences the two Commons region maps and writes the sourced polygons of data/areas.json (network)
 scripts/seed_name_index.py  seeds data/name_index.json from the names and the text (offline)
+scripts/fetch_rivers.py     makes the HydroRIVERS extract that fetch_geo.py and infer_route.py read, which the licence keeps out of the repository (network)
 scripts/fetch_geo.py        regenerates data/geo.json from Natural Earth and HydroRIVERS (network)
 scripts/fetch_terrain.py    makes the relief image, the water mask and data/terrain.json from the ETOPO DEM (network for the land polygons)
 scripts/seed_legs.py        seeds data/legs.json from the text and its curated table (offline)
@@ -90,6 +93,7 @@ package installs, is left alone:
 ```bash
 python3 -m venv ~/.venvs/anabasis-map
 ~/.venvs/anabasis-map/bin/pip install -r requirements.txt
+~/.venvs/anabasis-map/bin/python scripts/fetch_rivers.py    # once: the rivers are not in the repository
 ~/.venvs/anabasis-map/bin/python scripts/infer_route.py
 ```
 
@@ -171,8 +175,8 @@ Euphrates at a separate mouth near Teredon, and draws the modern shoreline it re
 The brass line is the most likely route, inferred rather than drawn by hand, and drawn
 solid however uncertain: the uncertainty is said in words, in the sidebar's stage entry
 and on the provenance page, not in the line. A stage is a point or a region
-(`common.stage_kind`: a people, region or district is a region, 23 of the 98 stages).
-`scripts/infer_route.py` finds, for each of the 74 legs between consecutive point
+(`common.stage_kind`: a people, region or district is a region, 23 of the 94 stages).
+`scripts/infer_route.py` finds, for each of the 70 legs between consecutive point
 stages, the least-cost path over the ETOPO DEM, walking time by Tobler's hiking
 function on the slope in the direction of travel, the water impassable from the
 vector-derived mask (a march never crosses water; a leg is by sea only where the text
@@ -234,8 +238,8 @@ xdg-open dist/index.html                         # Linux
 python3 -m http.server -d dist 8000              # or serve it
 ```
 
-The pages load two typefaces from Google Fonts; everything else is inline. Offline they
-fall back to system faces and are otherwise unaffected.
+Everything is inline, the two typefaces (`src/fonts/`) included: the pages ask no other server for
+anything and look the same offline.
 
 ## What the map does
 
@@ -307,7 +311,6 @@ Where the data stops for want of a source, the provenance page's open questions
 go to the repository's issues. `docs/RELEASE.md` is the checklist for publishing a
 version.
 
-The code is under the MIT licence (`LICENSE`); the data, the documentation and the
-pages' content under CC BY-SA 4.0 (`LICENSE-DATA.md`), the share-alike inherited from the
+Everything is by tervio under CC BY-SA 4.0 (`LICENSE`), the share-alike inherited from the
 satrapy map ten region outlines derive from. What is public domain or under its own
-licence is listed there and in the credits on the About page.
+licence is listed in `LICENSE-DATA.md` and in the credits on the About page.

@@ -28,19 +28,19 @@
       "places_total": 202,
       "named": 195,
       "context": 7,
-      "on_route": 98,
+      "on_route": 94,
       "with_alternatives": 20,
       "peoples": {
         "encountered": 25,
         "mentioned": 26
       },
-      "mentions_total": 263,
+      "mentions_total": 262,
       "mentions_by_kind": {
-        "contingent_origin": 17,
+        "contingent_origin": 18,
         "person_origin": 71,
         "referenced": 60,
         "route": 101,
-        "route_nearby": 14
+        "route_nearby": 12
       },
       "coord_confidence": {
         "high": 55,
@@ -2603,12 +2603,12 @@
       "lat": 39.05,
       "lon": 27.35,
       "coord_confidence": "low",
-      "route_sequence": 95,
+      "route_sequence": null,
       "mentions": [
         {
           "kind": "route",
           "book": 7,
-          "detail": "The night raid that fails and the second attempt that captures Asidates, his family and his household, enriching the army at the last.",
+          "detail": "Attacked by night from Pergamum by Xenophon and picked men, who fail to take it; Asidates leaves it before the second attempt, which captures him.",
           "refs": [
             "7.8.8",
             "7.8.14",
@@ -2625,20 +2625,12 @@
       "lat": 38.95,
       "lon": 27.2,
       "coord_confidence": "low",
-      "route_sequence": 96,
+      "route_sequence": null,
       "mentions": [
-        {
-          "kind": "route_nearby",
-          "book": 7,
-          "detail": "Home, with Teuthrania, of Procles, who comes to the help of Xenophon's party in the raid on Asidates.",
-          "refs": [
-            "7.8.14"
-          ]
-        },
         {
           "kind": "person_origin",
           "book": 7,
-          "detail": "Procles, of Halisarna and Teuthrania, a descendant of Damaratus.",
+          "detail": "Procles, of Halisarna and Teuthrania, a descendant of Damaratus, who comes to the help of Xenophon's party in the raid on Asidates.",
           "person": "Procles",
           "refs": [
             "7.8.14"
@@ -2654,7 +2646,7 @@
       "lat": 39.0,
       "lon": 27.4,
       "coord_confidence": "low",
-      "route_sequence": 97,
+      "route_sequence": null,
       "mentions": [
         {
           "kind": "route_nearby",
@@ -2684,12 +2676,12 @@
       "lat": 39.2,
       "lon": 27.6,
       "coord_confidence": "low",
-      "route_sequence": 98,
+      "route_sequence": null,
       "mentions": [
         {
-          "kind": "route_nearby",
+          "kind": "contingent_origin",
           "book": 7,
-          "detail": "Named among the places whose forces gather against the Greek raiders.",
+          "detail": "Source, with Parthenium and the neighbouring places, of troops in the relief force against Xenophon's raid.",
           "refs": [
             "7.8.14"
           ]

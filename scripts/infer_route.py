@@ -527,6 +527,8 @@ class Inference:
         self.terrain = Terrain(ctx)
         self.by_id = ctx.by_id
         print(f"DEM {self.terrain.w} x {self.terrain.h}, land {int(self.terrain.land.sum())} cells", file=sys.stderr)
+        if not HYDRORIVERS.exists():
+            raise SystemExit(f"{HYDRORIVERS.name} is missing: make it with scripts/fetch_rivers.py")
         rivers = load_lines(HYDRORIVERS, ["DIS_AV_CMS"])
         self.rivers = [(p["DIS_AV_CMS"], pts) for p, pts in rivers if p["DIS_AV_CMS"] >= RIVER_FREE]
         roads = load_lines(ROADS, ["Type", "Segment_s"])
@@ -1164,9 +1166,28 @@ def run_branch(inf, br, by_id):
     chord_km = haversine_km(a["lon"], a["lat"], b["lon"], b["lat"])
     chord_pts = [[round(a["lon"], 4), round(a["lat"], 4)], [round(b["lon"], 4), round(b["lat"], 4)]]
     leg = {"from": br["from"], "to": br["to"], "through": br["through"], "constraints": br["constraints"], "branch": True}
-    res = {k: br[k] for k in ("id", "case", "name", "unit", "who", "mode", "from", "to", "from_seq", "to_seq", "legs")}
+    res = {k: br[k] for k in ("id", "case", "name", "unit", "who", "mode", "from", "to", "from_seq", "to_seq", "legs", "via") if k in br}
     diag = {"chord_km": round(chord_km, 1)}
-    if br["mode"] == "march":
+    if common.is_sortie(br):
+        # out and back: one search per stretch between the places it reached, joined
+        pts, parts = [], []
+        way = [a] + [by_id[v] for v in br["via"]] + [b]
+        for p, q in zip(way, way[1:]):
+            chord = haversine_km(p["lon"], p["lat"], q["lon"], q["lat"])
+            part, tmp = {"from": p["id"], "to": q["id"], "chord_km": round(chord, 1)}, {}
+            got = march_runs(inf, {**leg, "from": p["id"], "to": q["id"]}, p, q, [], log, part, tmp)
+            if got is None:
+                got = [[round(p["lon"], 4), round(p["lat"], 4)], [round(q["lon"], 4), round(q["lat"], 4)]]
+                diag["unroutable"] = True
+            if part.get("endpoint_snapped_km"):
+                raise SystemExit(f"branch {br['id']}: a sortie's place lies in the sea on the mask")
+            pts += got if not pts else got[1:]
+            parts.append(part)
+        res["points"] = pts
+        diag.update({"chord_km": round(sum(x["chord_km"] for x in parts), 1), "path_km": round(sum(x["path_km"] for x in parts), 1),
+                     "hours": round(sum(x.get("hours", 0) for x in parts), 1), "parts": parts,
+                     "reconstruction_waypoints_used": sum(x.get("reconstruction_waypoints_used", 0) for x in parts)})
+    elif br["mode"] == "march":
         pts = march_runs(inf, leg, a, b, [], log, diag, res)
         res["points"] = pts if pts is not None else chord_pts
         res.pop("entries", None)
@@ -1445,7 +1466,7 @@ def main():
         br = branches_by_id[ob["id"]]
         d = ob["diagnostics"]
         why = []
-        lows = [x for x in (br["from"], br["to"]) if by_id[x]["coord_confidence"] in UNCERTAIN_CONFIDENCE]
+        lows = [x for x in (br["from"], *br.get("via", []), br["to"]) if by_id[x]["coord_confidence"] in UNCERTAIN_CONFIDENCE]
         if lows:
             why.append("the position of " + " and ".join(by_id[x]["name"] for x in lows) + " is reconstructed (low confidence)")
         if d.get("unroutable") or d.get("sail_unroutable"):
@@ -1456,7 +1477,8 @@ def main():
         if why:
             ob["confidence"] = "uncertain"
             ob["why_uncertain"] = "; ".join(why)
-            ob["sentence"] = f"{cap(br['name'])} went {how}; uncertain because {ob['why_uncertain']}."
+            ob["sentence"] = (f"{br['summary']} ({br['refs'][0]}, {br['refs'][-1]}); uncertain because {ob['why_uncertain']}." if common.is_sortie(br)
+                              else f"{cap(br['name'])} went {how}; uncertain because {ob['why_uncertain']}.")
         elif br.get("attested") is not None:
             ob["confidence"] = "attested"
             ob["attested_by"] = br["clues"][br["attested"]]
@@ -1542,7 +1564,7 @@ def main():
                        "stages_by_kind": {k: sum(1 for m in stage_marks if m["kind"] == k) for k in ("point", "region")},
                        "by_confidence": counts, "by_mode": {m: sum(1 for l in out_legs if l["mode"] == m) for m in ("march", "sail")},
                        "with_voyage": sum(1 for l in out_legs if l.get("landing_vertex") is not None),
-                       "branches": len(out_branches), "branches_by_mode": {m: sum(1 for b in out_branches if b["mode"] == m) for m in ("march", "sail")},
+                       "branches": len(out_branches), "sorties": sum(1 for b in out_branches if common.is_sortie(b)), "branches_by_mode": {m: sum(1 for b in out_branches if b["mode"] == m) for m in ("march", "sail")},
                        "branches_by_confidence": b_counts, "divided_legs": sum(1 for l in out_legs if l.get("divided")),
                        "land_legs_compared": len(land), "moved_by_roads": moved_roads,
                        "land_legs_with_waypoints": len(with_recon), "moved_by_reconstructions": moved_recon,

@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The march of the Ten Thousand, 401–399 BC</title>
 <meta name="description" content="An interactive map of every place Xenophon names in the Anabasis, with the march of the Ten Thousand from Sardis to Pergamum, its episodes, and a link from each to the passage in the text.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
+__FONTS__
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A; --river-sel:#7CC4EA;
   --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
@@ -420,6 +418,9 @@ gWaterFine.style.display = "none";
 
 var route = places.filter(function(p){return p.route_sequence;})
                   .sort(function(a,b){return a.route_sequence-b.route_sequence;});
+/* the stage at which a place joins the map: its own, or for a place reached by a sortie (the
+   raid on Asidates) the stage it set out from; 0 for a place the march did not reach */
+function stageOf(p){ return p.route_sequence || (p.raid ? p.raid.seq : 0); }
 var routePts = route.map(function(p){return [p.lon,p.lat];});
 /* the legs (Wave 9): one path per leg of data/route.json between consecutive point
    stages, every march leg solid whatever its confidence, a sail leg in its own dash
@@ -473,7 +474,7 @@ var branchLines = (ROUTE.branches||[]).map(function(b){
   var sail = b.mode==="sail";
   gFaint.appendChild(el("path",{d:path(b.points),fill:"none",stroke:"var(--route-dim)","stroke-width":"1","stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":sail?"1 4":"none","vector-effect":"non-scaling-stroke"}));
   var p = el("path",{d:path(b.points),fill:"none",stroke:"var(--route)","stroke-width":"1.4",opacity:"0.7","stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":sail?"1 4":"none","vector-effect":"non-scaling-stroke"});
-  var ti=document.createElementNS(SVGNS,"title"); ti.textContent="Where the army divided ("+b.case+"): "+b.sentence; p.appendChild(ti);
+  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=(b.via?"From "+nameOf[b.from]+" and back":"Where the army divided")+" ("+b.case+"): "+b.sentence; p.appendChild(ti);
   gBranch.appendChild(p);
   var rv={}; (b.reveal||[]).forEach(function(r){ rv[r[0]]=r[1]; });
   return {b:b, el:p, rv:rv, cum:cumLen(b.points)};
@@ -618,7 +619,7 @@ function peopleNode(p){
 var nodes = places.map(function(p){
   if(p.people) return peopleNode(p);
   var recon = (p.coord_confidence==="low"||p.coord_confidence==="region");
-  var onRoute = !!p.route_sequence;
+  var onRoute = !!stageOf(p);
   var g = el("g",{class:"mk",tabindex:"-1"});
   var hit = el("circle",{r:9,fill:"transparent",cursor:"pointer"});
   var dot = el("circle",{
@@ -955,7 +956,7 @@ function draw(){
   Z=overlaySize();
   function at(x,y){ return "translate("+x.toFixed(2)+","+y.toFixed(2)+") scale("+Z.toFixed(4)+")"; }
   nodes.forEach(function(n){
-    n.vis = !OUTSIDE[n.p.id] && (n.onRoute||n.enc||showOther.checked) && (!n.onRoute || n.p.route_sequence<=stageVal);
+    n.vis = !OUTSIDE[n.p.id] && (n.onRoute||n.enc||showOther.checked) && (!n.onRoute || stageOf(n.p)<=stageVal);
   });
   var key=[k.toFixed(5),stageVal,showOther.checked,bookSel,selEp].join("|");
   if(key!==layoutKey){ layoutLabels(); layoutKey=key; }
@@ -1096,7 +1097,7 @@ function setStage(v){
   });
   branchLines.forEach(function(x){
     var b=x.b;
-    if(introOn || stageVal<=b.from_seq){ x.el.style.display="none"; return; }
+    if(introOn || (b.via ? stageVal<b.from_seq : stageVal<=b.from_seq)){ x.el.style.display="none"; return; }
     x.el.style.display="";
     x.el.setAttribute("d", path(stageVal>=b.to_seq ? b.points : cutAt(b.points, x.cum, x.rv[stageVal]||0)));
   });
@@ -1158,6 +1159,12 @@ function renderList(){
   }
   var m=route.filter(function(p){return !term||p.name.toLowerCase().indexOf(term)>=0;});
   m.forEach(add);
+  /* the places of a sortie, under the stage it left and came back to, without a number */
+  (ROUTE.branches||[]).forEach(function(b){
+    var r=places.filter(function(p){return p.raid && p.raid.branch===b.id && (!term||p.name.toLowerCase().indexOf(term)>=0);})
+      .sort(function(x,y){return x.raid.order-y.raid.order;});
+    if(r.length){ hdr("From "+nameOf[b.from]+": "+b.name); r.forEach(add); }
+  });
   /* peoples and nations: those met on the march in route order, then, with the
      toggle on, those only mentioned, by name (the order the build fixed in peopleNodes) */
   var ppl=peopleNodes.map(function(n){return n.p;})
@@ -1165,7 +1172,7 @@ function renderList(){
     .filter(function(p){return !term||p.name.toLowerCase().indexOf(term)>=0;});
   if(ppl.length){ hdr("Peoples and nations"); ppl.forEach(add); }
   if(showOther.checked){
-    var others=places.filter(function(p){return !p.route_sequence && !p.people;})
+    var others=places.filter(function(p){return !stageOf(p) && !p.people;})
       .filter(function(p){return !term||p.name.toLowerCase().indexOf(term)>=0;})
       .sort(function(a,b){return a.name.localeCompare(b.name);});
     if(others.length){ hdr("Named but never reached"); others.forEach(add); }
@@ -1186,7 +1193,7 @@ function select(id,recentre){
   var n=byId[id]; if(!n)return;
   if(selected&&byId[selected]) byId[selected].ring.setAttribute("opacity",0);
   selected=id; selEp=null; n.ring.setAttribute("opacity",1);
-  if(n.p.route_sequence && n.p.route_sequence>stageVal){ stage.value=n.p.route_sequence; setStage(n.p.route_sequence); }
+  if(stageOf(n.p)>stageVal){ stage.value=stageOf(n.p); setStage(stageOf(n.p)); }
   if(OUTSIDE[id]) detail.classList.remove("west"); else if(recentre) bringIntoView(n.p); else panelSide(n.p,tx);
   renderDetail(n.p); markSelected(); draw();
   writeHash(id);
@@ -1261,6 +1268,10 @@ function renderDetail(p){
     var lg = legFor(p);
     if(lg && lg.sentence) h+='<dt>The line</dt><dd><span class="legline"></span> <a href="provenance.html#leg-'+lg.n+'">The leg\'s card</a></dd>';
   }
+  if(p.raid){
+    var rb=(ROUTE.branches||[]).filter(function(b){return b.id===p.raid.branch;})[0];
+    if(rb) h+='<dt>The line</dt><dd><span class="legline"></span> <a href="provenance.html#branch-'+rb.id+'">Its card</a></dd>';
+  }
   h+='<dt>Position</dt><dd>'+p.lat.toFixed(3)+', '+p.lon.toFixed(3)+'</dd>';
   h+='<dt>Certainty</dt><dd>'+({high:"secure site",medium:"approximate",low:"reconstructed",region:"regional centre"}[p.coord_confidence])+'</dd>';
   if(p.alt_names&&p.alt_names.length) h+='<dt>Also</dt><dd>'+p.alt_names.join(", ")+'</dd>';
@@ -1300,7 +1311,7 @@ function renderDetail(p){
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
-  var ll=detail.querySelector(".legline"); if(ll){ var lg2=legFor(p); ll.textContent="Leg "+lg2.n+", "+nameOf[lg2.from]+" to "+nameOf[lg2.to]+" ("+lg2.mode+", "+lg2.confidence+"): "+lg2.sentence; }
+  var ll=detail.querySelector(".legline"); if(ll && p.raid){ ll.textContent=(ROUTE.branches||[]).filter(function(b){return b.id===p.raid.branch;})[0].sentence; } else if(ll){ var lg2=legFor(p); ll.textContent="Leg "+lg2.n+", "+nameOf[lg2.from]+" to "+nameOf[lg2.to]+" ("+lg2.mode+", "+lg2.confidence+"): "+lg2.sentence; }
   var txts=detail.querySelectorAll(".txt");
   p.mentions.forEach(function(m,i){ txts[i].textContent=m.detail; });
   var ets=detail.querySelectorAll(".eps .t");

@@ -11,7 +11,8 @@ scripts/build.py stays offline, deterministic and standard-library only.
     python3 scripts/fetch_geo.py --tolerance 0.02      # coarser simplification
 
 Needs shapely (see requirements.txt). Nothing else beyond the standard library. Reads
-data/places.json (for the river places) and data/raw/hydrorivers_v10_box.geojson.gz.
+data/places.json (for the river places) and data/raw/hydrorivers_v10_box.geojson.gz, which
+scripts/fetch_rivers.py makes; without it the river lines already in data/geo.json are kept.
 
 Source: Natural Earth (public domain), fetched as GeoJSON from the
 nvkelso/natural-earth-vector GitHub repository at a pinned release tag, so the result
@@ -406,9 +407,16 @@ def main():
     fine_coasts = process_lines(raw["coasts"], clip, args.fine_tolerance, args.fine_min_extent)
     fine_lakes = process_rings(lake_feats, clip, args.fine_tolerance, args.fine_min_extent)
     places = json.loads(PLACES.read_text(encoding="utf-8"))["places"]
-    feats, by_id, ups = load_hydrorivers()
-    named, not_drawn, used = named_rivers(places, by_id, ups, clip, args.fine_tolerance, args.fine_min_extent)
-    fine_riv, n_reaches = fine_rivers(feats, used, clip, args.fine_tolerance, args.fine_min_extent, FINE_RIVER_ORDER)
+    if HYDRORIVERS.exists():
+        feats, by_id, ups = load_hydrorivers()
+        named, not_drawn, used = named_rivers(places, by_id, ups, clip, args.fine_tolerance, args.fine_min_extent)
+        fine_riv, n_reaches = fine_rivers(feats, used, clip, args.fine_tolerance, args.fine_min_extent, FINE_RIVER_ORDER)
+    else:       # the extract is not in the repository: keep what was drawn from it
+        print(f"{HYDRORIVERS.name} is missing (scripts/fetch_rivers.py makes it): the HydroRIVERS lines of {OUT.name} are kept "
+              "as they are, and changes to NAMED_RIVERS have no effect", file=sys.stderr)
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        named, not_drawn = old["named_rivers"], old["meta"]["named_rivers"]["not_drawn"]
+        fine_riv, n_reaches = [r["pts"] for r in old["fine"]["rivers"] if not r["name"]], old["fine"]["meta"]["rivers_reaches"]
     fine_kept = process_lines([f for f in river_feats if river_name(f["properties"]) in FINE_KEEP_RIVERS], clip, args.fine_tolerance, args.fine_min_extent)
     for n in named:
         flag = "  (more than 5 km: recorded, not corrected)" if n["distance_km"] > 5 else ""
