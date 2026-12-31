@@ -4,12 +4,13 @@
 
 A set of self-contained pages built from one dataset: the places named in Xenophon's
 *Anabasis*. The dataset is the substance of the project; the pages are viewers for it.
-Four outputs in `dist/`, all from `python3 scripts/build.py`: the interactive map, a
-CSS-only SVG map, the text of the *Anabasis* in Dakyns' translation with every section
-anchored, and a provenance page for the coordinates. `docs/ROADMAP.md` fixes the anchor
+Three outputs in `dist/`, all from `python3 scripts/build.py`: the interactive map (the
+landing page, `index.html`), the text of the *Anabasis* in Dakyns' translation with every section
+anchored, and a provenance page for the coordinates; `about.html` introduces them. `docs/ROADMAP.md` fixes the anchor
 scheme, the data files and the build layout every output shares; `docs/STATUS.md` says
 where the work stands; `docs/SOURCE_REVIEW.md` records every external source evaluated,
-chosen, kept as second best or rejected, so consult it before searching for one. Read
+chosen, kept as second best or rejected, so consult it before searching for one;
+`docs/SOURCES_WANTED.md` lists the studies still to be got. Read
 them before changing anything structural.
 
 ## Rules of the road
@@ -60,8 +61,8 @@ reconstructed coast, the modern sea's side taken), minus the lakes the basemap d
 The relief is one greyscale image, water flat at mid-grey, that both pages blend onto
 the land colour (`--land`) with `mix-blend-mode` (tokens `--relief-blend`, `--relief-opacity`
 per theme); the build inlines it as a data URI and checks the dimensions, the bbox and
-that places lie on land. Keep the interactive map under 8 MB and the SVG under 6 MB;
-the build warns above either.
+that places lie on land. Keep the interactive map under 8 MB;
+the build warns above it.
 
 **`data/paleo.json` is seeded, then curated, like provenance.** `scripts/seed_paleo.py`
 writes it from the committed Gulf reconstruction in `data/raw/` and overwrites it on
@@ -70,6 +71,16 @@ its `LINES`, `BOXES` and `NOT_DRAWN` tables. The substitution of the modern base
 happens in `common.substitute_paleo`, once, when the build loads the data; every output
 draws `ctx.geo` (substituted) and never `ctx.geo_modern`. Don't draw the reconstruction
 as an overlay: it is the coast.
+
+**`data/paleo_aegean.json` is generated and under ODbL.** `scripts/seed_paleo_aegean.py` makes it
+from the AWMC extract in `data/raw/`; the boxes, islands and what is left out are in its tables.
+Never copy its geometry into another data file: it is separate because its licence is
+(`LICENSE-DATA.md`). `data/paleo_rivers.json` (CC BY 4.0) is generated the same way by
+`scripts/seed_paleo_rivers.py`, which is run again after `fetch_geo.py`; `data/paleo_lakes.json` (ODbL, the
+lakes Natural Earth lacks, Copais first) by `scripts/seed_paleo_lakes.py`, whose `NOT_DRAWN` says why the lake
+of Antioch is absent. `data/lakes.json`, the lakes' names, is curated by hand; a lake is a label, not a place. `ctx.paleos` is the list of all
+reconstructed regions. After a change to any
+reconstruction run `fetch_terrain.py` (the mask), then `infer_route.py`.
 
 **Stages are points or regions, and the line runs between the points.**
 `common.stage_kind()` derives it from the feature type: a `people/territory`, `region` or
@@ -123,7 +134,7 @@ place, at a share along a leg or a branch, in a region or nowhere, with a note s
 why. A stage the text describes but does not name counts as named for the episode it
 is the halt of (the owner's answer to E1 of `docs/EPISODE_LOCATIONS.md`). Its
 `highlights` list, by number, is the owner's choice of what the interactive map shows at
-every zoom and the SVG draws; change the list, not the code. An episode is drawn (a
+every zoom; change the list, not the code. An episode is drawn (a
 diamond beside the place, token `--episode`) only where its location is `high`; the rest
 stay in the lists with their note until a location is found. Don't raise a confidence to
 get an episode drawn.
@@ -146,7 +157,7 @@ map's "show uncertainty" toggle dashes the uncertain legs, off by default.
 `python3 scripts/build.py --chords` draws the straight chords instead, for comparison.
 
 **`data/release.json` and `data/questions.json` are curated by hand.** The first is the
-version the index page and the SVG state (the other pages carry no version line, the
+version the About page states (the other pages carry no version line, the
 owner's choice of 2026-12-31), the issues URL, the licences and the credits; the second the
 open questions the provenance page puts to readers, legs named by their two stages so a
 renumbering never breaks them. Publishing a version follows `docs/RELEASE.md`, and every
@@ -160,7 +171,12 @@ drift from the data. Running it twice must give no diff.
 
 **Keep every output self-contained.** One file each, no bundler, no framework, no
 runtime fetch, no local storage. The only external request is the Google Fonts
-stylesheet. The SVG has no script element at all.
+stylesheet.
+
+**The SVG map is set aside (the owner, 2026-12-31).** `scripts/build_svg.py OUT.svg` still
+makes it, but it is not built, published or linked, and it need not follow changes to the
+interactive map: don't revise it, and don't add it back, until the owner takes it up. Where
+this file says "both maps", only the interactive one counts for now.
 
 **Dependencies.** The pages have none. Python packages that are free and pip-installable
 are fine in the `scripts/fetch_*.py`, `seed_*.py` and `infer_route.py` scripts (list
@@ -175,8 +191,8 @@ would sync.
 **Don't invent coordinates or mentions.** Every named place in the dataset is a name
 Xenophon actually writes and every mention paraphrases something in the text, except the
 stages the text describes but does not name (the snow plain, the underground villages),
-which carry a heuristic name the owner asked for, after a commentator where one names the
-spot ("Snowy plain near Erzurum"), its source in the provenance entry's `reasoning`. The seven
+which carry a descriptive name the owner asked for, with the country as Xenophon names it
+("Snowy plain in Armenia"), its source in the provenance entry's `reasoning`. The seven
 places that failed that test (Marathon, Gambrium, the Taurus and four more) are
 `context: true`: background labels with a note, no mentions. An `alternatives` entry
 needs a citable source; the seeded ones are Pleiades points. If you can't source it, leave it out and say the gap
@@ -253,7 +269,7 @@ enforcing copy.
   modern coast kept in `geo["dropped"]` for the dotted line), `theme_css()` (the colour
   tokens lifted from the template), `check_links()`.
 - `scripts/build.py` — loads, validates, calls each `build_<output>.build(ctx)`, builds
-  `index.html`, checks the links across all outputs (the map's fragments are the place
+  `about.html`, checks the links across all outputs (the map's fragments are the place
   ids, handled in script), writes `dist/` and `docs/NAME_REPORT.md`. `--check` does
   everything but write.
 - Cross-links use the file names in `common.OUTPUTS` and the anchors `common.TextIndex`
@@ -289,8 +305,7 @@ order:
 
 - **Projection** — equirectangular, standard parallel 38°N. `px(lon)`, `py(lat)`.
 - **`GEO`** — the inlined basemap: `coasts` (polylines), `rivers` and `lakes` (named,
-  with `pts`), all `[lon, lat]`, with the Gulf head already substituted, and `dropped`
-  (the modern coast and lake outlines the reconstruction replaced); `fine`, the same
+  with `pts`), all `[lon, lat]`, with the reconstructed regions already substituted, and `dropped` (the modern coast, lake outlines and named rivers' courses they replaced, drawn dotted); `fine`, the same
   layers at 0.003° with HydroRIVERS rivers, shown above `FINE_ZOOM` instead of the
   coarse ones; `named_rivers`, the rivers Xenophon names, drawn at every zoom. Drawn
   into `scene` as the dropped modern shore dotted, then rivers, then lakes, then
@@ -318,8 +333,7 @@ order:
   largest value of its ladder no longer than a third of the viewport (kilometres on
   1, 1.5, 2, 3, 5, 7.5, so always between a fifth and a third; whole parasangs and
   stadia on 1, 2, 3, 5); above the pan hint, hidden under 420 px. `PARASANG_KM` and
-  `STADIA_PER_PARASANG` sit beside the projection constants and `build_svg.py` reads
-  them for the SVG's fixed bar, in its own box beside the legend (`docs/DECISIONS.md`).
+  `STADIA_PER_PARASANG` sit beside the projection constants (`docs/DECISIONS.md`).
 - **The legend** — a `<details>`, closed at first unless the fitted march clears it
   (`openLegendIfClear()`, measured against the line, not a window size). `fit()` leaves
   a strip at the foot for the scale bar (`scaleRoom()`), whose caption becomes a tooltip on
@@ -343,8 +357,7 @@ order:
   room is named, in one order (anchors, peoples met, stages, peoples mentioned, places
   mentioned, context). A label is a target like its marker; the class `hot` underlines and
   rings what is under the pointer, to say that a click opens its record. Anything new in the overlay that a label
-  must avoid goes into `markBoxes`. `build_svg.py` has the same rules in `place_beside()`
-  and `place_people()`: change both.
+  must avoid goes into `markBoxes`.
 - **`peopleNode()`** — a people or nation is a label in the overlay, its rect the hit
   and selection target; `layoutLabels()` places the people labels at the nearest clear one of `OFFSETS`, and hides a label that
   finds no room (never the selected or hovered one). `measure()` reads the label boxes once and
@@ -358,8 +371,7 @@ order:
 - **`bringIntoView()` / `panTo()`** — pan at the current zoom. Deliberately never touch
   `k`: the zoom level belongs to the viewer.
 
-`scripts/build_svg.py` reads `ANCHORS` out of the template, and every other page reads
-the theme tokens out of it, so renaming either breaks the build loudly rather than
+Every other page reads the theme tokens out of the template, so renaming one breaks the build loudly rather than
 silently drifting.
 
 ## Conventions
@@ -367,6 +379,10 @@ silently drifting.
 - Built for Chrome, Firefox and Safari, in that order, from an iPad (touch, upright or
   lying) upward. The map is not meant for phones (the owner, 2026-12-31): don't spend
   layout on them.
+- Place names are ancient (as the humanities write them) or modern, never a nineteenth-century
+  spelling, except where the named source is the subject. The `modern` line of a place puts
+  "modern" before the first name that differs from 400 BC; Turkey, not Turkiye; Turkish letters
+  except Istanbul and Izmir; Euxine (Black Sea) (`docs/DECISIONS.md`, "Ancient names, modern names").
 - Lines of prose run to `--measure` (170 mm), hyphenated, and are justified only where the
   column is about 600 px or wider; notes, lists and panels stay ragged.
 - Theme tokens on `:root`, redefined for `prefers-color-scheme: light` and
@@ -386,7 +402,7 @@ silently drifting.
 - The region stages (Lycaonia, Cappadocia, Cilicia, Syria, Arabia, Babylonia, Media, the
   Carduchi, Armenia, the Pontic peoples, the Thracians, the Troad) are passed through,
   not visited: their extents are argued in `seed_legs.py`'s `REGIONS` table and listed
-  in `docs/DECISIONS.md`, and the Cappadocia, Syria, Armenia and Media polygons of
+  in `docs/DECISIONS.md`, and the Cappadocia, Syria, Babylonia, Armenia and Media polygons of
   `areas.json` are not used as extents because the text puts the march outside them.
   Every region's marker is the midpoint of the path's run inside its extent, even where
   a corridor covers the whole leg (Cilicia, Syria, Arabia, Media, Armenia, Bithynian
@@ -410,8 +426,7 @@ silently drifting.
   was corrected in Wave 9 (Selymbria after Salmydessus).
 - The basemap is Natural Earth 1:10m simplified at 0.015° (0.003° at the fine level),
   with ETOPO 2022 relief under it: good to orient by, not to measure against. It is
-  also modern geography. Miletus and Ephesus sit inland of the drawn coast because their
-  gulfs have silted; that is correct, not a data error. Three places lie in the sea on
+  also modern geography. Miletus and Ephesus have their Classical gulfs back (`paleo_aegean.json`); the Tigris above Baghdad and the Euphrates by Babylon run in their ancient beds (`paleo_rivers.json`; `docs/DECISIONS.md`, "Rivers and coasts that have moved"). Three places lie in the sea on
   the land mask (Perinthus and Selymbria within a kilometre of the 1:10m coast, which
   GSHHG's full shoreline would cure but which is declined while the drawn coast stays
   Natural Earth, b5a; the Delta of Thrace, whose locality is
@@ -426,10 +441,13 @@ silently drifting.
   the rest of `NAMED_RIVERS` in `fetch_geo.py`), but five river places still stand on no
   line (Marsyas, Carsus, Dardas, Mascas, the Selinus at Scillus: too small for the data
   or not a separate river) and the Physcus is left undrawn because its identification
-  is open. Several stand off their line (the Halys 92 km and the Iris 20 km, their
-  points being Pleiades' centres of boxes over the whole course; the Armenian Phasis
-  20 km from the Aras; the Colchian Phasis 6 km). Don't move the places to the line;
-  `docs/DECISIONS.md` lists the offsets and the build warns about them.
+  is open. The Halys and the Iris stand at their mouths, which the fleet passed, and the
+  Armenian Phasis at Chesney's ford on the Aras (the owner, 2026-12-31); the Colchian
+  Phasis stands 6 km from its line, at the city. Don't move another place to its line
+  without the owner's word; `docs/DECISIONS.md` lists the offsets and the build warns
+  above 5 km. Below the close zoom Natural Earth's own line of a named river is left out
+  (`common.drop_doubled_rivers`), so that a river is drawn once. `lightRiver()` in the
+  template lights every line of the selected river: its stem and the pieces marked `of`.
 - Modern reservoirs and canals are filtered out in `fetch_geo.py`. If a new Natural Earth
   release adds more, extend the exclusion lists there rather than editing `geo.json`.
 - Cunaxa is not Xenophon's name for the battlefield; it comes from Plutarch. The dataset

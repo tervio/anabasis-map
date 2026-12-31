@@ -152,12 +152,12 @@ EXTRA_CANDIDATES = {
     "pholoe": ("570607", "Added on the owner's answer to C17 of docs/MISSING_PLACES.md; 573457 Pholoe is an unlocated settlement."),
     "thermodon_river": ("857352", "Added on the owner's answer to C18 of docs/MISSING_PLACES.md; the point is by the "
                         "mouth, which the fleet passed. 543884 is the Boeotian Thermodon."),
-    "iris_river": ("857171", "Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Pleiades' point is the "
-                   "centre of a box over the whole course, 112 km from the voyage that passed the mouth; it is the "
-                   "only coordinate the allowed methods give."),
-    "halys_river": ("857148", "Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Pleiades' point is the "
-                    "centre of a box over the whole course, 220 km from the voyage that passed the mouth; it is the "
-                    "only coordinate the allowed methods give."),
+    "iris_river": ("857171", "Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Moved on 2026-12-31 from "
+                   "Pleiades' point, the centre of a box over the whole course, to the mouth as HydroRIVERS draws it, "
+                   "which the fleet passed (6.2.1); Arrian's 160 stadia from Amisus agree. data/provenance.json has the full entry."),
+    "halys_river": ("857148", "Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Moved on 2026-12-31 from "
+                    "Pleiades' point, the centre of a box over the whole course, to the mouth as HydroRIVERS draws it, "
+                    "which the fleet passed (6.2.1). data/provenance.json has the full entry."),
     "parthenius_river": ("845036", "Added on the owner's answer to C21 of docs/MISSING_PLACES.md; the point is by the "
                          "lower course. 609495 Parthenios is an inland namesake, and the Mysian Parthenium of 7.8 "
                          "another place."),

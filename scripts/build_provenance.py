@@ -14,8 +14,8 @@ Importable (build(ctx) returns the page) and runnable on its own:
 import collections
 import re
 import sys
+import unicodedata
 
-import build_svg
 import common
 from common import esc
 
@@ -142,7 +142,6 @@ def build(ctx):
     places = common.in_page_order(ctx.places["places"])
     route_len = len(common.route_of(ctx.places["places"]))
     cross = getattr(ctx, "cross_links", False)   # Wave 3: links to the map and the text
-    on_svg = build_svg.drawn_ids(ctx) if cross else set()
 
     areas = ctx.areas["areas"] if ctx.areas else {}
     ppl = common.peoples(common.named(ctx.places["places"]))
@@ -201,8 +200,8 @@ def build(ctx):
         stage = f'<span class="stage">stage {p["route_sequence"]} of {route_len}</span>' if p.get("route_sequence") else ""
         h.append(f'<h2>{esc(p["name"])}{stage}</h2>')
         sub = p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")
-        if p.get("alt_names"):
-            sub += " · also " + ", ".join(p["alt_names"])
+        if common.also_names(p):
+            sub += " · also " + ", ".join(common.also_names(p))
         h.append(f'<p class="sub">{esc(sub)}</p>')
         h.append('<div class="cols"><dl>')
         h.append(f'<dt>Our point</dt><dd>{fmt_coord(p["lat"], p["lon"])} · {CONF[p["coord_confidence"]]} ({p["coord_confidence"]})</dd>')
@@ -287,11 +286,9 @@ def build(ctx):
                      f'<p class="txt">{esc(m["detail"])}</p></li>')
         h.append("</ul></div>")
         if cross and p.get("context"):
-            h.append('<p class="links"><span>A background label on both maps; not selectable</span></p>')
+            h.append('<p class="links"><span>A background label on the map; not selectable</span></p>')
         elif cross:
-            svg = (f'<a href="{common.OUTPUTS["svg"]}#{p["id"]}">On the SVG map</a>' if p["id"] in on_svg
-                   else '<span>Outside the SVG map\'s frame</span>')
-            h.append(f'<p class="links"><a href="{common.OUTPUTS["map"]}#{p["id"]}">On the map</a>{svg}</p>')
+            h.append(f'<p class="links"><a href="{common.OUTPUTS["map"]}#{p["id"]}">On the map</a></p>')
         h.append("</section>")
         body.append("\n".join(h))
 
@@ -336,7 +333,7 @@ is CC-BY 3.0, copyright its contributors.</p>
 <span>median distance <b>{median:.1f} km</b></span>
 {"".join(f'<span><b>{by_method[k]}</b> {METHOD[k]}</span>' for k in METHOD if by_method.get(k))}
 </div>
-{('<p class="links"><a href="' + common.OUTPUTS["map"] + '">The interactive map</a><a href="' + common.OUTPUTS["text"] + '">The text</a><a href="' + common.OUTPUTS["svg"] + '">The map as an SVG</a><a href="' + common.OUTPUTS["index"] + '">About this set</a></p>') if cross else ''}
+{('<p class="links"><a href="' + common.OUTPUTS["map"] + '">The interactive map</a><a href="' + common.OUTPUTS["text"] + '">The text</a><a href="' + common.OUTPUTS["about"] + '">About</a></p>') if cross else ''}
 <p class="attempts">Compiled {esc(meta.get("compiled", ""))}, Pleiades from {esc(meta.get("pleiades_snapshot") or "no source")}. Sources tried, in order:</p>
 <ul class="attempts">{attempts}</ul>
 </header>
@@ -348,7 +345,7 @@ is CC-BY 3.0, copyright its contributors.</p>
 <ol>{idx_rest}</ol>
 <h2><a href="#context">Context only, never named</a></h2>
 <ol>{idx_ctx}</ol>
-{'<h2><a href="#basemap">The basemap at the head of the Gulf</a></h2>' if ctx.paleo else ''}
+{'<h2><a href="#basemap">Where the basemap is ancient</a></h2>' if ctx.paleos else ''}
 {'<h2><a href="#march">The line of march</a></h2>' if ctx.route else ''}
 {'<h2><a href="#episodes">Episodes</a></h2>' if ctx.episodes else ''}
 </nav>
@@ -371,51 +368,66 @@ PALEO_CONF = {"high": "the source draws it and independent evidence agrees",
 
 
 def basemap_section(ctx):
-    """The basemap substitution at the head of the Gulf (Wave 4): what was drawn in
-    place of the modern shoreline, from which source, and what was dropped."""
-    if not ctx.paleo:
+    """Where the basemap is a reconstruction (Wave 4, and the gulfs of 2026-12-31): region by
+    region, what was drawn in place of the modern lines, from which source, and what was
+    dropped."""
+    if not ctx.paleos:
         return ""
-    meta = ctx.paleo["meta"]
-    summary = ctx.geo["meta"]["paleo"]["layers"]
-    h = ['<h2 class="grp" id="basemap">The basemap at the head of the Gulf</h2>',
-         '<p class="grp">Everywhere else the coasts, rivers and lakes are Natural Earth, the modern shoreline. At the head '
-         'of the Persian Gulf, where the geography has changed more since 400 BC than anywhere on the map, the modern '
-         'basemap is dropped inside a box and a reconstruction drawn as the coast instead: ' + esc(meta["legend"]) +
-         '. The substitution happens once, in <code>scripts/common.py</code>, so both maps show the same picture. '
-         'The dropped modern shoreline is drawn under it as a thin dotted line.</p>',
-         '<section class="place" id="basemap-source"><h2>Source</h2>',
-         f'<div class="cols"><dl><dt>Source</dt><dd class="reason">{esc(meta["source"])}</dd>',
-         f'<dt>Licence</dt><dd>{esc(meta["licence"])}</dd>',
-         f'<dt>File</dt><dd><code>{esc(meta["source_file"])}</code>, seeded into <code>data/paleo.json</code> by <code>{esc(meta["seeded_by"])}</code> on {esc(meta["seeded"])}</dd>',
-         f'<dt>Processing</dt><dd class="reason">{esc(meta["processing"])}.</dd>',
-         '</dl><ul class="mentions">']
-    for n in meta.get("notes", []):
-        h.append(f'<li><p class="txt">{esc(n)}</p></li>')
-    h.append('</ul></div></section>')
-    for layer, spec in ctx.paleo["layers"].items():
-        sm = summary.get(layer, {})
-        box = spec["replace_box"]
-        h.append(f'<section class="place" id="basemap-{esc(layer)}"><h2>{esc(layer.capitalize())} layer</h2>')
-        h.append(f'<p class="sub">replaced within {box[0]}–{box[2]}°E, {box[1]}–{box[3]}°N · '
-                 f'{sm.get("modern_dropped", 0)} modern piece{"s" if sm.get("modern_dropped", 0) != 1 else ""} dropped · '
-                 f'{sm.get("lines", 0)} reconstructed line{"s" if sm.get("lines", 0) != 1 else ""}, {sm.get("vertices", 0)} vertices · '
-                 f'{sm.get("joins", 0)} join{"s" if sm.get("joins", 0) != 1 else ""} to the modern line at the box edge</p>')
-        if spec.get("note"):
-            h.append(f'<p class="grp">{esc(spec["note"])}</p>')
-        if spec["lines"]:
-            h.append('<ul class="mentions">')
-            for line in spec["lines"]:
-                mouth = f' · mouth at {line["mouth"][1]:.3f}, {line["mouth"][0]:.3f}' if line.get("mouth") else ""
-                h.append(f'<li><p class="kind">{esc(line["name"])} <span>· {esc(line["confidence"])}: {esc(PALEO_CONF[line["confidence"]])}'
-                         f' · {len(line["pts"])} vertices{mouth} · from the feature “{esc(line["feature"])}”</span></p>'
-                         f'<p class="txt">{esc(line["note"])}</p></li>')
-            h.append('</ul>')
-        h.append('</section>')
-    if meta.get("not_drawn"):
-        h.append('<section class="place" id="basemap-not-drawn"><h2>In the source file, not drawn</h2><ul class="mentions">')
-        for nd in meta["not_drawn"]:
-            h.append(f'<li><p class="kind">{esc(nd["feature"])} <span>· {esc(nd["why"])}</span></p></li>')
-        h.append('</ul></section>')
+    summaries = {r["id"]: r["layers"] for r in ctx.geo["meta"]["paleo"]["regions"]}
+    plural = lambda n, word: f"{n} {word}{'' if n == 1 else 's'}"
+    names = [p["title"][0].lower() + p["title"][1:] for p in ctx.paleos]
+    h = ['<h2 class="grp" id="basemap">Where the basemap is ancient</h2>',
+         '<p class="grp">The coasts, rivers and lakes are the modern ones (Natural Earth, HydroRIVERS), except where the geography '
+         'has changed most since 400 BC and a source draws it as it was: ' + esc(", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]) +
+         '. There the modern lines are dropped inside a box and the reconstruction drawn as the coast instead; a lake is simply added. What was dropped, the '
+         'modern shoreline and the modern course of a river Xenophon names, stays on the map as a thin dotted line. Elsewhere the '
+         'rivers run in their modern beds, which in the plains are not always the ancient ones: the Pyramus is said to have reached the '
+         'sea at Mallus, but where the Cilician rivers ran about 400 BC is unresolved, so they are left as they are.</p>']
+    seen = set()
+    for p in ctx.paleos:
+        meta, rid = p["meta"], p["id"]
+        pre = "basemap" if rid == "gulf" else f"basemap-{rid}"
+        h.append(f'<section class="place" id="{pre}-source"><h2>{esc(p["title"])}</h2>')
+        h.append(f'<div class="cols"><dl><dt>Source</dt><dd class="reason">{esc(meta["source"])}</dd>'
+                 f'<dt>Licence</dt><dd>{esc(meta["licence"])}</dd>'
+                 f'<dt>File</dt><dd><code>{esc(meta["source_file"])}</code>, seeded into <code>data/{meta["seeded_by"].split("/")[-1][5:-3]}.json</code> by <code>{esc(meta["seeded_by"])}</code> on {esc(meta["seeded"])}</dd>'
+                 f'<dt>Processing</dt><dd class="reason">{esc(meta["processing"])}.</dd></dl>')
+        notes = [n for n in meta.get("notes", []) if n not in seen]
+        if notes:
+            h.append('<ul class="mentions">' + "".join(f'<li><p class="txt">{esc(n)}</p></li>' for n in notes) + '</ul>')
+        h.append('</div></section>')
+        for layer, spec in p["layers"].items():
+            sm = summaries.get(rid, {}).get(layer, {})
+            box = spec.get("replace_box")
+            h.append(f'<section class="place" id="{pre}-{esc(layer)}"><h2>{esc(p["title"])}: {esc(layer.replace("_", " "))}</h2>')
+            if layer == "added_lakes":
+                h.append(f'<p class="sub">{plural(sm.get("lines", 0), "lake")} drawn, {sm.get("vertices", 0)} vertices</p>')
+            elif box is None:
+                h.append(f'<p class="sub">{sm.get("replaced_km", 0)} km of the modern bed replaced, {sm.get("vertices", 0)} vertices</p>')
+            else:
+                h.append(f'<p class="sub">replaced within {box[0]}–{box[2]}°E, {box[1]}–{box[3]}°N · '
+                     f'{plural(sm.get("modern_dropped", 0), "modern piece")} dropped · '
+                     f'{plural(sm.get("lines", 0), "reconstructed line")}, {sm.get("vertices", 0)} vertices · '
+                     f'{plural(sm.get("joins", 0), "join")} to the modern line at the box edge</p>')
+            if spec.get("note"):
+                h.append(f'<p class="grp">{esc(spec["note"])}</p>')
+            if spec["lines"]:
+                h.append('<ul class="mentions">')
+                said = set()
+                for line in spec["lines"]:
+                    mouth = f' · mouth at {line["mouth"][1]:.3f}, {line["mouth"][0]:.3f}' if line.get("mouth") else ""
+                    h.append(f'<li><p class="kind">{esc(line["name"])} <span>· {esc(line["confidence"])}: {esc(PALEO_CONF[line["confidence"]])}'
+                             f' · {len(line["pts"])} vertices{mouth} · from the feature “{esc(line["feature"])}”</span></p>'
+                             + (f'<p class="txt">{esc(line["note"])}</p>' if line["note"] not in said else "") + '</li>')
+                    said.add(line["note"])
+                h.append('</ul>')
+            h.append('</section>')
+        nd = [n for n in meta.get("not_drawn", []) if n["feature"] not in seen]
+        if nd:
+            h.append(f'<section class="place" id="{pre}-not-drawn"><h2>In the same source, not drawn</h2><ul class="mentions">')
+            h += [f'<li><p class="kind">{esc(n["feature"])} <span>· {esc(n["why"])}</span></p></li>' for n in nd]
+            h.append('</ul></section>')
+        seen |= set(meta.get("notes", [])) | {n["feature"] for n in meta.get("not_drawn", [])}
     h.append('<p class="grp">The reconstructions disagree, and which one the map follows and why is recorded in '
              '<code>docs/DECISIONS.md</code> and <code>docs/SOURCES.md</code>.</p>')
     return "\n".join(h)
@@ -503,7 +515,7 @@ def march_section(ctx):
     terms = "".join(f'<dt><dfn id="term-{k}">{esc(label)}</dfn></dt><dd>{esc(text)}</dd>' for k, (label, text) in TERMS.items())
     h = ['<h2 class="grp" id="march">The line of march</h2>',
          '<section class="method" id="method">',
-         '<p class="grp">The brass line on both maps is the most likely route, inferred leg by leg between the point stages and drawn '
+         '<p class="grp">The brass line on the map is the most likely route, inferred leg by leg between the point stages and drawn '
          'solid whatever its confidence: the uncertainty is said in words, on each leg\'s card below and in the map\'s sidebar, not in '
          'the line. What Xenophon says of each leg, cited, is in <code>data/legs.json</code>; what the researchers identify, cited, in '
          '<code>data/reconstructions.json</code>; the inference is <code>scripts/infer_route.py</code> and its reasoning '
@@ -557,10 +569,20 @@ def _attractors(d, T):
     return (T("attractor", "Attractors") + ": " + "; ".join(out) + ".") if out else ""
 
 
+def _plain(s):
+    """A name without its diacritics, to match two spellings of it."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s.replace("ı", "i")) if not unicodedata.combining(c))
+
+
 def _considered(ctx, d):
     src = source_names(ctx)
     items = []
+    # the words are data/reconstructions.json's own, not the copy data/route.json took when
+    # the line was inferred: a corrected spelling needs no new run
+    words = {(w["source"], str(w["page"]), _plain(w["what"])): w for w in ctx.reconstructions["waypoints"]}
     for w in d.get("reconstruction_waypoints", []):
+        w = {**w, **{k: v for k, v in words.get((w["source"], str(w["page"]), _plain(w["what"])), {}).items()
+                     if k in ("what", "identification")}}
         where = "" if w["in_window"] else f', out of reach ({w["km_from_nearest_endpoint"]:.0f} km off)'
         ours = f', {w["km_from_our_point"]:.0f} km from our point' if w.get("km_from_our_point") is not None and w.get("stage") else ""
         items.append(f'{esc(src.get(w["source"], w["source"]))} p. {esc(str(w["page"]))}: {esc(w["what"])}, {esc(w.get("identification") or "")}{ours}{where}')
@@ -771,9 +793,9 @@ def episodes_section(ctx):
     h = ['<h2 class="grp" id="episodes">Episodes</h2>',
          f'<p class="grp">The memorable incidents of the text, {c["episodes"]} of them, numbered by book (II.3 is the third of Book II), '
          'each cited and placed as the text allows: at a place it names, at a share along a leg, in a region, or nowhere. An episode '
-         'is drawn on the maps, as a diamond beside the place, where that location is high; the place\'s own coordinate has its entry '
+         'is drawn on the map, as a diamond beside the place, where that location is high; the place\'s own coordinate has its entry '
          'above, with its own confidence. The highlights, chosen by the owner and listed in <code>data/episodes.json</code>, show at '
-         'every zoom on the interactive map and alone on the SVG; the other drawn episodes appear on zooming in or on choosing their '
+         'every zoom; the other drawn episodes appear on zooming in or on choosing their '
          'book. The rest are listed here and in the map\'s list, with the reason, until a location is found.</p>',
          '<div class="summary">',
          f'<span><b>{c["drawn"]}</b> drawn, <b>{c["highlights"]}</b> of them highlights</span>',

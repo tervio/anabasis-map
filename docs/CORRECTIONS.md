@@ -215,6 +215,8 @@ seeder uses for a rival is kept as the test of what counts as an alternative.
   crossed the Phasis, cannot be placed", and the p. 232 sentence is conditional. It is
   shown as a question, which is what an alternative is.
 - **Owner:** approve.
+- **Since (2026-12-31):** the place itself was moved to Chesney's ford near Köprüköy, 9 km from
+  this alternative (`docs/DECISIONS.md`, "Three rivers moved").
 
 ### a6. Phasis (Colchian)
 

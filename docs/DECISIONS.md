@@ -170,10 +170,75 @@ of 19 E, so no point inside the box would be true of them, and they are not draw
 **The right margin (the owner, 2026-12-31).** Ragged setting is the web's usual standard,
 because justified lines in a narrow column open gaps. Measured over the whole text at 17 px
 without hyphens, the gaps exceed twice the normal space on 9% of the lines at 643 px, 18% at
-500 and 36% at 340. So the text, the provenance and the index page are justified, with
+500 and 36% at 340. So the text, the provenance and the About page are justified, with
 hyphens, only where the column is about 600 px or wider (560 px before the type grew), and
 ragged with hyphens below that. On the provenance page that is the prose, the leg and
 episode lists and the glossary; its two-column entries, citations and figures stay ragged.
+
+**The map is the landing page (the owner, 2026-12-31).** The map is `index.html`; the page that
+was the index is `about.html`. Nothing had been published, so no address outside breaks and no
+redirect is kept. A first visit now loads some 4 MB (2.4 MB compressed) instead of 13 KB, so the
+map page carries a message, shown after a moment and taken away once the map is drawn, for a slow
+connection and for a browser without the script: it links the text (and, until the SVG was set aside, the SVG). On a phone-sized screen a line says that the map is made for a larger one.
+
+**Ancient names, modern names (the owner, 2026-12-31).** On the maps and in our own prose a
+place has its ancient name, as the humanities write it, or its modern one, never a
+nineteenth-century spelling: Trapezus or Trabzon, not Trebizond. A place's line says where it is
+today, with "modern" before the first name that differs from that of 400 BC. The country is
+Turkey; its towns keep their Turkish letters, except where English has its own form (Istanbul,
+Izmir). A sea has its ancient name first, the modern in parentheses: Euxine (Black Sea), The Sea (Mediterranean); a Greek of 400 BC called
+the Mediterranean "the sea" and had no name for it. The Propontis (Marmara Sea; Herodotus 4.85) is
+small for its name, so that label (`room` in `SEAS`) waits until its water holds the name. A lake likewise (below). A
+traveller's own spelling stays where the traveller is the subject ("Ainsworth calls it the Kapan
+Tagh"), so that a citation can be found in the book; so do Dakyns' text and notes, and titles.
+
+**The SVG map is set aside (the owner, 2026-12-31).** It repeated every change to the interactive
+map at the cost of its own placement rules, for a picture the interactive map already gives. It is
+no longer built, published or linked (the About, text and provenance pages, and the message for a
+browser without script, which now offers the text alone). `scripts/build_svg.py` stays, runnable by
+hand (`build_svg.py OUT.svg`), with its relief, `data/relief.jpg`, as a possible follow-up; what
+this file says of the SVG holds for that script as it stood on this day.
+
+**A selected river is lit from end to end (the owner, 2026-12-31).** While a river is selected its
+whole line is drawn wider in `--river-sel`, a darker blue on the light map and a brighter one on
+the dark, where darker would vanish; a click on the line selects it, as one on its marker does. The
+reconstructed Euphrates and Tigris to the Gulf, and what is left of Natural Earth's line, carry the
+river's id (`of`, set by `common.drop_doubled_rivers()`) and light with it. For this the Maeander's
+stem was mended: it stopped where a larger tributary joins, 86 km from the sea, and its upper
+course was the Banaz, which carries a little more water; it now runs to the sea (`to_mouth`) from
+the branch by Işıklı (`head`), the side of Celaenae, where Xenophon has the river rise. The six
+rivers with no line have nothing to light.
+
+**The SVG's people labels are placed together (the owner, 2026-12-31).** Taken one after another
+from 21 spots, the last on the crowded Pontic coast went far: the Mossynoeci stood 123 px west of
+their point. `place_people()` now tries a fine grid of spots, its cost grows with the square of the
+distance, and a label may take the spot of up to two others where the whole gets better. The
+furthest is now 64 px (Teuthrania and the Tranipsae), the mean 23 for 36. No label crosses the
+edge. A context label goes 45 px at most and is otherwise left out (Larisa in Thessaly, Salamis,
+Gambrium: on the interactive map); the Taurus, a range, may go further along it, on land.
+
+**Three rivers moved, and each river drawn once (the owner, 2026-12-31).** All 26 river places
+were checked against the drawn rivers. The Halys and the Iris stood at Pleiades' points, the
+centres of boxes over the whole course, 92 and 20 km from the water; they now stand at their
+mouths, where the HydroRIVERS line meets the drawn coast, because the mouths are what the fleet
+passed (6.2.1). This is the new rule left open on 2026-10-21, and it holds for these two. Arrian's
+160 stadia from Amisus to the Iris agree (28 km). The deltas have probably grown since, which is an
+open question on the provenance page. The Armenian Phasis stood 19 km from the Aras by the stage
+counts, so the march never met it; it is now at Chesney's ford (1850, II 229-230) near Köprüköy, by
+GeoNames' point, 1.6 km from the river, still `low`. Leg 44 grew from 27 to 50 km and leg 45 from
+107 to 120, which brings leg 45 from 1.04 to 1.18 km a parasang: nearer the text, still far short.
+Rennell's bridge stays as an alternative, 9 km off. The others stay: 17 within 6 km of their line
+and six with no line. Below the close zoom the Halys, Euphrates, Tigris, Pyramus, Maeander and Aras
+were drawn twice, by Natural Earth and by HydroRIVERS, up to a few kilometres apart;
+`common.drop_doubled_rivers()` keeps the HydroRIVERS line and what Natural Earth has beyond it.
+
+**"Snowy plain in Armenia" (the owner, 2026-12-31).** The two stages the text describes but does
+not name were "near Erzurum", the only stages with a modern name in theirs. They are now
+"Snowy plain in Armenia" and "Underground villages in Armenia": the headman of the villages,
+asked what country it is, says Armenia (4.5.34), which holds wherever the villages lay (Ainsworth
+puts them at Hınıs). The runner-up was Karenitis, the district about Erzurum (Strabo 11.14.5;
+Pleiades 874542), not attested before Strabo; it stands in the two place lines. Karin and
+Theodosiopolis are later still. The ids stay.
 
 **One theme, read from the map template.** The text, provenance and SVG pages take
 their colour tokens from the `:root` blocks of `src/map.template.html` at build time
@@ -220,7 +285,7 @@ because the text never names them as such: the unnamed battlefield, the snow pla
 Marathon and the rest of the `ref_note` list in `docs/STATUS.md`.
 
 **A link's target may be a hash the page handles.** The interactive map draws its
-markers in script, so `anabasis_map.html#trapezus` has no static `id`. The link check
+markers in script, so `index.html#trapezus` has no static `id`. The link check
 treats the dataset's place ids as that page's fragments and checks every other link
 against a real `id`. Six places lie outside the SVG's frame, so nothing links to them
 there; the provenance page says "outside the frame" instead.
@@ -328,7 +393,7 @@ side stream and because HydroRIVERS' `MAIN_RIV` is the outlet of the whole syste
 the tributary. The stem runs upstream from the anchor along the greatest discharge and
 downstream until the river joins a larger one, or to the sea where the table says
 `to_mouth` (the Iris, whose name the ancients kept below the Kelkit, their Lycus, which
-carries about as much water). The identifications, and how far the
+carries about as much water, and since 2026-12-31 the Maeander). The identifications, and how far the
 dataset's point stands from the line (recorded, never corrected; the build warns above
 5 km):
 
@@ -340,12 +405,12 @@ dataset's point stands from the line (recorded, never corrected; the build warns
   Centrites (Botan, 1.5 km: the crossing at the Botan's mouth since b3; until then the
   point sat in the Carduchian mountains 40 km south of the river), the Colchian Phasis
   (Rioni, 6 km); and, added with the missing places on 2026-10-21, the Thermodon (Terme,
-  1 km), the Iris (Yeşilırmak from Tokat by Amasya to the sea, 20 km) and the Halys
-  (Kızılırmak, 92 km), both of whose points are Pleiades' centres of boxes over the whole
-  course, and the Parthenius (Bartın, 1 km).
+  1 km), the Iris (Yeşilırmak from Tokat by Amasya to the sea) and the Halys
+  (Kızılırmak), both at their mouths since 2026-12-31 (until then 20 and 92 km off, at
+  Pleiades' centres of boxes over the whole course), and the Parthenius (Bartın, 1 km).
 - Conventional, the usual reading among several: the Teleboas as the Karasu of Muş
   (5 km), the Harpasus as the Çoruh (3 km), Book IV's Phasis as the upper Aras in the
-  Pasinler plain (20 km west of the stem), the sources of the Euphrates as the Murat
+  Pasinler plain (2 km since 2026-12-31, until then 20 km west of the stem), the sources of the Euphrates as the Murat
   headwater stem nearest the point (3 km); and since 2026-10-21 the Carcasus as
   Barrington's Ilyas Çayı (0.1 km) and the Lycus at Heraclea as the Gülüç (1 km).
 - Not drawn: the Marsyas (the spring stream at Dinar is below the data's 1 m³/s cut;
@@ -588,9 +653,10 @@ and the Carduchi and Armenia markers moved with the Centrites crossing):
 - **Arabia** (leg 24, the Araxes to the Mascas): argued, the Euphrates corridor within
   20 km, the bank the army kept (1.5.1); no map has Xenophon's Arabia (the satrapy map's
   is 500 km away). Rennell agrees (the desert between the Araxes and the Pylae).
-- **Babylonia** (leg 27, Pylae to the Ditch): the satrapy map's Babylon polygon; Pylae
-  lies 35 km outside it and the Ditch inside, so the path enters it on the leg, as the
-  text has the army enter Babylonia after the Gates (1.7.1). Marker 80 km from Pylae.
+- **Babylonia** (leg 27, Pylae to the Ditch): argued since 2026-12-31, the Euphrates corridor
+  within 20 km between the two, because the army marches "through Babylonia" from the Gates
+  on (1.7.1). The satrapy map's Babylon polygon, used before, begins 10 km beyond the Ditch
+  where that now stands. The leg's two figures are measured together, Pylae to the Ditch.
 - **Media** (leg 34, Opis to the villages of Parysatis): argued, the left-bank corridor
   of the Tigris within 20 km between the two; Jacobs' Media lies east of the Zagros
   foothills, 150 km from the river the army never left (2.4.25, 2.4.27–28: Caenae
@@ -787,7 +853,7 @@ The per-leg table, from `data/route.json` (run 2026-12-25, after Wave 12, the ow
 | 41 | River Teleboas → Sources of the Euphrates |  | march | uncertain | 59 | 55 | 6 st 30 p [50–51] | 2.0 ⚑ | 0.0 | 0.5 | 0% |
 | 42 | Sources of the Euphrates → Snowy plain near Erzurum |  | march | uncertain | 67 | 66 | 3 st 15 p [51–52] | 4.5 ⚑ | 0.0 | 0.0 | 0% |
 | 43 | Snowy plain near Erzurum → Underground villages near Erzurum |  | march | uncertain | 31 | 31 | 1 st [52–53] |  | 0.0 | 0.9 | 0% |
-| 44 | Underground villages near Erzurum → River Phasis (Armenian) |  | march | uncertain | 27 | 26 | 10 st 35 p (part) [53–54] |  | 0.0 | 0.0 | 0% |
+| 44 | Underground villages near Erzurum → River Phasis (Armenian) |  | march | uncertain | 27 (50 since 2026-12-31) | 26 (49) | 10 st 35 p (part) [53–54] |  | 0.0 | 0.0 | 0% |
 | 45 | River Phasis (Armenian) → River Harpasus | Phasiani, Taochi, Chalybes | march | uncertain | 107 | 68 | 2 st 10 p [54–55]; 5 st 30 p [55–56]; 7 st 50 p [56–57] | 1.1 ⚑; 1.8 ⚑; 0.6 ⚑ | 0.0 | 0.0 | 0% |
 | 46 | River Harpasus → Gymnias | Scythini | march | uncertain | 77 | 67 | 4 st 20 p [58–59]; 4 st 20 p [59–60] | 3.1 ⚑; 0.7 ⚑ | 0.0 | 0.0 | 0% |
 | 47 | Gymnias → Mount Theches |  | march | uncertain | 40 | 39 | 5 st [60–61] |  | 0.0 | 2.2 | 0% |
@@ -893,7 +959,7 @@ name, after a commentator where one names the spot, "Snowy plain near <place>" b
 fine: the snow plain is now "Snowy plain near Erzurum" (Paradeisopoulos 2013, p. 659,
 the plain of Erzurum) and the underground villages "Underground villages near Erzurum"
 (his p. 658, the Karasu valley between Erzurum and Askale), each source in the
-provenance entry; the ids stay. E2 to E6 as recommended: no point form for now (the
+provenance entry; the ids stay (renamed on 2026-12-31, "Snowy plain in Armenia" above). E2 to E6 as recommended: no point form for now (the
 candidate points are in the notes); fractions measured on the drawn line and re-measured
 when it changes; an episode of a body that went its own way sits on its branch, the new
 form `{"branch": id, "fraction": f}` (I.13, Menon's crossing, at the crest of the Taurus
@@ -961,7 +1027,7 @@ Halys and Parthenius of Hecatonymus' speech and the voyage, the Lycus at Heracle
 the Carcasus each got a HydroRIVERS stem, the Selinus at Scillus none (too small for the
 data); the Iris and the Halys stand 20 and 92 km off their lines, because Pleiades' point
 for each is the centre of a box over the whole course, the only coordinate the allowed
-methods give (the alternative, the mouth from the river line, would be a new rule). The
+methods give (the alternative, the mouth from the river line, would be a new rule; the owner took it on 2026-12-31). The
 Selinus is linked in the text nowhere, one sentence naming both rivers. Thurii lies
 outside the frame and is named in the SVG's description. Still needing a source: the
 Mardians (C11), the Selinus at Ephesus (C16), Locris (C27); declined: the Lyceum (C30).
@@ -1078,6 +1144,40 @@ T1 and T2 of `docs/TRAVELLERS.md`).
   Dardas at El Bab and Sittace north-west of Baghdad (Chesney), Cerasus on the Kerasun Dere
   (Hamilton, Ainsworth, Chesney).
 
+## The mountains by the names of 400 BC (2026-12-31)
+
+Theches (4.7.21), Ida (7.8.7) and Pholoe (5.3.10) are Xenophon's own names; Oeta is in Herodotus (7.176) and in
+Xenophon's "Oetaean" (4.6.20). *Taurus* was not: it is not used of a mountain in Herodotus, Thucydides or any of
+Xenophon's *Anabasis*, *Hellenica* or *Cyropaedia*, and RE (Tauros 5) finds it first in Theophrastus. The label
+reads "Mountains of Cilicia", descriptive like the snowy plain in Armenia, after Xenophon's "the mountains"
+(1.2.21-25) and Herodotus' mountainous Cilicia (2.34.2); the id stays `taurus`, the modern name is in the
+record. Notes in running prose keep the usual Taurus and Amanus.
+
+## The King's Ditch before the battlefield (2026-12-31)
+
+The Ditch stood at 33.0, 44.25, beyond the battlefield, so that the march went down to it and
+turned back; the ancient Euphrates, once drawn, also left it on the wrong bank. The text has the
+trench first and two more days of advance before the battle (1.7.14-1.8.1).
+
+- **Which point was wrong.** The Ditch. Our battlefield is 72 km from Babylon in a straight line, between
+  the 360 stadia of 2.2.6 (about 68 km) and Plutarch's 500 (about 94). The Ditch was 13.5 parasangs
+  from Pylae by the text and 100 km on the map, 6.7 km a parasang against 3.0 and 3.1 on the
+  two counted legs before it.
+- **Where it went.** 33.28, 43.818, on the left bank a few kilometres below Falluja: the river between our
+  Pylae and our battlefield divided as the text divides the march, 13.5 parasangs before the trench
+  and some nine after it (the rest of that stage, a day without a figure taken as three or four
+  parasangs, and the four of 1.10.1). The leg is now 48 km, 3.2 km a parasang, and the battlefield 40 km on.
+- **What the researchers say.** All put the trench upstream of the battlefield: Grote about twenty-two
+  miles (p. 42), Barnett about twenty-eight (*JHS* 83, 1963, p. 17), Chesney above the Isa canal near Falluja
+  (II, p. 216). Barnett finds it in the wall and trench at Umm Raus, opposite Habbaniyah (pp. 7-8), 25 km
+  upstream of our point: an alternative, not adopted, because his Pylae are further upstream too.
+- **Cunaxa was not moved.** It is 9 km from the ancient river, though the Greek right stood on the bank
+  (1.8.4). The customary site is Tell Kuneise, 57 miles north of Babylon; Barnett argues for al-Nasiffiyat, 50 miles
+  (p. 16-17). Neither is in GeoNames or Pleiades, so neither has a coordinate here.
+- **Not read:** J. Reade, "Xenophon's route through Babylonia and Assyria", *Iraq* 77 (2015), closed;
+  O. Lendle, *RhM* 129 (1986), whose server did not answer; both are in
+  `docs/SOURCES_WANTED.md`.
+
 ## Shaky, and knowingly so
 
 **The desert leg.** Corsote, Pylae, Charmande, the King's Ditch and the Wall of Media are
@@ -1096,15 +1196,79 @@ book and nobody knows where it happened. Candidates for Theches run along the Po
 range from Madur Dağı eastward. The point here is indicative, and the inferred path
 from Gymnias to it is one least-cost path between two indicative points, dashed.
 
-**The basemap is modern geography, except at the head of the Gulf.** Natural Earth
+**The basemap is modern geography, except at the head of the Gulf and at Miletus and Ephesus.** Natural Earth
 draws the shoreline and river courses of today, and in this theatre they have moved
-since 401 BC. The Maeander and Cayster have silted their gulfs: Miletus and Ephesus,
-harbours in Xenophon's time, sit 6–7 km inland of the drawn coast. The Cilician deltas
-have grown and the lower Euphrates and Tigris have shifted their beds. None of this is
-corrected for; it is a background, not a reconstruction. The one exception is the head
-of the Persian Gulf, which is a reconstruction (above), and a reconstruction at atlas
-scale: the coast there is one published synthesis among several, its Euphrates is the
+since 401 BC. The gulfs the Maeander and
+the Cayster have silted are restored (next); the Cilician deltas and the plains of the Euphrates
+and the Tigris are not. It is a background, not a reconstruction. The head of the Persian Gulf is
+one (above), at atlas scale: the coast there is one published synthesis among several, its Euphrates is the
 weakest line on the map, and none of it should be measured against.
+
+**Lakes: names, and those the map lacked (the owner, 2026-12-31).** Asked for the names of the large
+lakes, whether their extent has changed, and whether any are missing, "eg near Thebes":
+
+- *Missing.* Natural Earth's 1:10m lakes leave out every lake drained since, Copais by Thebes first
+  of all, and several that exist. Seventeen are added (`scripts/seed_paleo_lakes.py`,
+  `data/paleo_lakes.json`), those over about 90 km² and two smaller ones that Herodotus (Gygaea) and
+  Thucydides (Bolbe) name, with the outlines of AWMC's `inland_water` (Barrington Atlas, ODbL).
+- *Copais* is not drawn from the atlas, whose 342 km² outline climbs the hills round the basin, but
+  from the committed elevation data at 95 m: 208 km². The recorded levels run from 92 to 97 m
+  (Mamassis et al., after Constantinidis 1984). The Bronze Age drainage had failed long before.
+- *The Dead Sea* is drawn whole, in place of today's shrunken lake and the salt works south of it, at
+  low confidence: its level in antiquity varied, and the southern basin may have been dry.
+- *The lake of Antioch* is not drawn, though the atlas has it and the army passed close by: farms of
+  the late third century BC stood on its bed, so it was very small or absent then, and it grew under
+  Rome (El Ouahabi et al., *The Holocene*, 2017, after Casana and Wilkinson). A small body of
+  water by the fault at its northern end is possible.
+- *No other extent is dated to 400 BC.* For Van, Urmia, Tuz, Sevan and the Phrygian lakes the search
+  found nothing that shows a clearly different shore then; that is a gap, not a finding that they
+  were the same. Urmia is drawn at its high stand of before 1995. Moeris was far larger for
+  Herodotus (2.149), but its shore then is unsettled and it is left out, with the lagoons of the
+  Nile and the Danube and Loudias (table `NOT_DRAWN`).
+- *The names* are in `data/lakes.json`, each with its earliest witness looked up (`first`). By 400 BC
+  Copais, Boebeis, Prasias, Gygaea and Anaua (Herodotus), Bolbe (Thucydides), Ascania (Scylax, in
+  Strabo 12.4.8) and Dascylitis (Hecataeus, in Strabo 12.3.22) are attested, and the Salt Sea and the Sea
+  of Chinnereth are the Hebrew Bible's names; the Armenian and Anatolian names are Strabo's or the atlas's, kept
+  because the rule is the ancient name humanities use. Where there is no certain ancient name the
+  modern one stands in parentheses, as with the seas (the owner): (Lake Akşehir). Jabbul is drawn
+  but not named, being small and off the march (the owner). The *Anabasis* mentions no lake, so they are labels, not places.
+- *On the map* a lake's name appears once the lake is about 9 px wide and there is room, after
+  every place's label. The mask is cut with the new lakes; no leg's path changed.
+
+**Rivers and coasts that have moved since 400 BC (the owner, 2026-12-31).** Asked whether the map
+shows them, we found:
+
+- *Miletus and Ephesus.* Both were harbours and stood 7 and 6 km inland on the map. Their gulfs are
+  now drawn from the Ancient World Mapping Center's open water, its base united with its Classical
+  layer, in the style of the Gulf head: the ancient shore solid, the modern one dotted. Miletus
+  stands 0.4 km from the water and Ephesus 1.2. The rule that AWMC geometry is not copied gives way
+  here with the owner's consent to its share-alike licence; the lines live in a file of their own,
+  `data/paleo_aegean.json` (ODbL). The atlas's Thermaic Gulf and Achelous mouth are left out: far
+  from the march, and not asked for.
+- *A river ends at the ancient sea.* The Maeander stops at the head of its gulf; its modern course
+  across it is dotted. The same now holds at the head of the Persian Gulf: the modern course of the
+  Euphrates and the Tigris is dotted there wherever it runs over 2 km from the reconstructed one.
+- *The Tigris between Samarra and Baghdad* ran west of its present bed until the thirteenth century
+  AD (Jotheri 2016, Durham thesis, ch. 4.1, Fig. 4.4). Drawn from O. Pedersén's *ANE Waters* (Zenodo
+  6384045, CC BY 4.0), a schematic line of seven points, within about 6 km of the thesis's map by
+  eye; the thesis allows no reuse without the author's consent and is not traced. Up to 14 km from
+  the modern bed, which is dotted. Below Baghdad Pedersén's Tigris has no second witness and the
+  modern bed stays.
+- *The Euphrates by Babylon.* The main river of the first millennium BC, the Arahtu, left the present
+  one above Sippar and ran through Babylon (ibid. ch. 3.1.2, Fig. 3.3); the present main river, the
+  Hindiya, is 15 km further west. Drawn from Pedersén to Babylon; below it no course is known, and
+  the Hilla branch stands in for it to where it rejoins the river. The lines are spliced into the
+  rivers' own (`data/paleo_rivers.json`, layer `courses`), so the inference reads its bank and
+  corridor clues against them. No leg's path changed; the marker of Media moved 37 km up the line,
+  because its corridor is measured from the Tigris.
+- *The Adhaim* still ends at the modern Tigris, some 10 km short of the ancient one: its old lower
+  course is not known.
+- *Lake Razazah* west of Karbala is a basin filled with the Euphrates' surplus in modern times: gone
+  from the map, like the reservoirs. The Hilla branch, on which Babylon stood, is now kept at the
+  fine level too.
+- *Cilicia is left as it is.* The Pyramus is said to have reached the sea at Mallus, but the one open
+  study (Rutishauser et al. 2017, *Geosciences* 7, 109, CC BY 4.0) calls the avulsions of the lower
+  Seyhan and Ceyhan unresolved and dates the shift it finds to the Neolithic or Chalcolithic.
 
 **Rivers Natural Earth does not have, now drawn from HydroRIVERS.** The 1:10m river
 layer carries the Maeander, Euphrates (as Fırat and Al Furat), Tigris (as Dicle), Murat,

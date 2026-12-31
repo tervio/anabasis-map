@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build dist/anabasis_map.svg: the map as one static SVG, no script anywhere in it.
+"""The map as one static SVG, no script anywhere in it. Not published and not part of the
+build since 2026-12-31 (docs/DECISIONS.md): a possible follow-up, kept here so that it can
+be taken up again, and no longer kept in step with the interactive map.
 
 Same projection, basemap, route and markers as the interactive map, framed to the
 basemap's box (19-49E, 29-46N) so that the Greek mainland and Mesopotamia are in the
@@ -10,10 +12,11 @@ file and revealed by CSS alone (name, modern name, confidence, mentions by book)
 colour tokens are the map template's, so prefers-color-scheme works the same way.
 Importable (build(ctx) returns the document) and runnable on its own:
 
-    python3 scripts/build_svg.py
+    python3 scripts/build_svg.py OUT.svg
 """
 
 import math
+import pathlib
 import re
 import sys
 import textwrap
@@ -53,7 +56,7 @@ ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 # reconstructed water of c. 400 BC, which the frame cuts at 49E, so they are anchored
 # to the frame's edge rather than centred as the interactive map centres them. The
 # Mediterranean's stands on two lines, between the legend and the coast of Syria.
-SEAS = [("BLACK SEA", 34.2, 42.9, 19.5, "middle"), ("AEGEAN", 25.2, 38.4, 15.5, "middle"),
+SEAS = [("EUXINE (BLACK SEA)", 34.2, 42.9, 19.5, "middle"), ("AEGEAN", 25.2, 38.4, 15.5, "middle"),
         ("MEDITERRANEAN", 33.1, 34.0, 15.5, "middle"), ("SEA", 33.1, 33.55, 15.5, "middle"),
         ("PERSIAN", 48.97, 30.28, 11.5, "end"), ("GULF", 48.97, 30.06, 11.5, "end")]
 
@@ -200,49 +203,84 @@ def label_width(text, size, spacing, factor=0.72):
     return len(text) * size * factor + spacing * max(len(text) - 1, 0)
 
 
-# Offsets a people label may take, in order, to stay clear of labels already placed:
-# (dx, dy) in user units, dx of +-1 meaning half the label's width plus a little.
-OFFSETS = [(0, 0), (0, -17), (0, 17), (0, -34), (0, 34), (1, -9), (-1, -9), (1, 9), (-1, 9),
-           (0, -51), (0, 51), (1, -26), (-1, -26), (1, 26), (-1, 26), (2, 0), (-2, 0), (2, -17), (-2, -17), (2, 17), (-2, 17)]
+# Offsets a people or context label may take, nearest first: (dx, dy), dx in half widths of
+# the label (plus a little), dy in user units. Finer and wider than the template's OFFSETS,
+# because the picture has no zoom to make room.
+OFFSETS = [(dx / 4, dy * 8.5) for dx in range(-8, 9) for dy in range(-8, 9)]
 
 
 def overlaps(a, b, margin=2):
     return a[0] < b[0] + b[2] + margin and a[0] + a[2] + margin > b[0] and a[1] < b[1] + b[3] + margin and a[1] + a[3] + margin > b[1]
 
 
+MEN_MARK_COST = 4    # the same for a people only mentioned, whose label is fainter
+CTX_REACH = 45       # a context label further than this from its point would mislead: left out
 MARK_COST = 1.2      # as in the template: a marker under a label weighs as much as this many steps of 17 away
 
 
-def place_people(people, taken, marks=(), reach=None, mark_cost=MARK_COST):
-    """Give each people or context label the nearest offset to its own point that keeps it
-    clear of every label already placed, a marker under it counting against it, the way the
-    interactive map does at every zoom; here once, since the picture is static. No label
-    goes further than reach, and one held to a reach is never put on a marker. Returns {id: (dx, dy, w, h)} and the ids that found no spot."""
-    out, crowded = {}, []
+def place_people(people, taken, frame, marks=(), reach=None, mark_cost=MARK_COST):
+    """Give each people or context label a spot near its own point, clear of every label
+    already placed, a marker under it counting against it. The labels are placed together,
+    not one after another: a label may take the spot of up to two others where the sum of
+    the costs falls once those have found new ones, so that on a crowded coast nobody is
+    pushed far from home. The cost grows with the square of the distance for the same
+    reason. No label goes further than reach (its own, where it has one), and one held to a reach is never
+    put on a marker; one with an on_land test keeps its middle on land. Returns {id: (dx, dy, w, h)} and the ids that found no spot."""
+    options = []
     for n in people:
-        w, h = n["w"], n["h"]
-        best = None
-        for ox, oy in OFFSETS:
-            if ox in (1, -1):
-                ox = ox * (w / 2 + 6)
-            elif ox in (2, -2):
-                ox = (ox / 2) * (w + 12)
+        w, h, mine = n["w"], n["h"], []
+        for fx, oy in OFFSETS:
+            ox = fx * (w / 2 + 6)
             box, far = (n["x"] + ox - w / 2, n["y"] + oy - h * 0.75, w, h), math.hypot(ox, oy)
-            if (reach and far > reach) or any(overlaps(box, t) for t in taken):
+            off = box[0] < 4 or box[1] < 4 or box[0] + w > frame[0] - 4 or box[1] + h > frame[1] - 4
+            if off or (reach and far > n.get("reach", reach)) or (n.get("on_land") and not n["on_land"](n["x"] + ox, n["y"] + oy)) or any(overlaps(box, t, 3) for t in taken):
                 continue
             on = sum(overlaps(box, t) for t in marks)
             if reach and on:
                 continue
-            cost = far / 17 + mark_cost * on
-            if best is None or cost < best[0]:
-                best = (cost, ox, oy, box)
-        if best is None:
+            mine.append(((far / 17) ** 2 / 2 + mark_cost * on, ox, oy, box))
+        options.append(sorted(mine))
+    at = [None] * len(people)
+    LOST = 1000   # the cost of a label with no spot
+
+    def cost(i, a):
+        return a[i][0] if a[i] else LOST if options[i] else 0
+
+    def first_clear(i, a):
+        return next((o for o in options[i] if not any(b and k != i and overlaps(o[3], b[3], 3) for k, b in enumerate(a))), None)
+
+    for i in range(len(people)):
+        at[i] = first_clear(i, at)
+    for _ in range(20):
+        moved = False
+        for i in range(len(people)):
+            for o in options[i]:
+                if o[0] >= cost(i, at):
+                    break
+                out_of_way = [k for k, b in enumerate(at) if b and k != i and overlaps(o[3], b[3], 3)]
+                if len(out_of_way) > 2:
+                    continue
+                trial = list(at)
+                trial[i] = o
+                for k in out_of_way:
+                    trial[k] = None
+                for k in out_of_way:
+                    trial[k] = first_clear(k, trial)
+                if sum(cost(k, trial) for k in [i] + out_of_way) < sum(cost(k, at) for k in [i] + out_of_way) - 1e-9:
+                    at, moved = trial, True
+                    break
+        if not moved:
+            break
+    out, crowded = {}, []
+    for n, spot in zip(people, at):
+        w, h = n["w"], n["h"]
+        if spot is None:
             crowded.append(n["p"]["id"])
             if reach:
                 continue
-            best = (0, 0, 0, (n["x"] - w / 2, n["y"] - h * 0.75, w, h))
-        out[n["p"]["id"]] = (best[1], best[2], w, h)
-        taken.append(best[3])
+            spot = (0, 0, 0, (n["x"] - w / 2, n["y"] - h * 0.75, w, h))
+        out[n["p"]["id"]] = (spot[1], spot[2], w, h)
+        taken.append(spot[3])
     return out, crowded
 
 
@@ -307,8 +345,8 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
     between the marker and the box so the tooltip stays open while the pointer moves
     onto it."""
     lines = [("name", esc(p["name"]), f"{common.OUTPUTS['provenance']}#{p['id']}" if cross else None)]
-    if p.get("alt_names"):
-        lines.append(("dim", esc(", ".join(p["alt_names"])), None))
+    if common.also_names(p):
+        lines.append(("dim", esc(", ".join(common.also_names(p))), None))
     lines.append(("dim", esc(p["feature_type"] + (" · " + p["modern"] if p.get("modern") else "")), None))
     lines.append(("dim", esc(f"{p['lat']:.3f}, {p['lon']:.3f} · {CONF[p['coord_confidence']]}"), None))
     for cls, text in extra:
@@ -388,13 +426,6 @@ def mention_lines(ctx, p):
             label += " · " + ", ".join(m["refs"])
         out.append((esc(label), textwrap.wrap(m["detail"], TIP_CHARS), href))
     return out
-
-
-def drawn_ids(ctx):
-    """The places inside the basemap box, which are the ones the SVG draws and the
-    only ones anabasis_map.svg#<id> can highlight."""
-    x0, y0, x1, y1 = ctx.geo["meta"]["bbox"]
-    return {p["id"] for p in common.named(ctx.places["places"]) if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1}
 
 
 def build(ctx):
@@ -557,8 +588,8 @@ def build(ctx):
             label = common.people_label(p["name"])
             people.append({"p": p, "x": X(p["lon"]), "y": Y(p["lat"]), "enc": enc, "label": label, "size": size,
                            "w": label_width(label, size, spacing), "h": size})
-    placed, crowded = place_people([n for n in people if n["enc"]], taken, all_marks)
-    more, more_crowded = place_people([n for n in people if not n["enc"]], taken, all_marks, mark_cost=4)
+    placed, crowded = place_people([n for n in people if n["enc"]], taken, (vb_w, vb_h), all_marks)
+    more, more_crowded = place_people([n for n in people if not n["enc"]], taken, (vb_w, vb_h), all_marks, mark_cost=MEN_MARK_COST)
     placed.update(more)
     crowded += more_crowded
     place_named(lambda p: p.get("route_sequence"))
@@ -568,7 +599,18 @@ def build(ctx):
 
     # context objects: background labels with their explanation as a title, placed last
     ctx_labels = [{"p": p, "x": X(p["lon"]), "y": Y(p["lat"]), "w": label_width(p["name"], 13, 0, 0.5), "h": 13} for p in ctx_inside]
-    ctx_placed, ctx_crowded = place_people(ctx_labels, taken, all_marks, reach=100)
+    # a mountain range is long: its label may go further along it, but not out to sea
+    def on_land(x, y):
+        lon0, lat0, lon1, lat1 = geo["meta"]["bbox"]
+        lon = lon0 + (x - X(lon0)) / (X(lon1) - X(lon0)) * (lon1 - lon0)
+        lat = lat0 + (y - Y(lat0)) / (Y(lat1) - Y(lat0)) * (lat1 - lat0)
+        cell = common.mask_cell(ctx.mask, geo["meta"]["bbox"], lon, lat)
+        return cell is None or common.mask_land(ctx.mask, *cell)
+
+    for n in ctx_labels:
+        if n["p"]["feature_type"] == "mountain range" and ctx.mask:
+            n["reach"], n["on_land"] = 2.5 * CTX_REACH, on_land
+    ctx_placed, ctx_crowded = place_people(ctx_labels, taken, (vb_w, vb_h), all_marks, reach=CTX_REACH)
     out.append('<g class="context">')
     for p in ctx_inside:
         if p["id"] in ctx_crowded:
@@ -707,11 +749,12 @@ def build(ctx):
 
 
 def main():
-    ctx = common.load_context()
-    out = common.DIST / common.OUTPUTS["svg"]
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(build(ctx), encoding="utf-8")
-    print(f"built {out.relative_to(common.ROOT)}  {out.stat().st_size // 1024} KB")
+    if len(sys.argv) != 2:
+        print("usage: build_svg.py OUT.svg (the SVG is not one of the published pages)", file=sys.stderr)
+        return 2
+    out = pathlib.Path(sys.argv[1])
+    out.write_text(build(common.load_context()), encoding="utf-8")
+    print(f"built {out}  {out.stat().st_size // 1024} KB")
     return 0
 
 

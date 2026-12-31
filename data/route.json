@@ -2,8 +2,8 @@
  "meta": {
   "title": "The line of march inferred from the text, the terrain and the reconstructions, leg by leg",
   "made_by": "scripts/infer_route.py",
-  "run": "2026-12-25T05:07:48Z",
-  "seconds": 47,
+  "run": "2026-12-31T19:47:54Z",
+  "seconds": 80,
   "method": "a least-cost path over the DEM per leg between consecutive point stages: Dijkstra on the window's directed graph of 16 (or 8) neighbours, the edge cost being walking time by Tobler's hiking function on the signed slope in the direction of travel, water impassable from the vector-derived mask, HydroRIVERS reaches as linear barriers priced by discharge, Itiner-e roads and the researchers' cited waypoints (data/reconstructions.json) as multiplicative attractors each run with and without, the regions the leg passes (data/legs.json through) chained by dynamic programming over their extents with the best entry cell chosen jointly, the constraints of data/legs.json (bank, corridor, via, avoid) applied as masks, penalties and chaining; a march never on water, an unroutable leg drawn as its chord; sea legs only where the text says so or no land path exists, the shortest water path, kept near the coast where the text implies coasting; a marker on the line for every region stage; parasangs a diagnostic, never a target; the stage coordinates never moved",
   "parameters": {
    "window": {
@@ -140,11 +140,11 @@
    "land_legs_compared": 65,
    "moved_by_roads": 27,
    "land_legs_with_waypoints": 59,
-   "moved_by_reconstructions": 15,
+   "moved_by_reconstructions": 16,
    "waypoints_considered": 483,
-   "waypoints_in_a_window": 413,
+   "waypoints_in_a_window": 416,
    "legs_with_a_waypoint_in_window": 59,
-   "parasang_figures": 40,
+   "parasang_figures": 39,
    "parasang_figures_flagged": 25,
    "legs_with_a_flag": 21,
    "unroutable": [],
@@ -153,8 +153,8 @@
     "salmydessus": 0.58,
     "selymbria": 0.84
    },
-   "path_km_total": 5285.4,
-   "chord_km_total": 4800.8
+   "path_km_total": 5292.9,
+   "chord_km_total": 4811.6
   },
   "water_check": {
    "rule": "every 100 m along every march path sampled against the mask, the joins to a snapped endpoint excepted; two consecutive samples on water are a crossing and fail the run; a single sample is the corner of a water cell grazed by a diagonal step between two land cells, counted here",
@@ -599,26 +599,27 @@
    "id": "babylonia",
    "kind": "region",
    "leg": 27,
-   "vertex": 9,
+   "vertex": 6,
    "point": [
-    44.1182,
-    33.1295
+    43.626,
+    33.4027
    ],
-   "km_along": 2127.2,
-   "km_from_previous": 80.2
+   "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
+   "km_along": 2071.0,
+   "km_from_previous": 24.0
   },
   {
    "sequence": 34,
    "id": "kings_ditch",
    "kind": "point",
    "point": [
-    44.25,
-    33.0
+    43.818,
+    33.28
    ],
    "leg": 28,
    "vertex": 0,
-   "km_along": 2146.1,
-   "km_from_previous": 18.9
+   "km_along": 2095.0,
+   "km_from_previous": 24.1
   },
   {
    "sequence": 35,
@@ -630,8 +631,8 @@
    ],
    "leg": 29,
    "vertex": 0,
-   "km_along": 2163.7,
-   "km_from_previous": 17.6
+   "km_along": 2134.6,
+   "km_from_previous": 39.6
   },
   {
    "sequence": 36,
@@ -643,7 +644,7 @@
    ],
    "leg": 30,
    "vertex": 0,
-   "km_along": 2193.3,
+   "km_along": 2164.3,
    "km_from_previous": 29.6
   },
   {
@@ -656,7 +657,7 @@
    ],
    "leg": 31,
    "vertex": 0,
-   "km_along": 2207.5,
+   "km_along": 2178.5,
    "km_from_previous": 14.2
   },
   {
@@ -669,7 +670,7 @@
    ],
    "leg": 32,
    "vertex": 0,
-   "km_along": 2232.0,
+   "km_along": 2202.9,
    "km_from_previous": 24.4
   },
   {
@@ -682,7 +683,7 @@
    ],
    "leg": 33,
    "vertex": 0,
-   "km_along": 2311.6,
+   "km_along": 2282.5,
    "km_from_previous": 79.6
   },
   {
@@ -695,7 +696,7 @@
    ],
    "leg": 34,
    "vertex": 0,
-   "km_along": 2338.8,
+   "km_along": 2309.7,
    "km_from_previous": 27.2
   },
   {
@@ -705,12 +706,12 @@
    "leg": 34,
    "vertex": 3,
    "point": [
-    44.2302,
-    34.2657
+    43.972,
+    34.5239
    ],
    "note": "the line leaves the extent and comes back: the marker is at the middle of the length inside it",
-   "km_along": 2413.5,
-   "km_from_previous": 74.7
+   "km_along": 2421.7,
+   "km_from_previous": 112.0
   },
   {
    "sequence": 42,
@@ -722,8 +723,8 @@
    ],
    "leg": 35,
    "vertex": 0,
-   "km_along": 2514.2,
-   "km_from_previous": 100.6
+   "km_along": 2485.1,
+   "km_from_previous": 63.4
   },
   {
    "sequence": 43,
@@ -735,7 +736,7 @@
    ],
    "leg": 36,
    "vertex": 0,
-   "km_along": 2556.7,
+   "km_along": 2527.7,
    "km_from_previous": 42.6
   },
   {
@@ -748,7 +749,7 @@
    ],
    "leg": 37,
    "vertex": 0,
-   "km_along": 2643.4,
+   "km_along": 2614.3,
    "km_from_previous": 86.6
   },
   {
@@ -761,7 +762,7 @@
    ],
    "leg": 38,
    "vertex": 0,
-   "km_along": 2655.7,
+   "km_along": 2626.6,
    "km_from_previous": 12.3
   },
   {
@@ -774,7 +775,7 @@
    ],
    "leg": 39,
    "vertex": 0,
-   "km_along": 2689.1,
+   "km_along": 2660.0,
    "km_from_previous": 33.4
   },
   {
@@ -787,7 +788,7 @@
     42.217,
     37.3322
    ],
-   "km_along": 2831.4,
+   "km_along": 2802.3,
    "km_from_previous": 142.4
   },
   {
@@ -800,7 +801,7 @@
    ],
    "leg": 40,
    "vertex": 0,
-   "km_along": 2896.1,
+   "km_along": 2867.1,
    "km_from_previous": 64.7
   },
   {
@@ -814,7 +815,7 @@
     38.2484
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 2953.9,
+   "km_along": 2924.8,
    "km_from_previous": 57.7
   },
   {
@@ -827,7 +828,7 @@
    ],
    "leg": 41,
    "vertex": 0,
-   "km_along": 3011.7,
+   "km_along": 2982.6,
    "km_from_previous": 57.8
   },
   {
@@ -840,7 +841,7 @@
    ],
    "leg": 42,
    "vertex": 0,
-   "km_along": 3070.7,
+   "km_along": 3041.7,
    "km_from_previous": 59.1
   },
   {
@@ -853,7 +854,7 @@
    ],
    "leg": 43,
    "vertex": 0,
-   "km_along": 3137.7,
+   "km_along": 3108.7,
    "km_from_previous": 67.0
   },
   {
@@ -866,7 +867,7 @@
    ],
    "leg": 44,
    "vertex": 0,
-   "km_along": 3168.4,
+   "km_along": 3139.3,
    "km_from_previous": 30.6
   },
   {
@@ -874,26 +875,26 @@
    "id": "phasis_river_armenia",
    "kind": "point",
    "point": [
-    41.6,
-    39.95
+    41.8684,
+    39.966
    ],
    "leg": 45,
    "vertex": 0,
-   "km_along": 3195.4,
-   "km_from_previous": 27.1
+   "km_along": 3189.7,
+   "km_from_previous": 50.4
   },
   {
    "sequence": 55,
    "id": "phasiani",
    "kind": "region",
    "leg": 45,
-   "vertex": 1,
+   "vertex": 4,
    "point": [
-    41.4912,
-    40.0073
+    41.7058,
+    40.1359
    ],
-   "km_along": 3206.7,
-   "km_from_previous": 11.2
+   "km_along": 3213.4,
+   "km_from_previous": 23.7
   },
   {
    "sequence": 56,
@@ -902,24 +903,24 @@
    "leg": 45,
    "vertex": 15,
    "point": [
-    41.1716,
-    40.3937
+    41.3318,
+    40.3354
    ],
-   "km_along": 3259.2,
-   "km_from_previous": 52.5
+   "km_along": 3253.3,
+   "km_from_previous": 39.9
   },
   {
    "sequence": 57,
    "id": "chalybes",
    "kind": "region",
    "leg": 45,
-   "vertex": 23,
+   "vertex": 28,
    "point": [
-    40.8485,
+    40.8487,
     40.3273
    ],
-   "km_along": 3288.7,
-   "km_from_previous": 29.5
+   "km_along": 3296.3,
+   "km_from_previous": 43.1
   },
   {
    "sequence": 58,
@@ -931,8 +932,8 @@
    ],
    "leg": 46,
    "vertex": 0,
-   "km_along": 3302.3,
-   "km_from_previous": 13.5
+   "km_along": 3309.8,
+   "km_from_previous": 13.4
   },
   {
    "sequence": 59,
@@ -944,7 +945,7 @@
     40.3368,
     40.1835
    ],
-   "km_along": 3365.4,
+   "km_along": 3372.9,
    "km_from_previous": 63.2
   },
   {
@@ -957,7 +958,7 @@
    ],
    "leg": 47,
    "vertex": 0,
-   "km_along": 3379.4,
+   "km_along": 3386.9,
    "km_from_previous": 14.0
   },
   {
@@ -970,7 +971,7 @@
    ],
    "leg": 48,
    "vertex": 0,
-   "km_along": 3419.5,
+   "km_along": 3427.0,
    "km_from_previous": 40.1
   },
   {
@@ -983,7 +984,7 @@
     40.0477,
     40.7714
    ],
-   "km_along": 3440.2,
+   "km_along": 3447.7,
    "km_from_previous": 20.7
   },
   {
@@ -996,7 +997,7 @@
     39.9395,
     40.9305
    ],
-   "km_along": 3461.2,
+   "km_along": 3468.7,
    "km_from_previous": 21.0
   },
   {
@@ -1009,7 +1010,7 @@
    ],
    "leg": 49,
    "vertex": 0,
-   "km_along": 3482.4,
+   "km_along": 3489.9,
    "km_from_previous": 21.2
   },
   {
@@ -1023,7 +1024,7 @@
     41.0015
    ],
    "note": "a sortie from the stage before and back: the marker is the point of the line nearest the label",
-   "km_along": 3482.4,
+   "km_along": 3489.9,
    "km_from_previous": 0.0
   },
   {
@@ -1036,7 +1037,7 @@
    ],
    "leg": 50,
    "vertex": 0,
-   "km_along": 3605.7,
+   "km_along": 3613.2,
    "km_from_previous": 123.3
   },
   {
@@ -1049,7 +1050,7 @@
     38.1662,
     40.943
    ],
-   "km_along": 3625.8,
+   "km_along": 3633.3,
    "km_from_previous": 20.1
   },
   {
@@ -1062,7 +1063,7 @@
     37.9169,
     40.9848
    ],
-   "km_along": 3648.0,
+   "km_along": 3655.5,
    "km_from_previous": 22.2
   },
   {
@@ -1075,7 +1076,7 @@
    ],
    "leg": 51,
    "vertex": 0,
-   "km_along": 3651.5,
+   "km_along": 3659.0,
    "km_from_previous": 3.5
   },
   {
@@ -1088,7 +1089,7 @@
    ],
    "leg": 52,
    "vertex": 0,
-   "km_along": 3934.7,
+   "km_along": 3942.2,
    "km_from_previous": 283.2
   },
   {
@@ -1101,7 +1102,7 @@
    ],
    "leg": 53,
    "vertex": 0,
-   "km_along": 3955.6,
+   "km_along": 3963.1,
    "km_from_previous": 20.9
   },
   {
@@ -1114,7 +1115,7 @@
    ],
    "leg": 54,
    "vertex": 0,
-   "km_along": 4308.9,
+   "km_along": 4316.4,
    "km_from_previous": 353.3
   },
   {
@@ -1127,7 +1128,7 @@
    ],
    "leg": 55,
    "vertex": 0,
-   "km_along": 4309.5,
+   "km_along": 4317.0,
    "km_from_previous": 0.6
   },
   {
@@ -1141,7 +1142,7 @@
     40.8854
    ],
    "note": "the whole leg lies inside the extent: the marker is at the middle of the run, as for any region",
-   "km_along": 4380.6,
+   "km_along": 4388.1,
    "km_from_previous": 71.1
   },
   {
@@ -1154,7 +1155,7 @@
    ],
    "leg": 56,
    "vertex": 0,
-   "km_along": 4451.7,
+   "km_along": 4459.2,
    "km_from_previous": 71.1
   },
   {
@@ -1167,7 +1168,7 @@
    ],
    "leg": 57,
    "vertex": 0,
-   "km_along": 4559.0,
+   "km_along": 4566.5,
    "km_from_previous": 107.3
   },
   {
@@ -1180,7 +1181,7 @@
    ],
    "leg": 58,
    "vertex": 0,
-   "km_along": 4562.8,
+   "km_along": 4570.3,
    "km_from_previous": 3.8
   },
   {
@@ -1193,7 +1194,7 @@
    ],
    "leg": 59,
    "vertex": 0,
-   "km_along": 4624.3,
+   "km_along": 4631.8,
    "km_from_previous": 61.5
   },
   {
@@ -1206,7 +1207,7 @@
    ],
    "leg": 60,
    "vertex": 0,
-   "km_along": 4678.1,
+   "km_along": 4685.6,
    "km_from_previous": 53.8
   },
   {
@@ -1219,7 +1220,7 @@
     28.0896,
     41.4828
    ],
-   "km_along": 4737.2,
+   "km_along": 4744.7,
    "km_from_previous": 59.1
   },
   {
@@ -1233,7 +1234,7 @@
     41.5205
    ],
    "note": "the extent is unknown; the marker is placed midway along the line between the neighbouring markers",
-   "km_along": 4741.4,
+   "km_along": 4748.9,
    "km_from_previous": 4.2
   },
   {
@@ -1246,7 +1247,7 @@
     28.0972,
     41.5574
    ],
-   "km_along": 4745.6,
+   "km_along": 4753.1,
    "km_from_previous": 4.2
   },
   {
@@ -1259,7 +1260,7 @@
    ],
    "leg": 61,
    "vertex": 0,
-   "km_along": 4754.3,
+   "km_along": 4761.7,
    "km_from_previous": 8.6
   },
   {
@@ -1272,7 +1273,7 @@
    ],
    "leg": 62,
    "vertex": 0,
-   "km_along": 4819.3,
+   "km_along": 4826.8,
    "km_from_previous": 65.1
   },
   {
@@ -1285,7 +1286,7 @@
    ],
    "leg": 63,
    "vertex": 0,
-   "km_along": 4978.7,
+   "km_along": 4986.2,
    "km_from_previous": 159.4
   },
   {
@@ -1298,7 +1299,7 @@
    ],
    "leg": 64,
    "vertex": 0,
-   "km_along": 5025.9,
+   "km_along": 5033.4,
    "km_from_previous": 47.3
   },
   {
@@ -1311,7 +1312,7 @@
     26.6169,
     39.8719
    ],
-   "km_along": 5055.2,
+   "km_along": 5062.7,
    "km_from_previous": 29.3
   },
   {
@@ -1324,7 +1325,7 @@
    ],
    "leg": 65,
    "vertex": 0,
-   "km_along": 5086.4,
+   "km_along": 5093.9,
    "km_from_previous": 31.2
   },
   {
@@ -1337,7 +1338,7 @@
    ],
    "leg": 66,
    "vertex": 0,
-   "km_along": 5104.5,
+   "km_along": 5112.0,
    "km_from_previous": 18.1
   },
   {
@@ -1350,7 +1351,7 @@
    ],
    "leg": 67,
    "vertex": 0,
-   "km_along": 5121.3,
+   "km_along": 5128.8,
    "km_from_previous": 16.8
   },
   {
@@ -1363,7 +1364,7 @@
    ],
    "leg": 68,
    "vertex": 0,
-   "km_along": 5129.3,
+   "km_along": 5136.8,
    "km_from_previous": 8.0
   },
   {
@@ -1376,7 +1377,7 @@
    ],
    "leg": 69,
    "vertex": 0,
-   "km_along": 5160.5,
+   "km_along": 5168.0,
    "km_from_previous": 31.2
   },
   {
@@ -1389,7 +1390,7 @@
    ],
    "leg": 70,
    "vertex": 0,
-   "km_along": 5191.2,
+   "km_along": 5198.7,
    "km_from_previous": 30.6
   },
   {
@@ -1402,7 +1403,7 @@
    ],
    "leg": 71,
    "vertex": 0,
-   "km_along": 5202.4,
+   "km_along": 5209.9,
    "km_from_previous": 11.3
   },
   {
@@ -1415,7 +1416,7 @@
    ],
    "leg": 72,
    "vertex": 0,
-   "km_along": 5220.2,
+   "km_along": 5227.7,
    "km_from_previous": 17.8
   },
   {
@@ -1428,7 +1429,7 @@
    ],
    "leg": 73,
    "vertex": 0,
-   "km_along": 5237.5,
+   "km_along": 5245.0,
    "km_from_previous": 17.2
   },
   {
@@ -1441,7 +1442,7 @@
    ],
    "leg": 74,
    "vertex": 0,
-   "km_along": 5256.9,
+   "km_along": 5264.4,
    "km_from_previous": 19.5
   },
   {
@@ -1454,7 +1455,7 @@
    ],
    "leg": 74,
    "vertex": 6,
-   "km_along": 5285.8,
+   "km_along": 5293.3,
    "km_from_previous": 28.8
   }
  ],
@@ -1632,7 +1633,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -1825,7 +1826,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2058,7 +2059,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -2274,7 +2275,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -2379,7 +2380,7 @@
       "page": "22-28",
       "in_window": false,
       "km_from_nearest_endpoint": 78.3,
-      "km_from_our_point": 79.9
+      "km_from_our_point": 78.3
      },
      {
       "source": "chesney1850",
@@ -2399,7 +2400,7 @@
       "page": "II 206",
       "in_window": true,
       "km_from_nearest_endpoint": 30.9,
-      "km_from_our_point": 51.7
+      "km_from_our_point": 30.9
      },
      {
       "source": "hamilton1842",
@@ -2419,7 +2420,7 @@
       "page": "II 203-204",
       "in_window": true,
       "km_from_nearest_endpoint": 27.8,
-      "km_from_our_point": 48.9
+      "km_from_our_point": 27.8
      },
      {
       "source": "ramsay1890",
@@ -2439,7 +2440,7 @@
       "page": "41-42, 138",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 21.9
+      "km_from_our_point": 0.0
      }
     ],
     "reconstruction_waypoints_used": 7,
@@ -2473,7 +2474,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -2639,12 +2640,12 @@
      {
       "source": "ainsworth1844",
       "what": "the plain of the Cayster",
-      "identification": "the plain of Surmeneh near Docimium (Iscehisar)",
+      "identification": "the plain of Surmeneh near Docimium (İscehisar)",
       "stage": "caystru_pedion",
       "page": "27",
       "in_window": true,
       "km_from_nearest_endpoint": 38.5,
-      "km_from_our_point": 32.0
+      "km_from_our_point": 38.5
      },
      {
       "source": "rennell1816",
@@ -2654,7 +2655,7 @@
       "page": "22-28",
       "in_window": false,
       "km_from_nearest_endpoint": 78.3,
-      "km_from_our_point": 79.9
+      "km_from_our_point": 78.3
      },
      {
       "source": "koch1850",
@@ -2674,7 +2675,7 @@
       "page": "II 206",
       "in_window": true,
       "km_from_nearest_endpoint": 30.9,
-      "km_from_our_point": 51.7
+      "km_from_our_point": 30.9
      },
      {
       "source": "chesney1850",
@@ -2684,7 +2685,7 @@
       "page": "II 206",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 37.3
+      "km_from_our_point": 0.0
      },
      {
       "source": "hamilton1842",
@@ -2694,7 +2695,7 @@
       "page": "II 203-204",
       "in_window": true,
       "km_from_nearest_endpoint": 27.8,
-      "km_from_our_point": 48.9
+      "km_from_our_point": 27.8
      },
      {
       "source": "hamilton1842",
@@ -2704,7 +2705,7 @@
       "page": "II 202-203",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 37.3
+      "km_from_our_point": 0.0
      },
      {
       "source": "ramsay1890",
@@ -2714,7 +2715,7 @@
       "page": "41-42, 138",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 21.9
+      "km_from_our_point": 0.0
      },
      {
       "source": "ramsay1890",
@@ -2724,7 +2725,7 @@
       "page": "140, 435",
       "in_window": true,
       "km_from_nearest_endpoint": 6.7,
-      "km_from_our_point": 43.6
+      "km_from_our_point": 6.7
      }
     ],
     "reconstruction_waypoints_used": 8,
@@ -2758,7 +2759,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -2840,12 +2841,12 @@
      {
       "source": "ainsworth1844",
       "what": "the plain of the Cayster",
-      "identification": "the plain of Surmeneh near Docimium (Iscehisar)",
+      "identification": "the plain of Surmeneh near Docimium (İscehisar)",
       "stage": "caystru_pedion",
       "page": "27",
       "in_window": true,
       "km_from_nearest_endpoint": 38.5,
-      "km_from_our_point": 32.0
+      "km_from_our_point": 38.5
      },
      {
       "source": "ainsworth1844",
@@ -2875,7 +2876,7 @@
       "page": "II 206",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 37.3
+      "km_from_our_point": 0.0
      },
      {
       "source": "chesney1850",
@@ -2895,7 +2896,7 @@
       "page": "II 202-203",
       "in_window": true,
       "km_from_nearest_endpoint": 0.0,
-      "km_from_our_point": 37.3
+      "km_from_our_point": 0.0
      },
      {
       "source": "hamilton1842",
@@ -2925,7 +2926,7 @@
       "page": "140, 435",
       "in_window": true,
       "km_from_nearest_endpoint": 6.7,
-      "km_from_our_point": 43.6
+      "km_from_our_point": 6.7
      },
      {
       "source": "ramsay1890",
@@ -2969,7 +2970,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -3091,7 +3092,7 @@
      {
       "source": "rennell1816",
       "what": "Tyriaeum",
-      "identification": "east of Ilgoun (Ilgin)",
+      "identification": "east of Ilgoun (Ilgın)",
       "stage": "tyriaeum",
       "page": "22-28",
       "in_window": true,
@@ -3220,7 +3221,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -3370,7 +3371,7 @@
      {
       "source": "rennell1816",
       "what": "Tyriaeum",
-      "identification": "east of Ilgoun (Ilgin)",
+      "identification": "east of Ilgoun (Ilgın)",
       "stage": "tyriaeum",
       "page": "22-28",
       "in_window": true,
@@ -3479,7 +3480,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -3856,7 +3857,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 1.7,
+    "seconds": 2.8,
     "figures": [
      {
       "span": [
@@ -4019,7 +4020,7 @@
      {
       "source": "ainsworth1844",
       "what": "the Cilician Gates",
-      "identification": "the Golek Boghaz (Gulek Bogazi)",
+      "identification": "the Golek Boghaz (Gülek Boğazı)",
       "stage": "cilician_gates",
       "page": "44",
       "in_window": true,
@@ -4148,7 +4149,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.4,
+    "seconds": 0.7,
     "figures": []
    },
    "confidence": "attested",
@@ -4245,7 +4246,7 @@
      {
       "source": "ainsworth1844",
       "what": "the Cilician Gates",
-      "identification": "the Golek Boghaz (Gulek Bogazi)",
+      "identification": "the Golek Boghaz (Gülek Boğazı)",
       "stage": "cilician_gates",
       "page": "44",
       "in_window": true,
@@ -4314,7 +4315,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -4476,7 +4477,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -4575,7 +4576,7 @@
      {
       "source": "ainsworth1844",
       "what": "the crossing of the Pyramus",
-      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karatas)",
+      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karataş)",
       "stage": "pyramus_river",
       "page": "53",
       "in_window": false,
@@ -4674,7 +4675,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -4779,7 +4780,7 @@
      {
       "source": "ainsworth1844",
       "what": "the crossing of the Pyramus",
-      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karatas)",
+      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karataş)",
       "stage": "pyramus_river",
       "page": "53",
       "in_window": false,
@@ -4789,7 +4790,7 @@
      {
       "source": "ainsworth1844",
       "what": "Issus",
-      "identification": "north of the Deli Cay, near Dortyol",
+      "identification": "north of the Deli Cay, near Dörtyol",
       "stage": "issus",
       "page": "53",
       "in_window": true,
@@ -4888,7 +4889,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -4971,7 +4972,7 @@
      {
       "source": "ainsworth1844",
       "what": "Issus",
-      "identification": "north of the Deli Cay, near Dortyol",
+      "identification": "north of the Deli Cay, near Dörtyol",
       "stage": "issus",
       "page": "53",
       "in_window": true,
@@ -5060,7 +5061,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -5183,7 +5184,7 @@
      {
       "source": "rennell1816",
       "what": "Myriandus",
-      "identification": "near Jacob's Well, south of Iskenderun",
+      "identification": "near Jacob's Well, south of İskenderun",
       "stage": "myriandus",
       "page": "57",
       "in_window": true,
@@ -5232,7 +5233,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -5400,7 +5401,7 @@
      {
       "source": "rennell1816",
       "what": "Myriandus",
-      "identification": "near Jacob's Well, south of Iskenderun",
+      "identification": "near Jacob's Well, south of İskenderun",
       "stage": "myriandus",
       "page": "57",
       "in_window": true,
@@ -5469,7 +5470,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -5654,7 +5655,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.8,
     "figures": [
      {
       "span": [
@@ -5893,7 +5894,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -6141,7 +6142,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.3,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
@@ -6417,7 +6418,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 1.9,
+    "seconds": 3.1,
     "figures": [
      {
       "span": [
@@ -6730,7 +6731,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 6.7,
+    "seconds": 11.7,
     "figures": [
      {
       "span": [
@@ -6798,6 +6799,10 @@
      33.4146
     ],
     [
+     43.626,
+     33.4027
+    ],
+    [
      43.6271,
      33.4021
     ],
@@ -6806,25 +6811,25 @@
      33.4021
     ],
     [
-     44.0146,
-     33.2313
+     43.7563,
+     33.3604
     ],
     [
-     44.1182,
-     33.1295
+     43.8021,
+     33.3104
     ],
     [
-     44.25,
-     33.0
+     43.818,
+     33.28
     ]
    ],
    "diagnostics": {
-    "chord_km": 96.6,
+    "chord_km": 45.9,
     "stathmoi": 4,
     "parasangs": 15,
     "window_cells": [
-     368,
-     250
+     256,
+     183
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
@@ -6882,7 +6887,7 @@
       "page": "40, 42",
       "in_window": true,
       "km_from_nearest_endpoint": 7.8,
-      "km_from_our_point": 89.1
+      "km_from_our_point": 38.5
      },
      {
       "source": "chesney1850",
@@ -6896,79 +6901,64 @@
      }
     ],
     "reconstruction_waypoints_used": 4,
-    "path_km": 99.2,
-    "detour": 1.03,
-    "hours": 20.7,
+    "path_km": 48.1,
+    "detour": 1.05,
+    "hours": 10.6,
     "road_share": 0.0,
-    "reconstruction_share": 0.11,
+    "reconstruction_share": 0.22,
     "runs": {
      "no_roads": {
-      "path_km": 99.2,
-      "hours": 20.7,
+      "path_km": 48.1,
+      "hours": 10.6,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "no_reconstructions": {
-      "path_km": 99.0,
-      "hours": 21.2,
+      "path_km": 47.9,
+      "hours": 11.0,
       "moved_max_km": 3.73,
-      "moved_mean_km": 0.7,
+      "moved_mean_km": 1.43,
       "moved": true
      },
      "neither": {
-      "path_km": 99.0,
-      "hours": 21.2,
+      "path_km": 47.9,
+      "hours": 11.0,
       "moved_max_km": 3.73,
-      "moved_mean_km": 0.7,
+      "moved_mean_km": 1.43,
       "moved": true
      }
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 2.0,
+    "seconds": 1.9,
     "figures": [
      {
       "span": [
        32,
-       33
-      ],
-      "span_km": 80.2,
-      "stathmoi": 3,
-      "parasangs": 12,
-      "refs": [
-       "1.7.1"
-      ],
-      "figures": 1,
-      "km_per_parasang": 6.68,
-      "parasang_flag": true,
-      "km_per_stathmos": 26.7
-     },
-     {
-      "span": [
-       33,
        34
       ],
-      "span_km": 18.9,
-      "stathmoi": 1,
-      "parasangs": 3,
+      "span_km": 48.0,
+      "stathmoi": 4,
+      "parasangs": 15,
       "refs": [
+       "1.7.1",
        "1.7.9"
       ],
-      "figures": 1,
-      "km_per_parasang": 6.3,
-      "parasang_flag": false,
-      "km_per_stathmos": 18.9
+      "figures": 2,
+      "km_per_parasang": 3.2,
+      "parasang_flag": true,
+      "km_per_stathmos": 12.0
      }
     ],
     "span": [
      32,
      34
     ],
-    "span_km": 99.1,
-    "km_per_parasang": 6.61,
+    "span_km": 48.0,
+    "km_per_parasang": 3.2,
     "parasang_flag": true,
-    "km_per_stathmos": 24.8
+    "km_per_stathmos": 12.0
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of Pylae and The King's Ditch is reconstructed (low confidence)",
@@ -6984,12 +6974,12 @@
    "through": [],
    "points": [
     [
-     44.25,
-     33.0
+     43.818,
+     33.28
     ],
     [
-     44.2521,
-     33.0354
+     43.9396,
+     33.2812
     ],
     [
      44.2,
@@ -6997,19 +6987,19 @@
     ]
    ],
    "diagnostics": {
-    "chord_km": 17.3,
+    "chord_km": 38.4,
     "stathmoi": 2,
     "parasangs": null,
     "window_cells": [
-     168,
-     166
+     247,
+     161
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
-    "constraints_applied": [],
-    "constraints_dropped": [
-     "bank: euphrates on the right (an endpoint lies on the other side)"
+    "constraints_applied": [
+     "bank: euphrates on the right"
     ],
+    "constraints_dropped": [],
     "reconstruction_waypoints": [
      {
       "source": "rennell1816",
@@ -7017,8 +7007,8 @@
       "identification": "a few miles below Falluja, below Anbar",
       "stage": "cunaxa",
       "page": "93",
-      "in_window": false,
-      "km_from_nearest_endpoint": 51.7,
+      "in_window": true,
+      "km_from_nearest_endpoint": 14.5,
       "km_from_our_point": 51.7
      },
      {
@@ -7028,8 +7018,8 @@
       "stage": "kings_ditch",
       "page": "40, 42",
       "in_window": false,
-      "km_from_nearest_endpoint": 76.7,
-      "km_from_our_point": 89.1
+      "km_from_nearest_endpoint": 38.5,
+      "km_from_our_point": 38.5
      },
      {
       "source": "grote1880",
@@ -7037,8 +7027,8 @@
       "identification": "a little lower down the river than Felujah",
       "stage": "cunaxa",
       "page": "42",
-      "in_window": false,
-      "km_from_nearest_endpoint": 43.6,
+      "in_window": true,
+      "km_from_nearest_endpoint": 5.4,
       "km_from_our_point": 43.6
      },
      {
@@ -7052,30 +7042,30 @@
       "km_from_our_point": 12.8
      }
     ],
-    "reconstruction_waypoints_used": 1,
-    "path_km": 17.6,
-    "detour": 1.01,
-    "hours": 3.5,
+    "reconstruction_waypoints_used": 3,
+    "path_km": 39.6,
+    "detour": 1.03,
+    "hours": 7.8,
     "road_share": 0.0,
     "reconstruction_share": 0.0,
     "runs": {
      "no_roads": {
-      "path_km": 17.6,
-      "hours": 3.5,
+      "path_km": 39.6,
+      "hours": 7.8,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "no_reconstructions": {
-      "path_km": 17.6,
-      "hours": 3.5,
+      "path_km": 39.6,
+      "hours": 7.8,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "neither": {
-      "path_km": 17.6,
-      "hours": 3.5,
+      "path_km": 39.6,
+      "hours": 7.8,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -7083,24 +7073,24 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
        34,
        35
       ],
-      "span_km": 17.6,
+      "span_km": 39.6,
       "stathmoi": 2,
       "parasangs": null,
       "refs": [
        "1.7.15"
       ],
       "figures": 1,
-      "km_per_stathmos": 8.8
+      "km_per_stathmos": 19.8
      }
     ],
-    "km_per_stathmos": 8.8
+    "km_per_stathmos": 19.8
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of The King's Ditch and Battlefield (Cunaxa) is reconstructed (low confidence)",
@@ -7203,14 +7193,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
        35,
        36
       ],
-      "span_km": 29.6,
+      "span_km": 29.7,
       "stathmoi": 3,
       "parasangs": null,
       "refs": [
@@ -7299,7 +7289,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -7432,7 +7422,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7562,14 +7552,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
        37,
        39
       ],
-      "span_km": 104.1,
+      "span_km": 104.0,
       "stathmoi": 4,
       "parasangs": 20,
       "refs": [
@@ -7585,8 +7575,8 @@
      37,
      39
     ],
-    "span_km": 104.1,
-    "km_per_parasang": 5.21,
+    "span_km": 104.0,
+    "km_per_parasang": 5.2,
     "parasang_flag": false,
     "km_per_stathmos": 26.0
    },
@@ -7699,7 +7689,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "uncertain",
@@ -7730,8 +7720,8 @@
      34.1396
     ],
     [
-     44.2302,
-     34.2657
+     43.972,
+     34.5239
     ],
     [
      43.5563,
@@ -7847,7 +7837,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 1.2,
+    "seconds": 1.8,
     "figures": [
      {
       "span": [
@@ -8075,7 +8065,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.5,
+    "seconds": 0.8,
     "figures": []
    },
    "confidence": "uncertain",
@@ -8244,7 +8234,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -8425,7 +8415,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -8648,7 +8638,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
@@ -8940,7 +8930,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the crossing of the Centrites",
-      "identification": "2 km north of Cattepe (Tille), at the Botan mouth",
+      "identification": "2 km north of Çattepe (Tille), at the Botan mouth",
       "stage": "centrites_river",
       "page": 655,
       "in_window": true,
@@ -9199,7 +9189,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 2.5,
+    "seconds": 3.7,
     "figures": [
      {
       "span": [
@@ -9222,17 +9212,17 @@
        47,
        48
       ],
-      "span_km": 64.7,
+      "span_km": 64.8,
       "stathmoi": 7,
       "parasangs": null,
       "refs": [
        "4.3.1"
       ],
       "figures": 1,
-      "km_per_stathmos": 9.2
+      "km_per_stathmos": 9.3
      }
     ],
-    "km_per_stathmos": 17.2
+    "km_per_stathmos": 17.3
    },
    "confidence": "attested",
    "attested_by": {
@@ -9405,7 +9395,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the crossing of the Centrites",
-      "identification": "2 km north of Cattepe (Tille), at the Botan mouth",
+      "identification": "2 km north of Çattepe (Tille), at the Botan mouth",
       "stage": "centrites_river",
       "page": 655,
       "in_window": true,
@@ -9435,7 +9425,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the Teleboas",
-      "identification": "the Murat at Mus",
+      "identification": "the Murat at Muş",
       "stage": "teleboas_river",
       "page": 655,
       "in_window": true,
@@ -9445,7 +9435,7 @@
      {
       "source": "paradeisopoulos2014",
       "what": "the ford of the Murat",
-      "identification": "below the Sulukh bridge, north of Mus",
+      "identification": "below the Sulukh bridge, north of Muş",
       "stage": "teleboas_river",
       "page": 228,
       "in_window": true,
@@ -9624,14 +9614,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.6,
+    "seconds": 1.0,
     "figures": [
      {
       "span": [
        48,
        50
       ],
-      "span_km": 115.6,
+      "span_km": 115.5,
       "stathmoi": 6,
       "parasangs": 30,
       "refs": [
@@ -9640,17 +9630,17 @@
       "figures": 3,
       "km_per_parasang": 3.85,
       "parasang_flag": true,
-      "km_per_stathmos": 19.3
+      "km_per_stathmos": 19.2
      }
     ],
     "span": [
      48,
      50
     ],
-    "span_km": 115.6,
+    "span_km": 115.5,
     "km_per_parasang": 3.85,
     "parasang_flag": true,
-    "km_per_stathmos": 19.3
+    "km_per_stathmos": 19.2
    },
    "confidence": "uncertain",
    "why_uncertain": "the position of River Teleboas is reconstructed (low confidence)",
@@ -9754,7 +9744,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the Teleboas",
-      "identification": "the Murat at Mus",
+      "identification": "the Murat at Muş",
       "stage": "teleboas_river",
       "page": 655,
       "in_window": true,
@@ -9764,7 +9754,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the palace of the first snow",
-      "identification": "the area of Hinis",
+      "identification": "the area of Hınıs",
       "stage": null,
       "page": 657,
       "in_window": true,
@@ -9774,7 +9764,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the pass after Tiribazus' camp",
-      "identification": "20 km north of Hinis",
+      "identification": "20 km north of Hınıs",
       "stage": null,
       "page": 658,
       "in_window": false,
@@ -9784,7 +9774,7 @@
      {
       "source": "paradeisopoulos2014",
       "what": "the ford of the Murat",
-      "identification": "below the Sulukh bridge, north of Mus",
+      "identification": "below the Sulukh bridge, north of Muş",
       "stage": "teleboas_river",
       "page": 228,
       "in_window": true,
@@ -9903,14 +9893,14 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
        50,
        51
       ],
-      "span_km": 59.0,
+      "span_km": 59.1,
       "stathmoi": 6,
       "parasangs": 30,
       "refs": [
@@ -9927,7 +9917,7 @@
      50,
      51
     ],
-    "span_km": 59.0,
+    "span_km": 59.1,
     "km_per_parasang": 1.97,
     "parasang_flag": true,
     "km_per_stathmos": 9.8
@@ -10067,7 +10057,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -10096,8 +10086,8 @@
     "km_per_stathmos": 22.3
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of Sources of the Euphrates and Snowy plain near Erzurum is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Sources of the Euphrates and Snowy plain near Erzurum is reconstructed (low confidence)."
+   "why_uncertain": "the position of Sources of the Euphrates and Snowy plain in Armenia is reconstructed (low confidence)",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Sources of the Euphrates and Snowy plain in Armenia is reconstructed (low confidence)."
   },
   {
    "n": 43,
@@ -10151,7 +10141,7 @@
      {
       "source": "rennell1816",
       "what": "the underground villages",
-      "identification": "between Khanoos (Hinis) and Deli Baba",
+      "identification": "between Khanoos (Hınıs) and Deli Baba",
       "stage": "armenian_villages",
       "page": "217",
       "in_window": false,
@@ -10161,7 +10151,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the hot spring",
-      "identification": "Ilica (Aziziye)",
+      "identification": "Ilıca (Aziziye)",
       "stage": null,
       "page": 658,
       "in_window": true,
@@ -10181,7 +10171,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the underground villages",
-      "identification": "the Karasu valley between Erzurum and Askale",
+      "identification": "the Karasu valley between Erzurum and Aşkale",
       "stage": "armenian_villages",
       "page": 658,
       "in_window": true,
@@ -10260,28 +10250,28 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
        52,
        53
       ],
-      "span_km": 30.7,
+      "span_km": 30.6,
       "stathmoi": 1,
       "parasangs": null,
       "refs": [
        "4.5.5"
       ],
       "figures": 1,
-      "km_per_stathmos": 30.7
+      "km_per_stathmos": 30.6
      }
     ],
-    "km_per_stathmos": 30.7
+    "km_per_stathmos": 30.6
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of Snowy plain near Erzurum and Underground villages near Erzurum is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Snowy plain near Erzurum and Underground villages near Erzurum is reconstructed (low confidence)."
+   "why_uncertain": "the position of Snowy plain in Armenia and Underground villages in Armenia is reconstructed (low confidence)",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Snowy plain in Armenia and Underground villages in Armenia is reconstructed (low confidence)."
   },
   {
    "n": 44,
@@ -10297,30 +10287,42 @@
      39.9
     ],
     [
+     41.3604,
+     39.9271
+    ],
+    [
      41.3813,
+     39.9271
+    ],
+    [
+     41.4021,
      39.9354
     ],
     [
-     41.4146,
-     39.9396
+     41.7854,
+     39.9354
     ],
     [
-     41.4396,
+     41.8188,
      39.9521
     ],
     [
-     41.6,
-     39.95
+     41.8479,
+     39.9562
+    ],
+    [
+     41.8684,
+     39.966
     ]
    ],
    "diagnostics": {
-    "chord_km": 26.2,
+    "chord_km": 49.0,
     "stathmoi": 10,
     "parasangs": null,
     "parasangs_partial": 35,
     "window_cells": [
-     242,
-     142
+     306,
+     146
     ],
     "resolution_arcsec": 15.0,
     "neighbours": 16,
@@ -10334,33 +10336,33 @@
       "stage": "armenian_villages",
       "page": "177",
       "in_window": false,
-      "km_from_nearest_endpoint": 67.3,
+      "km_from_nearest_endpoint": 69.7,
       "km_from_our_point": 70.6
      },
      {
       "source": "rennell1816",
       "what": "the underground villages",
-      "identification": "between Khanoos (Hinis) and Deli Baba",
+      "identification": "between Khanoos (Hınıs) and Deli Baba",
       "stage": "armenian_villages",
       "page": "217",
       "in_window": false,
-      "km_from_nearest_endpoint": 87.2,
+      "km_from_nearest_endpoint": 69.7,
       "km_from_our_point": 107.8
      },
      {
       "source": "rennell1816",
       "what": "where the guide deserted",
-      "identification": "east of Erzurum near Koprukoy",
+      "identification": "east of Erzurum near Köprüköy",
       "stage": null,
       "page": "225",
-      "in_window": false,
-      "km_from_nearest_endpoint": 40.3,
+      "in_window": true,
+      "km_from_nearest_endpoint": 18.0,
       "km_from_our_point": null
      },
      {
       "source": "paradeisopoulos2013",
       "what": "the underground villages",
-      "identification": "the Karasu valley between Erzurum and Askale",
+      "identification": "the Karasu valley between Erzurum and Aşkale",
       "stage": "armenian_villages",
       "page": 658,
       "in_window": false,
@@ -10374,8 +10376,8 @@
       "stage": "phasis_river_armenia",
       "page": 662,
       "in_window": true,
-      "km_from_nearest_endpoint": 13.9,
-      "km_from_our_point": 13.9
+      "km_from_nearest_endpoint": 10.7,
+      "km_from_our_point": 10.7
      },
      {
       "source": "koch1850",
@@ -10394,7 +10396,7 @@
       "stage": null,
       "page": "98",
       "in_window": false,
-      "km_from_nearest_endpoint": 66.3,
+      "km_from_nearest_endpoint": 69.0,
       "km_from_our_point": null
      },
      {
@@ -10404,8 +10406,8 @@
       "stage": "phasis_river_armenia",
       "page": "98-99",
       "in_window": false,
-      "km_from_nearest_endpoint": 70.7,
-      "km_from_our_point": 70.7
+      "km_from_nearest_endpoint": 49.4,
+      "km_from_our_point": 49.4
      },
      {
       "source": "strecker1870",
@@ -10424,7 +10426,7 @@
       "stage": "armenian_villages",
       "page": "24-25",
       "in_window": false,
-      "km_from_nearest_endpoint": 66.3,
+      "km_from_nearest_endpoint": 69.0,
       "km_from_our_point": 69.0
      },
      {
@@ -10434,49 +10436,49 @@
       "stage": "phasis_river_armenia",
       "page": "II 229-230",
       "in_window": true,
-      "km_from_nearest_endpoint": 22.9,
-      "km_from_our_point": 22.9
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 0.0
      }
     ],
-    "reconstruction_waypoints_used": 2,
-    "path_km": 27.1,
+    "reconstruction_waypoints_used": 3,
+    "path_km": 50.4,
     "detour": 1.03,
-    "hours": 5.4,
+    "hours": 9.6,
     "road_share": 0.0,
-    "reconstruction_share": 0.0,
+    "reconstruction_share": 0.16,
     "runs": {
      "no_roads": {
-      "path_km": 27.1,
-      "hours": 5.4,
+      "path_km": 50.4,
+      "hours": 9.6,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "no_reconstructions": {
-      "path_km": 27.1,
-      "hours": 5.4,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "path_km": 50.3,
+      "hours": 9.9,
+      "moved_max_km": 2.32,
+      "moved_mean_km": 1.68,
+      "moved": true
      },
      "neither": {
-      "path_km": 27.1,
-      "hours": 5.4,
-      "moved_max_km": 0.0,
-      "moved_mean_km": 0.0,
-      "moved": false
+      "path_km": 50.3,
+      "hours": 9.9,
+      "moved_max_km": 2.32,
+      "moved_mean_km": 1.68,
+      "moved": true
      }
     },
     "moved_by_roads": false,
-    "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "moved_by_reconstructions": true,
+    "seconds": 0.5,
     "figures": [
      {
       "span": [
        53,
        54
       ],
-      "span_km": 27.0,
+      "span_km": 50.4,
       "stathmoi": 10,
       "parasangs": 35,
       "refs": [
@@ -10484,14 +10486,14 @@
       ],
       "figures": 2,
       "parasangs_partial": true,
-      "km_per_stathmos": 2.7
+      "km_per_stathmos": 5.0
      }
     ],
-    "km_per_stathmos": 2.7
+    "km_per_stathmos": 5.0
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of Underground villages near Erzurum and River Phasis (Armenian) is reconstructed (low confidence)",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Underground villages near Erzurum and River Phasis (Armenian) is reconstructed (low confidence)."
+   "why_uncertain": "the position of Underground villages in Armenia and River Phasis (Armenian) is reconstructed (low confidence)",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of Underground villages in Armenia and River Phasis (Armenian) is reconstructed (low confidence)."
   },
   {
    "n": 45,
@@ -10507,104 +10509,120 @@
    ],
    "points": [
     [
-     41.6,
-     39.95
+     41.8684,
+     39.966
     ],
     [
-     41.4912,
-     40.0073
+     41.8062,
+     40.0271
     ],
     [
-     41.4854,
-     40.0104
+     41.7563,
+     40.1021
     ],
     [
-     41.4563,
-     40.0396
+     41.7104,
+     40.1313
     ],
     [
-     41.4062,
-     40.0729
+     41.7058,
+     40.1359
     ],
     [
-     41.3771,
-     40.1229
+     41.6771,
+     40.1646
     ],
     [
-     41.3521,
-     40.1521
+     41.6438,
+     40.1813
     ],
     [
-     41.3021,
-     40.1854
+     41.6354,
+     40.1938
     ],
     [
-     41.2563,
+     41.5771,
      40.2313
     ],
     [
-     41.2313,
-     40.2688
+     41.5479,
+     40.2354
     ],
     [
-     41.2146,
+     41.4771,
+     40.2729
+    ],
+    [
+     41.4729,
      40.2812
     ],
     [
-     41.1812,
+     41.4271,
+     40.3063
+    ],
+    [
+     41.4104,
+     40.3063
+    ],
+    [
+     41.3354,
      40.3354
     ],
     [
-     41.1854,
-     40.3521
+     41.3318,
+     40.3354
     ],
     [
-     41.1729,
-     40.3771
+     41.2896,
+     40.3354
     ],
     [
-     41.1729,
-     40.3938
-    ],
-    [
-     41.1716,
-     40.3937
-    ],
-    [
-     41.1354,
-     40.3896
-    ],
-    [
-     41.0938,
-     40.3604
-    ],
-    [
-     41.0562,
-     40.3563
-    ],
-    [
-     41.0271,
+     41.2812,
      40.3396
     ],
     [
-     40.9813,
-     40.3396
+     41.2437,
+     40.3271
     ],
     [
-     40.9396,
+     41.2146,
+     40.3271
+    ],
+    [
+     41.1812,
+     40.3104
+    ],
+    [
+     41.1688,
+     40.3146
+    ],
+    [
+     41.1396,
+     40.3104
+    ],
+    [
+     41.0896,
      40.3313
+    ],
+    [
+     41.0312,
+     40.3313
+    ],
+    [
+     41.0229,
+     40.3354
     ],
     [
      40.8604,
      40.3313
     ],
     [
-     40.8485,
-     40.3273
-    ],
-    [
      40.8479,
      40.3271
+    ],
+    [
+     40.8487,
+     40.3273
     ],
     [
      40.8646,
@@ -10620,7 +10638,7 @@
     ]
    ],
    "diagnostics": {
-    "chord_km": 67.7,
+    "chord_km": 85.3,
     "stathmoi": 14,
     "parasangs": 90,
     "window_cells": [
@@ -10639,7 +10657,7 @@
       "stage": "taochi",
       "page": "182",
       "in_window": false,
-      "km_from_nearest_endpoint": 278.5,
+      "km_from_nearest_endpoint": 260.7,
       "km_from_our_point": 251.3
      },
      {
@@ -10649,7 +10667,7 @@
       "stage": "phasiani",
       "page": "227-229",
       "in_window": true,
-      "km_from_nearest_endpoint": 14.0,
+      "km_from_nearest_endpoint": 10.0,
       "km_from_our_point": 19.8
      },
      {
@@ -10659,8 +10677,8 @@
       "stage": "phasis_river_armenia",
       "page": 662,
       "in_window": true,
-      "km_from_nearest_endpoint": 13.9,
-      "km_from_our_point": 13.9
+      "km_from_nearest_endpoint": 10.7,
+      "km_from_our_point": 10.7
      },
      {
       "source": "paradeisopoulos2013",
@@ -10669,7 +10687,7 @@
       "stage": "phasiani",
       "page": 661,
       "in_window": true,
-      "km_from_nearest_endpoint": 14.0,
+      "km_from_nearest_endpoint": 10.0,
       "km_from_our_point": 19.8
      },
      {
@@ -10684,12 +10702,12 @@
      },
      {
       "source": "paradeisopoulos2013",
-      "what": "the turn at Kagizman",
-      "identification": "Kagizman",
+      "what": "the turn at Kağızman",
+      "identification": "Kağızman",
       "stage": null,
       "page": 662,
       "in_window": false,
-      "km_from_nearest_endpoint": 132.6,
+      "km_from_nearest_endpoint": 109.8,
       "km_from_our_point": null
      },
      {
@@ -10699,7 +10717,7 @@
       "stage": "chalybes",
       "page": 239,
       "in_window": true,
-      "km_from_nearest_endpoint": 62.1,
+      "km_from_nearest_endpoint": 42.1,
       "km_from_our_point": 148.2
      },
      {
@@ -10709,8 +10727,8 @@
       "stage": "phasis_river_armenia",
       "page": "98-99",
       "in_window": true,
-      "km_from_nearest_endpoint": 70.7,
-      "km_from_our_point": 70.7
+      "km_from_nearest_endpoint": 49.4,
+      "km_from_our_point": 49.4
      },
      {
       "source": "koch1850",
@@ -10719,7 +10737,7 @@
       "stage": "phasiani",
       "page": "96, 190",
       "in_window": true,
-      "km_from_nearest_endpoint": 4.4,
+      "km_from_nearest_endpoint": 18.5,
       "km_from_our_point": 16.9
      },
      {
@@ -10729,7 +10747,7 @@
       "stage": null,
       "page": "100",
       "in_window": true,
-      "km_from_nearest_endpoint": 42.3,
+      "km_from_nearest_endpoint": 41.5,
       "km_from_our_point": null
      },
      {
@@ -10739,13 +10757,13 @@
       "stage": "taochi",
       "page": "101-102",
       "in_window": true,
-      "km_from_nearest_endpoint": 73.3,
+      "km_from_nearest_endpoint": 64.6,
       "km_from_our_point": 50.1
      },
      {
       "source": "koch1850",
       "what": "the Harpasus",
-      "identification": "the Tschoruk, reached near Sber (Ispir)",
+      "identification": "the Tschoruk, reached near Sber (İspir)",
       "stage": "harpasus_river",
       "page": "103, 200",
       "in_window": true,
@@ -10779,8 +10797,8 @@
       "stage": "phasis_river_armenia",
       "page": "II 229-230",
       "in_window": true,
-      "km_from_nearest_endpoint": 22.9,
-      "km_from_our_point": 22.9
+      "km_from_nearest_endpoint": 0.0,
+      "km_from_our_point": 0.0
      },
      {
       "source": "tozer1881",
@@ -10789,34 +10807,34 @@
       "stage": "phasiani",
       "page": "406-407",
       "in_window": true,
-      "km_from_nearest_endpoint": 14.0,
+      "km_from_nearest_endpoint": 10.0,
       "km_from_our_point": 19.8
      }
     ],
     "reconstruction_waypoints_used": 13,
-    "path_km": 106.8,
-    "detour": 1.58,
-    "hours": 22.8,
+    "path_km": 120.1,
+    "detour": 1.41,
+    "hours": 25.8,
     "road_share": 0.0,
-    "reconstruction_share": 0.0,
+    "reconstruction_share": 0.03,
     "runs": {
      "no_roads": {
-      "path_km": 106.8,
-      "hours": 22.8,
+      "path_km": 120.1,
+      "hours": 25.8,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "no_reconstructions": {
-      "path_km": 106.8,
-      "hours": 22.8,
+      "path_km": 120.1,
+      "hours": 25.9,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
      },
      "neither": {
-      "path_km": 106.8,
-      "hours": 22.8,
+      "path_km": 120.1,
+      "hours": 25.9,
       "moved_max_km": 0.0,
       "moved_mean_km": 0.0,
       "moved": false
@@ -10824,69 +10842,69 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 2.5,
+    "seconds": 3.5,
     "figures": [
      {
       "span": [
        54,
        55
       ],
-      "span_km": 11.3,
+      "span_km": 23.7,
       "stathmoi": 2,
       "parasangs": 10,
       "refs": [
        "4.6.2"
       ],
       "figures": 1,
-      "km_per_parasang": 1.13,
+      "km_per_parasang": 2.37,
       "parasang_flag": true,
-      "km_per_stathmos": 5.6
+      "km_per_stathmos": 11.9
      },
      {
       "span": [
        55,
        56
       ],
-      "span_km": 52.5,
+      "span_km": 39.9,
       "stathmoi": 5,
       "parasangs": 30,
       "refs": [
        "4.7.1"
       ],
       "figures": 1,
-      "km_per_parasang": 1.75,
+      "km_per_parasang": 1.33,
       "parasang_flag": true,
-      "km_per_stathmos": 10.5
+      "km_per_stathmos": 8.0
      },
      {
       "span": [
        56,
        57
       ],
-      "span_km": 29.5,
+      "span_km": 43.0,
       "stathmoi": 7,
       "parasangs": 50,
       "refs": [
        "4.7.13"
       ],
       "figures": 1,
-      "km_per_parasang": 0.59,
+      "km_per_parasang": 0.86,
       "parasang_flag": true,
-      "km_per_stathmos": 4.2
+      "km_per_stathmos": 6.1
      }
     ],
     "span": [
      54,
      57
     ],
-    "span_km": 93.3,
-    "km_per_parasang": 1.04,
+    "span_km": 106.6,
+    "km_per_parasang": 1.18,
     "parasang_flag": true,
-    "km_per_stathmos": 6.7
+    "km_per_stathmos": 7.6
    },
    "confidence": "uncertain",
-   "why_uncertain": "the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.13 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 1.13 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.75 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.59 km a parasang over stages 56-57 disagrees with the text's 50 parasangs."
+   "why_uncertain": "the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 2.37 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.33 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.86 km a parasang over stages 56-57 disagrees with the text's 50 parasangs",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the position of River Phasis (Armenian) and River Harpasus is reconstructed (low confidence); 2.37 km a parasang over stages 54-55 disagrees with the text's 10 parasangs; 1.33 km a parasang over stages 55-56 disagrees with the text's 30 parasangs; 0.86 km a parasang over stages 56-57 disagrees with the text's 50 parasangs."
   },
   {
    "n": 46,
@@ -11056,7 +11074,7 @@
      {
       "source": "koch1850",
       "what": "the Harpasus",
-      "identification": "the Tschoruk, reached near Sber (Ispir)",
+      "identification": "the Tschoruk, reached near Sber (İspir)",
       "stage": "harpasus_river",
       "page": "103, 200",
       "in_window": true,
@@ -11106,7 +11124,7 @@
      {
       "source": "briot1870",
       "what": "Gymnias",
-      "identification": "in the neighbourhood of Ispir",
+      "identification": "in the neighbourhood of İspir",
       "stage": "gymnias",
       "page": "463, 472",
       "in_window": true,
@@ -11165,7 +11183,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 1.1,
     "figures": [
      {
       "span": [
@@ -11299,7 +11317,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the fifteen days from Gymnias",
-      "identification": "Gyumri to Theches by Gole, Yusufeli and Ispir",
+      "identification": "Gyumri to Theches by Göle, Yusufeli and İspir",
       "stage": null,
       "page": 667,
       "in_window": false,
@@ -11409,7 +11427,7 @@
      {
       "source": "briot1870",
       "what": "Gymnias",
-      "identification": "in the neighbourhood of Ispir",
+      "identification": "in the neighbourhood of İspir",
       "stage": "gymnias",
       "page": "463, 472",
       "in_window": false,
@@ -11498,7 +11516,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -11634,7 +11652,7 @@
      {
       "source": "ainsworth1844",
       "what": "the Macrones",
-      "identification": "the Coruh valley about Baiburt (Bayburt)",
+      "identification": "the Çoruh valley about Baiburt (Bayburt)",
       "stage": "macrones",
       "page": "189",
       "in_window": false,
@@ -11684,7 +11702,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the Macrones",
-      "identification": "the Coruh about Bayburt",
+      "identification": "the Çoruh about Bayburt",
       "stage": "macrones",
       "page": 667,
       "in_window": false,
@@ -11694,7 +11712,7 @@
      {
       "source": "paradeisopoulos2013",
       "what": "the road to the sea",
-      "identification": "the Bayburt-Gumushane-Trabzon road",
+      "identification": "the Bayburt-Gümüşhane-Trabzon road",
       "stage": null,
       "page": 667,
       "in_window": true,
@@ -11943,7 +11961,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.5,
+    "seconds": 0.9,
     "figures": [
      {
       "span": [
@@ -12346,7 +12364,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.7,
+    "seconds": 1.2,
     "figures": [
      {
       "span": [
@@ -12572,7 +12590,7 @@
      {
       "source": "ainsworth1844",
       "what": "the Mossynoeci",
-      "identification": "the coast from Coralla (Gorele) to Kerasun",
+      "identification": "the coast from Coralla (Görele) to Kerasun",
       "stage": "mossynoeci",
       "page": "202",
       "in_window": false,
@@ -12582,7 +12600,7 @@
      {
       "source": "ainsworth1844",
       "what": "Cotyora",
-      "identification": "Pershembah (Persembe, Vona)",
+      "identification": "Pershembah (Perşembe, Vona)",
       "stage": "cotyora",
       "page": "204",
       "in_window": true,
@@ -12761,7 +12779,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.6,
     "figures": [
      {
       "span": [
@@ -12943,7 +12961,7 @@
      749
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -13147,7 +13165,7 @@
      529
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.3,
+    "seconds": 0.4,
     "figures": [
      {
       "span": [
@@ -13363,7 +13381,7 @@
     },
     "voyage_km": 22.4,
     "landing": {
-     "identification": "the river of Alabli, the ancient Elaeus",
+     "identification": "the river of Alaplı, the ancient Elaeus",
      "source": "ainsworth1844",
      "page": "217"
     },
@@ -13391,7 +13409,7 @@
      {
       "source": "ainsworth1844",
       "what": "the plain Xenophon's division crossed on its way through the heart of the country",
-      "identification": "the plain of Prusa ad Hypium, now Duzce",
+      "identification": "the plain of Prusa ad Hypium, now Düzce",
       "stage": null,
       "page": "217",
       "in_window": true,
@@ -13460,12 +13478,12 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": true,
-    "seconds": 0.4,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "uncertain",
-   "why_uncertain": "the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alabli, the ancient Elaeus, is drawn",
-   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alabli, the ancient Elaeus, is drawn. The army was divided here: the Arcadians and Achaeans went by sea (the thin line); Cheirisophus' division went by land (the thin line).",
+   "why_uncertain": "the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alaplı, the ancient Elaeus, is drawn",
+   "sentence": "Inferred from the terrain and the reconstructions; uncertain because the text does not name the landing; Ainsworth 1844's reading (p. 217), the river of Alaplı, the ancient Elaeus, is drawn. The army was divided here: the Arcadians and Achaeans went by sea (the thin line); Cheirisophus' division went by land (the thin line).",
    "divided": [
     "arcadians-to-calpe",
     "cheirisophus-to-calpe"
@@ -13583,7 +13601,7 @@
      {
       "source": "ainsworth1844",
       "what": "Chrysopolis",
-      "identification": "Uskudar",
+      "identification": "Üsküdar",
       "stage": "chrysopolis",
       "page": "222",
       "in_window": true,
@@ -13603,7 +13621,7 @@
      {
       "source": "rennell1816",
       "what": "Chrysopolis",
-      "identification": "opposite Byzantium (Uskudar)",
+      "identification": "opposite Byzantium (Üsküdar)",
       "stage": "chrysopolis",
       "page": "265",
       "in_window": true,
@@ -13692,7 +13710,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4,
+    "seconds": 0.7,
     "figures": [
      {
       "span": [
@@ -13874,7 +13892,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "uncertain",
@@ -13998,7 +14016,7 @@
      {
       "source": "ainsworth1844",
       "what": "Perinthus",
-      "identification": "Eregli (Marmara Ereglisi)",
+      "identification": "Eregli (Marmara Ereğlisi)",
       "stage": "perinthus",
       "page": "227",
       "in_window": true,
@@ -14047,7 +14065,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "uncertain",
@@ -14203,7 +14221,7 @@
      {
       "source": "ainsworth1844",
       "what": "Perinthus",
-      "identification": "Eregli (Marmara Ereglisi)",
+      "identification": "Eregli (Marmara Ereğlisi)",
       "stage": "perinthus",
       "page": "227",
       "in_window": true,
@@ -14223,7 +14241,7 @@
      {
       "source": "ainsworth1844",
       "what": "Salmydessus",
-      "identification": "Midiyah (Kiyikoy)",
+      "identification": "Midiyah (Kıyıköy)",
       "stage": "salmydessus",
       "page": "228",
       "in_window": true,
@@ -14233,7 +14251,7 @@
      {
       "source": "rennell1816",
       "what": "the Thynians",
-      "identification": "the plains towards Thynias (Igneada)",
+      "identification": "the plains towards Thynias (İğneada)",
       "stage": "thynians",
       "page": "268",
       "in_window": true,
@@ -14243,7 +14261,7 @@
      {
       "source": "rennell1816",
       "what": "Salmydessus",
-      "identification": "Mydia (Kiyikoy)",
+      "identification": "Mydia (Kıyıköy)",
       "stage": "salmydessus",
       "page": "269-272",
       "in_window": true,
@@ -14312,7 +14330,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.8,
+    "seconds": 1.3,
     "figures": []
    },
    "confidence": "attested",
@@ -14414,7 +14432,7 @@
      {
       "source": "ainsworth1844",
       "what": "Salmydessus",
-      "identification": "Midiyah (Kiyikoy)",
+      "identification": "Midiyah (Kıyıköy)",
       "stage": "salmydessus",
       "page": "228",
       "in_window": true,
@@ -14424,7 +14442,7 @@
      {
       "source": "rennell1816",
       "what": "Salmydessus",
-      "identification": "Mydia (Kiyikoy)",
+      "identification": "Mydia (Kıyıköy)",
       "stage": "salmydessus",
       "page": "269-272",
       "in_window": true,
@@ -14483,7 +14501,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "inferred",
@@ -14549,7 +14567,7 @@
      525
     ],
     "resolution_arcsec": 15.0,
-    "seconds": 0.1,
+    "seconds": 0.2,
     "figures": []
    },
    "confidence": "inferred",
@@ -14658,7 +14676,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "inferred",
@@ -14751,7 +14769,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": null,
-    "seconds": 0.4,
+    "seconds": 0.6,
     "figures": []
    },
    "confidence": "attested",
@@ -14819,7 +14837,7 @@
      {
       "source": "ainsworth1844",
       "what": "Antandrus",
-      "identification": "Antandro (Altinoluk)",
+      "identification": "Antandro (Altınoluk)",
       "stage": "antandrus",
       "page": "230",
       "in_window": true,
@@ -14858,7 +14876,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -14928,7 +14946,7 @@
      {
       "source": "ainsworth1844",
       "what": "Antandrus",
-      "identification": "Antandro (Altinoluk)",
+      "identification": "Antandro (Altınoluk)",
       "stage": "antandrus",
       "page": "230",
       "in_window": true,
@@ -14967,7 +14985,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -15058,7 +15076,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -15181,7 +15199,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -15303,7 +15321,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -15409,7 +15427,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "attested",
@@ -15518,7 +15536,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -15598,7 +15616,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -15682,7 +15700,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -15770,7 +15788,7 @@
     },
     "moved_by_roads": false,
     "moved_by_reconstructions": null,
-    "seconds": 0.3,
+    "seconds": 0.5,
     "figures": []
    },
    "confidence": "uncertain",
@@ -16096,7 +16114,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 2.3
+    "seconds": 3.3
    },
    "confidence": "uncertain",
    "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
@@ -16564,7 +16582,7 @@
     },
     "moved_by_roads": true,
     "moved_by_reconstructions": false,
-    "seconds": 0.4
+    "seconds": 0.6
    },
    "confidence": "attested",
    "attested_by": {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dist/anabasis_map.html: data/places.json with the episodes of
+"""Build dist/index.html, the landing page: data/places.json with the episodes of
 data/episodes.json, data/geo.json, the relief of data/terrain.json (as a data URI)
 and the line of march of data/route.json inlined into src/map.template.html.
 
@@ -14,7 +14,6 @@ import copy
 import json
 import sys
 
-import build_svg
 import common
 
 
@@ -33,6 +32,8 @@ def build(ctx):
     # peoples and nations: prominence, the map label and the argued extent are derived
     # here, in the build, so the page derives nothing
     for p in doc["places"]:
+        if p.get("alt_names"):
+            p["alt_names"] = common.also_names(p)
         # Wave 9: a stage is a point or a region; the page gets the kind and, for a
         # region, the sidebar's wording ("through Lycaonia")
         if p.get("route_sequence"):
@@ -54,7 +55,8 @@ def build(ctx):
                 if a.get("alternatives"):
                     p["area"]["alternatives"] = [{"polygon": x["polygon"], "confidence": x["confidence"], "source": x["source"], "note": x["note"]}
                                                  for x in a["alternatives"]]
-    drawn = build_svg.drawn_ids(ctx)
+    doc["meta"]["lakes"] = common.lake_labels(ctx)
+    drawn = common.drawn_ids(ctx)
     doc["meta"]["outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
     raw = json.dumps(doc, ensure_ascii=False, indent=2)
     # the basemap is inlined compactly: it is bulk, not something anyone reads in the page

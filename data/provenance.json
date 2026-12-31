@@ -28,7 +28,7 @@
     ],
     "counts": {
       "places": 202,
-      "pleiades_matches": 174
+      "pleiades_matches": 176
     }
   },
   "places": {
@@ -47,7 +47,7 @@
         "Pleiades 550867",
         "Barrington Atlas 56 G5"
       ],
-      "reasoning": "Pleiades 550867 ( Sardis/Hyde?, precise precision) is 0.0 km from our point, which was placed at Sart, Manisa Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 550867 ( Sardis/Hyde?, precise precision) is 0.0 km from our point, which was placed at modern Sart, Manisa Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "sardis"
     },
@@ -85,7 +85,7 @@
         "Pleiades 638811",
         "Barrington Atlas 65 B2"
       ],
-      "reasoning": "Pleiades 638811 (Colossae, precise precision) is 0.4 km from our point, which was placed at near Honaz, Denizli Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 638811 (Colossae, precise precision) is 0.4 km from our point, which was placed near modern Honaz, Denizli Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "colossae"
     },
@@ -104,7 +104,7 @@
         "Pleiades 638751",
         "Barrington Atlas 65 D1"
       ],
-      "reasoning": "Pleiades 638751 (Apamea/Kelainai/Kibotos, precise precision) is 0.9 km from our point, which was placed at Dinar, Afyonkarahisar Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 638751 (Apamea/Kelainai/Kibotos, precise precision) is 0.9 km from our point, which was placed at modern Dinar, Afyonkarahisar Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "kelainai"
     },
@@ -182,7 +182,7 @@
         "Pleiades 609564",
         "Barrington Atlas 62 G5"
       ],
-      "reasoning": "Pleiades 609564 (Tyr(i)aion?, precise precision) is 0.9 km from our point, which was placed at Ilgin, Konya Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 609564 (Tyr(i)aion?, precise precision) is 0.9 km from our point, which was placed at modern Ilgın, Konya Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "tyriaion"
     },
@@ -201,7 +201,7 @@
         "Pleiades 648647",
         "Barrington Atlas 66 B1"
       ],
-      "reasoning": "Pleiades 648647 (Iconium/Claudiconium, precise precision) is 0.3 km from our point, which was placed at Konya, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 648647 (Iconium/Claudiconium, precise precision) is 0.3 km from our point, which was placed at modern Konya, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "iconium"
     },
@@ -258,7 +258,7 @@
         "Pleiades 648801",
         "Barrington Atlas 66 F1"
       ],
-      "reasoning": "Pleiades 648801 (Tyana/Col. Aurelia Antoniniana, precise precision) is 3.8 km from our point, which was placed at Kemerhisar, Nigde Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 648801 (Tyana/Col. Aurelia Antoniniana, precise precision) is 3.8 km from our point, which was placed at modern Kemerhisar, Niğde Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "dana"
     },
@@ -275,10 +275,12 @@
       },
       "references": [
         "Pleiades 648792",
-        "Barrington Atlas 66 E2"
+        "Barrington Atlas 66 E2",
+        "Herodotus 2.34.2",
+        "RE, Tauros 5"
       ],
-      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 648792 (Taurus (mountain range), precise precision) puts its point 11 km away.",
-      "checked": "2026-09-30",
+      "reasoning": "Our point is a representative centroid for the region or people; Pleiades 648792 (Taurus (mountain range), precise precision) puts its point 11 km away. Named Mountains of Cilicia since 2026-12-31, after Xenophon's 'the mountains' on the way into Cilicia (1.2.21-25) and Herodotus' mountainous Cilicia (2.34.2): Taurus is not in Herodotus, Thucydides or Xenophon as a mountain, and Pauly-Wissowa (RE, Tauros 5) finds it first in Theophrastus (Hist. pl. 8.2.9).",
+      "checked": "2026-12-31",
       "matched_name": "tauros"
     },
     "cilician_gates": {
@@ -296,7 +298,7 @@
         "Pleiades 648670",
         "Barrington Atlas 66 F2"
       ],
-      "reasoning": "Pleiades 648670 (Kilikiai Pylai, precise precision) is 0.3 km from our point, which was placed at Gulek Bogazi, Mersin Province, Turkiye from general knowledge. Pleiades titles the pass Kilikiai Pylai.",
+      "reasoning": "Pleiades 648670 (Kilikiai Pylai, precise precision) is 0.3 km from our point, which was placed at modern Gülek Boğazı, Mersin Province, Turkey from general knowledge. Pleiades titles the pass Kilikiai Pylai.",
       "checked": "2026-09-30",
       "matched_name": "extra"
     },
@@ -334,7 +336,7 @@
         "Pleiades 648789",
         "Barrington Atlas 66 F3"
       ],
-      "reasoning": "Pleiades 648789 (Tarsus/Antiochia ad Cydnum, precise precision) is 0.5 km from our point, which was placed at Tarsus, Mersin Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 648789 (Tarsus/Antiochia ad Cydnum, precise precision) is 0.5 km from our point, which was placed at Tarsus, modern Mersin Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "tarsos"
     },
@@ -410,7 +412,7 @@
         "Pleiades 658490",
         "Barrington Atlas 67 C3"
       ],
-      "reasoning": "Pleiades 658490 (Issus/Nikopolis, precise precision) is 4.1 km from our point, which was placed at near Dortyol / Kinet Hoyuk, Hatay Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 658490 (Issus/Nikopolis, precise precision) is 4.1 km from our point, which was placed near modern Dörtyol / Kinet Höyük, Hatay Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "issos"
     },
@@ -661,9 +663,13 @@
     "kings_ditch": {
       "method": "stage_count",
       "pleiades": null,
-      "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "references": [
+        "Grote 1880, pp. 40, 42",
+        "R. D. Barnett, JHS 83 (1963) 7-8, 17",
+        "Chesney 1850, II 216"
+      ],
+      "reasoning": "Placed on Xenophon's figures. The trench was met in the middle of the stage after the first twelve parasangs from Pylae (1.7.1, 1.7.14), so 13.5 parasangs from it; from there to the battlefield are the rest of that stage, a day without a figure and a morning of about four parasangs (1.7.20, 1.10.1), some nine more. Divided so along the Euphrates between our Pylae and our battlefield, the trench falls a few kilometres below Falluja, on the left bank, since the army had the river on its right and passed by the narrow gap beside it (1.7.15). Moved there on 2026-12-31, at the owner's word, from 33.0, 44.25 (and, earlier that day, 33.021, 44.287), which lay beyond the battlefield, so that the march had to turn back. Every researcher read puts the trench upstream of the battlefield: Grote by about twenty-two miles (p. 42), Barnett by about twenty-eight (Xenophon and the Wall of Media, JHS 83, 1963, p. 17), Chesney above the Isa canal near Falluja (II, p. 216). The place depends on Pylae, which is itself uncertain. No Pleiades place carries this name or its variants.",
+      "checked": "2026-12-31"
     },
     "cunaxa": {
       "method": "stage_count",
@@ -786,7 +792,7 @@
         "Grote 1880, pp. 68-69",
         "Rich 1836, vol. II, pp. 136-140"
       ],
-      "reasoning": "From Ainsworth's figures: a long march of eighteen to twenty miles from the villages brought the Greeks opposite Caenae, the mounds of Senn (pp. 118, 119; Caenae is Pleiades 894088). The point is where the HydroRIVERS Tigris stem of data/geo.json lies 19 miles (30.6 km) in a straight line below Senn, on the army's bank. Ainsworth also names the spot after Tel Kunus on Lynch's map and Tel Geloos on Rich's (p. 117), but Rich's own narrative (vol. II, pp. 136-140) has Tel Geloos by Qayyarah, above Assur and the Lesser Zab, so the names contradict his distances and only the distances are used. Grote (pp. 68-69) puts the villages on the Lesser Zab, 32 km up the river: an alternative. Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05) from 34.2 N, 44.0 E, reconstructed from the stage counts 88 km to the south; both readings were run, and this one brings both of Xenophon's figures for the stretch inside the band (5.8 and 6.5 km a parasang, Grote's 6.9 and 4.5). No Pleiades place carries the name. Low.",
+      "reasoning": "From Ainsworth's figures: a long march of eighteen to twenty miles from the villages brought the Greeks opposite Caenae, the mounds of al-Sinn (his Senn, pp. 118, 119; Caenae is Pleiades 894088). The point is where the HydroRIVERS Tigris stem of data/geo.json lies 19 miles (30.6 km) in a straight line below al-Sinn, on the army's bank. Ainsworth also names the spot after Tel Kunus on Lynch's map and Tel Geloos on Rich's (p. 117), but Rich's own narrative (vol. II, pp. 136-140) has Tel Geloos by Qayyarah, above Assur and the Lesser Zab, so the names contradict his distances and only the distances are used. Grote (pp. 68-69) puts the villages on the Lesser Zab, 32 km up the river: an alternative. Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05) from 34.2 N, 44.0 E, reconstructed from the stage counts 88 km to the south; both readings were run, and this one brings both of Xenophon's figures for the stretch inside the band (5.8 and 6.5 km a parasang, Grote's 6.9 and 4.5). No Pleiades place carries the name. Low.",
       "checked": "2026-11-05"
     },
     "caenae": {
@@ -807,7 +813,7 @@
         "Ainsworth 1844, p. 118",
         "Pleiades 897779 (unlocated)"
       ],
-      "reasoning": "Our point is the representative point of Pleiades 894088 (Shjara/[al-Sinn?], precise precision), the mounds of Senn on the Tigris' right bank opposite the mouth of the Lesser Zab: Rennell's Caenae (pp. 129-131, the Senn of the oriental geographers) and Ainsworth's (p. 118). Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05; F1b of docs/SOURCES_FOUND.md, P1 of docs/TRAVELLERS.md) from 34.5 N, 43.9 E, reconstructed from the stage counts, 92 km to the south. Low: two agreeing identifications, and Pleiades queries the name itself. Pleiades' point falls on the army's side of the drawn river, inside a meander; the text puts the city across it. Pleiades also has Xenophon's Kainai unlocated: 897779 Kainai/Kanai (Barrington Atlas 91, unlocated).",
+      "reasoning": "Our point is the representative point of Pleiades 894088 (Shjara/[al-Sinn?], precise precision), the mounds of al-Sinn on the Tigris' right bank opposite the mouth of the Lesser Zab: Rennell's Caenae (pp. 129-131, the Senn of the oriental geographers) and Ainsworth's (p. 118). Moved on the owner's answer to b1' of docs/CORRECTIONS.md (2026-11-05; F1b of docs/SOURCES_FOUND.md, P1 of docs/TRAVELLERS.md) from 34.5 N, 43.9 E, reconstructed from the stage counts, 92 km to the south. Low: two agreeing identifications, and Pleiades queries the name itself. Pleiades' point falls on the army's side of the drawn river, inside a meander; the text puts the city across it. Pleiades also has Xenophon's Kainai unlocated: 897779 Kainai/Kanai (Barrington Atlas 91, unlocated).",
       "checked": "2026-11-05",
       "matched_name": "extra"
     },
@@ -826,7 +832,7 @@
         "Pleiades 894183",
         "Barrington Atlas 91 E1"
       ],
-      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 143 km from our crossing point. Moved on the owner's answer to b1 of docs/CORRECTIONS.md (2026-10-21) from 35.25 N, 43.63 E, which stood on the Lesser Zab although the record named the Great Zab, to the Great Zab's confluence with the Tigris, where both readable reconstructions put the crossing: Rennell (pp. 126-127, near the conflux, about 42 geographical miles below Mosul) and Ainsworth (p. 119, the Great Zab, the ford perhaps forty miles up at Kelek, which no gazetteer has). The point is the confluence in HydroRIVERS v1.0, where the Tigris' discharge steps from 822 to 981 m3/s; where on the river the ford was is open. Knock-on, recorded on the leg: the four desert stages and twenty parasangs from the villages of Parysatis now run at about 10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south of where both authors put them (docs/CORRECTIONS.md, b1'); repaired on the owner's answer to b1' (2026-11-05), Caenae moved to Senn and the villages to Ainsworth's distance below it, the four stages now at 6.5 km a parasang. Ainsworth's ferry Kelek Yezidi, thirty miles up the Zab, is probably GeoNames 96833 Xebat (Aski Kalak), 43 km from our point; his ford, Kelek Gopar, ten miles beyond it, is in no gazetteer.",
+      "reasoning": "Pleiades 894183 (Zabas Megas (river), precise precision) is the river; its point is the river's representative point, 143 km from our crossing point. Moved on the owner's answer to b1 of docs/CORRECTIONS.md (2026-10-21) from 35.25 N, 43.63 E, which stood on the Lesser Zab although the record named the Great Zab, to the Great Zab's confluence with the Tigris, where both readable reconstructions put the crossing: Rennell (pp. 126-127, near the conflux, about 42 geographical miles below Mosul) and Ainsworth (p. 119, the Great Zab, the ford perhaps forty miles up at Kelek, which no gazetteer has). The point is the confluence in HydroRIVERS v1.0, where the Tigris' discharge steps from 822 to 981 m3/s; where on the river the ford was is open. Knock-on, recorded on the leg: the four desert stages and twenty parasangs from the villages of Parysatis now run at about 10.5 km a parasang, because the dataset's villages and Caenae stand about 90 km south of where both authors put them (docs/CORRECTIONS.md, b1'); repaired on the owner's answer to b1' (2026-11-05), Caenae moved to al-Sinn and the villages to Ainsworth's distance below it, the four stages now at 6.5 km a parasang. Ainsworth's ferry Kelek Yezidi, thirty miles up the Zab, is probably GeoNames 96833 Xebat (Aski Kalak), 43 km from our point; his ford, Kelek Gopar, ten miles beyond it, is in no gazetteer.",
       "checked": "2026-11-05",
       "matched_name": "zapatas"
     },
@@ -845,7 +851,7 @@
         "Pleiades 894019",
         "Barrington Atlas 91 E1"
       ],
-      "reasoning": "Pleiades 894019 (Nimrud, precise precision) is 0.4 km from our point, which was placed at Nimrud, Iraq from general knowledge.",
+      "reasoning": "Pleiades 894019 (Nimrud, precise precision) is 0.4 km from our point, which was placed at modern Nimrud, Iraq from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "larisa"
     },
@@ -864,7 +870,7 @@
         "Pleiades 874621",
         "Barrington Atlas 89 F4"
       ],
-      "reasoning": "Pleiades 874621 (Nineveh/Ninos, precise precision) is 0.6 km from our point, which was placed at Nineveh, Mosul, Iraq from general knowledge.",
+      "reasoning": "Pleiades 874621 (Nineveh/Ninos, precise precision) is 0.6 km from our point, which was placed at Nineveh, at modern Mosul, Iraq from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "nineveh"
     },
@@ -902,7 +908,7 @@
         "Pleiades 874545",
         "Barrington Atlas 89 D3"
       ],
-      "reasoning": "Pleiades 874545 (Kentrites/Tigris/Zirmas (river), precise precision) is the river; its point is the river's representative point, 53 km from our crossing point. Moved on the owner's answer to b3 of docs/CORRECTIONS.md (2026-10-21) from 37.55 N, 42.22 E, in the Carduchian mountains 40 km south of the Botan, to Paradeisopoulos' crossing (2013, p. 655, after Schachner and Saglamtimur 2008): 2 km north of Cattepe at the Botan's mouth, 31 km from Siirt, the large village of 4.4.1 five parasangs on. The point is read off HydroRIVERS at the confluence. Medium: the river is secure and the crossing argued in print; Ainsworth (p. 169) and Rennell (p. 201) would put the ford further upstream, east of Siirt, without a coordinate.",
+      "reasoning": "Pleiades 874545 (Kentrites/Tigris/Zirmas (river), precise precision) is the river; its point is the river's representative point, 53 km from our crossing point. Moved on the owner's answer to b3 of docs/CORRECTIONS.md (2026-10-21) from 37.55 N, 42.22 E, in the Carduchian mountains 40 km south of the Botan, to Paradeisopoulos' crossing (2013, p. 655, after Schachner and Sağlamtimur 2008): 2 km north of Çattepe at the Botan's mouth, 31 km from Siirt, the large village of 4.4.1 five parasangs on. The point is read off HydroRIVERS at the confluence. Medium: the river is secure and the crossing argued in print; Ainsworth (p. 169) and Rennell (p. 201) would put the ford further upstream, east of Siirt, without a coordinate.",
       "checked": "2026-10-21",
       "matched_name": "kentrites"
     },
@@ -967,14 +973,14 @@
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the stage (three stages through deep snow over a flat country beyond the Euphrates, 4.5.1) but does not name it; the name is ours, a heuristic one after Paradeisopoulos 2013, p. 659, who calls it the plain of Erzurum (the point lies 31 km from Erzurum; Ainsworth 1844, p. 177, puts the plain between Malazgirt and Hinis instead).",
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the stage (three stages through deep snow over a flat country beyond the Euphrates, 4.5.1) but does not name it; the name is ours. Paradeisopoulos 2013, p. 659, calls it the plain of Erzurum (the point lies 31 km from Erzurum; Ainsworth 1844, p. 177, puts the plain between Malazgirt and Hınıs instead). In the name, Armenia is Xenophon's own word: the headman of the villages, asked what country it is, answers Armenia (4.5.34). The district about Erzurum is Strabo's Karenitis (11.14.5; Pleiades 874542), a name not attested before him.",
       "checked": "2026-09-30"
     },
     "armenian_villages": {
       "method": "stage_count",
       "pleiades": null,
       "references": [],
-      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the villages (houses underground, entered by ladder, 4.5.19-26) but names none; the name is ours, a heuristic one after Paradeisopoulos 2013, p. 658, who puts them in the Karasu valley between Erzurum and Askale (the point lies 2 km from Erzurum; Rennell 1816, p. 217, and Ainsworth 1844, p. 177, put them about Hinis instead).",
+      "reasoning": "Reconstructed from Xenophon's stage counts and the line of march. No Pleiades place carries this name or its variants. Xenophon describes the villages (houses underground, entered by ladder, 4.5.19-26) but names none; the name is ours. Paradeisopoulos 2013, p. 658, puts them in the Karasu valley between Erzurum and Aşkale (the point lies 2 km from Erzurum; Rennell 1816, p. 217, and Ainsworth 1844, p. 177, put them about Hınıs instead). In the name, Armenia is Xenophon's own word: the headman of the villages, asked what country it is, answers Armenia (4.5.34). The district about Erzurum is Strabo's Karenitis (11.14.5; Pleiades 874542), a name not attested before him.",
       "checked": "2026-09-30"
     },
     "phasis_river_armenia": {
@@ -986,14 +992,15 @@
         "lat": 39.5,
         "lon": 41.5,
         "precision": "rough",
-        "distance_km": 50.8
+        "distance_km": 60.6
       },
       "references": [
         "Pleiades 874645",
-        "Barrington Atlas 89 D1"
+        "Barrington Atlas 89 D1",
+        "Chesney 1850, vol. II, pp. 229-230"
       ],
-      "reasoning": "Pleiades 874645 (Phasis (river), rough precision) is the river; its point is the river's representative point, 51 km from our crossing point, which is placed from the text.",
-      "checked": "2026-09-30",
+      "reasoning": "Pleiades 874645 (Phasis (river), rough precision) is the river; its point is the river's representative point, 61 km from our crossing point. Moved on 2026-12-31, at the owner's word, from 39.95 N, 41.6 E, a point from the stage counts 19 km from the Aras, so that the march never met the river it is said to reach (4.6.2). It stands at Chesney's crossing (1850, vol. II, pp. 229-230), where the Aras is generally fordable, at the junction of the Hasankale and Bingöl streams near Köprüköy; the coordinates are GeoNames' for Köprüköy (306525), 1.6 km from the drawn Aras. Rennell's bridge of Koban-kupri (1816, p. 232) is 9 km away; Paradeisopoulos (2013, p. 662) has the river met further west, near Pasinler. Rennell himself says that the crossing cannot be placed (p. 229), hence low.",
+      "checked": "2026-12-31",
       "matched_name": "phasis"
     },
     "phasiani": {
@@ -1179,7 +1186,7 @@
         "Pleiades 857359",
         "Barrington Atlas 87 E4"
       ],
-      "reasoning": "Pleiades 857359 (Trapezus, precise precision) is 0.6 km from our point, which was placed at Trabzon, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 857359 (Trapezus, precise precision) is 0.6 km from our point, which was placed at modern Trabzon, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "trapezous"
     },
@@ -1218,7 +1225,7 @@
         "Barrington Atlas 87 D4",
         "Arrian, Periplus 16.3-4"
       ],
-      "reasoning": "Pleiades 857185 (Kerasous/Pharnakeia, precise precision) is 1.0 km from our point, which was placed at Giresun, Turkiye from general knowledge. Arrian (Periplus 16.3-4) identifies Xenophon's Cerasus with Pharnacia (Giresun), 330 stadia from Cotyora and 745 from Trapezus.",
+      "reasoning": "Pleiades 857185 (Kerasous/Pharnakeia, precise precision) is 1.0 km from our point, which was placed at modern Giresun, Turkey from general knowledge. Arrian (Periplus 16.3-4) identifies Xenophon's Cerasus with Pharnacia (Giresun), 330 stadia from Cotyora and 745 from Trapezus.",
       "checked": "2026-11-05",
       "matched_name": "cerasus"
     },
@@ -1256,7 +1263,7 @@
         "Pleiades 857356",
         "Barrington Atlas 87 C4"
       ],
-      "reasoning": "Our point is the representative point of Pleiades 857356 (Tibareni, precise precision). The label was moved on the owner's answer to b2b of docs/CORRECTIONS.md (2026-10-21) from 41.15 N, 37.2 E, near Unye 57 km west of Cotyora, to Pleiades' own point (Barrington Directory: Sidene, Yasun Burnu, Ordu), 28 km west of Cotyora, which the text puts in their territory (5.5.2), as do Ainsworth (p. 184) and Rennell (p. 257). The label is not an endpoint, so the line does not move.",
+      "reasoning": "Our point is the representative point of Pleiades 857356 (Tibareni, precise precision). The label was moved on the owner's answer to b2b of docs/CORRECTIONS.md (2026-10-21) from 41.15 N, 37.2 E, near Ünye 57 km west of Cotyora, to Pleiades' own point (Barrington Directory: Sidene, Yasun Burnu, Ordu), 28 km west of Cotyora, which the text puts in their territory (5.5.2), as do Ainsworth (p. 184) and Rennell (p. 257). The label is not an endpoint, so the line does not move.",
       "checked": "2026-10-21",
       "matched_name": "tibareni"
     },
@@ -1275,7 +1282,7 @@
         "Pleiades 857200",
         "Barrington Atlas 87 C4"
       ],
-      "reasoning": "Pleiades 857200 (Kotyora, precise precision) is 1.7 km from our point, which was placed at Ordu, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 857200 (Kotyora, precise precision) is 1.7 km from our point, which was placed at modern Ordu, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "kotyora"
     },
@@ -1294,7 +1301,7 @@
         "Pleiades 857321",
         "Barrington Atlas 87 A2"
       ],
-      "reasoning": "Pleiades 857321 (Sinope, precise precision) is 0.9 km from our point, which was placed at Sinop, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 857321 (Sinope, precise precision) is 0.9 km from our point, which was placed at modern Sinop, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "sinope"
     },
@@ -1313,7 +1320,7 @@
         "Pleiades 844865",
         "Barrington Atlas 86 F1"
       ],
-      "reasoning": "Pleiades 844865 (Armene, precise precision) is 4.5 km from our point, which was placed at Akliman, near Sinop, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 844865 (Armene, precise precision) is 4.5 km from our point, which was placed at modern Akliman, near Sinop, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "armene"
     },
@@ -1332,7 +1339,7 @@
         "Pleiades 844944",
         "Barrington Atlas 86 B2"
       ],
-      "reasoning": "Pleiades 844944 (Heraclea, precise precision) is 0.3 km from our point, which was placed at Karadeniz Eregli, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 844944 (Heraclea, precise precision) is 0.3 km from our point, which was placed at modern Karadeniz Ereğli, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "heraclea"
     },
@@ -1351,7 +1358,7 @@
         "Pleiades 844849",
         "Barrington Atlas 86 B2"
       ],
-      "reasoning": "Pleiades 844849 (Acherousias Pr., precise precision) is 3.1 km from our point, which was placed at cape near Karadeniz Eregli, Turkiye from general knowledge. Pleiades titles the headland Acherousias Pr.",
+      "reasoning": "Pleiades 844849 (Acherousias Pr., precise precision) is 3.1 km from our point, which was placed at cape near modern Karadeniz Ereğli, Turkey from general knowledge. Pleiades titles the headland Acherousias Pr.",
       "checked": "2026-09-30",
       "matched_name": "extra"
     },
@@ -1389,7 +1396,7 @@
         "Pleiades 511285",
         "Barrington Atlas 52 G2"
       ],
-      "reasoning": "Pleiades 511285 (Kalpe, precise precision) is 3.3 km from our point, which was placed at Kerpe, Kocaeli Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 511285 (Kalpe, precise precision) is 3.3 km from our point, which was placed at modern Kerpe, Kocaeli Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "kalpe"
     },
@@ -1408,7 +1415,7 @@
         "Pleiades 520995",
         "Barrington Atlas 53 B2"
       ],
-      "reasoning": "Pleiades 520995 (Chrysopolis, precise precision) is 0.6 km from our point, which was placed at Uskudar, Istanbul, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 520995 (Chrysopolis, precise precision) is 0.6 km from our point, which was placed at modern Üsküdar, Istanbul, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "chrysopolis"
     },
@@ -1427,7 +1434,7 @@
         "Pleiades 520985",
         "Barrington Atlas 53 A2"
       ],
-      "reasoning": "Pleiades 520985 (Byzantium, precise precision) is 0.8 km from our point, which was placed at Istanbul, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 520985 (Byzantium, precise precision) is 0.8 km from our point, which was placed at modern Istanbul, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "byzantion"
     },
@@ -1453,7 +1460,7 @@
         "Pleiades 511357",
         "Barrington Atlas 52 B3"
       ],
-      "reasoning": "Pleiades 511357 (Perinthus/Heraclea, precise precision) is 0.3 km from our point, which was placed at Marmara Ereglisi, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 511357 (Perinthus/Heraclea, precise precision) is 0.3 km from our point, which was placed at modern Marmara Ereğlisi, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "perinthus"
     },
@@ -1472,7 +1479,7 @@
         "Pleiades 511414",
         "Barrington Atlas 52 C2"
       ],
-      "reasoning": "Pleiades 511414 (Sely(m)bria/Eudoxiopolis, precise precision) is 0.6 km from our point, which was placed at Silivri, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 511414 (Sely(m)bria/Eudoxiopolis, precise precision) is 0.6 km from our point, which was placed at modern Silivri, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "selymbria"
     },
@@ -1526,7 +1533,7 @@
         "Pleiades 511404",
         "Barrington Atlas 52 C1"
       ],
-      "reasoning": "Pleiades 511404 (Salmydessos (settlement), precise precision) is 0.4 km from our point, which was placed at Kiyikoy, Kirklareli Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 511404 (Salmydessos (settlement), precise precision) is 0.4 km from our point, which was placed at modern Kıyıköy, Kırklareli Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "salmydessos"
     },
@@ -1545,7 +1552,7 @@
         "Pleiades 501570",
         "Barrington Atlas 51 H4"
       ],
-      "reasoning": "Pleiades 501570 (Pityoussa/Lampsacus, precise precision) is 1.1 km from our point, which was placed at Lapseki, Canakkale Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 501570 (Pityoussa/Lampsacus, precise precision) is 1.1 km from our point, which was placed at modern Lapseki, Çanakkale Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "lampsacus"
     },
@@ -1602,7 +1609,7 @@
         "Pleiades 550592",
         "Barrington Atlas 56 D2"
       ],
-      "reasoning": "Pleiades 550592 (Ida (mountain), precise precision) is 7.0 km from our point, which was placed at Kaz Dagi, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 550592 (Ida (mountain), precise precision) is 7.0 km from our point, which was placed at modern Kaz Dağı, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "ida"
     },
@@ -1640,7 +1647,7 @@
         "Pleiades 550919",
         "Barrington Atlas 56 E2"
       ],
-      "reasoning": "Pleiades 550919 (Thebe, precise precision) is 8.0 km from our point, which was placed at Edremit plain, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 550919 (Thebe, precise precision) is 8.0 km from our point, which was placed at modern Edremit plain, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "thebe"
     },
@@ -1659,7 +1666,7 @@
         "Pleiades 550403",
         "Barrington Atlas 56 D2"
       ],
-      "reasoning": "Pleiades 550403 (Adramyttium, precise precision) is 12.8 km from our point, which was placed at Edremit, Balikesir Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 550403 (Adramyttium, precise precision) is 12.8 km from our point, which was placed at modern Edremit, Balıkesir Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "adramyttion"
     },
@@ -1686,7 +1693,7 @@
       "method": "modern_site",
       "pleiades": null,
       "references": [],
-      "reasoning": "Placed at the modern site, Bakircay valley, Turkiye, from general knowledge. The only Pleiades namesake is the river, Caicus (river) (550491) 2 km away, which is not the place named after it.",
+      "reasoning": "Placed at the modern site, modern Bakırçay valley, Turkey, from general knowledge. The only Pleiades namesake is the river, Caicus (river) (550491) 2 km away, which is not the place named after it.",
       "checked": "2026-09-30"
     },
     "pergamum": {
@@ -1704,7 +1711,7 @@
         "Pleiades 550812",
         "Barrington Atlas 56 E3"
       ],
-      "reasoning": "Pleiades 550812 (Pergamum, precise precision) is 0.0 km from our point, which was placed at Bergama, Izmir Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 550812 (Pergamum, precise precision) is 0.0 km from our point, which was placed at modern Bergama, Izmir Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "pergamon"
     },
@@ -1776,7 +1783,7 @@
       "method": "unsourced",
       "pleiades": null,
       "references": [],
-      "reasoning": "Placed from general knowledge as uncertain, Mysia, Turkiye; nothing citable behind the point. No Pleiades place carries this name or its variants.",
+      "reasoning": "Placed from general knowledge as uncertain, Mysia, modern Turkey; nothing citable behind the point. No Pleiades place carries this name or its variants.",
       "checked": "2026-09-30"
     },
     "persia": {
@@ -1870,7 +1877,7 @@
         "Pleiades 599799",
         "Barrington Atlas 61 E2"
       ],
-      "reasoning": "Pleiades 599799 (Miletus, precise precision) is 0.1 km from our point, which was placed at Balat, Aydin Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 599799 (Miletus, precise precision) is 0.1 km from our point, which was placed at modern Balat, Aydın Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "miletos"
     },
@@ -1927,7 +1934,7 @@
         "Pleiades 570685",
         "Barrington Atlas 58 C3"
       ],
-      "reasoning": "Pleiades 570685 (Sparta, precise precision) is 0.8 km from our point, which was placed at Sparti, Greece from general knowledge.",
+      "reasoning": "Pleiades 570685 (Sparta, precise precision) is 0.8 km from our point, which was placed at modern Sparti, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "sparta"
     },
@@ -2021,7 +2028,7 @@
         "Pleiades 570696",
         "Barrington Atlas 58 C2"
       ],
-      "reasoning": "Pleiades 570696 (Stymphalos, precise precision) is 1.0 km from our point, which was placed at Stymfalia, Corinthia, Greece from general knowledge.",
+      "reasoning": "Pleiades 570696 (Stymphalos, precise precision) is 1.0 km from our point, which was placed at modern Stymfalia, Corinthia, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "stymphalos"
     },
@@ -2206,7 +2213,7 @@
         "Pleiades 462503",
         "Barrington Atlas 47 G4"
       ],
-      "reasoning": "Pleiades 462503 (Syracusae/Syrakousai, rough precision) is 0.7 km from our point, which was placed at Siracusa, Sicily, Italy from general knowledge.",
+      "reasoning": "Pleiades 462503 (Syracusae/Syrakousai, rough precision) is 0.7 km from our point, which was placed at modern Siracusa, Sicily, Italy from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "syracuse"
     },
@@ -2225,7 +2232,7 @@
         "Pleiades 530794",
         "Barrington Atlas 54 C3"
       ],
-      "reasoning": "Pleiades 530794 (Ambracia, precise precision) is 0.6 km from our point, which was placed at Arta, Greece from general knowledge.",
+      "reasoning": "Pleiades 530794 (Ambracia, precise precision) is 0.6 km from our point, which was placed at modern Arta, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "ambracia"
     },
@@ -2244,7 +2251,7 @@
         "Pleiades 912936",
         "Barrington Atlas 93 E1"
       ],
-      "reasoning": "Pleiades 912936 (Susa/Seleucia ad Eulaeum, precise precision) is 0.6 km from our point, which was placed at Shush, Iran from general knowledge.",
+      "reasoning": "Pleiades 912936 (Susa/Seleucia ad Eulaeum, precise precision) is 0.6 km from our point, which was placed at modern Shush, Iran from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "susa"
     },
@@ -2263,7 +2270,7 @@
         "Pleiades 903021",
         "Barrington Atlas 92 D2"
       ],
-      "reasoning": "Pleiades 903021 (Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan, precise precision) is 1.1 km from our point, which was placed at Hamadan, Iran from general knowledge.",
+      "reasoning": "Pleiades 903021 (Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan, precise precision) is 1.1 km from our point, which was placed at modern Hamadan, Iran from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "ecbatana"
     },
@@ -2282,7 +2289,7 @@
         "Pleiades 893951",
         "Barrington Atlas 91 F5"
       ],
-      "reasoning": "Pleiades 893951 (Babylon, precise precision) is 0.3 km from our point, which was placed at Babil, Iraq from general knowledge.",
+      "reasoning": "Pleiades 893951 (Babylon, precise precision) is 0.3 km from our point, which was placed at modern Babil, Iraq from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "babylon"
     },
@@ -2301,7 +2308,7 @@
         "Pleiades 501347",
         "Barrington Atlas 51 B3"
       ],
-      "reasoning": "Pleiades 501347 (Amphipolis, precise precision) is 0.4 km from our point, which was placed at Amfipoli, Greece from general knowledge.",
+      "reasoning": "Pleiades 501347 (Amphipolis, precise precision) is 0.4 km from our point, which was placed at modern Amfipoli, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "amphipolis"
     },
@@ -2395,7 +2402,7 @@
         "Pleiades 541138",
         "Barrington Atlas 55 E4"
       ],
-      "reasoning": "Pleiades 541138 (Thebai/Thebae, precise precision) is 0.1 km from our point, which was placed at Thiva, Greece from general knowledge.",
+      "reasoning": "Pleiades 541138 (Thebai/Thebae, precise precision) is 0.1 km from our point, which was placed at modern Thiva, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "thebes"
     },
@@ -2414,7 +2421,7 @@
         "Pleiades 462279",
         "Barrington Atlas 47 G4"
       ],
-      "reasoning": "Pleiades 462279 (Leontini, precise precision) is 0.9 km from our point, which was placed at Lentini, Sicily, Italy from general knowledge.",
+      "reasoning": "Pleiades 462279 (Leontini, precise precision) is 0.9 km from our point, which was placed at modern Lentini, Sicily, Italy from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "leontini"
     },
@@ -2433,7 +2440,7 @@
         "Pleiades 540905",
         "Barrington Atlas 55 C1"
       ],
-      "reasoning": "Pleiades 540905 (Larissa, precise precision) is 0.5 km from our point, which was placed at Larissa, Greece from general knowledge.",
+      "reasoning": "Pleiades 540905 (Larissa, precise precision) is 0.5 km from our point, which was placed at modern Larissa, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "larissa"
     },
@@ -2490,7 +2497,7 @@
         "Pleiades 491678",
         "Barrington Atlas 50 D4"
       ],
-      "reasoning": "Pleiades 491678 (Olynthos, precise precision) is 1.0 km from our point, which was placed at Olynthos, Chalkidiki, Greece from general knowledge.",
+      "reasoning": "Pleiades 491678 (Olynthos, precise precision) is 1.0 km from our point, which was placed at modern Olynthos, Chalkidiki, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "olynthos"
     },
@@ -2547,7 +2554,7 @@
         "Pleiades 570220",
         "Barrington Atlas 58 A2"
       ],
-      "reasoning": "Pleiades 570220 (Elis (city), precise precision) is 0.3 km from our point, which was placed at Ilida, Greece from general knowledge.",
+      "reasoning": "Pleiades 570220 (Elis (city), precise precision) is 0.3 km from our point, which was placed at modern Ilida, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "elis"
     },
@@ -2585,7 +2592,7 @@
         "Pleiades 580101",
         "Barrington Atlas 59 A3"
       ],
-      "reasoning": "Pleiades 580101 (Salamis (island), precise precision) is 2.7 km from our point, which was placed at Salamina, Greece from general knowledge.",
+      "reasoning": "Pleiades 580101 (Salamis (island), precise precision) is 2.7 km from our point, which was placed at modern Salamina, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "salamis"
     },
@@ -2642,7 +2649,7 @@
         "Pleiades 570668",
         "Barrington Atlas 58 D2"
       ],
-      "reasoning": "Pleiades 570668 (Sicyon/Demetrias, precise precision) is 0.4 km from our point, which was placed at Sikyona, Greece from general knowledge.",
+      "reasoning": "Pleiades 570668 (Sicyon/Demetrias, precise precision) is 0.4 km from our point, which was placed at modern Sikyona, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "sicyon"
     },
@@ -2756,7 +2763,7 @@
         "Pleiades 599612",
         "Barrington Atlas 61 E2"
       ],
-      "reasoning": "Pleiades 599612 (Ephesus/Arsinoe(ia), precise precision) is 0.1 km from our point, which was placed at Selcuk, Izmir Province, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 599612 (Ephesus/Arsinoe(ia), precise precision) is 0.1 km from our point, which was placed at modern Selçuk, Izmir Province, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "ephesos"
     },
@@ -2832,7 +2839,7 @@
         "Pleiades 501393",
         "Barrington Atlas 51 G4"
       ],
-      "reasoning": "Pleiades 501393 (Dardanos, precise precision) is 3.6 km from our point, which was placed at near Canakkale, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 501393 (Dardanos, precise precision) is 3.6 km from our point, which was placed near modern Çanakkale, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "dardanos"
     },
@@ -2908,7 +2915,7 @@
         "Pleiades 570459",
         "Barrington Atlas 58 C2"
       ],
-      "reasoning": "Pleiades 570459 (Mantineia/Antigoneia, precise precision) is 0.1 km from our point, which was placed at Mantineia, Arcadia, Greece from general knowledge.",
+      "reasoning": "Pleiades 570459 (Mantineia/Antigoneia, precise precision) is 0.1 km from our point, which was placed at modern Mantineia, Arcadia, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "mantineia"
     },
@@ -2927,7 +2934,7 @@
         "Pleiades 570535",
         "Barrington Atlas 58 C2"
       ],
-      "reasoning": "Pleiades 570535 (Orchomenos (Arcadia), precise precision) is 1.4 km from our point, which was placed at Orchomenos, Arcadia, Greece from general knowledge.",
+      "reasoning": "Pleiades 570535 (Orchomenos (Arcadia), precise precision) is 1.4 km from our point, which was placed at modern Orchomenos, Arcadia, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "orchomenos"
     },
@@ -2946,7 +2953,7 @@
         "Pleiades 520988",
         "Barrington Atlas 53 B3"
       ],
-      "reasoning": "Pleiades 520988 (Chalcedon, precise precision) is 0.5 km from our point, which was placed at Kadikoy, Istanbul, Turkiye from general knowledge.",
+      "reasoning": "Pleiades 520988 (Chalcedon, precise precision) is 0.5 km from our point, which was placed at modern Kadıköy, Istanbul, Turkey from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "chalcedon"
     },
@@ -3036,7 +3043,7 @@
         "Pleiades 570602",
         "Barrington Atlas 58 D2"
       ],
-      "reasoning": "Pleiades 570602 (Phleious, precise precision) is 0.7 km from our point, which was placed at near Nemea, Corinthia, Greece from general knowledge. Pleiades titles the city Phleious.",
+      "reasoning": "Pleiades 570602 (Phleious, precise precision) is 0.7 km from our point, which was placed near Nemea, Corinthia, Greece from general knowledge. Pleiades titles the city Phleious.",
       "checked": "2026-09-30",
       "matched_name": "extra"
     },
@@ -3112,7 +3119,7 @@
         "Pleiades 541063",
         "Barrington Atlas 55 E4"
       ],
-      "reasoning": "Pleiades 541063 (Plataea, precise precision) is 0.3 km from our point, which was placed at Plataies, Boeotia, Greece from general knowledge.",
+      "reasoning": "Pleiades 541063 (Plataea, precise precision) is 0.3 km from our point, which was placed at modern Plataies, Boeotia, Greece from general knowledge.",
       "checked": "2026-09-30",
       "matched_name": "plataea"
     },
@@ -3150,7 +3157,7 @@
         "Pleiades 550624",
         "Barrington Atlas 56 E3"
       ],
-      "reasoning": "Pleiades 550624 (Karkasos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C2 of docs/MISSING_PLACES.md. The point is the Barrington label's, on the Ilyas Cayi; the crossing the text describes cannot be placed, hence low. If this stream is the Carcasus, a retreat from the tower to Pergamum that crosses it puts the tower east or north-east of it, not south-east across the Caicus where the dataset has the tower (not moved).",
+      "reasoning": "Pleiades 550624 (Karkasos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C2 of docs/MISSING_PLACES.md. The point is the Barrington label's, on the İlyas Çayı; the crossing the text describes cannot be placed, hence low. If this stream is the Carcasus, a retreat from the tower to Pergamum that crosses it puts the tower east or north-east of it, not south-east across the Caicus where the dataset has the tower (not moved).",
       "checked": "2026-10-21",
       "matched_name": "extra"
     },
@@ -3245,7 +3252,7 @@
         "Pleiades 599987",
         "Barrington Atlas 61 F2"
       ],
-      "reasoning": "Our point is the representative point of Pleiades 599987 (Tralles/Dia/Seleuceia ad Maeandrum/Kaisareia, precise precision). Added on the owner's answer to C8 of docs/MISSING_PLACES.md; 614866 Tralleis (in Lydia) has no coordinates and its own note keeps it apart from the city at Aydin.",
+      "reasoning": "Our point is the representative point of Pleiades 599987 (Tralles/Dia/Seleuceia ad Maeandrum/Kaisareia, precise precision). Added on the owner's answer to C8 of docs/MISSING_PLACES.md; 614866 Tralleis (in Lydia) has no coordinates and its own note keeps it apart from the city at Aydın.",
       "checked": "2026-10-21",
       "matched_name": "extra"
     },
@@ -3410,14 +3417,15 @@
         "lat": 40.58387,
         "lon": 36.55682,
         "precision": "precise",
-        "distance_km": 0.0
+        "distance_km": 87.7
       },
       "references": [
         "Pleiades 857171",
-        "Barrington Atlas 87 A4"
+        "Barrington Atlas 87 A4",
+        "Arrian, Periplus of the Euxine 15 (data/raw/perseus_arrian_periplus_grc2.xml.gz)"
       ],
-      "reasoning": "Pleiades 857171 (Iris (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Pleiades' point is the centre of a box over the whole course, 112 km from the voyage that passed the mouth; it is the only coordinate the allowed methods give.",
-      "checked": "2026-10-21",
+      "reasoning": "Pleiades 857171 (Iris (river), precise precision) is the river; its point is the river's representative point, 88 km from ours. Added on the owner's answer to C19 of docs/MISSING_PLACES.md. Moved on 2026-12-31, at the owner's word, from Pleiades' point, the centre of a box over the whole course and not on the river, to the river's mouth where the HydroRIVERS line meets the drawn coast: the mouth is what the fleet passed (6.2.1). Arrian's 160 stadia from Amisus to the Iris (Periplus 15), about 30 km, agree with the 28 km from Samsun to this point. The delta has probably grown since 400 BC, so the ancient mouth may have lain further inland.",
+      "checked": "2026-12-31",
       "matched_name": "extra"
     },
     "halys_river": {
@@ -3429,14 +3437,14 @@
         "lat": 39.92473,
         "lon": 35.16857,
         "precision": "precise",
-        "distance_km": 0.0
+        "distance_km": 210.0
       },
       "references": [
         "Pleiades 857148",
         "Barrington Atlas 87 A3"
       ],
-      "reasoning": "Pleiades 857148 (Halys (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Pleiades' point is the centre of a box over the whole course, 220 km from the voyage that passed the mouth; it is the only coordinate the allowed methods give.",
-      "checked": "2026-10-21",
+      "reasoning": "Pleiades 857148 (Halys (river), precise precision) is the river; its point is the river's representative point, 210 km from ours. Added on the owner's answer to C20 of docs/MISSING_PLACES.md. Moved on 2026-12-31, at the owner's word, from Pleiades' point, the centre of a box over the whole course and not on the river, to the river's mouth where the HydroRIVERS line meets the drawn coast: the mouth is what the fleet passed (6.2.1). The delta has probably grown since 400 BC, so the ancient mouth may have lain further inland.",
+      "checked": "2026-12-31",
       "matched_name": "extra"
     },
     "parthenius_river": {
@@ -3473,7 +3481,7 @@
         "Pleiades 845006",
         "Barrington Atlas 86 B2"
       ],
-      "reasoning": "Pleiades 845006 (Lykos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C22 of docs/MISSING_PLACES.md; the record's river empties into the Black Sea near Heraclea, and ten other Lykos records are other rivers.",
+      "reasoning": "Pleiades 845006 (Lykos (river), precise precision) is the river, and our point is its representative point, not a crossing. Added on the owner's answer to C22 of docs/MISSING_PLACES.md; the record's river empties into the Euxine (Black Sea) near Heraclea, and ten other Lykos records are other rivers.",
       "checked": "2026-10-21",
       "matched_name": "extra"
     },

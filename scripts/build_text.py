@@ -296,9 +296,8 @@ def build(ctx):
     links = ""
     if cross:
         links = (f'<div class="links"><a href="{common.OUTPUTS["map"]}">The interactive map</a>'
-                 f'<a href="{common.OUTPUTS["svg"]}">The map as an SVG</a>'
                  f'<a href="{common.OUTPUTS["provenance"]}">Where the coordinates come from</a>'
-                 f'<a href="{common.OUTPUTS["index"]}">About this set</a></div>')
+                 f'<a href="{common.OUTPUTS["about"]}">About</a></div>')
     head = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

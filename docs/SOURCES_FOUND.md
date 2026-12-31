@@ -283,7 +283,7 @@ the `bank` constraint of legs 35 and 36 is kept, not dropped.
   ```json
   {"id": "chalybes_pontic", "name": "Country of the Chalybes (Pontic)",
    "feature_type": "people/territory",
-   "modern": "the coast west of Ordu, Turkiye (Barrington: between Terme Çay and Bolaman)",
+   "modern": "the coast west of Ordu, Turkey (Barrington: between Terme Çay and Bolaman)",
    "lat": 40.9931, "lon": 37.0721, "coord_confidence": "region", "route_sequence": null,
    "mentions": [{"kind": "route", "book": 5,
      "detail": "A second Chalybes, few and subject to the Mossynoeci, living by ironworking.",

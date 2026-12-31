@@ -158,7 +158,7 @@ def ancient_water(ctx, bbox):
     the coast the build draws there (the reconstruction joined to the modern coast),
     classified by where the modern sea is. Returns (water polygons, report)."""
     water, report = [], []
-    for layer, spec in ctx.paleo["layers"].items():
+    for layer, spec in ((l, s) for p in ctx.paleos for l, s in p["layers"].items()):
         if common.PALEO_LAYERS.get(layer) != "coasts":
             continue
         bx = common._box_intersection(spec["replace_box"], bbox)
@@ -188,7 +188,7 @@ def ancient_water(ctx, bbox):
 
 
 def build_mask(ctx, bbox, width, height):
-    """1 = land. Natural Earth land, with the ancient water of the Gulf head cut out
+    """1 = land. Natural Earth land, with the ancient water of each reconstructed coast cut out
     and the lakes the basemap draws (the fine level where it exists) cut out."""
     land_polys = []
     clip = box(*bbox)

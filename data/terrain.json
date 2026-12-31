@@ -2,7 +2,7 @@
   "meta": {
     "title": "The relief under the map and the water mask it was cut with",
     "made_by": "scripts/fetch_terrain.py",
-    "made": "2026-10-01",
+    "made": "2026-12-31",
     "bbox": [
       19.0,
       29.0,
@@ -51,10 +51,10 @@
         "15": {
           "width": 7200,
           "height": 4080,
-          "webp_bytes": 2014340,
-          "jpeg_bytes": 2842390,
-          "webp_base64": 2685788,
-          "jpeg_base64": 3789856,
+          "webp_bytes": 2014570,
+          "jpeg_bytes": 2842286,
+          "webp_base64": 2686096,
+          "jpeg_base64": 3789716,
           "fits_budget": true
         }
       }
@@ -67,8 +67,8 @@
       "quality": 80,
       "width": 7200,
       "height": 4080,
-      "bytes": 2014340,
-      "base64_bytes": 2685788,
+      "bytes": 2014570,
+      "base64_bytes": 2686096,
       "arcsec": 15
     },
     "svg": {
@@ -77,13 +77,13 @@
       "quality": 78,
       "width": 7200,
       "height": 4080,
-      "bytes": 2842390,
-      "base64_bytes": 3789856,
+      "bytes": 2842286,
+      "base64_bytes": 3789716,
       "arcsec": 15
     },
     "flat": 128,
-    "land_cells": 20169307,
-    "water_cells": 9206693
+    "land_cells": 20156235,
+    "water_cells": 9219765
   },
   "mask": {
     "file": "terrain_mask.png",
@@ -92,11 +92,11 @@
     "arcsec": 15.0,
     "bits": 1,
     "encoding": "PNG, 1-bit greyscale, filter type 0 on every row, 1 = land",
-    "land_cells": 20169307,
-    "water_cells": 9206693,
-    "bytes": 67490,
+    "land_cells": 20156235,
+    "water_cells": 9219765,
+    "bytes": 69214,
     "land_polygons": 145,
-    "lakes": 18,
+    "lakes": 33,
     "ancient_water": [
       {
         "layer": "coast",
@@ -132,6 +132,86 @@
             "centroid": [
               48.979,
               30.477
+            ],
+            "water": true
+          }
+        ],
+        "rule": "the face holding most of the modern sea is water, as is any face more than half modern sea; the rest is land"
+      },
+      {
+        "layer": "coast",
+        "replace_box": [
+          27.13,
+          37.43,
+          27.57,
+          37.78
+        ],
+        "coast_lines": 6,
+        "faces": [
+          {
+            "area_deg2": 0.0814,
+            "modern_sea_share": 0.001,
+            "centroid": [
+              27.392,
+              37.607
+            ],
+            "water": false
+          },
+          {
+            "area_deg2": 0.0089,
+            "modern_sea_share": 0.973,
+            "centroid": [
+              27.187,
+              37.744
+            ],
+            "water": true
+          },
+          {
+            "area_deg2": 0.0637,
+            "modern_sea_share": 0.203,
+            "centroid": [
+              27.319,
+              37.582
+            ],
+            "water": true
+          },
+          {
+            "area_deg2": 0.0001,
+            "modern_sea_share": 0.0,
+            "centroid": [
+              27.42,
+              37.636
+            ],
+            "water": false
+          }
+        ],
+        "rule": "the face holding most of the modern sea is water, as is any face more than half modern sea; the rest is land"
+      },
+      {
+        "layer": "coast",
+        "replace_box": [
+          27.2,
+          37.92,
+          27.4,
+          38.02
+        ],
+        "coast_lines": 3,
+        "faces": [
+          {
+            "area_deg2": 0.0101,
+            "modern_sea_share": 0.004,
+            "centroid": [
+              27.32,
+              37.976
+            ],
+            "water": false
+          },
+          {
+            "area_deg2": 0.0099,
+            "modern_sea_share": 0.392,
+            "centroid": [
+              27.28,
+              37.964
             ],
             "water": true
           }

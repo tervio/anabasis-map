@@ -72,11 +72,29 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     with hyphens in a wide column, ragged below about 600 px. The interactive map ends at its
     basemap's edge, Egypt's label is in the Delta, and marker clicks work again. Checked in
     Chromium, Firefox and WebKit at iPad to ultra-wide sizes. The site is not meant for phones.
+  - **The map is the landing page (2026-12-31, the owner's request):** `anabasis_map.html` is
+    now `index.html` and the former index is `about.html`; entries below keep the old names.
+    A fallback message on the map page for a slow load or no script, a line for phones, a
+    description for search. `meta.counts` of `data/provenance.json` recounted by the build
+    (176 matches; it said 174).
+  - **Names (2026-12-31, the owner's request):** ancient or modern, never of Dakyns' day outside
+    a quoted source; the rule in `docs/DECISIONS.md`, "Ancient names, modern names". The line
+    was inferred again for the wording, with the recorded package versions: every path is the
+    same to the last vertex, and 16 distances from researchers' points to two stages moved
+    earlier in Phrygia are brought up to date.
+  - **Rivers (2026-12-31, the owner's request):** all 26 checked; the Halys and the Iris moved to
+    their mouths, the Armenian Phasis to Chesney's ford on the Aras, legs 44 and 45 inferred
+    again (no other leg changed); a named river is drawn once (`docs/DECISIONS.md`, "Three
+    rivers moved, and each river drawn once").
   - **Markers and labels (2026-12-31, the owner's requests):** title 401–399 BC; places off
     the march in terracotta; markers and labels grow slowly with the zoom; labels placed
     where there is room (`docs/DECISIONS.md`, "A label goes where there is room"). All type
     about 30% larger, with the layouts refitted ("All type about 30% larger").
     Labels at every zoom where there is room, with a hover that says there is a record to open.
+  - **Lakes (2026-12-31, the owner's request):** 17 lakes the basemap lacked, Copais among them, the
+    Dead Sea whole, and names on 29; the Mediterranean is "The Sea (Mediterranean)"
+    (`docs/DECISIONS.md`, "Lakes: names, and those the map lacked"). Open: no source dates the
+    shores of the Armenian and Anatolian lakes to 400 BC.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into
@@ -911,7 +929,7 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     Neon, whose lower-case "neon" had been the Aeschylus line in the body).
   - **Episode locations** (`docs/EPISODE_LOCATIONS.md`): E1 yes, with heuristic names
     for the stages the text describes but does not name ("Snowy plain near Erzurum",
-    "Underground villages near Erzurum", after Paradeisopoulos); E2–E6 as recommended;
+    "Underground villages near Erzurum", after Paradeisopoulos; since 2026-12-31 "in Armenia"); E2–E6 as recommended;
     all 44 approvals taken. 106 episodes drawn (101 before). New `at` form
     `{"branch": id, "fraction": f}` (I.13 on Menon's branch at the Taurus crest, 0.69);
     VI.9 re-measured on the redrawn leg 55 (0.91); VI.5 on leg 51, its citation kept.
@@ -1031,6 +1049,10 @@ and the owner has asked that none be started for now (2026-11-05).
 
 ## To do (not blockers)
 
+- **Get the studies listed in `docs/SOURCES_WANTED.md`** (2026-12-31): six behind a paywall, five books,
+  and five free ones still to be read, which come first.
+- **A static SVG of the map**, a possible follow-up (the owner, 2026-12-31): set aside, neither
+  built nor linked; `scripts/build_svg.py OUT.svg` makes it as it stood on that day.
 - Left by Wave 12 (2026-11-05): the owner's answers to Koch's proposals K1 (seven alternatives) and K2 (the Chalybes); whether any of the 182 cuts the
   Gutenberg preparer made in Dakyns' notes should come back (`docs/COLLATION.md`; the
   Greek would have to be read from the scan, not the OCR); Mitford's paper on
@@ -1045,7 +1067,7 @@ and the owner has asked that none be started for now (2026-11-05).
   split into the Chalybes of Book IV and the Pontic Chalybes of 5.5.1 (found under b2c);
   whether the Gates and the Carsus
   should move to Pleiades' Kilikiai Pylai (b5c's option); whether the mouths of the
-  Halys and the Iris may be taken from the river lines (a new rule; C18–C21); the
+  Halys and the Iris may be taken from the river lines (yes, 2026-12-31); the
   Lyceum as a form of Athens (C30; the text now reads "Lyceum", as the print does); Hellas, Asia and Europe as labels, the Chaldaeans
   as the Chalybes, Jason's beach (`docs/MISSING_PLACES.md`, "Not among the 30").
 

@@ -74,8 +74,8 @@
       "stage_waypoints": 246,
       "leg_waypoints": 63,
       "stages_with_a_waypoint": 73,
-      "within_15_km_of_our_point": 152,
-      "beyond_50_km_of_our_point": 43
+      "within_15_km_of_our_point": 153,
+      "beyond_50_km_of_our_point": 41
     },
     "revised": "2026-11-04: GeoNames admitted as the third gazetteer; 13 notes that it, or a point it gave, could now coordinate became waypoints (each marked added), and the remaining notes that named a village were looked up and say what GeoNames has; 2026-11-04, Wave 12 task G: five more public-domain sources read (Grote 1880, Layard 1853, Lynch 1901, Bird 1891, Talbot 1872), their identifications added as waypoints (each marked added) and notes, the views they report from unread books (Chesney, Kinneir, Hamilton, Koch, D'Anville) as notes at second hand; 2026-11-05: Wave 12 folded in (three notes become waypoints, Ainsworth's distances for the villages of Parysatis); 2026-11-06: Koch 1850 read locally (Wave 12's P6): his identifications added as waypoints (each marked added) and notes, Grote's second-hand reports of him pointed to them, and three notes made stale by the moves of b1′ brought up to date; 2026-12-25: the papers on Theches read locally (Strecker and Kiepert 1870, Briot 1870, Brennan and Tuplin 2023): their identifications added as waypoints (each marked added) and notes; 2026-12-25: the remaining travellers of Wave 12's P6 read locally (Chesney 1850, Kinneir 1818, Hamilton 1842, Tozer 1881, Ramsay 1890): their identifications added as waypoints (each marked added) and notes, and Grote's second-hand reports of the first three pointed to them"
   },
@@ -283,7 +283,7 @@
       "source": "ainsworth1844",
       "what": "the plain of the Cayster",
       "stage": "caystru_pedion",
-      "identification": "the plain of Surmeneh near Docimium (Iscehisar)",
+      "identification": "the plain of Surmeneh near Docimium (İscehisar)",
       "lat": 38.8624,
       "lon": 30.7522,
       "coord_method": {
@@ -329,7 +329,7 @@
       "source": "ainsworth1844",
       "what": "the Cilician Gates",
       "stage": "cilician_gates",
-      "identification": "the Golek Boghaz (Gulek Bogazi)",
+      "identification": "the Golek Boghaz (Gülek Boğazı)",
       "lat": 37.2851,
       "lon": 34.7862,
       "coord_method": {
@@ -359,7 +359,7 @@
       "source": "ainsworth1844",
       "what": "the crossing of the Pyramus",
       "stage": "pyramus_river",
-      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karatas)",
+      "identification": "the lower Jeihun (Ceyhan) near Kara-tash (Karataş)",
       "lat": 36.545,
       "lon": 35.3455,
       "coord_method": {
@@ -375,7 +375,7 @@
       "source": "ainsworth1844",
       "what": "Issus",
       "stage": "issus",
-      "identification": "north of the Deli Cay, near Dortyol",
+      "identification": "north of the Deli Cay, near Dörtyol",
       "lat": 36.8537,
       "lon": 36.157,
       "coord_method": {
@@ -741,7 +741,7 @@
       "source": "ainsworth1844",
       "what": "the Macrones",
       "stage": "macrones",
-      "identification": "the Coruh valley about Baiburt (Bayburt)",
+      "identification": "the Çoruh valley about Baiburt (Bayburt)",
       "lat": 40.2569,
       "lon": 40.2285,
       "coord_method": {
@@ -749,7 +749,7 @@
         "detail": "Pleiades 857322 Sinoria/Baiberdon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
       "page": "189",
-      "paraphrase": "The Macrones' boundary river is a minor stream from the Kop Tagh east of Baiburt into the Coruh.",
+      "paraphrase": "The Macrones' boundary river is a minor stream from the Kop Tagh east of Baiburt into the Çoruh.",
       "note": "the coordinate is Pleiades' Baiberdon (Bayburt); 60 km from the dataset's label",
       "km_from_our_point": 58.1
     },
@@ -788,7 +788,7 @@
       "source": "ainsworth1844",
       "what": "the Mossynoeci",
       "stage": "mossynoeci",
-      "identification": "the coast from Coralla (Gorele) to Kerasun",
+      "identification": "the coast from Coralla (Görele) to Kerasun",
       "lat": 41.0751,
       "lon": 39.1654,
       "coord_method": {
@@ -804,7 +804,7 @@
       "source": "ainsworth1844",
       "what": "Cotyora",
       "stage": "cotyora",
-      "identification": "Pershembah (Persembe, Vona)",
+      "identification": "Pershembah (Perşembe, Vona)",
       "lat": 41.0571,
       "lon": 37.7766,
       "coord_method": {
@@ -835,7 +835,7 @@
       "source": "ainsworth1844",
       "what": "Heraclea",
       "stage": "heraclea_pontica",
-      "identification": "Eregli (Karadeniz Eregli)",
+      "identification": "Eregli (Karadeniz Ereğli)",
       "lat": 41.2833,
       "lon": 31.4174,
       "coord_method": {
@@ -880,7 +880,7 @@
       "source": "ainsworth1844",
       "what": "Chrysopolis",
       "stage": "chrysopolis",
-      "identification": "Uskudar",
+      "identification": "Üsküdar",
       "lat": 41.0206,
       "lon": 29.0129,
       "coord_method": {
@@ -888,14 +888,14 @@
         "detail": "Pleiades 520995 Chrysopolis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
       "page": "222",
-      "paraphrase": "Chrysopolis is Uskudar or Scutari.",
+      "paraphrase": "Chrysopolis is Üsküdar or Scutari.",
       "km_from_our_point": 0.6
     },
     {
       "source": "ainsworth1844",
       "what": "Perinthus",
       "stage": "perinthus",
-      "identification": "Eregli (Marmara Ereglisi)",
+      "identification": "Eregli (Marmara Ereğlisi)",
       "lat": 40.971,
       "lon": 27.953,
       "coord_method": {
@@ -941,7 +941,7 @@
       "source": "ainsworth1844",
       "what": "Salmydessus",
       "stage": "salmydessus",
-      "identification": "Midiyah (Kiyikoy)",
+      "identification": "Midiyah (Kıyıköy)",
       "lat": 41.6348,
       "lon": 28.0957,
       "coord_method": {
@@ -971,7 +971,7 @@
       "source": "ainsworth1844",
       "what": "Antandrus",
       "stage": "antandrus",
-      "identification": "Antandro (Altinoluk)",
+      "identification": "Antandro (Altınoluk)",
       "lat": 39.5716,
       "lon": 26.7863,
       "coord_method": {
@@ -1036,7 +1036,7 @@
         "calpe"
       ],
       "what": "the plain Xenophon's division crossed on its way through the heart of the country",
-      "identification": "the plain of Prusa ad Hypium, now Duzce",
+      "identification": "the plain of Prusa ad Hypium, now Düzce",
       "lat": 40.9142,
       "lon": 31.1204,
       "coord_method": {
@@ -1044,7 +1044,7 @@
         "detail": "Pleiades 845049 Prusias ad Hypium/Kieros, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
       "page": "217",
-      "paraphrase": "Xenophon landed at the river of Alabli (the Elaeus), crossed the Yailah Tagh (Mons Hypius) and came down on the plain of Prusa ad Hypium, now Duzce, on his way to Calpe.",
+      "paraphrase": "Xenophon landed at the river of Alabli (the Elaeus), crossed the Yailah Tagh (Mons Hypius) and came down on the plain of Prusa ad Hypium, now Düzce, on his way to Calpe.",
       "note": "A note until Wave 10, Phase 5, when Xenophon's division became the main line of leg 55 (the owner's rule, 2026-10-16); the landing itself is the leg's voyage in data/legs.json."
     },
     {
@@ -1093,7 +1093,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 323661 Argıthanı"
       },
       "page": "33",
-      "paraphrase": "Tyriaeum is Arkut Khan, a small town with a khan of ancient hewn stone; Hamilton's Ilgin is rejected.",
+      "paraphrase": "Tyriaeum is Arkut Khan, a small town with a khan of ancient hewn stone; Hamilton's Ilgın is rejected.",
       "note": "Hamilton's Ilgin, which the dataset follows, is rejected by Ainsworth",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
       "km_from_our_point": 17.4
@@ -1200,7 +1200,7 @@
       "source": "rennell1816",
       "what": "Tyriaeum",
       "stage": "tyriaeum",
-      "identification": "east of Ilgoun (Ilgin)",
+      "identification": "east of Ilgoun (Ilgın)",
       "lat": 38.2826,
       "lon": 31.9043,
       "coord_method": {
@@ -1321,7 +1321,7 @@
       "source": "rennell1816",
       "what": "Myriandus",
       "stage": "myriandus",
-      "identification": "near Jacob's Well, south of Iskenderun",
+      "identification": "near Jacob's Well, south of İskenderun",
       "lat": 36.5658,
       "lon": 36.1104,
       "coord_method": {
@@ -1562,7 +1562,7 @@
       "source": "rennell1816",
       "what": "the underground villages",
       "stage": "armenian_villages",
-      "identification": "between Khanoos (Hinis) and Deli Baba",
+      "identification": "between Khanoos (Hınıs) and Deli Baba",
       "lat": 39.5447,
       "lon": 42.4728,
       "coord_method": {
@@ -1581,7 +1581,7 @@
         "armenian_villages",
         "phasis_river_armenia"
       ],
-      "identification": "east of Erzurum near Koprukoy",
+      "identification": "east of Erzurum near Köprüköy",
       "lat": 39.9204,
       "lon": 42.0713,
       "coord_method": {
@@ -1717,7 +1717,7 @@
       "source": "rennell1816",
       "what": "Heraclea",
       "stage": "heraclea_pontica",
-      "identification": "Arakali (Karadeniz Eregli)",
+      "identification": "Arakali (Karadeniz Ereğli)",
       "lat": 41.2833,
       "lon": 31.4174,
       "coord_method": {
@@ -1747,7 +1747,7 @@
       "source": "rennell1816",
       "what": "Chrysopolis",
       "stage": "chrysopolis",
-      "identification": "opposite Byzantium (Uskudar)",
+      "identification": "opposite Byzantium (Üsküdar)",
       "lat": 41.0206,
       "lon": 29.0129,
       "coord_method": {
@@ -1762,7 +1762,7 @@
       "source": "rennell1816",
       "what": "the Thynians",
       "stage": "thynians",
-      "identification": "the plains towards Thynias (Igneada)",
+      "identification": "the plains towards Thynias (İğneada)",
       "lat": 41.8841,
       "lon": 27.9858,
       "coord_method": {
@@ -1778,7 +1778,7 @@
       "source": "rennell1816",
       "what": "Salmydessus",
       "stage": "salmydessus",
-      "identification": "Mydia (Kiyikoy)",
+      "identification": "Mydia (Kıyıköy)",
       "lat": 41.6348,
       "lon": 28.0957,
       "coord_method": {
@@ -1801,7 +1801,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 301911 Sandıklı"
       },
       "page": "22-28",
-      "paraphrase": "Celaenae is Sandukly (Sandikli), on one of the heads of the Maeander, Apamea Cibotus being a distinct place.",
+      "paraphrase": "Celaenae is Sandukly (Sandıklı), on one of the heads of the Maeander, Apamea Cibotus being a distinct place.",
       "note": "disagrees with the dataset's Celaenae at Dinar",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
       "km_from_our_point": 45.5
@@ -1873,7 +1873,7 @@
       "source": "paradeisopoulos2013",
       "what": "the crossing of the Centrites",
       "stage": "centrites_river",
-      "identification": "2 km north of Cattepe (Tille), at the Botan mouth",
+      "identification": "2 km north of Çattepe (Tille), at the Botan mouth",
       "lat": 37.745,
       "lon": 41.777,
       "coord_method": {
@@ -1881,7 +1881,7 @@
         "detail": "Paradeisopoulos: 2 km north of Cattepe, which stands at the Botan's confluence with the Tigris in HydroRIVERS v1.0 (data/raw/hydrorivers_v10_box.geojson.gz)"
       },
       "page": 655,
-      "paraphrase": "The Centrites is the Bohtan; the crossing was 2 km north of Cattepe, after Schachner and Saglamtimur, 31 km from Siirt.",
+      "paraphrase": "The Centrites is the Bohtan; the crossing was 2 km north of Çattepe, after Schachner and Sağlamtimur, 31 km from Siirt.",
       "note": "the dataset's crossing point is this one since the owner's answer to b3 of docs/CORRECTIONS.md; before, it stood 45 km to the south-east in the mountains",
       "km_from_our_point": 0.0
     },
@@ -1923,7 +1923,7 @@
       "source": "paradeisopoulos2013",
       "what": "the Teleboas",
       "stage": "teleboas_river",
-      "identification": "the Murat at Mus",
+      "identification": "the Murat at Muş",
       "lat": 38.749,
       "lon": 41.4969,
       "coord_method": {
@@ -1931,7 +1931,7 @@
         "detail": "Natural Earth populated place 'Muş' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
       },
       "page": 655,
-      "paraphrase": "The Teleboas is the East Euphrates, the Murat, reached in the area of Mus.",
+      "paraphrase": "The Teleboas is the East Euphrates, the Murat, reached in the area of Muş.",
       "note": "the river differs from the dataset's Karasu but the place is the same plain",
       "km_from_our_point": 2.1
     },
@@ -1942,7 +1942,7 @@
         "armenian_snow_plain",
         "armenian_villages"
       ],
-      "identification": "Ilica (Aziziye)",
+      "identification": "Ilıca (Aziziye)",
       "lat": 39.9061,
       "lon": 41.081,
       "coord_method": {
@@ -1950,7 +1950,7 @@
         "detail": "Pleiades 874410 Calcidava (Barrington Directory: Ilıca), the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point). Paradeisopoulos' own figure, 15 km west of Erzurum, was used until 2026-10-21; the two lie 3.3 km apart. Pleiades 874461 Elegeia, the spring's ancient name, is at Pekeriç, far to the west, and is not this point"
       },
       "page": 658,
-      "paraphrase": "The hot spring where soldiers sat down is at Ilica, 15 km west of Erzurum."
+      "paraphrase": "The hot spring where soldiers sat down is at Ilıca, 15 km west of Erzurum."
     },
     {
       "source": "paradeisopoulos2013",
@@ -1972,7 +1972,7 @@
       "source": "paradeisopoulos2013",
       "what": "the underground villages",
       "stage": "armenian_villages",
-      "identification": "the Karasu valley between Erzurum and Askale",
+      "identification": "the Karasu valley between Erzurum and Aşkale",
       "lat": 39.9061,
       "lon": 40.9053,
       "coord_method": {
@@ -1980,7 +1980,7 @@
         "detail": "Paradeisopoulos: the centre of the cluster 15 km west of the Ilica spring (Pleiades 874410, Barrington Directory: Ilıca)"
       },
       "page": 658,
-      "paraphrase": "The Armenian villages with subterranean houses lie in the Karasu valley between Erzurum and Askale, their centre about the middle of the 54 km between them.",
+      "paraphrase": "The Armenian villages with subterranean houses lie in the Karasu valley between Erzurum and Aşkale, their centre about the middle of the 54 km between them.",
       "km_from_our_point": 33.7
     },
     {
@@ -1996,7 +1996,7 @@
       },
       "page": 662,
       "paraphrase": "The Phasis is the Araxes, met about 10 km west of Pasinler after the guide escaped 15 km east of Erzurum; followed east along its north bank.",
-      "km_from_our_point": 13.9
+      "km_from_our_point": 10.7
     },
     {
       "source": "paradeisopoulos2013",
@@ -2068,7 +2068,7 @@
         "gymnias",
         "theches"
       ],
-      "identification": "Gyumri to Theches by Gole, Yusufeli and Ispir",
+      "identification": "Gyumri to Theches by Göle, Yusufeli and İspir",
       "lat": 40.5519,
       "lon": 41.0482,
       "coord_method": {
@@ -2076,14 +2076,14 @@
         "detail": "Pleiades 857341 Syspiritis, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
       "page": 667,
-      "paraphrase": "Diodorus' fifteen days from Gyumri to Theches run by Akhurik, Gole, Yusufeli and Ispir, 442 km.",
+      "paraphrase": "Diodorus' fifteen days from Gyumri to Theches run by Akhurik, Göle, Yusufeli and İspir, 442 km.",
       "note": "the coordinate is Pleiades' Syspiritis (Ispir), the one named point of the itinerary in a gazetteer"
     },
     {
       "source": "paradeisopoulos2013",
       "what": "the Macrones",
       "stage": "macrones",
-      "identification": "the Coruh about Bayburt",
+      "identification": "the Çoruh about Bayburt",
       "lat": 40.2569,
       "lon": 40.2285,
       "coord_method": {
@@ -2091,7 +2091,7 @@
         "detail": "Pleiades 857322 Sinoria/Baiberdon, the representative point (precise); places.csv (Pleiades, GitHub mirror isawnyu/pleiades-datasets, representative point)"
       },
       "page": 667,
-      "paraphrase": "The Macronians lived south of the Pontic Alps in the Coruh valley around Bayburt, at the Coruh-Gokcedere confluence.",
+      "paraphrase": "The Macronians lived south of the Pontic Alps in the Çoruh valley around Bayburt, at the Çoruh-Gökçedere confluence.",
       "km_from_our_point": 58.1
     },
     {
@@ -2101,7 +2101,7 @@
         "theches",
         "trapezus"
       ],
-      "identification": "the Bayburt-Gumushane-Trabzon road",
+      "identification": "the Bayburt-Gümüşhane-Trabzon road",
       "lat": 40.464,
       "lon": 39.484,
       "coord_method": {
@@ -2109,7 +2109,7 @@
         "detail": "Natural Earth populated place 'Gümüşhane' (Turkey); ne_10m_populated_places_simple.geojson (Natural Earth v5.1.2, GitHub mirror nvkelso/natural-earth-vector)"
       },
       "page": 667,
-      "paraphrase": "From Theches the army took the old caravan route, more or less the present Bayburt-Gumushane-Trabzon road."
+      "paraphrase": "From Theches the army took the old caravan route, more or less the present Bayburt-Gümüşhane-Trabzon road."
     },
     {
       "source": "paradeisopoulos2013",
@@ -2178,7 +2178,7 @@
         "teleboas_river",
         "euphrates_sources"
       ],
-      "identification": "the area of Hinis",
+      "identification": "the area of Hınıs",
       "lat": 39.3577,
       "lon": 41.6925,
       "coord_method": {
@@ -2186,7 +2186,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 Hınıs"
       },
       "page": 657,
-      "paraphrase": "The palace with many villages where snow is first mentioned is in the area of Hinis, 97 km from Mus.",
+      "paraphrase": "The palace with many villages where snow is first mentioned is in the area of Hınıs, 97 km from Muş.",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
     },
     {
@@ -2196,7 +2196,7 @@
         "teleboas_river",
         "euphrates_sources"
       ],
-      "identification": "20 km north of Hinis",
+      "identification": "20 km north of Hınıs",
       "lat": 39.5376,
       "lon": 41.6925,
       "coord_method": {
@@ -2204,17 +2204,17 @@
         "detail": "Paradeisopoulos: 20 km north of Hınıs, which is GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 312114 (39.3577 N, 41.6925 E); placed 20 km due north"
       },
       "page": 658,
-      "paraphrase": "The mountain pass crossed after the attack on Tiribazus lies 20 km north of Hinis.",
+      "paraphrase": "The mountain pass crossed after the attack on Tiribazus lies 20 km north of Hınıs.",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
     },
     {
       "source": "paradeisopoulos2013",
-      "what": "the turn at Kagizman",
+      "what": "the turn at Kağızman",
       "leg": [
         "phasis_river_armenia",
         "harpasus_river"
       ],
-      "identification": "Kagizman",
+      "identification": "Kağızman",
       "lat": 40.1567,
       "lon": 43.1342,
       "coord_method": {
@@ -2222,7 +2222,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 744873 Kağızman"
       },
       "page": 662,
-      "paraphrase": "Seven days along the Araxes bring the army to Kagizman, where it left the river; the pass of the Khaldians, Taochians and Phasians lies 25 km on.",
+      "paraphrase": "Seven days along the Araxes bring the army to Kağızman, where it left the river; the pass of the Khaldians, Taochians and Phasians lies 25 km on.",
       "note": "the dataset's stages run north from the Phasis, not east along the Araxes; the waypoint lies outside the leg's window",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted"
     },
@@ -2247,7 +2247,7 @@
       "source": "paradeisopoulos2014",
       "what": "the ford of the Murat",
       "stage": "teleboas_river",
-      "identification": "below the Sulukh bridge, north of Mus",
+      "identification": "below the Sulukh bridge, north of Muş",
       "lat": 38.8439,
       "lon": 41.5396,
       "coord_method": {
@@ -2255,7 +2255,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 304119 Muratgören, whose alternate name is Suluk, the village of the fourteenth-century bridge"
       },
       "page": 228,
-      "paraphrase": "The Murad was forded north of Mus, west of its confluence with the small Karasu of Mus, below the Sulukh bridge.",
+      "paraphrase": "The Murad was forded north of Muş, west of its confluence with the small Karasu of Muş, below the Sulukh bridge.",
       "note": "Lynch forded a few kilometres below (west of) the bridge; the village marks the bridge, the ford within a few kilometres of it",
       "added": "2026-11-04, from a Wave 9 note, GeoNames admitted",
       "km_from_our_point": 13.1
@@ -2324,7 +2324,7 @@
       "paraphrase": "The undefended trench lay about thirty-two miles of march beyond Pylae, the army keeping near the river, and some twenty-two miles above the battlefield.",
       "note": "the dataset's King's Ditch stands about 90 km to the south-east, beyond Falluja; the coordinate rests on his Pylae and on his estimate of short marches",
       "added": "2026-11-04, Wave 12 task G",
-      "km_from_our_point": 89.1
+      "km_from_our_point": 38.5
     },
     {
       "source": "grote1880",
@@ -2762,7 +2762,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 739232 Süngütaşı, formerly Zivin, the village the castle stands in (p. 239 n. 75: 35 km south-west of Sarıkamış), Kars; its point"
       },
       "page": 239,
-      "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Koroglu and Kecivan north of the Aras.",
+      "paraphrase": "The Chalybes of Book 4 are Diodorus' Khaldians, at the Urartian castles of Zivin, Micingirt, Köroğlu and Kecivan north of the Aras.",
       "note": "the castles lie within 15 km of one another (Micingirt: GeoNames 745161, 738699, 749800); the district is 148 km east of the dataset's Chalybes label and 107 km from its Harpasus, so it attracts no leg (docs/SOURCES_FOUND.md, F2a)",
       "added": "2026-11-05, from a Wave 9 note, after task F",
       "km_from_our_point": 148.2
@@ -3317,7 +3317,7 @@
       "paraphrase": "The Phasis is the Araxes, whose true source is the Passin-Ssu; from Chynys the army took the road to Hassankaleh and went down the Araxes to the lower Passin plain, near Mandshigerd.",
       "note": "the same name as Paradeisopoulos' Micingirt, a castle of the Chalybes in his scheme",
       "added": "2026-11-06, Koch read locally (Wave 12, P6)",
-      "km_from_our_point": 70.7
+      "km_from_our_point": 49.4
     },
     {
       "source": "koch1850",
@@ -3374,7 +3374,7 @@
       "source": "koch1850",
       "what": "the Harpasus",
       "stage": "harpasus_river",
-      "identification": "the Tschoruk, reached near Sber (Ispir)",
+      "identification": "the Tschoruk, reached near Sber (İspir)",
       "lat": 40.47981,
       "lon": 40.99373,
       "coord_method": {
@@ -3382,7 +3382,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 745047 İspir (alternate name Sper), its point"
       },
       "page": "103, 200",
-      "paraphrase": "The Harpasus is probably the Tschoruk, which the army reached near Sber (Ispir), though Xenophon's four plethra cannot fit the river there; the Arpatschai resembles it in name only.",
+      "paraphrase": "The Harpasus is probably the Tschoruk, which the army reached near Sber (İspir), though Xenophon's four plethra cannot fit the river there; the Arpatschai resembles it in name only.",
       "added": "2026-11-06, Koch read locally (Wave 12, P6)",
       "km_from_our_point": 14.4
     },
@@ -3842,7 +3842,7 @@
       "source": "briot1870",
       "what": "Gymnias",
       "stage": "gymnias",
-      "identification": "in the neighbourhood of Ispir",
+      "identification": "in the neighbourhood of İspir",
       "lat": 40.47981,
       "lon": 40.99373,
       "coord_method": {
@@ -3850,7 +3850,7 @@
         "detail": "GeoNames (data/raw/geonames_box.tsv.gz, fetched 2026-11-04) 745047 İspir, its point"
       },
       "page": "463, 472",
-      "paraphrase": "Gymnias was in the neighbourhood of Ispir, on one side or the other of the Tchorouk-su.",
+      "paraphrase": "Gymnias was in the neighbourhood of İspir, on one side or the other of the Tchorouk-su.",
       "added": "2026-12-25, the Theches papers read locally",
       "km_from_our_point": 70.0
     },
@@ -4561,7 +4561,7 @@
       "page": "II 229-230",
       "paraphrase": "The Phasis is the Aras, reached where it is generally fordable, at the junction of the Hasan Kaleh-su and the Bingol-su near Kopri Keui.",
       "added": "2026-12-25, the remaining travellers read locally (Wave 12, P6)",
-      "km_from_our_point": 22.9
+      "km_from_our_point": 0.0
     },
     {
       "source": "chesney1850",
@@ -5347,7 +5347,7 @@
       "what": "Myriandus",
       "stage": "myriandus",
       "page": "59",
-      "paraphrase": "Myriandus is not positively determined; fifteen miles from Merkez would put it half way between Iskenderun and Arsus.",
+      "paraphrase": "Myriandus is not positively determined; fifteen miles from Merkez would put it half way between İskenderun and Arsus.",
       "why_no_waypoint": "the author does not fix it"
     },
     {
@@ -5466,7 +5466,7 @@
       "stage": "harpasus_river",
       "page": "184",
       "paraphrase": "The Harpasus is the Arpa-chai, crossed low in its course below the junction of the river of Kars.",
-      "why_no_waypoint": "the Akhurian is in no gazetteer; 230 km from the dataset's Harpasus (the Coruh)"
+      "why_no_waypoint": "the Akhurian is in no gazetteer; 230 km from the dataset's Harpasus (the Çoruh)"
     },
     {
       "source": "ainsworth1844",
@@ -5481,8 +5481,8 @@
       "what": "Mount Theches",
       "stage": "theches",
       "page": "188",
-      "paraphrase": "Theches is the Kop Tagh, the inland chain between the Kara-su vale and the Coruh.",
-      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Kop Dagi)"
+      "paraphrase": "Theches is the Kop Tagh, the inland chain between the Kara-su vale and the Çoruh.",
+      "why_no_waypoint": "the place is in neither gazetteer the roadmap allows (Natural Earth populated places, Pleiades) and the author gives no coordinate (Kop Dağı)"
     },
     {
       "source": "ainsworth1844",
@@ -5537,8 +5537,8 @@
       "what": "the pass of Cilicia",
       "stage": "cilician_gates",
       "page": "44-46",
-      "paraphrase": "Cyrus's pass of Cilicia lies a few miles south of Tyana, ascending the northern face of Taurus, about 75 Roman miles north of Tarsus; the Gulek pass he gives to Menon.",
-      "why_no_waypoint": "a pass without a gazetteer point; disagrees with the dataset's Gulek Bogazi"
+      "paraphrase": "Cyrus's pass of Cilicia lies a few miles south of Tyana, ascending the northern face of Taurus, about 75 Roman miles north of Tarsus; the Gülek pass he gives to Menon.",
+      "why_no_waypoint": "a pass without a gazetteer point; disagrees with the dataset's Gülek Boğazı"
     },
     {
       "source": "rennell1816",
@@ -5754,8 +5754,8 @@
       "what": "the Harpasus",
       "stage": "harpasus_river",
       "page": "225",
-      "paraphrase": "The Harpasus is the Harpa-sou (Arpacay), the northern branch of the Arash, 400 feet broad.",
-      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Coruh"
+      "paraphrase": "The Harpasus is the Harpa-sou (Arpaçay), the northern branch of the Arash, 400 feet broad.",
+      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Çoruh"
     },
     {
       "source": "rennell1816",
@@ -5867,7 +5867,7 @@
       "what": "the river crossed near its sources",
       "stage": "euphrates_sources",
       "page": 657,
-      "paraphrase": "The river crossed near its sources after fifteen parasangs was probably the Araxes at Koprukoy.",
+      "paraphrase": "The river crossed near its sources after fifteen parasangs was probably the Araxes at Köprüköy.",
       "why_no_waypoint": "Köprüköy is GeoNames 306525 (39.9660 N, 41.8684 E), but the 2014 paper takes the identification back and makes the river the Karasu, so it is not made a waypoint"
     },
     {
@@ -5883,7 +5883,7 @@
       "what": "the bank of the villages",
       "stage": "armenian_villages",
       "page": 230,
-      "paraphrase": "The villages were in the Karasu valley between Ilica and Askale, on the south bank if the Araxes was forded near its sources, else on the north.",
+      "paraphrase": "The villages were in the Karasu valley between Ilıca and Aşkale, on the south bank if the Araxes was forded near its sources, else on the north.",
       "why_no_waypoint": "a refinement of the waypoint above"
     },
     {
@@ -5905,7 +5905,7 @@
         "harpasus_river"
       ],
       "page": 241,
-      "paraphrase": "Three lines from the Araxes to the Harpasus are offered, by Kagizman, by Sarikamis and by Tortum, Narman and Oltu, and declared equally probable.",
+      "paraphrase": "Three lines from the Araxes to the Harpasus are offered, by Kağızman, by Sarıkamış and by Tortum, Narman and Oltu, and declared equally probable.",
       "why_no_waypoint": "alternatives the author does not choose between"
     },
     {
@@ -5913,8 +5913,8 @@
       "what": "the Harpasus",
       "stage": "harpasus_river",
       "page": 664,
-      "paraphrase": "The Harpasos is the Arpa cay (Akhurian), a tributary of the Araxes, not the Coruh.",
-      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Coruh"
+      "paraphrase": "The Harpasos is the Arpa Çayı (Akhurian), a tributary of the Araxes, not the Çoruh.",
+      "why_no_waypoint": "the Akhurian is in no gazetteer; disagrees with the dataset's Çoruh"
     },
     {
       "source": "paradeisopoulos2013",
@@ -5924,7 +5924,7 @@
         "trapezus"
       ],
       "page": 668,
-      "paraphrase": "The mad-honey episode happened south of Macka, in the villages above the Zigana Pass.",
+      "paraphrase": "The mad-honey episode happened south of Maçka, in the villages above the Zigana Pass.",
       "why_no_waypoint": "a direction without a distance from Maçka (GeoNames 741850); the episode's location is in data/episodes.json"
     },
     {
@@ -6362,7 +6362,7 @@
       "what": "the Chalybes on the route",
       "stage": "chalybes",
       "page": "102-103, 197",
-      "paraphrase": "The Chalybes' country lay south and south-west of the Taochi: the plain of Erzurum and the massif of the Trebisond-Erzurum caravan road, east to the plateau of the Euphrates sources; the army went north-west to the first pass at the sources of the Massat, then north-east to near Ispir.",
+      "paraphrase": "The Chalybes' country lay south and south-west of the Taochi: the plain of Erzurum and the massif of the Trebisond-Erzurum caravan road, east to the plateau of the Euphrates sources; the army went north-west to the first pass at the sources of the Massat, then north-east to near İspir.",
       "why_no_waypoint": "a country, and 'the sources of the Massat' fits more than one Masat stream in GeoNames (741716, 741717; the village Masat is 741718); the passage places the Chalybes on the route (b2c), and his line makes the loop the dataset's path makes: the village Masat lies 12 km from the dataset's label, the Masat Deresi 15 km and the Masat Çayı 22 km"
     },
     {
@@ -6709,7 +6709,7 @@
       "what": "Mount Theches",
       "stage": "theches",
       "page": "I 166-167",
-      "paraphrase": "The cairn six miles beyond Karakaban cannot be the place, being too near Trebizond and with no great river after it; he would look for an isolated top in the range between Baibourt and Ispir.",
+      "paraphrase": "The cairn six miles beyond Karakaban cannot be the place, being too near Trebizond and with no great river after it; he would look for an isolated top in the range between Baibourt and İspir.",
       "why_no_waypoint": "a range, not a point",
       "added": "2026-12-25, the remaining travellers read locally (Wave 12, P6)"
     },

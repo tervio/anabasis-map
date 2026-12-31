@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The march of the Ten Thousand, 401–399 BC</title>
+<meta name="description" content="An interactive map of every place Xenophon names in the Anabasis, with the march of the Ten Thousand from Sardis to Pergamum, its episodes, and a link from each to the passage in the text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
+  --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A; --river-sel:#7CC4EA;
   --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --episode:#F07F9C;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --lake-label:#7FB4C6; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
   --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
   box-sizing:border-box;
@@ -22,18 +23,18 @@
 :root:not([data-theme="dark"]){}
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
+    --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6; --river-sel:#1B5C8F;
     --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --lake-label:#3F7480; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
 :root[data-theme="light"]{
-  --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
+  --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6; --river-sel:#1B5C8F;
   --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --lake-label:#3F7480; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -165,6 +166,17 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 .scale .num{fill:var(--ink)}
 .scale .box{fill:var(--panel);fill-opacity:.8;stroke:var(--edge)}
 .scale line{stroke:var(--ink);stroke-width:1}
+/* until the map is drawn, and for good where the script does not run: shown after a moment, so a
+   quick load never flashes it; the script takes it away once the map stands */
+.fallback{
+  position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 40px));
+  margin:0;color:var(--ink-dim);font-size:19.5px;animation:late .3s 1.2s backwards;
+}
+@keyframes late{from{opacity:0}}
+.fallback a,.masthead .small a{color:var(--coast)}
+/* the map is not made for phones, and says so there */
+.masthead .small{display:none}
+@media (max-width:600px),(max-height:480px){.masthead p.small{display:block;margin-top:8px;color:var(--ink)}}
 /* an upright tablet: the heading, the map, then the controls and the lists, all in one window */
 @media (max-width:860px){
   .app{grid-template-columns:1fr;grid-template-rows:auto minmax(300px,1fr) auto auto minmax(120px,17vh)}
@@ -190,9 +202,10 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
   .search{padding:9px 20px 6px}
 }
 /* a small tablet lying down: the introduction gives way too */
-@media (min-width:861px) and (max-height:760px){.masthead p:not(.more){display:none}}
+@media (min-width:861px) and (max-height:760px){.masthead p:not(.more):not(.small){display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<noscript><style>.controls,.search,.list,.legend,.hint{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="app">
@@ -200,14 +213,15 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
     <div class="masthead">
       <h1>The march of the Ten Thousand, 401–399&nbsp;BC</h1>
       <p>Every place Xenophon names in the <i>Anabasis</i>. The line follows the Ten Thousand from Sardis to Pergamum. Click a diamond for an episode of the story, or a label for a place, people or nation that appears in the book. Zoom in or choose a book to see more episodes; zoom in for more labels.</p>
-      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="index.html">About</a></p>
+      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="about.html">About</a></p>
+      <p class="small">This map is made for a tablet or a larger screen. On a phone, start with <a href="anabasis.html">the text</a>.</p>
     </div>
     <div class="controls">
       <div class="stage-row">
-        <span class="stage-name" id="stageName">Pergamum</span>
-        <span class="stage-num" id="stageNum">99 / 99</span>
+        <span class="stage-name" id="stageName">&nbsp;</span>
+        <span class="stage-num" id="stageNum"></span>
       </div>
-      <input type="range" id="stage" min="1" max="99" value="99" aria-label="Stage of the march">
+      <input type="range" id="stage" min="1" max="1" value="1" aria-label="Stage of the march">
       <div class="books" id="books" role="group" aria-label="Zoom to a book and show its episodes"><span class="lbl">Book</span></div>
       <div class="btns">
         <button id="fitRoute">Fit the march</button>
@@ -246,6 +260,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       </div>
     </details>
     <div class="hint">Drag to pan, scroll to zoom</div>
+    <p class="fallback" id="fallback">The map needs JavaScript, and it is a large page, so it may take a moment to load. If it doesn't appear, you can still read <a href="anabasis.html">the text</a>, which needs none.</p>
     <aside class="detail" id="detail" hidden aria-live="polite"></aside>
   </div>
 </div>
@@ -264,7 +279,7 @@ var nameOf = {}; DATA.places.forEach(function(p){ nameOf[p.id]=p.name; });
 var contextPlaces = DATA.places.filter(function(p){return p.context;});
 /* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
 var REF_ANCHORS = DATA.meta.ref_anchors || {};
-/* the places beyond the edge of the basemap: listed, with their record, and drawn on neither map */
+/* the places beyond the edge of the basemap: listed, with their record, and not drawn */
 var OUTSIDE = {}; (DATA.meta.outside || []).forEach(function(id){OUTSIDE[id]=1;});
 
 /* ---- projection: equirectangular, standard parallel 38N ---- */
@@ -278,8 +293,7 @@ function py(lat){ return -lat*100; }
    so. The parasang is the conventional 30 stadia at Dakyns' 3 1/2 statute miles (his
    note 2 to I.2): 5.63 km, a stadion of 188 m. Xenophon's own parasang comes out
    shorter on most legs where it can be measured (the parasang diagnostic of
-   data/route.json: median 4.4 km), which the caption says. scripts/build_svg.py reads
-   PARASANG_KM and STADIA_PER_PARASANG out of this file so the two maps agree. ---- */
+   data/route.json: median 4.4 km), which the caption says. ---- */
 var KM_PER_DEG = 111.32;
 var PARASANG_KM = 5.6327;             /* 3.5 statute miles of 1.609344 km */
 var STADIA_PER_PARASANG = 30;
@@ -300,9 +314,10 @@ var TERRAIN = JSON.parse(document.getElementById("terrain").textContent);
 var ROUTE = JSON.parse(document.getElementById("route").textContent);
 var FINE_ZOOM = 3.5;
 var SEAS = [
- {t:"BLACK SEA", lon:34.2, lat:42.9, s:19.5},
+ {t:"EUXINE (BLACK SEA)", lon:34.2, lat:42.9, s:19.5},
+ {t:"PROPONTIS (MARMARA SEA)", lon:28.33, lat:40.69, s:12.5, sp:1.5, room:1.7},   /* small: named once its water, this many degrees wide, holds the name */
  {t:"AEGEAN", lon:25.2, lat:38.4, s:15.5},
- {t:"MEDITERRANEAN SEA", lon:32.4, lat:34.0, s:17},
+ {t:"THE SEA (MEDITERRANEAN)", lon:31.7, lat:34.0, s:17},
  {t:"PERSIAN", lon:48.95, lat:30.28, s:13, a:"end"},   /* in the reconstructed water of c. 400 BC, over what is */
  {t:"GULF", lon:48.95, lat:30.06, s:13, a:"end"}        /* now the Faw peninsula; ended at the edge of the map */
 ];
@@ -326,8 +341,8 @@ var scene = el("g",{});           /* zoomed geometry */
 var overlay = el("g",{});          /* markers + labels, constant size */
 svg.appendChild(scene); svg.appendChild(overlay);
 
-var gBase = el("g",{}), gSea = el("g",{}), gSeaFine = el("g",{}), gGrid = el("g",{}), gWater = el("g",{}), gWaterFine = el("g",{}), gNamed = el("g",{}), gAreas = el("g",{}), gRoute = el("g",{});
-scene.appendChild(gBase); scene.appendChild(gSea); scene.appendChild(gSeaFine); scene.appendChild(gGrid); scene.appendChild(gWater); scene.appendChild(gWaterFine); scene.appendChild(gNamed); scene.appendChild(gAreas); scene.appendChild(gRoute);
+var gBase = el("g",{}), gSea = el("g",{}), gSeaFine = el("g",{}), gGrid = el("g",{}), gWater = el("g",{}), gWaterFine = el("g",{}), gNamed = el("g",{}), gRiverHit = el("g",{}), gAreas = el("g",{}), gRoute = el("g",{});
+scene.appendChild(gBase); scene.appendChild(gSea); scene.appendChild(gSeaFine); scene.appendChild(gGrid); scene.appendChild(gWater); scene.appendChild(gWaterFine); scene.appendChild(gNamed); scene.appendChild(gAreas); scene.appendChild(gRoute); scene.appendChild(gRiverHit);   /* the rivers' click strips over the areas and the march, which would take the click */
 
 /* the relief: a land-coloured rect over the basemap box for the image to blend against
    (an SVG has no backdrop of its own), then the one greyscale image placed by the
@@ -364,25 +379,43 @@ seaLayer(gSea, GEO.sea);
 if(GEO.fine) seaLayer(gSeaFine, GEO.fine.sea);
 gSeaFine.style.display = "none";
 
+/* the lines of each river Xenophon names, by its place: lit while the place is selected */
+var riverParts = {}, litRiver = null;
+function riverPart(id, pth){ (riverParts[id] = riverParts[id] || []).push(pth); }
+function lightRiver(id){
+  if(id===litRiver) return;
+  (riverParts[litRiver]||[]).forEach(function(p){ p.setAttribute("stroke","var(--river)"); p.setAttribute("stroke-width","1.1"); });
+  (riverParts[id]||[]).forEach(function(p){ p.setAttribute("stroke","var(--river-sel)"); p.setAttribute("stroke-width","2.4"); });
+  litRiver = id;
+}
 /* rivers under lakes under coasts; all in the zoomed scene with constant stroke width.
    Where the basemap was replaced by the reconstruction of c. 400 BC (scripts/common.py,
    data/paleo.json), the dropped modern shoreline goes underneath, thin and dotted. */
 function waterLayer(g, layers){
   var dropped = layers.dropped || {coasts:[], lakes:[]};
   dropped.coasts.concat(dropped.lakes).forEach(function(c){g.appendChild(el("path",{d:path(c),fill:"none",stroke:"var(--coast)","stroke-width":"0.8","stroke-dasharray":"1.2 2.6","stroke-linecap":"round","opacity":"0.75","vector-effect":"non-scaling-stroke"}));});
-  layers.rivers.forEach(function(r){g.appendChild(el("path",{d:path(r.pts),fill:"none",stroke:"var(--river)","stroke-width":"1.1","stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
+  layers.rivers.forEach(function(r){
+    var pth = el("path",{d:path(r.pts),fill:"none",stroke:"var(--river)","stroke-width":"1.1","stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"});
+    g.appendChild(pth); if(r.of) riverPart(r.of, pth);
+  });
   layers.lakes.forEach(function(l){g.appendChild(el("path",{d:path(l.pts)+"Z",fill:"var(--water)",stroke:"var(--coast)","stroke-width":"0.9","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
   layers.coasts.forEach(function(c){g.appendChild(el("path",{d:path(c),fill:"none",stroke:"var(--coast)","stroke-width":"1.3","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
 }
+/* the modern course of a named river where the reconstruction moved it or the ancient sea
+   covered it: at every zoom, in the same thin dots as the modern shore */
+((GEO.dropped||{}).rivers||[]).forEach(function(c){gNamed.appendChild(el("path",{d:path(c),fill:"none",stroke:"var(--river)","stroke-width":"0.9","stroke-dasharray":"1.2 2.6","stroke-linecap":"round","opacity":"0.75","vector-effect":"non-scaling-stroke"}));});
 waterLayer(gWater, GEO);
 if(GEO.fine) waterLayer(gWaterFine, GEO.fine);
 gWaterFine.style.display = "none";
 /* the rivers Xenophon names, one HydroRIVERS stem each, at every zoom, with the
-   identification as a native tooltip */
+   identification as a native tooltip; a click on the line, or near it, selects the river */
 (GEO.named_rivers||[]).forEach(function(r){
   var pth = el("path",{d:path(r.pts),fill:"none",stroke:"var(--river)","stroke-width":"1.1","stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"});
-  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=r.name+" — "+r.note; pth.appendChild(ti);
-  gNamed.appendChild(pth);
+  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=r.name+" — "+r.note;
+  var hit = el("path",{d:path(r.pts),fill:"none",stroke:"transparent","stroke-width":"11","stroke-linejoin":"round","vector-effect":"non-scaling-stroke",cursor:"pointer"});
+  hit.appendChild(ti); hit.addEventListener("click",function(e){e.stopPropagation();select(r.id,false);});
+  riverPart(r.id, pth);
+  gNamed.appendChild(pth); gRiverHit.appendChild(hit);
 });
 
 var route = places.filter(function(p){return p.route_sequence;})
@@ -458,7 +491,7 @@ if(ROUTE.legend) document.getElementById("routeLegend").textContent = ROUTE.lege
 
 /* sea names sit in the overlay so they hold their size */
 SEAS.forEach(function(s){
-  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":"4","text-anchor":s.a||"middle"});
+  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":s.sp||4,"text-anchor":s.a||"middle"});
   t.textContent=s.t; t.dataset.lon=s.lon; t.dataset.lat=s.lat; overlay.appendChild(t);
 });
 /* context objects: a muted label with its explanation as a native tooltip */
@@ -468,8 +501,16 @@ contextPlaces.forEach(function(p){
   var ti=document.createElementNS(SVGNS,"title"); ti.textContent=p.name+" — shown for context, not named by Xenophon. "+p.note; t.appendChild(ti);
   overlay.appendChild(t);
 });
+/* the lakes (data/lakes.json), the largest first: named like the sea, once wide enough to see */
+var LAKES = DATA.meta.lakes || [], LAKE_PX = 9;
+LAKES.forEach(function(l){
+  var t=el("text",{x:0,y:0,fill:"var(--lake-label)","font-size":12.5,"font-style":"italic","text-anchor":"middle","paint-order":"stroke",stroke:"var(--land)","stroke-width":2.2,"stroke-linejoin":"round"});
+  t.textContent=l.t; t.dataset.lon=l.lon; t.dataset.lat=l.lat; t.dataset.size=l.size;
+  var ti=document.createElementNS(SVGNS,"title"); ti.textContent=(l.t.charAt(0)==="("?l.name:l.t)+". "+l.note; t.appendChild(ti);
+  overlay.appendChild(t);
+});
 var seaNodes = Array.prototype.slice.call(overlay.querySelectorAll("text")).map(function(t,i){
-  return {t:t, lon:+t.dataset.lon, lat:+t.dataset.lat, ctx:i>=SEAS.length, w:0, h:0, bx:0, by:0, dx:0, dy:0, show:true}; });
+  return {t:t, lon:+t.dataset.lon, lat:+t.dataset.lat, ctx:i>=SEAS.length||!!SEAS[i].room, room:i<SEAS.length&&SEAS[i].room||0, size:+(t.dataset.size||0), w:0, h:0, bx:0, by:0, dx:0, dy:0, show:true}; });
 /* the legend line for the reconstruction comes with the basemap, so the two maps say the same thing */
 if(GEO.meta && GEO.meta.paleo){
   var pl=document.getElementById("paleoLegend");
@@ -729,7 +770,7 @@ function layoutLabels(){
   function peoples(enc){ peopleNodes.forEach(function(n){ if(!n.vis || !!n.enc!==enc) return; var s=chooseOffset(n,false); if(s) take(n,s); }); }
   function named(r){ placeLabels(nodes.filter(function(n){ return n.vis && !n.people && rank(n)===r; })); }
   named(0); peoples(true); named(1); peoples(false); named(2);
-  seaNodes.forEach(function(n){ if(!n.ctx) return; n.show=false; var s=chooseOffset(n,false); if(s) take(n,s); });
+  seaNodes.forEach(function(n){ if(!n.ctx) return; n.show=false; if(n.size && k*(py(0)-py(n.size))<LAKE_PX || n.room && k*(px(n.room)-px(0))<n.w*Z) return; var s=chooseOffset(n,false); if(s) take(n,s); });
 }
 function placeLabels(list){
   list.filter(function(n){ var s=chooseSpot(n,!!ANCHORS[n.p.id]); if(s) take(n,s); return !s; })
@@ -910,6 +951,7 @@ function draw(){
   gWater.style.display = fine?"none":"";
   gWaterFine.style.display = fine?"":"none";
   gSea.style.display = fine?"none":""; gSeaFine.style.display = fine?"":"none";
+  lightRiver(selected);
   Z=overlaySize();
   function at(x,y){ return "translate("+x.toFixed(2)+","+y.toFixed(2)+") scale("+Z.toFixed(4)+")"; }
   nodes.forEach(function(n){
@@ -1161,7 +1203,7 @@ function selectEpisode(id,recentre){
   renderEpisodes(e); markSelected(); draw();
   writeHash("ep-"+id);
 }
-/* The hash names the selected place, anabasis_map.html#trapezus, or episode,
+/* The hash names the selected place, index.html#trapezus, or episode,
    #ep-tarsus-mutiny. Written without a history entry, read on load and on
    hashchange; the zoom is never touched. */
 function writeHash(id){
@@ -1373,6 +1415,7 @@ renderList();
 setStage(route.length);
 runIntro();
 applyHash();
+document.getElementById("fallback").remove();
 })();
 </script>
 </body>

@@ -201,6 +201,17 @@ geometry untouched; see `data/raw/README.md`).
   Baeteman 2007, Heyvaert 2012 and 2013, Pournelle 2003 and 2007, Salles 2012 and
   Walstra 2010; the descriptions are in the raw file.
 
+**The gulfs of Miletus and Ephesus** come from AWMC's open water, base and Classical layer
+(`data/raw/awmc_open_water_classical_miletus_ephesus.geojson`, ODbL 1.0), through
+`scripts/seed_paleo_aegean.py`. `data/paleo_aegean.json` is a derivative database and is under
+ODbL too, unlike the rest of `data/`; the pages carry the credit.
+
+**The Tigris above Baghdad and the Euphrates by Babylon** come from Olof Pedersén's *ANE Waters*
+(`data/raw/ane_waters_pedersen_ancient.geojson`, CC BY 4.0), through `scripts/seed_paleo_rivers.py`.
+
+**The added lakes** come from AWMC's `inland_water` (`data/raw/awmc_inland_water_lakes.geojson`, ODbL 1.0),
+Copais from ETOPO 2022, through `scripts/seed_paleo_lakes.py`; `data/paleo_lakes.json` is under ODbL too.
+
 **The AWMC/Barrington shoreline** (`data/raw/gulf_shoreline_awmc_barrington.geojson`,
 from `AWMC/geodata`, ODbL 1.0) is committed for comparison and is not used: its
 Classical-period line is essentially the modern coast and its northern embayment is

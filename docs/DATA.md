@@ -30,9 +30,9 @@ in their `meta` blocks.
 | --- | --- | --- |
 | `id` | yes | stable slug, lowercase, underscores. Changing one breaks `ANCHORS` in the template. |
 | `name` | yes | the name as the map shows it |
-| `alt_names` | no | array; manuscript variants and modern equivalents |
+| `alt_names` | no | array; manuscript variants and modern equivalents; the pages leave out those the `modern` line already gives (`common.also_names`) |
 | `feature_type` | yes | free text, but stay in the existing vocabulary: `city`, `town`, `villages`, `river`, `river headwaters`, `region`, `district`, `plain`, `pass`, `mountain`, `mountain range`, `people/territory`, `island`, `sea`, `strait`, `harbour`, `peninsula`, `sanctuary`, `battlefield`, `earthwork`, `locality`, `fortified estate`, `city/state`, `island/battlefield`, `battlefield/city`, `city/estate`, `river/city`, `region/city`, `towns` |
-| `modern` | yes | modern place and country, or an honest "uncertain, <area>" |
+| `modern` | yes | where it is today, or an honest "uncertain, <area>"; the word `modern` stands before the first name that differs from that of 400 BC ("modern Trabzon, Turkey", but "Athens, Greece"). Turkey, never Turkiye (the build refuses it); Turkish letters, except where English has its own form (Istanbul, Izmir) |
 | `lat`, `lon` | yes | decimal degrees |
 | `coord_confidence` | yes | see below |
 | `route_sequence` | yes | integer 1–98, or `null` for places never reached. A stage is a **point** or a **region** (`common.stage_kind`, derived from `feature_type`: a `people/territory`, `region` or `district` is a region, 23 today); a region stage keeps its number, mentions and label but is never an endpoint of the inferred line, which passes through its extent (`legs.json` `through`); its coordinates are the label's position. The first and last stages must be points |
@@ -189,6 +189,30 @@ The build checks that every id is a place, that no form is both plain and ambigu
 that a word is at most one of a form, ignored or open, and that every open word has its
 note; the report names any ignore or open entry that no longer occurs in the text. `docs/NAME_REPORT.md`, rewritten by every build, lists what the index did
 not catch.
+
+## paleo_aegean.json
+
+The gulfs of Miletus and Ephesus in the Classical period, seeded by
+`scripts/seed_paleo_aegean.py` from the AWMC extract in `data/raw/`; **ODbL 1.0**, unlike the rest.
+`data/paleo_rivers.json` (CC BY 4.0, `scripts/seed_paleo_rivers.py`) has the same shape with one
+layer, `courses`, without a box: each line names its `river` (a place id), replaces the stretch of that
+river's stem between the points nearest its two ends, and may list the river lines it `absorbs`.
+`data/paleo_lakes.json` (**ODbL 1.0**, `scripts/seed_paleo_lakes.py`) has one layer, `added_lakes`, also
+without a box: each line is a closed ring with an `id`, drawn as a lake, and may name the modern lakes
+it `replaces`.
+
+`meta` as in `paleo.json`; `regions[]` holds `id`, `title` and `layers`, each layer as in
+`paleo.json`, and its coast layer also `water`: rings of the ancient sea inside the box, at which
+the build ends the rivers. `common.load_paleos()` gives both files as one list of regions and
+`substitute_all()` draws them in one after another. `geo["dropped"]` then holds the modern `coasts`
+and `lakes` that were replaced, at both levels, and the modern `rivers`: what the named rivers lost.
+
+## lakes.json
+
+The labels of the lakes, curated by hand: `{meta, lakes[]}`, each with `id`, `name` (the ancient name,
+or the modern where no ancient one is certain, which the map then puts in parentheses), `modern` (shown in parentheses, only where it differs),
+`lon`, `lat` (inside a lake the map draws; the build checks), `first` (the earliest witness looked up, or
+the atlas or gazetteer the name is from; null where there is none) and `note` (the tooltip).
 
 ## paleo.json
 
@@ -433,7 +457,7 @@ the candidates with their tiers); all 183 taken.
 
 | field | what |
 | --- | --- |
-| `highlights[]` | the owner's choice, by number, of the episodes the interactive map shows at every zoom and the SVG draws; edit this list to change it |
+| `highlights[]` | the owner's choice, by number, of the episodes the interactive map shows at every zoom; edit this list to change it |
 | `episodes[].n` | the number: the book in Roman numerals and its place in that book, `II.3`; kept once given, so a new episode takes the next free number of its book |
 | `episodes[].id` | a stable slug, lower-case words joined by hyphens; the map's hash `#ep-<id>` and the provenance entry `provenance.html#ep-<id>` |
 | `episodes[].title`, `summary` | a title and a one-line paraphrase, the summary at most 200 characters |
@@ -458,10 +482,10 @@ every episode, and every highlight an episode that is drawn.
 
 Curated by hand; read by every output. `version` and `status` (`pre-release` until the
 owner says the version is published, then `release`) and `date` (YYYY-MM-DD) make the
-line the index page and the SVG state (`common.release_line`); `repository` and `issues` are where the
+line the About page states (`common.release_line`); `repository` and `issues` are where the
 source lives and corrections go; `licences.code` and `licences.data` name the licence and
 its file, which must exist; `credits[]` is `{what, who, licence, url}` for every source
-the pages draw on, rendered on `index.html#credits`. Validated by
+the pages draw on, rendered on `about.html#credits`. Validated by
 `common.validate_release`.
 
 ## questions.json

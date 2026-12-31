@@ -6,11 +6,10 @@
 
 The outputs (see docs/ROADMAP.md), each from its own scripts/build_<output>.py:
 
-    dist/anabasis_map.html   the interactive map        build_map.py
+    dist/index.html          the interactive map        build_map.py
     dist/anabasis.html       the text, Dakyns            build_text.py
     dist/provenance.html     per-place sourcing          build_provenance.py
-    dist/anabasis_map.svg    static CSS-only map         build_svg.py
-    dist/index.html          landing page                (here)
+    dist/about.html          about the set, credits      (here)
 
 It also writes docs/NAME_REPORT.md, the list of capitalised words in the text that
 matched no place name, for a human to review (not with --check).
@@ -18,8 +17,9 @@ matched no place name, for a human to review (not with --check).
 Standard library only; the network is never touched. data/geo.json comes from
 scripts/fetch_geo.py and data/anabasis_dakyns.json from scripts/fetch_text.py, both
 committed. The build fails on invalid data and on any link, in any output, whose
-target does not exist. It also rewrites meta.counts in data/places.json so the
-numbers there cannot drift from the data.
+target does not exist. It also rewrites meta.counts in data/places.json,
+data/episodes.json, data/provenance.json and data/reconstructions.json so the numbers
+there cannot drift from the data.
 """
 
 import argparse
@@ -29,7 +29,6 @@ import sys
 import common
 import build_map
 import build_provenance
-import build_svg
 import build_text
 
 
@@ -55,11 +54,13 @@ def main():
     ok &= report(common.TEXT.name, common.validate_text(ctx.text))
     ok &= report(common.PLACES.name, common.validate_places(ctx.places, ctx.text_index, refs_required=True))
     ok &= report(common.GEO.name, common.validate_geo(ctx.geo_modern))
-    if ctx.paleo is None:
-        ok = report(common.PALEO.name, ["missing; run scripts/seed_paleo.py"])
+    if len({id(p["meta"]) for p in ctx.paleos}) < 4:
+        ok = report(common.PALEO.name, ["missing, or paleo_aegean.json, paleo_rivers.json or paleo_lakes.json is; run the scripts/seed_paleo*.py"])
     else:
-        ok &= report(common.PALEO.name, common.validate_paleo(ctx.paleo, ctx.geo_modern))
+        for region in ctx.paleos:
+            ok &= report(f"the reconstruction {region['id']}", common.validate_paleo(region, ctx.geo_modern))
         ok &= report(common.GEO.name + " with the reconstruction", common.validate_geo(ctx.geo))
+        ok &= report(common.LAKES.name, common.validate_lakes(common.load_lakes(), ctx.geo))
     for w in common.check_named_rivers(ctx.geo, ctx.places):
         print("warning:", w, file=sys.stderr)
     if ctx.areas is None:
@@ -117,6 +118,10 @@ def main():
     common.PLACES.write_text(json.dumps(ctx.places, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ctx.episodes["meta"]["counts"] = common.episode_counts(ctx.episodes)
     common.EPISODES.write_text(json.dumps(ctx.episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    entries = ctx.provenance["places"]
+    ctx.provenance["meta"]["counts"] = {"places": len(entries),
+                                        "pleiades_matches": sum(1 for e in entries.values() if e.get("pleiades"))}
+    common.PROVENANCE.write_text(json.dumps(ctx.provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if ctx.reconstructions is not None:
         common.refresh_reconstructions(ctx.reconstructions, ctx.places)
         common.RECONSTRUCTIONS.write_text(json.dumps(ctx.reconstructions, ensure_ascii=False, indent=2) + "\n",
@@ -130,9 +135,8 @@ def main():
         common.OUTPUTS["map"]: build_map.build(ctx),
         common.OUTPUTS["text"]: build_text.build(ctx),
         common.OUTPUTS["provenance"]: build_provenance.build(ctx),
-        common.OUTPUTS["svg"]: build_svg.build(ctx),
     }
-    outputs[common.OUTPUTS["index"]] = build_index(ctx)
+    outputs[common.OUTPUTS["about"]] = build_about(ctx)
     # the map selects its hash in script: a place id, or ep- and an episode id
     virtual = {common.OUTPUTS["map"]: {p["id"] for p in common.named(ctx.places["places"])}
                | {"ep-" + e["id"] for e in ctx.episodes["episodes"]}}
@@ -267,8 +271,8 @@ def name_report(ctx):
     return {"text": "\n".join(lines), "unmatched": len(rows), "open": len(open_q)}
 
 
-def build_index(ctx):
-    """dist/index.html: the four outputs, one sentence each."""
+def build_about(ctx):
+    """dist/about.html: the three other pages, one paragraph each."""
     c = ctx.places["meta"]["counts"]
     t = ctx.text["meta"]["counts"]
     pm = ctx.provenance["meta"]["counts"]
@@ -290,8 +294,8 @@ def build_index(ctx):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The march of the Ten Thousand</title>
-<meta name="description" content="Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, a static SVG map, and the provenance of every coordinate.">
+<title>About · The march of the Ten Thousand, 401–399 BC</title>
+<meta name="description" content="About a set of pages on Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, and the provenance of every coordinate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{common.FONTS}" rel="stylesheet">
@@ -326,11 +330,10 @@ code{{-webkit-hyphens:manual;hyphens:manual}}
 <body>
 <div class="page">
 <h1>The march of the Ten Thousand</h1>
-<p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
+<p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Three views of one dataset, each a single file.</p>
 <ul>
 <li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. {ec['episodes']} episodes of the story are numbered by book and placed where the text puts them: diamonds mark the {ec['highlights']} highlights, and every one with a secure location ({ec['drawn']}) as you zoom in or choose a book. {code(o['map'], 'trapezus')} opens on a place.</p></li>
 <li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. {code(o['text'], '4.7.24')} is the sea sighted.</p></li>
-<li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open {code(o['svg'], 'trapezus')} to highlight a place.</p></li>
 <li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
 </ul>
 <h2 id="feedback">Corrections and questions</h2>

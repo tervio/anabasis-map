@@ -7,7 +7,7 @@
     {
       "id": "villages-of-parysatis",
       "title": "Caenae and the villages of Parysatis",
-      "text": "Caenae now stands at Senn, opposite the Lesser Zab, where Rennell and Ainsworth put it, and the villages of Parysatis at Ainsworth's distance below it, eighteen to twenty miles of march; both of Xenophon's figures for the stretch then fall within the usual range. But Ainsworth names the spot after Tel Kunus on Lynch's survey of the Tigris and Tel Geloos on Rich's map, and Rich's own narrative puts Tel Geloos near Qayyarah, above Senn; Grote puts the villages on the Lesser Zab itself. A legible copy of Lynch's survey showing Tel Kunus, or another source that places the villages, would settle it.",
+      "text": "Caenae now stands at al-Sinn, opposite the Lesser Zab, where Rennell and Ainsworth put it, and the villages of Parysatis at Ainsworth's distance below it, eighteen to twenty miles of march; both of Xenophon's figures for the stretch then fall within the usual range. But Ainsworth names the spot after Tel Kunus on Lynch's survey of the Tigris and Tel Geloos on Rich's map, and Rich's own narrative puts Tel Geloos near Qayyarah, above al-Sinn; Grote puts the villages on the Lesser Zab itself. A legible copy of Lynch's survey showing Tel Kunus, or another source that places the villages, would settle it.",
       "places": [
         "villages_of_parysatis",
         "caenae",
@@ -88,7 +88,7 @@
     {
       "id": "the-armenian-rivers",
       "title": "The Teleboas and the Phasis of Book IV",
-      "text": "The Teleboas is drawn as the Karasu of Muş and the Phasis as the upper Aras, the usual readings; other editors read the Murat itself for the Teleboas, and Rennell would have the Phasis crossed by the bridge of Koban-kupri, shown as an alternative. Neither crossing is placed by the text.",
+      "text": "The Teleboas is drawn as the Karasu of Muş and the Phasis as the upper Aras, the usual readings; other editors read the Murat itself for the Teleboas, while the Phasis stands at Chesney's ford near Köprüköy, with Rennell's bridge of Koban-kupri, 9 km away, as an alternative. Neither crossing is placed by the text.",
       "places": [
         "teleboas_river",
         "phasis_river_armenia"
@@ -112,7 +112,7 @@
     {
       "id": "the-chalybes",
       "title": "The Chalybes of Book IV",
-      "text": "Seven stages and fifty parasangs through the Chalybes bring the army to the Harpasus. The dataset's label stands west of the Harpasus it then reaches, so the drawn line loops west and back. Koch (1850, pp. 102–103, 197) puts the Chalybes on this route, in the plain of Erzurum and the hills of the caravan road to Trebizond, and his army makes much the same loop; but he describes a country and gives no point. Ainsworth, Rennell and Paradeisopoulos put them further east, with a different Harpasus. A source that places them on the ground would settle it.",
+      "text": "Seven stages and fifty parasangs through the Chalybes bring the army to the Harpasus. The dataset's label stands west of the Harpasus it then reaches, so the drawn line loops west and back. Koch (1850, pp. 102–103, 197) puts the Chalybes on this route, in the plain of Erzurum and the hills of the caravan road to Trabzon, and his army makes much the same loop; but he describes a country and gives no point. Ainsworth, Rennell and Paradeisopoulos put them further east, with a different Harpasus. A source that places them on the ground would settle it.",
       "places": [
         "chalybes",
         "harpasus_river"
@@ -155,7 +155,7 @@
     {
       "id": "the-pontic-rivers",
       "title": "The Halys and the Iris",
-      "text": "Their points are Pleiades' centres of boxes over the whole course, 92 and 20 km from the drawn rivers. What the text describes is the mouths, which the fleet passed; a citable point for either mouth would put the marker where the text has it.",
+      "text": "Their points are the mouths of today, which is where the fleet passed them. Both rivers have built deltas since; a citable reconstruction of the coast of 400 BC there would put the markers where the ships saw the mouths.",
       "places": [
         "halys_river",
         "iris_river"

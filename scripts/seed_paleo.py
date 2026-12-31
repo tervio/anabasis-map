@@ -13,7 +13,7 @@ page's projected space (vertices are kept or dropped, never moved), rounds to th
 decimals, and writes the file with a source, a confidence and a note on every line.
 The build (scripts/common.py) then drops the modern Natural Earth geometry inside each
 replace_box and draws these lines instead, keeping the dropped modern coast aside to be
-drawn dotted. Re-running overwrites data/paleo.json; lasting hand decisions go into the
+drawn dotted, with the modern course of the rivers Xenophon names. Re-running overwrites data/paleo.json; lasting hand decisions go into the
 tables here, not into the file.
 
 What is taken and what is not, and why, is in docs/DECISIONS.md and docs/SOURCES.md.
@@ -34,7 +34,7 @@ SOURCE = ("B. Geyer and M. Sauvage, maps of the head of the Gulf in M. Sauvage (
           "Arthur de Graauw (Ancient Ports - Ports Antiques, ancientportsantiques.com), "
           "file TigrisEuphrates.kml, CC BY 4.0")
 SOURCE_SHORT = "Geyer and Sauvage 2020, digitised by de Graauw (CC BY 4.0)"
-LEGEND = "Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline"
+LEGEND = "head of the Persian Gulf after Geyer and Sauvage 2020"
 
 # Standard parallel of the page's projection and the basemap's simplification
 # tolerance, both as in scripts/fetch_geo.py.

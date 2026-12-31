@@ -11,6 +11,21 @@ Verdicts: **chosen** (used by a wave), **second best** (decent, kept at hand),
 **dead end** (does not contain what was hoped), **poor** (contains it, but too rough
 or too wrong to use).
 
+## River courses and silted gulfs since 400 BC (2026-12-31)
+
+| source | what it gives | licence | verdict |
+| --- | --- | --- | --- |
+| AWMC `open_water_awmc_work` (github.com/AWMC/geodata): `open_water_base` with `classical_open_water` | the Classical sea at Miletus, Ephesus, the Thermaic Gulf and the Achelous; neither file is a coast without the other | ODbL | **chosen** for Miletus and Ephesus: `data/paleo_aegean.json` |
+| AWMC `inland_water` | lakes and marshes; no ancient course of the Tigris or the Euphrates, and it has the modern Lake Razazah | ODbL | **dead end** for the rivers; **chosen** for the lakes Natural Earth lacks: `data/paleo_lakes.json`. Its outlines are not dated, and Copais there climbs the hills |
+| Natural Earth `ne_10m_lakes_europe` | modern outlines of İznik, Akşehir, Burdur, Manyas and others; no drained lake | public domain | **second best**: the atlas has them all in one style |
+| Mamassis, Moustakas and Zarkadoulas (NTUA, itia.ntua.gr 1539) | the levels of Copais, 92 to 97 m, after Constantinidis 1984 | not stated | **authority** for the level drawn, cited |
+| El Ouahabi et al. 2017, *The Holocene*, doi:10.1177/0959683617715702 | the lake of Antioch in cores and settlements over 4,000 years | copyright | **authority** for leaving it out, cited |
+| E. Farinetti, *Boeotian Landscapes*, Leiden dissertation | the Copais basin and its settlements by period | open access | **not read**: the one part fetched was not a readable PDF |
+| J. Jotheri 2016, *Holocene avulsion history of the Euphrates and Tigris rivers*, Durham thesis 11752 | the courses by period, mapped: the Tigris at Samarra (Fig. 4.4), the Euphrates by Babylon (Fig. 3.3) | no reuse of data without the author's consent | **authority**, cited, not traced |
+| O. Pedersén, *ANE Waters* (Zenodo 6384045) | modern, Islamic, ancient and geological waters of the Mesopotamian plain, "incomplete and provisional", most detailed at Babylon | CC BY 4.0 | **chosen** for the Tigris above Baghdad and the Euphrates by Babylon, where the thesis agrees: `data/paleo_rivers.json`; not followed below Baghdad |
+| Rutishauser et al. 2017, *Geosciences* 7, 109 | palaeochannels of the Çukurova from TanDEM-X and CORONA, undated for the first millennium BC | CC BY 4.0 | **poor** for 400 BC: calls the history unresolved |
+| Brückner 2003, CIESM Workshop Monographs 24, pp. 51-56 | the Maeander's advance from the authors and from cores | not stated | background, cited for the gulf's least certain part |
+
 ## The head of the Persian Gulf c. 400 BC (Wave 4, 2026-09-30)
 
 | source | what it gives | licence | verdict |
@@ -124,6 +139,7 @@ to hold, and the verdict now.
 | Natural Earth 10m populated places (v5.1.2, the GitHub mirror) | 405 towns in the box, the provincial capitals and larger towns; none of the villages the reconstructions name in eastern Anatolia (Hınıs, Pasinler, Kağızman, Aydıntepe, Oltu) | public domain | **chosen** as one of the two gazetteers the roadmap allows for coordinating an identification |
 | Pleiades `places.csv` and `names.csv` (the isawnyu/pleiades-datasets mirror) | the ancient sites at the modern places the authors name (Tyana at Kemerhisar, Kelainai at Dinar, Colossae at Honaz, Myriandos, Soura, Circesium, Nimrud, Nineveh, Ukbara, al-Sinn, Baiberdon at Bayburt, Zigana, Phasiane at Pasinler, the Taochoi, Kalpe, Salmydessos, Thynias, Bizye), and records whose description names a modern place | CC BY | **chosen** as the other gazetteer; its rough points (Thapsacus, Sittace, the Chalos) were not used |
 | HydroRIVERS (above) | the confluences the authors name: the Great Zab's, the Botan's, the Adhaim's | HydroSHEDS licence | **chosen** for three waypoints, the point read off the reach data |
+| R. D. Barnett, "Xenophon and the Wall of Media", *JHS* 83 (1963) 1-26, doi:10.2307/628451 | the trench at Umm Raus, the battlefield at al-Nasiffiyat, the distances between | copyright; read as archive.org's text on 2026-12-31, not committed | **chosen** as a citation for the King's Ditch and its alternative (`docs/DECISIONS.md`); no waypoint, since the text is not in `data/raw/` |
 | Lendle 1995, Manfredi 1986, Mitford 2000, Brennan 2005, the Landmark *Anabasis* 2021, Reade 2015 | the modern reconstructions, leg by leg | copyright | **dead end** for this session: unreachable; where the readable sources report their views (Paradeisopoulos on Lendle's Phasis, on Lehmann-Haupt, on Sagona) the view is in a note with the reporting page, never a waypoint |
 | Koch 1850, Kiepert's maps (Anthon 1848, Crosby 1875) | the other public-domain reconstructions and their maps | public domain | **second best**: not committed; a georeferenced Kiepert map would be the `georeferenced` coordinate method the file provides for |
 | GeoNames, OpenStreetMap Nominatim | the modern villages the allowed gazetteers lack | CC BY / ODbL | **not tried** in Wave 9, on purpose: the roadmap allowed Natural Earth and Pleiades, and the villages stayed notes until a gazetteer was admitted |

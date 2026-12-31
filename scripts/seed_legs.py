@@ -352,12 +352,14 @@ LEGS = {
         notes=[B("Paradeisopoulos, GRBS 54 (2014) 220-254, makes the 125 parasangs from the Araxes to Pylae cover about 379 km, some 3 km a parasang, and reads the parasang here as an hour's march; the diagnostic in data/route.json tests the figure against the inferred path.")]),
     "babylonia": dict(
         figures=[("From this place Cyrus marched through Babylonia three stages--twelve parasangs", {})],
+        span=[32, 34],
         clues=[("through Babylonia three stages, twelve parasangs; the midnight review on the third stage", "From this place Cyrus marched through Babylonia three stages--twelve parasangs")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=0)],
         notes=[]),
     "kings_ditch": dict(
         figures=[("From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops", {})],
-        clues=[("one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media", "a deep sunk trench was reached, thirty feet broad, and eighteen feet deep"),
+        span=[32, 34],
+clues=[("one stage, three parasangs, in order of battle; in the middle of the day's march the trench, thirty feet broad and eighteen deep, running twelve parasangs inland to the wall of Media", "a deep sunk trench was reached, thirty feet broad, and eighteen feet deep"),
                ("the trench left a narrow passage of twenty feet by the Euphrates, through which the army passed", "Between the Euphrates and the trench was a narrow passage")],
         constraints=[dict(kind="bank", river="euphrates", side="right", clue=1)],
         attested=1,
@@ -404,7 +406,7 @@ LEGS = {
                ("on the first of these stages Caenae lay across the river, sending loaves, cheese and wine over on skin rafts", "it was a well-to-do place named Caenae")],
         constraints=[dict(kind="bank", river="tigris", side="left", clue=0), dict(kind="corridor", river="tigris", max_km=15, clue=0)],
         attested=0,
-        notes=["Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at Senn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for Senn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."]),
+        notes=["Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at al-Sinn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for al-Sinn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."]),
     "zapatas_river": dict(
         figures=[("From this place they advanced four desert stages--twenty parasangs--keeping the Tigris on the left", {"stathmoi": 4, "parasangs": 20})],
         span=[42, 44],
@@ -491,7 +493,7 @@ LEGS = {
         notes=[]),
     "harpasus_river": dict(
         clues=[("the Harpasus, four hundred feet broad", "After this the Hellenes reached the river Harpasus")],
-        notes=["No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md).",
+        notes=["No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Çoruh by convention (docs/DECISIONS.md).",
                "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.1 adds a halt of fifteen days in the captured settlements, which Xenophon does not have."]),
     "scythini": dict(
         figures=[("Hence they marched through the Scythenians four stages--twenty parasangs--through a long level country to more villages", {})],
@@ -511,7 +513,7 @@ LEGS = {
         figures=[("From this point the Hellenes marched through the country of the Macrones three stages--ten parasangs, and on the first day they reached the river", {"span": ["theches", "colchis"]})],
         clues=[("three stages, ten parasangs, through the Macrones; on the first day the frontier river, rugged country on the right and another river on the left to be crossed; the Macrones make a road through the trees", "through the country of the Macrones three stages--ten parasangs")],
         attested=0,
-        notes=["The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trebizond) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."]),
+        notes=["The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trapezus) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."]),
     "colchis": dict(
         clues=[("the Macrones conduct them three days to the Colchian border; the Colchians drawn up on a great accessible mountain chain, carried in columns", "for three days conducted them on their march, until they had brought them safely to the confines of the Colchians")],
         notes=[]),
@@ -576,9 +578,9 @@ LEGS = {
     "calpe": dict(
         voyage=("Xenophon, lastly, took vessels, and disembarking on the confines of Thrace and the Heracleotid",
                 dict(lat=41.11787, lon=31.29989, what="the landing on the confines of Thrace and the Heracleotid",
-                     identification="the river of Alabli, the ancient Elaeus", source="ainsworth1844", page="217",
+                     identification="the river of Alaplı, the ancient Elaeus", source="ainsworth1844", page="217",
                      coord_method={"method": "gazetteer", "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"},
-                     note="The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios.")),
+                     note="The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alaplı, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Düzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alaplı itself as the Kales (844962), 12 km east of its Elaios.")),
         clues=[("Xenophon's division takes ship at Heraclea, lands on the confines of Thrace and the Heracleotid and pushes through the heart of the country", "Xenophon, lastly, took vessels, and disembarking on the confines of Thrace and the Heracleotid"),
                ("Xenophon advances through the heart of the country, his cavalry in front, and hears from old men on the road that the Arcadians are besieged on a knoll", "Xenophon advanced through the heart of the country; and his cavalry pushing on in front"),
                ("a long step back to Heraclea, a long leap across to Chrysopolis; the shortest road is to Calpe Haven", "it is a long step back to Heraclea and a long leap across to Chrysopolis"),
@@ -619,14 +621,14 @@ LEGS = {
         attested=0,
         notes=["The figure-less march from the Delta to Salmydessus; the Melinophagi stage is a representative point between them."]),
     "salmydessus": dict(
-        clues=[("Salmydessus, where ships bound for the Black Sea run aground on the shoal that runs far out to sea", "This is a point at which many trading vessels bound for the Black Sea run aground")],
+        clues=[("Salmydessus, where ships bound for the Euxine (Black Sea) run aground on the shoal that runs far out to sea", "This is a point at which many trading vessels bound for the Black Sea run aground")],
         constraints=[dict(kind="corridor", coast=True, max_km=25, clue=0)],
         attested=0),
     "lampsacus": dict(
         mode="sail", sail=("cited", "From this place they sailed across to Lampsacus"),
         clues=[("the Hellenes in villages on the road to the sea, Medosades' villages, after Seuthes moved his camp away", "the Hellenes took up their quarters in some villages, selecting those in which they could best supply their commissariat, on the road to the sea"),
                ("from there they sailed across to Lampsacus", "From this place they sailed across to Lampsacus")],
-        notes=["The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Black Sea because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."]),
+        notes=["The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Euxine (Black Sea) because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."]),
     "ophrynium": dict(
         clues=[("Xenophon goes on from Lampsacus to Ophrynium the next day and sacrifices there", "The next day Xenophon went on to Ophrynium and sacrificed")],
         notes=["The text names Xenophon only, but the march through the Troad sets out \"from that place\" (7.8.1), so the army is taken to have been with him (case D66 of docs/DECISIONS.md; Ophrynium became a stage on the owner's answer to C3 of docs/MISSING_PLACES.md). The text gives no way from Lampsacus; the Hellespont shore past Abydos and Dardanus is the obvious one."]),
@@ -708,9 +710,11 @@ REGIONS = {
                     sources=["Xenophon: through Arabia with the Euphrates on the right, five desert stages from the Araxes to the Mascas; his Arabia is the steppe along the left bank"]),
         finds=["Thence he marched on through Arabia, keeping the Euphrates on the right"],
         note="No polygon exists (the satrapy map's Arabia is 500 km away). The extent is the Euphrates corridor from the Araxes to the Mascas, within 20 km of the river, the bank the army kept."),
-    "babylonia": dict(
-        extent=dict(kind="polygon", confidence="conventional"),
-        note="The satrapy map's Babylon (data/areas.json); Pylae lies 35 km outside it and the King's Ditch inside, so the path enters it on this leg, as the text has the army enter Babylonia after the Gates."),
+    "babylonia": dict(        extent=dict(kind="argued", shape="corridor", river="euphrates", max_km=20, between=["pylae", "kings_ditch"], confidence="argued",
+                    sources=["Xenophon: from the Gates Cyrus marched through Babylonia three stages, twelve parasangs, and the trench was met on the next day's march: his Babylonia begins at Pylae"],
+                    why_not_polygon="the satrapy map's Babylon (data/areas.json) begins 38 km from Pylae in a straight line and 10 km beyond the King's Ditch; the text has the army in Babylonia from the Gates on"),
+        finds=["From this place Cyrus marched through Babylonia three stages--twelve parasangs"],
+        note="The polygon in data/areas.json is not used: it begins 10 km beyond the King's Ditch, and the text has the army in Babylonia from the Gates on. The extent is the Euphrates corridor from Pylae to the Ditch, within 20 km of the river."),
     "media": dict(
         extent=dict(kind="argued", shape="corridor", river="tigris", max_km=20, between=["opis", "villages_of_parysatis"], confidence="argued",
                     sources=["Xenophon: six desert stages through Media from Opis, on the Tigris, to the villages of Parysatis, and on from them with the Tigris on the left, Caenae across the river: the Media the army saw is the left bank of the Tigris"],
@@ -740,7 +744,7 @@ REGIONS = {
         note="No polygon exists. A disc of 30 km about the label: five stages of march, so the region is at least that wide."),
     "chalybes": dict(
         extent=dict(kind="argued", shape="disc", radius_km=30, confidence="argued",
-                    sources=["Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gumushane uplands, west of the dataset's Harpasus"]),
+                    sources=["Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gümüşhane uplands, west of the dataset's Harpasus"]),
         finds=["From this place they marched through the Chalybes (1) seven stages, fifty parasangs"],
         note="No polygon exists. A disc of 30 km about the label. The dataset places the Chalybes west of the Harpasus it then reaches, so the path loops west and back; the parasang diagnostic records what that costs."),
     "scythini": dict(
@@ -791,9 +795,9 @@ REGIONS = {
         note="Unknown: the Delta constrains nothing; its marker is placed midway along the line between the Thynian and the Melinophagi markers."),
     "melinophagi": dict(
         extent=dict(kind="argued", shape="corridor", coast=True, max_km=15, between=[[28.25, 41.5], "salmydessus"], confidence="argued",
-                    sources=["Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Black Sea coast south of Salmydessus, where the label stands"]),
+                    sources=["Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Euxine (Black Sea) coast south of Salmydessus, where the label stands"]),
         finds=["Keeping the Pontus on their right, they passed through the millet-eating (3) Thracians"],
-        note="No polygon exists. The Black Sea coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."),
+        note="No polygon exists. The Euxine (Black Sea) coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."),
     "troad": dict(
         extent=dict(kind="polygon", confidence="conventional"),
         note="The Greek map's Troad (data/areas.json), the coastal face west of Dardania; Ophrynium lies inside it and Mount Ida on the polygon's edge, so the leg between them starts in it."),
@@ -817,7 +821,7 @@ BRANCHES = [
                 ("two companies of Menon's division lost crossing the mountains into the plain", "During their passage over the mountains into the plain, two companies")],
          constraints=[dict(kind="avoid", around="cilician_gates", radius_km=15, clue=1)],
          why_uncertain="the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took",
-         notes=["Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gulek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gulek pass to Menon and Cyrus a pass near Tyana."]),
+         notes=["Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gülek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gülek pass to Menon and Cyrus a pass near Tyana."]),
     dict(id="sea-party-to-cerasus", case="D2", name="the sea party", unit="the sick, the men over forty, the boys and women and the spare baggage", who="Philesius and Sophaenetus, the two eldest generals",
          size="not given", mode="sail", start="trapezus", end="cerasus",
          sail=("cited", "On board the vessels they embarked the sick, and those above forty years of age"),

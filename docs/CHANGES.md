@@ -77,8 +77,8 @@ the research folded in" and after).
 - **The look (2026-12-31):** both maps draw the land in an earth colour and the sea in the
   lakes' colour; lines of prose run to 170 mm, the text width of an A4 page, where the
   window allows; the line with the version, the credits and the corrections link is gone
-  from the map, the text and the provenance page (the index page keeps all three).
-  The text, the provenance and the index page are justified, with hyphens, where the column is wide enough.
+  from the map, the text and the provenance page (the About page keeps all three).
+  The text, the provenance and the About page are justified, with hyphens, where the column is wide enough.
 - **The map's edge (2026-12-31):** the interactive map no longer zooms or pans beyond its
   basemap. Egypt's label moved into the Nile Delta; Persia, Hyrcania, Syracuse, Leontini,
   Thurii and the Lotus-eaters are listed but not drawn, and their record says so.
@@ -99,4 +99,45 @@ the research folded in" and after).
   people under the pointer is underlined and ringed, and a click on its label opens its record.
 - **The map's introduction (2026-12-31):** rewritten to say what a click opens and how to
   see more, and shown in full except in a window under 760 px high. The map page no longer
-  links to the SVG; the index page does.
+  links to the SVG; the About page does.
+- **The map is the landing page (2026-12-31):** `index.html` is the interactive map (it was
+  `anabasis_map.html`), and the page that was the index is `about.html`. A message stands in for
+  the map until it is drawn, or where the script does not run, with links to the SVG and the
+  text; a phone-sized screen is told that the map is made for a larger one.
+- **A figure mended (2026-12-31):** the About page counts 176 places matched to Pleiades, as the
+  provenance page does; it said 174. The build now recounts them.
+- **Ancient names, modern names (2026-12-31):** a place's line says "modern" before a name that
+  differs from that of 400 BC (171 of 202 places); Turkey, and Turkish towns with their letters;
+  the sea label is Euxine (Black Sea); no nineteenth-century spellings in our own prose, only
+  where a traveller is quoted. The river by Heraclea is the Gülüç, not "Gulunc".
+- **Two stages renamed (2026-12-31):** "Snowy plain in Armenia" and "Underground villages in
+  Armenia", for "near Erzurum": Armenia is the name the villagers give Xenophon (4.5.34).
+- **Three rivers moved (2026-12-31):** the Halys (from 39.925, 35.169) and the Iris (from 40.584,
+  36.557) to their mouths, which the fleet passed; the Armenian Phasis (from 39.95, 41.6) to
+  Chesney's ford on the Aras near Köprüköy. The line of march changes only on either side of the
+  Phasis. The rivers Xenophon names are no longer drawn twice.
+- **The SVG's labels of peoples (2026-12-31):** each stands in or beside its own country; the
+  Mossynoeci and the Tibareni had been pushed far west and inland.
+- **A selected river is lit (2026-12-31):** its whole line turns a darker blue on the interactive
+  map, and a click on the line selects the river. The Maeander is drawn to the sea, and from the
+  side of Celaenae.
+- **No SVG map (2026-12-31):** the static SVG is no longer published or linked; it may come back
+  as a separate piece of work.
+- **The sea at Miletus and Ephesus (2026-12-31):** both stand by the water again. The gulfs that the
+  Maeander and the Cayster have filled are drawn as in the Classical period, after the Ancient World
+  Mapping Center, with the modern shore and the Maeander's modern course dotted; at the head of the
+  Persian Gulf the modern Euphrates and Shatt al-Arab are dotted too. Lake Razazah, a modern basin,
+  is gone, and the Euphrates' Hilla branch by Babylon stays when one zooms in.
+- **The Tigris and the Euphrates in their ancient beds (2026-12-31):** the Tigris between Samarra and
+  Baghdad up to 14 km west of today's, and the Euphrates through Babylon, after Olof Pedersén's
+  *ANE Waters*; the modern beds are dotted. No leg of the
+  march changes for it.
+- **The King's Ditch before the battlefield (2026-12-31):** moved from 33.0, 44.25 to 33.28, 43.818, near
+  Falluja, on Xenophon's distances, with Barnett's Umm Raus as an alternative. The march no longer
+  passes the battlefield and turns back.
+- **Lakes (2026-12-31):** named on the map, a modern name always in parentheses, and seventeen added that the
+  basemap lacked, among them Copais by Thebes and Boebeis, both since drained; the Dead Sea is whole. The
+  lake of Antioch is left out, because it was very small or absent about 400 BC. No leg changes.
+- **Seas (2026-12-31):** the Mediterranean is "The Sea (Mediterranean)", and the Propontis (Marmara Sea) is named
+  once one zooms in a little.
+- **Mount Taurus is "Mountains of Cilicia" (2026-12-31):** the name Taurus is not found before Theophrastus.

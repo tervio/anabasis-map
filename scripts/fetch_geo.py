@@ -41,7 +41,9 @@ Wave 7 adds a second level of detail and the rivers Xenophon names:
     on a drawn line at every zoom. A stem runs upstream from the anchor reach along the
     contributor of greatest discharge and downstream until the reach joins a river
     larger than itself, or to the sea where the table says `to_mouth` (the Iris, whose
-    name the ancients kept below the larger Lycus). Where the identification is the conventional one among several
+    name the ancients kept below the larger Lycus, and the Maeander). Where the table
+    names a `head` the stem comes down from that reach (the Maeander's, on the side of
+    Celaenae). Where the identification is the conventional one among several
     (Teleboas, Harpasus, the Armenian Phasis: docs/DECISIONS.md) the line says so, and
     the point is never moved: the distance from the place to its line is recorded and
     scripts/common.py warns above 5 km. Rivers the table marks `none` get no line and
@@ -106,10 +108,10 @@ FINE_RIVER_ORDER = 5
 # is the usual one among several (docs/DECISIONS.md), and `none` where no line is drawn,
 # with the reason. Reach ids are HydroRIVERS v1.0 (data/raw/README.md).
 NAMED_RIVERS = {
-    "maeander_river": {"reach": 20655939, "identification": "secure", "note": "the Buyuk Menderes; the stem traced upstream follows the greater discharge, which is the Curuksu side above the Dinar branch"},
+    "maeander_river": {"reach": 20655939, "head": 20647181, "to_mouth": True, "identification": "secure", "note": "the Büyük Menderes, from the branch that comes down from Işıklı, the side of Celaenae where Xenophon has it rise (1.2.7), to the sea; the other branch, the Banaz, carries a little more water"},
     "marsyas_river": {"reach": None, "identification": "none", "note": "the spring-fed stream at Dinar is below 1 m3/s and is not in HydroRIVERS at this cut; the nearest reach is 32 km away and is a different stream"},
-    "cydnus_river": {"reach": 20678190, "identification": "secure", "note": "the Berdan (Tarsus) Cayi"},
-    "psarus_river": {"reach": 20677533, "identification": "secure", "note": "the Seyhan (Sarus); the stem is the Zamanti branch, the greater discharge above the Goksu junction"},
+    "cydnus_river": {"reach": 20678190, "identification": "secure", "note": "the Berdan (Tarsus) Çayı"},
+    "psarus_river": {"reach": 20677533, "identification": "secure", "note": "the Seyhan (Sarus); the stem is the Zamanti branch, the greater discharge above the Göksu junction"},
     "pyramus_river": {"reach": 20678782, "identification": "secure", "note": "the Ceyhan"},
     "carsus_river": {"reach": None, "identification": "none", "note": "the Merkez Su between the walls of the Gates is below 1 m3/s; the nearest reach, 16 km away, is a different stream"},
     "chalus_river": {"reach": 20690406, "identification": "secure", "note": "the Quwayq (Queiq) at Aleppo"},
@@ -121,19 +123,19 @@ NAMED_RIVERS = {
     "physcus_river": {"reach": None, "identification": "none", "note": "read as the Adhaim by some and the Diyala by others (the dataset says 'probably the Adhaim or Diyala'); the point lies 24 km from either, so neither is drawn as the Physcus"},
     "zapatas_river": {"reach": 20693357, "identification": "secure", "note": "the Great Zab, from its last reach above the Tigris, where the crossing has been placed since the owner's answer to b1 of docs/CORRECTIONS.md (until then the point and this stem stood on the Lesser Zab)"},
     "centrites_river": {"reach": 20657989, "identification": "secure", "note": "the Botan (Bohtan) Su, the usual identification; the crossing has stood at its mouth since the owner's answer to b3 of docs/CORRECTIONS.md (until then 40 km south of the river, in the Carduchian mountains)"},
-    "teleboas_river": {"reach": 20639898, "identification": "conventional", "note": "the Karasu of Mus, the conventional reading; other editors read the Murat itself or a stream further east"},
+    "teleboas_river": {"reach": 20639898, "identification": "conventional", "note": "the Karasu of Muş, the conventional reading; other editors read the Murat itself or a stream further east"},
     "euphrates_sources": {"reach": 20632132, "identification": "conventional", "note": "the headwater stem of the Murat nearest the point; which branch Xenophon's 'sources' are is not settled"},
-    "phasis_river_armenia": {"reach": 20615314, "identification": "conventional", "note": "the upper Aras in the Pasinler plain, the usual identification of Book IV's Phasis; the point lies 25 km west of the stem"},
-    "harpasus_river": {"reach": 20604424, "identification": "conventional", "note": "the Coruh, the conventional reading; others read the Kelkit or a stream nearer Bayburt"},
+    "phasis_river_armenia": {"reach": 20615314, "identification": "conventional", "note": "the upper Aras in the Pasinler plain, the usual identification of Book IV's Phasis"},
+    "harpasus_river": {"reach": 20604424, "identification": "conventional", "note": "the Çoruh, the conventional reading; others read the Kelkit or a stream nearer Bayburt"},
     "phasis_colchis": {"reach": 20565620, "identification": "secure", "note": "the Rioni at Poti; the place is the city and river together"},
     # the rivers added on the owner's answers to docs/MISSING_PLACES.md (2026-10-21)
-    "carcasus_river": {"reach": 20631068, "identification": "conventional", "note": "the Ilyas Cayi, Barrington's Karkasos, a tributary of the Bakircay (the Caicus); whether it is the stream the raiders crossed depends on where the tower stood"},
+    "carcasus_river": {"reach": 20631068, "identification": "conventional", "note": "the İlyas Çayı, Barrington's Karkasos, a tributary of the Bakırçay (the Caicus); whether it is the stream the raiders crossed depends on where the tower stood"},
     "selinus_scillus": {"reach": None, "identification": "none", "note": "the stream past Krestena is below 1 m3/s and is not in HydroRIVERS at this cut; the nearest reach, 3 km away, is the Alpheus itself"},
-    "thermodon_river": {"reach": 20587798, "identification": "secure", "note": "the Terme Cayi to its mouth, which the fleet passed"},
-    "iris_river": {"reach": 20607078, "identification": "secure", "to_mouth": True, "note": "the Yesilirmak from Tokat (Comana) by Amasya to the sea; traced down to the mouth past the Kelkit, the ancient Lycus, which carries about as much water and would otherwise be taken for the main stem"},
-    "halys_river": {"reach": 20576932, "identification": "secure", "note": "the Kizilirmak, traced up from its mouth by Kirikkale and Kayseri to Sivas; Pleiades' point, which the dataset uses, is the centre of a box over the whole course"},
-    "parthenius_river": {"reach": 20577133, "identification": "secure", "note": "the Bartin Cayi to its mouth"},
-    "lycus_river": {"reach": 20585622, "identification": "conventional", "note": "the Gulunc Cayi east of Karadeniz Eregli, Barrington's Lykos at Heraclea"},
+    "thermodon_river": {"reach": 20587798, "identification": "secure", "note": "the Terme Çayı to its mouth, which the fleet passed"},
+    "iris_river": {"reach": 20607078, "identification": "secure", "to_mouth": True, "note": "the Yeşilırmak from Tokat (Comana) by Amasya to the sea; traced down to the mouth past the Kelkit, the ancient Lycus, which carries about as much water and would otherwise be taken for the main stem"},
+    "halys_river": {"reach": 20576932, "identification": "secure", "note": "the Kızılırmak, traced up from its mouth by Kırıkkale and Kayseri to Sivas"},
+    "parthenius_river": {"reach": 20577133, "identification": "secure", "note": "the Bartın Çayı to its mouth"},
+    "lycus_river": {"reach": 20585622, "identification": "conventional", "note": "the Gülüç Çayı east of Karadeniz Ereğli, Barrington's Lykos at Heraclea"},
 }
 
 # Standard parallel of the page's projection (see src/map.template.html).
@@ -142,7 +144,13 @@ K = math.cos(math.radians(38))
 # Natural Earth records the modern hydrography. These have no place on a map of 401 BC:
 # reservoirs are twentieth-century, and these channels are modern canals.
 DROP_LAKE_CLASSES = {"Reservoir"}
+# Lake Razazah (Bahr al-Milh, west of Karbala) is a basin filled in the twentieth century with the
+# Euphrates' surplus from Lake Habbaniyah, which Natural Earth does not class as a reservoir.
+DROP_LAKE_NAMES = {"Lake Razazah"}
 DROP_RIVER_NAMES = {"Suez Canal", "Ismailiya Canal", "Gharraf Canal", "Hindiyah Channel"}
+# Natural Earth rivers kept at the fine level too, where HydroRIVERS has no line: the Hilla branch,
+# on which Babylon stood, carries too little of the river today to pass the discharge cut.
+FINE_KEEP_RIVERS = {"Shatt al Hillah"}
 
 
 # ---- fetching --------------------------------------------------------------------
@@ -241,11 +249,12 @@ def reach_lines(f):
     return [g["coordinates"]] if g["type"] == "LineString" else list(g["coordinates"])
 
 
-def stem(anchor, by_id, ups, to_mouth=False):
+def stem(anchor, by_id, ups, to_mouth=False, head=None):
     """The main stem through a reach: upstream along the contributor of greatest
     discharge to the source, downstream while the reach stays the largest contributor
     of the next one (it stops where the river joins a larger river), or to the sea with
-    to_mouth, for a river whose name the ancients kept below a larger tributary."""
+    to_mouth, for a river whose name the ancients kept below a larger tributary. With a
+    head, the stem comes down from that reach instead of up the greatest discharge."""
     dis = lambda i: by_id[i]["properties"]["DIS_AV_CMS"]
     down, cur = [anchor], anchor
     while True:
@@ -256,6 +265,14 @@ def stem(anchor, by_id, ups, to_mouth=False):
             break
         down.append(nd)
         cur = nd
+    if head is not None:
+        above, cur = [], head
+        while cur != anchor:
+            above.append(cur)
+            cur = by_id[cur]["properties"]["NEXT_DOWN"]
+            if cur not in by_id:
+                raise SystemExit(f"NAMED_RIVERS: the head {head} does not flow to the anchor {anchor}")
+        return above + down
     up, cur = [], anchor
     while True:
         us = [u for u in ups.get(cur, []) if u in by_id]
@@ -295,7 +312,7 @@ def named_rivers(places, by_id, ups, clip, tol, min_extent):
             continue
         if spec["reach"] not in by_id:
             raise SystemExit(f"NAMED_RIVERS: reach {spec['reach']} for {pid} is not in the file")
-        chain = stem(spec["reach"], by_id, ups, spec.get("to_mouth", False))
+        chain = stem(spec["reach"], by_id, ups, spec.get("to_mouth", False), spec.get("head"))
         used.update(chain)
         geom = linemerge(MultiLineString([LineString(l) for i in chain for l in reach_lines(by_id[i]) if len(l) > 1]))
         pieces = []
@@ -382,7 +399,7 @@ def main():
     river_feats = [f for f in raw["rivers"] if river_name(f["properties"]) not in DROP_RIVER_NAMES]
     rivers = process_lines(river_feats, clip, args.tolerance, args.min_extent)
 
-    lake_feats = [f for f in raw["lakes"] if f["properties"].get("featurecla") not in DROP_LAKE_CLASSES]
+    lake_feats = [f for f in raw["lakes"] if f["properties"].get("featurecla") not in DROP_LAKE_CLASSES and f["properties"].get("name") not in DROP_LAKE_NAMES]
     lakes = process_rings(lake_feats, clip, args.tolerance, args.min_extent)
 
     # Wave 7: the fine level and the named rivers
@@ -392,6 +409,7 @@ def main():
     feats, by_id, ups = load_hydrorivers()
     named, not_drawn, used = named_rivers(places, by_id, ups, clip, args.fine_tolerance, args.fine_min_extent)
     fine_riv, n_reaches = fine_rivers(feats, used, clip, args.fine_tolerance, args.fine_min_extent, FINE_RIVER_ORDER)
+    fine_kept = process_lines([f for f in river_feats if river_name(f["properties"]) in FINE_KEEP_RIVERS], clip, args.fine_tolerance, args.fine_min_extent)
     for n in named:
         flag = "  (more than 5 km: recorded, not corrected)" if n["distance_km"] > 5 else ""
         print(f"named river {n['id']}: {n['reaches']} reaches, {len(n['pts'])} vertices, {n['distance_km']} km from the place{flag}", file=sys.stderr)
@@ -411,6 +429,7 @@ def main():
             "coordinate_system": "WGS84 decimal degrees, [lon, lat], 3 decimals",
             "excluded": {
                 "lake_classes": sorted(DROP_LAKE_CLASSES),
+                "lake_names": sorted(DROP_LAKE_NAMES),
                 "river_names": sorted(DROP_RIVER_NAMES),
             },
             "counts": {},
@@ -421,18 +440,18 @@ def main():
         "named_rivers": named,
         "fine": {
             "meta": {
-                "what": "the same coasts and lakes at a finer tolerance, and rivers from HydroRIVERS; the interactive map shows these above its zoom threshold, the SVG draws the fine coasts and lakes with the coarse rivers",
+                "what": "the same coasts and lakes at a finer tolerance, and rivers from HydroRIVERS; the interactive map shows these above its zoom threshold",
                 "simplify_tolerance_deg": args.fine_tolerance,
                 "min_extent_deg": args.fine_min_extent,
                 "rivers_source": "HydroRIVERS v1.0 (Lehner and Grill 2013), data/raw/hydrorivers_v10_box.geojson.gz, geometry only",
                 "rivers_licence": "HydroSHEDS licence: free for non-commercial and commercial use with attribution",
                 "rivers_order": FINE_RIVER_ORDER,
-                "rivers_rule": f"reaches of ORD_FLOW <= {FINE_RIVER_ORDER} (mean discharge of at least 10 m3/s), the named stems left out, consecutive reaches merged into lines at the junctions",
+                "rivers_rule": f"reaches of ORD_FLOW <= {FINE_RIVER_ORDER} (mean discharge of at least 10 m3/s), the named stems left out, consecutive reaches merged into lines at the junctions; and from Natural Earth, for want of a reach: " + ", ".join(sorted(FINE_KEEP_RIVERS)),
                 "rivers_reaches": n_reaches,
                 "counts": {},
             },
             "coasts": [pts for _, pts in fine_coasts],
-            "rivers": [{"name": "", "pts": pts} for pts in fine_riv],
+            "rivers": [{"name": "", "pts": pts} for pts in fine_riv] + [{"name": river_name(p), "pts": pts} for p, pts in fine_kept],
             "lakes": [{"name": p.get("name") or "", "pts": pts} for p, pts in fine_lakes],
         },
     }
@@ -446,7 +465,7 @@ def main():
     }
     doc["fine"]["meta"]["counts"] = {
         "coast_pieces": len(fine_coasts), "coast_vertices": sum(len(pts) for _, pts in fine_coasts),
-        "river_pieces": len(fine_riv), "river_vertices": sum(len(pts) for pts in fine_riv),
+        "river_pieces": len(fine_riv) + len(fine_kept), "river_vertices": sum(len(pts) for pts in fine_riv) + sum(len(pts) for _, pts in fine_kept),
         "lake_pieces": len(fine_lakes), "lake_vertices": sum(len(pts) for _, pts in fine_lakes),
     }
     doc["meta"]["counts"] = {

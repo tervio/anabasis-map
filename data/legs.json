@@ -2,7 +2,7 @@
   "meta": {
     "title": "The legs of the march: what Xenophon says between each pair of point stages, and the regions each passes through",
     "seeded_by": "scripts/seed_legs.py",
-    "seeded": "2026-11-05",
+    "seeded": "2026-12-31",
     "source": "data/anabasis_dakyns.json (H. G. Dakyns' translation, Project Gutenberg #1170); every ref is the section mark in force where the phrase stands, computed from the text",
     "rule": "a stage is a point or a region (common.stage_kind); one leg per consecutive pair of point stages, the region stages between them in `through` with the extent the path must enter; a figure's span is the pair of stage numbers it is measured between, a region's marker counting as a stage; stathmoi and parasangs are totals of the figures; where the parasang count covers only some of the leg's stages it is kept as parasangs_partial and parasangs stays empty; halt_days are the days spent at the leg's end and halts_within those spent at a region inside it; a clue is a short paraphrase of the text, never a quotation at length and never a commentator's view, which goes into notes with its citation; attested names the clue whose road, pass, valley or crossing the path follows; a constraint with until or after applies only before or after the named region is entered",
     "modes": {
@@ -38,13 +38,13 @@
       "region_stages": 23,
       "regions_passed": 23,
       "extents_by_kind": {
-        "polygon": 4,
-        "argued": 18,
+        "polygon": 3,
+        "argued": 19,
         "unknown": 1
       },
       "argued_extents_by_shape": {
         "disc": 9,
-        "corridor": 7,
+        "corridor": 8,
         "polygon": 2
       },
       "excursions": 1,
@@ -1262,11 +1262,24 @@
           "id": "babylonia",
           "seq": 33,
           "extent": {
-            "kind": "polygon",
-            "confidence": "conventional",
-            "source": "data/areas.json"
+            "kind": "argued",
+            "shape": "corridor",
+            "river": "euphrates",
+            "max_km": 20,
+            "between": [
+              "pylae",
+              "kings_ditch"
+            ],
+            "confidence": "argued",
+            "sources": [
+              "Xenophon: from the Gates Cyrus marched through Babylonia three stages, twelve parasangs, and the trench was met on the next day's march: his Babylonia begins at Pylae"
+            ],
+            "why_not_polygon": "the satrapy map's Babylon (data/areas.json) begins 38 km from Pylae in a straight line and 10 km beyond the King's Ditch; the text has the army in Babylonia from the Gates on",
+            "refs": [
+              "1.7.1"
+            ]
           },
-          "note": "The satrapy map's Babylon (data/areas.json); Pylae lies 35 km outside it and the King's Ditch inside, so the path enters it on this leg, as the text has the army enter Babylonia after the Gates."
+          "note": "The polygon in data/areas.json is not used: it begins 10 km beyond the King's Ditch, and the text has the army in Babylonia from the Gates on. The extent is the Euphrates corridor from Pylae to the Ditch, within 20 km of the river."
         }
       ],
       "stathmoi": 4,
@@ -1279,7 +1292,7 @@
           "read": "From this place Cyrus marched through Babylonia three stages--twelve parasangs",
           "span": [
             32,
-            33
+            34
           ]
         },
         {
@@ -1288,7 +1301,7 @@
           "ref": "1.7.9",
           "read": "From this place Cyrus advanced one stage--three parasangs--with the whole body of his troops",
           "span": [
-            33,
+            32,
             34
           ]
         }
@@ -1679,7 +1692,7 @@
       ],
       "attested": 0,
       "notes": [
-        "Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at Senn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for Senn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."
+        "Caenae lay opposite the first of the four stages, so the four stages and twenty parasangs are one figure on the leg to the Zapatas, spanning [42, 44], and this leg has no count of its own (the owner's answer to P10 of docs/MENTION_AUDIT.md). Caenae stands at al-Sinn (Pleiades 894088) and the villages at Ainsworth's distance below it since the owner's answer to b1' (2026-11-05); Pleiades' point for al-Sinn falls on the army's side of the drawn river, inside a meander, though the text puts the city across it."
       ]
     },
     {
@@ -2305,7 +2318,7 @@
             "radius_km": 30,
             "confidence": "argued",
             "sources": [
-              "Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gumushane uplands, west of the dataset's Harpasus"
+              "Xenophon: seven stages, fifty parasangs, through the Chalybes before the Harpasus; the label stands in the Bayburt-Gümüşhane uplands, west of the dataset's Harpasus"
             ],
             "refs": [
               "4.7.13"
@@ -2380,7 +2393,7 @@
       "constraints": [],
       "attested": 1,
       "notes": [
-        "No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Coruh by convention (docs/DECISIONS.md).",
+        "No stage count between the Chalybes and the Harpasus. The Harpasus is read as the Çoruh by convention (docs/DECISIONS.md).",
         "Diodorus 14.29-31 (Perseus, data/raw/perseus_diodorus_11-17_grc4.xml.gz), not Xenophon, so a note and never a figure (docs/GREEK_CHECK.md, G11): Diodorus 14.29.1 adds a halt of fifteen days in the captured settlements, which Xenophon does not have."
       ]
     },
@@ -2594,7 +2607,7 @@
       "constraints": [],
       "attested": 0,
       "notes": [
-        "The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trebizond) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."
+        "The three stages are the same as the Macrones' three days of escort to the Colchian border (4.8.8), as Ainsworth (p. 190), Rennell (p. 249: seventeen parasangs for five marches from the Macrones to Trapezus) and Paradeisopoulos (2014, Table 3, p. 245: ten parasangs, three days, 4.8.1-8) all read them; so the figure spans Theches to the Colchian border and the escort is not counted again (docs/EPISODE_LOCATIONS.md, observation 2)."
       ],
       "halt_ref": "4.8.22"
     },
@@ -3068,14 +3081,14 @@
         "lat": 41.11787,
         "lon": 31.29989,
         "what": "the landing on the confines of Thrace and the Heracleotid",
-        "identification": "the river of Alabli, the ancient Elaeus",
+        "identification": "the river of Alaplı, the ancient Elaeus",
         "source": "ainsworth1844",
         "page": "217",
         "coord_method": {
           "method": "gazetteer",
           "detail": "Pleiades 844914 Elaios (river), the representative point; the ancient name Ainsworth gives, looked up"
         },
-        "note": "The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alabli, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Duzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alapli itself as the Kales (844962), 12 km east of its Elaios."
+        "note": "The text does not name the landing. Ainsworth 1844 p. 217 reads the confines as very probably the river of Alaplı, the ancient Elaeus, and takes Xenophon over the hills to the plain of Prusa ad Hypium (Düzce) and down to Calpe; Rennell 1816 p. 264 supposes the Sangarius (Sakarya) mouth. Ainsworth's is drawn: Xenophon puts the start of Asiatic Thrace close to Heraclea (6.4.1), Ainsworth knew the ground, and his long inland road fits Xenophon's arriving after Cheirisophus. Pleiades puts the river at Alaplı itself as the Kales (844962), 12 km east of its Elaios."
       }
     },
     {
@@ -3256,13 +3269,13 @@
             ],
             "confidence": "argued",
             "sources": [
-              "Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Black Sea coast south of Salmydessus, where the label stands"
+              "Xenophon: with the Pontus on the right, through the millet-eating Thracians to Salmydessus; so they hold the Euxine (Black Sea) coast south of Salmydessus, where the label stands"
             ],
             "refs": [
               "7.5.8"
             ]
           },
-          "note": "No polygon exists. The Black Sea coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."
+          "note": "No polygon exists. The Euxine (Black Sea) coast from the latitude of the Delta's indicative point north to Salmydessus, within 15 km of the sea."
         }
       ],
       "stathmoi": null,
@@ -3299,7 +3312,7 @@
           "ref": "7.5.8"
         },
         {
-          "text": "Salmydessus, where ships bound for the Black Sea run aground on the shoal that runs far out to sea",
+          "text": "Salmydessus, where ships bound for the Euxine (Black Sea) run aground on the shoal that runs far out to sea",
           "ref": "7.5.8"
         }
       ],
@@ -3386,7 +3399,7 @@
       "constraints": [],
       "attested": null,
       "notes": [
-        "The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Black Sea because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."
+        "The voyage leaves the Propontis shore below Selybria, where the text has the army quartered (7.5.15, 7.7.1); Wave 8 had it leave Salmydessus on the Euxine (Black Sea) because the dataset's order was wrong, which Wave 9 corrected (docs/DECISIONS.md)."
       ],
       "sail": {
         "why": "cited",
@@ -3804,7 +3817,7 @@
         "1.2.21"
       ],
       "notes": [
-        "Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gulek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gulek pass to Menon and Cyrus a pass near Tyana."
+        "Menon was in Cilicia before Cyrus crossed, so not by the pass Cyrus waited below, which the dataset puts at the Gülek pass (Ainsworth 1844 p. 44): the branch keeps 15 km from it. Rennell 1816 pp. 44-46 reads it the other way, giving the Gülek pass to Menon and Cyrus a pass near Tyana."
       ],
       "why_uncertain": "the text names no road or pass for Menon's way; the line is the least-cost way from Iconium through Lycaonia to Tarsus that keeps 15 km from the pass Cyrus took"
     },

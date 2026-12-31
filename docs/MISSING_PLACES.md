@@ -159,7 +159,7 @@ proposal.
 
   ```json
   {"id": "atarneus", "name": "Atarneus", "feature_type": "city",
-   "modern": "Kale Tepe near Dikili, Izmir Province, Turkiye",
+   "modern": "Kale Tepe near Dikili, Izmir Province, Turkey",
    "lat": 39.0915, "lon": 26.9213, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "route_nearby", "book": 7,
      "detail": "Passed by on the way from Certonus into the plain of the Caicus.",
@@ -206,7 +206,7 @@ proposal.
   ```json
   {"id": "carcasus_river", "name": "River Carcasus", "alt_names": ["Karkasos"],
    "feature_type": "river",
-   "modern": "probably the Ilyas Cayi, a tributary of the Bakircay, Turkiye",
+   "modern": "probably the Ilyas Cayi, a tributary of the Bakircay, Turkey",
    "lat": 39.2535, "lon": 27.3463, "coord_confidence": "low", "route_sequence": null,
    "mentions": [{"kind": "route", "book": 7,
      "detail": "Barely recrossed by Xenophon's raiding party in its fighting retreat from Asidates' tower, half of them wounded.",
@@ -256,7 +256,7 @@ proposal.
   ```json
   {"id": "ophrynium", "name": "Ophrynium", "alt_names": ["Ophryneion"],
    "feature_type": "city",
-   "modern": "near Intepe (Erenkoy), Canakkale Province, Turkiye",
+   "modern": "near Intepe (Erenkoy), Canakkale Province, Turkey",
    "lat": 40.0247, "lon": 26.3378, "coord_confidence": "high", "route_sequence": 86,
    "mentions": [{"kind": "route", "book": 7,
      "detail": "The day after the landing Xenophon sacrifices whole swine here to Zeus Meilichios and gets good omens; the march through the Troad sets out from here.",
@@ -316,7 +316,7 @@ proposal.
 
   ```json
   {"id": "parium", "name": "Parium", "feature_type": "city",
-   "modern": "Kemer, Canakkale Province, Turkiye",
+   "modern": "Kemer, Canakkale Province, Turkey",
    "lat": 40.4237, "lon": 27.0703, "coord_confidence": "high", "route_sequence": null,
    "mentions": [
     {"kind": "referenced", "book": 7,
@@ -348,7 +348,7 @@ proposal.
 
   ```json
   {"id": "abydos", "name": "Abydos", "feature_type": "city",
-   "modern": "Maltepe near Canakkale, Turkiye",
+   "modern": "Maltepe near Canakkale, Turkey",
    "lat": 40.1942, "lon": 26.4113, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 1,
      "detail": "Clearchus raises Cyrus' third army in the Chersonese over against it.",
@@ -371,7 +371,7 @@ proposal.
 
   ```json
   {"id": "aspendus", "name": "Aspendus", "feature_type": "city",
-   "modern": "Belkis, Antalya Province, Turkiye",
+   "modern": "Belkis, Antalya Province, Turkey",
    "lat": 36.9404, "lon": 31.1697, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "contingent_origin", "book": 1,
      "detail": "Aspendians, with Cilicians, guard Epyaxa on her visit to Cyrus.",
@@ -395,7 +395,7 @@ proposal.
 
   ```json
   {"id": "soli", "name": "Soli", "feature_type": "city",
-   "modern": "Viransehir, Mersin Province, Turkiye",
+   "modern": "Viransehir, Mersin Province, Turkey",
    "lat": 36.7401, "lon": 34.5392, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 1,
      "detail": "Its seaboard people, like those of Issi, stay put when Tarsus empties before Cyrus.",
@@ -418,7 +418,7 @@ proposal.
 
   ```json
   {"id": "tralles", "name": "Tralles", "feature_type": "city",
-   "modern": "Aydin, Turkiye",
+   "modern": "Aydin, Turkey",
    "lat": 37.8598, "lon": 27.8346, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 1,
      "detail": "Cyrus holds the deserters' wives and children there, and promises to give them back.",
@@ -442,7 +442,7 @@ proposal.
 
   ```json
   {"id": "phocaea", "name": "Phocaea", "feature_type": "city",
-   "modern": "Foca, Izmir Province, Turkiye",
+   "modern": "Foca, Izmir Province, Turkey",
    "lat": 38.6703, "lon": 26.7566, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "person_origin", "book": 1,
      "detail": "Cyrus' concubine the Phocaean, witty and beautiful, taken when the King plunders the camp.",
@@ -502,7 +502,7 @@ proposal.
   ```json
   {"id": "mardi", "name": "Country of the Mardi", "alt_names": ["Mardians"],
    "feature_type": "people/territory",
-   "modern": "uncertain; Barrington places a Mardoi? in the Saray plain east of Lake Van, Turkiye",
+   "modern": "uncertain; Barrington places a Mardoi? in the Saray plain east of Lake Van, Turkey",
    "lat": 38.8361, "lon": 44.1118, "coord_confidence": "region", "route_sequence": null,
    "mentions": [{"kind": "contingent_origin", "book": 4,
      "detail": "Mardian mercenaries of Orontas and Artuchas, with Armenians and Chaldaeans, hold the far bank of the Centrites.",
@@ -716,7 +716,7 @@ proposal.
 
   ```json
   {"id": "thermodon_river", "name": "River Thermodon", "feature_type": "river",
-   "modern": "Terme Cayi, Samsun Province, Turkiye",
+   "modern": "Terme Cayi, Samsun Province, Turkey",
    "lat": 41.2052, "lon": 36.9756, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [
     {"kind": "referenced", "book": 5,
@@ -741,7 +741,7 @@ proposal.
 
   ```json
   {"id": "iris_river", "name": "River Iris", "feature_type": "river",
-   "modern": "Yesilirmak, Turkiye",
+   "modern": "Yesilirmak, Turkey",
    "lat": 40.5839, "lon": 36.5568, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [
     {"kind": "referenced", "book": 5,
@@ -764,7 +764,7 @@ proposal.
 
   ```json
   {"id": "halys_river", "name": "River Halys", "feature_type": "river",
-   "modern": "Kizilirmak, Turkiye",
+   "modern": "Kizilirmak, Turkey",
    "lat": 39.9247, "lon": 35.1686, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [
     {"kind": "referenced", "book": 5,
@@ -789,7 +789,7 @@ proposal.
 
   ```json
   {"id": "parthenius_river", "name": "River Parthenius", "feature_type": "river",
-   "modern": "Bartin Cayi, Bartin Province, Turkiye",
+   "modern": "Bartin Cayi, Bartin Province, Turkey",
    "lat": 41.6308, "lon": 32.3117, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [
     {"kind": "referenced", "book": 5,
@@ -822,7 +822,7 @@ proposal.
 
   ```json
   {"id": "lycus_river", "name": "River Lycus", "feature_type": "river",
-   "modern": "Gulunc Cayi near Karadeniz Eregli, Turkiye",
+   "modern": "Gulunc Cayi near Karadeniz Eregli, Turkey",
    "lat": 41.2489, "lon": 31.5307, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [{"kind": "route_nearby", "book": 6,
      "detail": "Flows, about two hundred feet broad, through the flat country of Heraclea where the army lay.",
@@ -850,7 +850,7 @@ proposal.
   ```json
   {"id": "mariandyni", "name": "Country of the Mariandyni", "alt_names": ["Mariandynians"],
    "feature_type": "people/territory",
-   "modern": "between the Sakarya and the Billaios (Filyos), around Karadeniz Eregli, Turkiye",
+   "modern": "between the Sakarya and the Billaios (Filyos), around Karadeniz Eregli, Turkey",
    "lat": 41.0035, "lon": 31.4414, "coord_confidence": "region", "route_sequence": null,
    "mentions": [{"kind": "route", "book": 6,
      "detail": "Heraclea, where the army comes to anchor, lies in their territory.",
@@ -877,7 +877,7 @@ proposal.
 
   ```json
   {"id": "cyzicus", "name": "Cyzicus", "feature_type": "city",
-   "modern": "Belkiz Kale, Balikesir Province, Turkiye",
+   "modern": "Belkiz Kale, Balikesir Province, Turkey",
    "lat": 40.3856, "lon": 27.8832, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 7,
      "detail": "Anaxibius, sailing from Byzantium, meets Aristarchus, the new governor, there.",
@@ -905,7 +905,7 @@ proposal.
 
   ```json
   {"id": "bisanthe", "name": "Bisanthe", "alt_names": ["Rhaedestus"], "feature_type": "city",
-   "modern": "Tekirdag, Turkiye",
+   "modern": "Tekirdag, Turkey",
    "lat": 40.9784, "lon": 27.5080, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 7,
      "detail": "The finest of Seuthes' seaboard places, promised to Xenophon as his home and then never named again.",
@@ -971,7 +971,7 @@ proposal.
 
   ```json
   {"id": "ganos", "name": "Ganos", "feature_type": "town",
-   "modern": "Ganos, Tekirdag Province, Turkiye",
+   "modern": "Ganos, Tekirdag Province, Turkey",
    "lat": 40.7505, "lon": 27.3244, "coord_confidence": "high", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 7,
      "detail": "One of the three seaboard forts Seuthes had promised Xenophon and now never names.",
@@ -995,7 +995,7 @@ proposal.
 
   ```json
   {"id": "neontichos", "name": "Neontichos", "feature_type": "town",
-   "modern": "uncertain, Propontis coast west of Marmara Ereglisi, Turkiye",
+   "modern": "uncertain, Propontis coast west of Marmara Ereglisi, Turkey",
    "lat": 41.0179, "lon": 27.8245, "coord_confidence": "medium", "route_sequence": null,
    "mentions": [{"kind": "referenced", "book": 7,
      "detail": "One of the three seaboard forts Seuthes had promised Xenophon and now never names.",

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "The names of the lakes on the map",
+    "edited": "2026-12-31",
+    "rule": "The ancient name where there is one, the modern name in parentheses where it differs; `first` is the earliest witness looked up, or the atlas or gazetteer the name is taken from; null where no ancient name is certain: `name` is then the modern one, and the map puts it in parentheses, as it does the modern name of a sea."
+  },
+  "lakes": [
+    {"id": "urmia", "name": "Lake Mantiane", "modern": "Urmia", "lon": 45.43, "lat": 37.69, "first": "Strabo 11.14.8", "note": "The name is first found in Strabo."},
+    {"id": "van", "name": "Lake Thopitis", "modern": "Van", "lon": 42.96, "lat": 38.65, "first": "Strabo 11.14.8", "note": "Strabo has it as Arsene or Thopitis; the usual modern spelling is Thospitis."},
+    {"id": "tuz", "name": "Lake Tatta", "modern": "Tuz", "lon": 33.41, "lat": 38.77, "first": "Strabo 12.5.4", "note": "The name is first found in Strabo."},
+    {"id": "sevan", "name": "Lake Lychnitis", "modern": "Sevan", "lon": 45.34, "lat": 40.35, "first": "Barrington Atlas 88", "note": "The name is the Barrington Atlas's; not in Strabo."},
+    {"id": "dead-sea", "name": "Salt Sea", "modern": "Dead Sea", "lon": 35.47, "lat": 31.43, "first": "Genesis 14.3, Numbers 34.3, Joshua 12.3", "note": "The name it has in the Hebrew Bible. The Greek and Roman names, Asphaltitis and the Dead Sea, are known from later authors."},
+    {"id": "karalis", "name": "Lake Coralis", "modern": "Beyşehir", "lon": 31.51, "lat": 37.79, "first": "Strabo 12.6.1", "note": "The name is first found in Strabo; the atlas has Karalis."},
+    {"id": "egirdir", "name": "Lake Eğirdir", "lon": 30.86, "lat": 38.06, "first": null, "note": "No ancient name is certain."},
+    {"id": "labeatis", "name": "Lake Labeatis", "modern": "Skadar", "lon": 19.32, "lat": 42.19, "first": "Pleiades 481890", "note": "The name is the Barrington Atlas's."},
+    {"id": "ohrid", "name": "Lake Lychnitis", "modern": "Ohrid", "lon": 20.72, "lat": 41.04, "first": "Diodorus 16.8.1", "note": "Named in Diodorus' account of Philip II's Illyrian war of 358 BC."},
+    {"id": "prespa", "name": "Lake Prespa", "lon": 21.01, "lat": 40.91, "first": null, "note": "No ancient name is certain."},
+    {"id": "bitter", "name": "Bitter Lakes", "lon": 32.41, "lat": 30.32, "first": "Strabo 17.1.25", "note": "The canal of Necho and Darius (Herodotus 2.158) ran by them; their modern shape is that of the Suez Canal."},
+    {"id": "galilee", "name": "Sea of Chinnereth", "modern": "Sea of Galilee", "lon": 35.59, "lat": 32.81, "first": "Numbers 34.11, Joshua 12.3", "note": "The name it has in the Hebrew Bible; Strabo (16.2.16) has Gennesaritis."},
+    {"id": "syvash", "name": "Lake Sapra", "modern": "Syvash", "lon": 35.15, "lat": 45.42, "first": "Strabo 7.4.1", "note": "A lagoon of the Maeotis, 'the Rotten' lake of Strabo."},
+    {"id": "copais", "name": "Lake Copais", "lon": 23.1, "lat": 38.45, "first": "Herodotus 8.135", "note": "Named by Herodotus; Thucydides (4.93) has the people of Copae and 'the others round the lake'. Drained at the end of the nineteenth century."},
+    {"id": "boebeis", "name": "Lake Boebeis", "modern": "Karla", "lon": 22.76, "lat": 39.51, "first": "Herodotus 7.129", "note": "Named by Herodotus. Drained in 1962."},
+    {"id": "prasias", "name": "Lake Prasias", "lon": 23.66, "lat": 40.95, "first": "Herodotus 5.15-17", "note": "Named by Herodotus; which lake he meant is disputed, and this is the Barrington Atlas's choice. Drained in the 1930s."},
+    {"id": "kerkinitis", "name": "Lake Cercinitis", "modern": "Kerkini", "lon": 23.17, "lat": 41.21, "first": "Pleiades 491635", "note": "The name is the Barrington Atlas's."},
+    {"id": "gygaea", "name": "Lake Gygaea", "modern": "Marmara", "lon": 28.02, "lat": 38.62, "first": "Herodotus 1.93", "note": "Named by Herodotus, beside the tombs of the Lydian kings north of Sardis."},
+    {"id": "aksehir", "name": "Lake Akşehir", "lon": 31.43, "lat": 38.53, "first": null, "note": "No ancient name is certain."},
+    {"id": "eber", "name": "Lake Eber", "lon": 31.18, "lat": 38.66, "first": null, "note": "No ancient name is certain."},
+    {"id": "ascania", "name": "Lake Ascania", "modern": "İznik", "lon": 29.53, "lat": 40.45, "first": "Scylax, in Strabo 12.4.8", "note": "Strabo quotes the name from Scylax of Caryanda, a century before the march."},
+    {"id": "burdur", "name": "Lake Ascania", "modern": "Burdur", "lon": 30.2, "lat": 37.75, "first": "Pleiades 638774", "note": "The name is the Barrington Atlas's; a second lake of the name, in Pisidia."},
+    {"id": "anaua", "name": "Lake of Anaua", "modern": "Acıgöl", "lon": 29.86, "lat": 37.83, "first": "Herodotus 7.30", "note": "Herodotus tells of a city Anaua and a lake that gives salt, on Xerxes' road from Celaenae to Colossae."},
+    {"id": "dascylitis", "name": "Lake Dascylitis", "modern": "Manyas", "lon": 27.97, "lat": 40.19, "first": "Hecataeus, in Strabo 12.3.22", "note": "Named after Dascylium, the seat of Pharnabazus. Strabo quotes the name from Hecataeus of Miletus, a century before the march."},
+    {"id": "apolloniatis", "name": "Lake Apolloniatis", "modern": "Uluabat", "lon": 28.6, "lat": 40.18, "first": "Strabo 12.8.10", "note": "The name is first found in Strabo."},
+    {"id": "cildir", "name": "Lake Çıldır", "lon": 43.24, "lat": 41.04, "first": null, "note": "No ancient name is known here."},
+    {"id": "arsissa", "name": "Lake Arsissa", "modern": "Erçek", "lon": 43.59, "lat": 38.68, "first": "Pleiades 874358", "note": "The name is the Barrington Atlas's."},
+    {"id": "trichonis", "name": "Lake Trichonis", "lon": 21.55, "lat": 38.56, "first": "Pleiades 541162", "note": "The name is the Barrington Atlas's, and still in use."},
+    {"id": "bolbe", "name": "Lake Bolbe", "modern": "Volvi", "lon": 23.55, "lat": 40.66, "first": "Thucydides 1.58, 4.103", "note": "Named by Thucydides."}
+  ]
+}

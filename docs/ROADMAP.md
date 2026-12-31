@@ -13,14 +13,15 @@ makes is the Google Fonts stylesheet.
 
 | file | what | script |
 | --- | --- | --- |
-| `anabasis_map.html` | the interactive map (exists) | `scripts/build_map.py` |
-| `anabasis_map.svg` | static SVG map, CSS-only hover tooltips and `:target` highlight, no JavaScript | `scripts/build_svg.py` |
+| `index.html` | the interactive map, the landing page (`anabasis_map.html` until 2026-12-31) | `scripts/build_map.py` |
 | `anabasis.html` | the text of the *Anabasis* in H. G. Dakyns' translation, every paragraph anchored, every place name linked to the map | `scripts/build_text.py` |
 | `provenance.html` | one entry per place: how its coordinates were arrived at, with sources | `scripts/build_provenance.py` |
-| `index.html` | a short landing page linking the four | `scripts/build.py` |
+| `about.html` | about the set: the outputs, corrections, credits (`index.html` until 2026-12-31) | `scripts/build.py` |
 
-The SVG need not match every feature of the HTML map. It must show the same picture:
-same projection, same basemap, same route, same markers.
+A static SVG of the map (CSS-only tooltips, no script) was an output until 2026-12-31. It is
+set aside as a possible follow-up: `scripts/build_svg.py OUT.svg` still makes it, but nothing
+builds, publishes or links it, and it is not kept in step with the map. The passages below that
+mention it or "both maps" record how it was made.
 
 ## Conventions
 
@@ -42,8 +43,8 @@ same projection, same basemap, same route, same markers.
   resolves to `#1.2.6` if the next mark is `1.2.10`. A chapter citation `1.2` resolves
   to `#1.2`. The build does this resolution (`common.TextIndex.resolve`); nothing else
   should.
-- A place on the map is addressed by its id: `anabasis_map.html#trapezus` selects the
-  place and pans to it; `anabasis_map.svg#trapezus` highlights it via `:target`;
+- A place on the map is addressed by its id: `index.html#trapezus` selects the
+  place and pans to it;
   `provenance.html#trapezus` is its provenance entry.
 - Links between outputs are relative paths within `dist/`.
 - The build fails on any link, in any output, whose target does not exist.
@@ -58,6 +59,10 @@ same projection, same basemap, same route, same markers.
 | `data/anabasis_dakyns.json` | the text, structured | `scripts/fetch_text.py` from the raw file | never |
 | `data/provenance.json` | per-place sourcing | hand, seeded by `scripts/fetch_pleiades.py` | yes |
 | `data/name_index.json` | surface forms in the text mapped to place ids | hand, seeded by script | yes |
+| `data/paleo_aegean.json` | the gulfs of Miletus and Ephesus, Classical (ODbL) | `scripts/seed_paleo_aegean.py` | never |
+| `data/paleo_rivers.json` | the Tigris above Baghdad and the Euphrates by Babylon c. 400 BC | `scripts/seed_paleo_rivers.py` | never |
+| `data/paleo_lakes.json` | lakes of c. 400 BC the basemap lacks (ODbL) | `scripts/seed_paleo_lakes.py` | never |
+| `data/lakes.json` | the names of the lakes on the map | hand | yes |
 | `data/paleo.json` | reconstructed ancient geography drawn in place of the modern basemap where it matters (Wave 4) | hand-digitised, each line with a source | yes |
 | `data/areas.json` | territories of peoples and nations, one polygon per place id where an extent can be argued or sourced (Waves 5–6) | hand-digitised or seeded by `scripts/fetch_regions.py`, each with a source | yes |
 | `data/raw/etopo2022_15s_box.tif` | ETOPO 2022 surface elevation, 15 arc-seconds, cut to the map box, Int16 metres (Wave 7) | download, cut with `gdal_translate`; the command is in `data/raw/README.md` | never |

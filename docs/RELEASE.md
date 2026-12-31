@@ -5,42 +5,42 @@ not publish is done; publishing waits on the owner's go after the review below.
 
 | step | what | state |
 | --- | --- | --- |
-| 1 | the owner's review of the four pages, the go or no-go | **waiting on the owner**: the tour below |
+| 1 | the owner's review of the pages, the go or no-go | **waiting on the owner**: the tour below |
 | 2 | hosting: the repository public, `dist/` on GitHub Pages | prepared: `.github/workflows/pages.yml`, idle while the repository is private; the switch is the commands below |
-| 3 | licences: MIT for the code, CC BY-SA 4.0 for the data and docs | done: `LICENSE`, `LICENSE-DATA.md`, `data/release.json`; credits on `index.html#credits` |
+| 3 | licences: MIT for the code, CC BY-SA 4.0 for the data and docs | done: `LICENSE`, `LICENSE-DATA.md`, `data/release.json`; credits on `about.html#credits` |
 | 4 | a way to send corrections | done: GitHub issues (live once public) with a template; the open questions on `provenance.html#open-questions` (`data/questions.json`); every page links both |
-| 5 | versions | done: the index page and the SVG state the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
+| 5 | versions | done: the About page states the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
 
 ## The review tour (step 1)
 
 Open `dist/` in a browser (any of the files; they need no server) and look at what changed
 since the last review:
 
-1. `index.html`: the new sections at the foot, "Corrections and questions" and "Credits
+1. `about.html`: the new sections at the foot, "Corrections and questions" and "Credits
    and licences", and the version line.
 2. `provenance.html#open-questions`: the nine questions put to readers (ten until Charmande was answered in Wave 12). Is the list the
    right one, and is the tone right for strangers?
-3. `anabasis_map.html#ophrynium`: the new stage, and the leg from Lampsacus split there.
-4. `anabasis_map.html#zapatas_river`: the Zapatas at the Great Zab's mouth; with Caenae at
+3. `index.html#ophrynium`: the new stage, and the leg from Lampsacus split there.
+4. `index.html#zapatas_river`: the Zapatas at the Great Zab's mouth; with Caenae at
    Senn and the villages of Parysatis at Ainsworth's distance below it (Wave 12, b1′), the
    leg from Caenae runs at 6.5 km a parasang and the leg from Opis at 5.8, neither
    flagged (`#villages_of_parysatis`, `#caenae`).
-5. `anabasis_map.html#centrites_river`: the crossing at the Botan's mouth; the Carduchian
+5. `index.html#centrites_river`: the crossing at the Botan's mouth; the Carduchian
    episodes (III.12 to IV.4) re-placed along the redrawn leg.
-6. `anabasis_map.html#halys_river` and `#iris_river`: the two Pleiades points that stand
+6. `index.html#halys_river` and `#iris_river`: the two Pleiades points that stand
    92 and 20 km off their rivers. Acceptable for a first version, or should the mouths be
    taken from the river lines (a new rule)?
-7. `anabasis_map.html#mariandyni`, `#atarneus`, `#parium`, `#thurii`: some of the 26 new
+7. `index.html#mariandyni`, `#atarneus`, `#parium`, `#thurii`: some of the 26 new
    places, with "Show places he only mentions" ticked.
-8. `anabasis_map.html#antandrus`, `#carsus_river`, `#mossynoeci`: the corrected points and
+8. `index.html#antandrus`, `#carsus_river`, `#mossynoeci`: the corrected points and
    labels; the stage slider's region markers (Syria, Arabia, Media) now mid-leg.
 9. `anabasis.html#4.7.24`: the new links (5.6.9, the
    Pontic rivers).
 10. On an iPad, upright and lying: the four pages (checked in WebKit at iPad sizes on
     2026-12-31, not on a real iPad; phones are not a target).
-11. `anabasis_map.html#ceramon_agora` and `#caystru_pedion`: the two points moved in
+11. `index.html#ceramon_agora` and `#caystru_pedion`: the two points moved in
     Phrygia, and the line between them.
-12. `anabasis_map.html#theches` and `#gymnias`: the alternatives from the papers on
+12. `index.html#theches` and `#gymnias`: the alternatives from the papers on
     Theches, and the rewritten open question.
 
 ## Before going public

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · The march of the Ten Thousand, 401–399 BC</title>
+<meta name="description" content="About a set of pages on Xenophon's Anabasis: an interactive map of every place named, the text with every section anchored, and the provenance of every coordinate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A; --river-sel:#7CC4EA;
+  --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
+  --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --lake-label:#7FB4C6; --episode:#F07F9C;
+  --relief-blend:hard-light; --relief-opacity:.6;
+  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="dark"]){}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6; --river-sel:#1B5C8F;
+    --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
+    --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --lake-label:#3F7480; --episode:#A8325A;
+    --relief-blend:hard-light; --relief-opacity:.55;
+  }
+}
+:root[data-theme="light"]{
+  --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6; --river-sel:#1B5C8F;
+  --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
+  --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --lake-label:#3F7480; --episode:#A8325A;
+  --relief-blend:hard-light; --relief-opacity:.55;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:calc(var(--measure) + 48px);margin:0 auto;padding:56px 24px 96px}
+h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 10px}
+.page>p.lede{font-family:Spectral,Georgia,serif;font-size:23.5px;color:var(--ink-dim);margin:0 0 36px}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--edge);padding:18px 0}
+li a.t{font-family:Spectral,Georgia,serif;font-size:28.5px;color:var(--ink);text-decoration:none}
+li a.t:hover{color:var(--coast)}
+li p{margin:4px 0 0;color:var(--ink-dim)}
+li code{font-size:17px;color:var(--ink-dim)}
+h2{font-family:Spectral,Georgia,serif;font-weight:400;font-size:28.5px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}
+.page>p{color:var(--ink-dim);margin:0}
+.page>p a,ul.credits a{color:var(--coast);text-decoration:none}
+.page>p a:hover,ul.credits a:hover{text-decoration:underline}
+ul.credits li{border:0;padding:3px 0;font-size:18px;color:var(--ink-dim)}
+ul.credits b{font-weight:500;color:var(--ink)}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:17.5px;color:var(--ink-dim)}
+.foot a{color:var(--coast);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+/* the right margin, as in the text page (docs/DECISIONS.md) */
+.page>p,li p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}
+code{-webkit-hyphens:manual;hyphens:manual}
+@media (min-width:650px){.page>p,li p{text-align:justify}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>The march of the Ten Thousand</h1>
+<p class="lede">Xenophon's <i>Anabasis</i> as places: 195 that he names, 98 of them on the line of march from Sardis to Pergamum, 263 mentions, every one cited to the text; and 7 more drawn as background for context. Three views of one dataset, each a single file.</p>
+<ul>
+<li><a class="t" href="index.html">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid (13 legs attested by the text, 13 inferred, 48 uncertain, each saying why); 23 of the 98 stages are regions the march passed through rather than points it reached. The 51 peoples and nations are labels in spaced capitals, 25 of them met on their own ground, 23 with an argued extent. 183 episodes of the story are numbered by book and placed where the text puts them: diamonds mark the 24 highlights, and every one with a secure location (107) as you zoom in or choose a book. <code>index<wbr>.html<wbr>#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 421 paragraphs and 274 section numbers anchored, 158 footnotes, and every place name linked to the map. <code>anabasis<wbr>.html<wbr>#4.7.24</code> is the sea sighted.</p></li>
+<li><a class="t" href="provenance.html">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match (176 of 202), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
+</ul>
+<h2 id="feedback">Corrections and questions</h2>
+<p>This is a first version, and every decision in it is open to revision. Where the data stops for want of a source, the provenance page says so: its <a href="provenance.html#open-questions">open questions</a> (9 of them) name what would settle each. A correction is most useful with its source, a page or a coordinate: <a href="https://github.com/tervio/anabasis-map/issues">open an issue</a> on the <a href="https://github.com/tervio/anabasis-map">repository</a>, where the data, the scripts that build these pages and the record of every decision are kept.</p>
+<h2 id="credits">Credits and licences</h2>
+<ul class="credits">
+<li><b>The text</b>: <a href="https://www.gutenberg.org/ebooks/1170">Xenophon, Anabasis, translated by H. G. Dakyns; Project Gutenberg eBook #1170</a>; public domain.</li>
+<li><b>Where each section begins</b>: <a href="https://github.com/PerseusDL/canonical-greekLit">C. L. Brownson&#x27;s Loeb translation, Perseus Digital Library (canonical-greekLit), consulted</a>; CC BY-SA 4.0.</li>
+<li><b>Gazetteer</b>: <a href="https://pleiades.stoa.org/">Pleiades, the Pleiades contributors, the Ancient World Mapping Center and the Institute for the Study of the Ancient World</a>; CC BY 3.0.</li>
+<li><b>Modern villages, hills and ruins the commentators name</b>: <a href="https://www.geonames.org/">GeoNames (geonames.org), an extract of the country dumps</a>; CC BY 4.0.</li>
+<li><b>Basemap and modern towns</b>: <a href="https://www.naturalearthdata.com/">Natural Earth 5.1.2</a>; public domain.</li>
+<li><b>Relief</b>: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022 Global Relief Model, NOAA National Centers for Environmental Information</a>; public domain.</li>
+<li><b>Rivers</b>: <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS v1.0, B. Lehner and G. Grill (2013), Hydrological Processes 27(15)</a>; HydroSHEDS licence, with attribution.</li>
+<li><b>Roman roads</b>: <a href="https://doi.org/10.5281/zenodo.17122148">Itiner-e, P. de Soto, A. Pažout, T. Brughmans et al. (2025), Scientific Data</a>; CC BY 4.0.</li>
+<li><b>The head of the Persian Gulf c. 400 BC</b>: <a href="https://www.ancientportsantiques.com/">after B. Geyer and M. Sauvage (2020), digitised by A. de Graauw, Ancient Ports Antiques</a>; CC BY 4.0.</li>
+<li><b>The gulfs of Miletus and Ephesus in the Classical period</b>: <a href="https://github.com/AWMC/geodata">Ancient World Mapping Center, geodata, after the Barrington Atlas; contains information from its open-water database and from OpenStreetMap</a>; ODbL 1.0.</li>
+<li><b>Lakes of c. 400 BC missing from the modern basemap</b>: <a href="https://github.com/AWMC/geodata">Ancient World Mapping Center, geodata, after the Barrington Atlas; contains information from its inland-water database</a>; ODbL 1.0.</li>
+<li><b>The Tigris above Baghdad and the Euphrates by Babylon c. 400 BC</b>: <a href="https://doi.org/10.5281/zenodo.6384045">Olof Pedersén, ANE Waters, Uppsala University</a>; CC BY 4.0.</li>
+<li><b>Twelve Greek and Anatolian regions</b>: <a href="https://commons.wikimedia.org/wiki/File:Ancient_Regions_Greece_and_Asia-en.svg">Ancient Regions Greece and Asia-en.svg, by UndercoverClassicist, Wikimedia Commons</a>; CC BY 4.0.</li>
+<li><b>Ten satrapies</b>: <a href="https://commons.wikimedia.org/wiki/File:Achaemenid-satrapies.svg">Achaemenid-satrapies.svg, by Cattette, Wikimedia Commons, after B. Jacobs, Encyclopaedia Iranica (2006)</a>; CC BY-SA 4.0.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/travelsintrackt00ainsgoog">W. F. Ainsworth (1844) and J. Rennell (1816), archive.org scans</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://grbs.library.duke.edu/">I. K. Paradeisopoulos, Greek, Roman, and Byzantine Studies 53 (2013) and 54 (2014)</a>; CC BY 3.0.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://www.gutenberg.org/ebooks/51182">G. Grote, A History of Greece, vol. IX (1880), Project Gutenberg eBook #51182</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://www.gutenberg.org/ebooks/39897">A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (1853), Project Gutenberg eBook #39897</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://www.gutenberg.org/ebooks/51492">H. F. B. Lynch, Armenia: Travels and Studies (1901), Project Gutenberg eBooks #51492 and #53568</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://www.gutenberg.org/ebooks/38828">I. L. Bird, Journeys in Persia and Kurdistan, vol. II (1891), Project Gutenberg eBook #38828</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://www.gutenberg.org/ebooks/70846">E. Talbot, notes to his translation, Expédition des dix mille (1872), Project Gutenberg eBook #70846</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/bub_gb_ewZYAAAAcAAJ_2">K. Koch, Der Zug der Zehntausend (1850), archive.org scan</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/bub_gb_RDBPAAAAYAAJ">W. Strecker and H. Kiepert, Beiträge zur geographischen Erklärung des Rückzuges der Zehntausend (1870), archive.org scan</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/in.ernet.dli.2015.70706">M. P. Briot, Identification of the Mount Thêchês of Xenophon, Journal of the Royal Geographical Society 40 (1870), archive.org scan</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://doi.org/10.1017/S0066154623000054">S. G. Brennan and C. J. Tuplin, Theches: an elusive mountain, Anatolian Studies 73 (2023)</a>; CC BY 4.0.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/b30455121_0002">F. R. Chesney, The Expedition for the Survey of the Rivers Euphrates and Tigris, 2 vols (1850), archive.org scans</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/journeythrougha00kinngoog">J. M. Kinneir, Journey through Asia Minor, Armenia, and Koordistan (1818), archive.org scan</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/researchesinasia02hami">W. J. Hamilton, Researches in Asia Minor, Pontus, and Armenia, 2 vols (1842), archive.org scans</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/turkisharmeniaea00tozeuoft">H. F. Tozer, Turkish Armenia and Eastern Asia Minor (1881), archive.org scan</a>; public domain.</li>
+<li><b>Reconstructions of the route</b>: <a href="https://archive.org/details/bub_gb_Y0sZAAAAYAAJ">W. M. Ramsay, The Historical Geography of Asia Minor (1890), archive.org scan</a>; public domain.</li>
+<li><b>Typefaces</b>: <a href="https://fonts.google.com/">IBM Plex Sans Condensed and Spectral, served by Google Fonts</a>; SIL Open Font License.</li>
+</ul>
+<p class="foot">Version 1.0, a pre-release of 25 December 2026. The dataset, the documentation and these pages' content are CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">licence</a>), the share-alike because ten of the region outlines derive from a CC BY-SA map; the code is MIT. Built from <code>data/</code> by <code>scripts/build.py</code>.</p>
+</div>
+</body>
+</html>

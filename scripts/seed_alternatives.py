@@ -30,7 +30,7 @@ HAND = {
         "lat": 40.4664, "lon": 40.1616,
         "source": "Paradeisopoulos 2013, GRBS 53, p. 667", "uri": "https://grbs.library.duke.edu/",
         "note": ("Paradeisopoulos puts Theches about 8 km north of Hart (Aydintepe), at the end of a fifteen-day "
-                 "march from Gyumri by Ispir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington "
+                 "march from Gyumri by İspir (p. 667 and n. 90). Hart is Pleiades 857085 Charton (Barrington "
                  "Directory: Hart); the point is 8 km due north of it, 16 km from the map's point. Which is right "
                  "is not settled."),
     },
@@ -39,21 +39,21 @@ HAND = {
     {
         "lat": 40.652, "lon": 40.041,
         "source": "Brennan and Tuplin 2023, p. 138", "uri": "https://doi.org/10.1017/S0066154623000054",
-        "note": ("Brennan and Tuplin give the ridge about the Madur peak (Madur Dagi) as one viable site: the sea "
+        "note": ("Brennan and Tuplin give the ridge about the Madur peak (Madur Dağı) as one viable site: the sea "
                  "comes suddenly into view on reaching it. The point is their coordinate for the peak, 8 km from the"
                  " map's point. They hold that no site can be proved."),
     },
     {
         "lat": 40.673, "lon": 39.963,
         "source": "Brennan and Tuplin 2023, p. 139", "uri": "https://doi.org/10.1017/S0066154623000054",
-        "note": ("Brennan and Tuplin give the north-west spur of Polut Dagi, 2,315 m, as another viable site, "
+        "note": ("Brennan and Tuplin give the north-west spur of Polut Dağı, 2,315 m, as another viable site, "
                  "neither demonstrated nor demonstrable (p. 142). The point is their coordinate, 14 km from the "
                  "map's point."),
     },
     {
         "lat": 40.685, "lon": 39.691,
         "source": "Brennan and Tuplin 2023, p. 134", "uri": "https://doi.org/10.1017/S0066154623000054",
-        "note": ("Iskobel, a plateau on an old caravan way south of Macka, is held locally to be the place, and "
+        "note": ("İskobel, a plateau on an old caravan way south of Maçka, is held locally to be the place, and "
                  "Brennan and Tuplin count it among the viable sites. The point is their coordinate, 36 km from the "
                  "map's point."),
     },
@@ -61,7 +61,7 @@ HAND = {
         "lat": 40.58739, "lon": 39.59956,
         "source": "Strecker 1870, pp. 13-14", "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
         "note": ("Strecker's Theches is the Kolat-Dagh, one of the highest summits of the range; Kiepert objects "
-                 "that the army must then turn back south (pp. 18-19). The point is GeoNames 742765 Kolat Daglari, "
+                 "that the army must then turn back south (pp. 18-19). The point is GeoNames 742765 Kolat Dağları, "
                  "42 km from the map's point. Mitford's site, the one most favoured today, is on the same range "
                  "(Brennan and Tuplin 2023, pp. 133-134, 147). Which is right is not settled."),
     },
@@ -86,7 +86,7 @@ HAND = {
         "source": "Rennell 1816, pp. 225, 232", "uri": "https://archive.org/details/10216448bsb",
         "note": ("Rennell would have the Phasis (the Aras) crossed 'in the quarter of Koban-kupri', the bridge "
                  "over the Aras 8 geographical miles north-west of where he puts the guide's desertion, 36 east of "
-                 "Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 31 km from "
+                 "Erzurum (pp. 225, 232); the point is from his figures, 2 km from the drawn Aras and 9 km from "
                  "the map's point. He says himself that the crossing cannot be placed."),
     }],
     # Wave 12 (docs/SOURCES_FOUND.md F5a and F5b, docs/TRAVELLERS.md P1 and P5), the owner's answer of 2026-11-05
@@ -110,12 +110,12 @@ HAND = {
         "lat": 39.9982, "lon": 42.035,
         "source": "Rennell 1816, pp. 236-237", "uri": "https://archive.org/details/10216448bsb",
         "note": ("Rennell's Gymnias is Comasour on the Aras, on the eastern border of Passin; the point is GeoNames "
-                 "742749 Kirkgozeler (formerly Komasor), Horasan, 157 km from the map's point. Which is right is not "
+                 "742749 Kırkgözeler (formerly Komasor), Horasan, 157 km from the map's point. Which is right is not "
                  "settled."),
     }, {
         "lat": 40.464, "lon": 39.484,
         "source": "Grote 1880, p. 118", "uri": "https://www.gutenberg.org/ebooks/51182",
-        "note": ("Grote thinks Gymnias probably Gumisch-Khana (Gumushane), for the name, the situation and the silver "
+        "note": ("Grote thinks Gymnias probably Gumisch-Khana (Gümüşhane), for the name, the situation and the silver "
                  "mines, as a possible line rather than a proven one; the point is the Natural Earth town, 66 km "
                  "from the map's point. Which is right is not settled."),
     }, {
@@ -127,8 +127,8 @@ HAND = {
     {
         "lat": 40.26667, "lon": 39.9,
         "source": "Strecker 1870, p. 13", "uri": "https://archive.org/details/bub_gb_RDBPAAAAYAAJ",
-        "note": ("Strecker looks for Gymnias near Sinnur (Sunur), west of Bayburt, and Kiepert agrees with that edge"
-                 " of the plain (p. 21). The point is GeoNames 739224 Sunur, 27 km from the map's point. Which is "
+        "note": ("Strecker looks for Gymnias near Sinnur (Sünür), west of Bayburt, and Kiepert agrees with that edge"
+                 " of the plain (p. 21). The point is GeoNames 739224 Sünür, 27 km from the map's point. Which is "
                  "right is not settled."),
     }],
     "villages_of_parysatis": [{
@@ -142,7 +142,7 @@ HAND = {
         "lat": 38.394, "lon": 42.123,
         "source": "Layard 1853, p. 59", "uri": "https://www.gutenberg.org/ebooks/39897",
         "note": ("Layard's Teleboas is the river of Bitlis, reached somewhat below the town; the point is the Natural "
-                 "Earth town, about 65 km from the map's point, the Karasu of Mus, which Ainsworth, Grote and "
+                 "Earth town, about 65 km from the map's point, the Karasu of Muş, which Ainsworth, Grote and "
                  "Paradeisopoulos read. Which is right is not settled."),
     }],
     "pylae": [{
@@ -150,6 +150,12 @@ HAND = {
         "source": "Grote 1880, pp. 36, 42", "uri": "https://www.gutenberg.org/ebooks/51182",
         "note": ("Grote's Pylae lie a few miles below Hit, four by his reckoning; the point is 6.4 km down the "
                  "HydroRIVERS Euphrates from Hit, about 50 km from the map's point. Which is right is not settled."),
+    }],    "kings_ditch": [{
+        "lat": 33.394, "lon": 43.588,
+        "source": "R. D. Barnett, JHS 83 (1963) 7-8", "uri": "https://doi.org/10.2307/628451",
+        "note": ("Barnett takes the wall and trench seen from the air at Umm Raus, on the left bank opposite Habbaniyah, "
+                 "for the king's trench; the point is the river bank nearest Habbaniyah (GeoNames 448737), 25 km from the "
+                 "map's point. His Pylae lie further upstream too. Which is right is not settled."),
     }],
     "cunaxa": [{
         "lat": 33.3112, "lon": 43.7732,
@@ -164,7 +170,7 @@ HAND = {
         "lat": 41.2999, "lon": 28.6784,
         "source": "Dakyns 1890, note at 7.1.33", "uri": "https://pleiades.stoa.org/places/511231",
         "note": ("Dakyns' note puts the Delta somewhere between Byzantium and Salmydessus, possibly at Delcus "
-                 "(modern Derkos), or takes it for the narrow part of Thrace between the Euxine, the Bosphorus and "
+                 "(Derkos), or takes it for the narrow part of Thrace between the Euxine, the Bosporus and "
                  "the Propontis; the point is Pleiades 511231 Delkos (Barrington Atlas 52 D2), 29 km from the map's "
                  "point. Rennell (p. 268) rejects D'Anville's point at Dercon, since the text calls the Delta a "
                  "country, and takes it for that whole neck of land, as Grote does. Which is right is not settled."),
@@ -172,7 +178,7 @@ HAND = {
     "drilae": [{
         "lat": 40.5695, "lon": 39.3295,
         "source": "Pleiades 857113 (Barrington Atlas 87 E4)", "uri": "https://pleiades.stoa.org/places/857113",
-        "note": ("Pleiades puts the Drilai in the Gumushane basin, at the middle of the Barrington Atlas' label "
+        "note": ("Pleiades puts the Drilai in the Gümüşhane basin, at the middle of the Barrington Atlas' label "
                  "for them: a position for the people's name, not a located site, 57 km south-west of the map's "
                  "label, which the dataset places from the text in the hinterland of Trapezus. Which is right is "
                  "not settled."),
@@ -181,17 +187,17 @@ HAND = {
     "ceramon_agora": [{
         "lat": 38.697, "lon": 29.436,
         "source": "Hamilton 1842, vol. II, pp. 203-204", "uri": "https://archive.org/details/researchesinasia02hami",
-        "note": ("Hamilton's Ceramon Agora is two miles north-east of Ushak (Usak), a place of trade where many roads "
-                 "pass, and where his distances from Isikli and Afyonkarahisar meet; Chesney follows him. The point is"
+        "note": ("Hamilton's Ceramon Agora is two miles north-east of Ushak (Uşak), a place of trade where many roads "
+                 "pass, and where his distances from Işıklı and Afyonkarahisar meet; Chesney follows him. The point is"
                  " from his figures, 28 km from the map's point, which is Ramsay's; Ramsay (p. 138) rejects Ushak. "
                  "Which is right is not settled."),
     }],
     "thymbrium": [{
         "lat": 38.1463, "lon": 31.6765,
         "source": "Ramsay 1890, pp. 42, 140", "uri": "https://archive.org/details/bub_gb_Y0sZAAAAYAAJ",
-        "note": ("Ramsay thinks Thymbrium the older name of Hadrianopolis, near Doghan Hisar (Doganhisar), on the "
-                 "direct road to Iconium; the point is GeoNames 316475 Doganhisar, 32 km from the map's point by "
-                 "Aksehir, where Hamilton and Chesney look for it. Which is right is not settled."),
+        "note": ("Ramsay thinks Thymbrium the older name of Hadrianopolis, near Doghan Hisar (Doğanhisar), on the "
+                 "direct road to Iconium; the point is GeoNames 316475 Doğanhisar, 32 km from the map's point by "
+                 "Akşehir, where Hamilton and Chesney look for it. Which is right is not settled."),
     }],
     "dardas_river": [{
         "lat": 36.3705, "lon": 37.5157,
@@ -210,7 +216,7 @@ HAND = {
     "cerasus": [{
         "lat": 41.05, "lon": 39.3167,
         "source": "Hamilton 1842, vol. I, pp. 250-251", "uri": "https://archive.org/details/researchesinasia01hami",
-        "note": ("Hamilton puts Cerasus on the Kerasoun Dere Su, since Giresun is too far from Trebizond for three "
+        "note": ("Hamilton puts Cerasus on the Kerasoun Dere Su, since Giresun is too far from Trapezus for three "
                  "days' march; he saw no ruins there. Ainsworth (p. 199) and Chesney (vol. II, p. 235) agree. The "
                  "point is the stream's mouth, GeoNames 743241, 79 km from the map's point, Giresun, which Arrian "
                  "(Periplus 16.3-4) supports. Which is right is not settled."),

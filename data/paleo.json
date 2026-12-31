@@ -9,7 +9,7 @@
   "coordinate_system": "WGS84 decimal degrees, [lon, lat], 3 decimals",
   "processing": "lines selected by feature name; rivers reversed to run downstream and cut at the reconstructed coast; clipped to the layer's replace_box; Douglas-Peucker at 0.015 degrees in the page's projected space, as the basemap; rounded to 3 decimals",
   "join_tolerance_deg": 0.03,
-  "legend": "Persian Gulf head c. 400 BC after Geyer and Sauvage 2020; dotted: modern shoreline",
+  "legend": "head of the Persian Gulf after Geyer and Sauvage 2020",
   "confidence": {
    "high": "the source draws it and independent evidence agrees",
    "medium": "the source draws it; an atlas-scale synthesis, not a survey",

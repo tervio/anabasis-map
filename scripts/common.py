@@ -24,6 +24,10 @@ TEXT = DATA_DIR / "anabasis_dakyns.json"
 PROVENANCE = DATA_DIR / "provenance.json"
 NAME_INDEX = DATA_DIR / "name_index.json"
 PALEO = DATA_DIR / "paleo.json"
+PALEO_AEGEAN = DATA_DIR / "paleo_aegean.json"
+PALEO_RIVERS = DATA_DIR / "paleo_rivers.json"
+PALEO_LAKES = DATA_DIR / "paleo_lakes.json"
+LAKES = DATA_DIR / "lakes.json"
 AREAS = DATA_DIR / "areas.json"
 TERRAIN = DATA_DIR / "terrain.json"
 LEGS = DATA_DIR / "legs.json"
@@ -35,17 +39,17 @@ QUESTIONS = DATA_DIR / "questions.json"
 TEMPLATE = ROOT / "src" / "map.template.html"
 
 # The outputs, by the key each build_<output>.py goes under, and their file names.
-# Links between outputs use these names as relative paths within dist/.
+# Links between outputs use these names as relative paths within dist/. The map is the
+# landing page (the owner, 2026-12-31).
 OUTPUTS = {
-    "map": "anabasis_map.html",
-    "svg": "anabasis_map.svg",
+    "map": "index.html",
     "text": "anabasis.html",
     "provenance": "provenance.html",
-    "index": "index.html",
+    "about": "about.html",
 }
 
 # size budgets on disk (docs/ROADMAP.md, Wave 7): the build warns above them
-BUDGETS = {"map": 8 * 1024 * 1024, "svg": 6 * 1024 * 1024}
+BUDGETS = {"map": 8 * 1024 * 1024}
 
 VALID_KINDS = {"route", "route_nearby", "person_origin", "contingent_origin", "referenced"}
 VALID_CONFIDENCE = {"high", "medium", "low", "region"}
@@ -100,6 +104,63 @@ def load_name_index():
 
 def load_paleo():
     return load_json(PALEO)
+
+
+def load_paleos():
+    """Every reconstructed region as {id, title, meta, layers}, in the order they are drawn:
+    the Gulf head (data/paleo.json), then the regions of data/paleo_aegean.json, which is a
+    file of its own because its licence is (ODbL), and those of data/paleo_rivers.json
+    and data/paleo_lakes.json."""
+    out = []
+    if PALEO.exists():
+        d = load_paleo()
+        out.append({"id": "gulf", "title": "The head of the Persian Gulf", "meta": d["meta"], "layers": d["layers"]})
+    for path in (PALEO_AEGEAN, PALEO_RIVERS, PALEO_LAKES):
+        if not path.exists():
+            continue
+        d = load_json(path)
+        out += [{"id": r["id"], "title": r["title"], "meta": d["meta"], "layers": r["layers"]} for r in d["regions"]]
+    return out
+
+
+def load_lakes():
+    """The lake labels of data/lakes.json."""
+    return load_json(LAKES)["lakes"]
+
+
+def lake_labels(ctx):
+    """The lake labels for the map: the ancient name with the modern in parentheses where it
+    differs, a lake with no certain ancient name having only the modern one, in parentheses
+    too; the tooltip; and `size`, the longer side in degrees of latitude of the ring the
+    label stands in, so that the page can leave out the name of a lake too small to see."""
+    rings, out = [r["pts"] for r in ctx.geo["fine"]["lakes"]], []
+    for l in load_lakes():
+        ring = next(r for r in rings if in_rings((l["lon"], l["lat"]), [r]))
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        size = max((max(xs) - min(xs)) * math.cos(math.radians(38)), max(ys) - min(ys))
+        out.append({"t": f"({l['name']})" if l["first"] is None else l["name"] + (f" ({l['modern']})" if l.get("modern") else ""), "name": l["name"], "lon": l["lon"], "lat": l["lat"], "size": round(size, 3),
+                    "note": l["note"] + (f" {l['first']}." if l["first"] and l["first"].split()[0] not in ("Barrington", "Pleiades") else "")})
+    return sorted(out, key=lambda l: -l["size"])
+
+
+def validate_lakes(lakes, geo):
+    """Every label stands in a lake the map draws, and says where its name is from."""
+    problems, seen = [], set()
+    rings = geo["fine"]["lakes"] if geo.get("fine") else geo["lakes"]
+    for l in lakes:
+        for field in ("id", "name", "note"):
+            if not l.get(field):
+                problems.append(f"{l.get('id')}: no {field}")
+        if l.get("id") in seen:
+            problems.append(f"{l['id']}: twice")
+        seen.add(l.get("id"))
+        if "first" not in l:
+            problems.append(f"{l['id']}: `first` missing (null where no ancient name is certain)")
+        elif l["first"] is None and l.get("modern"):
+            problems.append(f"{l['id']}: `modern` beside a `name` that is itself the modern one (`first` is null)")
+        if not in_rings((l["lon"], l["lat"]), [r["pts"] for r in rings]):
+            problems.append(f"{l['id']}: the label at {l['lat']}, {l['lon']} is in no lake the map draws")
+    return problems
 
 
 def load_areas():
@@ -177,6 +238,12 @@ def legs_between(places):
 def named(places):
     """The places Xenophon names: everything that is not a context object."""
     return [p for p in places if not p.get("context")]
+
+
+def drawn_ids(ctx):
+    """The named places inside the basemap box, which are the ones the map draws."""
+    x0, y0, x1, y1 = ctx.geo["meta"]["bbox"]
+    return {p["id"] for p in named(ctx.places["places"]) if x0 <= p["lon"] <= x1 and y0 <= p["lat"] <= y1}
 
 
 def context_of(places):
@@ -423,6 +490,13 @@ class TextIndex:
 
 # ---- validation ------------------------------------------------------------------
 
+def also_names(place):
+    """The alternative names to show beside a place: those its `modern` line does not
+    already give, so that Khabur is not both "also Khabur" and "modern Khabur"."""
+    return [a for a in place.get("alt_names", [])
+            if not re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", place.get("modern") or "")]
+
+
 def validate_places(doc, text_index=None, refs_required=False):
     """Return a list of problems. Empty list means the data is sound."""
     problems = []
@@ -444,6 +518,9 @@ def validate_places(doc, text_index=None, refs_required=False):
 
     for p in places:
         where = p.get("id", "<no id>")
+        # the owner, 2026-12-31: the country is Turkey, and its towns keep their Turkish letters
+        if re.search(r"T[uü]rkiye", json.dumps(p, ensure_ascii=False)):
+            problems.append(f"{where}: write Turkey, not Turkiye (docs/DECISIONS.md, 'Ancient names, modern names')")
         for field in ("id", "name", "feature_type", "lat", "lon", "coord_confidence", "mentions"):
             if field not in p:
                 problems.append(f"{where}: missing field '{field}'")
@@ -676,14 +753,14 @@ def counts(doc):
     }
 
 
-# ---- the reconstructed Gulf head: substituting the basemap (Wave 4) ----------------
-# data/paleo.json holds polylines in named layers, each layer with a replace_box.
+# ---- the reconstructed regions: substituting the basemap (Wave 4) ------------------
+# data/paleo.json (the Gulf head) and data/paleo_aegean.json (Miletus, Ephesus) hold polylines in named layers, each layer with a replace_box.
 # Inside that box the modern Natural Earth geometry of the layer is dropped and the
 # reconstruction drawn instead; the dropped modern coast (and lake outlines) are kept
-# aside so both maps can draw them dotted. This happens here, once, so the interactive
+# aside so the map can draw them dotted. This happens here, once, so the interactive
 # map and the SVG show the same picture.
 
-PALEO_LAYERS = {"coast": "coasts", "rivers": "rivers", "lake": "lakes", "marsh": None}
+PALEO_LAYERS = {"coast": "coasts", "rivers": "rivers", "lake": "lakes", "marsh": None, "courses": None, "added_lakes": None}
 PALEO_CONFIDENCE = {"high", "medium", "low"}
 
 
@@ -771,6 +848,103 @@ def _same_edge(p, q, box, eps=1e-6):
 def _dist(p, q):
     """Distance in the page's projected space, in degrees of latitude."""
     return math.hypot((p[0] - q[0]) * K, p[1] - q[1])
+
+
+def in_rings(p, rings):
+    """Whether a point is inside the rings, even-odd."""
+    odd = False
+    for r in rings:
+        for (ax, ay), (bx, by) in zip(r, r[1:] + r[:1]):
+            if (ay > p[1]) != (by > p[1]) and p[0] < ax + (p[1] - ay) * (bx - ax) / (by - ay):
+                odd = not odd
+    return odd
+
+
+def _split_by_rings(pts, rings):
+    """A polyline cut where it crosses the rings: [(inside, points), ...] in its order."""
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        ts = {0.0, 1.0}
+        for r in rings:
+            for c, d in zip(r, r[1:] + r[:1]):
+                rx, ry, sx, sy = b[0] - a[0], b[1] - a[1], d[0] - c[0], d[1] - c[1]
+                den = rx * sy - ry * sx
+                if abs(den) < 1e-15:
+                    continue
+                t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den
+                u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den
+                if 0 < t < 1 and 0 <= u <= 1:
+                    ts.add(t)
+        ts = sorted(ts)
+        at = lambda t: [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+        for t0, t1 in zip(ts, ts[1:]):
+            inside = in_rings(at((t0 + t1) / 2), rings)
+            if out and out[-1][0] == inside:
+                out[-1][1].append(at(t1))
+            else:
+                out.append((inside, [at(t0), at(t1)]))
+    return out
+
+
+def _end_rivers(rivers, rings, stems=False):
+    """(rivers, what was cut off) where the ancient sea reached further than the modern: a
+    stem, which runs downstream, ends where it first meets that water; of any other line the
+    stretches in the water go, and those between two of them."""
+    kept, cut = [], []
+    for r in rivers:
+        parts = _split_by_rings(r["pts"], rings)
+        wet = [i for i, (inside, _) in enumerate(parts) if inside]
+        if not wet:
+            kept.append(r)
+            continue
+        if stems:
+            keep, rest = parts[:wet[0]], parts[wet[0]:]
+            cut.append(_round3([p for _, pts in rest for p in pts]))
+        else:
+            keep = [q for i, q in enumerate(parts) if not q[0] and (i < wet[0] or i > wet[-1])]
+        kept += [dict(r, pts=_round3(pts)) for _, pts in keep if len(_round3(pts)) > 1]
+    return kept, cut
+
+
+def _at(pts, p):
+    """(segment, point) of the nearest point to p on a polyline."""
+    best = min(range(len(pts) - 1), key=lambda i: _nearest_on(p, [pts[i:i + 2]])[0])
+    return best, _nearest_on(p, [pts[best:best + 2]])[1]
+
+
+def _splice(stem, course):
+    """(the stem with the stretch between its points nearest the course's two ends replaced
+    by the course, the stretch replaced). Both run downstream."""
+    i, a = _at(stem, course[0])
+    j, b = _at(stem, course[-1])
+    if (j, _dist(stem[j], b)) <= (i, _dist(stem[i], a)):
+        raise ValueError("the course does not run downstream along the river")
+    return _round3(stem[:i + 1] + [a] + course + [b] + stem[j + 1:]), _round3([a] + stem[i + 1:j + 1] + [b])
+
+
+MODERN_COURSE_KM = 2     # a modern river this near a reconstructed one is not drawn beside it
+MODERN_COURSE_MIN_KM = 10   # nor is a stretch shorter than this
+
+
+def _away_from(lines, others):
+    """The stretches of the lines further than MODERN_COURSE_KM from every other line, each with
+    the vertex before and after it."""
+    out = []
+    for pts in lines:
+        far = [_nearest_on(p, others)[0] > MODERN_COURSE_KM for p in pts] if others else [True] * len(pts)
+        i = 0
+        while i < len(pts):
+            if not far[i]:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(pts) and far[j + 1]:
+                j += 1
+            run = pts[max(0, i - 1):j + 2]
+            if sum(haversine_km(a[0], a[1], b[0], b[1]) for a, b in zip(run, run[1:])) >= MODERN_COURSE_MIN_KM:
+                out.append(run)
+            i = j + 1
+    return out
 
 
 def _box_intersection(a, b):
@@ -865,23 +1039,170 @@ def substitute_paleo(geo, paleo):
     modern coast pieces and lake rings go into geo["dropped"] to be drawn dotted.
     The fine level (Wave 7) gets exactly the same treatment, with its own dropped
     pieces under geo["fine"]["dropped"]; the named rivers are cut at the box and get
-    nothing drawn into them, since the reconstruction is already in the river layers."""
+    nothing drawn into them, since the reconstruction is already in the river layers.
+    A coast layer may carry `water`, the ancient sea inside its box: the rivers end where
+    they reach it. What the named rivers lose either way is their modern course, kept in
+    geo["dropped"]["rivers"] to be drawn dotted like the modern shore, except where it runs
+    beside the reconstructed one. The regions are substituted one after another, each
+    adding to `dropped` and to meta.paleo.regions. A `courses` layer has no box: each of its
+    lines is spliced into the stem of the river it names, in place of the modern stretch,
+    and the river lines it `absorbs` go. An `added_lakes` layer has none either: its rings
+    are drawn as lakes, and the modern lakes a ring `replaces` by name are dropped. `replaced` keeps those stretches by river until
+    drop_doubled_rivers has used them."""
     bbox = geo["meta"]["bbox"]
     tol = paleo["meta"].get("join_tolerance_deg", 0.03)
     layers, dropped, summary, problems = _substitute_layers(geo, paleo, bbox, tol)
-    out = {"meta": dict(geo["meta"]), **layers, "dropped": dropped}
+    before = geo.get("dropped", {})
+    out = {"meta": dict(geo["meta"]), **layers,
+           "dropped": {**{k: before.get(k, []) + v for k, v in dropped.items()}, "rivers": list(before.get("rivers", []))}}
+    water = paleo["layers"].get("coast", {}).get("water")
     if geo.get("named_rivers") is not None:
         cut, _, _, more = _substitute_layers({"rivers": geo["named_rivers"]}, paleo, bbox, tol, with_lines=False)
         out["named_rivers"] = cut["rivers"]
         problems += more
+        gone = []
+        if paleo["layers"].get("rivers"):
+            rbox = _box_intersection(paleo["layers"]["rivers"]["replace_box"], bbox)
+            gone = [q for r in geo["named_rivers"] for q in split_by_box(r["pts"], rbox)[0]]
+        if water:
+            out["named_rivers"], more_gone = _end_rivers(out["named_rivers"], water, stems=True)
+            gone += more_gone
+        out["dropped"]["rivers"] += _away_from(gone, [l["pts"] for l in paleo["layers"].get("rivers", {}).get("lines", [])])
+    if water:
+        out["rivers"] = _end_rivers(out["rivers"], water)[0]
     if geo.get("fine"):
         fl, fd, fs, more = _substitute_layers(geo["fine"], paleo, bbox, tol)
-        out["fine"] = {"meta": geo["fine"].get("meta", {}), **fl, "dropped": fd}
+        if water:
+            fl["rivers"] = _end_rivers(fl["rivers"], water)[0]
+        fb = geo["fine"].get("dropped", {})
+        out["fine"] = {"meta": geo["fine"].get("meta", {}), **fl, "dropped": {k: fb.get(k, []) + v for k, v in fd.items()}}
         summary = {k: dict(v, fine=fs.get(k)) for k, v in summary.items()}
         problems += more
-    out["meta"]["paleo"] = {"source": paleo["meta"]["source"], "licence": paleo["meta"]["licence"],
-                            "legend": paleo["meta"]["legend"], "layers": summary}
+    replaced = {k: list(v) for k, v in geo.get("replaced", {}).items()}
+    for line in paleo["layers"].get("courses", {}).get("lines", []):
+        stem = max((r for r in out["named_rivers"] if r["id"] == line["river"]), key=lambda r: len(r["pts"]), default=None)
+        if stem is None:
+            problems.append(f"courses: '{line['name']}' replaces a stretch of {line['river']}, which has no line")
+            continue
+        try:
+            pts, old = _splice(stem["pts"], line["pts"])
+        except ValueError as e:
+            problems.append(f"courses: '{line['name']}': {e}")
+            continue
+        out["named_rivers"] = [dict(r, pts=pts) if r is stem else r for r in out["named_rivers"]]
+        replaced.setdefault(line["river"], []).append(old)
+        absorbed = [r["pts"] for r in out["fine"]["rivers"] if r.get("name") in line.get("absorbs", [])]
+        out["dropped"]["rivers"] += _away_from([old] + absorbed, [pts])
+        for level in (out, out["fine"]):
+            level["rivers"] = [r for r in level["rivers"] if r.get("name") not in line.get("absorbs", [])]
+        summary["courses"] = {"lines": len(paleo["layers"]["courses"]["lines"]), "vertices": len(line["pts"]),
+                              "replaced_km": round(sum(haversine_km(a[0], a[1], b[0], b[1]) for a, b in zip(old, old[1:])))}
+    out["replaced"] = replaced
+    added = paleo["layers"].get("added_lakes", {}).get("lines", [])
+    if added:
+        gone = {n for l in added for n in l.get("replaces", [])}
+        for level in (out, out.get("fine")):
+            if level is None:
+                continue
+            level["dropped"]["lakes"] = level["dropped"]["lakes"] + [l["pts"] + [l["pts"][0]] for l in level["lakes"] if l.get("name") in gone]
+            level["lakes"] = [l for l in level["lakes"] if l.get("name") not in gone] + [{"name": l["name"], "pts": l["pts"][:-1]} for l in added]
+        summary["added_lakes"] = {"lines": len(added), "vertices": sum(len(l["pts"]) for l in added)}
+    regions = list(geo["meta"].get("paleo", {}).get("regions", []))
+    regions.append({"id": paleo.get("id", "gulf"), "source": paleo["meta"]["source"], "licence": paleo["meta"]["licence"],
+                    "legend": paleo["meta"]["legend"], "layers": summary})
+    legends = list(dict.fromkeys(r["legend"] for r in regions))
+    out["meta"]["paleo"] = {"regions": regions,
+                            "legend": "Coasts, rivers and lakes c. 400 BC, reconstructed: " + "; ".join(legends) + ". Dotted: the modern ones"}
     return out, problems
+
+
+def substitute_all(geo, paleos):
+    """(geo with every reconstructed region drawn in, problems)."""
+    problems = []
+    for p in paleos:
+        geo, more = substitute_paleo(geo, p)
+        problems += [f"{p['id']}: {m}" for m in more]
+    return geo, problems
+
+
+# Natural Earth's names (as the file spells them) for the rivers Xenophon names. Both
+# sources draw them, a few kilometres apart; the HydroRIVERS stem in named_rivers is the
+# one kept.
+DOUBLED_RIVERS = {
+    "maeander_river": ("Byk Menderes",), "pyramus_river": ("Ceyhan",), "halys_river": ("Kiz?lirmak",),
+    "euphrates": ("Euphrates", "Al Furat", "Firat", "Murat"), "tigris": ("Tigris", "Dicle"),
+    "phasis_river_armenia": ("Aras",), "iris_river": ("Kelkit",),
+}
+# the reconstruction's lines that carry a named river on to the Gulf (data/paleo.json)
+RECONSTRUCTED_RIVERS = {"Euphrates": "euphrates", "Tigris": "tigris", "Tigris, below Qurnah": "tigris"}
+DOUBLED_KM = 8        # a coarse line this near its named stem is the same river
+DOUBLED_KEEP_KM = 25  # a shorter stray of the coarse line beyond that is still the same river
+
+
+def _nearest_on(p, lines):
+    """(kilometres, point) of the nearest point to p on the given polylines."""
+    kx, ky = 111.32 * math.cos(math.radians(p[1])), 110.95
+    best = (1e9, None)
+    for pts in lines:
+        for a, b in zip(pts, pts[1:]):
+            ax, ay, bx, by = (a[0] - p[0]) * kx, (a[1] - p[1]) * ky, (b[0] - p[0]) * kx, (b[1] - p[1]) * ky
+            dx, dy = bx - ax, by - ay
+            sq = dx * dx + dy * dy
+            t = 0 if sq == 0 else max(0, min(1, -(ax * dx + ay * dy) / sq))
+            d = math.hypot(ax + t * dx, ay + t * dy)
+            if d < best[0]:
+                best = (d, [round(a[0] + t * (b[0] - a[0]), 3), round(a[1] + t * (b[1] - a[1]), 3)])
+    return best
+
+
+def drop_doubled_rivers(geo):
+    """The coarse rivers without the stretches a named river already draws. What is left
+    of a coarse line (a headwater, another branch) is joined to the named stem where it
+    was cut. What belongs to a named river without being its stem (that remainder, and
+    the reconstructed course to the Gulf at both levels) carries its id as "of", so that
+    the interactive map can light the whole river."""
+    stems = collections.defaultdict(list)
+    for r in geo.get("named_rivers", []):
+        stems[r["id"]].append(r["pts"])
+    for pid, old in geo.get("replaced", {}).items():     # Natural Earth's line of the modern bed goes too
+        stems[pid] += old
+    last = lambda rs: [dict(r, of=RECONSTRUCTED_RIVERS[r["name"]]) if r.get("name") in RECONSTRUCTED_RIVERS else r for r in rs]
+    of = {name: pid for pid, names in DOUBLED_RIVERS.items() for name in names}
+    rivers = []
+    for r in geo["rivers"]:
+        lines = stems.get(of.get(r.get("name")))
+        if not lines:
+            rivers.append(r)
+            continue
+        dense = []          # (point, is a vertex of the line), a step of about 2 km
+        for a, b in zip(r["pts"], r["pts"][1:]):
+            n = max(1, int(haversine_km(a[0], a[1], b[0], b[1]) / 2))
+            dense += [([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n], i == 0) for i in range(n)]
+        dense.append((r["pts"][-1], True))
+        near = [_nearest_on(p, lines) for p, _ in dense]
+        i = 0
+        while i < len(dense):
+            if near[i][0] <= DOUBLED_KM:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(dense) and near[j + 1][0] > DOUBLED_KM:
+                j += 1
+            run = [p for p, _ in dense[i:j + 1]]
+            if sum(haversine_km(a[0], a[1], b[0], b[1]) for a, b in zip(run, run[1:])) >= DOUBLED_KEEP_KM:
+                pts = [p for p, vertex in dense[i:j + 1] if vertex]
+                if i > 0:
+                    pts.insert(0, near[i - 1][1])
+                if j + 1 < len(dense):
+                    pts.append(near[j + 1][1])
+                if len(pts) > 1:
+                    pid = of[r["name"]]
+                    rivers.append(dict(r, pts=pts) if r["name"] == "Kelkit" else dict(r, pts=pts, of=pid))
+            i = j + 1
+    out = {k: v for k, v in dict(geo, rivers=last(rivers)).items() if k != "replaced"}
+    if geo.get("fine"):
+        out["fine"] = dict(geo["fine"], rivers=last(geo["fine"]["rivers"]))
+    return out
 
 
 def validate_paleo(paleo, geo):
@@ -902,7 +1223,7 @@ def validate_paleo(paleo, geo):
         if layer not in PALEO_LAYERS:
             problems.append(f"{layer}: unknown layer (expected one of {sorted(PALEO_LAYERS)})")
             continue
-        box = spec.get("replace_box")
+        box = spec.get("replace_box") if layer not in ("courses", "added_lakes") else [bx0, by0, bx1, by1]
         if not (isinstance(box, list) and len(box) == 4 and box[0] < box[2] and box[1] < box[3]):
             problems.append(f"{layer}: replace_box missing or malformed")
             continue
@@ -912,6 +1233,8 @@ def validate_paleo(paleo, geo):
             if not isinstance(pts, list) or len(pts) < 2:
                 problems.append(f"{where}: fewer than two vertices")
                 continue
+            if layer == "courses" and not line.get("river"):
+                problems.append(f"{where}: names no river")
             if not line.get("source"):
                 problems.append(f"{where}: no source")
             if line.get("confidence") not in PALEO_CONFIDENCE:
@@ -2078,7 +2401,7 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 
 
 def validate_release(doc):
-    """The version and status the index page and the SVG state, a date, the repository and the issues
+    """The version and status the About page states, a date, the repository and the issues
     URL, both licences, and credits each saying what, who and under which licence."""
     problems = []
     for k in ("version", "status", "date", "repository", "issues", "licences", "credits"):
@@ -2107,7 +2430,7 @@ def validate_release(doc):
 
 
 def release_line(doc):
-    """'Version 1.0, a pre-release of 21 October 2026': what the index page and the SVG say."""
+    """'Version 1.0, a pre-release of 21 October 2026': what the About page says."""
     y, m, d = (int(x) for x in doc["date"].split("-"))
     when = f"{d} {MONTHS[m - 1]} {y}"
     if doc["status"] == "release":
@@ -2168,9 +2491,10 @@ class Context:
     def __init__(self):
         self.places = load_places()
         self.geo_modern = load_geo()
-        self.paleo = load_paleo() if PALEO.exists() else None
-        # the basemap every output draws: the modern one with the Gulf head substituted
-        self.geo = substitute_paleo(self.geo_modern, self.paleo)[0] if self.paleo else self.geo_modern
+        self.paleos = load_paleos()
+        # the basemap every output draws: the modern one with the reconstructed regions substituted
+        self.geo = substitute_all(self.geo_modern, self.paleos)[0]
+        self.geo = drop_doubled_rivers(self.geo)
         self.text = load_text()
         self.text_index = TextIndex(self.text)
         self.areas = load_areas() if AREAS.exists() else None
