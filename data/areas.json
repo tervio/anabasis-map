@@ -628,7 +628,7 @@
    {
     "id": "egypt",
     "map": "satrapies",
-    "why": "Lower and Upper Egypt lie almost wholly south of the map box (29N), as does the place's own centroid (26.8N)"
+    "why": "Lower and Upper Egypt lie almost wholly south of the map box (29N); only the label stands inside it, in the Delta"
    },
    {
     "id": "persia",

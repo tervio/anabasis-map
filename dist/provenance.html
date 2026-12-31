@@ -11,10 +11,11 @@
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
-  --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
+  --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#1E4A58; --lake:#10303C; --episode:#F07F9C;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
+  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -23,17 +24,17 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-    --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+    --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
 :root[data-theme="light"]{
   --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-  --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+  --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -41,81 +42,90 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--ground);color:var(--ink);
-  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;
+  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:19.5px;line-height:1.45;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--coast);text-decoration:none}
 a:hover{text-decoration:underline}
-.page{max-width:1080px;margin:0 auto;padding:32px 24px 120px}
-header h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 8px}
-header p{max-width:78ch;margin:0 0 10px;color:var(--ink-dim)}
-header p.lede{color:var(--ink);font-family:Spectral,Georgia,serif;font-size:17px}
-.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 6px;font-size:13.5px;color:var(--ink-dim)}
+.page{max-width:1280px;margin:0 auto;padding:32px 24px 120px}
+header h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:39px;line-height:1.1;margin:0 0 8px}
+header p{max-width:var(--measure);margin:0 0 10px;color:var(--ink-dim)}
+header p.lede{color:var(--ink);font-family:Spectral,Georgia,serif;font-size:22px}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 6px;font-size:17.5px;color:var(--ink-dim)}
 .summary b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.attempts{font-size:12.5px;color:var(--ink-dim);margin:6px 0 0}
+.attempts{font-size:16px;color:var(--ink-dim);margin:6px 0 0}
 .attempts li{margin:2px 0}
 nav.idx{margin:26px 0 34px;padding:14px 16px;border:1px solid var(--edge);background:var(--panel);border-radius:2px}
-nav.idx h2{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px;font-weight:600}
-nav.idx ol{list-style:none;margin:0;padding:0;columns:4;column-gap:18px;font-size:13px}
+nav.idx h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px;font-weight:600}
+nav.idx ol{list-style:none;margin:0;padding:0;columns:4 225px;column-gap:18px;font-size:17px}
 nav.idx ol li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.idx .seq{color:var(--route);font-variant-numeric:tabular-nums;display:inline-block;width:2.2em;text-align:right;margin-right:6px}
 nav.idx .off{color:var(--ink-dim);display:inline-block;width:2.2em;text-align:right;margin-right:6px}
 nav.idx h2+ol{margin-bottom:12px}
 section.place{border-top:1px solid var(--edge);padding:20px 0 22px;scroll-margin-top:12px}
 section.place:target{background:color-mix(in srgb,var(--route) 10%,transparent);box-shadow:0 0 0 14px color-mix(in srgb,var(--route) 10%,transparent)}
-section.place h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:22px;margin:0 0 2px;line-height:1.15}
-section.place h2 .stage{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--route);margin-left:10px;font-weight:600;vertical-align:middle}
-section.place .sub{color:var(--ink-dim);font-size:13.5px;margin:0 0 12px}
+section.place h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:28.5px;margin:0 0 2px;line-height:1.15}
+section.place h2 .stage{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;color:var(--route);margin-left:10px;font-weight:600;vertical-align:middle}
+section.place .sub{color:var(--ink-dim);font-size:17.5px;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px}
-dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13.5px;align-content:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:17.5px;align-content:start}
 dt{color:var(--ink-dim)}
 dd{margin:0;font-variant-numeric:tabular-nums}
 dd,li,p,code{overflow-wrap:anywhere}
 dd.method{color:var(--route)}
-dd.reason{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5}
+dd.reason{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.5}
 dd.far{color:var(--route)}
-.mentions{margin:0;padding:0;list-style:none;font-size:13.5px}
+.mentions{margin:0;padding:0;list-style:none;font-size:17.5px}
 .mentions li{padding:6px 0 0;margin:6px 0 0;border-top:1px dashed var(--edge)}
-.mentions .kind{color:var(--route);font-size:12.5px}
+.mentions .kind{color:var(--route);font-size:16px}
 .mentions .kind span{color:var(--ink-dim)}
-.mentions .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.45;margin:1px 0 0}
-.mentions .refs{font-size:12.5px;color:var(--ink-dim)}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:13.5px}
-.top{position:fixed;right:16px;bottom:16px;font-size:12.5px;background:var(--panel);border:1px solid var(--edge);padding:4px 9px;border-radius:2px}
-h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:24px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
-p.grp{color:var(--ink-dim);max-width:78ch;margin:0 0 18px}
+.mentions .txt{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.45;margin:1px 0 0}
+.mentions .refs{font-size:16px;color:var(--ink-dim)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:17.5px}
+.top{position:fixed;right:16px;bottom:16px;font-size:16px;background:var(--panel);border:1px solid var(--edge);padding:4px 9px;border-radius:2px}
+h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:31px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
+p.grp{color:var(--ink-dim);max-width:var(--measure);margin:0 0 18px}
 section.context h2{font-style:italic;color:var(--ink-dim)}
-.plab{font-size:11px;letter-spacing:.14em;font-weight:600}
+.plab{font-size:14.5px;letter-spacing:.14em;font-weight:600}
 .legs{margin:0;padding:0;list-style:none}
-.legs li{border-top:1px dashed var(--edge);padding:9px 0 8px;font-size:13.5px}
+.legs li{border-top:1px dashed var(--edge);padding:9px 0 8px;font-size:17.5px}
 .legs .hd{margin:0 0 2px}
 .legs .hd b{font-weight:600}
 .legs .hd .n{color:var(--route);font-variant-numeric:tabular-nums;display:inline-block;width:2.4em}
 .legs .hd .c{color:var(--ink-dim);margin-left:8px}
 .legs .hd .c.unc{color:var(--route)}
-.legs .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin:0 0 2px;font-size:12.5px}
-.legs .why{font-family:Spectral,Georgia,serif;font-size:14px;line-height:1.45;margin:0}
-.legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
+.legs .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin:0 0 2px;font-size:16px}
+.legs .why{font-family:Spectral,Georgia,serif;font-size:18px;line-height:1.45;margin:0}
+.legs .refs{font-size:16px;color:var(--ink-dim);margin:2px 0 0}
 .legs .flag{color:var(--route)}
 .legs .branch{margin:8px 0 2px 2.4em;padding:6px 0 0 10px;border-left:2px solid var(--route-dim)}
-dl.terms{grid-template-columns:minmax(9em,auto) 1fr;gap:6px 18px;margin:6px 0 18px;max-width:92ch}
+dl.terms{grid-template-columns:minmax(9em,auto) minmax(0,var(--measure));justify-content:start;gap:6px 18px;margin:6px 0 18px}
 dl.terms dt{color:var(--ink)}
 dfn{font-style:normal;font-weight:600}
 dfn:target{background:color-mix(in srgb,var(--route) 18%,transparent)}
 a.term{color:inherit;border-bottom:1px dotted var(--ink-dim)}
 a.term:hover{color:var(--coast);text-decoration:none}
-p.legidx{font-size:13px;color:var(--ink-dim);margin:4px 0;line-height:1.7}
+p.legidx{font-size:17px;color:var(--ink-dim);margin:4px 0;line-height:1.7}
 p.legidx a{margin-right:4px;font-variant-numeric:tabular-nums}
-section.leg .sub{font-family:Spectral,Georgia,serif;font-size:15px;color:var(--ink);max-width:80ch}
+section.leg .sub{font-family:Spectral,Georgia,serif;font-size:19.5px;color:var(--ink);max-width:var(--measure)}
 section.branch{margin-left:2.4em;padding-left:14px;border-left:2px solid var(--route-dim)}
 .legs .hd .c.hl{color:var(--episode)}
 .legs .hd .n.ep{color:var(--episode);width:3.4em}
-h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:18px;margin:26px 0 2px}
-dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px}
-@media (max-width:760px){
+h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:23.5px;margin:26px 0 2px}
+dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:17px}
+/* the measure and the right margin, as on the text page (docs/DECISIONS.md): prose and lists
+   no wider than --measure, hyphens in all running text, justified only where the column is
+   about 600 px or wider; the two-column entries, citations, figures and notes ragged */
+.legs,ul.attempts,section>.mentions,p.legidx,section.place>.sub,dl dd,.cols>.mentions{max-width:var(--measure)}
+header p,p.grp,section.leg .sub,.legs .why,.mentions .txt,dl dd{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}
+code,.attempts,.links,dd a[href^="http"]{-webkit-hyphens:manual;hyphens:manual}
+@media (min-width:650px){header p:not(.attempts):not(.links),p.grp,section>.mentions .txt,.legs .why{text-align:justify}}
+@media (min-width:720px){section.leg .sub{text-align:justify}}
+@media (min-width:850px){dl.terms dd{text-align:justify}}
+.legs .branch .why{text-align:left}
+@media (max-width:940px){
   .page{padding:20px 16px 80px}
   .cols{grid-template-columns:1fr}
-  nav.idx ol{columns:2}
 }
 </style>
 </head>
@@ -144,7 +154,6 @@ is CC-BY 3.0, copyright its contributors.</p>
 <p class="links"><a href="anabasis_map.html">The interactive map</a><a href="anabasis.html">The text</a><a href="anabasis_map.svg">The map as an SVG</a><a href="index.html">About this set</a></p>
 <p class="attempts">Compiled 2026-09-30, Pleiades from isawnyu/pleiades-datasets, main branch, as fetched 2026-09-30. Sources tried, in order:</p>
 <ul class="attempts"><li>dump: <code>https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz</code> · failed: URLError: &lt;urlopen error Tunnel connection failed: 403 Forbidden&gt;</li><li>mirror: <code>https://raw.githubusercontent.com/isawnyu/pleiades-datasets/main/data/gis/places.csv</code> · ok, 42369 places</li><li>site: <code>https://pleiades.stoa.org/places/857359/json</code> · failed: URLError: &lt;urlopen error Tunnel connection failed: 403 Forbidden&gt;</li></ul>
-<p class="attempts">Version 1.0, a pre-release of 25 December 2026 · <a href="index.html#credits">Credits and licences</a> · <a href="https://github.com/tervio/anabasis-map/issues">Send a correction</a></p>
 </header>
 <nav class="idx">
 <h2><a href="#open-questions">Open questions</a></h2>
@@ -2701,19 +2710,19 @@ is CC-BY 3.0, copyright its contributors.</p>
 <h2>Egypt</h2>
 <p class="sub">region · Egypt</p>
 <div class="cols"><dl>
-<dt>Our point</dt><dd>26.8000, 30.8000 · regional centre (region)</dd>
+<dt>Our point</dt><dd>30.6000, 31.0000 · regional centre (region)</dd>
 <dt>Prominence</dt><dd>only mentioned · drawn as a label, <span class="plab">EGYPT</span></dd>
 <dt>Extent</dt><dd>none drawn: no citable source lets one be argued, so the label stands alone</dd>
 <dt>Method</dt><dd class="method">regional centroid</dd>
 <dt>Pleiades</dt><dd>no match</dd>
-<dt>Reasoning</dt><dd class="reason">A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants.</dd>
-<dt>Checked</dt><dd>2026-09-30</dd>
+<dt>Reasoning</dt><dd class="reason">A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants. The label was moved at the owner&#x27;s request (2026-12-31) from 26.8 N, 30.8 E, the middle of the modern country and south of the map&#x27;s edge, to the middle of the Nile Delta, the part of Egypt the map shows; Xenophon names the country and no spot in it.</dd>
+<dt>Checked</dt><dd>2026-12-31</dd>
 </dl>
 <ul class="mentions">
 <li><p class="kind">Home of Tamos <span>· Book 1 · <a href="anabasis.html#1.4.1">1.4.1</a></span></p><p class="txt">Egyptian admiral of Cyrus&#x27;s fleet.</p></li>
 <li><p class="kind">Troops from here <span>· Book 1 · <a href="anabasis.html#1.8.1">1.8.1</a></span></p><p class="txt">Egyptian troops in the King&#x27;s line of battle.</p></li>
 </ul></div>
-<p class="links"><a href="anabasis_map.html#egypt">On the map</a><span>Outside the SVG map's frame</span></p>
+<p class="links"><a href="anabasis_map.html#egypt">On the map</a><a href="anabasis_map.svg#egypt">On the SVG map</a></p>
 </section>
 <section class="place" id="elis">
 <h2>Elis</h2>

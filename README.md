@@ -23,7 +23,7 @@ data/reconstructions.json   what Ainsworth 1844, Rennell 1816 and Paradeisopoulo
 data/episodes.json          the 183 episodes of the story, numbered by book, cited and placed, with the owner's highlights (hand-curated, never seeded)
 data/route.json             the line of march inferred leg by leg, a marker on the line for every stage, with diagnostics (scripts/infer_route.py; never hand-edited)
 data/questions.json         the open questions put to readers where the data stops for want of a source (hand-curated)
-data/release.json           the version every page states, where corrections go, the licences and the credits (hand-curated)
+data/release.json           the version the index page and the SVG state, where corrections go, the licences and the credits (hand-curated)
 data/raw/pg1170.txt         Project Gutenberg eBook #1170, Dakyns' translation, as downloaded
 data/raw/*.geojson          the digitised Gulf reconstructions (Geyer and Sauvage 2020 via de Graauw; AWMC for comparison), as obtained
 data/raw/etopo2022_15s_box.tif, hydrorivers_v10_box.geojson.gz, itinere_roads_2024_box.geojson.gz   the DEM, the rivers and the Roman roads, cut to the map box
@@ -132,7 +132,7 @@ python3 scripts/build.py
 Under the lines lies the relief: ETOPO 2022 (NOAA NCEI, public domain) at its own 15
 arc-seconds, cut to the map box and committed under `data/raw/`, rendered by
 `scripts/fetch_terrain.py` as one greyscale hillshade that both pages blend onto the
-theme's ground colour, so that one image serves the dark and the light theme and the
+theme's land colour, so that one image serves the dark and the light theme and the
 water keeps its colour. The water is cut out with a mask made from vectors (Natural
 Earth land, the reconstructed Gulf head, the lakes), never from elevation, because the
 Caspian and the Dead Sea lie below sea level. The image is inlined as a data URI (WebP
@@ -295,7 +295,7 @@ except at the head of the Persian Gulf, where the coast is a reconstruction of a
 
 ## Corrections, versions and licences
 
-Every page states its version (`data/release.json`); `docs/CHANGES.md` logs what changed
+The index page and the SVG state the version (`data/release.json`); `docs/CHANGES.md` logs what changed
 in each, and every decision behind the data is in `docs/DECISIONS.md`, open to revision.
 Where the data stops for want of a source, the provenance page's open questions
 (`data/questions.json`) say what would settle it. Corrections, best with their source,

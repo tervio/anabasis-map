@@ -9,7 +9,7 @@ not publish is done; publishing waits on the owner's go after the review below.
 | 2 | hosting: the repository public, `dist/` on GitHub Pages | prepared: `.github/workflows/pages.yml`, idle while the repository is private; the switch is the commands below |
 | 3 | licences: MIT for the code, CC BY-SA 4.0 for the data and docs | done: `LICENSE`, `LICENSE-DATA.md`, `data/release.json`; credits on `index.html#credits` |
 | 4 | a way to send corrections | done: GitHub issues (live once public) with a template; the open questions on `provenance.html#open-questions` (`data/questions.json`); every page links both |
-| 5 | versions | done: every page states the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
+| 5 | versions | done: the index page and the SVG state the version from `data/release.json`; `docs/CHANGES.md` logs revisions; the tag `v1.0` at publication |
 
 ## The review tour (step 1)
 
@@ -34,10 +34,10 @@ since the last review:
    places, with "Show places he only mentions" ticked.
 8. `anabasis_map.html#antandrus`, `#carsus_river`, `#mossynoeci`: the corrected points and
    labels; the stage slider's region markers (Syria, Arabia, Media) now mid-leg.
-9. `anabasis.html#4.7.24`: the text page's version line, and the new links (5.6.9, the
+9. `anabasis.html#4.7.24`: the new links (5.6.9, the
    Pontic rivers).
-10. On a phone, or a narrow window: the four pages at phone width (checked in Chrome on
-    2026-12-25; not in Firefox, Safari or on a real phone).
+10. On an iPad, upright and lying: the four pages (checked in WebKit at iPad sizes on
+    2026-12-31, not on a real iPad; phones are not a target).
 11. `anabasis_map.html#ceramon_agora` and `#caystru_pedion`: the two points moved in
     Phrygia, and the line between them.
 12. `anabasis_map.html#theches` and `#gymnias`: the alternatives from the papers on

@@ -11,10 +11,11 @@
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
-  --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
+  --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#1E4A58; --lake:#10303C; --episode:#F07F9C;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
+  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -23,39 +24,43 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-    --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+    --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
 :root[data-theme="light"]{
   --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-  --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+  --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.page{max-width:680px;margin:0 auto;padding:56px 24px 96px}
-h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 10px}
-.page>p.lede{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:calc(var(--measure) + 48px);margin:0 auto;padding:56px 24px 96px}
+h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 10px}
+.page>p.lede{font-family:Spectral,Georgia,serif;font-size:23.5px;color:var(--ink-dim);margin:0 0 36px}
 ul{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--edge);padding:18px 0}
-li a.t{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+li a.t{font-family:Spectral,Georgia,serif;font-size:28.5px;color:var(--ink);text-decoration:none}
 li a.t:hover{color:var(--coast)}
-li p{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}
-li code{font-size:13px;color:var(--ink-dim)}
-h2{font-family:Spectral,Georgia,serif;font-weight:400;font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}
-.page>p{color:var(--ink-dim);max-width:62ch;margin:0}
+li p{margin:4px 0 0;color:var(--ink-dim)}
+li code{font-size:17px;color:var(--ink-dim)}
+h2{font-family:Spectral,Georgia,serif;font-weight:400;font-size:28.5px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}
+.page>p{color:var(--ink-dim);margin:0}
 .page>p a,ul.credits a{color:var(--coast);text-decoration:none}
 .page>p a:hover,ul.credits a:hover{text-decoration:underline}
-ul.credits li{border:0;padding:3px 0;font-size:14px;color:var(--ink-dim)}
+ul.credits li{border:0;padding:3px 0;font-size:18px;color:var(--ink-dim)}
 ul.credits b{font-weight:500;color:var(--ink)}
-.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:17.5px;color:var(--ink-dim)}
 .foot a{color:var(--coast);text-decoration:none}
 .foot a:hover{text-decoration:underline}
+/* the right margin, as in the text page (docs/DECISIONS.md) */
+.page>p,li p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}
+code{-webkit-hyphens:manual;hyphens:manual}
+@media (min-width:650px){.page>p,li p{text-align:justify}}
 </style>
 </head>
 <body>
@@ -63,9 +68,9 @@ ul.credits b{font-weight:500;color:var(--ink)}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: 195 that he names, 98 of them on the line of march from Sardis to Pergamum, 263 mentions, every one cited to the text; and 7 more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="anabasis_map.html">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid (13 legs attested by the text, 13 inferred, 48 uncertain, each saying why); 23 of the 98 stages are regions the march passed through rather than points it reached. The 51 peoples and nations are labels in spaced capitals, 25 of them met on their own ground, 23 with an argued extent. 183 episodes of the story are numbered by book and placed where the text puts them: diamonds mark the 24 highlights, and every one with a secure location (107) as you zoom in or choose a book. <code>anabasis_map.html#trapezus</code> opens on a place.</p></li>
-<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 421 paragraphs and 274 section numbers anchored, 158 footnotes, and every place name linked to the map. <code>anabasis.html#4.7.24</code> is the sea sighted.</p></li>
-<li><a class="t" href="anabasis_map.svg">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>anabasis_map.svg#trapezus</code> to highlight a place.</p></li>
+<li><a class="t" href="anabasis_map.html">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid (13 legs attested by the text, 13 inferred, 48 uncertain, each saying why); 23 of the 98 stages are regions the march passed through rather than points it reached. The 51 peoples and nations are labels in spaced capitals, 25 of them met on their own ground, 23 with an argued extent. 183 episodes of the story are numbered by book and placed where the text puts them: diamonds mark the 24 highlights, and every one with a secure location (107) as you zoom in or choose a book. <code>anabasis_<wbr>map<wbr>.html<wbr>#trapezus</code> opens on a place.</p></li>
+<li><a class="t" href="anabasis.html">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, 421 paragraphs and 274 section numbers anchored, 158 footnotes, and every place name linked to the map. <code>anabasis<wbr>.html<wbr>#4.7.24</code> is the sea sighted.</p></li>
+<li><a class="t" href="anabasis_map.svg">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>anabasis_<wbr>map<wbr>.svg<wbr>#trapezus</code> to highlight a place.</p></li>
 <li><a class="t" href="provenance.html">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match (174 of 202), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
 </ul>
 <h2 id="feedback">Corrections and questions</h2>

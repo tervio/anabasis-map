@@ -92,6 +92,7 @@ def main():
         for w in warnings:
             print("warning:", w, file=sys.stderr)
         ok &= report(common.TERRAIN.name, problems)
+        ok &= report(common.GEO.name, common.validate_sea(ctx))
     if ctx.provenance is None:
         ok = report(common.PROVENANCE.name, ["missing; run scripts/fetch_pleiades.py"])
     else:
@@ -275,6 +276,11 @@ def build_index(ctx):
     ec = common.episode_counts(ctx.episodes)
     o = common.OUTPUTS
     r = ctx.release
+
+    def code(page, frag):
+        """A page and an anchor as code, with places to break it, so that a justified line before it is not stretched."""
+        return f"<code>{page.replace('_', '_<wbr>').replace('.', '<wbr>.')}<wbr>#{frag}</code>"
+
     credits = "\n".join(
         f'<li><b>{common.esc(c["what"])}</b>: '
         + (f'<a href="{common.esc(c["url"])}">{common.esc(c["who"])}</a>' if c.get("url") else common.esc(c["who"]))
@@ -292,25 +298,29 @@ def build_index(ctx):
 <style>
 {common.theme_css()}
 *,*::before,*::after{{box-sizing:border-box}}
-body{{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}}
-.page{{max-width:680px;margin:0 auto;padding:56px 24px 96px}}
-h1{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 10px}}
-.page>p.lede{{font-family:Spectral,Georgia,serif;font-size:18px;color:var(--ink-dim);margin:0 0 36px;max-width:56ch}}
+body{{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.5;-webkit-font-smoothing:antialiased}}
+.page{{max-width:calc(var(--measure) + 48px);margin:0 auto;padding:56px 24px 96px}}
+h1{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 10px}}
+.page>p.lede{{font-family:Spectral,Georgia,serif;font-size:23.5px;color:var(--ink-dim);margin:0 0 36px}}
 ul{{list-style:none;margin:0;padding:0}}
 li{{border-top:1px solid var(--edge);padding:18px 0}}
-li a.t{{font-family:Spectral,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}}
+li a.t{{font-family:Spectral,Georgia,serif;font-size:28.5px;color:var(--ink);text-decoration:none}}
 li a.t:hover{{color:var(--coast)}}
-li p{{margin:4px 0 0;color:var(--ink-dim);max-width:60ch}}
-li code{{font-size:13px;color:var(--ink-dim)}}
-h2{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}}
-.page>p{{color:var(--ink-dim);max-width:62ch;margin:0}}
+li p{{margin:4px 0 0;color:var(--ink-dim)}}
+li code{{font-size:17px;color:var(--ink-dim)}}
+h2{{font-family:Spectral,Georgia,serif;font-weight:400;font-size:28.5px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--edge)}}
+.page>p{{color:var(--ink-dim);margin:0}}
 .page>p a,ul.credits a{{color:var(--coast);text-decoration:none}}
 .page>p a:hover,ul.credits a:hover{{text-decoration:underline}}
-ul.credits li{{border:0;padding:3px 0;font-size:14px;color:var(--ink-dim)}}
+ul.credits li{{border:0;padding:3px 0;font-size:18px;color:var(--ink-dim)}}
 ul.credits b{{font-weight:500;color:var(--ink)}}
-.foot{{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--ink-dim)}}
+.foot{{margin-top:36px;padding-top:14px;border-top:1px solid var(--edge);font-size:17.5px;color:var(--ink-dim)}}
 .foot a{{color:var(--coast);text-decoration:none}}
 .foot a:hover{{text-decoration:underline}}
+/* the right margin, as in the text page (docs/DECISIONS.md) */
+.page>p,li p{{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}}
+code{{-webkit-hyphens:manual;hyphens:manual}}
+@media (min-width:650px){{.page>p,li p{{text-align:justify}}}}
 </style>
 </head>
 <body>
@@ -318,9 +328,9 @@ ul.credits b{{font-weight:500;color:var(--ink)}}
 <h1>The march of the Ten Thousand</h1>
 <p class="lede">Xenophon's <i>Anabasis</i> as places: {c['named']} that he names, {c['on_route']} of them on the line of march from Sardis to Pergamum, {c['mentions_total']} mentions, every one cited to the text; and {c['context']} more drawn as background for context. Four views of one dataset, each a single file.</p>
 <ul>
-<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. {ec['episodes']} episodes of the story are numbered by book and placed where the text puts them: diamonds mark the {ec['highlights']} highlights, and every one with a secure location ({ec['drawn']}) as you zoom in or choose a book. <code>{o['map']}#trapezus</code> opens on a place.</p></li>
-<li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. <code>{o['text']}#4.7.24</code> is the sea sighted.</p></li>
-<li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open <code>{o['svg']}#trapezus</code> to highlight a place.</p></li>
+<li><a class="t" href="{o['map']}">The interactive map</a><p>Pan, zoom and walk the march stage by stage over the relief; every place opens its record with its mentions, each linked to the passage. The line of march is the most likely route, inferred leg by leg from the text, the terrain and the researchers' reconstructions, and drawn solid ({rc['by_confidence']['attested']} legs attested by the text, {rc['by_confidence']['inferred']} inferred, {rc['by_confidence']['uncertain']} uncertain, each saying why); {rc['stages_by_kind']['region']} of the {c['on_route']} stages are regions the march passed through rather than points it reached. The {c['peoples']['encountered'] + c['peoples']['mentioned']} peoples and nations are labels in spaced capitals, {c['peoples']['encountered']} of them met on their own ground, {len(ctx.areas['areas'])} with an argued extent. {ec['episodes']} episodes of the story are numbered by book and placed where the text puts them: diamonds mark the {ec['highlights']} highlights, and every one with a secure location ({ec['drawn']}) as you zoom in or choose a book. {code(o['map'], 'trapezus')} opens on a place.</p></li>
+<li><a class="t" href="{o['text']}">The text</a><p>The <i>Anabasis</i> in H. G. Dakyns' translation, {t['paragraphs']} paragraphs and {t['section_marks']} section numbers anchored, {t['footnotes']} footnotes, and every place name linked to the map. {code(o['text'], '4.7.24')} is the sea sighted.</p></li>
+<li><a class="t" href="{o['svg']}">The map as an SVG</a><p>The same picture with no script in it: hover a marker for its record, or open {code(o['svg'], 'trapezus')} to highlight a place.</p></li>
 <li><a class="t" href="{o['provenance']}">Where the coordinates come from</a><p>One entry per place: the method, the Pleiades match ({pm['pleiades_matches']} of {pm['places']}), the distance between the two points, and the reasoning; a point moves only by a sourced correction, its old position recorded. And a card for every leg of the march and every branch where the army divided, under a method summary that defines the terms the cards use: what the text says, how the line was drawn, and why it is as certain as it is.</p></li>
 </ul>
 <h2 id="feedback">Corrections and questions</h2>

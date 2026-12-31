@@ -135,7 +135,7 @@ SATRAPIES = {
 # Satrapy-map regions that name one of our places and are deliberately not used.
 SATRAPY_NOT_USED = {
     "phoenicia": "Phoenicia is not a satrapy on the map: it lies inside Eber-Nari, whose polygon is Syria's; a second copy of the same ring would say nothing",
-    "egypt": "Lower and Upper Egypt lie almost wholly south of the map box (29N), as does the place's own centroid (26.8N)",
+    "egypt": "Lower and Upper Egypt lie almost wholly south of the map box (29N); only the label stands inside it, in the Delta",
     "persia": "Persis lies east of the map box (49E) but for a sliver, as does the place's centroid (53.2E)",
     "hyrcania": "Hyrcania lies wholly east of the map box, as does the place's centroid (54.5E)",
     "arabia": "the map's Arabia is the satrapy of Sinai and the Hejaz and the vassal peninsula; Xenophon's Arabia is the steppe along the Euphrates below Thapsacus, 500 km away, and the two share only a name",

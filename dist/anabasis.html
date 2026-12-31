@@ -11,10 +11,11 @@
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
-  --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
+  --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#1E4A58; --lake:#10303C; --episode:#F07F9C;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
+  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -23,17 +24,17 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-    --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+    --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
 :root[data-theme="light"]{
   --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-  --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+  --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -41,19 +42,20 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--ground);color:var(--ink);
-  font-family:Spectral,Georgia,serif;font-size:17px;line-height:1.55;
+  font-family:Spectral,Georgia,serif;font-size:22px;line-height:1.55;
   -webkit-font-smoothing:antialiased;
+  --gutter:70px;   /* the section numbers' column, left of the text */
 }
 a{color:var(--coast);text-decoration:none}
 a:hover{text-decoration:underline}
-.page{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.page{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}
 nav.toc{
   position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px;
   border-right:1px solid var(--edge);background:var(--panel);
-  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:17.5px;
 }
-nav.toc h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:0 0 4px}
-nav.toc .by{color:var(--ink-dim);margin:0 0 16px;font-size:13px}
+nav.toc h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:28.5px;line-height:1.1;margin:0 0 4px}
+nav.toc .by{color:var(--ink-dim);margin:0 0 16px;font-size:17px}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc>ol>li{margin:0 0 10px}
 nav.toc .bk{display:block;font-weight:600;color:var(--ink);margin-bottom:3px}
@@ -62,24 +64,22 @@ nav.toc .ch a{color:var(--ink-dim);padding:0 3px;min-width:1.6em;text-align:cent
 nav.toc .ch a:hover{background:color-mix(in srgb,var(--coast) 16%,transparent);text-decoration:none;color:var(--ink)}
 nav.toc .links{margin-top:18px;padding-top:14px;border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:4px}
 nav.toc .links a{color:var(--ink-dim)}
-nav.toc .ver{margin-top:12px;font-size:12px;color:var(--ink-dim)}
-nav.toc .ver a{color:var(--ink-dim)}
-main{padding:36px 40px 120px;max-width:1120px}
-.front{max-width:68ch;margin:0 0 44px;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--ink-dim)}
+main{padding:36px 40px 120px;max-width:1180px}
+.front{max-width:calc(var(--measure) + var(--gutter));margin:0 0 44px;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink-dim)}
 .front p{margin:0 0 8px}
 h2.book{
-  font-weight:400;font-size:30px;letter-spacing:.02em;margin:64px 0 6px;padding-top:14px;
+  font-weight:400;font-size:39px;letter-spacing:.02em;margin:64px 0 6px;padding-top:14px;
   border-top:1px solid var(--edge);color:var(--ink);
 }
 h2.book:first-of-type{margin-top:0;border-top:0;padding-top:0}
-h2 small,h3 small{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:12.5px;letter-spacing:.08em;color:var(--ink-dim);text-transform:uppercase;display:block;margin-bottom:2px}
-h3.chapter{font-weight:500;font-size:21px;margin:44px 0 14px;color:var(--ink)}
-.preamble{max-width:68ch;color:var(--ink-dim);font-style:italic;margin:0 0 20px}
-.para{display:grid;grid-template-columns:minmax(0,68ch) minmax(180px,30ch);column-gap:36px;align-items:start;margin:0 0 1.1em}
-.para p{margin:0;position:relative;padding-left:3.2em;text-indent:0}
+h2 small,h3 small{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;letter-spacing:.08em;color:var(--ink-dim);text-transform:uppercase;display:block;margin-bottom:2px}
+h3.chapter{font-weight:500;font-size:27.5px;margin:44px 0 14px;color:var(--ink)}
+.preamble{max-width:calc(var(--measure) + var(--gutter));color:var(--ink-dim);font-style:italic;margin:0 0 20px}
+.para{display:grid;grid-template-columns:minmax(0,calc(var(--measure) + var(--gutter))) clamp(200px,calc(100vw - 1140px),350px);column-gap:36px;align-items:start;margin:0 0 1.1em}
+.para p{margin:0;position:relative;padding-left:var(--gutter);text-indent:0}
 .sec{
   position:absolute;left:0;width:2.6em;text-align:right;
-  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:12px;
+  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:15.5px;
   color:var(--route);font-variant-numeric:tabular-nums;line-height:1.55;padding-top:.28em;
   user-select:none;
 }
@@ -91,7 +91,7 @@ p:target{background:color-mix(in srgb,var(--route) 14%,transparent);border-radiu
 sup.fn{font-size:.72em;line-height:0;vertical-align:.45em;font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif}
 sup.fn a{color:var(--route)}
 aside.notes{
-  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.45;
+  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.45;
   color:var(--ink-dim);padding-top:.35em;
 }
 aside.notes p{margin:0 0 .6em;padding-left:1.8em;text-indent:-1.8em}
@@ -102,11 +102,22 @@ aside.notes p.ep a{color:var(--ink)}
 aside.notes p.ep a:hover{color:var(--coast)}
 a.place{color:inherit;border-bottom:1px dotted var(--coast)}
 a.place:hover{color:var(--coast);text-decoration:none;border-bottom-style:solid}
+/* the right margin (docs/DECISIONS.md): hyphens everywhere, justified only where the column
+   is wide enough (about 600 px) for the word gaps to stay even; notes and lists ragged */
+.para p,.preamble,.front p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}
+.front code{-webkit-hyphens:manual;hyphens:manual}
+aside.notes p{-webkit-hyphens:manual;hyphens:manual;text-align:left}
+@media (min-width:1065px),(min-width:690px) and (max-width:900px){.para>p,.preamble,.front p{text-align:justify}}
+/* no room for the notes beside a full column: they stand under their paragraph */
+@media (max-width:1299px){
+  .para{grid-template-columns:minmax(0,calc(var(--measure) + var(--gutter)))}
+  aside.notes{padding:6px 0 0 var(--gutter)}
+}
 @media (max-width:900px){
   .page{grid-template-columns:1fr}
   nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--edge)}
   main{padding:24px 16px 80px}
-  .para{grid-template-columns:minmax(0,1fr)}
+  .para{grid-template-columns:minmax(0,calc(var(--measure) + 2.6em))}
   .para p{padding-left:2.6em}
   .sec{width:2.1em}
   aside.notes{padding:6px 0 0 2.6em}
@@ -121,7 +132,7 @@ a.place:hover{color:var(--coast);text-decoration:none;border-bottom-style:solid}
 <ol>
 <li><a class="bk" href="#1">Book I</a><div class="ch"><a href="#1.1" title="Book I, chapter I">I</a><a href="#1.2" title="Book I, chapter II">II</a><a href="#1.3" title="Book I, chapter III">III</a><a href="#1.4" title="Book I, chapter IV">IV</a><a href="#1.5" title="Book I, chapter V">V</a><a href="#1.6" title="Book I, chapter VI">VI</a><a href="#1.7" title="Book I, chapter VII">VII</a><a href="#1.8" title="Book I, chapter VIII">VIII</a><a href="#1.9" title="Book I, chapter IX">IX</a><a href="#1.10" title="Book I, chapter X">X</a></div></li><li><a class="bk" href="#2">Book II</a><div class="ch"><a href="#2.1" title="Book II, chapter I">I</a><a href="#2.2" title="Book II, chapter II">II</a><a href="#2.3" title="Book II, chapter III">III</a><a href="#2.4" title="Book II, chapter IV">IV</a><a href="#2.5" title="Book II, chapter V">V</a><a href="#2.6" title="Book II, chapter VI">VI</a></div></li><li><a class="bk" href="#3">Book III</a><div class="ch"><a href="#3.1" title="Book III, chapter I">I</a><a href="#3.2" title="Book III, chapter II">II</a><a href="#3.3" title="Book III, chapter III">III</a><a href="#3.4" title="Book III, chapter IV">IV</a><a href="#3.5" title="Book III, chapter V">V</a></div></li><li><a class="bk" href="#4">Book IV</a><div class="ch"><a href="#4.1" title="Book IV, chapter I">I</a><a href="#4.2" title="Book IV, chapter II">II</a><a href="#4.3" title="Book IV, chapter III">III</a><a href="#4.4" title="Book IV, chapter IV">IV</a><a href="#4.5" title="Book IV, chapter V">V</a><a href="#4.6" title="Book IV, chapter VI">VI</a><a href="#4.7" title="Book IV, chapter VII">VII</a><a href="#4.8" title="Book IV, chapter VIII">VIII</a></div></li><li><a class="bk" href="#5">Book V</a><div class="ch"><a href="#5.1" title="Book V, chapter I">I</a><a href="#5.2" title="Book V, chapter II">II</a><a href="#5.3" title="Book V, chapter III">III</a><a href="#5.4" title="Book V, chapter IV">IV</a><a href="#5.5" title="Book V, chapter V">V</a><a href="#5.6" title="Book V, chapter VI">VI</a><a href="#5.7" title="Book V, chapter VII">VII</a><a href="#5.8" title="Book V, chapter VIII">VIII</a></div></li><li><a class="bk" href="#6">Book VI</a><div class="ch"><a href="#6.1" title="Book VI, chapter I">I</a><a href="#6.2" title="Book VI, chapter II">II</a><a href="#6.3" title="Book VI, chapter III">III</a><a href="#6.4" title="Book VI, chapter IV">IV</a><a href="#6.5" title="Book VI, chapter V">V</a><a href="#6.6" title="Book VI, chapter VI">VI</a></div></li><li><a class="bk" href="#7">Book VII</a><div class="ch"><a href="#7.1" title="Book VII, chapter I">I</a><a href="#7.2" title="Book VII, chapter II">II</a><a href="#7.3" title="Book VII, chapter III">III</a><a href="#7.4" title="Book VII, chapter IV">IV</a><a href="#7.5" title="Book VII, chapter V">V</a><a href="#7.6" title="Book VII, chapter VI">VI</a><a href="#7.7" title="Book VII, chapter VII">VII</a><a href="#7.8" title="Book VII, chapter VIII">VIII</a></div></li>
 </ol>
-<div class="links"><a href="anabasis_map.html">The interactive map</a><a href="anabasis_map.svg">The map as an SVG</a><a href="provenance.html">Where the coordinates come from</a><a href="index.html">About this set</a></div><p class="ver">Version 1.0, a pre-release of 25 December 2026 · <a href="index.html#credits">Credits</a> · <a href="https://github.com/tervio/anabasis-map/issues">Send a correction</a></p>
+<div class="links"><a href="anabasis_map.html">The interactive map</a><a href="anabasis_map.svg">The map as an SVG</a><a href="provenance.html">Where the coordinates come from</a><a href="index.html">About this set</a></div>
 </nav>
 <main>
 <div class="front">

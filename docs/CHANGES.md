@@ -68,9 +68,35 @@ the research folded in" and after).
 - **The pages (2026-12-25),** after a check in a browser at phone, laptop and desktop
   sizes: the map's legend folds away and starts open only where it hides none of the
   march; the march and every place now fit a phone, and a fit keeps clear of the scale
-  bar; the version line's links are legible on the dark ground; a short window shows more
+  bar; a short window shows more
   of the place list; the provenance page no longer overflows a phone; a region's panel
   says its marker stands at the middle of the line's run inside the region, as it does;
   the Chalybes' question cites Koch; every working note cited is a link.
 - **Open questions:** nine; Charmande's is answered, and the villages' and Perinthus'
   questions say what is still wanted.
+- **The look (2026-12-31):** both maps draw the land in an earth colour and the sea in the
+  lakes' colour; lines of prose run to 170 mm, the text width of an A4 page, where the
+  window allows; the line with the version, the credits and the corrections link is gone
+  from the map, the text and the provenance page (the index page keeps all three).
+  The text, the provenance and the index page are justified, with hyphens, where the column is wide enough.
+- **The map's edge (2026-12-31):** the interactive map no longer zooms or pans beyond its
+  basemap. Egypt's label moved into the Nile Delta; Persia, Hyrcania, Syracuse, Leontini,
+  Thurii and the Lotus-eaters are listed but not drawn, and their record says so.
+- **Mended (2026-12-31):** a mouse click on a marker opens its record (it opened nothing);
+  a drag or a double click no longer selects the map's labels as text; on an upright tablet
+  the map stands above the lists, in one window with them; the record opens on the left
+  where it would hide the place chosen.
+- **Markers and labels (2026-12-31):** the maps' title gives the years, 401–399 BC; the
+  places off the march are terracotta, no longer the coastline's colour; markers and labels
+  grow a little as the map is zoomed; a place's label moves to the side of its marker that
+  has room, so labels no longer run into each other, and one with no room waits for a closer
+  zoom or the pointer.
+- **Larger type (2026-12-31):** all type on every page and on both maps is about 30%
+  larger; the side column, the panels and the SVG's boxes are resized to suit, and on the
+  text page the notes stand under their paragraph in a window under 1300 px.
+- **Labels at every zoom (2026-12-31):** both maps name every place and people that has room,
+  visited or only mentioned, instead of ten places until the reader zooms in; a place or a
+  people under the pointer is underlined and ringed, and a click on its label opens its record.
+- **The map's introduction (2026-12-31):** rewritten to say what a click opens and how to
+  see more, and shown in full except in a window under 760 px high. The map page no longer
+  links to the SVG; the index page does.

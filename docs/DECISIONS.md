@@ -41,9 +41,56 @@ feature class and by name. The river centrelines that run through the excluded
 reservoirs are kept, so the rivers stay continuous.
 
 **Markers live in an untransformed overlay.** Their screen positions are computed in JS
-on every draw rather than inheriting the zoom transform. This keeps dots and labels a
-constant size at all zooms without counter-scaling each one. The route path, grid and
+on every draw rather than inheriting the zoom transform. The route path, grid and
 water do inherit the transform, with `vector-effect="non-scaling-stroke"`.
+
+**Markers and labels grow a little with the zoom (the owner, 2026-12-31).** They held one
+size on the screen until then. `overlaySize()` now scales every marker, diamond and label
+of the overlay by the zoom to the power 0.14: 1 at the fitted march, 1.16 where every
+place has its label, 1.6 at the closest view. The sea names, the scale bar and the lines
+keep their size.
+
+**A label goes where there is room (the owner, 2026-12-31).** A place's label used to
+stand to the right of its marker whatever was there: with every place labelled, 32 pairs
+of labels ran into each other, Abydos and the Hellespont at most zooms. Now
+`layoutLabels()` gives each the best of eight spots about its marker, right first, clear
+of the labels placed before it, of every marker and diamond and of the map's edge, and
+crossing the line of march as little as it can. A label with no room asks the one in its way to move. Failing
+that it is left out until the zoom makes room and is shown while its marker is hovered or
+selected, and leaving out was preferred to overprinting. The peoples' labels, then the context
+labels, take the nearest clear offset from their own point; a marker under the name of a people met on
+the march counts against it but does not forbid it, since a people's name far from its country misleads more
+than a covered dot. The layout depends on the zoom and on what is shown, never on the pan,
+so nothing jumps while the map is dragged. The SVG applies the same rules once, in
+`build_svg.py`; its two boxes count as taken, and the context labels of Gambrium, Plataea
+and Salamis find no room there and are left out.
+
+**Every label with room shows at every zoom (the owner, 2026-12-31).** Until then only ten
+places (`ANCHORS`) were named below a zoom of 1.9, though most of the wide view was empty.
+Now one order holds at every zoom: the anchors, the peoples met, the other stages, the
+peoples only mentioned, the places he only mentions, the context labels. The fitted view
+names about 65 of the 140 places, and all of them from about fourteen times that zoom. Two
+names on one line keep nine pixels apart, or they read as one; a people only mentioned and
+a context label wait rather than cover a marker. The hover no longer has a name to reveal
+in most places, so it says instead that there is more to open: the label is underlined, the
+marker ringed, the pointer a hand, and the label is as good a target as its marker. The
+context labels have no record and do none of this. The SVG names 51 places the same way,
+with all the peoples placed before the stages: a people has no marker there, so its name
+must be drawn for its tooltip to be reached.
+
+**All type about 30% larger (the owner, 2026-12-31).** Every font size on every
+page, on both maps and in their legends, scale bars and tooltips is 1.3 times what it was,
+rounded to half a pixel; markers, lines and `--measure` are unchanged. What had to give:
+the map's side column is 340 to 404 px wide (320 before) and drops its introduction in a
+low window; the record panel is up to 396 px but never over 46% of the map, so that one
+side or the other always clears the place chosen; the text page puts the notes under their
+paragraph below 1300 px instead of squeezing the column; the SVG's legend and scale boxes
+are larger, the second moved west to 35.5 E, "Mediterranean Sea" there stands on two lines,
+and a tooltip too tall for the picture is set in two columns.
+
+**Places off the march in terracotta (the owner, 2026-12-31).** `--pt-other` was a
+blue-green close to the coastline's. It is now a red-brown beside the march's brown
+(orange beside brass in the dark theme), and the dots are a little larger.
 
 **Zoom belongs to the viewer.** Selecting a place never changes `k`. An earlier version
 forced a minimum zoom of 3.2× on list clicks and it was wrong: it threw away a view the
@@ -106,9 +153,27 @@ number on the provenance page until a person decides what to do with it.
 fitted to the route and lets the viewer zoom out; a static picture has to choose once.
 19–49°E, 29–46°N shows the march at about half the width and keeps the Greek cities and
 Mesopotamia in the picture, which is where most of the off-route places are. Six
-places fall outside the box (Syracuse, Leontini, the Lotus-eaters, Egypt, Persia,
-Hyrcania); the SVG names them in its `<desc>` and does not draw them. Marker and label
+places fall outside the box (Syracuse, Leontini, Thurii, the Lotus-eaters, Persia,
+Hyrcania); the SVG names them in its `<desc>` and does not draw them, and the interactive
+map lists them and says in their record that they lie beyond its edge. Marker and label
 sizes are in the SVG's own pixel space, so the picture scales as a whole.
+
+**The map ends at its edge (the owner, 2026-12-31).** The interactive map used to zoom and
+pan out into empty ground, where six places and Egypt floated. Now the basemap box always
+covers the window: the lowest zoom is the one at which it still does, and a zoom out near an
+edge slides over the ground that is left inside. Only a window so wide or tall that the
+march would not fit at that zoom goes lower. Egypt's label moved from the middle of the
+modern country (26.8 N, 30.8 E) into the Delta (30.6 N, 31.0 E), the part of Egypt the map
+shows. Persia (Fars) and Hyrcania lie wholly east of 49 E and the four western places west
+of 19 E, so no point inside the box would be true of them, and they are not drawn.
+
+**The right margin (the owner, 2026-12-31).** Ragged setting is the web's usual standard,
+because justified lines in a narrow column open gaps. Measured over the whole text at 17 px
+without hyphens, the gaps exceed twice the normal space on 9% of the lines at 643 px, 18% at
+500 and 36% at 340. So the text, the provenance and the index page are justified, with
+hyphens, only where the column is about 600 px or wider (560 px before the type grew), and
+ragged with hyphens below that. On the provenance page that is the prose, the leg and
+episode lists and the glossary; its two-column entries, citations and figures stay ragged.
 
 **One theme, read from the map template.** The text, provenance and SVG pages take
 their colour tokens from the `:root` blocks of `src/map.template.html` at build time
@@ -211,7 +276,7 @@ The image is a hillshade lit from the north-west at 45°, vertical exaggeration 
 slope shade taken off steep ground, written around a neutral mid-grey (128): flat land
 and every water cell are 128, lit slopes above it, shaded ones below. Both pages place
 it as one `<image>` by the projection (the image is equirectangular in lon/lat, as the
-page is) under the water and every line, and blend it onto the theme's ground colour
+page is) under the water and every line, and blend it onto the theme's land colour
 with `mix-blend-mode: hard-light` at an opacity each theme sets (0.6 dark, 0.55 light).
 Hard-light was chosen over overlay and soft-light because those two do almost nothing
 on a dark base, while hard-light lightens the lit slopes of the dark theme and darkens
@@ -227,6 +292,15 @@ mostly modern sea too; the result and each face's share are in `terrain.json`. T
 SVG's relief is a JPEG so that viewers other than browsers still render it; a viewer
 that ignores `mix-blend-mode` shows it as a grey hillshade over the ground, which is
 legible if not pretty.
+
+**Earth-coloured land, and one colour for all water (the owner, 2026-12-31).** Until then
+sea and land shared the page's ground colour and only the lakes were filled. The sea now
+has the lakes' colour (`--water`), the land its own (`--land`), and the page's ground
+shows only beyond the basemap box, where there is no basemap. The basemap has coastlines
+but no polygons, so the build closes the coasts round the edge of the box and fills them
+even-odd (`common.sea_rings()`), the reconstructed Gulf head included; the water mask
+says which side is the sea, and the build fails if fill and mask agree on fewer than 99%
+of the cells sampled (99.7% at the coarse level, 99.9% at the fine one).
 
 **Six places lie in the sea on the land mask, and stay there.** The validation asks
 every place that is not a sea, harbour, coast or strait to sit on a land cell within one
@@ -401,8 +475,8 @@ inland border on the Greek map (open to its edge), and Lydia, Phrygia and Thrace
 taken from the satrapy map instead; Mysia and Bithynia are covered there by the
 Hellespontine satrapy, which is not the people, so they stay labels. Lycaonia and
 Pisidia are on no usable map. Paphlagonia is a minor satrapy whose dotted border the
-raster does not give. Phoenicia lies inside Eber-Nari, which is Syria's polygon. Egypt,
-Persia and Hyrcania lie outside the map box, as do their centroids. Xenophon's Arabia,
+raster does not give. Phoenicia lies inside Eber-Nari, which is Syria's polygon. Persia
+and Hyrcania lie outside the map box, as do their centroids, and Egypt all but its Delta. Xenophon's Arabia,
 the steppe along the Euphrates, is 500 km from the map's Arabia. The Delta of Thrace is
 a label alone: Dakyns' note at 7.1.33 says the exact locality is not known. Each of
 these can gain a polygon the day someone can cite a map for it.

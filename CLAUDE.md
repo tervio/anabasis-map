@@ -58,7 +58,7 @@ hand-edited. The water mask is derived from vectors, never from elevation: Natur
 land, minus the ancient water inside each `paleo.json` coast box (the box split by the
 reconstructed coast, the modern sea's side taken), minus the lakes the basemap draws.
 The relief is one greyscale image, water flat at mid-grey, that both pages blend onto
-the ground colour with `mix-blend-mode` (tokens `--relief-blend`, `--relief-opacity`
+the land colour (`--land`) with `mix-blend-mode` (tokens `--relief-blend`, `--relief-opacity`
 per theme); the build inlines it as a data URI and checks the dimensions, the bbox and
 that places lie on land. Keep the interactive map under 8 MB and the SVG under 6 MB;
 the build warns above either.
@@ -146,7 +146,8 @@ map's "show uncertainty" toggle dashes the uncertain legs, off by default.
 `python3 scripts/build.py --chords` draws the straight chords instead, for comparison.
 
 **`data/release.json` and `data/questions.json` are curated by hand.** The first is the
-version every page states, the issues URL, the licences and the credits; the second the
+version the index page and the SVG state (the other pages carry no version line, the
+owner's choice of 2026-12-31), the issues URL, the licences and the credits; the second the
 open questions the provenance page puts to readers, legs named by their two stages so a
 renumbering never breaks them. Publishing a version follows `docs/RELEASE.md`, and every
 revision gets an entry in `docs/CHANGES.md`. The repository is private until the owner
@@ -295,7 +296,12 @@ order:
   into `scene` as the dropped modern shore dotted, then rivers, then lakes, then
   coasts. The legend line for the reconstruction comes from `GEO.meta.paleo.legend`.
 - **`TERRAIN`** — the relief image as a data URI, placed by the bbox over a
-  ground-coloured rect and blended (`--relief-blend`, `--relief-opacity`).
+  land-coloured rect (`--land`) and blended (`--relief-blend`, `--relief-opacity`).
+- **`GEO.sea`** — the sea, drawn over the relief and under the grid in the lakes' colour
+  (`--water`): the coasts closed round the box edge by `common.sea_rings()` in the build,
+  filled even-odd, at both levels, and checked against the water mask by
+  `validate_sea()`. Beyond the basemap box there is no land or sea, only the page's
+  `--ground`.
 - **`ROUTE`** — the legs of the line of march from `data/route.json` and its stage
   markers: one path per leg in `gRoute`, every march leg solid, sail legs dotted, a
   leg with a voyage dotted to its landing, the branches thin under the legs (dotted by
@@ -316,27 +322,38 @@ order:
   them for the SVG's fixed bar, in its own box beside the legend (`docs/DECISIONS.md`).
 - **The legend** — a `<details>`, closed at first unless the fitted march clears it
   (`openLegendIfClear()`, measured against the line, not a window size). `fit()` leaves
-  a strip at the foot for the scale bar (`scaleRoom()`), and `MIN_ZOOM` is low enough
-  for the march to fit a phone.
+  a strip at the foot for the scale bar (`scaleRoom()`), whose caption becomes a tooltip on
+  a map under 860 px high.
 - **`EPISODES`** — the episodes (`DATA.episodes`, `DATA.meta.books`): one diamond per
   location in the overlay, above and to the left of the place's marker; the highlights at
-  every zoom, every drawn one above `EP_ZOOM` (where the labels appear) or when its book
+  every zoom, every drawn one above `EP_ZOOM` or when its book
   is chosen; the stage slider shows one once its stage is reached. The sidebar's
   "Episodes" tab lists all of them by book, a highlight in heavier type, one not drawn
   muted. The **book menu** is the one control that sets `k`, because the viewer asks it
   to: it fits the book's stretch of the march and shows that book's episodes.
-- **`ANCHORS`** — ids whose labels show at every zoom.
+- **`ANCHORS`** — ids whose labels are placed first and show at every zoom, room or not.
 - **Two SVG groups** — `scene` is transformed for zoom (grid, water, the argued areas,
   route path); `overlay` is untransformed, and markers and labels get their positions
-  computed in JS so they stay a constant size. Anything added to the map must pick a
-  side.
+  computed in JS and one scale, `overlaySize()`, that grows slowly with the zoom (1 to
+  1.6). Anything added to the map must pick a side.
+- **`layoutLabels()`** — where every label goes, in map pixels, run by `draw()` only when
+  the zoom or what is shown changes, never for a pan: a place's label takes the best of
+  the eight `spotsFor()` clear of labels, markers and diamonds, or is left out until there
+  is room (shown on hover and when selected). No zoom switches labels on: whatever has
+  room is named, in one order (anchors, peoples met, stages, peoples mentioned, places
+  mentioned, context). A label is a target like its marker; the class `hot` underlines and
+  rings what is under the pointer, to say that a click opens its record. Anything new in the overlay that a label
+  must avoid goes into `markBoxes`. `build_svg.py` has the same rules in `place_beside()`
+  and `place_people()`: change both.
 - **`peopleNode()`** — a people or nation is a label in the overlay, its rect the hit
-  and selection target; `draw()` places the people labels after the settlement labels
-  have claimed their space, trying `OFFSETS` in order and hiding a label that finds no
-  room (never the selected or hovered one). `measure()` reads the label boxes once and
+  and selection target; `layoutLabels()` places the people labels at the nearest clear one of `OFFSETS`, and hides a label that
+  finds no room (never the selected or hovered one). `measure()` reads the label boxes once and
   again when the web font arrives.
 - **Transform state** — `tx`, `ty`, `k`, written only through `setT()`, which clamps and
-  batches into one `requestAnimationFrame`.
+  batches into one `requestAnimationFrame`. The view never leaves the basemap box:
+  `minZoom()` is the zoom at which the box still covers the map, `within()` holds the pan.
+  The pointer is captured only once a drag has begun (`DRAG_PX`); captured at the press,
+  it takes the click away from the marker.
 - **`draw()`** — the single render path. Everything that changes the view ends here.
 - **`bringIntoView()` / `panTo()`** — pan at the current zoom. Deliberately never touch
   `k`: the zoom level belongs to the viewer.
@@ -347,6 +364,11 @@ silently drifting.
 
 ## Conventions
 
+- Built for Chrome, Firefox and Safari, in that order, from an iPad (touch, upright or
+  lying) upward. The map is not meant for phones (the owner, 2026-12-31): don't spend
+  layout on them.
+- Lines of prose run to `--measure` (170 mm), hyphenated, and are justified only where the
+  column is about 600 px or wider; notes, lists and panels stay ragged.
 - Theme tokens on `:root`, redefined for `prefers-color-scheme: light` and
   `[data-theme="light"]`. Colors come from tokens, never literals.
 - `prefers-reduced-motion` is respected; the intro line-draw and the pan glide both

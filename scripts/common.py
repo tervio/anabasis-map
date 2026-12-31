@@ -5,6 +5,7 @@ Standard library only. scripts/build.py imports this, and so does every
 scripts/build_<output>.py; the fetch_*.py scripts do not need it.
 """
 
+import bisect
 import collections
 import html
 import json
@@ -993,6 +994,108 @@ def mask_land(mask, col, row):
     return (rows[row][col >> 3] >> (7 - (col & 7))) & 1 == 1
 
 
+SEA_JOIN_DEG = 0.1      # the widest gap closed between two coast ends inside the box
+SEA_AGREEMENT = 0.99    # the share of sampled cells on which the fill and the mask agree
+
+
+def sea_rings(layer, bbox, mask):
+    """(rings, agreement): the coasts of one level of the basemap closed into rings whose
+    even-odd fill is the sea. The coasts are lines, cut where the box cuts them. Pieces
+    that meet inside the box are joined end to end (the reconstructed Gulf head meets the
+    modern coast so, within SEA_JOIN_DEG); a line that ends on the box's edge is closed
+    along the edge, always clockwise. Crossing any coast then changes the parity and
+    nothing else does, so the fill is the sea or its complement, and the water mask says
+    which: if the complement, the box itself is added as one more ring. agreement is the
+    share of sampled cells, lakes left out, where fill and mask agree."""
+    x0, y0, x1, y1 = bbox
+    w, h = x1 - x0, y1 - y0
+
+    def edge(p):
+        """The distance clockwise round the box from its top left corner, or None inside it."""
+        x, y = p
+        if abs(y - y1) < 1e-6: return x - x0
+        if abs(x - x1) < 1e-6: return w + (y1 - y)
+        if abs(y - y0) < 1e-6: return w + h + (x1 - x)
+        if abs(x - x0) < 1e-6: return 2 * w + h + (y - y0)
+        return None
+
+    rings = [list(c) for c in layer["coasts"] if c[0] == c[-1]]
+    open_ = [list(c) for c in layer["coasts"] if c[0] != c[-1]]
+    while True:
+        ends = [(i, e, c[e]) for i, c in enumerate(open_) for e in (0, -1) if edge(c[e]) is None]
+        if not ends:
+            break
+        pairs = [(math.dist(p, q), i, e, j, f) for n, (i, e, p) in enumerate(ends) for j, f, q in ends[n + 1:]]
+        if not pairs or min(pairs)[0] > SEA_JOIN_DEG:
+            raise ValueError(f"a coast ends inside the map box at {ends[0][2]} and meets no other")
+        _, i, e, j, f = min(pairs)
+        if i == j:
+            rings.append(open_.pop(i))
+            continue
+        a = open_[i] if e == -1 else open_[i][::-1]
+        b = open_[j] if f == 0 else open_[j][::-1]
+        open_ = [c for n, c in enumerate(open_) if n not in (i, j)] + [a + b]
+    corners = [(w, [x1, y1]), (w + h, [x1, y0]), (2 * w + h, [x0, y0]), (2 * (w + h), [x0, y1])]
+    round_ = 2 * (w + h)
+    for c in open_:
+        s, t = edge(c[-1]), edge(c[0])
+        if t < s:
+            t += round_
+        rings.append(c + [p for turn in (0, round_) for d, p in corners if s < d + turn < t])
+
+    def inside_row(shapes, y):
+        """The sorted crossings of the shapes' edges with a parallel, for the parity."""
+        xs = []
+        for r in shapes:
+            for (ax, ay), (bx, by) in zip(r, r[1:] + r[:1]):
+                if (ay > y) != (by > y):
+                    xs.append(ax + (y - ay) * (bx - ax) / (by - ay))
+        return sorted(xs)
+
+    lakes = [l["pts"] for l in layer["lakes"]]
+    same = total = 0
+    for n in range(80):
+        lat = y0 + (n + 0.5) * h / 80
+        sea_x, lake_x = inside_row(rings, lat), inside_row(lakes, lat)
+        for m in range(140):
+            lon = x0 + (m + 0.5) * w / 140
+            if bisect.bisect(lake_x, lon) % 2:
+                continue
+            total += 1
+            same += (bisect.bisect(sea_x, lon) % 2 == 1) != mask_land(mask, *mask_cell(mask, bbox, lon, lat))
+    if same * 2 < total:
+        rings.append([[x0, y1], [x1, y1], [x1, y0], [x0, y0]])
+        same = total - same
+    return rings, same / total
+
+
+def geo_with_sea(ctx):
+    """The basemap as the interactive map inlines it: ctx.geo with the sea's rings at
+    both levels."""
+    geo = dict(ctx.geo)
+    if ctx.mask:
+        geo["sea"] = sea_rings(geo, geo["meta"]["bbox"], ctx.mask)[0]
+        if geo.get("fine"):
+            geo["fine"] = dict(geo["fine"], sea=sea_rings(geo["fine"], geo["meta"]["bbox"], ctx.mask)[0])
+    return geo
+
+
+def validate_sea(ctx):
+    """The sea both maps fill must be the sea of the water mask."""
+    problems = []
+    for name, layer in (("coarse", ctx.geo), ("fine", ctx.geo.get("fine"))):
+        if not layer or not ctx.mask:
+            continue
+        try:
+            share = sea_rings(layer, ctx.geo["meta"]["bbox"], ctx.mask)[1]
+        except ValueError as e:
+            problems.append(f"the sea, {name} level: {e}")
+            continue
+        if share < SEA_AGREEMENT:
+            problems.append(f"the sea, {name} level: the fill agrees with the water mask on {share:.1%} of the cells sampled, under {SEA_AGREEMENT:.0%}")
+    return problems
+
+
 def image_size(data):
     """(width, height) from the header of a PNG, JPEG or WebP, standard library only."""
     if data[:8] == b"\x89PNG\r\n\x1a\n":
@@ -1975,7 +2078,7 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 
 
 def validate_release(doc):
-    """The version and status every page states, a date, the repository and the issues
+    """The version and status the index page and the SVG state, a date, the repository and the issues
     URL, both licences, and credits each saying what, who and under which licence."""
     problems = []
     for k in ("version", "status", "date", "repository", "issues", "licences", "credits"):
@@ -2004,7 +2107,7 @@ def validate_release(doc):
 
 
 def release_line(doc):
-    """'Version 1.0, a pre-release of 21 October 2026': what every page says."""
+    """'Version 1.0, a pre-release of 21 October 2026': what the index page and the SVG say."""
     y, m, d = (int(x) for x in doc["date"].split("-"))
     when = f"{d} {MONTHS[m - 1]} {y}"
     if doc["status"] == "release":

@@ -2169,8 +2169,8 @@
       "method": "centroid",
       "pleiades": null,
       "references": [],
-      "reasoning": "A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants.",
-      "checked": "2026-09-30"
+      "reasoning": "A representative centroid for the region or people, not a site. No Pleiades place carries this name or its variants. The label was moved at the owner's request (2026-12-31) from 26.8 N, 30.8 E, the middle of the modern country and south of the map's edge, to the middle of the Nile Delta, the part of Egypt the map shows; Xenophon names the country and no spot in it.",
+      "checked": "2026-12-31"
     },
     "phoenicia": {
       "method": "pleiades_match",

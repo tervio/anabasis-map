@@ -458,7 +458,7 @@ every episode, and every highlight an episode that is drawn.
 
 Curated by hand; read by every output. `version` and `status` (`pre-release` until the
 owner says the version is published, then `release`) and `date` (YYYY-MM-DD) make the
-line every page states (`common.release_line`); `repository` and `issues` are where the
+line the index page and the SVG state (`common.release_line`); `repository` and `issues` are where the
 source lives and corrections go; `licences.code` and `licences.data` name the licence and
 its file, which must exist; `credits[]` is `{what, who, licence, url}` for every source
 the pages draw on, rendered on `index.html#credits`. Validated by

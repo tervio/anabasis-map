@@ -27,8 +27,6 @@ def build(ctx):
     # box for the book menu. Derived here, so the page derives nothing.
     doc["episodes"] = common.episodes_for_drawing(ctx) if ctx.episodes else []
     doc["meta"]["books"] = common.book_extents(ctx) if ctx.episodes else []
-    if ctx.release:
-        doc["meta"]["release"] = {"line": common.release_line(ctx.release), "issues": ctx.release["issues"]}
     refs = sorted({r for p in doc["places"] for m in p["mentions"] for r in m.get("refs", [])}
                   | {r for e in doc["episodes"] for r in e["refs"]})
     doc["meta"]["ref_anchors"] = {r: ctx.text_index.resolve(r) for r in refs}
@@ -57,10 +55,10 @@ def build(ctx):
                     p["area"]["alternatives"] = [{"polygon": x["polygon"], "confidence": x["confidence"], "source": x["source"], "note": x["note"]}
                                                  for x in a["alternatives"]]
     drawn = build_svg.drawn_ids(ctx)
-    doc["meta"]["svg_outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
+    doc["meta"]["outside"] = sorted(p["id"] for p in doc["places"] if p["id"] not in drawn)
     raw = json.dumps(doc, ensure_ascii=False, indent=2)
     # the basemap is inlined compactly: it is bulk, not something anyone reads in the page
-    geo_raw = json.dumps(ctx.geo, ensure_ascii=False, separators=(",", ":"))
+    geo_raw = json.dumps(common.geo_with_sea(ctx), ensure_ascii=False, separators=(",", ":"))
     terrain_raw = json.dumps(terrain_payload(ctx), ensure_ascii=False, separators=(",", ":"))
     # the line of march (Wave 8): the legs of data/route.json, or the chords with --chords;
     # the page draws them and derives nothing

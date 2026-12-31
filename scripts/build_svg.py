@@ -13,6 +13,7 @@ Importable (build(ctx) returns the document) and runnable on its own:
     python3 scripts/build_svg.py
 """
 
+import math
 import re
 import sys
 import textwrap
@@ -24,15 +25,19 @@ VB_W = 1200          # rendered width in user units; the height follows the box
 PAD = 0              # the box is the picture
 FONT_STACK = '"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif'
 SERIF_STACK = 'Spectral,Georgia,serif'
-TIP_W = 250
-TIP_LINE = 13
+TIP_W = 325
+TIP_LINE = 17
 TIP_CHARS = 46       # wrap width for mention details, in characters
 SCALE_KM = 400           # the fixed scale bar (Wave 10, Phase 1): kilometres, ticks every SCALE_KM_STEP
 SCALE_KM_STEP = 100
 SCALE_PARASANGS = 60     # parasangs, ticks every SCALE_PARASANG_STEP, their stadia under them
 SCALE_PARASANG_STEP = 10
-SCALE_BOX_W = 264        # the scale bar's own box, right of the legend, with the source credits under the bar
-SCALE_BAR_H = 92         # the bar and its caption, before the credits
+LEGEND_BOX_W = 450       # wide enough for the title
+LEGEND_TOP = 43          # its title, then the rows at LEGEND_LINE
+LEGEND_LINE = 16.5
+SCALE_BOX_W = 343        # the scale bar's own box, with the source credits under the bar
+SCALE_BOX_LON = 35.5     # its left edge: over the desert, between the Delta and Babylon
+SCALE_BAR_H = 118        # the bar and its caption, before the credits
 
 CONF = {"high": "secure site", "medium": "approximate", "low": "reconstructed", "region": "regional centre"}
 KIND = {
@@ -46,17 +51,19 @@ ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 
 # Sea labels, hand-placed as in the template. The Gulf's two words sit in the
 # reconstructed water of c. 400 BC, which the frame cuts at 49E, so they are anchored
-# to the frame's edge rather than centred as the interactive map centres them.
-SEAS = [("BLACK SEA", 34.2, 42.9, 15, "middle"), ("AEGEAN", 25.2, 38.4, 12, "middle"),
-        ("MEDITERRANEAN SEA", 32.4, 34.0, 13, "middle"),
-        ("PERSIAN", 48.97, 30.22, 9, "end"), ("GULF", 48.97, 30.06, 9, "end")]
+# to the frame's edge rather than centred as the interactive map centres them. The
+# Mediterranean's stands on two lines, between the legend and the coast of Syria.
+SEAS = [("BLACK SEA", 34.2, 42.9, 19.5, "middle"), ("AEGEAN", 25.2, 38.4, 15.5, "middle"),
+        ("MEDITERRANEAN", 33.1, 34.0, 15.5, "middle"), ("SEA", 33.1, 33.55, 15.5, "middle"),
+        ("PERSIAN", 48.97, 30.28, 11.5, "end"), ("GULF", 48.97, 30.06, 11.5, "end")]
 
 CSS = """
-.bg{fill:var(--ground)}
+.bg{fill:var(--land)}
+.sea-fill{fill:var(--water);fill-rule:evenodd}
 .relief{mix-blend-mode:var(--relief-blend);opacity:var(--relief-opacity)}
 .grid{stroke:var(--grid);stroke-width:.6;fill:none;vector-effect:non-scaling-stroke}
 .river{stroke:var(--river);stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.lake{fill:var(--lake);stroke:var(--coast);stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lake{fill:var(--water);stroke:var(--coast);stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .coast{stroke:var(--coast);stroke-width:1.3;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .modern{stroke:var(--coast);stroke-width:.8;fill:none;stroke-dasharray:1.2 2.6;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .route{stroke:var(--route);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -64,8 +71,9 @@ CSS = """
 .route.branch{stroke-width:1.4;opacity:.7}
 .route.branch.sail{stroke-dasharray:1 4}
 .rmk{fill:none;stroke:var(--pt-route);stroke-width:1.1}
-.sea{fill:var(--sea-label);letter-spacing:3px;text-anchor:middle;font-family:FONT}
+.sea{fill:var(--sea-label);letter-spacing:4px;text-anchor:middle;font-family:FONT}
 text{font-family:FONT;fill:var(--ink)}
+text{-webkit-user-select:none;user-select:none}
 .mk{cursor:pointer;outline:none}
 .mk .dot{stroke-width:1.4}
 .mk.on .dot{fill:var(--pt-route)}
@@ -74,13 +82,15 @@ text{font-family:FONT;fill:var(--ink)}
 .mk.off.recon .dot{fill:none;stroke:var(--pt-other)}
 .mk .ring{fill:none;stroke:var(--sel);stroke-width:1.2;opacity:0}
 .mk .hit{fill:transparent}
-.mk .lab{font-size:9.5px;paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round;opacity:0;pointer-events:none}
-.mk.anchor .lab{opacity:1}
+.mk .lab{font-size:12.5px;paint-order:stroke;stroke:var(--land);stroke-width:2.6px;stroke-linejoin:round;opacity:0;pointer-events:none}
+.mk.shown .lab{opacity:1}
+.mk:hover .lab,.mk.people:hover .plab{text-decoration:underline}
+.mk:hover>.ring{opacity:1}
 .mk:hover .lab,.mk:focus .lab,.mk:focus-within .lab,.mk:target .lab{opacity:1}
 .mk:target .ring,.mk:focus .ring{opacity:1}
 .mk:target .dot{stroke:var(--sel);stroke-width:1.6}
-.mk.people .plab{font-size:9.5px;font-weight:500;letter-spacing:1.8px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:2.4px;stroke-linejoin:round;cursor:pointer}
-.mk.people.men .plab{font-size:8px;font-weight:400;letter-spacing:1.3px;fill:var(--ink-dim);opacity:.85}
+.mk.people .plab{font-size:12.5px;font-weight:500;letter-spacing:2.3px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:2.4px;stroke-linejoin:round;cursor:pointer}
+.mk.people.men .plab{font-size:10.5px;font-weight:400;letter-spacing:1.7px;fill:var(--ink-dim);opacity:.85}
 .mk.people .ring{fill:none;stroke:var(--sel);stroke-width:1;opacity:0}
 .mk.people:target .ring,.mk.people:focus .ring{opacity:1}
 .area{fill:var(--ink);fill-opacity:.05;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
@@ -88,35 +98,38 @@ text{font-family:FONT;fill:var(--ink)}
 .mk.people:hover .area,.mk.people:focus .area,.mk.people:focus-within .area,.mk.people:target .area{fill-opacity:.12;opacity:1;stroke:var(--sel)}
 .altarea{fill:none;stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:1.5 3;stroke-linejoin:round;opacity:0;vector-effect:non-scaling-stroke}
 .mk.people:hover .altarea,.mk.people:focus .altarea,.mk.people:focus-within .altarea,.mk.people:target .altarea{opacity:.9}
-.ctx{font-size:10px;font-style:italic;fill:var(--sea-label);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:2px;stroke-linejoin:round}
+.ctx{font-size:13px;font-style:italic;fill:var(--ctx-label);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:2px;stroke-linejoin:round}
 .alt{display:none}
 .mk:hover .alt,.mk:focus .alt,.mk:focus-within .alt,.mk:target .alt{display:block}
 .alt line{stroke-width:1;stroke-dasharray:3 3}
 .alt .adot{fill:none;stroke-width:1.2;stroke-dasharray:2 1.5;cursor:help}
 .mk.on .alt line,.mk.on .alt .adot{stroke:var(--pt-route)}
 .mk.off .alt line,.mk.off .alt .adot{stroke:var(--pt-other)}
-.alt .alab{font-size:9px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--ground);stroke-width:2.6px;stroke-linejoin:round}
+.alt .alab{font-size:11.5px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--land);stroke-width:2.6px;stroke-linejoin:round}
 .dm{fill:var(--episode);stroke:var(--ground);stroke-width:1}
 .tip{display:none}
 .mk:hover .tip,.mk:focus .tip,.mk:focus-within .tip,.mk:target .tip{display:block}
 .mk:hover,.mk:focus,.mk:focus-within,.mk:target{isolation:isolate}
 .tip .box{fill:var(--panel);stroke:var(--edge);stroke-width:1;fill-opacity:.96}
-.tip text{font-size:10.5px;fill:var(--ink)}
-.tip .name{font-family:SERIF;font-size:14px;font-weight:500}
+.tip text{font-size:13.5px;fill:var(--ink)}
+.tip .name{font-family:SERIF;font-size:18px;font-weight:500}
 .tip .dim{fill:var(--ink-dim)}
 .tip .k{fill:var(--route)}
 .tip a text{fill:var(--coast)}
 .tip a:hover text{text-decoration:underline}
 .tip .bridge{pointer-events:all}
-.legend text{font-size:11px;fill:var(--ink-dim)}
-.legend .t{font-family:SERIF;font-size:16px;fill:var(--ink)}
+.legend text{font-size:14.5px;fill:var(--ink-dim)}
+.legend .met{font-size:9.5px;font-weight:500;letter-spacing:1.3px;fill:var(--ink)}
+.legend .men{font-size:8.5px;letter-spacing:1px}
+.legend .ctx{font-size:13px;fill:var(--ctx-label)}
+.legend .t{font-family:SERIF;font-size:21px;fill:var(--ink)}
 .legend .box{fill:var(--panel);fill-opacity:.86;stroke:var(--edge)}
 .scale line{stroke:var(--ink);stroke-width:1}
-.scale text{font-size:9.5px;text-anchor:middle;fill:var(--ink-dim)}
+.scale text{font-size:12.5px;text-anchor:middle;fill:var(--ink-dim)}
 .scale .num{fill:var(--ink)}
-.scale .st{font-size:9px}
+.scale .st{font-size:11.5px}
 .scale .unit,.scale .cap{text-anchor:start}
-.scale .cap{font-size:10px}
+.scale .cap{font-size:13px}
 """.replace("FONT", FONT_STACK).replace("SERIF", SERIF_STACK)
 
 
@@ -141,7 +154,7 @@ def units_from_template():
 
 
 def scale_block(k, x, y):
-    """The scale bar, in its own box beside the legend: one baseline at `y` + 16,
+    """The scale bar, in its own box beside the legend: one baseline at `y` + 20,
     kilometres ticked above it, parasangs below with their stadia under them (the stadia
     numbered at every other tick), then the caption. User units per kilometre follow from the projection and the frame: a
     degree of longitude at the standard parallel is KM_PER_DEG * K = 87.7 km and spans
@@ -153,7 +166,7 @@ def scale_block(k, x, y):
     caption = [f"A parasang of {stadia_per_parasang} stadia ({parasang_km:.2f} km);",
                "Xenophon's is sometimes shorter.", "True at 38°N."]
     u_per_km = k * (px(1) - px(0)) / (KM_PER_DEG * K)
-    y0 = y + 16
+    y0 = y + 20
     out = ['<g class="scale">']
     km_len = SCALE_KM * u_per_km
     par_len = SCALE_PARASANGS * parasang_km * u_per_km
@@ -162,18 +175,18 @@ def scale_block(k, x, y):
         tx = x + i * u_per_km
         out.append(f'<line x1="{tx:.1f}" y1="{y0 - 5}" x2="{tx:.1f}" y2="{y0}"/>')
         out.append(f'<text class="num" x="{tx:.1f}" y="{y0 - 8}">{i}</text>')
-    out.append(f'<text class="unit" x="{x + km_len + 8 + 2.6 * len(str(SCALE_KM)):.1f}" y="{y0 - 8}">km</text>')
+    out.append(f'<text class="unit" x="{x + km_len + 8 + 3.4 * len(str(SCALE_KM)):.1f}" y="{y0 - 8}">km</text>')
     for i in range(0, SCALE_PARASANGS + 1, SCALE_PARASANG_STEP):
         tx = x + i * parasang_km * u_per_km
         out.append(f'<line x1="{tx:.1f}" y1="{y0}" x2="{tx:.1f}" y2="{y0 + 5}"/>')
-        out.append(f'<text class="num" x="{tx:.1f}" y="{y0 + 15}">{i}</text>')
+        out.append(f'<text class="num" x="{tx:.1f}" y="{y0 + 18}">{i}</text>')
         if i % (2 * SCALE_PARASANG_STEP) == 0:   # stadia at every other tick: seven five-figure numbers would touch
-            out.append(f'<text class="st" x="{tx:.1f}" y="{y0 + 26}">{i * stadia_per_parasang:,}</text>')
-    # the unit words start clear of the last number (about 5.2 units a character at 9.5 px)
-    out.append(f'<text class="unit" x="{x + par_len + 8 + 2.6 * len(str(SCALE_PARASANGS)):.1f}" y="{y0 + 15}">parasangs</text>')
-    out.append(f'<text class="unit" x="{x + par_len + 8 + 2.6 * len(f"{SCALE_PARASANGS * stadia_per_parasang:,}"):.1f}" y="{y0 + 26}">stadia</text>')
+            out.append(f'<text class="st" x="{tx:.1f}" y="{y0 + 32}">{i * stadia_per_parasang:,}</text>')
+    # the unit words start clear of the last number (about 6.8 units a character at 12.5 px)
+    out.append(f'<text class="unit" x="{x + par_len + 8 + 3.4 * len(str(SCALE_PARASANGS)):.1f}" y="{y0 + 18}">parasangs</text>')
+    out.append(f'<text class="unit" x="{x + par_len + 8 + 3.4 * len(f"{SCALE_PARASANGS * stadia_per_parasang:,}"):.1f}" y="{y0 + 32}">stadia</text>')
     for i, t in enumerate(caption):
-        out.append(f'<text class="cap" x="{x - 2}" y="{y0 + 41 + 11 * i}">{esc(t)}</text>')
+        out.append(f'<text class="cap" x="{x - 2}" y="{y0 + 51 + 15 * i}">{esc(t)}</text>')
     out.append("</g>")
     return out
 
@@ -189,44 +202,79 @@ def label_width(text, size, spacing, factor=0.72):
 
 # Offsets a people label may take, in order, to stay clear of labels already placed:
 # (dx, dy) in user units, dx of +-1 meaning half the label's width plus a little.
-OFFSETS = [(0, 0), (0, -13), (0, 13), (0, -26), (0, 26), (1, -7), (-1, -7), (1, 7), (-1, 7),
-           (0, -39), (0, 39), (1, -20), (-1, -20), (1, 20), (-1, 20), (2, 0), (-2, 0), (2, -13), (-2, -13), (2, 13), (-2, 13)]
+OFFSETS = [(0, 0), (0, -17), (0, 17), (0, -34), (0, 34), (1, -9), (-1, -9), (1, 9), (-1, 9),
+           (0, -51), (0, 51), (1, -26), (-1, -26), (1, 26), (-1, 26), (2, 0), (-2, 0), (2, -17), (-2, -17), (2, 17), (-2, 17)]
 
 
 def overlaps(a, b, margin=2):
     return a[0] < b[0] + b[2] + margin and a[0] + a[2] + margin > b[0] and a[1] < b[1] + b[3] + margin and a[1] + a[3] + margin > b[1]
 
 
-def place_people(people, taken):
-    """Give each people label the first offset that keeps it clear of every label
-    already placed (settlement anchors first, then the peoples in order), the way the
-    interactive map does at every zoom; here once, since the picture is static.
-    Returns {id: (dx, dy, w, h)} and the number that found no clear spot."""
-    out, crowded = {}, 0
+MARK_COST = 1.2      # as in the template: a marker under a label weighs as much as this many steps of 17 away
+
+
+def place_people(people, taken, marks=(), reach=None, mark_cost=MARK_COST):
+    """Give each people or context label the nearest offset to its own point that keeps it
+    clear of every label already placed, a marker under it counting against it, the way the
+    interactive map does at every zoom; here once, since the picture is static. No label
+    goes further than reach, and one held to a reach is never put on a marker. Returns {id: (dx, dy, w, h)} and the ids that found no spot."""
+    out, crowded = {}, []
     for n in people:
         w, h = n["w"], n["h"]
-        chosen = None
+        best = None
         for ox, oy in OFFSETS:
             if ox in (1, -1):
                 ox = ox * (w / 2 + 6)
             elif ox in (2, -2):
                 ox = (ox / 2) * (w + 12)
-            box = (n["x"] + ox - w / 2, n["y"] + oy - h * 0.75, w, h)
-            if not any(overlaps(box, t) for t in taken):
-                chosen = (ox, oy, box)
-                break
-        if chosen is None:
-            crowded += 1
-            chosen = (0, 0, (n["x"] - w / 2, n["y"] - h * 0.75, w, h))
-        out[n["p"]["id"]] = (chosen[0], chosen[1], w, h)
-        taken.append(chosen[2])
+            box, far = (n["x"] + ox - w / 2, n["y"] + oy - h * 0.75, w, h), math.hypot(ox, oy)
+            if (reach and far > reach) or any(overlaps(box, t) for t in taken):
+                continue
+            on = sum(overlaps(box, t) for t in marks)
+            if reach and on:
+                continue
+            cost = far / 17 + mark_cost * on
+            if best is None or cost < best[0]:
+                best = (cost, ox, oy, box)
+        if best is None:
+            crowded.append(n["p"]["id"])
+            if reach:
+                continue
+            best = (0, 0, 0, (n["x"] - w / 2, n["y"] - h * 0.75, w, h))
+        out[n["p"]["id"]] = (best[1], best[2], w, h)
+        taken.append(best[3])
     return out, crowded
 
 
-ALT_CHAR_W = 4.9   # px a character of a 9px source label, a little generous
+NAME_GAP = 9   # as in the template: between two names on one line, or they read as one
 
 
-def alt_marks(p, X, Y, x, y, y0=0.0):
+def place_beside(x, y, w, taken, marks, frame, any_spot=False):
+    """The spot (dx, dy) of a place label beside its marker: the first of the interactive
+    map's eight (spotsFor) clear of the labels placed, of every marker and of the frame's
+    edge, or None; with any_spot (the anchors) at worst the one that meets the fewest."""
+    best = None
+    for i, (ox, oy) in enumerate(((9, 4.6), (-9 - w, 4.6), (-w / 2, -8.5), (-w / 2, 18.5), (7, -6), (7, 15.5), (-7 - w, -6), (-7 - w, 15.5))):
+        box = (x + ox, y + oy - 10.5, w, 13)
+        wide = (box[0] - NAME_GAP + 2, box[1], w + 2 * NAME_GAP - 4, box[3])
+        off = box[0] < 0 or box[1] < 0 or box[0] + w > frame[0] or box[1] + box[3] > frame[1]
+        bad = 100 * sum(overlaps(wide, t) for t in taken) + 10 * sum(overlaps(box, t) for t in marks) + 50 * off
+        if bad and not any_spot:
+            continue
+        cost = (bad
+                + 1.5 * sum(overlaps(box, t, 7) for t in marks) + i)
+        if best is None or cost < best[0]:
+            best = (cost, ox, oy, box)
+    if best is None:
+        return None
+    taken.append(best[3])
+    return best[1], best[2]
+
+
+ALT_CHAR_W = 6.3   # px a character of an 11.5px source label, a little generous
+
+
+def alt_marks(p, X, Y, x, y, y0=0.0, at=(9, 4.6)):
     """The place's alternative locations inside its marker group, whose origin is at
     (x, y): a dashed line from (0, y0), the dot or the middle of a people's label, to a
     dashed ring with its source, shown by the CSS while the marker is hovered or focused.
@@ -235,13 +283,13 @@ def alt_marks(p, X, Y, x, y, y0=0.0):
     out, y1 = [], f"{y0:.1f}" if y0 else "0"
     alts = [(a, X(a["lon"]) - x, Y(a["lat"]) - y) for a in p.get("alternatives", [])]
     taken = [(dx - 5, dy - 5, dx + 5, dy + 5) for _, dx, dy in alts] + [(-7, -7, 7, 7)]
-    if y0 == 0:   # the settlement's own label, right of its dot
-        taken.append((7, -8, 14 + 6.6 * len(p["name"]), 8))
+    if y0 == 0:   # the settlement's own label, beside its dot
+        taken.append((at[0] - 1, at[1] - 15, at[0] + 6 + 8.6 * len(p["name"]), at[1] + 5.7))
     for a, dx, dy in alts:
         w, label = ALT_CHAR_W * len(a["source"]), ""
-        for ox, oy in ((7, 3.6), (-7 - w, 3.6), (-w / 2, -9), (-w / 2, 16), (7, -8), (7, 15), (-7 - w, -8),
-                       (-7 - w, 15), (7, -20), (7, 27), (-7 - w, -20), (-7 - w, 27)):
-            b = (dx + ox, dy + oy - 9, dx + ox + w, dy + oy + 3)
+        for ox, oy in ((8, 4.2), (-8 - w, 4.2), (-w / 2, -10), (-w / 2, 19), (8, -9), (8, 18), (-8 - w, -9),
+                       (-8 - w, 18), (8, -25), (8, 34), (-8 - w, -25), (-8 - w, 34)):
+            b = (dx + ox, dy + oy - 11.7, dx + ox + w, dy + oy + 4)
             if not any(b[0] < t[2] and t[0] < b[2] and b[1] < t[3] and t[1] < b[3] for t in taken):
                 taken.append(b)
                 label = f'<text class="alab" x="{b[0]:.1f}" y="{dy + oy:.1f}">{esc(a["source"])}</text>'
@@ -279,11 +327,14 @@ def tooltip(p, x, y, vb_w, vb_h, mention_lines, cross=False, extra=()):
 def tip_box(lines, x, y, vb_w, vb_h):
     """The tooltip's box, beside the marker at (x, y), kept inside the picture: lines
     of (class, escaped text, href or None)."""
-    h = 12 + TIP_LINE * len(lines) + 6
-    w = TIP_W
+    rows = (vb_h - 32) // TIP_LINE   # a tooltip taller than the picture is set in columns
+    cols = -(-len(lines) // rows)
+    rows = -(-len(lines) // cols)
+    h = TIP_LINE * rows + 16
+    w = TIP_W * cols
     ox, oy = 12, -14
     if x + ox + w > vb_w - 8:
-        ox = -12 - w
+        ox = max(-12 - w, 8 - x)
     if y + oy + h > vb_h - 8:
         oy = vb_h - 8 - h - y
     if y + oy < 8:
@@ -292,18 +343,17 @@ def tip_box(lines, x, y, vb_w, vb_h):
     if ox > 0:
         bx0, bx1 = -12, ox + 2
     else:
-        bx0, bx1 = ox + w - 2, 12
+        bx0, bx1 = min(ox + w - 2, 0), 12
     out = [f'<g class="tip" transform="translate({ox},{oy})">',
            f'<rect class="bridge" x="{bx0 - ox}" y="{-12 - oy}" width="{bx1 - bx0}" height="24" fill="transparent"/>',
            f'<rect class="box" x="0" y="0" width="{w}" height="{h}" rx="2"/>']
-    ty = 12 + 3
     for i, (cls, text, href) in enumerate(lines):
-        ty = 12 + 3 + TIP_LINE * i + (4 if i else 0)
+        tx, ty = 10 + TIP_W * (i // rows), 20 + TIP_LINE * (i % rows) + (5 if i else 0)
         c = f' class="{cls}"' if cls else ""
         if href:
-            out.append(f'<a href="{esc(href)}"><text x="10" y="{ty}"{c}>{text}</text></a>')
+            out.append(f'<a href="{esc(href)}"><text x="{tx}" y="{ty}"{c}>{text}</text></a>')
         else:
-            out.append(f'<text x="10" y="{ty}"{c}>{text}</text>')
+            out.append(f'<text x="{tx}" y="{ty}"{c}>{text}</text>')
     out.append("</g>")
     return "\n".join(out)
 
@@ -389,16 +439,21 @@ def build(ctx):
     out.append('<?xml version="1.0" encoding="UTF-8"?>')
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
                f'viewBox="0 0 {vb_w} {vb_h}" width="{vb_w}" height="{vb_h}" role="img" aria-labelledby="title desc">')
-    out.append("<title id=\"title\">The march of the Ten Thousand</title>")
+    out.append("<title id=\"title\">The march of the Ten Thousand, 401–399 BC</title>")
     out.append(f'<desc id="desc">{esc(desc)}</desc>')
     out.append("<style>\n" + common.theme_css() + "\n" + CSS.strip() + "\n</style>")
     out.append(f'<rect class="bg" x="0" y="0" width="{vb_w}" height="{vb_h}"/>')
-    # the relief (Wave 7): one greyscale JPEG over the box, blended onto the ground
-    # colour; water cells are flat mid-grey, which the blend leaves as the ground
+    # the relief (Wave 7): one greyscale JPEG over the box, blended onto the land
+    # colour; the sea is drawn over it, in the lakes' colour, from the coasts closed
+    # round the edge of the box (common.sea_rings)
     if ctx.terrain:
         img = ctx.terrain["images"]["svg"]
         out.append(f'<image class="relief" x="0" y="0" width="{vb_w}" height="{vb_h}" preserveAspectRatio="none" '
                    f'href="{common.data_uri(common.DATA_DIR / img["file"])}"/>')
+
+    sea = common.sea_rings((geo.get("fine") or geo), geo["meta"]["bbox"], ctx.mask)[0] if ctx.mask else []
+    if sea:
+        out.append('<path class="sea-fill" d="' + "".join(path_d(r, k, tx, ty) + "Z" for r in sea) + '"/>')
 
     # grid, in the same 2-degree steps as the interactive map
     out.append('<g class="grid">')
@@ -451,32 +506,79 @@ def build(ctx):
 
     for t, lon, lat, size, anchor in SEAS:
         out.append(f'<text class="sea" x="{X(lon):.1f}" y="{Y(lat):.1f}" font-size="{size}" text-anchor="{anchor}">{esc(t)}</text>')
-    # context objects: background labels with their explanation as a title
-    out.append('<g class="context">')
-    for p in ctx_inside:
-        out.append(f'<text class="ctx" x="{X(p["lon"]):.1f}" y="{Y(p["lat"]):.1f}"><title>{esc(p["name"])} — shown for context, '
-                   f'not named by Xenophon. {esc(p["note"])}</title>{esc(p["name"])}</text>')
-    out.append("</g>")
-
     # peoples and nations (Wave 5): a label in spaced capitals is the marker, placed by
     # the build so that it collides with no settlement label and no other people label;
-    # settlement labels that always show (the anchors) claim their space first
+    paleo = geo["meta"].get("paleo")
+    paleo_lines = textwrap.wrap(paleo["legend"], 56) if paleo else []
+    credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
+    if ctx.release:
+        credit += f". {common.release_line(ctx.release)}; data {ctx.release['licences']['data']['name']}"
+    credit_lines = textwrap.wrap(credit, 48)
+    route_lines = textwrap.wrap(route_legend, 56)
+    lh = LEGEND_TOP + LEGEND_LINE * (len(route_lines) + 11 + len(paleo_lines))
+    lx, ly = 10, vb_h - lh - 10
+    sw, sh = SCALE_BOX_W, SCALE_BAR_H + 15 * len(credit_lines) + 4
+    sx, sy = round(X(SCALE_BOX_LON)), vb_h - sh - 10
+    # the two boxes; no label is placed under either
+    boxes = {"legend": (lx, ly, LEGEND_BOX_W, lh), "scale bar": (sx, sy, sw, sh)}
+
+    # every label with room is shown, as on the interactive map (layoutLabels): the anchors,
+    # the peoples met, those only mentioned, the other stages, the other places. The peoples
+    # all come before the stages here: a people has no marker, so its label must be drawn
     areas = ctx.areas["areas"] if ctx.areas else {}
-    taken = []
-    for p in inside:
-        if not common.is_people(p) and p["id"] in anchors:
-            taken.append((X(p["lon"]) + 8, Y(p["lat"]) - 4, label_width(p["name"], 9.5, 0, 0.58), 10))
+    def dot_box(lon, lat, r, off=0):
+        return (X(lon) + off - r, Y(lat) + off - r, 2 * r, 2 * r)
+
+    dots = {p["id"]: dot_box(p["lon"], p["lat"], 3) for p in inside if not common.is_people(p)}
+    others = [dot_box(*m["point"], 2.6) for m in marks if m["kind"] == "region" and m.get("point")]
+    others += [dot_box(ctx.by_id[pid]["lon"], ctx.by_id[pid]["lat"], 3.8, -7) for pid in spots]
+    taken = list(boxes.values())
+    for t, lon, lat, size, anchor in SEAS:
+        w = label_width(t, size, 4)
+        taken.append((X(lon) - (w if anchor == "end" else w / 2), Y(lat) - size * 0.75, w, size))
+    beside = {}
+    all_marks = list(dots.values()) + others
+
+    def place_named(want, any_spot=False):
+        for p in inside:
+            if p["id"] in dots and p["id"] not in beside and want(p):
+                spot = place_beside(X(p["lon"]), Y(p["lat"]), label_width(p["name"], 12.5, 0, 0.5), taken,
+                                    others + [b for i, b in dots.items() if i != p["id"]], (vb_w, vb_h), any_spot)
+                if spot:
+                    beside[p["id"]] = spot
+
+    place_named(lambda p: p["id"] in anchors, True)
+    taken += [dots[i] for i in dots if i in anchors]   # and no other label may cover their markers
     people = []
     for p in common.peoples_in_list_order(ctx.places["places"]):
         if p in inside:
             enc = common.prominence(p) == "encountered"
-            size, spacing = (9.5, 1.8) if enc else (8, 1.3)
+            size, spacing = (12.5, 2.3) if enc else (10.5, 1.7)
             label = common.people_label(p["name"])
             people.append({"p": p, "x": X(p["lon"]), "y": Y(p["lat"]), "enc": enc, "label": label, "size": size,
                            "w": label_width(label, size, spacing), "h": size})
-    placed, crowded = place_people(people, taken)
+    placed, crowded = place_people([n for n in people if n["enc"]], taken, all_marks)
+    more, more_crowded = place_people([n for n in people if not n["enc"]], taken, all_marks, mark_cost=4)
+    placed.update(more)
+    crowded += more_crowded
+    place_named(lambda p: p.get("route_sequence"))
+    place_named(lambda p: True)
     if crowded:
-        print(f"note: {crowded} people label(s) found no clear spot in the SVG and sit on their centroid", file=sys.stderr)
+        print(f"note: {len(crowded)} people label(s) found no clear spot in the SVG and sit on their centroid", file=sys.stderr)
+
+    # context objects: background labels with their explanation as a title, placed last
+    ctx_labels = [{"p": p, "x": X(p["lon"]), "y": Y(p["lat"]), "w": label_width(p["name"], 13, 0, 0.5), "h": 13} for p in ctx_inside]
+    ctx_placed, ctx_crowded = place_people(ctx_labels, taken, all_marks, reach=100)
+    out.append('<g class="context">')
+    for p in ctx_inside:
+        if p["id"] in ctx_crowded:
+            continue
+        dx, dy, _, _ = ctx_placed[p["id"]]
+        out.append(f'<text class="ctx" x="{X(p["lon"]) + dx:.1f}" y="{Y(p["lat"]) + dy:.1f}"><title>{esc(p["name"])} — shown for context, '
+                   f'not named by Xenophon. {esc(p["note"])}</title>{esc(p["name"])}</text>')
+    out.append("</g>")
+    if ctx_crowded:
+        print(f"note: no room in the SVG for the context label(s) {', '.join(ctx_crowded)}; the interactive map shows them as it zooms", file=sys.stderr)
 
     # a region stage's marker: a small open mark on the line where the march entered
     # its extent (data/route.json stages[]); the label stays at the region's position
@@ -523,14 +625,17 @@ def build(ctx):
             continue
         on = bool(p.get("route_sequence"))
         recon = p["coord_confidence"] in ("low", "region")
-        cls = "mk " + ("on" if on else "off") + (" recon" if recon else "") + (" anchor" if p["id"] in anchors else "")
-        r = 4 if on else 3
+        cls = "mk " + ("on" if on else "off") + (" recon" if recon else "") + (" shown" if p["id"] in beside else "")
+        r = 4 if on else 3.3
+        ox, oy = beside.get(p["id"], (9, 4.6))
         out.append(f'<g id="{esc(p["id"])}" class="{cls}" transform="translate({x:.1f},{y:.1f})" tabindex="0">')
         out.append(f'<title>{esc(p["name"])}</title>')
         out.append('<circle class="ring" r="8"/>')
         out.append(f'<circle class="dot" r="{r}"/>')
-        out.append(f'<text class="lab" x="8" y="3.6">{esc(p["name"])}</text>')
-        out += alt_marks(p, X, Y, x, y)
+        if p["id"] in beside:   # the label is as good a target as the marker
+            out.append(f'<rect class="hit" x="{ox:.1f}" y="{oy - 10.5:.1f}" width="{label_width(p["name"], 12.5, 0, 0.5):.1f}" height="14"/>')
+        out.append(f'<text class="lab" x="{ox:.1f}" y="{oy:.1f}">{esc(p["name"])}</text>')
+        out += alt_marks(p, X, Y, x, y, at=(ox, oy))
         out.append('<circle class="hit" r="9"/>')
         out.append(tooltip(p, x, y, vb_w, vb_h, mention_lines(ctx, p), cross))
         out.append("</g>")
@@ -555,60 +660,44 @@ def build(ctx):
     out.append("</g>")
 
     # legend
-    paleo = geo["meta"].get("paleo")
-    paleo_lines = textwrap.wrap(paleo["legend"], 40) if paleo else []
-    credit = "Coasts, lakes and the main rivers: Natural Earth" + (f"; {ctx.terrain['credit'][0].lower() + ctx.terrain['credit'][1:]}" if ctx.terrain else "")
-    if ctx.release:
-        credit += f". {common.release_line(ctx.release)}; data {ctx.release['licences']['data']['name']}"
-    credit_lines = textwrap.wrap(credit, 46)
-    route_lines = textwrap.wrap(route_legend, 40)
-    lh = 114 + 90 + (13 * len(paleo_lines) + 6 if paleo else 0) - 6 + 13 * (len(route_lines) - 1) + 15
-    lx, ly = 14, vb_h - lh - 14
-    sw, sh = SCALE_BOX_W, SCALE_BAR_H + 12 * len(credit_lines) + 4
-    sx, sy = lx + 236 + 12, vb_h - sh - 14
     # neither box may hide a place: every marker and label anchor drawn must lie clear of both
-    boxes = {"legend": (lx, ly, 236, lh), "scale bar": (sx, sy, sw, sh)}
     hidden = [f"{p['id']} under the {name}" for p in inside for name, (bx, by, bw, bh) in boxes.items()
               if bx - 4 <= X(p["lon"]) <= bx + bw + 4 and by - 4 <= Y(p["lat"]) <= by + bh + 4]
     hidden += [f"the episode diamond at {pid} under the {name}" for pid, ex, ey in ep_points for name, (bx, by, bw, bh) in boxes.items()
                if bx - 4 <= ex <= bx + bw + 4 and by - 4 <= ey <= by + bh + 4]
     if hidden:
         raise ValueError("the SVG's legend boxes hide places: " + ", ".join(hidden))
-    out.append(f'<g class="legend" transform="translate({lx},{ly})">')
-    out.append(f'<rect class="box" x="0" y="0" width="236" height="{lh}" rx="2"/>')
-    out.append('<text class="t" x="12" y="22">The march of the Ten Thousand</text>')
-    out.append('<line x1="12" y1="39" x2="26" y2="39" stroke="var(--route)" stroke-width="2"/>')
-    for i, t in enumerate(route_lines):
-        out.append(f'<text x="34" y="{43 + 13 * i}">{esc(t)}</text>')
-    dy = 13 * (len(route_lines) - 1) + 15
-    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" stroke="var(--route)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="34" y="{43 + dy}">By sea</text>')
-    dy += 15
-    out.append(f'<line x1="12" y1="{39 + dy}" x2="26" y2="{39 + dy}" class="route branch"/><text x="34" y="{43 + dy}">Army divided: the other bodies</text>')
-    out.append(f'<circle cx="19" cy="{55 + dy}" r="4" fill="var(--pt-route)"/><text x="34" y="{59 + dy}">Stage of the march</text>')
-    out.append(f'<circle cx="19" cy="{70 + dy}" r="2.6" class="rmk"/><text x="34" y="{74 + dy}">Region passed through: its marker</text>')
-    dy += 15
-    out.append(f'<circle cx="19" cy="{70 + dy}" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/><text x="34" y="{74 + dy}">Named only · hollow: reconstructed</text>')
-    out.append(f'<circle cx="19" cy="{85 + dy}" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="34" y="{89 + dy}">Alternative location, on hover</text>')
-    out.append(f'<text class="ctx" x="19" y="{104 + dy}">Ab</text><text x="34" y="{104 + dy}">Context only, never named</text>')
-    out.append(f'<text x="12" y="{119 + dy}" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text><text x="34" y="{119 + dy}">People or nation met on the march</text>')
-    out.append(f'<text x="13" y="{134 + dy}" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text><text x="34" y="{134 + dy}">People or nation only mentioned</text>')
-    out.append(f'<rect x="13" y="{141 + dy}" width="12" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/><text x="34" y="{149 + dy}">Extent, from a cited map or argued</text>')
-    dy += 15
-    out.append(f'<path class="ep dm" d="M19 {140.4 + dy}L23.6 {145 + dy}L19 {149.6 + dy}L14.4 {145 + dy}Z"/><text x="34" y="{149 + dy}">Episode, a highlight of the story</text>')
-    if paleo:
-        # the same legend line as the interactive map, wrapped to the box
-        out.append(f'<line x1="12" y1="{163 + dy}" x2="26" y2="{163 + dy}" class="modern"/>')
-        for i, t in enumerate(paleo_lines):
-            out.append(f'<text x="34" y="{167 + dy + 13 * i}">{esc(t)}</text>')
+    out.append(f'<g class="legend" transform="translate({boxes['legend'][0]},{boxes['legend'][1]})">')
+    out.append(f'<rect class="box" x="0" y="0" width="{LEGEND_BOX_W}" height="{lh}" rx="2"/>')
+    out.append('<text class="t" x="14" y="26">The march of the Ten Thousand, 401–399 BC</text>')
+    ln = '<line x1="14" y1="-5" x2="32" y2="-5" '
+    dash = 'stroke="var(--route)" stroke-width="2"'
+    rows = [(f'{ln}{dash}/>', route_lines),
+            (f'{ln}{dash} stroke-dasharray="1 4" stroke-linecap="round"/>', ["By sea"]),
+            (f'{ln}class="route branch"/>', ["Army divided: the other bodies"]),
+            ('<circle cx="23" cy="-5" r="4.6" fill="var(--pt-route)"/>', ["Stage of the march"]),
+            ('<circle cx="23" cy="-5" r="3" class="rmk"/>', ["Region passed through: its marker"]),
+            ('<circle cx="23" cy="-5" r="3.8" fill="none" stroke="var(--pt-other)" stroke-width="1.5"/>', ["Named only · hollow: reconstructed"]),
+            ('<circle cx="23" cy="-5" r="3.8" fill="none" stroke="var(--pt-route)" stroke-width="1.3" stroke-dasharray="2 1.5"/>', ["Alternative location, on hover"]),
+            ('<text class="ctx" x="23" y="0">Ab</text>', ["Context only, never named"]),
+            ('<text class="met" x="14" y="0">AB</text>', ["People or nation met on the march"]),
+            ('<text class="men" x="15" y="0">AB</text>', ["People or nation only mentioned"]),
+            ('<rect x="15" y="-11" width="16" height="12" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/>', ["Extent, from a cited map or argued"]),
+            ('<path class="ep dm" d="M23 -11L29 -5L23 1L17 -5Z"/>', ["Episode, a highlight of the story"])]
+    if paleo:   # the same legend line as the interactive map, wrapped to the box
+        rows.append((f'{ln}class="modern"/>', paleo_lines))
+    y = LEGEND_TOP + 5
+    for swatch, texts in rows:
+        out.append(f'<g transform="translate(0,{y:g})">{swatch}' + "".join(f'<text x="44" y="{LEGEND_LINE * i:g}">{esc(t)}</text>' for i, t in enumerate(texts)) + "</g>")
+        y += LEGEND_LINE * len(texts)
     out.append("</g>")
-    # the scale bar (Wave 10, Phase 1) in its own box right of the legend, over the
-    # empty land south of the Mediterranean, with the source credits under it: the
-    # legend is shorter than before and clears Crete, whose marker it used to half cover
-    out.append(f'<g class="legend" transform="translate({sx},{sy})">')
+    # the scale bar (Wave 10, Phase 1) in its own box over the empty desert south of
+    # Syria, with the source credits under it
+    out.append(f'<g class="legend" transform="translate({boxes['scale bar'][0]},{boxes['scale bar'][1]})">')
     out.append(f'<rect class="box" x="0" y="0" width="{sw}" height="{sh}" rx="2"/>')
     out.extend(scale_block(k, 14, 4))
     for i, t in enumerate(credit_lines):
-        out.append(f'<text x="12" y="{SCALE_BAR_H + 4 + 12 * i}" font-size="10">{esc(t)}</text>')
+        out.append(f'<text x="12" y="{SCALE_BAR_H + 6 + 15 * i}" font-size="13">{esc(t)}</text>')
     out.append("</g>")
     out.append("</svg>")
     doc = "\n".join(out) + "\n"

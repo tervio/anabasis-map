@@ -42,81 +42,90 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--ground);color:var(--ink);
-  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;
+  font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:19.5px;line-height:1.45;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--coast);text-decoration:none}
 a:hover{text-decoration:underline}
-.page{max-width:1080px;margin:0 auto;padding:32px 24px 120px}
-header h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 8px}
-header p{max-width:78ch;margin:0 0 10px;color:var(--ink-dim)}
-header p.lede{color:var(--ink);font-family:Spectral,Georgia,serif;font-size:17px}
-.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 6px;font-size:13.5px;color:var(--ink-dim)}
+.page{max-width:1280px;margin:0 auto;padding:32px 24px 120px}
+header h1{font-family:Spectral,Georgia,serif;font-weight:400;font-size:39px;line-height:1.1;margin:0 0 8px}
+header p{max-width:var(--measure);margin:0 0 10px;color:var(--ink-dim)}
+header p.lede{color:var(--ink);font-family:Spectral,Georgia,serif;font-size:22px}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 6px;font-size:17.5px;color:var(--ink-dim)}
 .summary b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.attempts{font-size:12.5px;color:var(--ink-dim);margin:6px 0 0}
+.attempts{font-size:16px;color:var(--ink-dim);margin:6px 0 0}
 .attempts li{margin:2px 0}
 nav.idx{margin:26px 0 34px;padding:14px 16px;border:1px solid var(--edge);background:var(--panel);border-radius:2px}
-nav.idx h2{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px;font-weight:600}
-nav.idx ol{list-style:none;margin:0;padding:0;columns:4;column-gap:18px;font-size:13px}
+nav.idx h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px;font-weight:600}
+nav.idx ol{list-style:none;margin:0;padding:0;columns:4 225px;column-gap:18px;font-size:17px}
 nav.idx ol li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.idx .seq{color:var(--route);font-variant-numeric:tabular-nums;display:inline-block;width:2.2em;text-align:right;margin-right:6px}
 nav.idx .off{color:var(--ink-dim);display:inline-block;width:2.2em;text-align:right;margin-right:6px}
 nav.idx h2+ol{margin-bottom:12px}
 section.place{border-top:1px solid var(--edge);padding:20px 0 22px;scroll-margin-top:12px}
 section.place:target{background:color-mix(in srgb,var(--route) 10%,transparent);box-shadow:0 0 0 14px color-mix(in srgb,var(--route) 10%,transparent)}
-section.place h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:22px;margin:0 0 2px;line-height:1.15}
-section.place h2 .stage{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--route);margin-left:10px;font-weight:600;vertical-align:middle}
-section.place .sub{color:var(--ink-dim);font-size:13.5px;margin:0 0 12px}
+section.place h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:28.5px;margin:0 0 2px;line-height:1.15}
+section.place h2 .stage{font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:16px;color:var(--route);margin-left:10px;font-weight:600;vertical-align:middle}
+section.place .sub{color:var(--ink-dim);font-size:17.5px;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px}
-dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13.5px;align-content:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:17.5px;align-content:start}
 dt{color:var(--ink-dim)}
 dd{margin:0;font-variant-numeric:tabular-nums}
 dd,li,p,code{overflow-wrap:anywhere}
 dd.method{color:var(--route)}
-dd.reason{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5}
+dd.reason{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.5}
 dd.far{color:var(--route)}
-.mentions{margin:0;padding:0;list-style:none;font-size:13.5px}
+.mentions{margin:0;padding:0;list-style:none;font-size:17.5px}
 .mentions li{padding:6px 0 0;margin:6px 0 0;border-top:1px dashed var(--edge)}
-.mentions .kind{color:var(--route);font-size:12.5px}
+.mentions .kind{color:var(--route);font-size:16px}
 .mentions .kind span{color:var(--ink-dim)}
-.mentions .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.45;margin:1px 0 0}
-.mentions .refs{font-size:12.5px;color:var(--ink-dim)}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:13.5px}
-.top{position:fixed;right:16px;bottom:16px;font-size:12.5px;background:var(--panel);border:1px solid var(--edge);padding:4px 9px;border-radius:2px}
-h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:24px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
-p.grp{color:var(--ink-dim);max-width:78ch;margin:0 0 18px}
+.mentions .txt{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.45;margin:1px 0 0}
+.mentions .refs{font-size:16px;color:var(--ink-dim)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:17.5px}
+.top{position:fixed;right:16px;bottom:16px;font-size:16px;background:var(--panel);border:1px solid var(--edge);padding:4px 9px;border-radius:2px}
+h2.grp{font-family:Spectral,Georgia,serif;font-weight:400;font-size:31px;margin:48px 0 6px;padding-top:18px;border-top:2px solid var(--edge)}
+p.grp{color:var(--ink-dim);max-width:var(--measure);margin:0 0 18px}
 section.context h2{font-style:italic;color:var(--ink-dim)}
-.plab{font-size:11px;letter-spacing:.14em;font-weight:600}
+.plab{font-size:14.5px;letter-spacing:.14em;font-weight:600}
 .legs{margin:0;padding:0;list-style:none}
-.legs li{border-top:1px dashed var(--edge);padding:9px 0 8px;font-size:13.5px}
+.legs li{border-top:1px dashed var(--edge);padding:9px 0 8px;font-size:17.5px}
 .legs .hd{margin:0 0 2px}
 .legs .hd b{font-weight:600}
 .legs .hd .n{color:var(--route);font-variant-numeric:tabular-nums;display:inline-block;width:2.4em}
 .legs .hd .c{color:var(--ink-dim);margin-left:8px}
 .legs .hd .c.unc{color:var(--route)}
-.legs .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin:0 0 2px;font-size:12.5px}
-.legs .why{font-family:Spectral,Georgia,serif;font-size:14px;line-height:1.45;margin:0}
-.legs .refs{font-size:12.5px;color:var(--ink-dim);margin:2px 0 0}
+.legs .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin:0 0 2px;font-size:16px}
+.legs .why{font-family:Spectral,Georgia,serif;font-size:18px;line-height:1.45;margin:0}
+.legs .refs{font-size:16px;color:var(--ink-dim);margin:2px 0 0}
 .legs .flag{color:var(--route)}
 .legs .branch{margin:8px 0 2px 2.4em;padding:6px 0 0 10px;border-left:2px solid var(--route-dim)}
-dl.terms{grid-template-columns:minmax(9em,auto) 1fr;gap:6px 18px;margin:6px 0 18px;max-width:92ch}
+dl.terms{grid-template-columns:minmax(9em,auto) minmax(0,var(--measure));justify-content:start;gap:6px 18px;margin:6px 0 18px}
 dl.terms dt{color:var(--ink)}
 dfn{font-style:normal;font-weight:600}
 dfn:target{background:color-mix(in srgb,var(--route) 18%,transparent)}
 a.term{color:inherit;border-bottom:1px dotted var(--ink-dim)}
 a.term:hover{color:var(--coast);text-decoration:none}
-p.legidx{font-size:13px;color:var(--ink-dim);margin:4px 0;line-height:1.7}
+p.legidx{font-size:17px;color:var(--ink-dim);margin:4px 0;line-height:1.7}
 p.legidx a{margin-right:4px;font-variant-numeric:tabular-nums}
-section.leg .sub{font-family:Spectral,Georgia,serif;font-size:15px;color:var(--ink);max-width:80ch}
+section.leg .sub{font-family:Spectral,Georgia,serif;font-size:19.5px;color:var(--ink);max-width:var(--measure)}
 section.branch{margin-left:2.4em;padding-left:14px;border-left:2px solid var(--route-dim)}
 .legs .hd .c.hl{color:var(--episode)}
 .legs .hd .n.ep{color:var(--episode);width:3.4em}
-h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:18px;margin:26px 0 2px}
-dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:13px}
-@media (max-width:760px){
+h3.bk{font-family:Spectral,Georgia,serif;font-weight:500;font-size:23.5px;margin:26px 0 2px}
+dd .src{color:var(--ink-dim);font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;font-size:17px}
+/* the measure and the right margin, as on the text page (docs/DECISIONS.md): prose and lists
+   no wider than --measure, hyphens in all running text, justified only where the column is
+   about 600 px or wider; the two-column entries, citations, figures and notes ragged */
+.legs,ul.attempts,section>.mentions,p.legidx,section.place>.sub,dl dd,.cols>.mentions{max-width:var(--measure)}
+header p,p.grp,section.leg .sub,.legs .why,.mentions .txt,dl dd{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 4;text-wrap:pretty}
+code,.attempts,.links,dd a[href^="http"]{-webkit-hyphens:manual;hyphens:manual}
+@media (min-width:650px){header p:not(.attempts):not(.links),p.grp,section>.mentions .txt,.legs .why{text-align:justify}}
+@media (min-width:720px){section.leg .sub{text-align:justify}}
+@media (min-width:850px){dl.terms dd{text-align:justify}}
+.legs .branch .why{text-align:left}
+@media (max-width:940px){
   .page{padding:20px 16px 80px}
   .cols{grid-template-columns:1fr}
-  nav.idx ol{columns:2}
 }
 """
 
@@ -330,7 +339,6 @@ is CC-BY 3.0, copyright its contributors.</p>
 {('<p class="links"><a href="' + common.OUTPUTS["map"] + '">The interactive map</a><a href="' + common.OUTPUTS["text"] + '">The text</a><a href="' + common.OUTPUTS["svg"] + '">The map as an SVG</a><a href="' + common.OUTPUTS["index"] + '">About this set</a></p>') if cross else ''}
 <p class="attempts">Compiled {esc(meta.get("compiled", ""))}, Pleiades from {esc(meta.get("pleiades_snapshot") or "no source")}. Sources tried, in order:</p>
 <ul class="attempts">{attempts}</ul>
-{release_footer(ctx)}
 </header>
 <nav class="idx">
 {'<h2><a href="#open-questions">Open questions</a></h2>' if ctx.questions else ''}
@@ -710,15 +718,6 @@ def branch_card(ctx, ob, br, T):
         f'<ul class="mentions">{clues}{notes}</ul></div>',
         f'<p class="links">{_plink(a)}{_plink(b)}</p>',
         '</section>'])
-
-
-def release_footer(ctx):
-    """The version, and where the credits are and corrections go: the line every page carries."""
-    if not ctx.release:
-        return ""
-    r = ctx.release
-    credits = f' · <a href="{common.OUTPUTS["index"]}#credits">Credits and licences</a>' if getattr(ctx, "cross_links", False) else ""
-    return f'<p class="attempts">{esc(common.release_line(r))}{credits} · <a href="{esc(r["issues"])}">Send a correction</a></p>'
 
 
 def questions_section(ctx):

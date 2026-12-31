@@ -3448,8 +3448,8 @@
       "name": "Egypt",
       "feature_type": "region",
       "modern": "Egypt",
-      "lat": 26.8,
-      "lon": 30.8,
+      "lat": 30.6,
+      "lon": 31.0,
       "coord_confidence": "region",
       "route_sequence": null,
       "mentions": [

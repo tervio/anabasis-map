@@ -66,6 +66,17 @@ Wave 9: branch `claude/fervent-euler-ombnqr`, one draft PR against `master`.
     answers (T1, T2) the Ceramon Agora is moved to İslamköy by Banaz and the plain of Caystrus
     to Çay, and five alternatives are added (Ceramon Agora, Thymbrium, the Dardas, Sittace,
     Cerasus); 25 of 40 parasang figures are flagged now, 26 before.
+  - **The look (2026-12-31, the owner's requests):** land in an earth colour and sea in the
+    lakes' colour on both maps; prose up to 170 mm wide; the version line removed from the
+    map, the text and the provenance page. The right margin: justified
+    with hyphens in a wide column, ragged below about 600 px. The interactive map ends at its
+    basemap's edge, Egypt's label is in the Delta, and marker clicks work again. Checked in
+    Chromium, Firefox and WebKit at iPad to ultra-wide sizes. The site is not meant for phones.
+  - **Markers and labels (2026-12-31, the owner's requests):** title 401–399 BC; places off
+    the march in terracotta; markers and labels grow slowly with the zoom; labels placed
+    where there is room (`docs/DECISIONS.md`, "A label goes where there is room"). All type
+    about 30% larger, with the layouts refitted ("All type about 30% larger").
+    Labels at every zoom where there is room, with a hover that says there is a record to open.
 
 - Session set-up: dependencies installed, build passes on `master`, this file created.
 - Wave 1a: the text. `scripts/fetch_text.py` parses `data/raw/pg1170.txt` into

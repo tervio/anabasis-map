@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The march of the Ten Thousand</title>
+<title>The march of the Ten Thousand, 401–399 BC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#0A1C24; --grid:#133039; --coast:#3C7E92; --river:#27596A;
-  --route:#E4A93C; --route-dim:#5C4A25; --pt-route:#F0C979; --pt-other:#6E9AA8;
+  --route:#E4A93C; --route-dim:#7A6233; --pt-route:#F0C979; --pt-other:#D48A5C;
   --ink:#DCE7E9; --ink-dim:#7E99A1; --panel:#0C2029; --edge:#1B404E; --sel:#FFFFFF;
-  --sea-label:#1E4A58; --lake:#10303C; --episode:#F07F9C;
+  --sea-label:#4F8496; --water:#10303C; --land:#3A2F20; --ctx-label:#8F8468; --episode:#F07F9C;
   --relief-blend:hard-light; --relief-opacity:.6;
+  --measure:170mm;   /* the widest a line of prose gets on any page: A4 less 20 mm margins */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -22,17 +23,17 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-    --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+    --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
     --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-    --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+    --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
     --relief-blend:hard-light; --relief-opacity:.55;
   }
 }
 :root[data-theme="light"]{
   --ground:#E9EDE8; --grid:#CFDAD7; --coast:#4E7F8C; --river:#8DB0B6;
-  --route:#A65E15; --route-dim:#DCC7A4; --pt-route:#8C4C10; --pt-other:#5D848D;
+  --route:#A65E15; --route-dim:#C9A972; --pt-route:#8C4C10; --pt-other:#B4552D;
   --ink:#15303A; --ink-dim:#5A757D; --panel:#F3F6F1; --edge:#C7D4D2; --sel:#15303A;
-  --sea-label:#C3D3D3; --lake:#D3E2E4; --episode:#A8325A;
+  --sea-label:#7FA0A8; --water:#D3E2E4; --land:#E9DCC0; --ctx-label:#8C7B57; --episode:#A8325A;
   --relief-blend:hard-light; --relief-opacity:.55;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -41,36 +42,36 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
   background:var(--ground); color:var(--ink);
   font-family:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;
-  font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  font-size:19.5px; line-height:1.45; -webkit-font-smoothing:antialiased;
 }
-.app{display:grid;grid-template-columns:320px 1fr;height:100%;min-height:0}
+.app{display:grid;grid-template-columns:clamp(340px,27vw,404px) 1fr;height:100%;min-height:0}
 .rail{
   border-right:1px solid var(--edge); background:var(--panel);
   display:flex;flex-direction:column;min-height:0;
 }
 .masthead{padding:18px 20px 14px;border-bottom:1px solid var(--edge)}
 .masthead h1{
-  font-family:Spectral,Georgia,serif;font-weight:400;font-size:25px;line-height:1.1;
+  font-family:Spectral,Georgia,serif;font-weight:400;font-size:32.5px;line-height:1.1;
   margin:0 0 6px;letter-spacing:-.01em;
 }
-.masthead p{margin:0;color:var(--ink-dim);font-size:13.5px;max-width:42ch}
+.masthead p{margin:0;color:var(--ink-dim);font-size:17.5px;max-width:42ch}
 .controls{padding:14px 20px;border-bottom:1px solid var(--edge);display:flex;flex-direction:column;gap:12px}
 .stage-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.stage-name{font-size:14px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-name{font-size:18px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stage-num{color:var(--route);font-variant-numeric:tabular-nums;font-weight:600;flex:none}
 input[type=range]{width:100%;accent-color:var(--route);margin:0}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
 button{
-  font:inherit;font-size:13px;color:var(--ink);background:transparent;
+  font:inherit;font-size:17px;color:var(--ink);background:transparent;
   border:1px solid var(--edge);border-radius:2px;padding:4px 9px;cursor:pointer;
 }
 button:hover{border-color:var(--coast)}
 button:focus-visible,input:focus-visible,li:focus-visible{outline:2px solid var(--route);outline-offset:2px}
-.check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-dim);cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;font-size:17.5px;color:var(--ink-dim);cursor:pointer}
 .check input{accent-color:var(--route)}
 .search{padding:12px 20px 8px}
 .search input{
-  width:100%;font:inherit;font-size:14px;padding:6px 8px;color:var(--ink);
+  width:100%;font:inherit;font-size:18px;padding:6px 8px;color:var(--ink);
   background:transparent;border:1px solid var(--edge);border-radius:2px;
 }
 .search input::placeholder{color:var(--ink-dim)}
@@ -80,101 +81,116 @@ button:focus-visible,input:focus-visible,li:focus-visible{outline:2px solid var(
 }
 .list li:hover{background:color-mix(in srgb,var(--coast) 16%,transparent)}
 .list li[aria-selected=true]{background:color-mix(in srgb,var(--route) 22%,transparent)}
-.list .seq{color:var(--route);font-variant-numeric:tabular-nums;font-size:12.5px;width:2.2em;flex:none;text-align:right}
-.list .off{color:var(--ink-dim);font-size:12.5px;width:2.2em;flex:none;text-align:right}
-.list .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .seq{color:var(--route);font-variant-numeric:tabular-nums;font-size:16px;width:2.2em;flex:none;text-align:right}
+.list .off{color:var(--ink-dim);font-size:16px;width:2.2em;flex:none;text-align:right}
+.list .nm{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .books{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.books .lbl{font-size:13px;color:var(--ink-dim);margin-right:4px}
+.books .lbl{font-size:17px;color:var(--ink-dim);margin-right:4px}
 .books button{padding:2px 0;flex:1 1 0;min-width:0;text-align:center}
 .books button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--route);color:var(--route)}
 .tabs{display:flex;gap:6px;margin:0 0 8px}
 .tabs button{flex:1}
-.list .eno{color:var(--episode);font-variant-numeric:tabular-nums;font-size:12.5px;width:3.4em;flex:none;text-align:right}
+.list .eno{color:var(--episode);font-variant-numeric:tabular-nums;font-size:16px;width:3.4em;flex:none;text-align:right}
 .list li.nodraw .eno,.list li.nodraw .nm{color:var(--ink-dim)}
 .list li.hl .nm{font-weight:500}
 .stagehdr{
-  padding:14px 12px 4px;color:var(--ink-dim);font-size:12.5px;
+  padding:14px 12px 4px;color:var(--ink-dim);font-size:16px;
   border-top:1px solid var(--edge);margin-top:8px;
 }
 .mapwrap{position:relative;min-width:0;min-height:0;background:var(--ground)}
 svg#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+/* a drag or a double click on the map, or one that ends there, must not select its labels as text */
+.mapwrap,.controls,.list,.tabs{-webkit-user-select:none;user-select:none}
+.detail,.legend .rows{-webkit-user-select:text;user-select:text}
 svg#map.dragging{cursor:grabbing}
 .legend{
   position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--panel) 86%,transparent);
-  border:1px solid var(--edge);border-radius:2px;padding:9px 12px;font-size:12.5px;color:var(--ink-dim);
-  max-width:250px;max-height:calc(100% - 28px);overflow-y:auto;backdrop-filter:blur(3px);
+  border:1px solid var(--edge);border-radius:2px;padding:9px 12px;font-size:16px;color:var(--ink-dim);
+  max-width:325px;max-height:calc(100% - 28px);overflow-y:auto;backdrop-filter:blur(3px);
 }
-.legend summary{cursor:pointer;color:var(--ink);font-size:13px}
+.legend summary{cursor:pointer;color:var(--ink);font-size:17px}
 .legend summary:focus-visible{outline:2px solid var(--route);outline-offset:2px}
 .legend .rows{display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .legend .row{display:flex;align-items:center;gap:8px}
-.legend .sw{width:14px;height:14px;flex:none;display:grid;place-items:center}
+.legend .sw{width:18px;height:18px;flex:none;display:grid;place-items:center}
+.legend .sw svg{transform:scale(1.3)}
 .legend .note{margin-top:2px;line-height:1.35}
-.legend .credit{margin-top:4px;line-height:1.35;font-size:11.5px;opacity:.85}
+.legend .credit{margin-top:4px;line-height:1.35;font-size:15px;opacity:.85}
 .relief{mix-blend-mode:var(--relief-blend);opacity:var(--relief-opacity);image-rendering:auto}
 .detail{
-  position:absolute;right:14px;top:14px;width:305px;max-width:calc(100% - 28px);
+  position:absolute;right:14px;top:14px;width:min(396px,46%);   /* under half, so that one side or the other clears any place; panelRoom() has the same figures */
+ 
   background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--edge);
   border-radius:2px;padding:16px 18px;backdrop-filter:blur(4px);
   max-height:calc(100% - 28px);overflow-y:auto;
 }
+.detail.west{right:auto;left:14px}   /* when the place chosen would lie under it */
 .detail[hidden]{display:none}
-.detail h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:21px;margin:0 0 2px;line-height:1.15}
-.detail .sub{color:var(--ink-dim);font-size:13px;margin:0 0 12px}
-.detail dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+.detail h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:27.5px;margin:0 0 2px;line-height:1.15}
+.detail .sub{color:var(--ink-dim);font-size:17px;margin:0 0 12px}
+.detail dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:17px}
 .detail dt{color:var(--ink-dim)}
 .detail dd{margin:0;font-variant-numeric:tabular-nums}
 .detail .mention{border-top:1px solid var(--edge);padding:9px 0 0;margin:9px 0 0}
-.detail .kind{font-size:12.5px;color:var(--route);margin:0 0 2px}
+.detail .kind{font-size:16px;color:var(--route);margin:0 0 2px}
 .detail .kind span{color:var(--ink-dim)}
-.detail .txt{font-family:Spectral,Georgia,serif;font-size:14.5px;line-height:1.5;margin:0;color:var(--ink)}
-.detail .refs{font-size:12.5px;color:var(--ink-dim);margin:3px 0 0}
+.detail .txt{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.5;margin:0;color:var(--ink)}
+.detail .refs{font-size:16px;color:var(--ink-dim);margin:3px 0 0}
 .detail a{color:var(--coast);text-decoration:none}
 .detail a:hover{text-decoration:underline}
-.detail .links{font-size:12.5px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
-.detail .alts{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:12.5px;color:var(--ink-dim)}
+.detail .links{font-size:16px;margin:12px 0 0;padding-top:9px;border-top:1px solid var(--edge)}
+.detail .alts{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:16px;color:var(--ink-dim)}
 .detail .alts b{color:var(--ink);font-weight:500}
-.detail .eps{border-top:1px solid var(--edge);margin:12px 0 0;padding-top:9px;font-size:13px}
+.detail .eps{border-top:1px solid var(--edge);margin:12px 0 0;padding-top:9px;font-size:17px}
 .detail .eps b{font-weight:500}
 .detail .eps a{display:block;padding:1px 0}
 .detail .eps .eno{color:var(--episode);font-variant-numeric:tabular-nums;display:inline-block;min-width:3.2em}
 .detail .mention.ep .kind{color:var(--episode)}
 .detail .mention.ep.focus{background:color-mix(in srgb,var(--episode) 10%,transparent);margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
-.detail .mention.ep h3{font-family:Spectral,Georgia,serif;font-weight:500;font-size:16px;margin:0 0 2px;line-height:1.25}
-.masthead .more{margin-top:8px;font-size:12.5px}
-.masthead .ver{margin-top:4px;font-size:11.5px;color:var(--ink-dim)}
-.masthead .more a,.masthead .ver a{color:var(--coast);text-decoration:none}
-.masthead .more a:hover,.masthead .ver a:hover{text-decoration:underline}
-.close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:17px;line-height:1}
+.detail .mention.ep h3{font-family:Spectral,Georgia,serif;font-weight:500;font-size:21px;margin:0 0 2px;line-height:1.25}
+.masthead .more{margin-top:8px;font-size:16px}
+.masthead .more a{color:var(--coast);text-decoration:none}
+.masthead .more a:hover{text-decoration:underline}
+.close{position:absolute;right:10px;top:10px;border:0;padding:2px 6px;color:var(--ink-dim);font-size:22px;line-height:1}
 .hint{
-  position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--ink-dim);
+  position:absolute;right:14px;bottom:14px;font-size:15.5px;color:var(--ink-dim);
   background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 8px;border-radius:2px;
 }
 text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
-.scale text{font-size:10px;fill:var(--ink-dim);font-variant-numeric:tabular-nums}
+/* under the pointer a place or a people says that a click opens its record: underlined, ringed */
+.mk .lab{pointer-events:none}
+.mk.hot .lab{text-decoration:underline;text-underline-offset:3px}
+.mk.hot .ring,.ep:hover .ring{opacity:1}
+.scale text{font-size:13px;fill:var(--ink-dim);font-variant-numeric:tabular-nums}
 .scale .num{fill:var(--ink)}
 .scale .box{fill:var(--panel);fill-opacity:.8;stroke:var(--edge)}
 .scale line{stroke:var(--ink);stroke-width:1}
+/* an upright tablet: the heading, the map, then the controls and the lists, all in one window */
 @media (max-width:860px){
-  .app{grid-template-columns:1fr;grid-template-rows:auto 58vh 1fr;height:auto;min-height:100%}
-  .rail{border-right:0;border-bottom:1px solid var(--edge);order:1}
-  .list{max-height:46vh}
-  .mapwrap{order:2;min-height:58vh}
-  .detail{position:static;width:auto;max-width:none;margin:0;border:0;border-top:1px solid var(--edge);
-    border-radius:0;max-height:none;order:3;background:var(--panel)}
-  .legend{left:10px;bottom:10px;font-size:12px;max-width:min(250px,calc(100% - 20px));max-height:calc(100% - 20px)}
-  .hint{display:none}
+  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(300px,1fr) auto auto minmax(120px,17vh)}
+  .rail{display:contents}
+  .masthead,.controls,.search,.list{background:var(--panel)}
+  .masthead{order:1;padding:12px 20px 10px}
+  .masthead p{max-width:none}
+  .mapwrap{order:2}
+  .hint{display:none}   /* its room goes to the scale bar, clear of Babylon */
+  .controls{order:3;flex-flow:row wrap;gap:8px 18px;padding:10px 20px;border-top:1px solid var(--edge)}
+  .stage-row,.controls input[type=range]{flex:1 1 100%}
+  .books{flex:1 1 300px}
+  .search{order:4;padding:10px 20px 6px}
+  .list{order:5}
 }
 /* a short window beside the map: the heading gives its room to the place list */
-@media (min-width:861px) and (max-height:860px){
+@media (min-width:861px) and (max-height:1100px){
   .masthead{padding:12px 20px 9px}
-  .masthead h1{font-size:21px}
-  .masthead p{font-size:13px;line-height:1.35}
+  .masthead h1{font-size:27.5px}
+  .masthead p{font-size:17px;line-height:1.35}
   .masthead .more{margin-top:5px}
-  .masthead .extra{display:none}
   .controls{padding:9px 20px;gap:8px}
   .search{padding:9px 20px 6px}
 }
+/* a small tablet lying down: the introduction gives way too */
+@media (min-width:861px) and (max-height:760px){.masthead p:not(.more){display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -182,10 +198,9 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
 <div class="app">
   <aside class="rail">
     <div class="masthead">
-      <h1>The march of the Ten Thousand</h1>
-      <p>Every place Xenophon names in the <i>Anabasis</i>, plotted. The brass line follows the army from Sardis to Pergamum, in the order he marched it.<span class="extra"> Peoples and nations are labels, not points: in capitals where the army met them on their own ground. Diamonds mark episodes of the story: the highlights at first, every placed one as you zoom in or choose a book.</span></p>
-      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="anabasis_map.svg">As an SVG</a> · <a href="index.html">About</a></p>
-      <p class="ver" id="ver"></p>
+      <h1>The march of the Ten Thousand, 401–399&nbsp;BC</h1>
+      <p>Every place Xenophon names in the <i>Anabasis</i>. The line follows the Ten Thousand from Sardis to Pergamum. Click a diamond for an episode of the story, or a label for a place, people or nation that appears in the book. Zoom in or choose a book to see more episodes; zoom in for more labels.</p>
+      <p class="more"><a href="anabasis.html">The text</a> · <a href="provenance.html">Where the coordinates come from</a> · <a href="index.html">About</a></p>
     </div>
     <div class="controls">
       <div class="stage-row">
@@ -196,7 +211,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="books" id="books" role="group" aria-label="Zoom to a book and show its episodes"><span class="lbl">Book</span></div>
       <div class="btns">
         <button id="fitRoute">Fit the march</button>
-        <button id="fitAll">Fit everything</button>
+        <button id="fitAll">Widest view</button>
         <button id="replay">Replay</button>
       </div>
       <label class="check"><input type="checkbox" id="showOther" checked> Show places he only mentions</label>
@@ -221,7 +236,7 @@ text{font-family:"IBM Plex Sans Condensed",Arial,sans-serif}
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-other)" stroke-width="1.4"/></svg></span> Named, not visited</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><circle cx="7" cy="7" r="3.2" fill="none" stroke="var(--pt-route)" stroke-width="1.2" stroke-dasharray="2 1.5"/></svg></span> Alternative location, on hover</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><path d="M7 2.4L11.6 7L7 11.6L2.4 7Z" fill="var(--episode)" stroke="var(--ground)" stroke-width="1"/></svg></span> Episode: the highlights; zoom in or choose a book for every placed one</div>
-      <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="9" fill="var(--sea-label)" font-style="italic">Ab</text></svg></span> Context only, never named</div>
+      <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="9" fill="var(--ctx-label)" font-style="italic">Ab</text></svg></span> Context only, never named</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><text x="0" y="11" font-size="7.5" font-weight="500" letter-spacing="1" fill="var(--ink)">AB</text></svg></span> People or nation met on the march</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><text x="1" y="11" font-size="6.5" letter-spacing=".8" fill="var(--ink-dim)">AB</text></svg></span> People or nation only mentioned</div>
       <div class="row"><span class="sw"><svg width="14" height="14"><rect x="1.5" y="2.5" width="11" height="9" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink-dim)" stroke-width="1" stroke-dasharray="2.5 2"/></svg></span> Extent, from a cited map or argued from the text</div>
@@ -246,13 +261,11 @@ var DATA = JSON.parse(document.getElementById("data").textContent);
 /* context objects are background, like the coastlines: drawn, never listed or selected */
 var places = DATA.places.filter(function(p){return !p.context;});
 var nameOf = {}; DATA.places.forEach(function(p){ nameOf[p.id]=p.name; });
-/* the version and where corrections go, from data/release.json (build_map.py) */
-(function(){ var r=DATA.meta.release, v=document.getElementById("ver"); if(!r||!v) return;
-  v.innerHTML=r.line+' · <a href="index.html#credits">Credits</a> · <a href="'+r.issues+'">Send a correction</a>'; })();
 var contextPlaces = DATA.places.filter(function(p){return p.context;});
 /* citation -> anchor in anabasis.html, resolved by the build (scripts/common.py); nothing here resolves */
 var REF_ANCHORS = DATA.meta.ref_anchors || {};
-var SVG_OUTSIDE = {}; (DATA.meta.svg_outside || []).forEach(function(id){SVG_OUTSIDE[id]=1;});
+/* the places beyond the edge of the basemap: listed, with their record, and drawn on neither map */
+var OUTSIDE = {}; (DATA.meta.outside || []).forEach(function(id){OUTSIDE[id]=1;});
 
 /* ---- projection: equirectangular, standard parallel 38N ---- */
 var K = Math.cos(38*Math.PI/180);
@@ -278,7 +291,7 @@ var SCALE_CAPTION = ["A parasang of "+STADIA_PER_PARASANG+" stadia ("+PARASANG_K
    layers below FINE_ZOOM and GEO.fine (coasts and lakes at 0.003 degrees, rivers from
    HydroRIVERS) above it; GEO.named_rivers, the rivers Xenophon names, at every zoom.
    The relief (TERRAIN, scripts/fetch_terrain.py) is one greyscale image blended onto
-   the ground colour. Sea names stay hand-placed. ---- */
+   the land colour, the sea a fill over it (GEO.sea). Sea names stay hand-placed. ---- */
 var GEO = JSON.parse(document.getElementById("geo").textContent);
 var TERRAIN = JSON.parse(document.getElementById("terrain").textContent);
 /* the line of march: one polyline per leg, inferred by scripts/infer_route.py and
@@ -287,11 +300,11 @@ var TERRAIN = JSON.parse(document.getElementById("terrain").textContent);
 var ROUTE = JSON.parse(document.getElementById("route").textContent);
 var FINE_ZOOM = 3.5;
 var SEAS = [
- {t:"BLACK SEA", lon:34.2, lat:42.9, s:15},
- {t:"AEGEAN", lon:25.2, lat:38.4, s:12},
- {t:"MEDITERRANEAN SEA", lon:32.4, lat:34.0, s:13},
- {t:"PERSIAN", lon:48.5, lat:30.22, s:10},   /* in the reconstructed water of c. 400 BC, */
- {t:"GULF", lon:48.5, lat:30.06, s:10}        /* over what is now the Faw peninsula */
+ {t:"BLACK SEA", lon:34.2, lat:42.9, s:19.5},
+ {t:"AEGEAN", lon:25.2, lat:38.4, s:15.5},
+ {t:"MEDITERRANEAN SEA", lon:32.4, lat:34.0, s:17},
+ {t:"PERSIAN", lon:48.95, lat:30.28, s:13, a:"end"},   /* in the reconstructed water of c. 400 BC, over what is */
+ {t:"GULF", lon:48.95, lat:30.06, s:13, a:"end"}        /* now the Faw peninsula; ended at the edge of the map */
 ];
 var ANCHORS = {sardis:1,tarsus:1,thapsacus:1,cunaxa:1,mespila:1,trapezus:1,sinope:1,byzantium:1,pergamum:1,babylon:1};
 
@@ -313,16 +326,18 @@ var scene = el("g",{});           /* zoomed geometry */
 var overlay = el("g",{});          /* markers + labels, constant size */
 svg.appendChild(scene); svg.appendChild(overlay);
 
-var gBase = el("g",{}), gGrid = el("g",{}), gWater = el("g",{}), gWaterFine = el("g",{}), gNamed = el("g",{}), gAreas = el("g",{}), gRoute = el("g",{});
-scene.appendChild(gBase); scene.appendChild(gGrid); scene.appendChild(gWater); scene.appendChild(gWaterFine); scene.appendChild(gNamed); scene.appendChild(gAreas); scene.appendChild(gRoute);
+var gBase = el("g",{}), gSea = el("g",{}), gSeaFine = el("g",{}), gGrid = el("g",{}), gWater = el("g",{}), gWaterFine = el("g",{}), gNamed = el("g",{}), gAreas = el("g",{}), gRoute = el("g",{});
+scene.appendChild(gBase); scene.appendChild(gSea); scene.appendChild(gSeaFine); scene.appendChild(gGrid); scene.appendChild(gWater); scene.appendChild(gWaterFine); scene.appendChild(gNamed); scene.appendChild(gAreas); scene.appendChild(gRoute);
 
-/* the relief: a ground-coloured rect for the image to blend against (an SVG has no
-   backdrop of its own), then the one greyscale image placed by the projection over the
-   basemap box, under the water and every line; water cells are flat mid-grey, which the
-   blend leaves as the ground colour */
+/* the relief: a land-coloured rect over the basemap box for the image to blend against
+   (an SVG has no backdrop of its own), then the one greyscale image placed by the
+   projection over the same box, under the water and every line. The sea is drawn over it
+   (seaLayer), in the lakes' colour; beyond the box there is no basemap and the page's
+   ground shows */
 (function(){
   var b = GEO.meta.bbox, x = px(b[0]), y = py(b[3]), w = px(b[2])-x, h = py(b[1])-y;
   gBase.appendChild(el("rect",{x:x-20000,y:y-20000,width:w+40000,height:h+40000,fill:"var(--ground)"}));
+  gBase.appendChild(el("rect",{x:x.toFixed(2),y:y.toFixed(2),width:w.toFixed(2),height:h.toFixed(2),fill:"var(--land)"}));
   if(TERRAIN && TERRAIN.image){
     var im = el("image",{x:x.toFixed(2),y:y.toFixed(2),width:w.toFixed(2),height:h.toFixed(2),preserveAspectRatio:"none",class:"relief"});
     im.setAttribute("href", TERRAIN.image);
@@ -339,6 +354,16 @@ for(var lon=10;lon<=56;lon+=2)
 for(var lat=26;lat<=46;lat+=2)
   gGrid.appendChild(el("path",{d:"M"+px(8)+" "+py(lat)+"L"+px(56)+" "+py(lat),stroke:"var(--grid)","stroke-width":"0.6",fill:"none","vector-effect":"non-scaling-stroke"}));
 
+/* the sea: the coasts closed round the edge of the box by the build
+   (common.sea_rings()), filled even-odd in the lakes' colour, at both levels; under the
+   grid, so that the grid runs over land and sea alike */
+function seaLayer(g, rings){
+  if(rings && rings.length) g.appendChild(el("path",{d:rings.map(function(r){return path(r)+"Z";}).join(""),fill:"var(--water)","fill-rule":"evenodd",stroke:"none"}));
+}
+seaLayer(gSea, GEO.sea);
+if(GEO.fine) seaLayer(gSeaFine, GEO.fine.sea);
+gSeaFine.style.display = "none";
+
 /* rivers under lakes under coasts; all in the zoomed scene with constant stroke width.
    Where the basemap was replaced by the reconstruction of c. 400 BC (scripts/common.py,
    data/paleo.json), the dropped modern shoreline goes underneath, thin and dotted. */
@@ -346,7 +371,7 @@ function waterLayer(g, layers){
   var dropped = layers.dropped || {coasts:[], lakes:[]};
   dropped.coasts.concat(dropped.lakes).forEach(function(c){g.appendChild(el("path",{d:path(c),fill:"none",stroke:"var(--coast)","stroke-width":"0.8","stroke-dasharray":"1.2 2.6","stroke-linecap":"round","opacity":"0.75","vector-effect":"non-scaling-stroke"}));});
   layers.rivers.forEach(function(r){g.appendChild(el("path",{d:path(r.pts),fill:"none",stroke:"var(--river)","stroke-width":"1.1","stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
-  layers.lakes.forEach(function(l){g.appendChild(el("path",{d:path(l.pts)+"Z",fill:"var(--lake)",stroke:"var(--coast)","stroke-width":"0.9","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
+  layers.lakes.forEach(function(l){g.appendChild(el("path",{d:path(l.pts)+"Z",fill:"var(--water)",stroke:"var(--coast)","stroke-width":"0.9","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
   layers.coasts.forEach(function(c){g.appendChild(el("path",{d:path(c),fill:"none",stroke:"var(--coast)","stroke-width":"1.3","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));});
 }
 waterLayer(gWater, GEO);
@@ -433,17 +458,18 @@ if(ROUTE.legend) document.getElementById("routeLegend").textContent = ROUTE.lege
 
 /* sea names sit in the overlay so they hold their size */
 SEAS.forEach(function(s){
-  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":"3","text-anchor":"middle"});
+  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":s.s,"letter-spacing":"4","text-anchor":s.a||"middle"});
   t.textContent=s.t; t.dataset.lon=s.lon; t.dataset.lat=s.lat; overlay.appendChild(t);
 });
 /* context objects: a muted label with its explanation as a native tooltip */
 contextPlaces.forEach(function(p){
-  var t=el("text",{x:0,y:0,fill:"var(--sea-label)","font-size":10,"font-style":"italic","text-anchor":"middle","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2,"stroke-linejoin":"round"});
+  var t=el("text",{x:0,y:0,fill:"var(--ctx-label)","font-size":13,"font-style":"italic","text-anchor":"middle","paint-order":"stroke",stroke:"var(--land)","stroke-width":2.6,"stroke-linejoin":"round"});
   t.textContent=p.name; t.dataset.lon=p.lon; t.dataset.lat=p.lat;
   var ti=document.createElementNS(SVGNS,"title"); ti.textContent=p.name+" — shown for context, not named by Xenophon. "+p.note; t.appendChild(ti);
   overlay.appendChild(t);
 });
-var seaNodes = Array.prototype.slice.call(overlay.querySelectorAll("text"));
+var seaNodes = Array.prototype.slice.call(overlay.querySelectorAll("text")).map(function(t,i){
+  return {t:t, lon:+t.dataset.lon, lat:+t.dataset.lat, ctx:i>=SEAS.length, w:0, h:0, bx:0, by:0, dx:0, dy:0, show:true}; });
 /* the legend line for the reconstruction comes with the basemap, so the two maps say the same thing */
 if(GEO.meta && GEO.meta.paleo){
   var pl=document.getElementById("paleoLegend");
@@ -458,7 +484,7 @@ function altNodes(p,o,onRoute){
     var ag = el("g",{class:"alt",opacity:0});
     var line = el("line",{x1:0,y1:0,x2:0,y2:0,stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1,"stroke-dasharray":"3 3"});
     var ad = el("circle",{r:4,fill:"none",stroke:onRoute?"var(--pt-route)":"var(--pt-other)","stroke-width":1.2,"stroke-dasharray":"2 1.5",cursor:"help"});
-    var at = el("text",{x:0,y:0,"font-size":9,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+    var at = el("text",{x:0,y:0,"font-size":11.5,fill:"var(--ink-dim)","paint-order":"stroke",stroke:"var(--land)","stroke-width":3.2,"stroke-linejoin":"round"});
     at.textContent = a.source;
     var ti=document.createElementNS(SVGNS,"title"); ti.textContent=a.note; ad.appendChild(ti);
     ag.appendChild(line); ag.appendChild(ad); ag.appendChild(at);
@@ -474,6 +500,7 @@ function placeAlts(n,x,y,lit){
     al.g.setAttribute("opacity", lit?1:0); al.g.style.pointerEvents = lit?"":"none";
     al.line.setAttribute("x1",x.toFixed(2)); al.line.setAttribute("y1",y.toFixed(2));
     al.line.setAttribute("x2",ax.toFixed(2)); al.line.setAttribute("y2",ay.toFixed(2));
+    al.dot.setAttribute("r",(4*Z).toFixed(2)); al.lab.setAttribute("font-size",(11.5*Z).toFixed(2));
     al.dot.setAttribute("cx",ax.toFixed(2)); al.dot.setAttribute("cy",ay.toFixed(2));
     al.x=ax; al.y=ay;
   });
@@ -487,9 +514,9 @@ function placeAltLabels(n,taken){
   var boxes=taken.concat(n.alts.map(function(al){return {x:al.x-5,y:al.y-5,w:10,h:10};}));
   if(!n.people) boxes.push({x:n.x-7,y:n.y-7,w:14,h:14});
   n.alts.forEach(function(al){
-    var w=al.w, h=al.h, spot=null;
-    [[7,3.6],[-7-w,3.6],[-w/2,-9],[-w/2,16],[7,-8],[7,15],[-7-w,-8],[-7-w,15],[7,-20],[7,27],[-7-w,-20],[-7-w,27]].some(function(o){
-      var b={x:al.x+o[0]+al.bx, y:al.y+o[1]+al.by, w:w, h:h};
+    var w=al.w*Z, h=al.h*Z, spot=null;   /* measured at the size 1 */
+    [[8,4.2],[-8-w,4.2],[-w/2,-10],[-w/2,19],[8,-9],[8,18],[-8-w,-9],[-8-w,18],[8,-25],[8,34],[-8-w,-25],[-8-w,34]].some(function(o){
+      var b={x:al.x+o[0]+al.bx*Z, y:al.y+o[1]+al.by*Z, w:w, h:h};
       if(boxes.some(function(t){return overlaps(b,t);})) return false;
       spot=o; boxes.push(b); return true;
     });
@@ -505,10 +532,10 @@ function placeAltLabels(n,taken){
 function peopleNode(p){
   var enc = p.prominence==="encountered", onRoute = !!p.route_sequence;
   var g = el("g",{class:"mk people",tabindex:"-1"});
-  var ring = el("rect",{fill:"none",stroke:"var(--sel)","stroke-width":1,rx:2,opacity:0});
-  var lab = el("text",{x:0,y:0,"font-size":enc?9.5:8,"letter-spacing":enc?1.8:1.3,"font-weight":enc?500:400,
-                       fill:enc?"var(--ink)":"var(--ink-dim)","text-anchor":"middle","paint-order":"stroke",
-                       stroke:"var(--ground)","stroke-width":2.4,"stroke-linejoin":"round",opacity:enc?1:0.85});
+  var ring = el("rect",{class:"ring",fill:"none",stroke:"var(--sel)","stroke-width":1,rx:2,opacity:0});
+  var lab = el("text",{x:0,y:0,"font-size":enc?12.5:10.5,"letter-spacing":enc?2.3:1.7,"font-weight":enc?500:400,
+                       fill:enc?"var(--ink)":"var(--ink-dim)","text-anchor":"middle","paint-order":"stroke",class:"lab",
+                       stroke:"var(--land)","stroke-width":2.4,"stroke-linejoin":"round",opacity:enc?1:0.85});
   lab.textContent = p.label;
   var hit = el("rect",{fill:"transparent",cursor:"pointer"});
   g.appendChild(ring); g.appendChild(lab); g.appendChild(hit);
@@ -554,21 +581,22 @@ var nodes = places.map(function(p){
   var g = el("g",{class:"mk",tabindex:"-1"});
   var hit = el("circle",{r:9,fill:"transparent",cursor:"pointer"});
   var dot = el("circle",{
-    r: onRoute?4:3,
+    r: onRoute?4:3.3,
     fill: recon?"none":(onRoute?"var(--pt-route)":"var(--pt-other)"),
     stroke: recon?(onRoute?"var(--pt-route)":"var(--pt-other)"):"none",
     "stroke-width":1.4
   });
-  var ring = el("circle",{r:8,fill:"none",stroke:"var(--sel)","stroke-width":1.2,opacity:0});
-  var lab = el("text",{x:8,y:3.6,"font-size":9.5,fill:"var(--ink)",opacity:0,"paint-order":"stroke",
-                       stroke:"var(--ground)","stroke-width":2.6,"stroke-linejoin":"round"});
+  var ring = el("circle",{class:"ring",r:8,fill:"none",stroke:"var(--sel)","stroke-width":1.2,opacity:0});
+  var lhit = el("rect",{fill:"transparent",cursor:"pointer"});   /* the label is as good a target as the marker */
+  var lab = el("text",{class:"lab",x:9,y:4.6,"font-size":12.5,fill:"var(--ink)",opacity:0,"paint-order":"stroke",
+                       stroke:"var(--land)","stroke-width":2.6,"stroke-linejoin":"round"});
   lab.textContent = p.name;
-  g.appendChild(ring); g.appendChild(dot); g.appendChild(lab); g.appendChild(hit);
+  g.appendChild(lhit); g.appendChild(ring); g.appendChild(dot); g.appendChild(lab); g.appendChild(hit);
   overlay.appendChild(g);
-  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,onRoute:onRoute,alts:[]};
+  var o = {p:p,g:g,dot:dot,ring:ring,lab:lab,lhit:lhit,onRoute:onRoute,alts:[]};
   altNodes(p,o,onRoute);
   g.addEventListener("click",function(e){e.stopPropagation();select(p.id,false);});
-  g.addEventListener("mouseenter",function(){if(o.alts.length){hovered=p.id;draw();}});
+  g.addEventListener("mouseenter",function(){hovered=p.id;draw();});
   g.addEventListener("mouseleave",function(){if(hovered===p.id){hovered=null;draw();}});
   return o;
 });
@@ -578,11 +606,15 @@ var byId = {}; nodes.forEach(function(n){byId[n.p.id]=n;});
    font arrives), so people labels can be kept off settlement labels and each other */
 function measure(){
   nodes.forEach(function(n){
-    var bb; try{ bb=n.lab.getBBox(); }catch(e){ bb={x:0,y:-7,width:n.p.name.length*5.5,height:10}; }
-    n.w=bb.width; n.h=bb.height; n.bx=bb.x; n.by=bb.y;
+    var bb, gd=n.g.style.display, LX=+n.lab.getAttribute("x"), LY=+n.lab.getAttribute("y");
+    n.g.style.display="";
+    try{ bb=n.lab.getBBox(); }catch(e){ bb={x:LX,y:LY-7,width:n.p.name.length*5.5,height:10}; }
+    n.g.style.display=gd;
+    n.w=bb.width; n.h=bb.height; n.bx=bb.x-LX; n.by=bb.y-LY;
+    if(n.lhit){ n.lhit.setAttribute("width",n.w.toFixed(1)); n.lhit.setAttribute("height",n.h.toFixed(1)); }
     n.alts.forEach(function(al){
       var ab, X=+al.lab.getAttribute("x"), Y=+al.lab.getAttribute("y"), d=al.lab.style.display;
-      al.lab.style.display="";
+      al.lab.style.display=""; al.lab.setAttribute("font-size",11.5);
       try{ ab=al.lab.getBBox(); }catch(e){ ab={x:X,y:Y-8,width:al.a.source.length*4.6,height:11}; }
       al.lab.style.display=d;
       al.w=ab.width; al.h=ab.height; al.bx=ab.x-X; al.by=ab.y-Y;
@@ -592,28 +624,137 @@ function measure(){
         r.setAttribute("width",(bb.width+6).toFixed(1));r.setAttribute("height",(bb.height+4).toFixed(1));});
     }
   });
+  seaNodes.forEach(function(n){
+    var d=n.t.style.display, bb; n.t.style.display=""; n.t.removeAttribute("transform"); n.t.setAttribute("x",0); n.t.setAttribute("y",0);
+    try{ bb=n.t.getBBox(); }catch(e){ bb={x:-30,y:-8,width:60,height:11}; }
+    n.t.style.display=d; n.w=bb.width; n.h=bb.height; n.bx=bb.x; n.by=bb.y;
+  });
+  layoutKey=null;
 }
+var layoutKey=null;
 measure();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){measure();scaleKey=null;draw();});
-/* the order in which people labels claim space: the selection, then the hovered one,
-   then those met on the march in route order, then the mentioned ones by name */
+/* the order in which people labels claim space: those met on the march in route order,
+   then the mentioned ones by name */
 var peopleNodes = nodes.filter(function(n){return n.people;});
 peopleNodes.sort(function(a,b){
   if(a.enc!==b.enc) return a.enc?-1:1;
   if(a.enc) return (a.p.route_sequence||999)-(b.p.route_sequence||999) || a.p.name.localeCompare(b.p.name);
   return a.p.name.localeCompare(b.p.name);
 });
-var OFFSETS = [[0,0],[0,-13],[0,13],[0,-26],[0,26],[1,-7],[-1,-7],[1,7],[-1,7]]; /* dx of +-1 means half a label width plus a little */
+var OFFSETS = [[0,0],[0,-17],[0,17],[1,0],[-1,0],[1,-12],[-1,-12],[1,12],[-1,12],[0,-34],[0,34]]; /* dx of +-1 means half a label width plus a little */
 function overlaps(a,b){return a.x<b.x+b.w+2 && a.x+a.w+2>b.x && a.y<b.y+b.h+2 && a.y+a.h+2>b.y;}
+/* ---- the size and the place of the labels (docs/DECISIONS.md) ----
+   Markers and labels hold their size on the screen but for a slow growth with the zoom:
+   overlaySize() is 1 at the fitted march and 1.6 at most.
+   layoutLabels() places every label on show, in map pixels (screen pixels less the pan),
+   so that a pan moves nothing and only a change of zoom or of what is shown lays them out
+   again. A place's label takes the best of eight spots about its marker, right first,
+   that is clear of the labels already placed, of every marker and diamond and of the edge
+   of the map, and crosses the line of march as little as it can. One that finds no spot
+   asks the one label in its way to move; failing that it is left out until the zoom makes
+   room, and is shown while its marker is hovered or selected. A people's label takes the
+   best of OFFSETS from its own point. The order is one at every zoom, so that the wide
+   view names whatever has room: the ANCHORS, the peoples met, the other stages, the
+   peoples only mentioned, the other places, the context labels. ---- */
+function overlaySize(){ return Math.max(1, Math.min(1.6, Math.pow(k/0.7, 0.14))); }
+function spotsFor(n){ var w=n.w; return [[9,4.6],[-9-w,4.6],[-w/2,-8.5],[-w/2,18.5],[7,-6],[7,15.5],[-7-w,-6],[-7-w,15.5]]; }
+function offsetOf(n,i){ var o=OFFSETS[i]; return [(o[0]?o[0]*(n.w/2+6):0), o[1]]; }
+var Z=1, labBoxes=[], markBoxes=[], lineCells=null, CELL=8;
+function boxAt(n,o){ return {x:n.X+(o[0]+n.bx)*Z, y:n.Y+(o[1]+n.by)*Z, w:n.w*Z, h:n.h*Z, n:n}; }
+/* the boxes of a list that b meets; two names on one line keep NAME_GAP between them, or they read as one
+   (a people's spaced capitals do not) */
+var NAME_GAP=9;
+function hits(b,list,own){
+  var c=[], g=list===labBoxes && !own.people?(NAME_GAP-2)*Z:0, w={x:b.x-g,y:b.y,w:b.w+2*g,h:b.h};
+  for(var i=0;i<list.length;i++) if(list[i].n!==own && overlaps(w,list[i])) c.push(list[i]);
+  return c;
+}
+function offMap(b){ return b.x<k*MAP.x1 || b.y<k*MAP.y1 || b.x+b.w>k*MAP.x2 || b.y+b.h>k*MAP.y2; }
+function onLine(b){
+  var c=0; for(var x=Math.floor(b.x/CELL);x<=Math.floor((b.x+b.w)/CELL);x++) for(var y=Math.floor(b.y/CELL);y<=Math.floor((b.y+b.h)/CELL);y++) if(lineCells[x+","+y]) c++;
+  return c;
+}
+/* the best clear spot for a place's label, or null; at worst (any=true) the least bad one */
+function chooseSpot(n,any){
+  var best=null, bc=1e9;
+  spotsFor(n).forEach(function(o,i){
+    var b=boxAt(n,o), bad=hits(b,labBoxes,n).length*100+hits(b,markBoxes,n).length*10+(offMap(b)?50:0);
+    if(bad && !any) return;
+    var m=5*Z, near=hits({x:b.x-m,y:b.y-m,w:b.w+2*m,h:b.h+2*m},markBoxes,n).length;   /* another place's marker: whose label is it? */
+    var c=bad+i+0.7*onLine(b)+1.5*near;
+    if(c<bc){ bc=c; best={o:o,b:b}; }
+  });
+  return best;
+}
+function take(n,s){ n.o=s.o; n.show=true; labBoxes.push(s.b); }
+function drop(n){ n.show=false; for(var i=labBoxes.length-1;i>=0;i--) if(labBoxes[i].n===n) labBoxes.splice(i,1); }
+/* a people's or a context label: the nearest of OFFSETS to its own point that is clear of the
+   labels, a marker under it weighing as much as MARK_COST steps of 17 px away from the point;
+   only a people met on the march may cover one, the others wait for room */
+var MARK_COST=1.2;
+function chooseOffset(n,any){
+  var best=null, bc=1e9;
+  for(var i=0;i<OFFSETS.length;i++){
+    var o=offsetOf(n,i), b=boxAt(n,o);
+    if(offMap(b) || hits(b,labBoxes,n).length) continue;
+    var on=hits(b,markBoxes,n).length; if(on && !n.enc && !any) continue;
+    var c=Math.hypot(o[0],o[1])/17+MARK_COST*on;
+    if(c<bc){ bc=c; best={o:o,b:b}; }
+  }
+  return best || (any ? {o:[0,0],b:boxAt(n,[0,0])} : null);
+}
+function layoutLabels(){
+  labBoxes=[]; markBoxes=[]; lineCells={};
+  function mark(n,X,Y,R){ markBoxes.push({x:X-R*Z, y:Y-R*Z, w:2*R*Z, h:2*R*Z, n:n}); }
+  nodes.forEach(function(n){
+    n.X=k*px(n.p.lon); n.Y=k*py(n.p.lat); n.show=false;
+    if(!n.vis) return;
+    if(!n.people) mark(n,n.X,n.Y,n.onRoute?3.5:3);
+    else if(n.mark) mark(null,k*px(n.mark.lon),k*py(n.mark.lat),3);
+  });
+  spots.forEach(function(s){
+    if(!s.eps.some(epShown)) return;
+    var o=s.place?-7*Z:0; mark(null,k*px(s.lon)+o,k*py(s.lat)+o,3.8);
+  });
+  liveLegs.forEach(function(l){
+    if(l.fromSeq>=stageVal) return;
+    for(var i=1;i<l.pts.length;i++){
+      var ax=k*px(l.pts[i-1][0]), ay=k*py(l.pts[i-1][1]), bx=k*px(l.pts[i][0]), by=k*py(l.pts[i][1]), m=Math.ceil(Math.max(Math.abs(bx-ax),Math.abs(by-ay))/CELL)||1;
+      for(var j=0;j<=m;j++) lineCells[Math.floor((ax+(bx-ax)*j/m)/CELL)+","+Math.floor((ay+(by-ay)*j/m)/CELL)]=1;
+    }
+  });
+  seaNodes.forEach(function(n){ n.X=k*px(n.lon); n.Y=k*py(n.lat); if(!n.ctx) labBoxes.push({x:n.X+n.bx,y:n.Y+n.by,w:n.w,h:n.h,n:n}); });
+  function rank(n){ return ANCHORS[n.p.id]?0:n.onRoute?1:2; }
+  function peoples(enc){ peopleNodes.forEach(function(n){ if(!n.vis || !!n.enc!==enc) return; var s=chooseOffset(n,false); if(s) take(n,s); }); }
+  function named(r){ placeLabels(nodes.filter(function(n){ return n.vis && !n.people && rank(n)===r; })); }
+  named(0); peoples(true); named(1); peoples(false); named(2);
+  seaNodes.forEach(function(n){ if(!n.ctx) return; n.show=false; var s=chooseOffset(n,false); if(s) take(n,s); });
+}
+function placeLabels(list){
+  list.filter(function(n){ var s=chooseSpot(n,!!ANCHORS[n.p.id]); if(s) take(n,s); return !s; })
+  .forEach(function(n){
+    spotsFor(n).some(function(o){
+      var b=boxAt(n,o), h=hits(b,labBoxes,n), m=h.length===1 && h[0].n;
+      if(!m || !m.p || m.people || offMap(b) || hits(b,markBoxes,n).length) return false;
+      var was={o:m.o,b:h[0]};
+      drop(m); take(n,{o:o,b:b});
+      var other=chooseSpot(m,false);
+      if(other){ take(m,other); return true; }
+      drop(n); take(m,was); return false;
+    });
+  });
+}
+
 /* episodes (Wave 10, Phase 3): data/episodes.json, inlined by the build with each
    episode's book, its point where its location is high, the stage from which the
    slider shows it and whether it is a highlight. One diamond per location, above and
    to the left of the place's own marker. The highlights (the owner's choice, by number
-   in the file) show at every zoom; every drawn episode shows above EP_ZOOM, where the
-   place labels appear, or when its book is chosen in the book menu. The episodes not
+   in the file) show at every zoom; every drawn episode shows above EP_ZOOM,
+   or when its book is chosen in the book menu. The episodes not
    drawn stay in the list with their note until a location is found. */
 var EPISODES = DATA.episodes || [], BOOKS = DATA.meta.books || [];
-var EP_ZOOM = 1.9;
+var EP_ZOOM = 1.9;   /* above it every drawn episode has its diamond */
 var epById = {}; EPISODES.forEach(function(e){ epById[e.id]=e; });
 var spots = [], spotByKey = {};
 EPISODES.forEach(function(e){
@@ -630,7 +771,7 @@ function epShown(e){
 spots.forEach(function(s){
   var o = s.place ? -7 : 0, r = 4.6;
   var g = el("g",{class:"ep",cursor:"pointer"});
-  s.ring = el("circle",{cx:o,cy:o,r:8,fill:"none",stroke:"var(--sel)","stroke-width":1.2,opacity:0});
+  s.ring = el("circle",{class:"ring",cx:o,cy:o,r:8,fill:"none",stroke:"var(--sel)","stroke-width":1.2,opacity:0});
   var dm = el("path",{d:"M"+o+" "+(o-r)+"L"+(o+r)+" "+o+"L"+o+" "+(o+r)+"L"+(o-r)+" "+o+"Z",fill:"var(--episode)",stroke:"var(--ground)","stroke-width":1});
   var ti=document.createElementNS(SVGNS,"title");
   ti.textContent=(s.place?byId[s.place].p.name+": ":"")+s.eps.map(function(e){return e.n+" "+e.title;}).join("; ");
@@ -643,6 +784,7 @@ spots.forEach(function(s){
 var gScale = el("g",{class:"scale","aria-hidden":"true"}); overlay.appendChild(gScale);
 var scaleKey = null;
 var hintEl = document.querySelector(".hint"), legendEl = document.querySelector(".legend");
+if(window.matchMedia("(pointer: coarse)").matches) hintEl.textContent="Drag to pan, pinch to zoom";
 
 /* the legend covers part of the map, so it starts open only where the fitted march clears it */
 function openLegendIfClear(){
@@ -658,7 +800,22 @@ legendEl.addEventListener("toggle",function(){ scaleKey=null; draw(); });   /* t
 /* ---- transform ---- */
 var VB = {w:1000,h:700};
 var tx=0,ty=0,k=1;
-var MIN_ZOOM=0.1;   /* low enough for the march, and for every place, to fit a phone */
+/* The map ends where the basemap does: the view never leaves the box. The lowest zoom is
+   the one at which the box still covers the window; only a window so wide or so tall that
+   the march would not fit at that zoom may go lower, down to the march fitted, and then
+   the box is centred in the direction in which it falls short. */
+var MAP = (function(){ var b=GEO.meta.bbox; return {x1:px(b[0]),y1:py(b[3]),x2:px(b[2]),y2:py(b[1])}; })();
+var minZoomAt=null, minZoomVal=1;
+function minZoom(){
+  var at=VB.w+"|"+VB.h; if(at===minZoomAt) return minZoomVal;
+  minZoomAt=at;
+  var b=bbox(routePts), march=Math.min(VB.w/(b.x2-b.x1), VB.h/(b.y2-b.y1))*0.995;
+  minZoomVal=Math.min(Math.max(VB.w/(MAP.x2-MAP.x1), VB.h/(MAP.y2-MAP.y1)), march);
+  return minZoomVal;
+}
+function within(t,size,z,a,b){   /* the translation t, held so that the box [a,b] covers [0,size] */
+  return z*(b-a)<=size ? size/2-z*(a+b)/2 : Math.min(-z*a, Math.max(size-z*b, t));
+}
 function bbox(pts){
   var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
   pts.forEach(function(p){var x=px(p[0]),y=py(p[1]);
@@ -666,17 +823,20 @@ function bbox(pts){
   return {x1:x1,y1:y1,x2:x2,y2:y2};
 }
 /* the strip at the foot of the map that a fit leaves to the scale bar (none where it is hidden) */
-function scaleRoom(){ return VB.w<420 ? 0 : (hintEl.offsetHeight ? 150 : 120); }
-function fit(pts,pad,animate){
-  var b=bbox(pts), bw=Math.max(b.x2-b.x1,1), bh=Math.max(b.y2-b.y1,1);
-  var vh=VB.h-scaleRoom();
-  var nk=Math.min(VB.w/bw, vh/bh)*(pad||0.88);
+function scaleRoom(){ return VB.w<420 ? 0 : (hintEl.offsetHeight ? 204 : 168)-(VB.h<860 ? 52 : 0); }
+function fitZoom(b,pad){
+  return Math.min(VB.w/Math.max(b.x2-b.x1,1), (VB.h-scaleRoom())/Math.max(b.y2-b.y1,1))*(pad||0.88);
+}
+function fit(pts,pad){
+  var b=bbox(pts), vh=VB.h-scaleRoom(), nk=Math.max(fitZoom(b,pad),minZoom());
   var cx=(b.x1+b.x2)/2, cy=(b.y1+b.y2)/2;
-  setT(VB.w/2-nk*cx, vh/2-nk*cy, nk, animate);
+  setT(VB.w/2-nk*cx, vh/2-nk*cy, nk);
 }
 var raf=null;
-function setT(nx,ny,nk,animate){
-  nk=Math.max(MIN_ZOOM,Math.min(60,nk)); tx=nx; ty=ny; k=nk;
+/* the one writer of the view: the zoom held between its limits, the box over the window */
+function setT(nx,ny,nk){
+  nk=Math.max(minZoom(),Math.min(60,nk)); k=nk;
+  tx=within(nx,VB.w,k,MAP.x1,MAP.x2); ty=within(ny,VB.h,k,MAP.y1,MAP.y2);
   if(raf)return; raf=requestAnimationFrame(function(){raf=null;draw();});
 }
 /* ---- the scale bar: constant size in the overlay, following the zoom and the window.
@@ -708,7 +868,7 @@ function scaleBar(){
   scaleKey=key; gScale.style.display="";
   while(gScale.firstChild) gScale.removeChild(gScale.firstChild);
   var r=svg.getBoundingClientRect(), lr=legendEl.getBoundingClientRect(), hr=hintEl.getBoundingClientRect();
-  var room=(VB.w-14)-(lr.width?lr.right-r.left+12:0)-80;   /* clear of the legend, less the unit words */
+  var room=(VB.w-14)-(lr.width?lr.right-r.left+12:0)-104;   /* clear of the legend, less the unit words */
   var budget=Math.max(60, Math.min(VB.w/3, room));
   var ppk=pxPerKm(), km=nice(ppk,budget,KM_LADDER);
   var par=nice(ppk*PARASANG_KM,budget,COUNT_LADDER), lo, loPx, loUnit;
@@ -716,7 +876,7 @@ function scaleBar(){
   else { lo=nice(ppk*STADION_KM,budget,COUNT_LADDER); loPx=ppk*STADION_KM; loUnit="stadia"; }
   if(!km || !lo){ gScale.style.display="none"; return; }
   var box=el("rect",{class:"box",rx:2}), c=el("g",{}); gScale.appendChild(box); gScale.appendChild(c);
-  var x0=10, y0=22;
+  var x0=10, y0=26;
   function segs(m){ return LADDER_SEGS[String(m)]; }
   function ticks(u, unitPx, dir){
     var L=u.v*unitPx, n=segs(u.m);
@@ -724,7 +884,7 @@ function scaleBar(){
     return L;
   }
   function numbers(u, L, y, mult, unit, cls){
-    var n=segs(u.m), sp=L/n, est=fmt(u.v*mult).length*5.5+6;
+    var n=segs(u.m), sp=L/n, est=fmt(u.v*mult).length*7.2+7;
     var step = sp>=est?1 : (n%2===0 && 2*sp>=est?2 : n);   /* every tick, every other, or the ends */
     for(var i=0;i<=n;i+=step){
       var t=el("text",{x:(x0+L*i/n).toFixed(1),y:y,"text-anchor":"middle",class:cls}); t.textContent=fmt(u.v*i/n*mult); c.appendChild(t);
@@ -734,9 +894,10 @@ function scaleBar(){
   var Lkm=ticks(km,ppk,-1), Llo=ticks(lo,loPx,1);
   c.appendChild(el("line",{x1:x0,y1:y0,x2:(x0+Math.max(Lkm,Llo)).toFixed(1),y2:y0}));
   numbers(km,Lkm,y0-10,1,"km","num");
-  var y=y0+17; numbers(lo,Llo,y,1,loUnit,"num");
-  if(loUnit==="parasangs"){ y+=12; numbers(lo,Llo,y,STADIA_PER_PARASANG,"stadia",""); }
-  SCALE_CAPTION.forEach(function(s,i){ y+=(i?12:16); var t=el("text",{x:x0-2,y:y}); t.textContent=s; c.appendChild(t); });
+  var y=y0+20; numbers(lo,Llo,y,1,loUnit,"num");
+  if(loUnit==="parasangs"){ y+=15; numbers(lo,Llo,y,STADIA_PER_PARASANG,"stadia",""); }
+  if(VB.h>=860) SCALE_CAPTION.forEach(function(s,i){ y+=(i?15.5:20); var t=el("text",{x:x0-2,y:y}); t.textContent=s; c.appendChild(t); });
+  else { var st=el("title",{}); st.textContent=SCALE_CAPTION.join(" "); c.appendChild(st); }   /* a low map: the caption as a tooltip */
   var bb; try{ bb=c.getBBox(); }catch(e){ bb={x:0,y:0,width:Math.max(Lkm,Llo)+80,height:y+4}; }
   var pad=8, W=bb.width+2*pad, H=bb.height+2*pad, bx=bb.x-pad, by=bb.y-pad;
   box.setAttribute("x",bx.toFixed(1)); box.setAttribute("y",by.toFixed(1)); box.setAttribute("width",W.toFixed(1)); box.setAttribute("height",H.toFixed(1));
@@ -748,74 +909,61 @@ function draw(){
   var fine = !!GEO.fine && k>FINE_ZOOM;
   gWater.style.display = fine?"none":"";
   gWaterFine.style.display = fine?"":"none";
-  var showLab = k>1.9;
-  var taken = [];   /* screen boxes of the settlement labels on show */
+  gSea.style.display = fine?"none":""; gSeaFine.style.display = fine?"":"none";
+  Z=overlaySize();
+  function at(x,y){ return "translate("+x.toFixed(2)+","+y.toFixed(2)+") scale("+Z.toFixed(4)+")"; }
   nodes.forEach(function(n){
-    var x=k*px(n.p.lon)+tx, y=k*py(n.p.lat)+ty;
-    n.x=x; n.y=y;
-    var vis = (n.onRoute||n.enc||showOther.checked) && (!n.onRoute || n.p.route_sequence<=stageVal);
-    n.vis=vis;
-    if(n.people){
-      if(n.mark){
-        var mx=k*px(n.mark.lon)+tx, my=k*py(n.mark.lat)+ty;
-        n.mark.g.setAttribute("transform","translate("+mx.toFixed(2)+","+my.toFixed(2)+")");
-        n.mark.g.style.display = vis?"":"none";
-      }
-      return;   /* placed below, once the settlement labels have claimed their space */
-    }
-    n.g.setAttribute("transform","translate("+x.toFixed(2)+","+y.toFixed(2)+")");
-    n.g.style.display = vis?"":"none";
-    var labOn = vis && (showLab || ANCHORS[n.p.id] || n.p.id===selected);
-    n.lab.setAttribute("opacity", labOn ? 1 : 0);
-    if(labOn) taken.push({x:x+n.bx, y:y+n.by, w:n.w, h:n.h});
-    placeAlts(n, x, y, vis && (hovered===n.p.id || selected===n.p.id));
+    n.vis = !OUTSIDE[n.p.id] && (n.onRoute||n.enc||showOther.checked) && (!n.onRoute || n.p.route_sequence<=stageVal);
   });
-  /* people labels: each takes the first offset that keeps it clear of every label
-     already placed; one that finds none is hidden until the zoom makes room, unless
-     it is the selection or under the pointer, which are always shown */
-  var order = peopleNodes.slice();
-  order.sort(function(a,b){
-    var pa=(a.p.id===selected?2:0)+(a.p.id===hovered?1:0), pb=(b.p.id===selected?2:0)+(b.p.id===hovered?1:0);
-    return pb-pa;
-  });
-  order.forEach(function(n){
-    var must = n.p.id===selected || n.p.id===hovered;
-    if(!n.vis){ n.g.style.display="none"; placeAlts(n, n.x, n.y, false); if(n.area){n.area.style.display="none"; (n.altAreas||[]).forEach(function(b){b.style.display="none";});} return; }
-    var box=null, dx=0, dy=0;
-    for(var i=0;i<OFFSETS.length;i++){
-      var ox=OFFSETS[i][0], oy=OFFSETS[i][1];
-      if(ox===1||ox===-1) ox = ox*(n.w/2+6);
-      var b={x:n.x+ox+n.bx, y:n.y+oy+n.by, w:n.w, h:n.h}, clear=true;
-      for(var j=0;j<taken.length;j++){ if(overlaps(b,taken[j])){clear=false;break;} }
-      if(clear){box=b;dx=ox;dy=oy;break;}
+  var key=[k.toFixed(5),stageVal,showOther.checked,bookSel,selEp].join("|");
+  if(key!==layoutKey){ layoutLabels(); layoutKey=key; }
+  nodes.forEach(function(n){
+    var x=n.X+tx, y=n.Y+ty, must = n.vis && (n.p.id===selected || n.p.id===hovered), lit=must;
+    n.x=x; n.y=y; n.g.classList.toggle("hot", n.p.id===hovered);
+    /* a label left out for want of room is shown at the least bad spot while its place is
+       hovered or selected; the others stay where they are */
+    var o = n.show ? n.o : must ? (n.people ? chooseOffset(n,true) : chooseSpot(n,true)).o : null;
+    if(!n.people){
+      n.g.setAttribute("transform",at(x,y));
+      n.g.style.display = n.vis?"":"none";
+      n.lab.setAttribute("opacity", o ? 1 : 0);
+      n.lhit.style.display = n.show?"":"none";
+      if(n.show){ n.lhit.setAttribute("x",(o[0]+n.bx).toFixed(2)); n.lhit.setAttribute("y",(o[1]+n.by).toFixed(2)); }
+      if(o){ n.lab.setAttribute("x",o[0].toFixed(2)); n.lab.setAttribute("y",o[1].toFixed(2)); }
+      placeAlts(n, x, y, lit);
+      return;
     }
-    var show = !!box || must;
-    n.g.style.display = show?"":"none";
-    n.dx=dx; n.dy=dy;
-    n.g.setAttribute("transform","translate("+(n.x+dx).toFixed(2)+","+(n.y+dy).toFixed(2)+")");
-    if(show) taken.push(box || {x:n.x+n.bx, y:n.y+n.by, w:n.w, h:n.h});
+    if(n.mark){
+      n.mark.g.setAttribute("transform",at(k*px(n.mark.lon)+tx, k*py(n.mark.lat)+ty));
+      n.mark.g.style.display = n.vis?"":"none";
+    }
+    n.g.style.display = o?"":"none";
+    if(o) n.g.setAttribute("transform",at(x+o[0]*Z, y+o[1]*Z));
     /* an alternative is drawn from the middle of the label, wherever the label went */
-    placeAlts(n, n.x+dx+n.bx+n.w/2, n.y+dy+n.by+n.h/2, show && must);
+    if(o) placeAlts(n, x+(o[0]+n.bx+n.w/2)*Z, y+(o[1]+n.by+n.h/2)*Z, lit); else placeAlts(n, x, y, false);
     if(n.area){
-      var lit = n.p.id===selected || n.p.id===hovered;
-      n.area.style.display = "";
+      n.area.style.display = n.vis?"":"none";
       n.area.setAttribute("opacity", lit ? 1 : (n.enc ? 0.8 : 0));
       n.area.setAttribute("fill-opacity", lit ? 0.12 : (n.enc ? 0.05 : 0));
       n.area.setAttribute("stroke", lit ? "var(--sel)" : "var(--ink-dim)");
-      (n.altAreas||[]).forEach(function(b){ b.style.display=""; b.setAttribute("opacity", lit ? 0.9 : 0); });
+      (n.altAreas||[]).forEach(function(b){ b.style.display=n.vis?"":"none"; b.setAttribute("opacity", lit ? 0.9 : 0); });
     }
   });
-  nodes.forEach(function(n){ if(n.altsLit) placeAltLabels(n,taken); });
+  if(nodes.some(function(n){return n.altsLit;})){
+    var taken=labBoxes.concat(markBoxes).map(function(b){ return {x:b.x+tx,y:b.y+ty,w:b.w,h:b.h}; });
+    nodes.forEach(function(n){ if(n.altsLit) placeAltLabels(n,taken); });
+  }
   spots.forEach(function(s){
     var on = s.eps.some(epShown);
     s.g.style.display = on?"":"none";
     if(!on) return;
-    s.g.setAttribute("transform","translate("+(k*px(s.lon)+tx).toFixed(2)+","+(k*py(s.lat)+ty).toFixed(2)+")");
+    s.g.setAttribute("transform",at(k*px(s.lon)+tx, k*py(s.lat)+ty));
     s.ring.setAttribute("opacity", selEp && epById[selEp].spot===s ? 1 : 0);
   });
-  seaNodes.forEach(function(t){
-    t.setAttribute("x",(k*px(+t.dataset.lon)+tx).toFixed(2));
-    t.setAttribute("y",(k*py(+t.dataset.lat)+ty).toFixed(2));
+  seaNodes.forEach(function(n){
+    if(!n.ctx){ n.t.setAttribute("transform","translate("+(n.X+tx).toFixed(2)+","+(n.Y+ty).toFixed(2)+")"); return; }
+    n.t.style.display = n.show?"":"none";
+    if(n.show) n.t.setAttribute("transform",at(n.X+n.o[0]*Z+tx, n.Y+n.o[1]*Z+ty));
   });
   scaleBar();
 }
@@ -825,44 +973,65 @@ function resize(){
   svg.setAttribute("viewBox","0 0 "+VB.w+" "+VB.h);
   draw();
 }
-window.addEventListener("resize",function(){var ow=VB.w,oh=VB.h;resize();
-  tx += (VB.w-ow)/2; ty += (VB.h-oh)/2; draw();});
+/* the map's own size, not the window's: it also changes when the heading beside or above it
+   reflows, as when the web fonts arrive */
+function resized(){
+  var ow=VB.w, oh=VB.h, r=svg.getBoundingClientRect();
+  if(Math.abs(r.width-ow)<0.5 && Math.abs(r.height-oh)<0.5) return;
+  resize(); setT(tx+(VB.w-ow)/2, ty+(VB.h-oh)/2, k);
+}
+if(window.ResizeObserver) new ResizeObserver(resized).observe(svg); else window.addEventListener("resize",resized);
 
 /* ---- pan / zoom ---- */
-var ptrs={}, last=null, pinch=null;
+/* The map captures the pointer only once a drag or a pinch is under way: captured at the
+   press, the click that follows would go to the map and never to the marker under it. */
+var ptrs={}, last=null, pinch=null, dragging=false;
+var DRAG_PX=4;   /* a press that moves less than this is a click */
+function capture(id){ try{ svg.setPointerCapture(id); }catch(err){} }
 svg.addEventListener("pointerdown",function(e){
   if(panAnim){cancelAnimationFrame(panAnim);panAnim=null;}
-  svg.setPointerCapture(e.pointerId); ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   var ids=Object.keys(ptrs);
-  if(ids.length===1){last={x:e.clientX,y:e.clientY};svg.classList.add("dragging");}
-  else if(ids.length===2){pinch=dist(ids);}
+  if(ids.length===1){last={x:e.clientX,y:e.clientY};dragging=false;}
+  else if(ids.length===2){ids.forEach(capture);dragging=true;pinch=dist(ids);}
 });
 function dist(ids){var a=ptrs[ids[0]],b=ptrs[ids[1]];
   return {d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};}
 svg.addEventListener("pointermove",function(e){
   if(!ptrs[e.pointerId])return;
+  if(e.pointerType==="mouse" && !e.buttons){up(e);return;}   /* released outside the map before the drag began */
   ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   var ids=Object.keys(ptrs);
   if(ids.length===2&&pinch){
     var n=dist(ids), r=svg.getBoundingClientRect();
     var sx=n.cx-r.left, sy=n.cy-r.top, f=n.d/(pinch.d||1);
-    setT(sx-(sx-tx)*f, sy-(sy-ty)*f, k*f); pinch=n; return;
+    zoomAt(sx, sy, f, n.cx-pinch.cx, n.cy-pinch.cy); pinch=n; return;
   }
   if(ids.length===1&&last){
+    if(!dragging){
+      if(Math.hypot(e.clientX-last.x,e.clientY-last.y)<DRAG_PX) return;
+      dragging=true; capture(e.pointerId); svg.classList.add("dragging");
+    }
     setT(tx+(e.clientX-last.x), ty+(e.clientY-last.y), k);
     last={x:e.clientX,y:e.clientY};
   }
 });
 function up(e){delete ptrs[e.pointerId];last=null;pinch=null;svg.classList.remove("dragging");
-  if(Object.keys(ptrs).length===1){var id=Object.keys(ptrs)[0];last={x:ptrs[id].x,y:ptrs[id].y};}}
+  if(Object.keys(ptrs).length===1){var id=Object.keys(ptrs)[0];capture(id);last={x:ptrs[id].x,y:ptrs[id].y};}}
 svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
 svg.addEventListener("wheel",function(e){
   e.preventDefault();
   if(panAnim){cancelAnimationFrame(panAnim);panAnim=null;}
   var r=svg.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
   var f=Math.pow(1.0018, -e.deltaY*(e.deltaMode===1?16:1));
-  setT(sx-(sx-tx)*f, sy-(sy-ty)*f, k*f);
+  zoomAt(sx, sy, f, 0, 0);
 },{passive:false});
+/* zoom by f about a screen point, moved by (dx,dy) meanwhile; at a limit the zoom stops
+   and the map does not slide */
+function zoomAt(sx,sy,f,dx,dy){
+  f=Math.max(minZoom(),Math.min(60,k*f))/k;
+  setT(sx-(sx-dx-tx)*f, sy-(sy-dy-ty)*f, k*f);
+}
 
 /* ---- stage slider ---- */
 var stage=document.getElementById("stage"), stageVal=route.length;
@@ -937,6 +1106,7 @@ function renderList(){
   function add(p){
     var li=document.createElement("li");
     li.setAttribute("role","option"); li.tabIndex=0; li.dataset.id=p.id;
+    if(OUTSIDE[p.id]){ li.className="nodraw"; li.title="Not on the map: beyond its "+edgeOf(p)+" edge"; }
     li.innerHTML='<span class="'+(p.route_sequence?"seq":"off")+'">'+(p.route_sequence||"·")+'</span>'+
                  '<span class="nm"></span>';
     li.querySelector(".nm").textContent=(p.route_sequence && p.through_label) ? p.through_label : p.name;
@@ -975,7 +1145,7 @@ function select(id,recentre){
   if(selected&&byId[selected]) byId[selected].ring.setAttribute("opacity",0);
   selected=id; selEp=null; n.ring.setAttribute("opacity",1);
   if(n.p.route_sequence && n.p.route_sequence>stageVal){ stage.value=n.p.route_sequence; setStage(n.p.route_sequence); }
-  if(recentre) bringIntoView(n.p);
+  if(OUTSIDE[id]) detail.classList.remove("west"); else if(recentre) bringIntoView(n.p); else panelSide(n.p,tx);
   renderDetail(n.p); markSelected(); draw();
   writeHash(id);
 }
@@ -986,7 +1156,8 @@ function selectEpisode(id,recentre){
   if(selected&&byId[selected]) byId[selected].ring.setAttribute("opacity",0);
   selected=null; selEp=id;
   if(e.stage>stageVal){ stage.value=e.stage; setStage(e.stage); }
-  if(recentre && e.point) bringIntoView({lon:e.point[0], lat:e.point[1]});
+  if(e.point){ var ep={lon:e.point[0], lat:e.point[1]}; if(recentre) bringIntoView(ep); else panelSide(ep,tx); }
+  else detail.classList.remove("west");
   renderEpisodes(e); markSelected(); draw();
   writeHash("ep-"+id);
 }
@@ -1008,13 +1179,19 @@ window.addEventListener("hashchange",applyHash);
 /* Pan to a place at the current zoom. Never changes k, and stays put if the
    place is already comfortably in view (clear of the detail panel). */
 function bringIntoView(p){
-  var wide = VB.w>860, panel = wide?330:0;
+  var panel = panelRoom();
   var sx=k*px(p.lon)+tx, sy=k*py(p.lat)+ty;
   var mx=Math.min(70,VB.w*0.12), my=Math.min(70,VB.h*0.12);
   var inView = sx>mx && sx<VB.w-panel-mx && sy>my && sy<VB.h-my;
-  if(inView) return;
-  panTo(((VB.w-panel)/2)-k*px(p.lon), VB.h/2-k*py(p.lat));
+  var nx = inView ? tx : within(((VB.w-panel)/2)-k*px(p.lon), VB.w, k, MAP.x1, MAP.x2);
+  panelSide(p, nx);
+  if(!inView) panTo(nx, VB.h/2-k*py(p.lat));
 }
+/* The detail panel opens on the right, or on the left when the place chosen would lie under
+   it: near the eastern edge the map cannot slide the place clear. */
+function panelSide(p,nx){ var w=panelRoom(); detail.classList.toggle("west", w>0 && k*px(p.lon)+nx>VB.w-w); }
+/* the width the panel takes from the map: its own (the .detail rule) and its margins */
+function panelRoom(){ return VB.w>620 ? Math.min(396, 0.46*VB.w)+25 : 0; }
 var panAnim=null;
 function panTo(nx,ny){
   if(panAnim){cancelAnimationFrame(panAnim);panAnim=null;}
@@ -1076,8 +1253,8 @@ function renderDetail(p){
     here.forEach(function(e){ h+='<a href="#ep-'+e.id+'"><span class="eno">'+e.n+'</span><span class="t"></span></a>'; });
     h+='</div>';
   }
-  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a>'+
-     (SVG_OUTSIDE[p.id] ? '' : ' · <a href="anabasis_map.svg#'+p.id+'">On the SVG map</a>')+'</p>';
+  if(OUTSIDE[p.id]) h+='<div class="alts"><b>Not on the map</b>: it lies beyond the '+edgeOf(p)+' edge.</div>';
+  h+='<p class="links"><a href="provenance.html#'+p.id+'">Where these coordinates come from</a></p>';
   detail.innerHTML=h;
   detail.querySelector("h2").textContent=p.name;
   detail.querySelector(".sub").textContent=p.feature_type+(p.modern?" · "+p.modern:"");
@@ -1095,6 +1272,9 @@ function renderDetail(p){
   }
   detail.hidden=false;
   detail.querySelector(".close").addEventListener("click",closeDetail);
+}
+function edgeOf(p){
+  var b=GEO.meta.bbox; return p.lon<b[0] ? "western" : p.lon>b[2] ? "eastern" : p.lat<b[1] ? "southern" : "northern";
 }
 function closeDetail(){
   detail.hidden=true;
@@ -1135,7 +1315,7 @@ svg.addEventListener("click",function(){ /* clicks on empty map keep selection *
 /* ---- buttons ---- */
 document.getElementById("fitRoute").addEventListener("click",function(){chooseBook(0,true);fit(routePts,0.88);});
 document.getElementById("fitAll").addEventListener("click",function(){
-  chooseBook(0,true);fit(places.map(function(p){return [p.lon,p.lat];}),0.9);});
+  chooseBook(0,true); setT(VB.w/2-minZoom()*(MAP.x1+MAP.x2)/2, VB.h/2-minZoom()*(MAP.y1+MAP.y2)/2, minZoom());});
 /* the book menu: the one control that sets the zoom, because the viewer asks it to.
    A book fits the view to the stretch of the march it tells and shows every drawn
    episode of that book; the stage slider moves on to the book's last stage if it has
